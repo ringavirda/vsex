@@ -29,8 +29,8 @@ into pieces, some of them small, and the deep end often stops at the rock below.
 
 Ironstone is a dark brown block speckled with rust orange and a few darker marks. It is darker than claystone, sandstone and
 conglomerate, and browner than grey shale; against conglomerate the difference is smallest, so look for the rust flecks. Massive
-hematite is a very dark red, knobbed all over with rounded lumps and dotted with a few pale specks. Every block of it is ore, unlike
-vanilla's hematite, which is patches of ore on the face of the rock.
+hematite is a very dark red, knobbed all over with rounded lumps and dotted with a few pale specks. The whole block is that
+colour, where vanilla's hematite shows as patches of ore on a face of plain rock.
 
 ![Ironstone in claystone, shale, sandstone and conglomerate: four cuts of ground with grass on top. In each the brown band two blocks thick, stepping down a block, is the ore.](images/ore-in-rock.webp)
 
