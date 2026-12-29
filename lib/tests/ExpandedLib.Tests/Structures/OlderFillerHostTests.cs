@@ -164,6 +164,12 @@ public class OlderFillerHostTests {
     protected override int LaysAt => SideAngle;
   }
 
+  internal class FailsToTurn : Machine {
+    public int StructureAngle =>
+      throw new InvalidOperationException("no turn here");
+    protected override int LaysAt => 0;
+  }
+
   // A virtual member of the interface's name and type is its implementation.
   internal class Implements : Machine {
     public virtual int StructureAngle => (SideAngle + 180) % 360;
@@ -283,7 +289,7 @@ public class OlderFillerHostTests {
       Block.OnBlockPlaced(World.World, At, null);
     }
 
-    private static Machine Made(
+    public static Machine Made(
       Type host,
       string exlib,
       string side,
@@ -313,12 +319,13 @@ public class OlderFillerHostTests {
     public bool IsAir(Vec3i offset) =>
       World.Accessor.GetBlock(Cell(offset)).Id == 0;
 
-    // One opening of the world: a new pass over every cell round the machine.
-    public void Open() {
+    /// <summary>One opening of the world: a new pass over <paramref name="first"/>, then every cell round the
+    /// machine.</summary>
+    public void Open(params BlockPos[] first) {
       var pass = new FootprintAtLoad();
       ReflectionHelpers.SetField(pass, "_sapi", World.Api);
       ReflectionHelpers.Invoke(pass, "EnsureInitialized");
-      foreach (BlockPos at in Around())
+      foreach (BlockPos at in first.Concat(Around()))
         ReflectionHelpers.Invoke(pass, "VisitCell", World.Accessor, at, 0);
       pass.Run();
     }
@@ -679,6 +686,26 @@ public class OlderFillerHostTests {
 
     Assert.Equal(linked, rig.IsAir(Far));
     Assert.Equal(linked ? 1 : 0, rig.Lines(NotCertain).Length);
+  }
+
+  [Fact]
+  public void A_machine_that_throws_does_not_stop_the_pass() {
+    using var rig = new Rig(typeof(OwnStructureAngle));
+    string[] placed = rig.Cells();
+    rig.OpenOnCurrent();
+    BlockPos throwing = rig.At.AddCopy(9, 0, 0);
+    rig.World.Place(
+      throwing,
+      Rig.Made(typeof(FailsToTurn), Old, "south", Rows, 702)
+    );
+    rig.World.Log.Expect(EnumLogType.Warning, "no turn here");
+
+    rig.Open(throwing);
+
+    Assert.Equal(placed, rig.Cells());
+    string line = Assert.Single(rig.Lines("no turn here"));
+    Assert.Contains($"test:machine-8-south at {throwing}", line);
+    Assert.Contains(nameof(InvalidOperationException), line);
   }
 
   [Fact]

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Migrations;
@@ -65,10 +66,19 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
     IBlockAccessor ba = _sapi.World.BlockAccessor;
     // A position whose chunk has gone reads as air and is noted again when it loads.
     foreach (BlockPos pos in due) {
-      if (ba.GetBlockEntity(pos) is BlockEntityStructureFiller filler)
-        ClearUnreserved(filler, reserved);
-      else
-        BringUpToDate(pos);
+      try {
+        if (ba.GetBlockEntity(pos) is BlockEntityStructureFiller filler)
+          ClearUnreserved(filler, reserved);
+        else
+          BringUpToDate(pos);
+      } catch (Exception e) {
+        _sapi.Logger.Warning(
+          "[exlib] {0} at {1}: its footprint is left as it is. {2}",
+          ba.GetBlock(pos).Code,
+          pos,
+          e
+        );
+      }
     }
   }
 
