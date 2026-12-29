@@ -258,9 +258,8 @@ public class BlockLockTests {
     Assert.Equal(sets, ((BlockEntityMoltenCanalTap)be).IsMold);
   }
 
-  // Fails when a crucible's or a ladle's pour asks no padlock: the canal start leaves the click to the vessel, and a
-  // sneaking player's never reaches the block (mutants: CrucibleLockPatch.StepPrefix answers true; the padlock dropped
-  // from BlockShankLadle.TryAim, or compared with another code).
+  // Fails when a crucible's or a ladle's pour asks no padlock (mutants: CrucibleLockPatch.StepPrefix answers true; the
+  // padlock dropped from BlockShankLadle.TryAim, or compared with another code).
   [Theory]
   [InlineData("crucible", Owner, false, true)]
   [InlineData("crucible", Owner, true, true)]

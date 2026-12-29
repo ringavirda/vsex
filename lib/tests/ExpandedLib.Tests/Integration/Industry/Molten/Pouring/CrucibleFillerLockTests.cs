@@ -112,9 +112,8 @@ public sealed class CrucibleFillerLockTests : IDisposable {
     Assert.Equal(2, _sink.Units);
   }
 
-  // Red when a refused pour tells the player on its steps or on the repeats of a held button (mutants: the step tells
-  // without the pouring key; firstEvent dropped), or tells again what the block's own click told (the sneak term
-  // dropped), or a filler's cell is taken for a cell that told it (the cell term dropped).
+  // Red when a refused pour tells twice, or not at all where the block's own click has not told (mutants: the step
+  // tells without the pouring key; firstEvent, the sneak term or the cell term dropped).
   [Theory]
   [InlineData(0, true, 1)]
   [InlineData(1, true, 1)]
