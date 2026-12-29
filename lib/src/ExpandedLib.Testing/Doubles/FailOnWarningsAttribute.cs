@@ -47,13 +47,13 @@ public sealed class FailOnWarningsAttribute : BeforeAfterTestAttribute {
       return;
     }
     throw new FailOnWarningsException(
-      $"{test} logged what it did not expect:\n  {string.Join("\n  ", faults)}"
+      $"{string.Join("\n", faults)}\nlogged by {test}"
     );
   }
 }
 
 /// <summary>The failure <see cref="FailOnWarningsAttribute"/> raises; its message lists each
 /// unexpected entry and each unmet <see cref="RecordingLogger.Expect"/>.</summary>
-/// <param name="message">The failing test's full name, then one line per fault.</param>
+/// <param name="message">One line per fault, then the failing test's full name.</param>
 public sealed class FailOnWarningsException(string message)
   : Exception(message);
