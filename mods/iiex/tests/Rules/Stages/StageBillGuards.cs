@@ -101,7 +101,7 @@ public class StageBillGuards {
     JArray stages = (JArray)Constructable(blocktype)!["stages"]!;
     Dictionary<string, Regex> kinds = words
       .Kinds.Concat(
-        words.Machines.GetValueOrDefault(machine)
+        words.Machines.GetValueOrDefault(MirrorTwins.Of(machine))
           ?? new Dictionary<string, string>()
       )
       .GroupBy(k => k.Key)
@@ -124,7 +124,9 @@ public class StageBillGuards {
 
       var counted = new HashSet<string>();
       if (
-        words.Settled.GetValueOrDefault(machine)?.GetValueOrDefault(i + 1) is { } figures
+        words
+          .Settled.GetValueOrDefault(MirrorTwins.Of(machine))
+          ?.GetValueOrDefault(i + 1) is { } figures
       )
         foreach ((string kind, int figure) in figures) {
           drawn[kind] = figure;

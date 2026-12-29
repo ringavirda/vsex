@@ -2128,7 +2128,11 @@ public class BlockLawGuards(ITestOutputHelper output) {
           + "a variant or a part broke less than once"
       );
     }
-    IEnumerable<string> judged = result.Findings;
+    // A slice may hold a mirrored part and not its twin, so only a whole law asks that the twin has the finding too.
+    IEnumerable<string> judged =
+      slice < 0
+        ? MirrorTwins.Shared(result.Findings)
+        : result.Findings.Select(MirrorTwins.Of);
     if (law == "break" && !full) {
       // A reduced sample breaks later variants at their last stage, so a self-drop is named at a stage
       // the list does not carry; the list is read without stage numbers.
@@ -2143,7 +2147,8 @@ public class BlockLawGuards(ITestOutputHelper output) {
     if (slice >= 0) {
       HashSet<string> codes =
       [
-        .. SliceCodes(BreakSlices.Value[slice].Select(unit => unit.Def)),
+        .. SliceCodes(BreakSlices.Value[slice].Select(unit => unit.Def))
+          .Select(MirrorTwins.Of),
       ];
       known = known.Where(entry => codes.Contains(entry.Key)).ToDictionary();
     }

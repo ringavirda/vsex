@@ -199,8 +199,11 @@ public static class BoxSheets {
         Func<int, string[]> constructed = s =>
           stages == null ? shown : Cumulative(stages, s);
         Func<int, string[]> drawn = s =>
-          (Overrides.TryGetValue(name, out var over) ? over(s) : null)
-          ?? constructed(s);
+          (
+            Overrides.TryGetValue(MirrorTwins.Of(name), out var over)
+              ? over(s)
+              : null
+          ) ?? constructed(s);
         rows.Add(
           new(
             name + (variant == null ? "" : "-" + VariantName(variant)),
@@ -443,7 +446,7 @@ public static class BoxSheets {
           "megablock-boxes.json"
         )
       )
-    )["rows"]!.Single(r => (string)r["machine"]! == machine);
+    )["rows"]!.Single(r => (string)r["machine"]! == MirrorTwins.Of(machine));
 
   /// <summary>The text of the sheet of <paramref name="row"/>: one stage, one cell, one pattern list a line.</summary>
   public static string Text(Row row) {

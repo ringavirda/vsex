@@ -154,7 +154,7 @@ public class StageDrawingGuards {
       }
     }
     string[] known = [.. Undrawn.Keys, .. Unstaged.Keys];
-    string[] found = [.. findings.Distinct()];
+    string[] found = [.. MirrorTwins.Shared(findings).Distinct()];
 
     Assert.True(judged >= 40, $"the law judged {judged} constructions");
     Assert.True(

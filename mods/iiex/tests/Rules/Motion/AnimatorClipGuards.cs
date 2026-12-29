@@ -47,6 +47,11 @@ public class AnimatorClipGuards(ITestOutputHelper output) {
     output.WriteLine($"{shapes} shapes, {clips} clips");
 
     Premise.NotEmpty(LoopingAnimations.ShapeFiles(Trees[0]), "shipped shapes");
-    FindingLists.Assert(findings, Allowed, KnownFindings, AnimatorClips.Key);
+    FindingLists.Assert(
+      MirrorTwins.Shared(findings),
+      Allowed,
+      KnownFindings,
+      AnimatorClips.Key
+    );
   }
 }
