@@ -1,7 +1,7 @@
 {
   "setup": "bagge-blower-reload",
   "live": "reload",
-  "description": "A Bagge Blower paid to its fifth stage by hand and two finished ones, one blowing into an open cast main of five pipes and one holding a capped one at its highest pressure, are saved, their chunk columns unload and load back. The half built one keeps its stage and its brick, takes exactly the sixth bill; the finished ones turn, blow and hold their mains as before. Stand-ins: the finished blowers are completed by the setup, their shafts are turned by sources of the harness and the stacks are granted.",
+  "description": "A Bagge Blower paid to its fifth stage by hand and two finished ones, one blowing into an open cast main of five pipes and one holding a capped one at its highest pressure, are saved, their chunk columns unload and load back. The half built one keeps its stage and its brick, takes exactly the sixth bill and, broken with a wrench, drops itself and every part paid; the finished ones turn, blow and hold their mains as before. Stand-ins: the finished blowers are completed by the setup, their shafts are turned by sources of the harness and the stacks are granted.",
   "mods": [
     "iiex",
     "bbm"
@@ -1296,6 +1296,84 @@
       "expect": {
         "slot": 2,
         "code": null
+      }
+    },
+    {
+      "break": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "bbm:blower-fire-n",
+            "count": 1
+          },
+          {
+            "code": "game:burnedbrick-fire",
+            "count": 5
+          },
+          {
+            "code": "game:mortar",
+            "count": 1
+          },
+          {
+            "code": "bbm:cast-blower-soleplate",
+            "count": 2
+          },
+          {
+            "code": "bbm:cast-blower-crosssole",
+            "count": 4
+          },
+          {
+            "code": "iiex:bolt",
+            "count": 21
+          },
+          {
+            "code": "iiex:bearing-plain",
+            "count": 6
+          },
+          {
+            "code": "iiex:mpenergy-shaft-main-ns",
+            "count": 3
+          },
+          {
+            "code": "iiex:shaftkey",
+            "count": 5
+          },
+          {
+            "code": "bbm:blower-throw",
+            "count": 3
+          },
+          {
+            "code": "bbm:cast-blower-framehalf",
+            "count": 8
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "expect": {
+        "drops": "declared"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "block": "game:air"
       }
     }
   ],
