@@ -33,7 +33,7 @@
       <HintPath>$(GamePath)/Lib/cairo-sharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <!-- ReleasedModsUse reads a released mod's references from its binary. -->
+    <!-- ReleasedModsUse reads a released mod's references from its binary; CompiledAgainst writes a mod with the references it is given. -->
     <Reference Include="Mono.Cecil">
       <HintPath>$(GamePath)/Lib/Mono.Cecil.dll</HintPath>
       <Private>false</Private>
