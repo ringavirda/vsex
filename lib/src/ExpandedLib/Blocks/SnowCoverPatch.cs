@@ -6,14 +6,13 @@ using Vintagestory.API.Config;
 
 namespace ExpandedLib.Blocks;
 
-/// <summary>Resolves the snow cover variants of a block with a <c>cover</c> group
-/// (<c>notSnowCovered</c>, <c>snowCovered1</c> to <c>snowCovered3</c>, <c>snowLevel</c>) from its
-/// whole code, where vanilla's <see cref="Block.OnLoaded"/> builds them from the first
-/// dash-segment. Applies to exlib's blocks and those of a mod that lists exlib among its
-/// dependencies; every other block keeps what vanilla found. A block with a block entity in any of
-/// its covers is left out: vanilla melts snow with <c>SetBlock</c>, which removes the entity and
-/// what it holds. A block class that overrides <c>OnLoaded</c> without calling the base escapes
-/// it.</summary>
+/// <summary>Resolves the snow cover variants of a block with a <c>cover</c> group from its whole
+/// code, where vanilla's <see cref="Block.OnLoaded"/> builds them from the first dash-segment.
+/// </summary>
+/// <remarks>Applies to exlib's blocks and those of a mod that lists exlib among its dependencies.
+/// A block with a block entity in any of its covers is left out: vanilla melts snow with
+/// <c>SetBlock</c>, which removes the entity and what it holds. A block class that overrides
+/// <c>OnLoaded</c> without calling the base escapes it.</remarks>
 [HarmonyPatch]
 internal static class SnowCoverPatch {
   private const string ExlibDomain = "exlib";
