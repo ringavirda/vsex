@@ -82,7 +82,8 @@ public class ThermometerTests {
   [Fact]
   // Fails when the lowest or its hour is not saved.
   public void A_reload_keeps_the_lowest_and_its_hour() {
-    using TestWorld world = Hung(-2);
+    using TestWorld world = Hung(4);
+    AnHourOf(world, -2);
     Weather(world, 10);
     world.AdvanceHours(3);
     world.Reload(Pos);

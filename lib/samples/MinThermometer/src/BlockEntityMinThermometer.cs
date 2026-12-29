@@ -8,8 +8,7 @@ using Vintagestory.GameContent;
 
 namespace MinThermometer;
 
-/// <summary>A wall thermometer that keeps the lowest temperature read at its cell since it was last
-/// set; a right-click sets it to the temperature now.</summary>
+/// <summary>A wall thermometer that keeps the lowest temperature since it was last set.</summary>
 [BlockEntityRegister]
 public class BlockEntityMinThermometer : ExBlockEntity, IInteractable {
   [Persist]
