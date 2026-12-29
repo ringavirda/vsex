@@ -37,13 +37,29 @@ public class HearthTopAttachTests {
     ["cupolatop"] = BlockCupolaTop.Definitions("iiex").Single(),
     ["coldblasttop"] = BlockColdBlastTop.Definitions("iiex").Single(),
     ["puddlingroof"] = BlockPuddlingRoof.Definitions("iiex").Single(),
+    ["puddlingfireboxmirror"] = Mirrored("puddlingfirebox"),
+    ["puddlinghearthmirror"] = Mirrored("puddlinghearth"),
+    ["puddlingroofmirror"] = Mirrored("puddlingroof"),
   };
+
+  private const string Mirror = "mirror";
+
+  private static ExBlockDef Mirrored(string drawn) =>
+    PuddlingMirrorDefinitions
+      .Definitions("iiex")
+      .Single(d =>
+        DefinitionCodes
+          .Expand(d)
+          .Any(v => v.Code == $"iiex:furnace-{drawn}{Mirror}-n")
+      );
 
   private static readonly string[] HearthParts =
   [
     "heatinghearth",
     "puddlingfirebox",
     "puddlinghearth",
+    "puddlingfireboxmirror",
+    "puddlinghearthmirror",
     "cupolahearth",
   ];
 
@@ -63,6 +79,11 @@ public class HearthTopAttachTests {
     return part switch {
       "puddlinghearth" => new(puddling, puddling, (0, 0, 0)),
       "puddlingfirebox" => new(Parts[part], puddling, (-2, 0, 0)),
+      "puddlingfireboxmirror" => new(
+        Parts[part],
+        Parts["puddlinghearthmirror"],
+        (2, 0, 0)
+      ),
       "heatinghearth" => new(
         Parts[part],
         BlockHeatingFurnaceCore.Definitions("iiex").Single(),
@@ -84,7 +105,7 @@ public class HearthTopAttachTests {
       .Where(p =>
         p.Name == ExCodes.Filler
         || WildcardUtil.Match(
-          new AssetLocation("iiex:furnace-puddlingroof-*"),
+          new AssetLocation("iiex:furnace-puddlingroof*"),
           new AssetLocation(p.Name)
         )
         || WildcardUtil.Match(
@@ -194,6 +215,9 @@ public class HearthTopAttachTests {
   [InlineData("puddlinghearth", new[] { "(0,1,-1)", "(1,1,-1)" })]
   [InlineData("puddlingfirebox", new[] { "(0,1,-1)", "(1,1,-1)" })]
   [InlineData("puddlingroof", new string[0])]
+  [InlineData("puddlinghearthmirror", new[] { "(0,1,-1)", "(-1,1,-1)" })]
+  [InlineData("puddlingfireboxmirror", new[] { "(0,1,-1)", "(-1,1,-1)" })]
+  [InlineData("puddlingroofmirror", new string[0])]
   [InlineData("cupolahearth", new string[0])]
   [InlineData("cupolatop", new string[0])]
   [InlineData(
@@ -244,28 +268,34 @@ public class HearthTopAttachTests {
       typeof(BlockBehaviorBlockEntityInteract)
     );
     foreach (
-      ExBlockDef def in new[]
-      {
-        ExDefinitions
-          .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
-          .Single(),
-        part,
-      }
+      ExBlockDef def in (ExBlockDef[])
+        [
+          ExDefinitions
+            .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
+            .Single(),
+          .. PlacedPart.Hands(part),
+        ]
     )
       foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
         world.DefineBlock(def, variant);
     return world;
   }
 
-  // The part placed at Origin, and a player south of it holding a brick.
+  // The part placed at Origin, a mirrored one from the drawn stack turned to it, and a player south of it holding a
+  // brick.
   private static (TestWorld World, Block Block, IPlayer Player) Placed(
-    ExBlockDef def,
     string part
   ) {
-    TestWorld world = Stand(def);
+    string drawn = part.EndsWith(Mirror) ? part[..^Mirror.Length] : part;
+    TestWorld world = Stand(Parts[drawn]);
     var block = (Block)
       world.World.GetBlock(new AssetLocation($"iiex:furnace-{part}-n"));
+    var held = (Block)
+      world.World.GetBlock(new AssetLocation($"iiex:furnace-{drawn}-n"));
     var player = world.Player();
+    player.Hold(new ItemStack(held));
+    if (held != block)
+      MegablockStands.Choose(world.World, player.Player, held, block);
     player.Entity.LocalEyePos.Returns(new Vec3d());
     // The cold blast hearth lands facing north for a player east of it.
     bool east = part == "coldblasthearth";
@@ -276,10 +306,10 @@ public class HearthTopAttachTests {
     );
     string failure = "";
     Assert.True(
-      block.TryPlaceBlock(
+      held.TryPlaceBlock(
         world.World,
         player.Player,
-        new ItemStack(block),
+        new ItemStack(held),
         new BlockSelection {
           Position = Origin.Copy(),
           Face = BlockFacing.UP,
@@ -289,6 +319,7 @@ public class HearthTopAttachTests {
       ),
       failure
     );
+    Assert.Equal(block.Variant["type"], world.GetBlock(Origin).Variant["type"]);
     player.Entity.Pos.SetPos(Origin.X + 0.5, Origin.Y + 0.5, Origin.Z + 4.5);
     player.Hold(
       new ItemStack(TestBlocks.Configure(new Block(), "game:brick", 903))
@@ -363,7 +394,7 @@ public class HearthTopAttachTests {
   [MemberData(nameof(PartNames))]
   public void A_plain_click_with_a_block_places_on_every_top_cell(string part) {
     ExBlockDef def = Parts[part];
-    var (world, _, player) = Placed(def, part);
+    var (world, _, player) = Placed(part);
     JArray offsets = Offsets(def);
     IReadOnlyList<string> refusing = CellsRefusing(offsets, 'u');
     int tops = 0;
@@ -389,7 +420,7 @@ public class HearthTopAttachTests {
     (int X, int Y, int Z) at,
     string face
   ) {
-    var (world, _, player) = Placed(Parts[part], part);
+    var (world, _, player) = Placed(part);
     BlockPos pos = Origin.AddCopy(at.X, at.Y, at.Z);
     return Swallows(
       world,
@@ -407,6 +438,10 @@ public class HearthTopAttachTests {
   [InlineData("puddlinghearth", 1, 0, -1, "east")]
   [InlineData("puddlingroof", 3, 0, 0, "north")]
   [InlineData("puddlingroof", 3, 0, 0, "south")]
+  [InlineData("puddlinghearthmirror", -1, 1, 0, "west")]
+  [InlineData("puddlinghearthmirror", -1, 0, -1, "west")]
+  [InlineData("puddlingroofmirror", -3, 0, 0, "north")]
+  [InlineData("puddlingroofmirror", -3, 0, 0, "south")]
   [InlineData("coldblasthearth", 0, 1, -2, "north")]
   [InlineData("coldblasthearth", 0, 1, 2, "south")]
   [InlineData("coldblasthearth", 2, 0, -2, "north")]
@@ -425,6 +460,9 @@ public class HearthTopAttachTests {
   [InlineData("puddlingroof", 3, 0, 0, "east")]
   [InlineData("puddlinghearth", 0, 2, -2, "south")]
   [InlineData("puddlingfirebox", 1, 1, -1, "up")]
+  [InlineData("puddlingroofmirror", -3, 0, 0, "west")]
+  [InlineData("puddlinghearthmirror", 0, 2, -2, "south")]
+  [InlineData("puddlingfireboxmirror", -1, 1, -1, "up")]
   [InlineData("coldblasthearth", 0, 1, -2, "east")]
   [InlineData("coldblasthearth", -2, 1, 0, "west")]
   [InlineData("coldblasthearth", 2, 1, 0, "east")]
@@ -455,6 +493,11 @@ public class HearthTopAttachTests {
   // Under the roof part's own cell. Fails when the z = -1 row of layer 1 in BlockPuddlingFirebox's footprint
   // reads "# # +".
   [InlineData("puddlingfirebox", 1, 1, -1)]
+  // The same four cells of the mirrored hand.
+  [InlineData("puddlinghearthmirror", 0, 1, -1)]
+  [InlineData("puddlingfireboxmirror", 0, 1, -1)]
+  [InlineData("puddlinghearthmirror", -1, 1, -1)]
+  [InlineData("puddlingfireboxmirror", -1, 1, -1)]
   public void A_top_cell_under_an_open_layout_cell_refuses_a_block(
     string part,
     int x,
@@ -463,7 +506,7 @@ public class HearthTopAttachTests {
   ) {
     Standing standing = StandingOf(part);
     Assert.Contains((x, y + 1, z), OpenCells(standing));
-    var (world, _, player) = Placed(standing.Part, part);
+    var (world, _, player) = Placed(part);
     BlockPos pos = Origin.AddCopy(x, y, z);
 
     Assert.True(Swallows(world, world.Accessor.GetBlock(pos), player, pos));
@@ -474,7 +517,7 @@ public class HearthTopAttachTests {
   public void A_built_cupola_hearth_refuses_a_block_into_its_crucible() {
     Standing standing = StandingOf("cupolahearth");
     Assert.Contains((0, 1, 0), OpenCells(standing));
-    var (world, block, player) = Placed(standing.Part, "cupolahearth");
+    var (world, block, player) = Placed("cupolahearth");
     var hearth = (BlockEntityCupolaFurnace)
       world.Accessor.GetBlockEntity(Origin);
     CupolaScenes.Stage(

@@ -212,6 +212,19 @@ public class AlphaTreeTests {
 
   internal static IWorldAccessor World => Loaded.Value.World;
 
+  // The loaded world with no network, as a server that starts on a save has it: a second save of one cell would else
+  // read as its chunk loading again, where the standing run keeps what it holds.
+  private static TestWorld Started() {
+    TestWorld world = Loaded.Value;
+    foreach (
+      BlockPos node in world
+        .Networks.AllNetworks.SelectMany(n => n.Nodes)
+        .ToList()
+    )
+      world.RemoveNode(node);
+    return world;
+  }
+
   /// <summary>Every saved tree, one theory case per name.</summary>
   public static IEnumerable<object[]> Cases() =>
     Premise
@@ -345,7 +358,7 @@ public class AlphaTreeTests {
     AlphaTrees.Saved save,
     TreeAttribute tree
   ) {
-    TestWorld world = Loaded.Value;
+    TestWorld world = Started();
     var pos = new BlockPos(
       tree.GetInt("posx"),
       tree.GetInt("posy"),
@@ -388,6 +401,29 @@ public class AlphaTreeTests {
     Assert.True(lost.Count == 0, string.Join("\n", lost));
   }
 
+  // Fails when a save meets what the one before it left in its cell (mutant: Started that removes no node).
+  [Theory]
+  [InlineData("iiex.BlockEntityPipeSegment", 1, 6)]
+  [InlineData("iiex.BlockEntityPipeSegment", 6, 1)]
+  [InlineData("iiex.BlockEntityTwinTubMPBlower", 0, 1)]
+  [InlineData("iiex.BlockEntityTwinTubMPBlower", 1, 0)]
+  public void A_save_is_written_again_after_another_of_its_cell(
+    string classKey,
+    int before,
+    int then
+  ) {
+    TreeAttribute TreeOf(int index) =>
+      AlphaTrees.Build(
+        AlphaTrees.All.Single(s => s.Name == $"{classKey} {index}").Tree,
+        Loaded.Value.World
+      );
+    foreach (string own in new[] { "posx", "posy", "posz" })
+      Assert.Equal(TreeOf(before).GetInt(own), TreeOf(then).GetInt(own));
+
+    Every_saved_value_is_written_again($"{classKey} {before}");
+    Every_saved_value_is_written_again($"{classKey} {then}");
+  }
+
   // Whether a saved value could be had without reading it: a fresh entity writes it too, or it is
   // the value an unread field holds.
   private static bool Unread(string value, string? fresh) =>
@@ -400,7 +436,7 @@ public class AlphaTreeTests {
     AlphaTrees.Saved save,
     TreeAttribute tree
   ) {
-    TestWorld world = Loaded.Value;
+    TestWorld world = Started();
     var pos = new BlockPos(
       tree.GetInt("posx"),
       tree.GetInt("posy"),
