@@ -34,7 +34,10 @@ public class SmokeTests : LoadedTest {
     scene.Seconds(3);
     Assert.Equal(before, Wisps());
 
+    World.Accessor.SetBlock(0, Scene.Above(2));
     World.Accessor.SetBlock(0, Scene.Above(1));
+    scene.Seconds(1);
+    before = Wisps();
     scene.Seconds(3);
     Assert.True(Wisps() > before);
   }
