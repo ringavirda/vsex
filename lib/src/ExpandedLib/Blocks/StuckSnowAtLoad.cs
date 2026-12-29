@@ -8,7 +8,7 @@ namespace ExpandedLib.Blocks;
 
 /// <summary>Bares the snowed blocks that hold a block entity and that nothing melts
 /// (<see cref="SnowCoverPatch.BareOfStuckSnow"/>) as their chunk column loads on the server, such as
-/// the game's shingled roof beams snowed in by an older exlib. The block is exchanged, so its entity
+/// the game's roof beams snowed in by an older exlib. The block is exchanged, so its entity
 /// and what it holds stay.</summary>
 internal sealed class StuckSnowAtLoad : ChunkColumnSweeperModSystem {
   private const int RunIntervalMs = 200;
