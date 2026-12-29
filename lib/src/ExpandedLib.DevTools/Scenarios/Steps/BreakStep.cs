@@ -22,9 +22,10 @@ internal sealed record BreakRecord(
 /// <c>with</c> (<c>by: "player"</c>, the default) or as the world with no breaker
 /// (<c>by: "world"</c>), sneaking when <c>sneak</c> is true.</summary>
 /// <remarks>The block's declared drops are read just before, and the item entities the
-/// break spawned, within the plot and 2 blocks around it, are collected one tick after it for
-/// <c>expect drops</c>. With <c>take: true</c> the collected stacks go to the scenario player's
-/// inventory as well as out of the world.</remarks>
+/// break spawned are collected one tick after it for <c>expect drops</c>: those in the smallest box
+/// that holds the plot and the broken block (the principal of a struck filler), and 2 blocks around
+/// it. With <c>take: true</c> the collected stacks go to the scenario player's inventory as well as
+/// out of the world.</remarks>
 internal sealed class BreakStep : ScenarioStep {
   private const int Margin = 2;
 
@@ -72,13 +73,7 @@ internal sealed class BreakStep : ScenarioStep {
     BlockPos at,
     IPlayer? breaker
   ) {
-    BlockPos cell = at;
-    if (
-      world.BlockAccessor.GetBlockEntity(at)
-        is BlockEntityStructureFiller { Principal: { } principal }
-      && world.BlockAccessor.GetBlock(principal).Id != 0
-    )
-      cell = principal;
+    BlockPos cell = Principal(world, at);
     Block block = world.BlockAccessor.GetBlock(cell);
     List<ItemStack> declared = [.. block.GetDrops(world, cell, breaker) ?? []];
     BlockEntity? entity = world.BlockAccessor.GetBlockEntity(cell);
@@ -95,6 +90,15 @@ internal sealed class BreakStep : ScenarioStep {
     }
     return declared;
   }
+
+  // The cell of the block a break at the given cell takes down: a filler's principal while that stands, else the
+  // cell itself.
+  private static BlockPos Principal(IWorldAccessor world, BlockPos at) =>
+    world.BlockAccessor.GetBlockEntity(at)
+      is BlockEntityStructureFiller { Principal: { } principal }
+    && world.BlockAccessor.GetBlock(principal).Id != 0
+      ? principal
+      : at;
 
   /// <summary>Hands <paramref name="stacks"/> to a player's inventory.</summary>
   /// <param name="inventory">The inventory manager that receives the stacks.</param>
@@ -209,8 +213,16 @@ internal sealed class BreakStep : ScenarioStep {
     return wrong.Count == 0 ? null : string.Join("; ", wrong);
   }
 
-  private static List<EntityItem> ItemsAround(ScenarioContext ctx, BlockPos at) {
-    (BlockPos min, BlockPos max) = ctx.PlotBounds ?? (at, at);
+  private static List<EntityItem> ItemsAround(
+    ScenarioContext ctx,
+    BlockPos block
+  ) {
+    (BlockPos min, BlockPos max) = ctx.PlotBounds ?? (block, block);
+    (min, max) = (min.Copy(), max.Copy());
+    for (int axis = 0; axis < 3; axis++) {
+      min[axis] = Math.Min(min[axis], block[axis]);
+      max[axis] = Math.Max(max[axis], block[axis]);
+    }
     return
     [
       .. ctx
@@ -264,11 +276,15 @@ internal sealed class BreakStep : ScenarioStep {
     )
       throw new StepFailure($"the player may not break {local}.");
     string block = ctx.Setup.BlockAt(local).Code.ToString();
-    HashSet<long> before = [.. ItemsAround(ctx, at).Select(e => e.EntityId)];
+    BlockPos source = Principal(ctx.World, at).Copy();
+    HashSet<long> before =
+    [
+      .. ItemsAround(ctx, source).Select(e => e.EntityId),
+    ];
     List<ItemStack> declared = [];
     List<ItemStack> dropped = [];
     void Collect() {
-      foreach (EntityItem each in ItemsAround(ctx, at))
+      foreach (EntityItem each in ItemsAround(ctx, source))
         if (!before.Contains(each.EntityId)) {
           before.Add(each.EntityId);
           dropped.Add(each.Itemstack.Clone());

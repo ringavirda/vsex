@@ -13,6 +13,10 @@ see the git history.
 - The test harness reads a mod's goldens from `tests/Data/goldens` when that folder exists, else from `tests/goldens`.
 - **Pressures under 1 atm** (ExpandedLib): in metric, `ExMeasure.Pressure` prints a pressure under 1 atm in kPa with one decimal, as `5.2 kPa`, and `PressureRange` prints both figures so when the limit is under 1 atm. From 1 atm on they print atm, and imperial prints psi, as before.
 
+### Fixed
+
+- **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".
+
 ## [0.9.0] - 2026-12-29
 
 ### Fixed
