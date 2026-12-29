@@ -248,6 +248,60 @@ public class BlockLawSpotTests {
   [InlineData("help", "structural/railing")]
   [InlineData("help", "boiler/cornish")]
   [InlineData("help", "engine/watt")]
+  [InlineData("break", "furnace/puddlingfireboxmirror")]
+  [InlineData("control", "furnace/puddlinghearthmirror")]
+  [InlineData(
+    "draw",
+    "furnace/puddlinghearthmirror",
+    "furnace/puddlingfireboxmirror",
+    "furnace/puddlingroofmirror",
+    "furnace/puddlingpull",
+    "furnace/puddlingtop",
+    "furnace/casing",
+    "furnace/bandedbrick",
+    "furnace/bandedbrickplain",
+    "furnace/hoopedbrick",
+    "flue/straight"
+  )]
+  [InlineData(
+    "multiblock",
+    "furnace/puddlinghearthmirror",
+    "furnace/puddlingfireboxmirror",
+    "furnace/puddlingroofmirror",
+    "furnace/puddlingpull",
+    "furnace/puddlingtop",
+    "furnace/casing",
+    "furnace/bandedbrick",
+    "furnace/bandedbrickplain",
+    "furnace/hoopedbrick",
+    "flue/straight"
+  )]
+  [InlineData(
+    "formed interaction",
+    "furnace/puddlinghearthmirror",
+    "furnace/puddlingfireboxmirror",
+    "furnace/puddlingroofmirror",
+    "furnace/puddlingpull",
+    "furnace/puddlingtop",
+    "furnace/casing",
+    "furnace/bandedbrick",
+    "furnace/bandedbrickplain",
+    "furnace/hoopedbrick",
+    "flue/straight"
+  )]
+  [InlineData(
+    "formed container",
+    "furnace/puddlinghearthmirror",
+    "furnace/puddlingfireboxmirror",
+    "furnace/puddlingroofmirror",
+    "furnace/puddlingpull",
+    "furnace/puddlingtop",
+    "furnace/casing",
+    "furnace/bandedbrick",
+    "furnace/bandedbrickplain",
+    "furnace/hoopedbrick",
+    "flue/straight"
+  )]
   [InlineData("control", "furnace/twintubblowermirror")]
   [InlineData("break", "furnace/twintubblowermirror")]
   [InlineData("box purpose", "furnace/twintubblowermirror")]
