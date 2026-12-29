@@ -52,7 +52,6 @@ public class SourceLawGuards(ITestOutputHelper output) {
       Megastructure,
     ["BlockEntityFlywheel.cs: BlockEntityFlywheel"] = Megastructure,
     ["BlockEntityBreastWheel.cs: BlockEntityBreastWheel"] = Megastructure,
-    ["BlockEntityFlowProbe.cs: BlockEntityFlowProbe"] = PlainBlock,
     ["BlockEntityCastMold.cs: BlockEntityCastMold"] = PlainBlock,
     ["BlockEntityManualFluidPump.cs: BlockEntityManualFluidPump"] = PlainBlock,
     ["BlockEntityShankLadle.cs: BlockEntityShankLadle"] = PlainBlock,

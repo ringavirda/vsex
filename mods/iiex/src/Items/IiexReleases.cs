@@ -187,7 +187,6 @@ public class IiexReleases : IExBlockDefDecorator, IExItemDefDecorator {
     "pipe-cast-pressurevalve-sn-e",
     "pipe-fluidintake-*",
     "injector-*",
-    "flowprobe",
     "steamcondenser-*",
     "steelcrucible-*",
     "storage-rack-*",

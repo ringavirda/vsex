@@ -59,7 +59,6 @@ public class BlockInfoCostGuards(
   internal static readonly string[] NotCompletable =
   [
     "casting-floorflask-floor-",
-    "flowprobe",
     "molten-ladlesupport-",
   ];
 

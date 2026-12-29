@@ -164,7 +164,6 @@ public class IiexBlockDefaults : IExBlockDefDecorator {
     ("pipe/injector", "Metal", "iiex:block/metal/castiron"),
     ("pipe/pressurevalve", "Metal", "iiex:block/metal/castiron"),
     ("pipe/valve", "Metal", "iiex:block/metal/castiron"),
-    ("probe/flowprobe", "Wood", "all"),
     ("slag/block", "Stone", "all"),
     ("slag/bricks", "Stone", "all"),
     ("slag/brickslab", "Stone", "iiex:block/slag/slag"),

@@ -297,7 +297,6 @@ internal static class IiexChecks {
         "iiex:enginehorizontal-n",
         "iiex:enginejetcondenser-n",
         "iiex:enginewatt-n",
-        "iiex:flowprobe",
         "iiex:forming-bendingmachine-n",
         "iiex:forming-horizontalboring-n",
         "iiex:forming-planer-n",

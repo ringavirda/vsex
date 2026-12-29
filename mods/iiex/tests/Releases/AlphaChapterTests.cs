@@ -48,7 +48,6 @@ public class AlphaChapterTests {
         "pipe-cast-pressurevalve-sn-e",
         "pipe-fluidintake-*",
         "injector-*",
-        "flowprobe",
         "steamcondenser-*",
         "safetyvalve",
         "largegear-*",

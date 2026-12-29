@@ -4497,14 +4497,6 @@ public static class IiexBlocks
       $"iiex:pipe-{tier}-valve-{orientation}-{turn}";
   }
 
-  /// <summary><c>iiex:flowprobe</c> - probe/flowprobe. Variant groups: no variants.</summary>
-  [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-  public static class ProbeFlowprobe
-  {
-    /// <summary>The bare code, no variants: <c>iiex:flowprobe</c>.</summary>
-    public const string Code = "iiex:flowprobe";
-  }
-
   /// <summary><c>iiex:slag-bricks</c> - slag/bricks. Variant groups: no variants.</summary>
   [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
   public static class SlagBricks

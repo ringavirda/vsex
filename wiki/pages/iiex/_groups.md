@@ -74,7 +74,6 @@ hidden:
   - "iiex:steelcrucible-*"
   - "iiex:casting-mold-*"
   - "iiex:storage-rack-*"
-  - "iiex:flowprobe"
   - "iiex:mpenergy-breastwheel-large-*"
   - "iiex:mpenergy-flywheel-large-*"
   - "iiex:*-cruciblesteel"
