@@ -1,0 +1,21 @@
+name: versions
+description: The game version, the game series and the .NET SDK of versions.json, as step outputs.
+
+outputs:
+  game:
+    description: The game version to provision, a full patch.
+    value: ${{ steps.read.outputs.game }}
+  series:
+    description: The newest game series, major.minor; also the name of its install folder under .game.
+    value: ${{ steps.read.outputs.series }}
+  dotnet:
+    description: The dotnet-version setup-dotnet takes for the game's target framework.
+    value: ${{ steps.read.outputs.dotnet }}
+
+runs:
+  using: composite
+  steps:
+    - id: read
+      shell: bash
+      run: |
+        jq -er '"game=\(.game.version)", "series=\(.game.series[0])", "dotnet=\(.game.dotnet | ltrimstr("net")).x"' versions.json >> "$GITHUB_OUTPUT"

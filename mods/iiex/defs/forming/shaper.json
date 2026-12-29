@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "kind": "block",
+  "code": "forming",
+  "class": "iiex.BlockShaper",
+  "material": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "attributes": {
+    "itemViews": { "held": "hidden" },
+    "placed": { "front": "west", "worked": true },
+    "handbook": {
+      "page": "iiex-machinetools",
+      "groupBy": [
+        "forming-shaper-*"
+      ]
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft"
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "drops": [],
+  "variants": {
+    "type": [
+      "shaper"
+    ],
+    "side": [
+      "n",
+      "e",
+      "s",
+      "w"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "shaper",
+        "mirror": "shapermirror",
+        "face": "east"
+      }
+    },
+    "BlockEntityInteract",
+    "ExOrientable"
+  ],
+  "shape": {
+    "base": "iiex:forming/shaper",
+    "spun": "sides",
+    "selectiveElements": [
+      "Base/Bed/*",
+      "Base/Ways/*",
+      "Base/Standard/Cube76/*",
+      "Base/Standard/FootN/*",
+      "Base/Standard/FootW/*",
+      "Base/Standard/FootE/*",
+      "Base/Standard/FootSW/*",
+      "Base/Standard/FootSE/*",
+      "Base/Standard/Cube4/Cube4Plate/*",
+      "Base/Standard/Cube4/Cube133/*",
+      "Base/Standard/Cube4/Cube132/*",
+      "Base/Standard/Cube4/Cube131/*",
+      "Base/Standard/Cube4/Cube130/*",
+      "Base/Standard/Cube4/Cube129/*",
+      "Base/Standard/Cube4/Cube128/*",
+      "Base/Standard/Cube4/Cube127/*",
+      "Base/Standard/Cube4/Cube5/*",
+      "Base/Standard/Cube4/Cube18/*",
+      "Base/Standard/Cube4/FulcrumBoss/*",
+      "Base/Standard/Cube4/RaiseBracket/*",
+      "Base/Standard/Cube4/WestCover/*",
+      "Base/Standard/Cube4/CoverStuds/*"
+    ]
+  },
+  "layout": "iiex:forming/shaper",
+  "entityClass": "iiex.BlockEntityShaper",
+  "stages": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "table",
+      "bill": [
+        {
+          "code": "iiex:shaper-saddle",
+          "name": "shapersaddle"
+        },
+        {
+          "code": "iiex:cast-shaper-table",
+          "name": "shapertable"
+        },
+        {
+          "code": "iiex:feedscrew",
+          "name": "shaperraisescrew"
+        },
+        {
+          "rod": 2
+        },
+        {
+          "bolt": {
+            "drawn": 8
+          }
+        }
+      ],
+      "tool": "game:hammer-*"
+    },
+    {
+      "name": "drive",
+      "bill": [
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "type": "block",
+          "name": "shaperdriveshaft"
+        },
+        {
+          "code": "iiex:pinion",
+          "name": "shaperpinion"
+        },
+        {
+          "code": "iiex:spurgear",
+          "name": "shaperspur"
+        },
+        {
+          "code": "iiex:assembly-shapercrank",
+          "name": "shapercrankset"
+        },
+        {
+          "code": "iiex:cast-shaper-rocker",
+          "name": "shaperrocker"
+        },
+        {
+          "rod": 3
+        },
+        {
+          "plate": 2
+        }
+      ],
+      "tool": "game:hammer-*"
+    },
+    {
+      "name": "ram",
+      "bill": [
+        {
+          "code": "iiex:shaper-ram",
+          "name": "shaperram"
+        },
+        {
+          "code": "iiex:shaper-toolhead",
+          "name": "shapertoolhead"
+        },
+        {
+          "code": "iiex:feedscrew",
+          "quantity": 2,
+          "name": "shaperfeedscrew"
+        },
+        {
+          "rod": 8
+        },
+        {
+          "plate": 3
+        }
+      ],
+      "tool": "game:hammer-*"
+    }
+  ],
+  "tab": "*-n",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": "iiex:block/metal/castiron"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

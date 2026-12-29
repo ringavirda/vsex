@@ -1,0 +1,1 @@
+8 sand plus 1 blue clay makes 8 Green Sand at the crafting grid, and the Small Flask rams it in once, permanently: nothing takes it back out again once the flask is loaded. See [[Molten metal and casting]] for what happens after the pattern goes in.

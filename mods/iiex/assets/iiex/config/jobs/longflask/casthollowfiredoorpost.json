@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/casthollowfiredoorpost",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 240 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-hollowfire-doorpost", "quantity": 2 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-casthollowfiredoorpost",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-casthollowfiredoorpost"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 0,
+    "exposure": 3.15
+  }
+}

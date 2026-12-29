@@ -1,0 +1,105 @@
+{
+  "code": "furnace",
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "chargepile"
+      ]
+    }
+  ],
+  "class": "iiex.BlockChargePile",
+  "entityClass": "iiex.BlockEntityChargePile",
+  "blockmaterial": "Soil",
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    }
+  ],
+  "shape": {
+    "base": "iiex:furnace/chargepile",
+    "selectiveElements": [
+      "Coke/*"
+    ]
+  },
+  "textures": {
+    "coke": {
+      "base": "game:block/coal/coke"
+    },
+    "charcoal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "burden": {
+      "base": "game:block/coal/orecoalmix"
+    },
+    "coal": {
+      "base": "game:block/coal/bituminous"
+    },
+    "scrap": {
+      "base": "game:block/metal/tarnished/iron"
+    },
+    "kilncharge": {
+      "base": "iiex:item/resource/kilncharge"
+    },
+    "roastedore": {
+      "base": "iiex:item/resource/roasted-ironstone"
+    },
+    "clinker": {
+      "base": "iiex:item/resource/oreclinker"
+    },
+    "flint": {
+      "base": "game:block/stone/flint"
+    },
+    "calcinedflint": {
+      "base": "game:item/resource/crushed/lime"
+    },
+    "mainmaterial": {
+      "base": "game:block/coal/coke"
+    }
+  },
+  "drops": [],
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "replaceable": 100,
+  "resistance": 1.2000000476837158,
+  "materialDensity": 600,
+  "collisionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0,
+    "z2": 1.0
+  },
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0,
+    "z2": 1.0
+  },
+  "sounds": {
+    "walk": "game:walk/gravel",
+    "place": "game:block/loosestone",
+    "byTool": {
+      "Shovel": {
+        "hit": "game:block/gravel",
+        "break": "game:block/gravel"
+      }
+    },
+    "break": "game:block/gravel",
+    "hit": "game:block/gravel"
+  },
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

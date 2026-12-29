@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castsoleplatehalf",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2880 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castsoleplate-half", "quantity": 6 }
+  ],
+  "needs": { "tool": "iiex:pattern-castsoleplatehalf", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castsoleplatehalf" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.7083
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Shank Ladle (Riveted)",
+    "ingredientPattern": "PRS,C__",
+    "width": 3,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-shankladle",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-shankladle-riveted-wet-n"
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "iiex:shankladle-bowl"
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 4
+      },
+      "C": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "name": "Shank Ladle (Cast)",
+    "ingredientPattern": "PRS,C__",
+    "width": 3,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-shankladle",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-shankladle-cast-wet-n"
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "iiex:cast-shankladle"
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 4
+      },
+      "C": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 3
+      }
+    }
+  }
+]

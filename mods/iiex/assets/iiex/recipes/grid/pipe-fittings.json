@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Riveted Pipe Passthrough (Straight)",
+    "ingredientPattern": "_____,__B__,_S___,__B__,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-fittings",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-passthrough-{brick}-ns"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "fire",
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "iiex:pipe-riveted-straight-*",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Riveted Pipe Passthrough (Bend)",
+    "ingredientPattern": "_____,__B__,_S___,__B__,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-fittings",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-passthroughbend-{brick}-nw"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "fire",
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "iiex:pipe-riveted-bend-*",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Riveted Pipe Valve",
+    "ingredientPattern": "__G__,__F__,_S___,_____,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-fittings",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-valve-sn-u"
+    },
+    "ingredients": {
+      "G": {
+        "type": "item",
+        "code": "iiex:cast-valve-gate",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "iiex:cast-valve-frame",
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "iiex:pipe-riveted-straight-*",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Cast Pipe Valve",
+    "ingredientPattern": "__W__,_UR__,_B___,_T___,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-fittings",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-cast-valve-sn-u"
+    },
+    "ingredients": {
+      "W": {
+        "type": "item",
+        "code": "iiex:handwheel",
+        "quantity": 1
+      },
+      "U": {
+        "type": "item",
+        "code": "iiex:bush-brass",
+        "quantity": 1
+      },
+      "R": {
+        "type": "item",
+        "code": "iiex:turnedrod-iron",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:castvalvebody-main-turned",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

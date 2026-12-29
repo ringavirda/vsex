@@ -1,0 +1,645 @@
+{
+  "setup": "cupola-hoops",
+  "description": "The cupola forms only in hooped brick. The hearth and the top are placed and completed, which raises the two laid courses between them hooped, and the cupola reads complete. One course is relaid in plain refractory brick and the cupola reads incomplete. Then the other is laid plain too, and it stays incomplete until each of the two courses is hooped by the hoop in hand, one hoop a course, when it reads complete.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "seconds": 40,
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          17,
+          0,
+          11
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cupola",
+        "code": "iiex:furnace-cupolahearth-n",
+        "at": [
+          8,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "fit4",
+        "code": "iiex:furnace-cupolatop-n",
+        "at": [
+          9,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "cupola"
+      }
+    },
+    {
+      "complete": {
+        "of": "fit4"
+      }
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "StructureComplete",
+        "equals": true
+      }
+    },
+    {
+      "break": {
+        "at": [
+          7,
+          4,
+          3
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          8,
+          4,
+          3
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          4,
+          3
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          7,
+          4,
+          4
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          4,
+          4
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          7,
+          4,
+          5
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          8,
+          4,
+          5
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          4,
+          5
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          7,
+          4,
+          3
+        ],
+        "to": [
+          7,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          8,
+          4,
+          3
+        ],
+        "to": [
+          8,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          9,
+          4,
+          3
+        ],
+        "to": [
+          9,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          7,
+          4,
+          4
+        ],
+        "to": [
+          7,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          9,
+          4,
+          4
+        ],
+        "to": [
+          9,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          7,
+          4,
+          5
+        ],
+        "to": [
+          7,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          8,
+          4,
+          5
+        ],
+        "to": [
+          8,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          9,
+          4,
+          5
+        ],
+        "to": [
+          9,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "StructureComplete",
+        "equals": false
+      }
+    },
+    {
+      "break": {
+        "at": [
+          7,
+          5,
+          3
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          8,
+          5,
+          3
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          5,
+          3
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          7,
+          5,
+          4
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          5,
+          4
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          7,
+          5,
+          5
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          8,
+          5,
+          5
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          5,
+          5
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          7,
+          5,
+          3
+        ],
+        "to": [
+          7,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          8,
+          5,
+          3
+        ],
+        "to": [
+          8,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          9,
+          5,
+          3
+        ],
+        "to": [
+          9,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          7,
+          5,
+          4
+        ],
+        "to": [
+          7,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          9,
+          5,
+          4
+        ],
+        "to": [
+          9,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          7,
+          5,
+          5
+        ],
+        "to": [
+          7,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          8,
+          5,
+          5
+        ],
+        "to": [
+          8,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          9,
+          5,
+          5
+        ],
+        "to": [
+          9,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "StructureComplete",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          7,
+          4,
+          3
+        ],
+        "with": {
+          "stack": "iiex:hoop"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          7,
+          4,
+          3
+        ],
+        "block": "iiex:hoopedbrick-corner-tier1-w"
+      }
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "StructureComplete",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          7,
+          5,
+          3
+        ],
+        "with": {
+          "stack": "iiex:hoop"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          7,
+          5,
+          3
+        ],
+        "block": "iiex:hoopedbrick-corner-tier1-w"
+      }
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "StructureComplete",
+        "equals": true
+      }
+    },
+    {
+      "wait": 10
+    }
+  ],
+  "record": {
+    "machines": {
+      "cupola": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "StructureComplete",
+                  "equals": true
+                },
+                "word": "formed"
+              },
+              "open"
+            ]
+          },
+          "formed": {
+            "when": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "StructureComplete",
+              "equals": true
+            },
+            "then": 1,
+            "else": 0,
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "grants": [
+      {
+        "code": "iiex:hoop",
+        "count": 2,
+        "until": "BANDHORN"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "game:wrench-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "game:hammer-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "hooped",
+      "says": "the cupola stands complete once every brick course is hooped",
+      "window": "steady",
+      "always": {
+        "series": "cupola.formed",
+        "equals": 1
+      }
+    }
+  ],
+  "load": [
+    "game:wrench-iron",
+    "game:hammer-iron"
+  ]
+}

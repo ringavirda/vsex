@@ -1,0 +1,561 @@
+/* A guide page: where it stands, what it needs, its steps and the faults. */
+
+.guide-bar {
+  position: relative;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.guide-bar .bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.92em;
+}
+
+.guide-bar .here {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--heading);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guide-bar .prev,
+.guide-bar .next {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.guide-bar .prev svg {
+  transform: scaleX(-1);
+}
+
+.guide-bar .prev svg,
+.guide-bar .next svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.guide-bar a.prev:hover,
+.guide-bar a.next:hover {
+  background: var(--surface-2);
+}
+
+.guide-bar .none {
+  visibility: hidden;
+}
+
+.guide-bar button {
+  flex: none;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.guide-bar button:hover,
+.guide-bar button[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.guide-bar .steps-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  left: 0;
+  max-height: 70vh;
+  padding: 0.75rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 35%);
+}
+
+@media (max-width: 799px) {
+  .breadcrumbs:has(~ .guide-bar) {
+    display: none;
+  }
+
+  .guide-bar {
+    margin: 0 0 0.5rem;
+  }
+
+  .guide-bar .bar {
+    gap: 0.25rem;
+    min-height: 0;
+    padding: 0 0.25rem;
+    font-size: 0.85em;
+  }
+
+  .guide-bar button {
+    padding: 0.2rem 0.4rem;
+  }
+
+  .guide-bar .here .title {
+    display: none;
+  }
+}
+
+.guide-grid .guide-stage {
+  margin-bottom: 0.9rem;
+}
+
+.guide-grid .guide-stage:last-child {
+  margin-bottom: 0;
+}
+
+.guide-grid h3 {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.guide-grid ol.tiles {
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-grid .tiles .tile {
+  width: 104px;
+  height: 100%;
+}
+
+.guide-grid .tiles .tile-pic {
+  height: 52px;
+}
+
+.guide-grid .tiles .tile-name {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+  padding: 0.25rem 0.4rem 0;
+  font-size: 0.78em;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.guide-grid .tiles li {
+  margin: 0;
+}
+
+.need {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 1rem 1.25rem;
+}
+
+.need h2 {
+  margin: 0 0 0.5rem;
+  font-size: 17px;
+}
+
+.need ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.need li {
+  padding: 0.2rem 0;
+}
+
+.need ul:has(.pic) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.need ul:has(.pic) > li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.need ul:has(.pic) .pic {
+  width: 44px;
+  height: 44px;
+}
+
+.need li b {
+  color: var(--accent-2);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  font-size: 0.88em;
+}
+
+.pair .pic {
+  height: 92px;
+  margin-bottom: 0.35rem;
+}
+
+.guide-steps .steps > li {
+  grid-template-columns: 2.2rem minmax(0, 1fr) 260px;
+  gap: 0.3rem 1.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.guide-steps .steps > li::before {
+  display: grid;
+  place-items: center;
+  grid-row: 1;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.guide-steps .steps > li > * {
+  grid-column: 2;
+}
+
+.guide-steps .steps > li > .pic,
+.guide-steps .steps > li > .game-grid,
+.guide-steps .steps > li > .side,
+.guide-steps .steps > li > p:has(> .pic:only-child) {
+  grid-column: 3;
+  grid-row: 1 / span 4;
+}
+
+.guide-steps .steps > li > .side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.guide-steps .steps b {
+  color: var(--heading);
+  font-size: 1.06em;
+}
+
+.guide-steps .steps p {
+  margin: 0.2rem 0 0;
+}
+
+.guide-steps .steps .pic {
+  height: 170px;
+}
+
+.guide-steps .steps .gesture {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  vertical-align: middle;
+}
+
+.keys .plus {
+  color: var(--muted);
+}
+
+.mouse svg {
+  display: block;
+  fill: var(--surface-2);
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.mouse svg .lit {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-areas:
+    "cells arrow out"
+    "legend legend legend";
+  align-items: center;
+  justify-content: start;
+  gap: 0.5rem 0.7rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.game-grid:has(.cells[style*="--cols:4"]),
+.game-grid:has(.cells[style*="--cols:5"]),
+.game-grid:has(.cells[style*="--cols:6"]),
+.game-grid:has(.slot-name) {
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "cells cells"
+    "arrow out"
+    "legend legend";
+}
+
+.game-grid .cells {
+  grid-area: cells;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 46px);
+  gap: 3px;
+}
+
+.game-grid .arrow {
+  grid-area: arrow;
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-left: 14px solid var(--muted);
+  border-right: 0;
+}
+
+.game-grid .out {
+  grid-area: out;
+  width: 56px;
+  height: 56px;
+}
+
+.game-grid .legend {
+  grid-area: legend;
+  color: var(--muted);
+  font-size: 0.8em;
+  line-height: 1.35;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.slot.empty {
+  opacity: 0.55;
+}
+
+.slot.tool {
+  border-color: var(--accent-2);
+}
+
+.slot .pic {
+  width: 100%;
+  height: 100%;
+  background: none;
+}
+
+.slot-name {
+  margin-bottom: 12px;
+  padding: 1px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.slot.any {
+  flex-direction: column;
+}
+
+.slot.any .pic {
+  flex: 1;
+  min-height: 32px;
+}
+
+/* A grid that names a thing in words gives every slot room for the name, and a named slot grows with it. */
+.game-grid:has(.slot-name) .cells {
+  grid-template-columns: repeat(var(--cols, 3), 72px);
+}
+
+.game-grid:has(.slot-name) .slot {
+  width: 72px;
+  height: 72px;
+}
+
+.game-grid .slot:has(.slot-name) {
+  height: auto;
+  min-height: 72px;
+}
+
+.slot .count {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  color: var(--heading);
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 0 2px var(--bg), 0 0 2px var(--bg);
+}
+
+.faults {
+  margin: 0;
+}
+
+.faults > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.4rem 1.25rem;
+  align-items: start;
+  margin-top: 0.7rem;
+}
+
+.faults dt.game-msg {
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid oklch(12% 0.005 250);
+  border-radius: 4px;
+  background: oklch(17% 0.006 250 / 92%);
+  box-shadow: inset 0 0 0 1px oklch(40% 0.01 250);
+  color: oklch(94% 0.01 80);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+}
+
+.faults dt .msg {
+  color: inherit;
+  font-weight: 400;
+}
+
+.faults dd {
+  margin: 0;
+  padding-top: 0.3rem;
+}
+
+.faults dd p {
+  margin: 0;
+}
+
+.aside ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.aside li {
+  padding: 0.2rem 0;
+}
+
+.turn {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.turn a {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  font-size: 0.94em;
+}
+
+.turn .next {
+  border-color: var(--accent);
+}
+
+.turn span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
+.turn b {
+  display: block;
+  font-size: 1.15em;
+  color: var(--heading);
+}
+
+kbd {
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 0 0.35em;
+  font: 0.88em var(--font-mono, monospace);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.item .pic {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (max-width: 700px) {
+  .need,
+  .turn {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .guide-steps .steps > li {
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+  }
+
+  .game-grid {
+    max-width: 100%;
+  }
+
+  .guide-steps .steps > li > .pic,
+  .guide-steps .steps > li > .game-grid,
+  .guide-steps .steps > li > .side,
+  .guide-steps .steps > li > p:has(> .pic:only-child) {
+    grid-column: 2;
+    grid-row: auto;
+    margin-top: 0.5rem;
+  }
+
+  .faults > div {
+    grid-template-columns: 1fr;
+  }
+}

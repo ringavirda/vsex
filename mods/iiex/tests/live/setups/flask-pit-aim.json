@@ -1,0 +1,364 @@
+{
+  "setup": "flask-pit-aim",
+  "description": "The floor flask, the pit flask and the pig bed as a player places them: a pit dug in granite, the flask's diagram in the main hand and a block of sand in the off hand, aimed at the pit's floor. A 2 by 2 pit one deep takes the floor flask at the floor diagram, a 2 by 2 pit three deep takes the pit flask at the same diagram, with its principal in the top course, and a 4 by 6 pit the bed at the bed diagram, each paying its first sand; a 3 by 2 pit fits neither diagram and places nothing. The two diagrams are made at a design table and the sand is given in place of the sand gathering.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      -1,
+      -1
+    ],
+    "legend": {
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "3": [
+        "................ggggg",
+        "................g..gg",
+        "................g..gg",
+        "................ggggg",
+        "................ggggg",
+        "................ggggg",
+        "................ggggg",
+        "................ggggg"
+      ],
+      "2": [
+        "................ggggg",
+        "................g..gg",
+        "................g..gg",
+        "................ggggg",
+        "................ggggg",
+        "................ggggg",
+        "................ggggg",
+        "................ggggg"
+      ],
+      "1": [
+        "ggggggggggggggggggggg",
+        "g..gg....gg...ggg..gg",
+        "g..gg....gg...ggg..gg",
+        "ggggg....gggggggggggg",
+        "ggggg....gggggggggggg",
+        "ggggg....gggggggggggg",
+        "ggggg....gggggggggggg",
+        "ggggggggggggggggggggg"
+      ],
+      "0": [
+        "ggggggggggggggggggggg",
+        "ggggggggggggggggggggg",
+        "ggggggggggggggggggggg",
+        "ggggggggggggggggggggg",
+        "ggggggggggggggggggggg",
+        "ggggggggggggggggggggg",
+        "ggggggggggggggggggggg",
+        "ggggggggggggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-molten-smallflask",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-molten-sandbed",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          6,
+          1,
+          14
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-smallflask"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 2
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          1,
+          1
+        ],
+        "block": "iiex:casting-floorflask-floor-*"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-sandbed"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 24
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          1,
+          5
+        ],
+        "block": "iiex:casting-sandbed-*"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          10,
+          0,
+          0
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-smallflask"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 2
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          10,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          11,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          12,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          10,
+          1,
+          1
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          11,
+          1,
+          1
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          12,
+          1,
+          1
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          10,
+          0,
+          0
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-sandbed"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 24
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          10,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          11,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          12,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          10,
+          1,
+          1
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          11,
+          1,
+          1
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          12,
+          1,
+          1
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          16,
+          0,
+          0
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-smallflask"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 4
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          16,
+          3,
+          1
+        ],
+        "block": "iiex:casting-floorflask-pit-*"
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:sand-granite": 50,
+      "game:charcoal": 2,
+      "game:paper-parchment": 2
+    },
+    "ends": {
+      "stacks": {
+        "game:sand-granite": 20,
+        "iiex:diagram-molten-smallflask": 1,
+        "iiex:diagram-molten-sandbed": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "blank": "castnewel",
+  "size": [
+    4.25,
+    21.5,
+    4.25
+  ],
+  "form": {
+    "shape": "structural/items/castnewel.json",
+    "sha": "1abcf3f9",
+    "groups": [
+      "NewelFoot",
+      "NewelPlinth",
+      "NewelShaftLower",
+      "NewelBand",
+      "NewelShaftUpper",
+      "NewelCollar",
+      "NewelCap",
+      "NewelCapStep",
+      "NewelCapTop"
+    ]
+  },
+  "stations": [
+    {
+      "station": "pit",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castnewels",
+  "lie": {
+    "x": {
+      "axis": "-z",
+      "offset": 24.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": -7.5
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto",
+  "draw": {
+    "waived": "the newel's ends are wider than its shaft; one-piece pattern by the game's liberty"
+  },
+  "drawn": {
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-castnewels.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-castnewels-right.json"
+    }
+  }
+}

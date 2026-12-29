@@ -1,0 +1,858 @@
+#!/usr/bin/env python3
+"""Closes lanes and moves them onto int, the branch `int` in the worktree ROOT/sessions/.worktrees/<repo>-int
+(`lane new int` makes it).
+lane close <worktree> [--light [--filter <expr>]]: format -Check, build -Tests, a `first` step, the heavy
+          `test -NoBuild -Affected -Base <int tip>` and the smoke, then the closing record CLOSING/<repo>-<branch>.json
+          (head, base, exit). The first step is `test -NoBuild -StopOnRed -Filter <guards>|<own>`, own being the classes
+          declared in the .cs files under tests/ that the lane adds or modifies against the int tip; without such a class it
+          is left out. The guards are the affectedAlways classes of exmod.json, every class named Golden and the exmod=codes
+          tests. --light runs the guards joined with <expr>, -StopOnRed, in place of the first and affected steps and
+          records "light": true and "filter": <expr>; it first names the setups the lane's diff changes (a live/setups or
+          Recordings json by its stem; a live/gen generator, steps.py and plant.py apart, by the setups it writes when run on
+          a scratch out dir, its own stem when it fails) and exits 3 before any step or record when <expr> has no
+          `DisplayName~row: <setup>` term (ended by `\\)` or `/`) for one that is not parked, and no IiexSetupTests term. A
+          first or test step that timed out while queued for its memory share (exit 124, a `memory: ... waits for` line and no
+          `took`) runs again, at most LANE_CLOSE_REQUEUES times (default 3). A dirty worktree is refused.
+lane park <feature> <section> <setup>...   adds the setups to ROOT/work/master/parked.txt (a line `<feature> <section>: <setup>...`,
+          extended when the feature is there; exit 3 when it is parked in another section, 2 on a bad slug or id). An id is
+          a setup id or a tick-order row `<setup>@<id>,<id>...` (ids [a-z0-9][a-z0-9.-]*, as SetupTickOrders.Name writes
+          the order) or a variant row `<setup>/<variant>`; the setup part of a row id is the one checked for existing. The exmod test run skips the rows of
+          a parked setup, or the one row of a row id. A --light close does not require a parked setup in
+          its filter and prints `parked, not required: <id>`.
+lane unpark <feature> [<setup>...] removes the setups from the feature's line, the whole line with none named, and
+          drops a line left empty; exit 3 for a feature not parked.
+lane gate <section> [--dry-run] runs the setups parked in a section and in the section `every`, then lands. Under the int-gate lock it
+          records the int tip, makes a detached <repo>-int-batch at it, builds
+          (`build -Tests`) and runs one `dotnet vstest` host per parked id on the built iiex tests with EXMOD_HEAVY=1 and
+          EXMOD_RUN_TRIGGER=gate, its row terms being `DisplayName~row: <id>\\)`, `/` and `@` for a setup id and the one
+          `DisplayName~row: <id>\\)` for a row id, and EXMOD_PARKED at a copy of the list without the section and the
+          `every` lines. A host's GC heap limit is the heapGb of the exmod.json partition part whose DisplayName term
+          holds its setup, 13 GiB with no such part. Hosts run at once, largest first, while their heaps plus 1 GiB each
+          fit the memory budget (LANE_GATE_MEMORY_GB, else EXMOD_MEMORY_GB, else MemTotal less 10 GiB) and at most
+          LANE_GATE_JOBS (default 8) of them; a host larger than the budget runs alone. Every row finishes before the
+          verdict; a host that selects no test prints `red <feature>: no test for <id>`. The hosts and the landing run
+          with EX_GATE_RECORDINGS=1. LANE_DOTNET names another dotnet, LANE_GAME another folder of the worktree's .game
+          (default 1.22-server). The `every` lines (section `every`) hold the rows that run at each
+          section's gate: their ids join the section's, a red in one prints `red <feature>: <test>` like
+          any other, and the unpark rewrites only the section's lines, so an `every` line stays and `unparked` names only
+          the section's features. `lane gate every` exits 2 (`every runs at each section's gate`). Red, it prints `red <feature>: <test>` per failed test, leaves the list alone and exits 1.
+          Green, it refuses (exit 3) when int moved, rewrites parked.txt without the section, prints
+          `unparked <feature>: <n> setups` per feature, releases the lock and runs LANE_LAND (default the sibling
+          lane-land) `--frozen --no-push --coverage`, exiting with its exit after `gate <section>: frozen landing exit <n>`. A
+          section with no parked feature exits 3, also when `every` lines exist. --dry-run prints each feature's ids, the
+          `every` ids, the build step, each row's host, the unpark and the
+          landing it would run, and touches nothing.
+lane merge-int <branch>... [--accepted] [--dry-run] lands lanes on int under ROOT/.int-gate.lock.
+          Refuses with exit 3, int unmoved, when a lane has no closing record, a record with exit != 0 or a record whose
+          head is not the branch's head (`stale: recorded at <x>, head <y>`).
+          One lane with a full record that descends from the int tip, its worktree clean and on that head: format -Check, the
+          guards and the smoke in its worktree, then merge --ff-only of the recorded head.
+          Any other call is checked as a batch: a detached <repo>-int-batch at the int tip takes a merge per lane, one that
+          conflicts is skipped and named, then format -Check, build -Tests, the guards, the heavy affected step and the
+          smoke run once, and int is fast-forwarded to the batch, refused when it moved meanwhile. When the check is red, each
+          lane alone reruns only what failed (the failed tests, read from the run's own test-times record, else from the
+          output) after format -Check and build -Tests; a red format, build or smoke reruns just that step. A lane red alone
+          is dropped and named with its tests (also in dropped.txt of the log folder); the rest are checked again on their own
+          merge, with the failed tests in place of the affected step when that had run to its end, and landed. No lane red
+          alone refuses all, and so does a red guards or affected step with no failed test found.
+          --accepted always takes the batch and runs the affected step without EXMOD_HEAVY=1. In a batch, a lane whose diff
+          touches a path matching (^|/)shapes/, /tests/(goldens|asbuilt)/, assets/[^/]+/(blocktypes|itemtypes)/ or
+          layout[^/]*$ (case-insensitive) adds the layout guards and the shape tool's tests to the guards. --dry-run checks
+          the records, takes no lock, makes no worktree, prints the steps it would run and the int tip, and exits 0.
+Exit 0 all landed, 3 refused, 4 some lanes landed and others skipped or dropped, 1 a step failed in the one lane's worktree or
+the fast-forward failed.
+CLOSING is LANE_CLOSING (default ~/.cache/exmod/closing); LANE_STEP_TIMEOUT is the seconds a step, and a gate's row host, may
+run (default 5400); ROOT and LANE_LOGS are described in lanes.py.
+"""
+import concurrent.futures
+import datetime
+import fcntl
+import json
+import os
+import pathlib
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+
+from lanes import (INT, MAIN, ROOT, STEP_TIMEOUT, WT_DIR, Runner, add_worktree, drop_worktree, game_dir, git, head_of, lane_path,
+                   moved_lines, slug, step_env)
+
+PARKED = ROOT / 'work' / 'master' / 'parked.txt'
+PARKED_LOCK = ROOT / '.parked.lock'
+CLOSING = pathlib.Path(os.environ.get('LANE_CLOSING') or pathlib.Path.home() / '.cache' / 'exmod' / 'closing')
+CLOSE_REQUEUES = int(os.environ.get('LANE_CLOSE_REQUEUES', '3'))
+BATCH = WT_DIR / f'{MAIN.name}-int-batch'
+GUARDS = 'exmod=codes|FullyQualifiedName~Golden'
+FAILED_TEST = re.compile(r'^\s*Failed\s+(\S+)')
+ROW_TEST = re.compile(r'\(row: (.+)\)$')
+EVERY = 'every'
+ROW_DLL = 'mods/iiex/tests/bin/Debug/net10.0/IronIndustryExpanded.Tests.dll'
+ROW_PROJECT = 'IronIndustryExpanded.Tests'
+ROW_HEAP_GB = 13
+ROW_JOBS = 8
+FAILED_ROW = re.compile(r'^\s+Failed (.+?) \[[^\]]*\]\s*$')
+NO_TEST = 'No test matches the given testcase filter'
+SLUG = re.compile(r'[a-z0-9][a-z0-9-]*$')
+SETUP_ID = re.compile(r'[a-z0-9][a-z0-9.-]*(/[a-z0-9][a-z0-9.-]*)?(@[a-z0-9][a-z0-9.-]*(,[a-z0-9][a-z0-9.-]*)*)?$')
+SHAPES_PATH = re.compile(r'(^|/)shapes/|/tests/(goldens|asbuilt)/|assets/[^/]+/(blocktypes|itemtypes)/|layout[^/]*$', re.I)
+SHAPE_GUARDS = 'FullyQualifiedName~.LayoutWildcardGuards.|FullyQualifiedName~ExpandedLib.Shapes.'
+TIMES_SLACK = datetime.timedelta(seconds=2)
+
+
+def refuse(msg):
+    print(f'lane merge-int: {msg}', file=sys.stderr)
+    sys.exit(3)
+
+
+def stamp_path(branch):
+    return CLOSING / f'{MAIN.name}-{slug(branch)}.json'
+
+
+def guard_filter(tree, shapes=False):
+    """The guard filter of the checkout `tree`, with the layout guards and the shape tool's tests when `shapes`."""
+    always = json.loads((pathlib.Path(tree) / 'exmod.json').read_text()).get('affectedAlways', [])
+    if not always:
+        refuse(f'affectedAlways is empty in {tree}/exmod.json')
+    return '|'.join([GUARDS, *(f'FullyQualifiedName~{c}' for c in always), *([SHAPE_GUARDS] if shapes else [])])
+
+
+def take_lock():
+    f = open(ROOT / '.int-gate.lock', 'a')
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print('int gate: waiting for .int-gate.lock', flush=True)
+        fcntl.flock(f, fcntl.LOCK_EX)
+    return f
+
+
+def int_tip():
+    if not (INT / '.git').exists():
+        refuse(f'no int worktree {INT}; `lane new int` makes it')
+    return head_of(INT)
+
+
+def add_batch(tip):
+    error = add_worktree(BATCH, '--detach', tip)
+    if error:
+        refuse(f'cannot make {BATCH}: {error}')
+    return BATCH
+
+
+def close_args(args):
+    """(worktree, light, filter) from `<worktree> [--light [--filter <expr>]]`; exits 2 on any other form."""
+    rest, light, filt = [], False, ''
+    while args:
+        a, args = args[0], args[1:]
+        if a == '--light':
+            light = True
+        elif a == '--filter' and args:
+            filt, args = args[0], args[1:]
+        elif a.startswith('--'):
+            rest = None
+            break
+        else:
+            rest.append(a)
+    if rest is None or len(rest) != 1 or (filt and not light):
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
+    return rest[0], light, filt
+
+
+SETUP_MODULES = ('steps.py', 'plant.py')
+SETUP_FILE = re.compile(r'mods/([^/]+)/tests/(?:live/(setups|gen)|Setups/Recordings/[^/]+)/([^/]+)\.(json|py)$')
+
+
+def generated_setups(wt, mod, gen):
+    """The setup names the generator mods/<mod>/tests/live/gen/<gen>.py writes, run in the lane `wt` against a
+    scratch out dir; the generator's own stem, with a line naming its exit, when it fails."""
+    path = wt / 'mods' / mod / 'tests' / 'live' / 'gen' / f'{gen}.py'
+    with tempfile.TemporaryDirectory() as out:
+        try:
+            p = subprocess.run(['python3', '-I', str(path), str(wt / 'mods' / mod / 'tests' / 'live' / 'setups'), out],
+                               cwd=wt, capture_output=True, text=True, timeout=120,
+                               env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'})
+            code = p.returncode
+        except subprocess.TimeoutExpired:
+            code = 'timeout'
+        names = sorted(f.stem for f in pathlib.Path(out).glob('*.json'))
+    if code != 0:
+        print(f'lane close: generator {gen}.py of {mod} exited {code}, taking {gen} as its setup', file=sys.stderr)
+        return [gen]
+    return names
+
+
+def changed_setups(wt, base):
+    """The setups the lane's diff against `base` changes: a setup or recording file by its stem, a generator by the
+    setups it writes. steps.py and plant.py give none."""
+    files = git(wt, 'diff', '--name-only', '--diff-filter=d', f'{base}...HEAD').stdout.split()
+    names = []
+    for f in files:
+        m = SETUP_FILE.search(f)
+        if not m:
+            continue
+        mod, kind, stem, ext = m.groups()
+        if ext == 'json' and kind != 'gen':
+            names.append(stem)
+        elif ext == 'py' and kind == 'gen' and f'{stem}.py' not in SETUP_MODULES:
+            names += generated_setups(wt, mod, stem)
+    return list(dict.fromkeys(names))
+
+
+TEST_CLASS = re.compile(r'^[ \t]*(?:(?:public|internal|private|protected|static|sealed|abstract|partial)\s+)*class\s+(\w+)', re.M)
+
+
+def own_test_classes(wt, base):
+    """The classes declared in the .cs files under tests/ that the lane adds or modifies against `base`, in file order."""
+    files = git(wt, 'diff', '--name-only', '--diff-filter=AM', f'{base}...HEAD').stdout.split()
+    names = []
+    for f in files:
+        if f.endswith('.cs') and re.search(r'(^|/)tests/', f):
+            names += TEST_CLASS.findall((pathlib.Path(wt) / f).read_text(errors='replace'))
+    return list(dict.fromkeys(names))
+
+
+def timed_out_queued(code, out):
+    """True when a step timed out while waiting for its memory share: exit 124, a `memory: ... waits for` line, no `took`."""
+    return code == 124 and re.search(r'^memory: .* waits for ', out, re.M) is not None \
+        and re.search(r'^memory: .* took ', out, re.M) is None
+
+
+def covers_setup(filt, name):
+    """True when a |-term of the filter names the row of the setup `name`, or the whole IiexSetupTests class."""
+    row = f'DisplayName~row: {name}'
+    for term in (t.strip() for t in filt.split('|')):
+        if 'IiexSetupTests' in term and 'DisplayName' not in term:
+            return True
+        if term.startswith(row) and (term == row or term[len(row):].startswith(('\\)', '/'))):
+            return True
+    return False
+
+
+def read_parked():
+    """The lines of the parked list, comments and blanks included; none when the file is missing."""
+    try:
+        return PARKED.read_text().splitlines()
+    except FileNotFoundError:
+        return []
+
+
+def write_parked(lines):
+    """Replaces the parked list with `lines` through a temp file and os.replace; the caller holds PARKED_LOCK."""
+    PARKED.parent.mkdir(parents=True, exist_ok=True)
+    tmp = PARKED.with_name(PARKED.name + '.tmp')
+    tmp.write_text(''.join(f'{l}\n' for l in lines))
+    os.replace(tmp, PARKED)
+
+
+def parked_entries(lines):
+    """(index, feature, section, ids) of each `<feature> <section>: <setup>...` line; comment and blank lines give none."""
+    entries = []
+    for i, line in enumerate(lines):
+        text = line.split('#', 1)[0].strip()
+        if not text:
+            continue
+        head, _, rest = text.partition(':')
+        feature, _, section = head.partition(' ')
+        entries.append((i, feature, section.strip(), rest.split()))
+    return entries
+
+
+def parked_line(feature, section, ids):
+    return f'{feature} {section}: {" ".join(ids)}'
+
+
+def parked_summary(lines):
+    entries = parked_entries(lines)
+    print(f'parked: {sum(len(e[3]) for e in entries)} setups of {len(entries)} features')
+
+
+def setup_exists(setup):
+    base = INT / 'mods'
+    return any(base.glob(f'*/tests/live/setups/{setup}.json')) or any(base.glob(f'*/tests/Setups/Recordings/{setup}.json'))
+
+
+def cmd_park(args):
+    if len(args) < 3:
+        print('usage: lane park <feature> <section> <setup>...', file=sys.stderr)
+        sys.exit(2)
+    feature, section, setups = args[0], args[1], args[2:]
+    if not SLUG.match(feature) or not SLUG.match(section) or not all(SETUP_ID.match(s) for s in setups):
+        print('lane park: feature and section are [a-z0-9][a-z0-9-]*, a setup [a-z0-9][a-z0-9.-]*, optionally @<id>,<id>...', file=sys.stderr)
+        sys.exit(2)
+    for s in setups:
+        s = s.partition('@')[0].partition('/')[0]
+        if not setup_exists(s):
+            print(f'lane park: no setup {s} in int, parked anyway', file=sys.stderr)
+    PARKED_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with open(PARKED_LOCK, 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        lines = read_parked()
+        found = next((e for e in parked_entries(lines) if e[1] == feature), None)
+        if found and found[2] != section:
+            print(f'lane park: {feature} is parked in section {found[2]}', file=sys.stderr)
+            sys.exit(3)
+        if found:
+            ids = found[3] + [s for s in dict.fromkeys(setups) if s not in found[3]]
+            lines[found[0]] = parked_line(feature, section, ids)
+        else:
+            lines.append(parked_line(feature, section, dict.fromkeys(setups)))
+        write_parked(lines)
+    print(next(l for l in lines if l.startswith(f'{feature} ')))
+    parked_summary(lines)
+
+
+def cmd_unpark(args):
+    if not args:
+        print('usage: lane unpark <feature> [<setup>...]', file=sys.stderr)
+        sys.exit(2)
+    feature, setups = args[0], args[1:]
+    if not SLUG.match(feature) or not all(SETUP_ID.match(s) for s in setups):
+        print('lane unpark: feature is [a-z0-9][a-z0-9-]*, a setup [a-z0-9][a-z0-9.-]*, optionally @<id>,<id>...', file=sys.stderr)
+        sys.exit(2)
+    PARKED_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with open(PARKED_LOCK, 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        lines = read_parked()
+        found = next((e for e in parked_entries(lines) if e[1] == feature), None)
+        if not found:
+            print(f'lane unpark: {feature} is not parked', file=sys.stderr)
+            sys.exit(3)
+        index, _, section, ids = found
+        left = [i for i in ids if i not in setups] if setups else []
+        if left:
+            lines[index] = parked_line(feature, section, left)
+            shown = lines[index]
+        else:
+            del lines[index]
+            shown = f'{feature}: not parked'
+        write_parked(lines)
+    print(shown)
+    parked_summary(lines)
+
+
+def row_terms(ids):
+    """The -Filter terms that select the rows of `ids`: the three row endings (`)`, `/`, `@`) per setup id, the one `)` per row id (`<setup>@<order>`)."""
+    return '|'.join(f'DisplayName~row: {i}{end}' for i in ids for end in (('\\)',) if '@' in i or '/' in i else ('\\)', '/', '@')))
+
+
+def row_feature(row, entries):
+    """The feature of `entries` (see parked_entries) whose setup or row id the case row `row` belongs to, else None."""
+    for _, feature, _, ids in entries:
+        if any(row == i or row.startswith((f'{i}/', f'{i}@')) for i in ids):
+            return feature
+
+
+def row_heaps(tree, ids):
+    """The GC heap limit in GiB of each id's host: the heapGb of the first part of ROW_PROJECT's partitions in the
+    exmod.json of `tree` that has a DisplayName term holding the id's setup, ROW_HEAP_GB where none does."""
+    manifest = json.loads((pathlib.Path(tree) / 'exmod.json').read_text())
+    parts = manifest.get('partitions', {}).get(ROW_PROJECT, {}).get('parts', [])
+    heaps = {}
+    for i in ids:
+        case = f'row: {i})'.lower()
+        heaps[i] = next((p['heapGb'] for p in parts if 'heapGb' in p
+                         and any(t.startswith('DisplayName~') and t[len('DisplayName~'):].lower() in case
+                                 for t in p.get('filter', '').split('|'))), ROW_HEAP_GB)
+    return heaps
+
+
+def memory_budget():
+    """The GiB the gate's hosts may hold together."""
+    named = os.environ.get('LANE_GATE_MEMORY_GB') or os.environ.get('EXMOD_MEMORY_GB')
+    if named:
+        return int(named)
+    total = re.search(r'^MemTotal:\s+(\d+) kB', pathlib.Path('/proc/meminfo').read_text(), re.M)
+    return max(1, int(total.group(1)) // 1048576 - 10)
+
+
+def run_row(dll, env, row, heap, logdir, terms=None):
+    """Runs the tests `terms` selects, those of the parked id `row` by default, in a host of its own. Returns (exit, output, log); a host past STEP_TIMEOUT
+    has its process group killed and exits 124."""
+    name = row.replace('/', '-')
+    log = logdir / f'{name}.out'
+    cmd = [os.environ.get('LANE_DOTNET') or 'dotnet', 'vstest', str(dll), f'--TestCaseFilter:{terms or row_terms([row])}',
+           f'--ResultsDirectory:{logdir}', f'--logger:trx;LogFileName={name}.trx']
+    with open(log, 'w') as out:
+        proc = subprocess.Popen(cmd, cwd=dll.parent if dll.parent.is_dir() else logdir, stdout=out,
+                                stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True,
+                                env={**env, 'DOTNET_GCHeapHardLimit': f'0x{heap << 30:X}'})
+        try:
+            code = proc.wait(timeout=STEP_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+            code = 124
+    return code, log.read_text(errors='replace'), log
+
+
+def run_rows(dll, env, heaps, logdir, filters=None, budget=None):
+    """Runs run_row for each id of `heaps` {id: GiB}, with its terms in `filters` {id: terms} where it has any, at once
+    within `budget` GiB (memory_budget by default) and the job cap, and returns {id: (exit, output, log)} when all have
+    ended."""
+    logdir.mkdir(parents=True, exist_ok=True)
+    budget = budget or memory_budget()
+    filters = filters or {}
+    jobs = int(os.environ.get('LANE_GATE_JOBS') or ROW_JOBS)
+    pending = sorted(heaps, key=lambda i: -heaps[i])
+    running, results, free = {}, {}, budget
+    with concurrent.futures.ThreadPoolExecutor(max(1, len(heaps))) as pool:
+        while pending or running:
+            for row in list(pending):
+                cost = min(heaps[row] + 1, budget)
+                if len(running) < jobs and cost <= free:
+                    pending.remove(row)
+                    free -= cost
+                    print(f'host {row}: {heaps[row]} GiB', flush=True)
+                    running[pool.submit(run_row, dll, env, row, heaps[row], logdir, filters.get(row))] = (row, cost)
+            done, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+            for future in done:
+                row, cost = running.pop(future)
+                free += cost
+                results[row] = future.result()
+                print(f'host {row}: exit {results[row][0]}', flush=True)
+    return results
+
+
+def gate_refuse(msg):
+    print(f'lane gate: {msg}', file=sys.stderr)
+    sys.exit(3)
+
+
+def cmd_gate(args):
+    dry = '--dry-run' in args
+    args = [a for a in args if a != '--dry-run']
+    if len(args) != 1:
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
+    section = args[0]
+    if section == EVERY:
+        print("lane gate: every runs at each section's gate", file=sys.stderr)
+        sys.exit(2)
+    lines = read_parked()
+    mine = [e for e in parked_entries(lines) if e[2] == section]
+    if not mine:
+        gate_refuse(f'no parked feature in section {section}')
+    every = [e for e in parked_entries(lines) if e[2] == EVERY]
+    rows = list(dict.fromkeys(i for e in mine + every for i in e[3]))
+    build = ['build', '-Tests']
+    count = sum(len(e[3]) for e in mine)
+    for _, feature, _, ids in mine:
+        print(f'gate {section}: {feature}: {" ".join(ids)}')
+    for _, feature, _, ids in every:
+        print(f'gate {section}: every {feature}: {" ".join(ids)}')
+    if dry:
+        print(f'would run scripts/exmod.sh {" ".join(build)}')
+        for row, heap in row_heaps(INT, rows).items():
+            print(f'would run a {heap} GiB host: dotnet vstest --TestCaseFilter:{row_terms([row])}')
+        print(f'would unpark {count} setups of {len(mine)} features')
+        print('would run lane land-code --frozen --no-push --coverage')
+        return
+    lock_held = take_lock()
+    tip = int_tip()
+    batch = add_batch(tip)
+    run = Runner('gate')
+    rest = [l for i, l in enumerate(lines) if i not in {e[0] for e in mine + every}]
+    scratch = tempfile.mkdtemp()
+    copy = pathlib.Path(scratch) / 'parked.txt'
+    copy.write_text(''.join(f'{l}\n' for l in rest))
+    code, out = run.step('build', batch, build, True)
+    results = {}
+    if not code:
+        env = step_env(EXMOD_HEAVY='1', EXMOD_RUN_TRIGGER='gate', EXMOD_PARKED=str(copy), EX_GATE_RECORDINGS='1',
+                       VINTAGE_STORY=str(game_dir(batch)))
+        results = run_rows(batch / ROW_DLL, env, row_heaps(batch, rows), run.logdir / 'rows')
+    shutil.rmtree(scratch, ignore_errors=True)
+    drop_worktree(batch)
+    red = bool(code)
+    if code:
+        print(f'red {section}: step exit {code}, log {run.last["log"]}', flush=True)
+    for row in rows if results else []:
+        code, out, log = results[row]
+        failed = [m.group(1) for m in map(FAILED_ROW.match, out.splitlines()) if m]
+        for test in failed:
+            m = ROW_TEST.search(test)
+            feature = row_feature(m.group(1) if m else row, mine + every)
+            print(f'red {feature or section}: {test}', flush=True)
+        if code and not failed:
+            print(f'red {row_feature(row, mine + every) or section}: {row} exit {code}, log {log}', flush=True)
+        if not code and NO_TEST in out:
+            print(f'red {row_feature(row, mine + every) or section}: no test for {row}', flush=True)
+            red = True
+        red = red or bool(code)
+    if red:
+        sys.exit(1)
+    if head_of(INT) != tip:
+        gate_refuse('int moved while the setups ran; run it again')
+    with open(PARKED_LOCK, 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        now = read_parked()
+        ran = {feature: set(ids) for _, feature, _, ids in mine}
+        removed = dict.fromkeys(ran, 0)
+        kept = list(now)
+        for i, feature, sec, ids in parked_entries(now):
+            if sec != section or feature not in ran:
+                continue
+            left = [x for x in ids if x not in ran[feature]]
+            removed[feature] += len(ids) - len(left)
+            kept[i] = parked_line(feature, sec, left) if left else None
+        write_parked([l for l in kept if l is not None])
+    for feature, n in removed.items():
+        print(f'unparked {feature}: {n} setups', flush=True)
+    lock_held.close()
+    land = os.environ.get('LANE_LAND') or str(pathlib.Path(__file__).resolve().with_name('lane-land'))
+    landed = subprocess.run([land, '--frozen', '--no-push', '--coverage'], env={**os.environ, 'EX_GATE_RECORDINGS': '1'}).returncode
+    print(f'gate {section}: frozen landing exit {landed}', flush=True)
+    sys.exit(landed)
+
+
+def cmd_close(args):
+    wt, light, filt = close_args(args)
+    wt = pathlib.Path(wt).resolve()
+
+    def refused(msg):
+        print(f'lane close: {msg}', file=sys.stderr)
+        sys.exit(3)
+
+    common = git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').stdout.strip() if (wt / '.git').exists() else ''
+    if common != str(MAIN / '.git'):
+        refused(f'{wt} is not a worktree of {MAIN}')
+    branch = git(wt, 'symbolic-ref', '--short', '-q', 'HEAD').stdout.strip()
+    if not branch:
+        refused('worktree has no branch')
+    if git(wt, 'status', '--porcelain').stdout.strip():
+        refused(f'{wt} is not clean')
+    base = head_of(MAIN, 'refs/heads/int')
+    if base is None:
+        refused('no int branch; `lane new int` makes it')
+    if light:
+        parked = {i for _, _, _, ids in parked_entries(read_parked()) for i in ids}
+        uncovered = [n for n in changed_setups(wt, base) if not covers_setup(filt, n)]
+        missing = [n for n in uncovered if n not in parked]
+        if len(missing) < len(uncovered):
+            print(f'lane close: parked, not required: {", ".join(n for n in uncovered if n in parked)}')
+        if missing:
+            refused(f'the filter names no row of {", ".join(missing)}; '
+                    f'add |DisplayName~row: {missing[0]}\\) per row, or the whole IiexSetupTests')
+    head = head_of(wt)
+    run = Runner(f'close-{slug(branch)}')
+    heavy = {'EXMOD_HEAVY': '1', 'EXMOD_RUN_TRIGGER': f'close:{branch}'}
+    filtered = lambda terms: ['test', '-NoBuild', '-StopOnRed', '-Filter',
+                              '|'.join(dict.fromkeys(t for t in (guard_filter(wt).split('|') + terms) if t))]
+    steps = [('format', ['format', '-Check'], True, {}), ('build', ['build', '-Tests'], True, {})]
+    if light:
+        steps.append(('test', filtered(filt.split('|')), False, heavy))
+    else:
+        own = own_test_classes(wt, base)
+        if own:
+            steps.append(('first', filtered([f'FullyQualifiedName~.{c}.' for c in own]), False, heavy))
+        steps.append(('test', ['test', '-NoBuild', '-Affected', '-Base', base], False, heavy))
+    steps.append(('smoke', ['smoke'], True, {}))
+    code = 0
+    for name, argv, locked, extra in steps:
+        for attempt in range(CLOSE_REQUEUES + 1):
+            code, out = run.step(name, wt, argv, locked, **extra)
+            if name not in ('first', 'test') or attempt == CLOSE_REQUEUES or not timed_out_queued(code, out):
+                break
+            print(f'lane close: {name} timed out waiting for the memory share, queued again ({attempt + 1} of {CLOSE_REQUEUES})',
+                  flush=True)
+        if code != 0:
+            break
+    for line in moved_lines(run.moved.items()):
+        print(line, flush=True)
+    if head_of(wt) != head or git(wt, 'status', '--porcelain').stdout.strip():
+        print(f'lane close: {wt} changed during the steps', file=sys.stderr)
+        code = code or 3
+    record = {'head': head, 'base': base, 'exit': code,
+              'time': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'log': str(run.logdir),
+              'command': ' && '.join(f'scripts/exmod.sh {" ".join(a)}' for _, a, _, _ in steps)}
+    if light:
+        record.update(light=True, filter=filt)
+    if run.moved:
+        record['moved'] = [str(p) for p in sorted(run.moved, key=str)]
+    path = stamp_path(branch)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record, indent=1) + '\n')
+    print(f'closing record {path}: {"light" if light else "full"}, exit {code}', flush=True)
+    sys.exit(code)
+
+
+def load_lanes(branches):
+    """The head of each branch, in the order named, and the branches whose record is light; refuses with exit 3 unless every
+    one has a green closing record on exactly its head."""
+    heads, light = {}, set()
+    for b in branches:
+        head = head_of(MAIN, f'refs/heads/{b}')
+        if head is None:
+            refuse(f'no branch {b}')
+        path = stamp_path(b)
+        if not path.is_file():
+            refuse(f'{b}: no closing record at {path}; run lane close')
+        rec = json.loads(path.read_text())
+        if rec.get('exit') != 0:
+            refuse(f'{b}: closing run exited {rec.get("exit")}, log {rec.get("log")}')
+        if rec.get('head') != head:
+            refuse(f'{b}: stale: recorded at {rec.get("head")}, head {head}')
+        heads[b] = head
+        if rec.get('light'):
+            light.add(b)
+    return heads, light
+
+
+def times_root():
+    return pathlib.Path(os.environ.get('EXMOD_TIMES_DIR') or pathlib.Path.home() / '.cache' / 'exmod' / 'test-times')
+
+
+def times_rows(folder):
+    """The (class, test) of the Failed rows of the .tsv files in a test-times folder, in file order."""
+    rows = []
+    for tsv in sorted(folder.glob('*.tsv')):
+        for line in tsv.read_text(errors='replace').splitlines():
+            cols = line.split('\t')
+            if len(cols) >= 4 and cols[0] == 'Failed':
+                rows.append((cols[2].split('.')[-1], cols[3]))
+    return rows
+
+
+def record_folders(rec):
+    """The test-times folders of a step: the one named by its run id, else every folder whose run.json root is the step's
+    directory and whose time lies within the step, 2 s either side."""
+    folder = times_root() / rec['id']
+    if folder.is_dir():
+        return [folder]
+    found = []
+    for meta in sorted(times_root().glob('*/run.json')):
+        try:
+            info = json.loads(meta.read_text())
+            when = datetime.datetime.strptime(info['time'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
+            same = pathlib.Path(info['root']).resolve() == pathlib.Path(rec['cwd']).resolve()
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        if same and rec['start'] - TIMES_SLACK <= when <= rec['end'] + TIMES_SLACK:
+            found.append(meta.parent)
+    return found
+
+
+def failed_tests(run, out):
+    """The (class, test) pairs that failed in the latest step of run, in order, once each: the Failed rows of its
+    test-times record, then the `Failed <name>` lines of its output out."""
+    found = []
+    for folder in record_folders(run.last):
+        found += times_rows(folder)
+    for line in out.splitlines():
+        m = FAILED_TEST.match(line)
+        if m:
+            parts = m.group(1).split('(')[0].split('.')
+            if len(parts) >= 2:
+                found.append((parts[-2], m.group(1)))
+    return list(dict.fromkeys(found))
+
+
+def failed_terms(failed):
+    """The -Filter of failed, [(class, test)]: a term per failed row of a (row: <name>) case, a term per class for the others."""
+    terms = []
+    for cls, test in failed:
+        m = ROW_TEST.search(test)
+        term = f'DisplayName~row: {m.group(1)}\\)' if m else f'FullyQualifiedName~.{cls}.'
+        if term not in terms:
+            terms.append(term)
+    return '|'.join(terms)
+
+
+def report_no_failed(run, name, code):
+    print(f'{name} red with no failed test found (exit {code}, log {run.last["log"]})', flush=True)
+
+
+def merge_lanes(heads):
+    """Merges each {branch: head} into the batch, aborting and naming one that conflicts; returns (merged, skipped)."""
+    merged, skipped = [], []
+    for b, head in heads.items():
+        if git(BATCH, 'merge', '--no-edit', '-q', '-m', f'Merge {b}', head).returncode == 0:
+            merged.append(b)
+        else:
+            git(BATCH, 'merge', '--abort')
+            skipped.append(b)
+            print(f'skipped {b}: merge conflict', flush=True)
+    return merged, skipped
+
+
+GUARD_ENV = {'EXMOD_HEAVY': '1', 'EXMOD_RUN_TRIGGER': 'gate'}
+FORMAT = ('format', ['format', '-Check'], True, {})
+BUILD = ('build', ['build', '-Tests'], True, {})
+SMOKE = ('smoke', ['smoke'], True, {})
+
+
+def guards_step(tree, shapes=False):
+    return 'guards', ['test', '-NoBuild', '-Filter', guard_filter(tree, shapes)], False, GUARD_ENV
+
+
+def retest_step(failed):
+    return 'retest', ['test', '-NoBuild', '-Filter', failed_terms(failed)], False, GUARD_ENV
+
+
+def run_steps(run, tree, steps, suffix=''):
+    """Runs (name, exmod arguments, build lock, environment) steps in tree up to the first red one; returns None when all are
+    green, else its (name, exit, failed tests as (class, test)), the tests of a test step only."""
+    for name, argv, locked, extra in steps:
+        code, out = run.step(name + suffix, tree, argv, locked, **extra)
+        if code:
+            failed = failed_tests(run, out) if argv[0] == 'test' else []
+            if argv[0] == 'test' and not failed:
+                report_no_failed(run, name + suffix, code)
+            return name, code, failed
+    return None
+
+
+def batch_steps(tip, shapes, heavy):
+    """The whole check of the batch; the affected step is heavy unless `heavy` is false."""
+    affected = {**GUARD_ENV} if heavy else {'EXMOD_RUN_TRIGGER': 'gate'}
+    return [FORMAT, BUILD, guards_step(BATCH, shapes), ('affected', ['test', '-NoBuild', '-Affected', '-Base', tip], False, affected), SMOKE]
+
+
+def advance(tip, new):
+    """Fast-forwards int from tip to new; refuses with exit 3 when it is not at tip, exits 1 when the merge fails."""
+    now = head_of(INT)
+    if now != tip:
+        refuse(f'int moved meanwhile: was {tip}, now {now}')
+    p = git(INT, 'merge', '--ff-only', new)
+    if p.returncode != 0:
+        print(f'lane merge-int: int did not fast-forward: {p.stderr.strip() or p.stdout.strip()}', file=sys.stderr)
+        sys.exit(1)
+    print(f'int {tip}..{new}', flush=True)
+
+
+def red_alone(run, branches, heads, tip, red):
+    """The branches red by themselves on the int tip, as [(branch, lines)]: the lane's own merge is formatted and built, then
+    reruns the failed tests of the red step, or the smoke; lines name the failed tests, or the step and its exit."""
+    name, _, failed = red
+    rerun = [retest_step(failed)] if failed else [SMOKE] if name == 'smoke' else []
+    dropped = []
+    for b in branches:
+        add_batch(tip)
+        if merge_lanes({b: heads[b]})[0]:
+            alone = run_steps(run, BATCH, [FORMAT, BUILD, *rerun], f'-{slug(b)}')
+            if alone:
+                dropped.append((b, [t for _, t in alone[2]] or [f'{alone[0]} exit {alone[1]}']))
+    return dropped
+
+
+def shapes_path(tip, head):
+    """The first path of the lane's diff that a shape, golden, as-built record or layout file touches; None when none."""
+    return next((p for p in git(MAIN, 'diff', '--name-only', f'{tip}...{head}').stdout.splitlines() if SHAPES_PATH.search(p)), None)
+
+
+def fast_path_ok(heads, light, tip):
+    """One lane with a full record that descends from the int tip, its worktree clean and on the recorded head."""
+    if len(heads) != 1 or light:
+        return False
+    (branch, head), = heads.items()
+    lane = lane_path(branch)
+    return (lane.is_dir() and head_of(lane) == head and not git(lane, 'status', '--porcelain').stdout.strip()
+            and git(MAIN, 'merge-base', '--is-ancestor', tip, head).returncode == 0)
+
+
+def cmd_merge_int(args):
+    accepted, dry = '--accepted' in args, '--dry-run' in args
+    branches = list(dict.fromkeys(a for a in args if a not in ('--accepted', '--dry-run')))
+    if not branches or any(b.startswith('-') for b in branches):
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
+    load_lanes(branches)
+    tip = int_tip()
+    guard_filter(INT)
+    lock = None if dry else take_lock()
+    heads, light = load_lanes(branches)
+    tip = int_tip()
+    fast = not accepted and fast_path_ok(heads, light, tip)
+    touched = {} if fast else {b: p for b, h in heads.items() if (p := shapes_path(tip, h))}
+    for b in light:
+        print(f'{b}: light closing record, batch check', flush=True)
+    for b, path in touched.items():
+        print(f'{b}: shapes touched ({path}), layout guards and shape tests', flush=True)
+    if dry:
+        steps = 'format, guards, smoke' if fast else f'format, build, guards, affected ({"light" if accepted else "heavy"}), smoke'
+        print(f'{" + ".join(heads)}: would check: {steps}')
+        print(f'int {tip}')
+        return
+    run = Runner('merge-int')
+    if fast:
+        (branch, head), = heads.items()
+        lane = lane_path(branch)
+        if run_steps(run, lane, [FORMAT, guards_step(lane), SMOKE]):
+            sys.exit(1)
+        advance(tip, head)
+        return
+    try:
+        landed, skipped, dropped = land_batch(run, heads, tip, touched, not accepted)
+        advance(tip, head_of(BATCH))
+    finally:
+        drop_worktree(BATCH)
+    for b in landed:
+        print(f'landed {b}', flush=True)
+    report_dropped(run, dropped)
+    lock.close()
+    sys.exit(4 if dropped or skipped else 0)
+
+
+def report_dropped(run, dropped):
+    """Prints each dropped lane with its tests, and writes the same lines to dropped.txt in the log folder of run."""
+    lines = [l for b, why in dropped for l in (f'dropped {b}: red alone', *(f'  {w}' for w in why))]
+    if lines:
+        print('\n'.join(lines), flush=True)
+        (run.logdir / 'dropped.txt').write_text('\n'.join(lines) + '\n')
+
+
+def land_batch(run, heads, tip, touched, heavy):
+    """Merges the lanes in the batch worktree and checks them, dropping those red alone; returns (landed, skipped, dropped),
+    the batch then holding the landed ones. Refuses with exit 3 when nothing can land."""
+    add_batch(tip)
+    merged, skipped = merge_lanes(heads)
+    if not merged:
+        refuse('no lane merges onto int')
+    red = run_steps(run, BATCH, batch_steps(tip, any(b in touched for b in merged), heavy))
+    if not red:
+        return merged, skipped, []
+    name, _, failed = red
+    if name in ('guards', 'affected') and not failed:
+        refuse(f'{name} red with no failed test found; nothing landed; logs {run.logdir}')
+    dropped = red_alone(run, merged, heads, tip, red)
+    if not dropped:
+        refuse(f'red only in combination, nothing landed; logs {run.logdir}')
+    out = {b for b, _ in dropped}
+    add_batch(tip)
+    landed, more = merge_lanes({b: heads[b] for b in merged if b not in out})
+    if not landed:
+        report_dropped(run, dropped)
+        refuse(f'every lane is red alone; logs {run.logdir}')
+    shapes = any(b in touched for b in landed)
+    steps = batch_steps(tip, shapes, heavy)
+    if name in ('affected', 'smoke'):
+        steps = [FORMAT, BUILD, guards_step(BATCH, shapes), *([retest_step(failed)] if failed else []), SMOKE]
+    if run_steps(run, BATCH, steps):
+        report_dropped(run, dropped)
+        refuse(f'the rest is red too, nothing landed; logs {run.logdir}')
+    return landed, skipped + more, dropped
+
+
+def main():
+    args = sys.argv[1:]
+    if args[:1] == ['close']:
+        cmd_close(args[1:])
+    elif args[:1] == ['merge-int']:
+        cmd_merge_int(args[1:])
+    elif args[:1] == ['park']:
+        cmd_park(args[1:])
+    elif args[:1] == ['unpark']:
+        cmd_unpark(args[1:])
+    elif args[:1] == ['gate']:
+        cmd_gate(args[1:])
+    else:
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
+
+
+if __name__ == '__main__':
+    main()

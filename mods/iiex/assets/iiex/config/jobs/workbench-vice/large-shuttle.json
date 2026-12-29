@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/large-shuttle",
+  "name": "Large Shuttle (on the Top)",
+  "aliases": ["iiex:large shuttle (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-breastwheellarge-shuttle" }],
+  "outputs": [{ "type": "item", "code": "iiex:breastwheellarge-shuttle" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      { "tool": "iiex:file-*", "hits": 3, "cuts": true, "help": "iiex:craftstep-shuttle-1" },
+      { "tool": "iiex:file-*", "hits": 2, "cuts": true, "help": "iiex:craftstep-shuttle-2" },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-shuttle-3" }
+    ]
+  }
+}

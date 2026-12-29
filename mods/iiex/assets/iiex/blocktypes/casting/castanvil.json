@@ -1,0 +1,116 @@
+{
+  "code": "castanvil",
+  "class": "iiex.BlockCastAnvil",
+  "entityClass": "iiex.BlockEntityCastAnvil",
+  "behaviors": [
+    {
+      "name": "Lockable"
+    },
+    {
+      "name": "UnstableFalling",
+      "properties": {
+        "impactDamageMul": 20.0
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "TemperatureSensitive"
+    }
+  ],
+  "attributes": {
+    "reinforcable": true,
+    "handbook": {
+      "groupBy": [
+        "castanvil-*"
+      ]
+    },
+    "itemViews": {
+      "kind": "multicell"
+    }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 2.0,
+  "replaceable": 100,
+  "maxstacksize": 1,
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "heldRightReadyAnimation": "heldblockready",
+  "heldTpUseAnimation": "twohandplaceblock",
+  "variantgroups": [
+    {
+      "code": "face",
+      "states": [
+        "bare",
+        "iron",
+        "meteoriciron",
+        "steel"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-bare": {
+      "base": "iiex:block/castanvil/body"
+    },
+    "*": {
+      "base": "iiex:block/castanvil/faced"
+    }
+  },
+  "attributesByType": {
+    "*-bare": {
+      "layout": "iiex:casting/castanvil-bare"
+    },
+    "*": {
+      "layout": "iiex:casting/castanvil"
+    }
+  },
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "key": {
+      "base": "game:block/metal/anvil/iron"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone*"
+  },
+  "texturesByType": {
+    "*-iron": {
+      "face": {
+        "base": "game:block/metal/anvil/iron"
+      }
+    },
+    "*-meteoriciron": {
+      "face": {
+        "base": "game:block/metal/anvil/meteoriciron"
+      }
+    },
+    "*-steel": {
+      "face": {
+        "base": "game:block/metal/anvil/steel"
+      }
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

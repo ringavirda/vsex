@@ -1,0 +1,1651 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockPuddlingHearth",
+  "entityClass": "iiex.BlockEntityPuddlingFurnace",
+  "entityBehaviors": [
+    {
+      "name": "ClipActions"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "addElements": [
+              "Stage0"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castsoleplate-full",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-hearthsoleplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:castplate-casing",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-hearthcasing"
+              }
+            ],
+            "tool": "game:hammer-*",
+            "addElements": [
+              "Stage1"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick2"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*",
+            "addElements": [
+              "Stage2"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 7,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick3"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*",
+            "addElements": [
+              "Stage3"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick4"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*",
+            "addElements": [
+              "Stage4"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 11,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick5"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*",
+            "addElements": [
+              "Stage5"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castplate-casing",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-hearthcasing"
+              },
+              {
+                "type": "item",
+                "code": "iiex:castbuckstay",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-hearthbuckstay"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "addElements": [
+              "Stage6"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 9,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick7"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*",
+            "addElements": [
+              "Stage7"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castplate-casing",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-hearthcasing"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "addElements": [
+              "Stage8"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castbuckstay",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-hearthbuckstay"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lever",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lever"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "addElements": [
+              "Stage9"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:chain-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-chain"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pullhook",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-pullhook"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "addElements": [
+              "Stage10"
+            ]
+          },
+          {
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-*",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-plank",
+                "allowedVariants": [
+                  "birch",
+                  "oak",
+                  "maple",
+                  "pine",
+                  "acacia",
+                  "kapok",
+                  "baldcypress",
+                  "larch",
+                  "redwood",
+                  "ebony",
+                  "walnut",
+                  "purpleheart",
+                  "aged",
+                  "veryaged"
+                ],
+                "storeWildCard": "wood"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "addElements": [
+              "Stage11"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "attributes": {
+    "clipActions": [
+      {
+        "clip": "open",
+        "pose": "play",
+        "state": "mainOpen",
+        "when": 1.0
+      },
+      {
+        "clip": "closed",
+        "pose": "play",
+        "state": "mainOpen",
+        "when": 0.0
+      }
+    ],
+    "controls": [
+      {
+        "id": "maindoor",
+        "kind": "door",
+        "alsoIds": [],
+        "stage": 10
+      },
+      {
+        "id": "smalldoor",
+        "kind": "door",
+        "alsoIds": [],
+        "stage": 10
+      },
+      {
+        "id": "lever",
+        "kind": "control",
+        "alsoIds": [],
+        "stage": 9
+      },
+      {
+        "id": "board",
+        "kind": "instrument",
+        "alsoIds": [],
+        "stage": 11
+      },
+      {
+        "id": "tap",
+        "kind": "control",
+        "alsoIds": [],
+        "stage": 6
+      }
+    ],
+    "itemViews": {
+      "held": "hidden"
+    },
+    "moltenSpout": {
+      "lip": [
+        8.0,
+        17.25,
+        20.5
+      ],
+      "landing": 0.8999999761581421,
+      "width": 1.5,
+      "depth": 1.0
+    },
+    "handbook": {
+      "page": "iiex-puddlingfurnace"
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": -2,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "nd"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": -2,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "ned"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "d"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "ed"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "esd"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": -2,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "n"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": -2,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "ne"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 0.25,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 0.25,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": ""
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 0.25,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 0.25,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": ""
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "doors": [
+          {
+            "control": "maindoor",
+            "opening": [],
+            "open": [],
+            "shut": [
+              {
+                "x1": 0.0625,
+                "y1": 0.1875,
+                "z1": 1.0,
+                "x2": 0.9375,
+                "y2": 1.125,
+                "z2": 1.25
+              }
+            ],
+            "openCollides": false
+          },
+          {
+            "control": "smalldoor",
+            "opening": [],
+            "open": [
+              {
+                "x1": 0.3125,
+                "y1": 0.1875,
+                "z1": 1.0,
+                "x2": 0.6875,
+                "y2": 0.8125,
+                "z2": 1.3125
+              }
+            ],
+            "shut": [
+              {
+                "x1": 0.3125,
+                "y1": 0.1875,
+                "z1": 1.0,
+                "x2": 0.6875,
+                "y2": 0.8125,
+                "z2": 1.3125
+              }
+            ],
+            "openCollides": false,
+            "within": "maindoor"
+          }
+        ],
+        "attachFaces": "s"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "collisionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.25,
+            "y1": 0.5625,
+            "z1": 1.0,
+            "x2": 0.8125,
+            "y2": 1.125,
+            "z2": 1.1875,
+            "stage": 11
+          }
+        ],
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "controls": [
+          {
+            "id": "board",
+            "box": {
+              "x1": 0.25,
+              "y1": 0.5625,
+              "z1": 1.0,
+              "x2": 0.8125,
+              "y2": 1.125,
+              "z2": 1.1875,
+              "stage": 11
+            }
+          }
+        ],
+        "attachFaces": "es"
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": -2,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "nu"
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "z": -2,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "attachFaces": "neu"
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "doors": [
+          {
+            "control": "maindoor",
+            "opening": [],
+            "open": [
+              {
+                "x1": 0.0625,
+                "y1": 0.0,
+                "z1": 1.0,
+                "x2": 0.9375,
+                "y2": 1.0,
+                "z2": 1.25
+              }
+            ],
+            "shut": [],
+            "openCollides": true
+          }
+        ],
+        "attachFaces": "s"
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "z": 0,
+        "collisionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.8125,
+            "y1": -0.5,
+            "z1": 1.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.25,
+            "stage": 9
+          }
+        ],
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ],
+        "controls": [
+          {
+            "id": "lever",
+            "box": {
+              "x1": 0.8125,
+              "y1": -0.5,
+              "z1": 1.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.25,
+              "stage": 9
+            }
+          }
+        ],
+        "attachFaces": "es"
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "z": 0,
+        "collisionBox": {
+          "x1": 0.0625,
+          "y1": 0.0,
+          "z1": 1.0,
+          "x2": 0.9375,
+          "y2": 1.0,
+          "z2": 1.25,
+          "stage": 9
+        },
+        "selectionBoxes": [],
+        "controls": [
+          {
+            "id": "lever",
+            "box": {
+              "x1": 0.0625,
+              "y1": 0.0,
+              "z1": 1.0,
+              "x2": 0.9375,
+              "y2": 1.0,
+              "z2": 1.25,
+              "stage": 9
+            }
+          }
+        ],
+        "attachFaces": "nswu"
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "z": 0,
+        "collisionBox": {
+          "x1": -0.0625,
+          "y1": 0.0,
+          "z1": 1.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.25,
+          "stage": 9
+        },
+        "selectionBoxes": [],
+        "controls": [
+          {
+            "id": "lever",
+            "box": {
+              "x1": -0.0625,
+              "y1": 0.0,
+              "z1": 1.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.25,
+              "stage": 9
+            }
+          }
+        ],
+        "attachFaces": "nesu"
+      }
+    ],
+    "principalCell": {
+      "collisionBoxes": [
+        {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        {
+          "x1": 0.3125,
+          "y1": 0.9375,
+          "z1": 1.0,
+          "x2": 0.6875,
+          "y2": 1.1875,
+          "z2": 1.3125,
+          "stage": 6
+        }
+      ],
+      "selectionBoxes": [
+        {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      ],
+      "controls": [
+        {
+          "id": "tap",
+          "box": {
+            "x1": 0.3125,
+            "y1": 0.9375,
+            "z1": 1.0,
+            "x2": 0.6875,
+            "y2": 1.1875,
+            "z2": 1.3125,
+            "stage": 6
+          }
+        }
+      ]
+    },
+    "multiblockStructure": {
+      "blockNumbers": {
+        "iiex:furnace-puddlinghearth-*": 1,
+        "iiex:furnace-puddlingfirebox-n": 2,
+        "iiex:furnace-puddlingroof-n": 3,
+        "exlib:structurefiller": 4,
+        "iiex:furnace-puddlingpull-*": 5,
+        "*:@(air|flue-straight-[a-z0-9]+-ud)": 6,
+        "*:@(claybricks-good-fire|brickcourse-(four|eight)-(header|headero|soldier|soldiero|running|runningo|runningl|runningr)-(black|brown|cream|gray|orange|red|tan|clinker)|refractorybricks-good-tier[123]|furnace-stackfoot[a-z]*-[nesw]-[a-z]+-(fire|black|brown|cream|gray|orange|red|tan|clinker|tier[123])|bandedbrick-plain-(fire|black|brown|cream|gray|orange|red|tan|clinker|tier[123]))": 7,
+        "*:@(claybricks-good-fire|brickcourse-(four|eight)-(header|headero|soldier|soldiero|running|runningo|runningl|runningr)-(black|brown|cream|gray|orange|red|tan|clinker)|refractorybricks-good-tier[123]|furnace-stackfoot[a-z]*-[nesw]-[a-z]+-(fire|black|brown|cream|gray|orange|red|tan|clinker|tier[123])|bandedbrick-plain-(fire|black|brown|cream|gray|orange|red|tan|clinker|tier[123])|bandedbrick-lined-(fire|black|brown|cream|gray|orange|red|tan|clinker)-[nesw])": 8,
+        "*:@(refractorybricks-good-tier1|refractorybricks-good-tier[23]|furnace-stackfoot[a-z]*-[nesw]-[a-z]+-tier[123])": 9,
+        "*:@(hoopedbrick-thin-red-n|(hoopedbrick|bandedbrick)-(thin|thincorner)-(black|brown|cream|gray|orange|red|tan|clinker|fire|tier1|tier2|tier3)-(n|e|s|w)|bandedbrick-(thin|thincorner)-clinkerrough-(n|e|s|w))": 10,
+        "game:air": 11
+      },
+      "offsets": [
+        {
+          "x": -3,
+          "y": 0,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 0,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": -3,
+          "y": 0,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 0,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": -1,
+          "w": 9
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "z": -1,
+          "w": 9
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "z": -1,
+          "w": 7
+        },
+        {
+          "x": -3,
+          "y": 0,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": -3,
+          "y": 1,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": -2,
+          "w": 8
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": -2,
+          "w": 8
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": -3,
+          "y": 1,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": -1,
+          "w": 11
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "z": -1,
+          "w": 8
+        },
+        {
+          "x": -3,
+          "y": 1,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0,
+          "w": 8
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": 0,
+          "w": 8
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": 1,
+          "w": 5
+        },
+        {
+          "x": -3,
+          "y": 2,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": -2,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "z": -2,
+          "w": 8
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": -3,
+          "y": 2,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": -1,
+          "w": 3
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": -1,
+          "w": 4
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "z": -1,
+          "w": 11
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "z": -1,
+          "w": 8
+        },
+        {
+          "x": -3,
+          "y": 2,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "z": 0,
+          "w": 8
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "z": -2,
+          "w": 10
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "z": -2,
+          "w": 10
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "z": -2,
+          "w": 10
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "z": -1,
+          "w": 10
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "z": -1,
+          "w": 6
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "z": -1,
+          "w": 10
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "z": 0,
+          "w": 10
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "z": 0,
+          "w": 10
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "z": 0,
+          "w": 10
+        }
+      ]
+    },
+    "multiblockFacings": {
+      "iiex:furnace-puddlingfirebox-n": [
+        2
+      ],
+      "iiex:furnace-puddlingroof-n": [
+        2
+      ]
+    },
+    "multiblockRoles": {
+      "Firebox": [
+        {
+          "x": -2,
+          "y": 1,
+          "z": -1
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "Flue": [
+        {
+          "x": 3,
+          "y": 1,
+          "z": -1
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "z": -1
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "z": -1
+        }
+      ],
+      "SlagTap": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "nosnow": [
+        {
+          "x": 2,
+          "y": 0,
+          "z": -1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "z": -1
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": -1
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "z": -1
+        }
+      ]
+    }
+  },
+  "blockmaterial": "Metal",
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "drops": [],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "puddlinghearth"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/puddlinghearth",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/puddlinghearth",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/puddlinghearth",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/puddlinghearth",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Stage0/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 20.0,
+  "lightAbsorption": 0,
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

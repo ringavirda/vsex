@@ -1,0 +1,222 @@
+{
+  "setup": "molten-burn",
+  "live": "player break",
+  "description": "Iron at 1650 C is run down a canal and the canal is broken sneaking, so it lies as a puddle on the iron floor. The scenario player stands on the hot puddle for 4 s and loses 3 or 4 hit points. It then steps off, 0.33 game hours later the puddle has cooled to between 100 and 199 C, just under the burn temperature, and the player standing on it for another 3 s loses at most one more hit point. Live only: the harness has no player with health, and a canal cell burns only through the collision a client's physics reports, which the scenario player lacks, so the burn read is the puddle's.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "yard",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "F": {
+        "code": "iiex:castiron-floor-fire"
+      }
+    },
+    "layers": {
+      "1": [
+        "S==="
+      ],
+      "0": [
+        "ggFg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "call": {
+        "at": {
+          "of": "start"
+        },
+        "method": "ReceiveLiquidMetal",
+        "args": [
+          {
+            "stack": "game:ingot-iron"
+          },
+          40,
+          1650
+        ]
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "start"
+        },
+        "method": "ReceiveLiquidMetal",
+        "args": [
+          {
+            "stack": "game:ingot-iron"
+          },
+          40,
+          1650
+        ]
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "start"
+        },
+        "method": "ReceiveLiquidMetal",
+        "args": [
+          {
+            "stack": "game:ingot-iron"
+          },
+          40,
+          1650
+        ]
+      }
+    },
+    {
+      "wait": 8
+    },
+    {
+      "break": {
+        "at": [
+          2,
+          1,
+          0
+        ],
+        "sneak": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          1,
+          0
+        ],
+        "block": "iiex:moltenpuddle"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          1,
+          0
+        ],
+        "member": "Cell.CellTemperature",
+        "min": 1000
+      }
+    },
+    {
+      "expect": {
+        "player": {
+          "health": {
+            "min": 15,
+            "max": 15
+          }
+        }
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "wait": 4
+    },
+    {
+      "expect": {
+        "player": {
+          "health": {
+            "min": 10.9,
+            "max": 12.1
+          }
+        }
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          2,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "advance": {
+        "hours": 0.33
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          1,
+          0
+        ],
+        "member": "Cell.CellTemperature",
+        "min": 100,
+        "max": 199
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          1,
+          0
+        ],
+        "member": "Cell.CellAmount",
+        "min": 1
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "player": {
+          "health": {
+            "min": 10.9,
+            "max": 12.1
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 40,
+  "steady": [
+    9,
+    11
+  ],
+  "record": {},
+  "checks": []
+}

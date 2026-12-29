@@ -1,0 +1,315 @@
+{
+  "code": "casting-floorflask",
+  "class": "iiex.BlockSandCastingFloorFlask",
+  "entityClass": "iiex.BlockEntitySandCastingFloorFlask",
+  "attributes": {
+    "handbook": {
+      "page": "iiex-sandcasting",
+      "exclude": true
+    },
+    "reinforcable": true,
+    "itemViewsByType": {
+      "*-floor-*": {
+        "held": "hidden"
+      },
+      "*-pit-*": {
+        "kind": "multicell",
+        "guiRotation": [
+          -22.6,
+          0,
+          0
+        ]
+      }
+    },
+    "sandStationByType": {
+      "*-floor-*": {
+        "station": "floorflask",
+        "feedSides": true
+      },
+      "*-pit-*": {
+        "station": "pitflask",
+        "feedSides": true,
+        "launderFaces": [
+          {
+            "turns": 1
+          }
+        ]
+      }
+    },
+    "moltenSpoutByType": {
+      "*-floor-*": {
+        "lip": [
+          8.0,
+          15.0,
+          13.0
+        ],
+        "landing": 12.0,
+        "width": 2.0,
+        "depth": 1.0,
+        "hole": [
+          8.0,
+          14.0,
+          16.0
+        ]
+      },
+      "*-pit-*": {
+        "lip": [
+          8.0,
+          15.0,
+          13.0
+        ],
+        "landing": 12.0,
+        "width": 2.0,
+        "depth": 1.0,
+        "hole": [
+          8.0,
+          14.0,
+          16.0
+        ]
+      }
+    }
+  },
+  "blockmaterial": "Sand",
+  "requiredMiningTier": 0,
+  "resistance": 3.5,
+  "maxstacksize": 8,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "attributesByType": {
+    "*-floor-*": {
+      "layout": "iiex:casting/floorflask-floor"
+    },
+    "*-pit-*": {
+      "layout": "iiex:casting/floorflask-pit"
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "depth",
+      "states": [
+        "floor",
+        "pit"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "textures": {
+    "backing": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "burned": {
+      "base": "game:block/clay/vessel/sides/burned"
+    },
+    "andesite": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "sand": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "mainmaterial": {
+      "base": "game:block/stone/sand/basalt"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/sand",
+    "break": "game:block/sand",
+    "hit": "game:block/sand",
+    "walk": "game:walk/sand"
+  },
+  "entityBehaviorsByType": {
+    "*-floor-*": [
+      {
+        "name": "exlib.BEBehaviorMoltenCell",
+        "properties": {
+          "capacity": 3400,
+          "drainFitting": true
+        }
+      },
+      {
+        "name": "ExRightClickConstructable",
+        "properties": {
+          "stages": [
+            {
+              "name": "sand",
+              "requireStacks": [
+                {
+                  "type": "block",
+                  "code": "game:sand-*",
+                  "quantity": 2,
+                  "name": "iiex:rcc-ingredient-sand",
+                  "allowedVariants": [
+                    "andesite",
+                    "chalk",
+                    "chert",
+                    "conglomerate",
+                    "limestone",
+                    "claystone",
+                    "granite",
+                    "sandstone",
+                    "shale",
+                    "basalt",
+                    "peridotite",
+                    "phyllite",
+                    "slate",
+                    "bauxite"
+                  ],
+                  "storeWildCard": "rock"
+                }
+              ]
+            }
+          ],
+          "placedKeys": [
+            "rock"
+          ]
+        }
+      }
+    ],
+    "*-pit-*": [
+      {
+        "name": "exlib.BEBehaviorMoltenCell",
+        "properties": {
+          "capacity": 3400,
+          "drainFitting": true
+        }
+      },
+      {
+        "name": "ExRightClickConstructable",
+        "properties": {
+          "stages": [
+            {
+              "name": "sand",
+              "requireStacks": [
+                {
+                  "type": "block",
+                  "code": "game:sand-*",
+                  "quantity": 4,
+                  "name": "iiex:rcc-ingredient-sand",
+                  "allowedVariants": [
+                    "andesite",
+                    "chalk",
+                    "chert",
+                    "conglomerate",
+                    "limestone",
+                    "claystone",
+                    "granite",
+                    "sandstone",
+                    "shale",
+                    "basalt",
+                    "peridotite",
+                    "phyllite",
+                    "slate",
+                    "bauxite"
+                  ],
+                  "storeWildCard": "rock"
+                }
+              ]
+            }
+          ],
+          "placedKeys": [
+            "rock"
+          ]
+        }
+      }
+    ]
+  },
+  "shapebytype": {
+    "*-floor-n": {
+      "base": "iiex:casting/sandcastingfloorflask",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Bed/*",
+        "Rim/*",
+        "RimLow/*"
+      ]
+    },
+    "*-floor-e": {
+      "base": "iiex:casting/sandcastingfloorflask",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Bed/*",
+        "Rim/*",
+        "RimLow/*"
+      ]
+    },
+    "*-floor-s": {
+      "base": "iiex:casting/sandcastingfloorflask",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Bed/*",
+        "Rim/*",
+        "RimLow/*"
+      ]
+    },
+    "*-floor-w": {
+      "base": "iiex:casting/sandcastingfloorflask",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Bed/*",
+        "Rim/*",
+        "RimLow/*"
+      ]
+    },
+    "*-pit-n": {
+      "base": "iiex:casting/sandcastingpitflask",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Bed/*",
+        "RimDeep/*",
+        "RimLow/*",
+        "Rim/*"
+      ]
+    },
+    "*-pit-e": {
+      "base": "iiex:casting/sandcastingpitflask",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Bed/*",
+        "RimDeep/*",
+        "RimLow/*",
+        "Rim/*"
+      ]
+    },
+    "*-pit-s": {
+      "base": "iiex:casting/sandcastingpitflask",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Bed/*",
+        "RimDeep/*",
+        "RimLow/*",
+        "Rim/*"
+      ]
+    },
+    "*-pit-w": {
+      "base": "iiex:casting/sandcastingpitflask",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Bed/*",
+        "RimDeep/*",
+        "RimLow/*",
+        "Rim/*"
+      ]
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

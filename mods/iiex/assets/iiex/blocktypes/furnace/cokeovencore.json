@@ -1,0 +1,668 @@
+{
+  "code": "furnace",
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "cokeovencore"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "blockmaterial": "Ceramic",
+  "maxstacksize": 4,
+  "replaceable": 700,
+  "resistance": 2.5,
+  "lightAbsorption": 99,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "materialDensity": 2000,
+  "class": "iiex.BlockCokeOvenCore",
+  "entityClass": "iiex.BlockEntityCokeOven",
+  "textures": {
+    "all": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    },
+    "north": {
+      "base": "game:block/clay/brick/four/running/fire1",
+      "overlays": [
+        "iiex:block/furnace/n"
+      ]
+    },
+    "south": {
+      "base": "game:block/clay/brick/four/running/fire1",
+      "overlays": [
+        "iiex:block/furnace/co"
+      ]
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    }
+  },
+  "attributes": {
+    "multiblockStructure": {
+      "blockNumbers": {
+        "game:claybricks-good-fire": 1,
+        "*:@(air|coalpile|furnace-chargepile)": 2,
+        "game:brickslabs-fire-up-free": 3,
+        "game:brickslabs-fire-south-free": 4,
+        "iiex:furnace-cokeovencore-*": 5,
+        "iiex:furnace-cokechargedoor-n": 6,
+        "iiex:furnace-chargelid-n": 7,
+        "iiex:hopper-top-fire": 8,
+        "exlib:structurefiller": 9,
+        "game:air": 10
+      },
+      "offsets": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 0,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 5
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 0,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 0,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 2,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 2,
+          "w": 6
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 2,
+          "w": 9
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": -1,
+          "w": 3
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -1,
+          "w": 3
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": -1,
+          "w": 3
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 0,
+          "w": 3
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0,
+          "w": 10
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 0,
+          "w": 3
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 1,
+          "w": 3
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 1,
+          "w": 3
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 1,
+          "w": 3
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": -2,
+          "y": 2,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 2,
+          "w": 9
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 2,
+          "w": 9
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": 2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": 0,
+          "w": 8
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "z": 0,
+          "w": 7
+        }
+      ]
+    },
+    "multiblockFacings": {
+      "game:brickslabs-fire-south-free": [
+        2
+      ],
+      "iiex:furnace-cokechargedoor-n": [
+        2
+      ],
+      "iiex:furnace-chargelid-n": [
+        2
+      ]
+    },
+    "multiblockRoles": {
+      "Chargeable": [
+        {
+          "x": -1,
+          "y": 1,
+          "z": -1
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -1
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -1
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 1
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 1
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ]
+    }
+  },
+  "sounds": {
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

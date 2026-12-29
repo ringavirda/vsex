@@ -1,0 +1,1123 @@
+{
+  "setup": "main-strain",
+  "description": "Six cast main shafts in a line, along x so the mill's deck faces the same side in both runners, with a rolling mill at the end of it, driven by a harness source on the first shaft (800 kN*m falling to nothing at 10 rad/s, held to 0.5 rad/s until the fed pass is under way so that the pass is still in the rolls when it is read, a stand-in for a drive far stronger than the water wheel's 16.7 kN*m stall, so the line can be pushed past the 17.0 kN*m rating). The mill's rolling load is raised to 40 kN*m through iiex's RollingHotFlowStress (the bloom is 2 wide and the wide set's rolls are radius 3.0, so 26473.333 draws 40 kN*m) (a stand-in for a plant heavier than the shipped mill), and the mill is clicked once on its west gap cell to the 1.5 gap and a hot bloom is fed at the input deck and held in the pass, so every shaft carries 2.35 times its rating and takes strain at the rate over the rating per game hour. The calendar is moved by advance. After 0.4 h the strain stands near 0.7 and the cells are whole; the source is thrown to nothing and a further 0.4 h leaves the strain where it was (strain does not recover); the source is restored and 0.4 h more takes it to 1, and every cell shears and the line splits. The variants: ultimate (the mill's load is 700 kN*m, RollingHotFlowStress 463333.333, past the 634 kN*m the cast main parts at, and the cells shear the second the load arrives, before the strain could reach 1); holds (exlib's MpShaftFailure is off, the strain reaches 1 and the line keeps turning); split (two weak sources on the ends, the main loaded to nothing: the mid cell is broken by the world, both runs keep the speed they had and then settle at the speed of their own source, the cell is replaced and the runs meet between the two speeds). The strain figures include what the calendar moves between steps, so they are ranges. The shafts, the mill, its roll set and the bloom are granted by a pack under scope all, and the source is the creative mpenergy source the live runner stands beside the first shaft. The live runner runs the main case; the variants run in the harness. Granite blocks under the shaft line stand the run.",
+  "load": [
+    "game:wrench-iron"
+  ],
+  "config": {
+    "iiex": {
+      "RollingHotFlowStress": 26473.333,
+      "RollingCoolRate": 0
+    }
+  },
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          11,
+          1,
+          13
+        ],
+        "to": [
+          11,
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          13
+        ],
+        "to": [
+          8,
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          11,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          10,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          9,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s4",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          8,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s5",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          7,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s6",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          6,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "mill",
+        "code": "iiex:forming-rollingmill-n",
+        "at": [
+          3,
+          2,
+          13
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "mill"
+        },
+        "stack": "iiex:rollset-flatwide",
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "s1"
+        },
+        "network": "mpshaft",
+        "speed": 0.5,
+        "torque": 800000
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    }
+  ],
+  "seconds": 60,
+  "during": [
+    {
+      "at": 5,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "mill",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "control": "decknorth",
+            "with": {
+              "stack": "iiex:stock-bloom",
+              "temperature": 1100
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mill"
+            },
+            "member": "IsRolling",
+            "equals": true
+          }
+        },
+        {
+          "set": {
+            "at": {
+              "of": "mill"
+            },
+            "member": {
+              "_remaining": 100000
+            }
+          }
+        },
+        {
+          "power": {
+            "at": {
+              "of": "s1"
+            },
+            "network": "mpshaft",
+            "speed": 10,
+            "torque": 800000
+          }
+        }
+      ]
+    },
+    {
+      "at": 8,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Sheared",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 15,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "min": 36000,
+            "max": 44000
+          }
+        },
+        {
+          "wait": {
+            "until": {
+              "at": {
+                "of": "s2"
+              },
+              "member": "Strain",
+              "min": 0.1
+            },
+            "max": 5
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Strain",
+            "min": 0.1,
+            "max": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "at": 16,
+      "steps": [
+        {
+          "advance": {
+            "hours": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "at": 20,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Strain",
+            "min": 0.65,
+            "max": 0.75
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Sheared",
+            "equals": false
+          }
+        },
+        {
+          "power": {
+            "at": {
+              "of": "s1"
+            },
+            "network": "mpshaft",
+            "speed": 10,
+            "torque": 0
+          }
+        }
+      ]
+    },
+    {
+      "at": 30,
+      "steps": [
+        {
+          "advance": {
+            "hours": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "at": 34,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Strain",
+            "min": 0.65,
+            "max": 0.75
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Sheared",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 35,
+      "steps": [
+        {
+          "power": {
+            "at": {
+              "of": "s1"
+            },
+            "network": "mpshaft",
+            "speed": 10,
+            "torque": 800000
+          }
+        }
+      ]
+    },
+    {
+      "at": 45,
+      "steps": [
+        {
+          "advance": {
+            "hours": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "at": 50,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Sheared",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "member": "Strain",
+            "equals": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "s6"
+            },
+            "member": "Sheared",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "s2"
+            },
+            "network": "mpshaft",
+            "member": "Speed",
+            "max": 0.01
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "mill": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsRolling",
+                  "equals": true
+                },
+                "word": "rolling"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "s1": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Sheared",
+                  "equals": true
+                },
+                "word": "sheared"
+              },
+              "whole"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "s6": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Sheared",
+                  "equals": true
+                },
+                "word": "sheared"
+              },
+              "whole"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "s2": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Sheared",
+                  "equals": true
+                },
+                "word": "sheared"
+              },
+              "whole"
+            ]
+          },
+          "strain": {
+            "member": "Strain",
+            "unit": "of parting"
+          },
+          "torque": {
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "ultimate": {
+      "record": "main-strain-ultimate",
+      "config": {
+        "iiex": {
+          "RollingHotFlowStress": 463333.333
+        }
+      },
+      "seconds": 10,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "power": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "speed": 10,
+                "torque": 800000
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-bloom",
+                  "temperature": 1100
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "set": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": {
+                  "_remaining": 100000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 6,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Sheared",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s6"
+                },
+                "member": "Sheared",
+                "equals": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "holds": {
+      "record": "main-strain-holds",
+      "config": {
+        "exlib.industry": {
+          "MpShaftFailure": false
+        }
+      },
+      "during": [
+        {
+          "at": 5,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-bloom",
+                  "temperature": 1100
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "set": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": {
+                  "_remaining": 100000
+                }
+              }
+            },
+            {
+              "power": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "speed": 10,
+                "torque": 800000
+              }
+            }
+          ]
+        },
+        {
+          "at": 8,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Sheared",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 15,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "network": "mpshaft",
+                "member": "NodeTorqueNm()",
+                "min": 36000,
+                "max": 44000
+              }
+            },
+            {
+              "wait": {
+                "until": {
+                  "at": {
+                    "of": "s2"
+                  },
+                  "member": "Strain",
+                  "min": 0.1
+                },
+                "max": 5
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Strain",
+                "min": 0.1,
+                "max": 0.15
+              }
+            }
+          ]
+        },
+        {
+          "at": 16,
+          "steps": [
+            {
+              "advance": {
+                "hours": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "at": 20,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Strain",
+                "min": 0.65,
+                "max": 0.75
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Sheared",
+                "equals": false
+              }
+            },
+            {
+              "power": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "speed": 10,
+                "torque": 0
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "advance": {
+                "hours": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "at": 34,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Strain",
+                "min": 0.65,
+                "max": 0.75
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Sheared",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 35,
+          "steps": [
+            {
+              "power": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "speed": 10,
+                "torque": 800000
+              }
+            }
+          ]
+        },
+        {
+          "at": 45,
+          "steps": [
+            {
+              "advance": {
+                "hours": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "at": 50,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Sheared",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s2"
+                },
+                "member": "Strain",
+                "equals": 1
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s6"
+                },
+                "member": "Sheared",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 9.4,
+                "max": 9.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "split": {
+      "record": "main-strain-split",
+      "config": {
+        "iiex": {
+          "RollingHotFlowStress": 113.333
+        }
+      },
+      "after": {
+        "s6": [
+          {
+            "power": {
+              "at": {
+                "of": "s6"
+              },
+              "network": "mpshaft",
+              "speed": 20,
+              "torque": 0
+            }
+          }
+        ]
+      },
+      "seconds": 30,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "power": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "speed": 10,
+                "torque": 800000
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "power": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "speed": 10,
+                "torque": 3000
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "power": {
+                "at": {
+                  "of": "s6"
+                },
+                "network": "mpshaft",
+                "speed": 20,
+                "torque": 3000
+              }
+            }
+          ]
+        },
+        {
+          "at": 9,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 18,
+                "max": 19
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s6"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 18,
+                "max": 19
+              }
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "steps": [
+            {
+              "break": {
+                "at": {
+                  "of": "s3"
+                },
+                "by": "world"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 18,
+                "max": 19
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s6"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 18,
+                "max": 19
+              }
+            }
+          ]
+        },
+        {
+          "at": 18,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 9.5,
+                "max": 10.1
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s6"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 18.5,
+                "max": 19.5
+              }
+            }
+          ]
+        },
+        {
+          "at": 20,
+          "steps": [
+            {
+              "place": {
+                "id": "s3b",
+                "code": "iiex:mpenergy-shaft-main-we",
+                "at": [
+                  9,
+                  2,
+                  13
+                ],
+                "arms": "ew"
+              }
+            },
+            {
+              "wait": {
+                "seconds": 0.25
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 14,
+                "max": 19
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s6"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 14,
+                "max": 19
+              }
+            }
+          ]
+        },
+        {
+          "at": 25,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "s1"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 18,
+                "max": 19
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "s6"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 18,
+                "max": 19
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:rollset-flatwide",
+        "count": 1,
+        "until": "M10a"
+      },
+      {
+        "code": "iiex:stock-bloom",
+        "count": 1,
+        "until": "BH-C3"
+      }
+    ]
+  },
+  "timeout": 6000
+}

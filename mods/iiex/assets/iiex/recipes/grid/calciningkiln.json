@@ -1,0 +1,185 @@
+[
+  {
+    "name": "Calcining Kiln Core (Colored Brick)",
+    "ingredientPattern": "BT",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-kiln",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-kilncore-{brick}-n"
+    },
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "iiex:trowel-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "name": "Calcining Kiln Core (Fire Brick)",
+    "ingredientPattern": "BT",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-kiln",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-kilncore-fire-n"
+    },
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "iiex:trowel-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "name": "Calcining Kiln Core (Refractory Brick)",
+    "ingredientPattern": "BT",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-kiln",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-kilncore-fire-n"
+    },
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "iiex:trowel-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "name": "Calcining Kiln Draw Eye",
+    "ingredientPattern": "FD,N_",
+    "width": 2,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-kiln",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-kilneye-left-n"
+    },
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "iiex:cast-kilneye-frame"
+      },
+      "D": {
+        "type": "item",
+        "code": "iiex:cast-kilneye-door"
+      },
+      "N": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "name": "Calcining Kiln Cone",
+    "ingredientPattern": "CP",
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-kilncone"
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "iiex:cast-kiln-cone"
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:cast-kiln-floorplate",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "name": "Calcining Kiln Head",
+    "ingredientPattern": "HRB,T__",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-kilnhead"
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "iiex:cast-kiln-head"
+      },
+      "R": {
+        "type": "item",
+        "code": "iiex:cast-kiln-ringsegment",
+        "quantity": 4
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 4
+      },
+      "T": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      }
+    }
+  }
+]

@@ -1,0 +1,1122 @@
+{
+  "setup": "station-refusals",
+  "description": "The drawing table and the workbench as play-stations leaves them, worked through their windows against the inputs they must not take. The table refuses a draw with parchment and no medium, a draw naming an item that is no diagram, and a draw of a second diagram over a different one in the output, each leaving its inputs, and stacks a repeat draw of the same one. The bench crafts the game's 3 x 3 chest recipe (eight planks around a nails and strips) in its 5 x 5 grid, and, the player's inventory filled with planks, pressed on a product that does not stack, the chest, it keeps the chest in the output slot and leaves the grid's bill whole on every press after. A second bench takes the canal straight's fire brick bill (four fire clay, a good fire brick, a gap, a good fire brick, four fire clay across the middle row) and refuses it twice, with its diagram slot empty and with the flask diagram in the slot, leaving the bill whole both times. A sand casting small flask and a floor flask, each rammed full, refuse the other's pattern and leave their sand unpressed: the floor flask a canal plate pattern and the small flask the chequer plates pattern, after which each takes its own. A pit flask and a second floor flask, each rammed full, refuse the other's pattern and leave their sand unpressed: the pit flask the spur gear blank pattern and the floor flask the roller blanks pattern, after which each takes its own.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      9,
+      0
+    ],
+    "legend": {
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "0": [
+        ".gg..........gg.",
+        "g..g........g..g",
+        "g..g........g..g",
+        ".gg..........gg."
+      ],
+      "-1": [
+        "................",
+        ".gg..........gg.",
+        ".gg..........gg.",
+        "................"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-canal",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:paper-parchment",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            10,
+            25,
+            105,
+            105,
+            101,
+            120,
+            58,
+            100,
+            105,
+            97,
+            103,
+            114,
+            97,
+            109,
+            45,
+            109,
+            111,
+            108,
+            116,
+            101,
+            110,
+            45,
+            99,
+            97,
+            110,
+            97,
+            108
+          ],
+          "clicks": [
+            {
+              "in": "search",
+              "text": "canal"
+            },
+            {
+              "in": "list",
+              "row": "iiex:diagram-molten-canal"
+            },
+            "draw"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "ParchmentCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:charcoal",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            10,
+            13,
+            103,
+            97,
+            109,
+            101,
+            58,
+            99,
+            104,
+            97,
+            114,
+            99,
+            111,
+            97,
+            108
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "MediumCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "ParchmentCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            10,
+            25,
+            105,
+            105,
+            101,
+            120,
+            58,
+            100,
+            105,
+            97,
+            103,
+            114,
+            97,
+            109,
+            45,
+            109,
+            111,
+            108,
+            116,
+            101,
+            110,
+            45,
+            99,
+            97,
+            110,
+            97,
+            108
+          ],
+          "clicks": [
+            {
+              "in": "search",
+              "text": "canal"
+            },
+            {
+              "in": "list",
+              "row": "iiex:diagram-molten-canal"
+            },
+            "draw"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCode",
+        "equals": "iiex:diagram-molten-canal"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "MediumCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "ParchmentCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:charcoal",
+          "count": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:paper-parchment",
+          "count": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            10,
+            22,
+            105,
+            105,
+            101,
+            120,
+            58,
+            100,
+            105,
+            97,
+            103,
+            114,
+            97,
+            109,
+            45,
+            112,
+            105,
+            112,
+            101,
+            45,
+            98,
+            101,
+            110,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCode",
+        "equals": "iiex:diagram-molten-canal"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "MediumCount",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "ParchmentCount",
+        "equals": 2
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            10,
+            25,
+            105,
+            105,
+            101,
+            120,
+            58,
+            100,
+            105,
+            97,
+            103,
+            114,
+            97,
+            109,
+            45,
+            109,
+            111,
+            108,
+            116,
+            101,
+            110,
+            45,
+            99,
+            97,
+            110,
+            97,
+            108
+          ],
+          "clicks": [
+            {
+              "in": "search",
+              "text": "canal"
+            },
+            {
+              "in": "list",
+              "row": "iiex:diagram-molten-canal"
+            },
+            "draw"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "DrawnCount",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "MediumCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "ParchmentCount",
+        "equals": 1
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "close": true
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "game:chest-east"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:plank-oak",
+          "count": 12
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 2,
+          "stack": "game:plank-oak",
+          "count": 12
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 5,
+          "stack": "game:plank-oak",
+          "count": 12
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 7,
+          "stack": "game:plank-oak",
+          "count": 12
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:metalnailsandstrips-iron",
+          "count": 12
+        }
+      }
+    },
+    {
+      "fillInventory": {
+        "code": "game:plank-oak"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "press": {
+          "id": 1002,
+          "clicks": [
+            "craft"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 55
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "press": {
+          "id": 1002,
+          "clicks": [
+            "craft"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 55
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "place": {
+        "id": "bench2",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          6,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench2"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "put": {
+          "slot": 10,
+          "stack": "game:clay-fire",
+          "count": 4
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "put": {
+          "slot": 11,
+          "stack": "game:claybricks-good-fire",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "put": {
+          "slot": 13,
+          "stack": "game:claybricks-good-fire",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "put": {
+          "slot": 14,
+          "stack": "game:clay-fire",
+          "count": 4
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "press": {
+          "id": 1002
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench2"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 2.5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench2"
+        },
+        "member": "ProductCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench2"
+        },
+        "member": "GridCount",
+        "equals": 10
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "put": {
+          "slot": 26,
+          "stack": "iiex:diagram-molten-smallflask",
+          "count": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench2"
+        },
+        "member": "DiagramCode",
+        "equals": "iiex:diagram-molten-smallflask"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "press": {
+          "id": 1002
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench2"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 2.5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench2"
+        },
+        "member": "ProductCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench2"
+        },
+        "member": "GridCount",
+        "equals": 10
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench2"
+        },
+        "close": true
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          10,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask"
+      }
+    },
+    {
+      "place": {
+        "id": "cell",
+        "code": "iiex:casting-smallflask-n",
+        "at": [
+          14,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cell"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:pattern-castcanalplate"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cell"
+        },
+        "with": {
+          "stack": "iiex:pattern-castchequerplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cell"
+        },
+        "member": "HasImpression",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:pattern-castchequerplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cell"
+        },
+        "with": {
+          "stack": "iiex:pattern-castcanalplate"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cell"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "place": {
+        "id": "pit",
+        "code": "iiex:casting-floorflask-pit-n",
+        "at": [
+          18,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "pit"
+      }
+    },
+    {
+      "place": {
+        "id": "flask2",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          22,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask2"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "pit"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask2"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "pit"
+        },
+        "with": {
+          "stack": "iiex:pattern-castgearblankspur"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "pit"
+        },
+        "member": "HasImpression",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask2"
+        },
+        "with": {
+          "stack": "iiex:pattern-castrollerblanks"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask2"
+        },
+        "member": "HasImpression",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "pit"
+        },
+        "with": {
+          "stack": "iiex:pattern-castrollerblanks"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "pit"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask2"
+        },
+        "with": {
+          "stack": "iiex:pattern-castgearblankspur"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask2"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {}
+}

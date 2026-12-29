@@ -1,0 +1,27 @@
+name: test
+description: Runs one area's tests, without the classes heavy-tests.txt names.
+
+inputs:
+  filter:
+    description: The dotnet test filter that selects the area.
+    required: true
+  assemblies:
+    description: An extended regular expression of the area's test assemblies; each must run tests.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FILTER: ${{ inputs.filter }}
+        ASSEMBLIES: ${{ inputs.assemblies }}
+      run: |
+        heavy=$(awk '{ sub(/#.*/, ""); if (NF) printf "&FullyQualifiedName!~.%s.", $1 }' heavy-tests.txt)
+        bash scripts/exmod.sh test -Filter "($FILTER)$heavy" | tee "$RUNNER_TEMP/test.log"
+        # exmod passes an assembly in which the filter matches nothing.
+        grep -qE "^PASS +[^ ]+/($ASSEMBLIES) .*Total:" "$RUNNER_TEMP/test.log"
+        if grep -E "^PASS +[^ ]+/($ASSEMBLIES) +no test matched" "$RUNNER_TEMP/test.log"; then
+          echo "::error::the filter matched no test in an assembly of this area"
+          exit 1
+        fi

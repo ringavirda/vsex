@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Small Flask",
+    "ingredientPattern": "_PP__,_PNP_,_SF__,_____,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-smallflask",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:casting-smallflask-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "game:sand-*",
+        "quantity": 1
+      }
+    }
+  }
+]

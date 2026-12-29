@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:drillpress/drill-blower-crosshead",
+  "machine": "iiex:drillpress",
+  "inputs": [{ "type": "item", "code": "bbm:blower-crosshead-planed" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-crosshead" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 1 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "blank" },
+  "work": { "step": "drill", "material": "castiron", "wear": 1 }
+}

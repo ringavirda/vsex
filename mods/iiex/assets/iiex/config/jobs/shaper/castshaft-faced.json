@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/castshaft-faced",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castshaft"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:castshaft-faced"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 4
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "lapfaces",
+    "clip": "feed-lapfaces",
+    "stroke": "cyclearbor"
+  },
+  "work": {
+    "step": "plane",
+    "material": "castiron",
+    "wear": 1
+  }
+}

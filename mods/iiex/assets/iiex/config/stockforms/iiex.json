@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "forms": [
+    {
+      "name": "bloom",
+      "baseWidth": 2,
+      "baseThickness": 2,
+      "maxWidth": 4,
+      "baseLength": 5,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/bloom",
+      "baseElement": "Bloom1",
+      "setSpread": { "flatwide": 0.33333334, "grooved": -1 }
+    },
+    {
+      "name": "merchantbar",
+      "baseWidth": 2,
+      "baseThickness": 0.5,
+      "maxWidth": 2,
+      "baseLength": 20,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/bloom",
+      "baseElement": "MerchantBar"
+    },
+    {
+      "name": "platebar",
+      "baseWidth": 4,
+      "baseThickness": 0.25,
+      "maxWidth": 4,
+      "baseLength": 20,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/bloom",
+      "baseElement": "PlateBar"
+    },
+    {
+      "name": "pile2",
+      "baseWidth": 2,
+      "baseThickness": 2,
+      "maxWidth": 2,
+      "baseLength": 10,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/pile",
+      "baseElement": "Pile2",
+      "setSpread": { "grooved": -1 },
+      "pile": true
+    },
+    {
+      "name": "pile4",
+      "baseWidth": 2,
+      "baseThickness": 2,
+      "maxWidth": 2,
+      "baseLength": 20,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/pile",
+      "baseElement": "Pile4",
+      "setSpread": { "grooved": -1 },
+      "pile": true,
+      "broadsideOn": ["flatwide"]
+    },
+    {
+      "name": "rodpile",
+      "baseWidth": 2,
+      "baseThickness": 2,
+      "maxWidth": 2,
+      "baseLength": 10,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/pile",
+      "baseElement": "Pile2",
+      "pile": true
+    },
+    {
+      "name": "bloompile2",
+      "baseWidth": 4,
+      "baseThickness": 2,
+      "maxWidth": 4,
+      "baseLength": 5,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/bloom",
+      "baseElement": "BloomPile2"
+    },
+    {
+      "name": "bloompilerod",
+      "baseWidth": 2,
+      "baseThickness": 2,
+      "maxWidth": 2,
+      "baseLength": 10,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/bloom",
+      "baseElement": "BloomPileRod"
+    },
+    {
+      "name": "bloompile4",
+      "baseWidth": 4,
+      "baseThickness": 4,
+      "maxWidth": 4,
+      "baseLength": 5,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/bloom",
+      "baseElement": "BloomPile4"
+    },
+    {
+      "name": "squarebar",
+      "baseWidth": 1,
+      "baseThickness": 1,
+      "maxWidth": 1,
+      "baseLength": 20,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/pile",
+      "baseElement": "SquareBar",
+      "setSpread": { "grooved": -1 }
+    },
+    {
+      "name": "smallsquare",
+      "baseWidth": 0.5,
+      "baseThickness": 0.5,
+      "maxWidth": 0.5,
+      "baseLength": 20,
+      "spreadExponent": 0,
+      "shape": "iiex:forming/pile",
+      "baseElement": "SmallSquare",
+      "setSpread": { "grooved": -1 }
+    }
+  ],
+  "feedstock": [
+    { "offered": "game:rod-iron", "entersAs": "iiex:stock-pile2" },
+    { "offered": "iiex:merchantbar", "entersAs": "iiex:stock-merchantbar" },
+    { "offered": "iiex:platebar", "entersAs": "iiex:stock-platebar" },
+    { "offered": "iiex:squarebar", "entersAs": "iiex:stock-squarebar" },
+    { "offered": "iiex:smallsquare", "entersAs": "iiex:stock-smallsquare" }
+  ]
+}

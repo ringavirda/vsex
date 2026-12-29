@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castbreastwheellargebeam",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 413 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-breastwheellarge-beam",
+      "quantity": 7
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheellargebeam",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castbreastwheellargebeam"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.4595
+  }
+}

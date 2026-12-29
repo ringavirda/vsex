@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/roll-grooved-bottom",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castrollerblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:roll-grooved-bottom"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 36
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "rolls",
+    "carrier": "iiex:lathe/carrier-l",
+    "clip": "feed-l1-grooved-bottom"
+  },
+  "work": {
+    "step": "turn",
+    "material": "castiron",
+    "length": 43.6,
+    "across": 8.0,
+    "diagram": "iiex:diagram-item-rollersgrooved-bottom",
+    "wear": 1
+  }
+}

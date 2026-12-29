@@ -1,0 +1,8 @@
+iiex:manualfluidpump-n | clear | lands iiex:manualfluidpump-s at (0,0,0) with 1 fillers | - | from the north *; from above s; from below s
+iiex:manualfluidpump-n | wall | refused notreplaceable | (0,0,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:manualfluidpump-n | player | refused entityintersecting | (0,0,0) (0,1,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:manualfluidpump-n | animal | refused entityintersecting | (0,0,0) (0,1,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:manualfluidpump-n | wall | refused notenoughspace | (0,1,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:manualfluidpump-n | clear | lands iiex:manualfluidpump-w at (0,0,0) with 1 fillers | - | from the east *; from above w; from below w
+iiex:manualfluidpump-n | clear | lands iiex:manualfluidpump-n at (0,0,0) with 1 fillers | - | from the south *; from above nud; from below nud
+iiex:manualfluidpump-n | clear | lands iiex:manualfluidpump-e at (0,0,0) with 1 fillers | - | from the west *; from above e; from below e

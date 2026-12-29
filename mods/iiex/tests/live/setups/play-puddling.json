@@ -1,0 +1,4323 @@
+{
+  "setup": "play-puddling",
+  "live": "playthrough",
+  "description": "The fifth stage, started from the plot play-power leaves: its breast wheel, coupling, flywheel, main shafts and take-off are standing, re-seated at their cells (wheel at 12,0,18, the main along x 13 from z 16 to z 10 with the take-off on its east side at 14,1,11), and the belly helve is built on that main, its cam ring in the main's line at 13,2,9 where play-power's frame stood, the frame laid facing west so the helve lies across the main (principal at 15,1,9, standards at x 12). The design table and the workbench are built again, the bellyhelve diagram and the puddling hearth's are drawn at the table, and the helve's parts are worked at the bench and vice from granted castings, the frame crafted, two of the nine cast coupling boxes play-power-foundry-small hands on worked at the vice into the two iiex:couplingbox the helve's drive faces take, the helve completed by its seven stages. The rebuilt puddling furnace stands 16 cells east of the plot it was drawn on and one cell down, its hearth principal at 21,0,5, the fire end west of it and the chimney ring east. The firebox, roof, chimney top and damper pull are crafted at the bench from the hearth's diagram, brick, mortar, planks, casing plates and the top's casting, the flue blocks in the grid from refractory brick and mortar, and the hearth from its cast sides kit and a hammer. The hearth is set down with the firebox beside it, the hearth's 23-cell foot is laid in fire and refractory brick, and the chimney's lowest course, a ring of eight fire bricks, is laid and hooped with a thin hoop in one click. Seven flue blocks are stood one on another in the middle from that course up. The roof is set, the chimney top on the top flue block and the damper pull on the foot below it, and the top, the pull and the hearth are completed, which pays their stages, the fire end's and the roof's from the pack and raises their parts. Five lengths of chain are hung from the pull to the top with a hammer in the off hand before the hearth is completed. The fire end's fireplace is filled with 9 coke and the furnace refuses to light with the casing unfitted. The player threads 32 bolt blanks with the screw plate at the vice, 24 and then 8, carries the bolts in the hotbar and fits the casing's ironwork with the wrench in the off hand: a buckstay click on the fire end's north face before its plates is refused and takes nothing, then plates, buckstays and bands course by course on the foot, the fire end and the hearth (71 plates, 37 buckstays, 9 bands and 17 bolts), after which the furnace may light. Stand-ins and grants: the 32 bolt blanks, vice parts, screw plate, file, calipers and hand drill (CL1), the chains (CL1), the trowel (IG32t), the helve's castings (POUR-MACH), the hearth's sides and sole plates, the casing plates, buckstays and bands (POUR-PUD; the stage bills of the completed parts need 5 buckstays and 14 bolts beyond the casing's), the smithed lifter, prop and faces (BH-C4b), three main shafts (SH1), the thin hoop (BANDHORN), the chimney top's casting, and the helve frame facing west (BH-FACE): the harness has no player to place the frame as a player facing west would, and the frame holds no drop for the pack to pay a rotated placing, so the west frame is granted beside the crafted north one. The stream is then laid as play-power's, a granite channel with the rapid water running down it to the wheel and the sluice turned four times to Notch 4 (the plate heat needs Notch 3 or above), and the main spins up past 2 rad/s with the helve propped, before any ball is drawn. The player crafts a batch of puddling fettle from 6 crushed iron, the rabbling bar and the paddle, sets the dried shank ladle in front of the tap-hole, opens the main door, fettles the bed with the batch of 4 in one click and charges 4 pigs, two to each of the bed's two rows, shuts the door, fills the fire end's grate with 12 coke, throws the damper open on its pull and lights the fireplace with a flame held to it. The calendar runs on 0.02 game hours at a time until the charge is a third melted, then on 0.005 at a time until it has melted down to a bath of 300 u at 1400 C or more, so the bath forms in a tick of one melt cycle and not in a lump that boils it unstirred past its hold; the small working door is opened and the bar works the boiling bath, a stroke, 0.01 game hours on and a 3 s wait, until its carbon is down to 0.05, it is then left 0.005 game hours and stroked as soon as the hearth is ready, round after round, until a stroke at nature has gathered the first ball, and the damper is thrown shut behind it, inside that stroke's hold, with the other 250 u of iron whole; five more strokes, each as soon as the hearth is ready for the next, gather the other 5 balls of 50 u onto the bed before the shut chamber is too cold to gather. The damper is thrown open, the main door is opened and the paddle draws the 6 balls into the hotbar, leaving the 75 u of cinder, and the stopped tap-hole is broken out with the rabbling bar, the 75 u running into the ladle. The balls go straight from the furnace to the helve and are never reheated: each is laid from the slot that holds a ball, at 750 C or more, the helve is knocked off its prop, and the finished bloom, which leaves the pad as a dropped stack, is picked up into an empty slot with tongs held in the off hand and the helve is propped again. Tongs are in the off hand for every click and every slot change that has a hot stack in the active slot, as a player's are, and the slot a hot stack is laid from is chosen by the item it holds. The six blooms are handed back to the pack and joined in the crafting grid, four to a four-bloom pile and two to a two-bloom pile, which come out cold, the blooms having been handed back as fresh stacks (a pile joined from hot blooms keeps their mean heat); a vanilla forge and bellows are set at 3,0,9 and 2,0,9, and each pile is heated there on 2 coke, 30 pumps of the bellows, and laid whole on the pad hot with the helve propped out. The helve beats the four-bloom pile to one game:metalplate-iron and the two-bloom pile to one game:ingot-iron, each picked up with tongs.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:wrench-iron",
+    "game:water-*",
+    "game:tongs",
+    "game:crowbar-*"
+  ],
+  "steps": [
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 24
+        },
+        "seconds": 48.5
+      },
+      "gives": {
+        "iiex:bolt": 24
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 8
+        },
+        "seconds": 16.5
+      },
+      "gives": {
+        "iiex:bolt": 8
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:legvice"
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-bellyhelve",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-furnace-puddlinghearth",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bush-brass",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-helve"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-standard",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-camring"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-propstand"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-anvil"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:forming-bellyhelve-n"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:furnace-puddlinghearth-n"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:furnace-puddlingfirebox-n"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:furnace-puddlingroof-n"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:furnace-puddlingtop-n"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:furnace-puddlingpull-n"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:flue-straight-tier1-ud",
+        "times": 2
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          18
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          16
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          14
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "takeoff",
+        "code": "iiex:mpenergy-takeoff-n",
+        "at": [
+          14,
+          1,
+          11
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "takeoff"
+      }
+    },
+    {
+      "place": {
+        "id": "s6",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "helve",
+        "code": "iiex:forming-bellyhelve-w",
+        "at": [
+          15,
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "helve"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -2
+          ]
+        },
+        "network": "mpshaft",
+        "member": "Speed",
+        "max": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "s6"
+        },
+        "network": "mpshaft",
+        "member": "Nodes.Count",
+        "equals": 9
+      }
+    },
+    {
+      "place": {
+        "id": "hearth",
+        "code": "iiex:furnace-puddlinghearth-n",
+        "at": [
+          21,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "fire",
+        "code": "iiex:furnace-puddlingfirebox-n",
+        "at": [
+          19,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          23,
+          0,
+          3
+        ],
+        "to": [
+          25,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          25,
+          0,
+          4
+        ],
+        "to": [
+          25,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          23,
+          0,
+          5
+        ],
+        "to": [
+          25,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          25,
+          1,
+          3
+        ],
+        "to": [
+          25,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          25,
+          1,
+          5
+        ],
+        "to": [
+          25,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          23,
+          2,
+          3
+        ],
+        "to": [
+          23,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          25,
+          2,
+          3
+        ],
+        "to": [
+          25,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          23,
+          2,
+          5
+        ],
+        "to": [
+          23,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          25,
+          2,
+          5
+        ],
+        "to": [
+          25,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          23,
+          0,
+          4
+        ],
+        "to": [
+          24,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          23,
+          1,
+          3
+        ],
+        "to": [
+          24,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          25,
+          1,
+          4
+        ],
+        "to": [
+          25,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          23,
+          1,
+          5
+        ],
+        "to": [
+          24,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          24,
+          2,
+          3
+        ],
+        "to": [
+          24,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          25,
+          2,
+          4
+        ],
+        "to": [
+          25,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:refractorybricks-good-tier1",
+        "from": [
+          24,
+          2,
+          5
+        ],
+        "to": [
+          24,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          23,
+          3,
+          3
+        ],
+        "to": [
+          25,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          23,
+          3,
+          4
+        ],
+        "to": [
+          23,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          25,
+          3,
+          4
+        ],
+        "to": [
+          25,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          23,
+          3,
+          5
+        ],
+        "to": [
+          25,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          23,
+          3,
+          3
+        ],
+        "with": {
+          "stack": "iiex:hoop-thin"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          23,
+          3,
+          3
+        ],
+        "block": "iiex:hoopedbrick-thin*"
+      }
+    },
+    {
+      "place": {
+        "id": "roof",
+        "code": "iiex:furnace-puddlingroof-n",
+        "at": [
+          20,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "iiex:flue-straight-tier1-ud",
+        "from": [
+          24,
+          3,
+          4
+        ],
+        "to": [
+          24,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "top",
+        "code": "iiex:furnace-puddlingtop-n",
+        "at": [
+          24,
+          10,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "pull",
+        "code": "iiex:furnace-puddlingpull-n",
+        "at": [
+          24,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "top"
+      }
+    },
+    {
+      "complete": {
+        "of": "pull"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          24,
+          1,
+          6
+        ],
+        "with": {
+          "stack": "iiex:chain-iron",
+          "count": 5
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "returns": true
+      }
+    },
+    {
+      "complete": {
+        "of": "hearth"
+      }
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "top"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "pull"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "StructureComplete",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "CasingComplete",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          1,
+          5
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:coke",
+          "count": 9
+        },
+        "control": "mouth",
+        "keys": [
+          "ctrl"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "CanIgnite",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          16,
+          -1,
+          11
+        ],
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 17
+        },
+        "keep": true,
+        "returns": false
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "use": {
+        "at": [
+          23,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 4
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          25,
+          0,
+          4
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 1
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0,
+        "face": "e"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          23,
+          0,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 4
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          23,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          25,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          23,
+          0,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          25,
+          0,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          23,
+          0,
+          3
+        ],
+        "block": "iiex:furnace-*"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 1
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "slot": 5,
+        "code": "iiex:castbuckstay",
+        "count": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 8
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 8
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 8
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          0,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 8
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          1,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 6
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          2,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 8
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 2
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0,
+        "face": "w"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          2,
+          4
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 2
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0,
+        "face": "w"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 4
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 4
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castplate-casing",
+          "count": 4
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          20,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          0,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          0,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 2
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          20,
+          0,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 2
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0,
+        "face": "w"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          22,
+          0,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castbuckstay",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band",
+          "count": 3
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band",
+          "count": 2
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          20,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band",
+          "count": 2
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          22,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band",
+          "count": 2
+        },
+        "offHand": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "CasingComplete",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "FootComplete",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "CanIgnite",
+        "equals": true
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          17
+        ],
+        "to": [
+          23,
+          2,
+          19
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          17
+        ],
+        "to": [
+          22,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          19
+        ],
+        "to": [
+          22,
+          3,
+          19
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "Notch",
+        "min": 3
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          18
+        ],
+        "to": [
+          16,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          18
+        ],
+        "to": [
+          17,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          18
+        ],
+        "to": [
+          18,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          18
+        ],
+        "to": [
+          19,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          18
+        ],
+        "to": [
+          20,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          18
+        ],
+        "to": [
+          21,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          18
+        ],
+        "to": [
+          22,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve",
+            "cell": [
+              0,
+              1,
+              -2
+            ]
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "max": -2.0
+        },
+        "max": 200
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -2
+          ]
+        },
+        "network": "mpshaft",
+        "member": "Speed",
+        "max": -2.0
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:puddlingfettle"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:tool-rabble"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:tool-paddle"
+      }
+    },
+    {
+      "place": {
+        "id": "ladle",
+        "code": "iiex:molten-shankladle-riveted-dried-n",
+        "at": [
+          21,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          2,
+          5
+        ],
+        "returns": true,
+        "face": "s",
+        "aim": "ray"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "MainDoorOpen",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:puddlingfettle",
+          "count": 4
+        },
+        "returns": true,
+        "control": "bed"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:pig",
+          "count": 1
+        },
+        "returns": true,
+        "control": "bed"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:pig",
+          "count": 1
+        },
+        "returns": true,
+        "control": "bed"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:pig",
+          "count": 1
+        },
+        "returns": true,
+        "control": "bed"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:pig",
+          "count": 1
+        },
+        "returns": true,
+        "control": "bed"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.PigCount",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.NeedsFettle",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "IsPlugged",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          2,
+          5
+        ],
+        "returns": true,
+        "face": "s",
+        "aim": "ray"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "MainDoorOpen",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          1,
+          5
+        ],
+        "with": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "returns": true,
+        "control": "mouth",
+        "keys": [
+          "ctrl"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          24,
+          1,
+          6
+        ],
+        "returns": true,
+        "control": "pull"
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          19,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.MeltProgress",
+          "min": 0.3
+        },
+        "max": 200,
+        "steps": [
+          {
+            "advance": {
+              "hours": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.HasBath",
+          "equals": true
+        },
+        "max": 400,
+        "steps": [
+          {
+            "advance": {
+              "hours": 0.005
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "InternalTemperature",
+        "min": 1400
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BathUnits",
+        "equals": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.PigCount",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          5
+        ],
+        "returns": true,
+        "keys": [
+          "sneak"
+        ],
+        "control": "smalldoor",
+        "face": "s"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "SmallDoorOpen",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.Carbon",
+          "max": 0.05
+        },
+        "max": 80,
+        "steps": [
+          {
+            "interact": {
+              "at": [
+                21,
+                1,
+                5
+              ],
+              "returns": true,
+              "with": {
+                "stack": "iiex:tool-rabble"
+              },
+              "face": "s"
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.01
+            }
+          },
+          {
+            "wait": 3
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.BallsOnBed",
+          "min": 1
+        },
+        "max": 40,
+        "steps": [
+          {
+            "advance": {
+              "hours": 0.005
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "hearth"
+                },
+                "member": "Hearth.StrokeReady",
+                "equals": true
+              },
+              "max": 10
+            }
+          },
+          {
+            "interact": {
+              "at": [
+                21,
+                1,
+                5
+              ],
+              "returns": true,
+              "with": {
+                "stack": "iiex:tool-rabble"
+              },
+              "face": "s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          24,
+          1,
+          6
+        ],
+        "returns": true,
+        "control": "pull"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Damper.IsOpen",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.AtNature",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BathUnits",
+        "equals": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.IronUnits",
+        "equals": 250
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "InternalTemperature",
+        "min": 1400
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.StrokeReady",
+          "equals": true
+        },
+        "max": 10
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          5
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "s"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 2
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.StrokeReady",
+          "equals": true
+        },
+        "max": 10
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          5
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "s"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 3
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.StrokeReady",
+          "equals": true
+        },
+        "max": 10
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          5
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "s"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 4
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.StrokeReady",
+          "equals": true
+        },
+        "max": 10
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          5
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "s"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 5
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "hearth"
+          },
+          "member": "Hearth.StrokeReady",
+          "equals": true
+        },
+        "max": 10
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          5
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "s"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 6
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          24,
+          1,
+          6
+        ],
+        "returns": true,
+        "control": "pull"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Damper.IsOpen",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          2,
+          5
+        ],
+        "returns": true,
+        "face": "s",
+        "aim": "ray"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "MainDoorOpen",
+        "equals": true
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-paddle"
+        },
+        "control": "bed",
+        "seconds": 4
+      },
+      "gives": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 5
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-paddle"
+        },
+        "control": "bed",
+        "seconds": 4
+      },
+      "gives": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 4
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-paddle"
+        },
+        "control": "bed",
+        "seconds": 4
+      },
+      "gives": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 3
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-paddle"
+        },
+        "control": "bed",
+        "seconds": 4
+      },
+      "gives": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 2
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-paddle"
+        },
+        "control": "bed",
+        "seconds": 4
+      },
+      "gives": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 1
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          4
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-paddle"
+        },
+        "control": "bed",
+        "seconds": 4
+      },
+      "gives": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsOnBed",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:puddled-ironball",
+        "count": 6
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BallsRemaining",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.CinderUnits",
+        "equals": 75
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          0,
+          5
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "control": "tap"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "IsPlugged",
+        "equals": false
+      }
+    },
+    {
+      "wait": 10
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.MeltProgress",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.CinderUnits",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hearth"
+        },
+        "member": "Hearth.BathUnits",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ladle"
+        },
+        "member": "CurrentUnitAmount",
+        "equals": 75
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "IsPropped",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -2
+          ]
+        },
+        "network": "mpshaft",
+        "member": "Speed",
+        "max": -2.0
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:puddled-ironball",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      },
+      "draws": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Balls",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 750
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 90
+      }
+    },
+    {
+      "select": {
+        "slot": 0,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloom",
+        "count": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:puddled-ironball",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      },
+      "draws": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Balls",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 750
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 90
+      }
+    },
+    {
+      "select": {
+        "slot": 3,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloom",
+        "count": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:puddled-ironball",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      },
+      "draws": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Balls",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 750
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 90
+      }
+    },
+    {
+      "select": {
+        "slot": 4,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloom",
+        "count": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:puddled-ironball",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      },
+      "draws": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Balls",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 750
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 90
+      }
+    },
+    {
+      "select": {
+        "slot": 5,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloom",
+        "count": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:puddled-ironball",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      },
+      "draws": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Balls",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 750
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 90
+      }
+    },
+    {
+      "select": {
+        "slot": 6,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloom",
+        "count": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:puddled-ironball",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      },
+      "draws": {
+        "iiex:puddled-ironball": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Balls",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 750
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "keep": true,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 90
+      }
+    },
+    {
+      "select": {
+        "slot": 7,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloom",
+        "count": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "forge",
+        "code": "game:forge",
+        "at": [
+          3,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "fbellows",
+        "code": "game:bellows-small-east",
+        "at": [
+          2,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          16,
+          2,
+          17
+        ],
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          16,
+          2,
+          17
+        ],
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          16,
+          2,
+          17
+        ],
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          16,
+          2,
+          17
+        ],
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:stock-bloom",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          16,
+          2,
+          17
+        ],
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:stock-bloompile4"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:stock-bloompile2"
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "with": {
+          "stack": "game:coke",
+          "count": 2
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "ignite": {
+        "at": {
+          "of": "forge"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "member": "IsBurning",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "with": {
+          "stack": "iiex:stock-bloompile4"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "member": "WorkItemSlot.Empty",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 30,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "fbellows"
+              },
+              "face": "u",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "face": "u",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloompile4",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:stock-bloompile4",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Blooms",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 900
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 300
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "game:metalplate-iron",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "game:metalplate-iron",
+        "count": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "with": {
+          "stack": "game:coke",
+          "count": 2
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "member": "IsBurning",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "with": {
+          "stack": "iiex:stock-bloompile2"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "member": "WorkItemSlot.Empty",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 30,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "fbellows"
+              },
+              "face": "u",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "face": "u",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-bloompile2",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:stock-bloompile2",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "returns": true,
+        "control": "anvil",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.Blooms",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "Pad.WorkTemperature",
+        "min": 900
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propped",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve"
+          },
+          "member": "Pad.Kind",
+          "equals": "None"
+        },
+        "max": 300
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "game:ingot-iron",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "game:ingot-iron",
+        "count": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "helve",
+          "cell": [
+            0,
+            1,
+            -1
+          ]
+        },
+        "returns": true,
+        "control": "propout",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {
+    "machines": {
+      "helve": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsConstructed",
+                  "equals": true
+                },
+                "word": "built"
+              },
+              "frame"
+            ]
+          }
+        }
+      },
+      "hearth": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsConstructed",
+                  "equals": true
+                },
+                "word": "built"
+              },
+              "frame"
+            ]
+          },
+          "stage": {
+            "member": "Stage",
+            "unit": "stage"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1,
+      "iiex/setups/play-power-foundry-small": 1
+    },
+    "gathered": {
+      "game:charcoal": 2,
+      "game:paper-parchment": 2,
+      "game:rod-iron": 7,
+      "game:metalplate-iron": 4,
+      "game:metalnailsandstrips-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:wrench-iron": 1,
+      "game:refractorybrick-fired-tier1": 153,
+      "game:burnedbrick-fire": 8,
+      "game:mortar": 26,
+      "game:crushed-iron": 6,
+      "game:coke": 24,
+      "game:tongs": 1,
+      "game:plank-aged": 3,
+      "game:plank-oak": 5,
+      "game:crowbar-iron": 1,
+      "game:forge": 1,
+      "game:bellows-small-east": 1
+    },
+    "ends": {
+      "standing": [
+        "iiex:forming-bellyhelve-*",
+        "iiex:furnace-puddlinghearth-*"
+      ],
+      "stacks": {
+        "game:metalplate-iron": 1,
+        "game:ingot-iron": 1
+      }
+    },
+    "grants": [
+      {
+        "code": "iiex:boltblank",
+        "count": 32,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:viceleg-fixed",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:viceleg-hinged",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicejaw",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicescrew",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicespring",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:scraper-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:chain-iron",
+        "count": 7,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-stock",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-helve",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-standard",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-camring",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-propstand",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-anvil",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:forming-bellyhelve-w",
+        "count": 1,
+        "until": "BH-FACE"
+      },
+      {
+        "code": "iiex:helvelifter",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:helveprop",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:helveface",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:helvepad",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 3,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 5,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:cast-puddlinghearth-sides",
+        "count": 1,
+        "until": "POUR-PUD"
+      },
+      {
+        "code": "iiex:castsoleplate-full",
+        "count": 2,
+        "until": "POUR-PUD"
+      },
+      {
+        "code": "iiex:castplate-casing",
+        "count": 69,
+        "until": "POUR-PUD"
+      },
+      {
+        "code": "iiex:castbuckstay",
+        "count": 42,
+        "until": "POUR-PUD"
+      },
+      {
+        "code": "iiex:band",
+        "count": 9,
+        "until": "POUR-PUD"
+      },
+      {
+        "code": "iiex:hoop-thin",
+        "count": 1,
+        "until": "BANDHORN"
+      },
+      {
+        "code": "iiex:cast-puddlingchimneytop",
+        "count": 1,
+        "until": "DAMPER"
+      },
+      {
+        "code": "iiex:bushblank-brass",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 2,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:castgratebar",
+        "count": 4,
+        "until": "GRATE-BARS"
+      },
+      {
+        "code": "iiex:link",
+        "count": 1,
+        "until": "DAMPER"
+      },
+      {
+        "code": "iiex:lever",
+        "count": 2,
+        "until": "HEARTH-9"
+      },
+      {
+        "code": "iiex:pullhook",
+        "count": 1,
+        "until": "HEARTH-10"
+      }
+    ]
+  },
+  "timeout": 1500
+}

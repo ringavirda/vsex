@@ -1,0 +1,204 @@
+{
+  "code": "boilercornish",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "feedwaterOffset": {
+      "x": 0,
+      "y": 2,
+      "z": 0
+    },
+    "steamConnectorOffset": {
+      "x": 0,
+      "y": 2,
+      "z": -5
+    },
+    "mainHatchOffset": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "manHatchOffset": {
+      "x": 0,
+      "y": 2,
+      "z": -3
+    },
+    "fuelOffset": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "explosionCenterOffset": {
+      "x": 0,
+      "y": 1,
+      "z": -3
+    },
+    "lightSampleOffset": {
+      "x": 0,
+      "y": 1,
+      "z": -5
+    },
+    "exhaustOutletOffset": {
+      "x": 1,
+      "y": 0,
+      "z": -8
+    },
+    "safetyValveOffset": {
+      "x": 0,
+      "y": 2,
+      "z": -6
+    },
+    "waterRendererBox": {
+      "x1": -5.5,
+      "y1": 9.0,
+      "z1": -102.80000305175781,
+      "x2": 21.5,
+      "y2": 27.0,
+      "z2": 14.800000190734863
+    },
+    "layout": "iiex:boiler/cornish",
+    "fillerOffsets": [
+      {
+        "x": 1,
+        "y": 0,
+        "z": -8,
+        "portFace": "e",
+        "portNetwork": "pipe"
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": -5,
+        "portFace": "u",
+        "portNetwork": "pipe"
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "portFace": "s",
+        "portNetwork": "pipe"
+      }
+    ]
+  },
+  "class": "iiex.BlockBoilerCornish",
+  "entityClass": "iiex.BlockEntityBoilerCornish",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "resistance": 45.0,
+  "maxstacksize": 1,
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "Animatable"
+    },
+    {
+      "name": "iiex.BEBehaviorFirebox",
+      "properties": {
+        "layers": 4,
+        "unitsPerLayer": 4,
+        "bedElement": "CoalLayers",
+        "layerPrefix": "L"
+      }
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "boiler"
+          }
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "iiex:boiler/cornish",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Stage01Bed/*",
+      "Stage02Course1/*",
+      "Stage03Exhaust/*",
+      "Stage04FlueDoors/*",
+      "Stage05FrontPlate/*",
+      "Stage06Tube1/*",
+      "Stage07Tube2/*",
+      "Stage08Tube3/*",
+      "Stage09Tube4/*",
+      "Stage10Tube5/*",
+      "Stage11Tube6/*",
+      "Stage12Grate/*",
+      "Stage13Bridge/*",
+      "Stage14BackPlate/*",
+      "Stage15Shell1/*",
+      "Stage16Shell2/*",
+      "Stage17Shell3/*",
+      "Stage18Shell4/*",
+      "Stage19Shell5/*",
+      "Stage20Shell6/*",
+      "Stage21Course2/*",
+      "Stage22Course3/*",
+      "Stage23Damper/*",
+      "Stage24Front/*",
+      "Stage25WaterGauge/*",
+      "Stage26PressureGauge/*",
+      "Stage27Feed/*",
+      "Stage28Steam/*",
+      "Stage29LowWater/*",
+      "Stage30ManHole/*",
+      "CoalLayers/*"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "requiredMiningTier": 3,
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

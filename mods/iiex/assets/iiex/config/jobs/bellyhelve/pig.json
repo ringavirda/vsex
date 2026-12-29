@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:bellyhelve/pig",
+  "machine": "iiex:bellyhelve",
+  "inputs": [{ "type": "item", "code": "iiex:pig" }],
+  "outputs": [
+    { "type": "item", "code": "iiex:metalchunk-pigiron", "quantity": 3 }
+  ],
+  "work": {
+    "lay": [[0, 0, 7, 15, 1, 9]],
+    "break": 10,
+    "recipe": "iwexpigbreak"
+  }
+}

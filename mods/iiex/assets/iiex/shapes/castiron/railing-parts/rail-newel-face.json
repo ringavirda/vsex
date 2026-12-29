@@ -1,0 +1,1237 @@
+{
+ "editor": {
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textureSizes": {},
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron",
+  "iron5": "game:block/metal/sheet-plain/iron5"
+ },
+ "elements": [
+  {
+   "name": "RailLower",
+   "from": [
+    3.4,
+    7.375,
+    2.1875
+   ],
+   "to": [
+    16.0,
+    8.625,
+    2.8125
+   ],
+   "rotationOrigin": [
+    3.4,
+    7.375,
+    2.1875
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron5",
+     "uv": [
+      0.5,
+      6.5,
+      13.1,
+      7.75
+     ]
+    },
+    "east": {
+     "texture": "#iron5",
+     "uv": [
+      7.5,
+      1.0,
+      8.125,
+      2.25
+     ]
+    },
+    "south": {
+     "texture": "#iron5",
+     "uv": [
+      1.5,
+      6.0,
+      14.1,
+      7.25
+     ]
+    },
+    "west": {
+     "texture": "#iron5",
+     "uv": [
+      5.5,
+      8.5,
+      6.125,
+      9.75
+     ]
+    },
+    "up": {
+     "texture": "#iron5",
+     "uv": [
+      1.0,
+      3.7008,
+      13.6,
+      4.3258
+     ]
+    },
+    "down": {
+     "texture": "#iron5",
+     "uv": [
+      1.0,
+      1.5669,
+      13.6,
+      2.1919
+     ],
+     "rotation": 180
+    }
+   },
+   "children": [
+    {
+     "name": "RailLowerX",
+     "from": [
+      0.01,
+      0.3125,
+      -0.3125
+     ],
+     "to": [
+      12.59,
+      0.9375,
+      0.9375
+     ],
+     "rotationOrigin": [
+      0.01,
+      0.3125,
+      -0.3125
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        1.01,
+        2.6339,
+        13.59,
+        3.2589
+       ],
+       "rotation": 180
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        12.0,
+        3.5,
+        13.25,
+        4.125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        1.01,
+        0.5,
+        13.59,
+        1.125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        14.5,
+        7.0,
+        15.75,
+        7.625
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        1.5,
+        9.5,
+        14.08,
+        10.75
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        2.5,
+        6.5,
+        15.08,
+        7.75
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailLowerC1",
+     "from": [
+      0.02,
+      0.0,
+      0.625
+     ],
+     "to": [
+      12.58,
+      0.3125,
+      1.0625
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.625
+     ],
+     "rotationX": -45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        0.5,
+        13.0,
+        13.06,
+        13.3125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        14.5,
+        9.0,
+        14.9375,
+        9.3125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        1.0,
+        14.0,
+        13.56,
+        14.3125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        9.0,
+        13.5,
+        9.4375,
+        13.8125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        1.0,
+        11.5,
+        13.56,
+        11.9375
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        1.02,
+        1.1294,
+        13.58,
+        1.5669
+       ],
+       "rotation": 180
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailLowerC2",
+     "from": [
+      0.02,
+      0.0,
+      -0.4375
+     ],
+     "to": [
+      12.58,
+      0.3125,
+      0.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotationX": 45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        1.0,
+        1.5,
+        13.56,
+        1.8125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        4.5,
+        5.5,
+        4.9375,
+        5.8125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        2.0,
+        5.5,
+        14.56,
+        5.8125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        10.0,
+        7.0,
+        10.4375,
+        7.3125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        0.5,
+        4.5,
+        13.06,
+        4.9375
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        1.02,
+        2.1919,
+        13.58,
+        2.6294
+       ],
+       "rotation": 180
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailLowerC3",
+     "from": [
+      0.02,
+      0.9375,
+      0.625
+     ],
+     "to": [
+      12.58,
+      1.25,
+      1.0625
+     ],
+     "rotationOrigin": [
+      0.0,
+      1.25,
+      0.625
+     ],
+     "rotationX": 45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        0.5,
+        2.0,
+        13.06,
+        2.3125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        6.0,
+        3.0,
+        6.4375,
+        3.3125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        1.0,
+        5.0,
+        13.56,
+        5.3125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        7.0,
+        8.5,
+        7.4375,
+        8.8125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        1.02,
+        4.3258,
+        13.58,
+        4.7633
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        0.0,
+        2.5,
+        12.56,
+        2.9375
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailLowerC4",
+     "from": [
+      0.02,
+      0.9375,
+      -0.4375
+     ],
+     "to": [
+      12.58,
+      1.25,
+      0.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      1.25,
+      0.0
+     ],
+     "rotationX": -45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        0.0,
+        3.5,
+        12.56,
+        3.8125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        1.0,
+        14.0,
+        1.4375,
+        14.3125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        2.5,
+        7.5,
+        15.06,
+        7.8125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        7.5,
+        14.0,
+        7.9375,
+        14.3125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        1.02,
+        3.2633,
+        13.58,
+        3.7008
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        3.0,
+        12.5,
+        15.56,
+        12.9375
+       ]
+      }
+     },
+     "children": []
+    }
+   ]
+  },
+  {
+   "name": "RailUpper",
+   "from": [
+    3.4,
+    14.375,
+    2.1875
+   ],
+   "to": [
+    16.0,
+    15.625,
+    2.8125
+   ],
+   "rotationOrigin": [
+    3.4,
+    14.375,
+    2.1875
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron5",
+     "uv": [
+      0.5,
+      11.0,
+      13.1,
+      12.25
+     ]
+    },
+    "east": {
+     "texture": "#iron5",
+     "uv": [
+      4.5,
+      9.5,
+      5.125,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "#iron5",
+     "uv": [
+      0.0,
+      7.0,
+      12.6,
+      8.25
+     ]
+    },
+    "west": {
+     "texture": "#iron5",
+     "uv": [
+      11.0,
+      14.5,
+      11.625,
+      15.75
+     ]
+    },
+    "up": {
+     "texture": "#iron5",
+     "uv": [
+      3.0,
+      13.7008,
+      15.6,
+      14.3258
+     ]
+    },
+    "down": {
+     "texture": "#iron5",
+     "uv": [
+      3.0,
+      11.5669,
+      15.6,
+      12.1919
+     ],
+     "rotation": 180
+    }
+   },
+   "children": [
+    {
+     "name": "RailUpperX",
+     "from": [
+      0.01,
+      0.3125,
+      -0.3125
+     ],
+     "to": [
+      12.59,
+      0.9375,
+      0.9375
+     ],
+     "rotationOrigin": [
+      0.01,
+      0.3125,
+      -0.3125
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        3.01,
+        12.6339,
+        15.59,
+        13.2589
+       ],
+       "rotation": 180
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        4.5,
+        4.5,
+        5.75,
+        5.125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        3.01,
+        10.5,
+        15.59,
+        11.125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        0.0,
+        7.5,
+        1.25,
+        8.125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        0.0,
+        10.0,
+        12.58,
+        11.25
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        1.5,
+        11.5,
+        14.08,
+        12.75
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailUpperC1",
+     "from": [
+      0.02,
+      0.0,
+      0.625
+     ],
+     "to": [
+      12.58,
+      0.3125,
+      1.0625
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.625
+     ],
+     "rotationX": -45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        1.0,
+        3.5,
+        13.56,
+        3.8125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        12.5,
+        12.5,
+        12.9375,
+        12.8125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        1.5,
+        11.0,
+        14.06,
+        11.3125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        7.0,
+        8.0,
+        7.4375,
+        8.3125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        2.0,
+        6.5,
+        14.56,
+        6.9375
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        3.02,
+        11.1294,
+        15.58,
+        11.5669
+       ],
+       "rotation": 180
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailUpperC2",
+     "from": [
+      0.02,
+      0.0,
+      -0.4375
+     ],
+     "to": [
+      12.58,
+      0.3125,
+      0.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotationX": 45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        3.0,
+        12.5,
+        15.56,
+        12.8125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        9.5,
+        7.5,
+        9.9375,
+        7.8125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        1.5,
+        6.5,
+        14.06,
+        6.8125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        4.0,
+        10.5,
+        4.4375,
+        10.8125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        2.0,
+        6.5,
+        14.56,
+        6.9375
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        3.02,
+        12.1919,
+        15.58,
+        12.6294
+       ],
+       "rotation": 180
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailUpperC3",
+     "from": [
+      0.02,
+      0.9375,
+      0.625
+     ],
+     "to": [
+      12.58,
+      1.25,
+      1.0625
+     ],
+     "rotationOrigin": [
+      0.0,
+      1.25,
+      0.625
+     ],
+     "rotationX": 45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        3.0,
+        2.5,
+        15.56,
+        2.8125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        8.0,
+        9.5,
+        8.4375,
+        9.8125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        2.0,
+        11.5,
+        14.56,
+        11.8125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        14.5,
+        1.5,
+        14.9375,
+        1.8125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        3.02,
+        14.3258,
+        15.58,
+        14.7633
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        1.0,
+        2.5,
+        13.56,
+        2.9375
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "RailUpperC4",
+     "from": [
+      0.02,
+      0.9375,
+      -0.4375
+     ],
+     "to": [
+      12.58,
+      1.25,
+      0.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      1.25,
+      0.0
+     ],
+     "rotationX": -45.0,
+     "faces": {
+      "north": {
+       "texture": "#iron5",
+       "uv": [
+        2.0,
+        3.5,
+        14.56,
+        3.8125
+       ]
+      },
+      "east": {
+       "texture": "#iron5",
+       "uv": [
+        6.5,
+        10.5,
+        6.9375,
+        10.8125
+       ]
+      },
+      "south": {
+       "texture": "#iron5",
+       "uv": [
+        2.5,
+        15.0,
+        15.06,
+        15.3125
+       ]
+      },
+      "west": {
+       "texture": "#iron5",
+       "uv": [
+        11.0,
+        0.0,
+        11.4375,
+        0.3125
+       ]
+      },
+      "up": {
+       "texture": "#iron5",
+       "uv": [
+        3.02,
+        13.2633,
+        15.58,
+        13.7008
+       ]
+      },
+      "down": {
+       "texture": "#iron5",
+       "uv": [
+        2.0,
+        6.5,
+        14.56,
+        6.9375
+       ]
+      }
+     },
+     "children": []
+    }
+   ]
+  },
+  {
+   "name": "NewelSocketLowerLeave",
+   "from": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "to": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "rotationOrigin": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "rotationZ": -90.0,
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.5,
+      6.0,
+      12.5,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      1.5,
+      16.0,
+      1.5,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6.5,
+      7.5,
+      6.5,
+      7.5
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6.0,
+      14.0,
+      6.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.0,
+      1.5,
+      12.0,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7.5,
+      14.5,
+      7.5,
+      14.5
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "NewelSocketLowerLeaveBoss",
+     "from": [
+      -1.0,
+      -0.5,
+      -1.0
+     ],
+     "to": [
+      1.0,
+      0.5,
+      1.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.0,
+        5.0,
+        13.0,
+        6.0
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.0,
+        5.0,
+        12.0,
+        6.0
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.5,
+        3.0,
+        5.5,
+        4.0
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.0,
+        10.5,
+        9.0,
+        11.5
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.5,
+        7.0,
+        13.5,
+        9.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.0,
+        5.5,
+        6.0,
+        7.5
+       ]
+      }
+     },
+     "children": []
+    }
+   ]
+  },
+  {
+   "name": "NewelSocketUpperLeave",
+   "from": [
+    4.0,
+    15.0,
+    2.5
+   ],
+   "to": [
+    4.0,
+    15.0,
+    2.5
+   ],
+   "rotationOrigin": [
+    4.0,
+    15.0,
+    2.5
+   ],
+   "rotationZ": -90.0,
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.5,
+      13.5,
+      0.5,
+      13.5
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      10.0,
+      6.0,
+      10.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7.5,
+      16.0,
+      7.5,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.5,
+      11.5,
+      0.5,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      13.0,
+      0.0,
+      13.0,
+      0.0
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.0,
+      2.0,
+      12.0,
+      2.0
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "NewelSocketUpperLeaveBoss",
+     "from": [
+      -1.0,
+      -0.5,
+      -1.0
+     ],
+     "to": [
+      1.0,
+      0.5,
+      1.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        0.5,
+        2.5,
+        1.5
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.5,
+        11.5,
+        13.5,
+        12.5
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.5,
+        11.0,
+        8.5,
+        12.0
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.0,
+        8.5,
+        11.0,
+        9.5
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.0,
+        7.0,
+        9.0,
+        9.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.0,
+        12.0,
+        13.0,
+        14.0
+       ]
+      }
+     },
+     "children": []
+    }
+   ]
+  }
+ ]
+}

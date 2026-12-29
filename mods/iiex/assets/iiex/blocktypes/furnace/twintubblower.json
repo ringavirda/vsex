@@ -1,0 +1,534 @@
+{
+  "code": "furnace",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-blastfurnace"
+    },
+    "spillFloor": "brick",
+    "placed": {
+      "front": "east",
+      "worked": true
+    },
+    "layout": "iiex:furnace/twintubblower",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": -2,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "north",
+            "properties": {
+              "networkType": "pipe"
+            }
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMPFillerPort",
+            "face": "west"
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockTwinTubMPBlower",
+  "entityClass": "iiex.BlockEntityTwinTubMPBlower",
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExMegablock"
+    },
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "twintubblower",
+        "mirror": "twintubblowermirror",
+        "face": "west"
+      }
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    }
+  ],
+  "blockmaterial": "Wood",
+  "resistance": 2.200000047683716,
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "twintubblower"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/twintubblower",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Sills/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/twintubblower",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Sills/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/twintubblower",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Sills/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/twintubblower",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Sills/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Sills/*"
+    ]
+  },
+  "entityBehaviors": [
+    {
+      "name": "Motion"
+    },
+    {
+      "name": "iiex.BEBehaviorStrokeCounter",
+      "properties": {
+        "hiddenElements": [
+          "Drive/Axle/CounterAxleA",
+          "Drive/Axle/CounterAxleB",
+          "Drive/Axle/CounterWiper",
+          "Counter/CounterWallW",
+          "Counter/CounterWallE",
+          "Counter/CounterWallN",
+          "Counter/CounterWallS",
+          "Counter/CounterBoss",
+          "Counter/CounterLid",
+          "Counter/CounterKnuckle0",
+          "Counter/CounterLeaf0",
+          "Counter/CounterKnuckle1",
+          "Counter/CounterLeaf1",
+          "Counter/CounterKnuckle2",
+          "Counter/CounterLeaf2",
+          "Counter/CounterKnuckle3",
+          "Counter/CounterLeaf3",
+          "Counter/CounterBezel",
+          "Counter/CounterDial0",
+          "Counter/CounterNeedle0",
+          "Counter/CounterHub0",
+          "Counter/CounterDial1",
+          "Counter/CounterNeedle1",
+          "Counter/CounterHub1",
+          "Counter/CounterDial2",
+          "Counter/CounterNeedle2",
+          "Counter/CounterHub2",
+          "Counter/CounterDial3",
+          "Counter/CounterNeedle3",
+          "Counter/CounterHub3",
+          "Counter/CounterLever",
+          "Counter/CounterFoot",
+          "Counter/CounterBracket",
+          "Counter/CounterBoltHead0",
+          "Counter/CounterBoltHead1",
+          "Counter/CounterBoltNut0",
+          "Counter/CounterBoltNut1"
+        ],
+        "needles": [
+          "CounterNeedle0",
+          "CounterNeedle1",
+          "CounterNeedle2",
+          "CounterNeedle3"
+        ],
+        "needleSign": -1,
+        "infoControl": "counter"
+      }
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "sills"
+          },
+          {
+            "name": "beam",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-*",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-plank",
+                "allowedVariants": [
+                  "birch",
+                  "oak",
+                  "maple",
+                  "pine",
+                  "acacia",
+                  "kapok",
+                  "baldcypress",
+                  "larch",
+                  "redwood",
+                  "ebony",
+                  "walnut",
+                  "purpleheart",
+                  "aged",
+                  "veryaged"
+                ],
+                "storeWildCard": "wood"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "drive",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-plank"
+              },
+              {
+                "type": "block",
+                "code": "game:woodenaxle-ud",
+                "quantity": 2
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "staging-low",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-plank"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "staging-high",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-plank"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "tubs-low",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-plank"
+              },
+              {
+                "type": "item",
+                "code": "game:resin",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "pistons",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-plank"
+              },
+              {
+                "type": "item",
+                "code": "game:resin",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "game:leather-normal-plain",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "tubs-high",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-plank"
+              },
+              {
+                "type": "item",
+                "code": "game:resin",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "game:leather-normal-plain",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "receiver-low",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-plank"
+              },
+              {
+                "type": "item",
+                "code": "game:resin",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "receiver-high",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-plank"
+              },
+              {
+                "type": "item",
+                "code": "game:resin",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "game:leather-normal-plain",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "game:ingot-brass",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "regulator",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-{wood}",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-plank"
+              },
+              {
+                "type": "item",
+                "code": "game:stone-*",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-stone",
+                "storeWildCard": "rock",
+                "skipVariants": [
+                  "meteorite-iron",
+                  "halite",
+                  "scoria",
+                  "tuff",
+                  "travertine",
+                  "bogiron"
+                ]
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "air-box",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rivet",
+                "quantity": 13,
+                "name": "iiex:rcc-ingredient-rivet"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "head-box",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rivet",
+                "quantity": 20,
+                "name": "iiex:rcc-ingredient-rivet"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "blast-run",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rivet",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-rivet"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bolt"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "sounds": {
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/wood/debarked/oak"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,40 @@
+{
+  "blank": "castbillets",
+  "size": [
+    3.0,
+    3.0,
+    27.0
+  ],
+  "form": {
+    "shape": "items/caststock-billet-proposed.json",
+    "sha": "fc17a85",
+    "groups": [
+      "CastBillet1"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castbillets",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": -2.5
+    },
+    "y": {
+      "axis": "y",
+      "offset": -5.0
+    },
+    "z": {
+      "axis": "z",
+      "offset": 4.0
+    }
+  },
+  "feeds": "auto"
+}

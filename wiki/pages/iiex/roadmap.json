@@ -1,0 +1,421 @@
+{
+  "releases": [
+    {
+      "id": "alpha",
+      "title": "Alpha",
+      "line": "The workshop, the casting plant, shaft power and puddling, with the lathe, shaper and drilling machine, and the hollow fire and rolling mill with the shear and the fastener machines."
+    },
+    {
+      "id": "alpha2",
+      "title": "Alpha 2",
+      "line": "Steam power first, then the rest of the iron tier: the machines steam makes practical, ore crushing, piped water, coke and ore roasting, a brick kiln, crucible steel and storage."
+    },
+    {
+      "id": "beta",
+      "title": "Beta",
+      "line": "Fixes and balance. The content is complete with Alpha 2, and Beta adds no machines."
+    },
+    {
+      "id": "full",
+      "title": "Full release",
+      "line": "The mod proven stable, with fixes and balance until it is; no new systems."
+    }
+  ],
+  "stages": [
+    {
+      "title": "The workshop",
+      "summary": "A Drawing Table, a Vice Bench and an Order Ledger, made by hand, where every later machine is drafted, fitted and ordered.",
+      "release": "alpha",
+      "items": [
+        {
+          "name": "Drawing Table",
+          "state": "done",
+          "page": "stations/designtable"
+        },
+        {
+          "name": "Vice Bench",
+          "state": "done",
+          "page": "stations/workbench"
+        },
+        {
+          "name": "Order Ledger",
+          "state": "done",
+          "page": "stations/ledger"
+        }
+      ]
+    },
+    {
+      "title": "Storage",
+      "summary": "Racks hold stock and parts.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Storage Rack",
+          "state": "progress",
+          "page": "blocks/storage/storagerack"
+        }
+      ]
+    },
+    {
+      "title": "Brickmaking",
+      "summary": "A side line before the first furnace: a flint kiln burns flint for fire clay, roasts a little ore and burns lime, and a brick kiln fires more bricks at a time than the base game does.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Flint kiln",
+          "state": "planned"
+        },
+        {
+          "name": "Brick kiln",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "title": "The casting plant",
+      "summary": "Water-driven tubs blow a blast furnace, its pig iron runs through canals, and a cupola, ladles and sand flasks turn it into castings.",
+      "release": "alpha",
+      "items": [
+        {
+          "name": "Tub Blast Machine",
+          "state": "done",
+          "page": "machines/twintubblower"
+        },
+        {
+          "name": "Bedding floor",
+          "state": "done",
+          "page": "stations/beddingfloor"
+        },
+        {
+          "name": "Cold blast furnace",
+          "state": "done",
+          "page": "machines/coldblastfurnace"
+        },
+        {
+          "name": "Molten canals",
+          "state": "done",
+          "page": "parts/molten-canal"
+        },
+        {
+          "name": "Pig bed",
+          "state": "done",
+          "page": "stations/sandbed"
+        },
+        {
+          "name": "Ladle",
+          "state": "done",
+          "page": "stations/ladle"
+        },
+        {
+          "name": "Shank ladle",
+          "state": "done",
+          "page": "stations/shankladle"
+        },
+        {
+          "name": "Cupola furnace",
+          "state": "done",
+          "page": "machines/cupola"
+        },
+        {
+          "name": "Sand flasks",
+          "state": "done",
+          "page": "stations/smallflask"
+        },
+        {
+          "name": "Long flask",
+          "state": "done",
+          "page": "stations/longflask"
+        },
+        {
+          "name": "Cast anvil",
+          "state": "done",
+          "page": "stations/castanvil"
+        }
+      ]
+    },
+    {
+      "title": "Shaft power",
+      "summary": "Castings worked at the vice become the main shaft, the iron breast wheel that turns it and the belts that carry its power.",
+      "release": "alpha",
+      "items": [
+        {
+          "name": "Cast main shaft",
+          "state": "done",
+          "page": "parts/shaft"
+        },
+        {
+          "name": "Belt drives",
+          "state": "done",
+          "page": "guide/belts"
+        },
+        {
+          "name": "Iron breast wheel",
+          "state": "done",
+          "page": "machines/breastwheel"
+        },
+        {
+          "name": "Flywheel",
+          "state": "done",
+          "page": "machines/flywheel"
+        }
+      ]
+    },
+    {
+      "title": "Puddling",
+      "summary": "A puddling furnace works pig into wrought iron balls, and a belly helve on the main shingles them into blooms.",
+      "release": "alpha",
+      "items": [
+        {
+          "name": "Puddling furnace",
+          "state": "done",
+          "page": "machines/puddlingfurnace"
+        },
+        {
+          "name": "Belly helve",
+          "state": "done",
+          "page": "machines/bellyhelve"
+        }
+      ]
+    },
+    {
+      "title": "Crucible steel",
+      "summary": "A side line after the casting plant: covered pots on natural draught melt blister steel and steel scrap into the best steel the works makes.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Crucible furnace",
+          "state": "progress",
+          "page": "structures/cruciblecore"
+        }
+      ]
+    },
+    {
+      "title": "The machine shop",
+      "summary": "Machine tools on the shaft turn, drill, shape and bore the parts the bigger machines need, and a bench of precision tools makes the small ones.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Engine Lathe",
+          "state": "done",
+          "release": "alpha",
+          "page": "machines/lathe"
+        },
+        {
+          "name": "Drilling Machine",
+          "state": "done",
+          "release": "alpha",
+          "page": "machines/drillingpress"
+        },
+        {
+          "name": "Shaping Machine",
+          "state": "done",
+          "release": "alpha",
+          "page": "machines/shaper"
+        },
+        {
+          "name": "Boring Machine",
+          "state": "progress",
+          "page": "blocks/forming/horizontalboring"
+        },
+        {
+          "name": "Wrought iron shafts for light machines",
+          "state": "planned"
+        },
+        {
+          "name": "Precision bench",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "title": "Rolling and fasteners",
+      "summary": "A hollow fire heats the stock that the rolling mill rolls, and the shear and the fastener machines make rivets, nails and bolts.",
+      "release": "alpha",
+      "items": [
+        {
+          "name": "Hollow fire",
+          "state": "done",
+          "page": "machines/hollowfire"
+        },
+        {
+          "name": "Rolling Mill",
+          "state": "done",
+          "page": "machines/rollingmill"
+        },
+        {
+          "name": "Shearing Machine",
+          "state": "done",
+          "page": "machines/shear"
+        },
+        {
+          "name": "Heading Machine",
+          "state": "done",
+          "page": "machines/riveter"
+        },
+        {
+          "name": "Nail Machine",
+          "state": "done",
+          "page": "machines/nailcutter"
+        },
+        {
+          "name": "Bolt cutter",
+          "state": "done",
+          "page": "machines/boltcutter"
+        }
+      ]
+    },
+    {
+      "title": "Coke",
+      "summary": "Between the rolling mill and the boiler: coal is dug from its seams, and a coke oven bakes it into coke for the cupola and the furnaces. It can be built any time once the cupola runs.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Coal seams",
+          "state": "planned"
+        },
+        {
+          "name": "Coke oven",
+          "state": "progress",
+          "page": "structures/cokeovencore"
+        }
+      ]
+    },
+    {
+      "title": "Crushing and roasting",
+      "summary": "Between the rolling mill and the boiler: a crusher on the main shaft breaks ore, a calcining kiln roasts it, an edge-runner mill grinds it, and bins, iron chutes and a bucket elevator hold and move the load.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Ore crusher",
+          "state": "planned"
+        },
+        {
+          "name": "Calcining kiln",
+          "state": "progress",
+          "page": "structures/kilncore-red"
+        },
+        {
+          "name": "Edge-runner mill",
+          "state": "planned"
+        },
+        {
+          "name": "Bins",
+          "state": "planned"
+        },
+        {
+          "name": "Iron chutes",
+          "state": "planned"
+        },
+        {
+          "name": "Bucket elevator",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "title": "Steam power",
+      "summary": "A bending machine shapes the shell of a Cornish boiler, whose steam drives a Watt beam engine that pumps its own feed water.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Plate-Bending Machine",
+          "state": "progress",
+          "page": "blocks/forming/bendingmachine"
+        },
+        {
+          "name": "Cornish Boiler",
+          "state": "progress",
+          "page": "blocks/boiler/cornish"
+        },
+        {
+          "name": "Boiler chimney",
+          "state": "planned"
+        },
+        {
+          "name": "Steam pipes and fittings",
+          "state": "progress",
+          "page": "parts/pipe-riveted"
+        },
+        {
+          "name": "Watt Beam Engine",
+          "state": "progress",
+          "page": "blocks/engine/watt"
+        },
+        {
+          "name": "Pumps and the fluid intake",
+          "state": "progress",
+          "page": "blocks/pipe/fluidintake"
+        },
+        {
+          "name": "Injector",
+          "state": "planned"
+        },
+        {
+          "name": "Fluid tank",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "title": "Engines and blast",
+      "summary": "After steam power: a planing machine for long flat faces, a smaller engine with its own condenser, steam taking the furnace blast over from the waterwheel, gears that carry the main shaft around a corner, and refits for the Watt engine and the rolling mill.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Planing Machine",
+          "state": "progress",
+          "page": "blocks/forming/planer"
+        },
+        {
+          "name": "Simple Horizontal Engine",
+          "state": "progress",
+          "page": "blocks/engine/horizontal"
+        },
+        {
+          "name": "Jet Condenser",
+          "state": "progress",
+          "page": "blocks/engine/jetcondenser"
+        },
+        {
+          "name": "Cylinder Blast Machine",
+          "state": "planned"
+        },
+        {
+          "name": "Main-turn junction",
+          "state": "planned"
+        },
+        {
+          "name": "Three-high rolling mill",
+          "state": "planned"
+        },
+        {
+          "name": "Watt engine refits",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "title": "The steam hammer",
+      "summary": "A steam hammer on its own anvil forges and stamps work too heavy for the helve.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Steam Hammer",
+          "state": "progress",
+          "page": "blocks/forming/steamhammer"
+        }
+      ]
+    },
+    {
+      "title": "Water on tap",
+      "summary": "Pipes carry the works' water further: a valve fills buckets and barrels.",
+      "release": "alpha2",
+      "items": [
+        {
+          "name": "Filling valve",
+          "state": "planned"
+        }
+      ]
+    }
+  ]
+}

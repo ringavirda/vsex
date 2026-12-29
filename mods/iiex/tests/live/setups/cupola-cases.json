@@ -1,0 +1,2207 @@
+{
+  "setup": "cupola-cases",
+  "description": "The cupola of cupola, the same wheel, blower, tuyeres, tap and canal, taken as a player gets its charging right and wrong. Planks laid by the world make a scaffold beside the tunnel door, which is opened with its lever. A charging box of 12 ore burden tipped at the door is refused by the cupola: the hopper takes nothing and the shaft holds no charge. Scrap and coke go in as boxes: a coke box of 12 items counts 188 u each in the shaft, 2 256 u, a box of 30 pig chunks at 25 u each 750 u, the shaft's charge following the running sum after every box; the charge is two coke boxes for the bed, then the bits and chunks over it, 10 512 u in all. Lit with a torch at the iron tap, stopped and tapped there again, the charge melts and no column hangs through the run, the pool holds over 2 500 u of cast iron, and the canal takes its 300 u. The charging box, the pig chunks, the coke and the burden are the pack's, the pig chunks from the pig-breaking recording and the burden granted until K7a. The cupola draws on two tub sets, the second on a wheel of its own with a clutch in its axle line and its connector piped into the main through a tee; the door's board names coke before the refused box and each coke box and metal before each box of bits or chunks.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:wrench-iron",
+    "game:rapidwater-*",
+    "game:water-*",
+    "game:waterwheel-*",
+    "game:woodenaxle-*",
+    "game:torch-basic-lit-up",
+    "game:clay-fire",
+    "game:ingot-castiron",
+    "game:ingot-slag",
+    "game:planks-aged-*",
+    "game:transmission-*",
+    "game:clutch-*"
+  ],
+  "layout": {
+    "origin": [
+      2,
+      10
+    ],
+    "legend": {
+      "S": {
+        "id": "iron-start",
+        "code": "iiex:molten-canal-start-fire-w"
+      },
+      "=": {
+        "run": "iron-run",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "K": {
+        "id": "blower",
+        "code": "iiex:furnace-twintubblower-e"
+      },
+      "k": {
+        "cells": "blower"
+      },
+      "q": {
+        "port": "blower"
+      },
+      "r": {
+        "run": "blast",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "E": {
+        "id": "iron-end",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "o": {
+        "open": true
+      },
+      "L": {
+        "id": "blower-2",
+        "code": "iiex:furnace-twintubblower-e"
+      },
+      "l": {
+        "cells": "blower-2"
+      },
+      "Q": {
+        "port": "blower-2"
+      }
+    },
+    "layers": {
+      "6": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "...kk.......................",
+        "...kk.......................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "....ll......................",
+        "....ll......................"
+      ],
+      "5": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "...kkk......................",
+        "...kkk......................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "....lll.....................",
+        "....lll....................."
+      ],
+      "4": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "..kkkk......................",
+        "..kkkk......................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "...llll.....................",
+        "...llll....................."
+      ],
+      "3": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "................rrr.........",
+        "................r.o.........",
+        "..kkkkrrrrrrrrrrr...........",
+        "..kkkk.r........r.o.........",
+        ".......r........rrr.........",
+        ".......r....................",
+        ".......r....................",
+        ".......r....................",
+        ".......r....................",
+        ".......r....................",
+        ".......r....................",
+        "...llllr....................",
+        "...llll....................."
+      ],
+      "2": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "..kkkqr.....................",
+        "..kkkk......................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "...lllQr....................",
+        "...llll....................."
+      ],
+      "1": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "..kKkk......E===S...........",
+        "..kkkk......................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "...lLll.....................",
+        "...llll....................."
+      ]
+    }
+  },
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          2,
+          0,
+          10
+        ],
+        "to": [
+          29,
+          0,
+          30
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          2,
+          1,
+          16
+        ],
+        "to": [
+          2,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          3,
+          1,
+          15
+        ],
+        "to": [
+          9,
+          1,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          3,
+          1,
+          17
+        ],
+        "to": [
+          9,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          10,
+          1,
+          16
+        ],
+        "to": [
+          10,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          3,
+          1,
+          16
+        ],
+        "to": [
+          3,
+          2,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          3,
+          15
+        ],
+        "to": [
+          3,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          4,
+          16
+        ],
+        "to": [
+          0,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          1,
+          4,
+          15
+        ],
+        "to": [
+          4,
+          4,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          1,
+          4,
+          17
+        ],
+        "to": [
+          4,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          4,
+          2,
+          15
+        ],
+        "to": [
+          4,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          4,
+          2,
+          17
+        ],
+        "to": [
+          4,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "game:waterwheel-3m-north",
+        "at": [
+          5,
+          2,
+          16
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          1,
+          4,
+          16
+        ],
+        "to": [
+          1,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          2,
+          4,
+          16
+        ],
+        "to": [
+          2,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          3,
+          4,
+          16
+        ],
+        "to": [
+          3,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          4,
+          4,
+          16
+        ],
+        "to": [
+          4,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          4,
+          3,
+          16
+        ],
+        "to": [
+          4,
+          3,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          4,
+          2,
+          16
+        ],
+        "to": [
+          4,
+          2,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          4,
+          1,
+          16
+        ],
+        "to": [
+          4,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          5,
+          1,
+          16
+        ],
+        "to": [
+          5,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          6,
+          1,
+          16
+        ],
+        "to": [
+          6,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          7,
+          1,
+          16
+        ],
+        "to": [
+          7,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          8,
+          1,
+          16
+        ],
+        "to": [
+          8,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          9,
+          1,
+          16
+        ],
+        "to": [
+          9,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          5,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          5,
+          2,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          5,
+          2,
+          19
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "BEBehaviorMPWaterWheel.flowRate",
+        "min": 14
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          3,
+          1,
+          25
+        ],
+        "to": [
+          3,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          4,
+          1,
+          24
+        ],
+        "to": [
+          10,
+          1,
+          24
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          4,
+          1,
+          26
+        ],
+        "to": [
+          10,
+          1,
+          26
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          11,
+          1,
+          25
+        ],
+        "to": [
+          11,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          4,
+          1,
+          25
+        ],
+        "to": [
+          4,
+          2,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          1,
+          3,
+          24
+        ],
+        "to": [
+          4,
+          3,
+          26
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          1,
+          4,
+          25
+        ],
+        "to": [
+          1,
+          4,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          2,
+          4,
+          24
+        ],
+        "to": [
+          5,
+          4,
+          24
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          2,
+          4,
+          26
+        ],
+        "to": [
+          5,
+          4,
+          26
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          2,
+          24
+        ],
+        "to": [
+          5,
+          3,
+          24
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          2,
+          26
+        ],
+        "to": [
+          5,
+          3,
+          26
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel-2",
+        "code": "game:waterwheel-3m-north",
+        "at": [
+          6,
+          2,
+          25
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel-2"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          2,
+          4,
+          25
+        ],
+        "to": [
+          2,
+          4,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          3,
+          4,
+          25
+        ],
+        "to": [
+          3,
+          4,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          4,
+          4,
+          25
+        ],
+        "to": [
+          4,
+          4,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          5,
+          4,
+          25
+        ],
+        "to": [
+          5,
+          4,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          5,
+          3,
+          25
+        ],
+        "to": [
+          5,
+          3,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          5,
+          2,
+          25
+        ],
+        "to": [
+          5,
+          2,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          5,
+          1,
+          25
+        ],
+        "to": [
+          5,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          6,
+          1,
+          25
+        ],
+        "to": [
+          6,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          7,
+          1,
+          25
+        ],
+        "to": [
+          7,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          8,
+          1,
+          25
+        ],
+        "to": [
+          8,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          9,
+          1,
+          25
+        ],
+        "to": [
+          9,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          10,
+          1,
+          25
+        ],
+        "to": [
+          10,
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle1-2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          6,
+          2,
+          26
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "transmission-2",
+        "code": "game:transmission-ns",
+        "at": [
+          6,
+          2,
+          27
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "clutch-2",
+        "code": "game:clutch-west",
+        "at": [
+          7,
+          2,
+          27
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle3-2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          6,
+          2,
+          28
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "clutch-2"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "clutch-2"
+        },
+        "member": "Engaged",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel-2"
+        },
+        "member": "BEBehaviorMPWaterWheel.flowRate",
+        "min": 14
+      }
+    },
+    {
+      "complete": {
+        "of": "blower-2"
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:planks-aged-ud",
+        "from": [
+          22,
+          5,
+          19
+        ],
+        "to": [
+          23,
+          5,
+          21
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:planks-aged-ud",
+        "from": [
+          23,
+          1,
+          19
+        ],
+        "to": [
+          23,
+          4,
+          19
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:planks-aged-ud",
+        "from": [
+          23,
+          1,
+          21
+        ],
+        "to": [
+          23,
+          4,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cupola",
+        "code": "iiex:furnace-cupolahearth-n",
+        "at": [
+          20,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "door",
+        "code": "iiex:furnace-cupolatop-n",
+        "at": [
+          21,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "cupola"
+      }
+    },
+    {
+      "complete": {
+        "of": "door"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "TankCount",
+        "equals": 0
+      }
+    },
+    {
+      "wait": {
+        "seconds": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 2256
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 4512
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 5262
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 6012
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 6762
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 7512
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 8262
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 9012
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 9762
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 10512
+      }
+    }
+  ],
+  "seconds": 300,
+  "record": {
+    "runs": {
+      "blast": {},
+      "iron-run": {
+        "entered": {
+          "at": {
+            "of": "iron-start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "blower": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "PortSpeed()",
+                  "min": 0.01
+                },
+                "word": "turning"
+              },
+              "still"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "Port().Resistance",
+            "unit": "u"
+          }
+        }
+      },
+      "cupola": {
+        "series": {
+          "charge": {
+            "member": "ShaftChargeUnits",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "InternalTemperature",
+            "unit": "C"
+          },
+          "tank": {
+            "at": {
+              "of": "door"
+            },
+            "member": "TankCount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Idle"
+                },
+                "word": "idle"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Melting"
+                },
+                "word": "melting"
+              },
+              "lit"
+            ]
+          },
+          "pool": {
+            "when": {
+              "at": [
+                20,
+                2,
+                20
+              ],
+              "block": "iiex:hearthmetal-*"
+            },
+            "then": {
+              "at": [
+                20,
+                2,
+                20
+              ],
+              "member": "Furnace.Pool.LiquidIronUnits"
+            },
+            "else": {
+              "value": -1
+            },
+            "unit": "u"
+          },
+          "pouring": {
+            "when": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "IronHole.IsPouring",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "canal": {
+            "when": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "IronHole.HasSinkBelow()",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "hung": {
+            "member": "HungColumnCount",
+            "unit": "flag"
+          }
+        }
+      },
+      "blower-2": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "PortSpeed()",
+                  "min": 0.01
+                },
+                "word": "turning"
+              },
+              "still"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "Port().Resistance",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:hammer-iron": 1,
+      "game:coke": 24,
+      "game:torch-basic-lit-up": 1,
+      "game:wrench-iron": 1,
+      "game:clay-fire": 4
+    },
+    "after": {
+      "iiex/setups/pig-breaking": 3
+    },
+    "grants": [
+      {
+        "code": "iiex:burden",
+        "count": 12,
+        "until": "K7a"
+      },
+      {
+        "code": "iiex:chargingbox",
+        "count": 1,
+        "until": "CBR"
+      },
+      {
+        "code": "iiex:tool-rabble",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  },
+  "timeout": 900,
+  "plot": [
+    32,
+    12,
+    34
+  ],
+  "steady": [
+    250,
+    290
+  ],
+  "during": [
+    {
+      "at": 0,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "returns": true,
+            "with": {
+              "stack": "iiex:tool-rabble"
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        },
+        {
+          "use": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "with": {
+              "stack": "game:torch-basic-lit-up"
+            },
+            "seconds": 4.2,
+            "keys": [
+              "sneak"
+            ],
+            "face": "w"
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "returns": true,
+            "with": {
+              "stack": "game:clay-fire",
+              "count": 4
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        }
+      ]
+    },
+    {
+      "at": 230,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "returns": true,
+            "with": {
+              "stack": "iiex:tool-rabble"
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "air",
+      "says": "the blower turns and its blast main holds air through the window",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "blower.speed",
+            "min": 0.01
+          },
+          {
+            "series": "blast.medium",
+            "equals": "Air"
+          }
+        ]
+      }
+    },
+    {
+      "id": "second-turn",
+      "says": "the second blower turns on a wheel of its own through the window",
+      "window": "steady",
+      "always": {
+        "series": "blower-2.speed",
+        "min": 0.01
+      }
+    },
+    {
+      "id": "hot",
+      "says": "the lit cupola holds above 1150 C through the window",
+      "window": "steady",
+      "always": {
+        "series": "cupola.temp",
+        "min": 1150
+      }
+    },
+    {
+      "id": "iron",
+      "says": "the iron tap runs cast iron into its canal: at least 200 u stands in the run",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "iron-run.medium",
+            "equals": "molten-castiron"
+          },
+          {
+            "series": "iron-run.volume",
+            "min": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "nohung",
+      "says": "no column hangs: the scrap charged cold melts, none of the cupola's columns hangs through the window",
+      "window": "steady",
+      "always": {
+        "series": "cupola.hung",
+        "max": 0
+      }
+    },
+    {
+      "id": "pace",
+      "says": "the melt keeps its pace: the pool holds at least 2500 u of cast iron through the window",
+      "window": "steady",
+      "always": {
+        "series": "cupola.pool",
+        "min": 2500
+      }
+    }
+  ],
+  "variants": {
+    "second-cut": {
+      "drop": [
+        "axle3-2"
+      ],
+      "fails": "second-turn"
+    }
+  }
+}

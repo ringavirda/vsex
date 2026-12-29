@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "controls": [{
+      "id": "pull",
+      "kind": "control",
+      "elements": ["Stage1/Ring/PullRing", "Stage1/Catch"]
+    }],
+  "stages": [
+    {"name": "base", "elements": ["Stage0"]},
+    {"name": "bolts", "elements": ["Stage1"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 2]}, {"box": [4, 0, 2, 12, 16, 6]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 2]}, {"box": [4, 0, 2, 12, 16, 6]}],
+      "controls": [{"id": "pull", "box": {"box": [4, 0, 2, 12, 16, 6]}}]
+    }
+  ]
+}

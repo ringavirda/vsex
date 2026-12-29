@@ -1,0 +1,186 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "launch-prep (latest)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "provision-game (1.22)",
+        "provision-vsdbg",
+        "stage-mods (latest)"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "stage-mods (latest)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/exmod.sh",
+        "stage"
+      ],
+      "windows": {
+        "command": "pwsh",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/exmod.ps1",
+          "stage"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Publish mods",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/exmod.sh",
+        "pack"
+      ],
+      "windows": {
+        "command": "pwsh",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/exmod.ps1",
+          "pack"
+        ]
+      },
+      "problemMatcher": []
+    },
+
+    // Test runners. Each builds the test projects it runs, provisioning the game binaries on
+    // demand, and the projects run in parallel.
+    {
+      "label": "Test: latest (1.22)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/exmod.sh",
+        "test",
+        "latest"
+      ],
+      "windows": {
+        "command": "pwsh",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/exmod.ps1",
+          "test",
+          "latest"
+        ]
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: all versions (parallel)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/exmod.sh",
+        "test",
+        "all"
+      ],
+      "windows": {
+        "command": "pwsh",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/exmod.ps1",
+          "test",
+          "all"
+        ]
+      },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: coverage (latest + gate)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/exmod.sh",
+        "test",
+        "-Coverage"
+      ],
+      "windows": {
+        "command": "pwsh",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/exmod.ps1",
+          "test",
+          "-Coverage"
+        ]
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "provision-vsdbg",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/exmod.sh",
+        "provision",
+        "vsdbg"
+      ],
+      "windows": {
+        "command": "pwsh",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/exmod.ps1",
+          "provision",
+          "vsdbg"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "provision-game (1.22)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/exmod.sh",
+        "provision",
+        "game",
+        "-Version",
+        "1.22",
+        "-Kind",
+        "client"
+      ],
+      "windows": {
+        "command": "pwsh",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/exmod.ps1",
+          "provision",
+          "game",
+          "-Version",
+          "1.22",
+          "-Kind",
+          "client"
+        ]
+      },
+      "problemMatcher": []
+    }
+  ]
+}

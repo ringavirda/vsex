@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Cupola Hat",
+    "ingredientPattern": "P,S",
+    "width": 1,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-cupola",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:cupolahat",
+      "quantity": 1
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 11
+      },
+      "S": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "name": "Cupola Hat (from the Cone)",
+    "ingredientPattern": "C,S",
+    "width": 1,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-cupola",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:cupolahat",
+      "quantity": 1
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "iiex:cupolahat-cone"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 4
+      }
+    }
+  }
+]

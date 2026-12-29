@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/roll-grooved-top",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castrollerblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:roll-grooved-top"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 49
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "rolls",
+    "carrier": "iiex:lathe/carrier-l",
+    "clip": "feed-l1-grooved-top"
+  },
+  "work": {
+    "step": "turn",
+    "material": "castiron",
+    "length": 43.6,
+    "across": 8.0,
+    "diagram": "iiex:diagram-item-rollersgrooved-top",
+    "wear": 1
+  }
+}

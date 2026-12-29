@@ -1,0 +1,191 @@
+{
+  "code": "forming",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-formingshop",
+      "groupBy": [
+        "forming-shear-*"
+      ]
+    },
+    "placed": {
+      "front": "north",
+      "worked": true
+    },
+    "layout": "iiex:forming/shearmirror"
+  },
+  "class": "iiex.BlockShear",
+  "entityClass": "iiex.BlockEntityShear",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExMegablock"
+    },
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "shear",
+        "mirror": "shearmirror",
+        "face": "east"
+      }
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "shearmirror"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:forming/shearmirror",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Base/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:forming/shearmirror",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Base/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:forming/shearmirror",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Base/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:forming/shearmirror",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Base/*"
+      ]
+    }
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "shafts",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bearing-plain",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-shearbearing"
+              },
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shearshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:turnedrod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shearcrank"
+              },
+              {
+                "type": "item",
+                "code": "iiex:spurgear",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-transmissiongears"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-transmissionpinion"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          },
+          {
+            "name": "cutter",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "shape": {
+    "selectiveElements": [
+      "Base/*"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

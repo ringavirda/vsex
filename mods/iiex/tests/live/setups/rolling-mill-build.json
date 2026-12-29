@@ -1,0 +1,1752 @@
+{
+  "setup": "rolling-mill-build",
+  "description": "The rolling mill as a player builds it. The design table and the workbench stand and the mill's diagram is drafted on the table with charcoal and parchment; at the bench the player crafts the frame from the diagram, the cast bed and a bundle of foundation bolts, bolted down with the wrench in one step. The play-power plant is placed and the frame stands on its main at its first stage, the bed alone showing. Each later stage is paid as in play: the stage's parts go into hotbar slots and the wrench is held on the stand until its two hits land, with an expect after each on the stage reached, the number of elements the stand shows and whether it counts as built. Cases: the west standard is offered with no bundle of bolts and is refused with the stage and the standard left as they were, then a bundle completes it; with ten stages built a roll set clicked on the stand is refused and the stand's slots stay empty; with a set lying in the stand's slot (the harness insert, so that the missing set is not what refuses) a hot bloom fed at a gap that would bite is refused and nothing rolls; the last stage is paid; a roll set is then fitted by a click, taking the place of the one lying there; the sluice is opened, the gap is clicked to 1.5, and a hot bloom fed at the input deck, the north one, is rolled by the plant's drive until the pass ends. Drawn from earlier stages: the plant, the table and the bench (play-power), four bundles of bolts (four runs of bolt-cutter). Worked here: at an anvil the scraper bit, two nut plate blanks and two screw keys are smithed, and at the bench the scraper is crafted from its bit and a stick, the two standards are scraped and drilled, chiselled and filed, the pinion stand is worked, the nut plates are crafted. The chocks, screws and threaded screw box blanks come from four runs of lathe-rollset, and at the bench the player crafts the two screw boxes and two safety caps. Granted in place of play: the trowel (IG32t) and the vice (IG10), the file, calipers and hand drill (CL1), the bed, the two aprons, the standards and the pinion stand as cast (CL3), the brass bushes and the plain bearing (I4a), the pinions (CL3), five cast main shafts, two for the plant's main and three for the mill (SH1), the wide roll set (M10a) and the bloom (BH-C3).",
+  "load": [
+    "game:wrench-iron",
+    "game:saw-iron",
+    "game:knife-generic-iron",
+    "game:water-still-7",
+    "game:water-*",
+    "game:workitem-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "config": {
+    "iiex": {
+      "RollingCoolRate": 0
+    }
+  },
+  "steps": [
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:legvice"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-rollingmill",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:forming-rollingmill-n"
+      }
+    },
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          8,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:scraperbit-iron"
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:scraper-iron"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rollingmill-nutplateblank"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rollingmill-nutplateblank"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rollingmill-screwkey"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rollingmill-screwkey"
+        ]
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:shaped-rollingmill-standard",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:rollingmill-standard",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:rollingmill-pinionstand"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:rollingmill-nutplate",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:rollingmill-screwbox",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:rollingmill-safetycap",
+        "times": 2
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "mill",
+        "code": "iiex:forming-rollingmill-w",
+        "at": [
+          13,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-standard",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-screwbox",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "iiex:rollingmill-standard",
+        "count": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-standard",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-screwbox",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-chock",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:bush-brass",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 7
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-pinionstand",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:bearing-plain",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 8
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:mpenergy-shaft-main-ns",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:pinion",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 47
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:mpenergy-shaft-main-ns",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 49
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-safetycap",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:bush-brass",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 55
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-screw",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-nutplate",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollingmill-screwkey",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 8
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 59
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:cast-rollingmill-apron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 9
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 60
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:rollset-flatwide"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "Inventory.Empty",
+        "equals": true
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "mill"
+        },
+        "stack": "iiex:rollset-flatwide",
+        "slot": 0
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "mill"
+        },
+        "member": {
+          "_rollGap": 1.5
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 1100
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "mill"
+        },
+        "member": {
+          "_rollGap": 2.0
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "iiex:cast-rollingmill-apron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.CurrentCompletedStage",
+        "equals": 10
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "_construction.shape.SelectiveElements.Length",
+        "equals": 61
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "control": "rolls",
+        "with": {
+          "stack": "iiex:rollset-flatwide"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollSet.Family",
+        "equals": "flatwide"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 1.5
+      }
+    }
+  ],
+  "seconds": 20,
+  "during": [
+    {
+      "at": 2,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "mill",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "control": "decknorth",
+            "with": {
+              "stack": "iiex:stock-bloom",
+              "temperature": 1100
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mill"
+            },
+            "member": "IsRolling",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 15,
+      "step": {
+        "expect": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        }
+      }
+    }
+  ],
+  "record": {
+    "machines": {
+      "mill": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsRolling",
+                  "equals": true
+                },
+                "word": "rolling"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "temp": {
+            "member": "_tempC",
+            "unit": "C"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1,
+      "iiex/setups/bolt-cutter": 4,
+      "iiex/setups/lathe-rollset": 4
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:chisel-iron": 1,
+      "game:hammer-iron": 1,
+      "game:rod-iron": 5,
+      "game:metalplate-iron": 7,
+      "game:charcoal": 1,
+      "game:paper-parchment": 1,
+      "game:ingot-iron": 5,
+      "game:stick": 1,
+      "game:anvil-iron": 1
+    },
+    "ends": {
+      "standing": [
+        "iiex:forming-rollingmill-*"
+      ]
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:cast-rollingmill-bed",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-rollingmill-apron",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-rollingmill-standard",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-rollingmill-pinionstand",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:bush-brass",
+        "count": 4,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 1,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:pinion",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 5,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 3,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:rollset-flatwide",
+        "count": 2,
+        "until": "M10a"
+      },
+      {
+        "code": "iiex:stock-bloom",
+        "count": 1,
+        "until": "BH-C3"
+      }
+    ]
+  },
+  "timeout": 6000
+}

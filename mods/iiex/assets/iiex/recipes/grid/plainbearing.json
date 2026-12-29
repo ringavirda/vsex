@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Plain Bearing",
+    "ingredientPattern": "CB,T_",
+    "width": 2,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-bearing-plain",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:bearing-plain",
+      "quantity": 1
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "iiex:castbearingblock",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bush-brass",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

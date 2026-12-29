@@ -1,0 +1,85 @@
+[
+  {
+    "block": "iiex:ore-beddingfloor-oak-s",
+    "tree": {
+      "posx:int": 1860,
+      "posy:int": 60,
+      "posz:int": 900,
+      "blockCode:string": "iiex:ore-beddingfloor-oak-s",
+      "currentStage:int": 1,
+      "bed": {
+        "layers": {
+          "0": {
+            "code:string": "iiex:metalbit-pigiron",
+            "count:int": 24,
+            "role:int": 6,
+            "value:float": 1.0,
+            "share:float": 0.0
+          },
+          "1": {
+            "code:string": "iiex:pig",
+            "count:int": 40,
+            "role:int": 6,
+            "value:float": 1.0,
+            "share:float": 0.0
+          }
+        },
+        "cut:bool": false,
+        "oreAtCut:float": 0.0,
+        "fluxAtCut:float": 0.0,
+        "left:int": 0
+      }
+    }
+  },
+  {
+    "block": "iiex:ore-beddingfloor-oak-s",
+    "tree": {
+      "posx:int": 1890,
+      "posy:int": 60,
+      "posz:int": 900,
+      "blockCode:string": "iiex:ore-beddingfloor-oak-s",
+      "wildcards": {
+        "metal:string": "iron"
+      },
+      "currentStage:int": 1,
+      "bed": {
+        "cut:bool": false,
+        "oreAtCut:float": 0.0,
+        "fluxAtCut:float": 0.0,
+        "left:int": 0
+      }
+    }
+  },
+  {
+    "block": "iiex:ore-beddingfloor-oak-s",
+    "tree": {
+      "posx:int": 1860,
+      "posy:int": 60,
+      "posz:int": 900,
+      "blockCode:string": "iiex:ore-beddingfloor-oak-s",
+      "currentStage:int": 1,
+      "bed": {
+        "layers": {
+          "0": {
+            "code:string": "iiex:metalbit-pigiron",
+            "count:int": 24,
+            "role:int": 6,
+            "value:float": 1.0,
+            "share:float": 2.5
+          },
+          "1": {
+            "code:string": "iiex:pig",
+            "count:int": 40,
+            "role:int": 6,
+            "value:float": 1.0,
+            "share:float": 2.5
+          }
+        },
+        "cut:bool": true,
+        "oreAtCut:float": 2.5,
+        "fluxAtCut:float": 2.5,
+        "left:int": 3
+      }
+    }
+  }
+]

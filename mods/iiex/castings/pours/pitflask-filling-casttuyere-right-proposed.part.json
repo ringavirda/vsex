@@ -1,0 +1,174 @@
+{
+  "shape": "pitflask-filling-casttuyere-right-proposed.json",
+  "pour": {
+    "station": "pit",
+    "mould": "open",
+    "cast": "casttuyere",
+    "pattern": "pattern-casttuyere",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          8.06248070123307,
+          0,
+          0,
+          1,
+          -2,
+          0,
+          -1,
+          0,
+          1.4999807012330706,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [
+      {
+        "item": "drysandcore-casttuyere",
+        "at": [
+          1,
+          0,
+          0,
+          8.06248070123307,
+          0,
+          0,
+          1,
+          -2,
+          0,
+          -1,
+          0,
+          1.4999807012330706,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Tap2",
+        "kind": "tap",
+        "boxes": [
+          [
+            2,
+            12,
+            7,
+            4,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            -1.5,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            15.56248070123307,
+            13,
+            -2.5625,
+            16.56248070123307,
+            14,
+            -1.5
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Branch1",
+        "kind": "runner",
+        "boxes": [
+          [
+            15.56248070123307,
+            13,
+            -1.5,
+            23,
+            14,
+            0.5
+          ]
+        ]
+      },
+      {
+        "name": "Lead2",
+        "kind": "runner",
+        "boxes": [
+          [
+            4,
+            13,
+            7,
+            23,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Head1",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 1
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 557,
+      "share": 203
+    },
+    "cavity": [
+      [
+        12.062461402466141,
+        0,
+        -10.500038597533859,
+        20.0625,
+        14,
+        -2.499999999999999
+      ]
+    ],
+    "exposure": 2.7258,
+    "job": {
+      "count": 1,
+      "for": "furnace#10"
+    },
+    "fit": 1,
+    "class": "standing",
+    "side": "right"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "code": "binder",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/iron*",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 64,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "binder-*"
+      ]
+    },
+    "itemViews": {
+      "kind": "multicell",
+      "guiRotation": [
+        -20.0,
+        45.0,
+        0.0
+      ]
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:binder",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    }
+  },
+  "textures": {
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "collisionbox": {
+    "x1": 0.375,
+    "y1": 0,
+    "z1": 0,
+    "x2": 0.625,
+    "y2": 1,
+    "z2": 0.25,
+    "rotateYByType": {
+      "*-n": 0,
+      "*-w": 90,
+      "*-s": 180,
+      "*-e": 270
+    }
+  },
+  "selectionbox": {
+    "x1": 0.375,
+    "y1": 0,
+    "z1": 0,
+    "x2": 0.625,
+    "y2": 1,
+    "z2": 0.25,
+    "rotateYByType": {
+      "*-n": 0,
+      "*-w": 90,
+      "*-s": 180,
+      "*-e": 270
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "emitSideAo": {
+    "all": false
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

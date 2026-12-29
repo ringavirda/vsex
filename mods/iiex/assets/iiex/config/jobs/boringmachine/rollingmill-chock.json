@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "iiex:boringmachine/rollingmill-chock",
+  "machine": "iiex:boringmachine",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:shaped-rollingmill-chock"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-chock"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "bore",
+    "material": "castiron",
+    "length": 3.0,
+    "across": 9.4,
+    "wear": 1
+  }
+}

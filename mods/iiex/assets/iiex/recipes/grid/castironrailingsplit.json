@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Cast-Iron Railing Split (Straight)",
+    "ingredientPattern": "HB",
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "iiex:caststanchion",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:castiron-railing-straight",
+        "quantity": 1,
+        "returnedStack": {
+          "type": "item",
+          "code": "game:rod-iron",
+          "quantity": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "Cast-Iron Railing Split (Raking)",
+    "ingredientPattern": "HB",
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "iiex:caststanchion",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:castrailing-raking",
+        "quantity": 1,
+        "returnedStack": {
+          "type": "item",
+          "code": "game:rod-iron",
+          "quantity": 2
+        }
+      }
+    }
+  }
+]

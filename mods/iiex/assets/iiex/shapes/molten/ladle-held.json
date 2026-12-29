@@ -1,0 +1,1862 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "animations": [
+  {
+   "name": "idle",
+   "code": "idle",
+   "quantityframes": 30,
+   "onActivityStopped": "Stop",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "Vessel": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "fill",
+   "code": "fill",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "Bath": {
+       "offsetX": 0.0,
+       "offsetY": -13.5,
+       "offsetZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 29,
+     "elements": {
+      "Bath": {
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "open",
+   "code": "open",
+   "quantityframes": 10,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "Stopper": {
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "Lever": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "Stopper": {
+       "offsetX": 0.0,
+       "offsetY": 1.1547,
+       "offsetZ": 0.0
+      },
+      "Lever": {
+       "rotationX": 30.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "shut",
+   "code": "shut",
+   "quantityframes": 10,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "Stopper": {
+       "offsetX": 0.0,
+       "offsetY": 1.1547,
+       "offsetZ": 0.0
+      },
+      "Lever": {
+       "rotationX": 30.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "Stopper": {
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "Lever": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron",
+  "iron5": "game:block/metal/sheet-plain/iron5"
+ },
+ "elements": [
+  {
+   "name": "StandardNHeld",
+   "from": [
+    0.0,
+    20.0,
+    18.5
+   ],
+   "to": [
+    0.0,
+    20.0,
+    18.5
+   ],
+   "rotationX": -90.0,
+   "rotationOrigin": [
+    0.0,
+    20.0,
+    18.5
+   ],
+   "children": [
+    {
+     "name": "StandardN",
+     "from": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {},
+     "children": [
+      {
+       "name": "SoleN",
+       "from": [
+        1.0,
+        -16.0,
+        -15.75
+       ],
+       "to": [
+        15.0,
+        -14.5,
+        -11.5
+       ],
+       "rotationOrigin": [
+        1.0,
+        -16.0,
+        -15.75
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.0,
+          4.5,
+          14.0,
+          6.0
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.5,
+          2.0,
+          12.75,
+          3.5
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.5,
+          3.0,
+          14.5,
+          4.5
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.5,
+          8.5,
+          7.75,
+          10.0
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.5,
+          5.0,
+          15.5,
+          9.25
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          7.0,
+          15.0,
+          11.25
+         ]
+        }
+       }
+      },
+      {
+       "name": "LegN0",
+       "from": [
+        2.0,
+        -15.0,
+        -15.65
+       ],
+       "to": [
+        4.5,
+        -1.6349,
+        -13.85
+       ],
+       "rotationOrigin": [
+        3.25,
+        -15.0,
+        -15.65
+       ],
+       "rotationZ": -7.5238,
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          9.0,
+          0.0,
+          11.5,
+          13.3651
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          6.5,
+          2.0,
+          8.3,
+          15.3651
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          6.0,
+          0.5,
+          8.5,
+          13.8651
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.0,
+          1.5,
+          1.8,
+          14.8651
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          13.5,
+          2.0,
+          16.0,
+          3.8
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.0,
+          1.5,
+          2.5,
+          3.3
+         ]
+        }
+       },
+       "children": [
+        {
+         "name": "LegN0b",
+         "from": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "to": [
+          2.5,
+          26.7301,
+          1.8
+         ],
+         "rotationOrigin": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "faces": {
+          "north": {
+           "texture": "#cast-iron1",
+           "uv": [
+            9.5,
+            0.5,
+            12.0,
+            13.8651
+           ]
+          },
+          "east": {
+           "texture": "#cast-iron1",
+           "uv": [
+            6.5,
+            1.0,
+            8.3,
+            14.3651
+           ]
+          },
+          "south": {
+           "texture": "#cast-iron1",
+           "uv": [
+            5.5,
+            1.5,
+            8.0,
+            14.8651
+           ]
+          },
+          "west": {
+           "texture": "#cast-iron1",
+           "uv": [
+            6.0,
+            2.0,
+            7.8,
+            15.3651
+           ]
+          },
+          "up": {
+           "texture": "#cast-iron1",
+           "uv": [
+            10.5,
+            11.0,
+            13.0,
+            12.8
+           ]
+          },
+          "down": {
+           "texture": "#cast-iron1",
+           "uv": [
+            0.5,
+            12.0,
+            3.0,
+            13.8
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "LegN1",
+       "from": [
+        11.5,
+        -15.0,
+        -15.65
+       ],
+       "to": [
+        14.0,
+        -1.6349,
+        -13.85
+       ],
+       "rotationOrigin": [
+        12.75,
+        -15.0,
+        -15.65
+       ],
+       "rotationZ": 7.5238,
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.0,
+          1.0,
+          10.5,
+          14.3651
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.5,
+          1.0,
+          5.3,
+          14.3651
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          12.0,
+          1.5,
+          14.5,
+          14.8651
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.5,
+          1.5,
+          12.3,
+          14.8651
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.0,
+          7.5,
+          4.5,
+          9.3
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          4.5,
+          9.0,
+          7.0,
+          10.8
+         ]
+        }
+       },
+       "children": [
+        {
+         "name": "LegN1b",
+         "from": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "to": [
+          2.5,
+          26.7301,
+          1.8
+         ],
+         "rotationOrigin": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "faces": {
+          "north": {
+           "texture": "#cast-iron1",
+           "uv": [
+            12.5,
+            2.5,
+            15.0,
+            15.8651
+           ]
+          },
+          "east": {
+           "texture": "#cast-iron1",
+           "uv": [
+            12.0,
+            0.5,
+            13.8,
+            13.8651
+           ]
+          },
+          "south": {
+           "texture": "#cast-iron1",
+           "uv": [
+            13.0,
+            1.5,
+            15.5,
+            14.8651
+           ]
+          },
+          "west": {
+           "texture": "#cast-iron1",
+           "uv": [
+            4.5,
+            0.0,
+            6.3,
+            13.3651
+           ]
+          },
+          "up": {
+           "texture": "#cast-iron1",
+           "uv": [
+            9.0,
+            3.5,
+            11.5,
+            5.3
+           ]
+          },
+          "down": {
+           "texture": "#cast-iron1",
+           "uv": [
+            7.5,
+            6.5,
+            10.0,
+            8.3
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "StayN",
+       "from": [
+        5.5,
+        -5.0,
+        -15.25
+       ],
+       "to": [
+        10.5,
+        -3.5,
+        -14.25
+       ],
+       "rotationOrigin": [
+        5.5,
+        -5.0,
+        -15.25
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          5.5,
+          5.5,
+          10.5,
+          7.0
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          12.0,
+          2.0,
+          13.5
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.0,
+          8.0,
+          15.0,
+          9.5
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          9.0,
+          13.5,
+          10.0,
+          15.0
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.0,
+          14.0,
+          13.0,
+          15.0
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.0,
+          6.0,
+          12.0,
+          7.0
+         ]
+        }
+       }
+      },
+      {
+       "name": "ForkN",
+       "from": [
+        4.5,
+        11.0,
+        -15.75
+       ],
+       "to": [
+        11.5,
+        15.75,
+        -13.75
+       ],
+       "rotationOrigin": [
+        4.5,
+        11.0,
+        -15.75
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.5,
+          2.0,
+          10.5,
+          6.75
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          13.5,
+          11.0,
+          15.5,
+          15.75
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          6.0,
+          6.5,
+          13.0,
+          11.25
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.0,
+          10.0,
+          2.0,
+          14.75
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.5,
+          12.5,
+          9.5,
+          14.5
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          5.5,
+          14.0,
+          12.5,
+          16.0
+         ]
+        }
+       }
+      },
+      {
+       "name": "CheekN0",
+       "from": [
+        4.5,
+        15.75,
+        -15.75
+       ],
+       "to": [
+        6.5,
+        18.5,
+        -13.75
+       ],
+       "rotationOrigin": [
+        4.5,
+        15.75,
+        -15.75
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.0,
+          3.0,
+          5.0,
+          5.75
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.0,
+          10.0,
+          4.0,
+          12.75
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.5,
+          11.0,
+          9.5,
+          13.75
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          12.0,
+          11.5,
+          14.0,
+          14.25
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          11.0,
+          9.5,
+          13.0,
+          11.5
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          13.5,
+          8.5,
+          15.5,
+          10.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "CheekN1",
+       "from": [
+        9.5,
+        15.75,
+        -15.75
+       ],
+       "to": [
+        11.5,
+        18.5,
+        -13.75
+       ],
+       "rotationOrigin": [
+        9.5,
+        15.75,
+        -15.75
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          1.0,
+          3.0,
+          3.75
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          9.0,
+          5.0,
+          11.0,
+          7.75
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.0,
+          1.5,
+          12.0,
+          4.25
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.5,
+          6.0,
+          2.5,
+          8.75
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          9.5,
+          2.5,
+          11.5,
+          4.5
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.5,
+          9.5,
+          12.5,
+          11.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "SoleBoltN0",
+       "from": [
+        1.5,
+        -14.5,
+        -13.0
+       ],
+       "to": [
+        2.5,
+        -13.5,
+        -12.0
+       ],
+       "rotationOrigin": [
+        1.5,
+        -14.5,
+        -13.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#iron5",
+         "uv": [
+          0.5,
+          15,
+          1.5,
+          16
+         ]
+        },
+        "east": {
+         "texture": "#iron5",
+         "uv": [
+          11.0,
+          10.5,
+          12.0,
+          11.5
+         ]
+        },
+        "south": {
+         "texture": "#iron5",
+         "uv": [
+          3.5,
+          11.5,
+          4.5,
+          12.5
+         ]
+        },
+        "west": {
+         "texture": "#iron5",
+         "uv": [
+          1.0,
+          6.0,
+          2.0,
+          7.0
+         ]
+        },
+        "up": {
+         "texture": "#iron5",
+         "uv": [
+          15.0,
+          13.0,
+          16.0,
+          14.0
+         ]
+        },
+        "down": {
+         "texture": "#iron5",
+         "uv": [
+          4.5,
+          12.5,
+          5.5,
+          13.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "SoleBoltN1",
+       "from": [
+        13.5,
+        -14.5,
+        -13.0
+       ],
+       "to": [
+        14.5,
+        -13.5,
+        -12.0
+       ],
+       "rotationOrigin": [
+        13.5,
+        -14.5,
+        -13.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#iron5",
+         "uv": [
+          8.5,
+          12.0,
+          9.5,
+          13.0
+         ]
+        },
+        "east": {
+         "texture": "#iron5",
+         "uv": [
+          9.5,
+          10.0,
+          10.5,
+          11.0
+         ]
+        },
+        "south": {
+         "texture": "#iron5",
+         "uv": [
+          9.0,
+          11.0,
+          10.0,
+          12.0
+         ]
+        },
+        "west": {
+         "texture": "#iron5",
+         "uv": [
+          1.5,
+          6.0,
+          2.5,
+          7.0
+         ]
+        },
+        "up": {
+         "texture": "#iron5",
+         "uv": [
+          14.5,
+          13.5,
+          15.5,
+          14.5
+         ]
+        },
+        "down": {
+         "texture": "#iron5",
+         "uv": [
+          12.5,
+          0.5,
+          13.5,
+          1.5
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "StandardSHeld",
+   "from": [
+    0.0,
+    -27.5,
+    18.5
+   ],
+   "to": [
+    0.0,
+    -27.5,
+    18.5
+   ],
+   "rotationX": -90.0,
+   "rotationOrigin": [
+    0.0,
+    -27.5,
+    18.5
+   ],
+   "children": [
+    {
+     "name": "StandardS",
+     "from": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {},
+     "children": [
+      {
+       "name": "SoleS",
+       "from": [
+        1.0,
+        -16.0,
+        27.5
+       ],
+       "to": [
+        15.0,
+        -14.5,
+        31.75
+       ],
+       "rotationOrigin": [
+        1.0,
+        -16.0,
+        27.5
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.0,
+          8.5,
+          16.0,
+          10.0
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.0,
+          10.5,
+          14.25,
+          12.0
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          7.0,
+          15.0,
+          8.5
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.5,
+          2.0,
+          12.75,
+          3.5
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.0,
+          3.5,
+          14.0,
+          7.75
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.5,
+          11.5,
+          15.5,
+          15.75
+         ]
+        }
+       }
+      },
+      {
+       "name": "LegS0",
+       "from": [
+        2.0,
+        -15.0,
+        29.85
+       ],
+       "to": [
+        4.5,
+        -1.6349,
+        31.65
+       ],
+       "rotationOrigin": [
+        3.25,
+        -15.0,
+        29.85
+       ],
+       "rotationZ": -7.5238,
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          4.5,
+          2.5,
+          7.0,
+          15.8651
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          12.5,
+          0.0,
+          14.3,
+          13.3651
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          13.0,
+          0.0,
+          15.5,
+          13.3651
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.5,
+          0.5,
+          10.3,
+          13.8651
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          6.5,
+          13.5,
+          9.0,
+          15.3
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          4.5,
+          3.0,
+          7.0,
+          4.8
+         ]
+        }
+       },
+       "children": [
+        {
+         "name": "LegS0b",
+         "from": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "to": [
+          2.5,
+          26.7301,
+          1.8
+         ],
+         "rotationOrigin": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "faces": {
+          "north": {
+           "texture": "#cast-iron1",
+           "uv": [
+            1.0,
+            2.5,
+            3.5,
+            15.8651
+           ]
+          },
+          "east": {
+           "texture": "#cast-iron1",
+           "uv": [
+            0.5,
+            0.0,
+            2.3,
+            13.3651
+           ]
+          },
+          "south": {
+           "texture": "#cast-iron1",
+           "uv": [
+            4.0,
+            0.0,
+            6.5,
+            13.3651
+           ]
+          },
+          "west": {
+           "texture": "#cast-iron1",
+           "uv": [
+            10.0,
+            0.5,
+            11.8,
+            13.8651
+           ]
+          },
+          "up": {
+           "texture": "#cast-iron1",
+           "uv": [
+            4.0,
+            1.5,
+            6.5,
+            3.3
+           ]
+          },
+          "down": {
+           "texture": "#cast-iron1",
+           "uv": [
+            9.0,
+            0.0,
+            11.5,
+            1.8
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "LegS1",
+       "from": [
+        11.5,
+        -15.0,
+        29.85
+       ],
+       "to": [
+        14.0,
+        -1.6349,
+        31.65
+       ],
+       "rotationOrigin": [
+        12.75,
+        -15.0,
+        29.85
+       ],
+       "rotationZ": 7.5238,
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.0,
+          1.5,
+          9.5,
+          14.8651
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.0,
+          2.5,
+          8.8,
+          15.8651
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          5.0,
+          1.5,
+          7.5,
+          14.8651
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.5,
+          0.5,
+          12.3,
+          13.8651
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          4.0,
+          3.5,
+          5.8
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.0,
+          9.5,
+          5.5,
+          11.3
+         ]
+        }
+       },
+       "children": [
+        {
+         "name": "LegS1b",
+         "from": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "to": [
+          2.5,
+          26.7301,
+          1.8
+         ],
+         "rotationOrigin": [
+          0.0,
+          13.3651,
+          0.0
+         ],
+         "faces": {
+          "north": {
+           "texture": "#cast-iron1",
+           "uv": [
+            4.0,
+            2.0,
+            6.5,
+            15.3651
+           ]
+          },
+          "east": {
+           "texture": "#cast-iron1",
+           "uv": [
+            0.0,
+            2.0,
+            1.8,
+            15.3651
+           ]
+          },
+          "south": {
+           "texture": "#cast-iron1",
+           "uv": [
+            4.0,
+            2.0,
+            6.5,
+            15.3651
+           ]
+          },
+          "west": {
+           "texture": "#cast-iron1",
+           "uv": [
+            8.5,
+            0.0,
+            10.3,
+            13.3651
+           ]
+          },
+          "up": {
+           "texture": "#cast-iron1",
+           "uv": [
+            2.5,
+            5.5,
+            5.0,
+            7.3
+           ]
+          },
+          "down": {
+           "texture": "#cast-iron1",
+           "uv": [
+            11.0,
+            3.5,
+            13.5,
+            5.3
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "StayS",
+       "from": [
+        5.5,
+        -5.0,
+        30.25
+       ],
+       "to": [
+        10.5,
+        -3.5,
+        31.25
+       ],
+       "rotationOrigin": [
+        5.5,
+        -5.0,
+        30.25
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.5,
+          13.5,
+          8.5,
+          15.0
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.5,
+          12.0,
+          2.5,
+          13.5
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.5,
+          5.5,
+          6.5,
+          7.0
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          11.5,
+          1.0,
+          12.5,
+          2.5
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.5,
+          7.0,
+          12.5,
+          8.0
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          5.0,
+          10.5,
+          10.0,
+          11.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "ForkS",
+       "from": [
+        4.5,
+        11.0,
+        29.75
+       ],
+       "to": [
+        11.5,
+        15.75,
+        31.75
+       ],
+       "rotationOrigin": [
+        4.5,
+        11.0,
+        29.75
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.0,
+          11.0,
+          9.0,
+          15.75
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          6.0,
+          5.5,
+          8.0,
+          10.25
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.0,
+          5.5,
+          10.0,
+          10.25
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.0,
+          10.5,
+          9.0,
+          15.25
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.0,
+          9.5,
+          15.0,
+          11.5
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.5,
+          3.5,
+          9.5,
+          5.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "CheekS0",
+       "from": [
+        4.5,
+        15.75,
+        29.75
+       ],
+       "to": [
+        6.5,
+        18.5,
+        31.75
+       ],
+       "rotationOrigin": [
+        4.5,
+        15.75,
+        29.75
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.5,
+          7.5,
+          10.5,
+          10.25
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.5,
+          0.0,
+          12.5,
+          2.75
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          6.5,
+          9.5,
+          8.5,
+          12.25
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          12.5,
+          13.0,
+          14.5,
+          15.75
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          1.5,
+          3.0,
+          3.5
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          14.0,
+          2.5,
+          16.0,
+          4.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "CheekS1",
+       "from": [
+        9.5,
+        15.75,
+        29.75
+       ],
+       "to": [
+        11.5,
+        18.5,
+        31.75
+       ],
+       "rotationOrigin": [
+        9.5,
+        15.75,
+        29.75
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.0,
+          1.0,
+          10.0,
+          3.75
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.5,
+          3.0,
+          4.5,
+          5.75
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.5,
+          9.0,
+          10.5,
+          11.75
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.0,
+          9.0,
+          4.0,
+          11.75
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          3.5,
+          3.0,
+          5.5
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          9.0,
+          8.0,
+          11.0,
+          10.0
+         ]
+        }
+       }
+      },
+      {
+       "name": "SoleBoltS0",
+       "from": [
+        1.5,
+        -14.5,
+        28.0
+       ],
+       "to": [
+        2.5,
+        -13.5,
+        29.0
+       ],
+       "rotationOrigin": [
+        1.5,
+        -14.5,
+        28.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#iron5",
+         "uv": [
+          15.0,
+          2.5,
+          16.0,
+          3.5
+         ]
+        },
+        "east": {
+         "texture": "#iron5",
+         "uv": [
+          9.5,
+          7.5,
+          10.5,
+          8.5
+         ]
+        },
+        "south": {
+         "texture": "#iron5",
+         "uv": [
+          1.5,
+          10.0,
+          2.5,
+          11.0
+         ]
+        },
+        "west": {
+         "texture": "#iron5",
+         "uv": [
+          6.0,
+          4.5,
+          7.0,
+          5.5
+         ]
+        },
+        "up": {
+         "texture": "#iron5",
+         "uv": [
+          9.5,
+          3.5,
+          10.5,
+          4.5
+         ]
+        },
+        "down": {
+         "texture": "#iron5",
+         "uv": [
+          9.5,
+          9.5,
+          10.5,
+          10.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "SoleBoltS1",
+       "from": [
+        13.5,
+        -14.5,
+        28.0
+       ],
+       "to": [
+        14.5,
+        -13.5,
+        29.0
+       ],
+       "rotationOrigin": [
+        13.5,
+        -14.5,
+        28.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#iron5",
+         "uv": [
+          9.0,
+          4.5,
+          10.0,
+          5.5
+         ]
+        },
+        "east": {
+         "texture": "#iron5",
+         "uv": [
+          1.5,
+          1.5,
+          2.5,
+          2.5
+         ]
+        },
+        "south": {
+         "texture": "#iron5",
+         "uv": [
+          9.0,
+          13.5,
+          10.0,
+          14.5
+         ]
+        },
+        "west": {
+         "texture": "#iron5",
+         "uv": [
+          1.5,
+          0.5,
+          2.5,
+          1.5
+         ]
+        },
+        "up": {
+         "texture": "#iron5",
+         "uv": [
+          0.5,
+          3.0,
+          1.5,
+          4.0
+         ]
+        },
+        "down": {
+         "texture": "#iron5",
+         "uv": [
+          13.5,
+          9.5,
+          14.5,
+          10.5
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

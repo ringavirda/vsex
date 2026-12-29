@@ -1,0 +1,20 @@
+[
+  {
+    name: "Rivet box",
+    ingredientPattern: "S_,SR",
+    ingredients: {
+      // More allowed variants than a cell lists: the cell reads "any" instead.
+      S: {
+        type: "block",
+        code: "game:stone-*",
+        name: "rock",
+        allowedVariants: ["andesite", "chalk", "chert", "granite"],
+        quantity: 4,
+      },
+      R: { type: "item", code: "iiex:rivet-iron-round", quantity: 1 },
+    },
+    width: 2,
+    height: 2,
+    output: { type: "item", code: "iiex:rivet-iron-round", stacksize: 8 },
+  },
+]

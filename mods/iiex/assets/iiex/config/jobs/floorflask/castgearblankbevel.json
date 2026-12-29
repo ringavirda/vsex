@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castgearblankbevel",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 860 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castgearblankbevel", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castgearblankbevel", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castgearblankbevel" },
+  "work": {
+    "metals": ["iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.2858
+  }
+}

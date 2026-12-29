@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "sashweights:boxflask/sashweight",
+  "machine": "sashweights:boxflask",
+  "inputs": [{ "type": "metal", "code": "iron", "quantity": 60 }],
+  "outputs": [
+    { "type": "item", "code": "sashweights:sashweight", "quantity": 4 }
+  ],
+  "needs": { "tool": "sashweights:pattern-sashweight" },
+  "show": { "filling": "sashweights:block/boxflask/impression-sashweight" },
+  "work": { "metals": ["game:ingot-iron"], "fill": "rows", "mould": "open" }
+}

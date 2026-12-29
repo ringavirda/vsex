@@ -1,0 +1,443 @@
+{
+  "code": "blower",
+  "class": "ExFilledMegastructure",
+  "entityClass": "bbm.BlockEntityBaggeBlower",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil"
+  },
+  "maxstacksize": 1,
+  "drops": [],
+  "variantgroups": [
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "clinker"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "layout": "bbm:blower/blower",
+    "fillerOffsets": [
+      {
+        "x": 5,
+        "y": 0,
+        "z": 1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMpDrivePort",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft"
+            }
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "west",
+            "properties": {
+              "networkType": "pipe"
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ],
+    "handbook": {
+      "page": "bbm-blower",
+      "groupBy": [
+        "blower-*"
+      ]
+    }
+  },
+  "shape": {
+    "base": "bbm:block/blower",
+    "selectiveElements": [
+      "S1Bed/*"
+    ]
+  },
+  "shapebytype": {
+    "*-n": {
+      "base": "bbm:block/blower",
+      "rotateY": 0,
+      "selectiveElements": [
+        "S1Bed/*"
+      ]
+    },
+    "*-e": {
+      "base": "bbm:block/blower",
+      "rotateY": 270,
+      "selectiveElements": [
+        "S1Bed/*"
+      ]
+    },
+    "*-s": {
+      "base": "bbm:block/blower",
+      "rotateY": 180,
+      "selectiveElements": [
+        "S1Bed/*"
+      ]
+    },
+    "*-w": {
+      "base": "bbm:block/blower",
+      "rotateY": 90,
+      "selectiveElements": [
+        "S1Bed/*"
+      ]
+    }
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "bed"
+          },
+          {
+            "name": "walls",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:burnedbrick-{brick}",
+                "quantity": 5
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "soles",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:cast-blower-soleplate",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "bbm:cast-blower-crosssole",
+                "quantity": 4
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 7
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "bearings",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bearing-plain",
+                "quantity": 6
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 3
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "driveshaft",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "iiex:shaftkey",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "crank",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:blower-throw",
+                "quantity": 3
+              },
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:shaftkey",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "frames",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:cast-blower-framehalf",
+                "quantity": 8
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 8
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "gears",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "bbm:blower-crankwheel",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:shaftkey",
+                "quantity": 2
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "guides",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:blower-guide",
+                "quantity": 6
+              },
+              {
+                "type": "item",
+                "code": "bbm:cast-blower-toprail",
+                "quantity": 6
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 15
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "rods",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:blower-rod",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "bbm:blower-crosshead",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "iiex:turnedrod-iron",
+                "quantity": 6
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 12
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "deck",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:cast-blower-deck",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 6
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "pistons",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:blower-piston",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "game:leather-normal-plain",
+                "quantity": 6
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "barrels",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:blower-barrel",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 6
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "covers",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "bbm:cast-blower-cover",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "game:leather-normal-plain",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 5
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 6
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "chest",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 20
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 6
+              }
+            ],
+            "tool": "game:hammer-*"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Motion"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "bbm": [
+      "*-n"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "brick": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": ["game:block/clay/brick/four/running/{brick}1"]
+    }
+  },
+  "particlesTextureCode": "brick"
+}

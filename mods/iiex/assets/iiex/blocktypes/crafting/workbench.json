@@ -1,0 +1,158 @@
+{
+  "code": "crafting-workbench",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "handbook": {
+      "page": "iiex-fitting"
+    },
+    "clipActions": [
+      {
+        "clip": "open",
+        "pose": "frame",
+        "state": "viceJaw",
+        "range": [
+          -0.5,
+          24.0
+        ],
+        "by": [
+          "iiex:blockhelp-vice-open",
+          "iiex:blockhelp-vice-close"
+        ],
+        "seconds": 1.53125
+      }
+    ],
+    "layout": "iiex:crafting/workbench",
+    "diagramStation": true
+  },
+  "class": "iiex.BlockWorkbench",
+  "entityClass": "iiex.BlockEntityWorkbench",
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "iiex:crafting/workbench",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Frame/*"
+    ]
+  },
+  "blockmaterial": "Wood",
+  "maxstacksize": 1,
+  "resistance": 3.0,
+  "sounds": {
+    "walk": "game:walk/wood",
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks"
+  },
+  "materialDensity": 600,
+  "entityBehaviors": [
+    {
+      "name": "ClipActions"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "top",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-*",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-plank",
+                "allowedVariants": [
+                  "birch",
+                  "oak",
+                  "maple",
+                  "pine",
+                  "acacia",
+                  "kapok",
+                  "baldcypress",
+                  "larch",
+                  "redwood",
+                  "ebony",
+                  "walnut",
+                  "purpleheart",
+                  "aged",
+                  "veryaged"
+                ],
+                "storeWildCard": "wood"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ]
+          },
+          {
+            "name": "vices",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:legvice",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-legvice"
+              }
+            ],
+            "optional": true
+          }
+        ]
+      }
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/wood/planks/generic"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

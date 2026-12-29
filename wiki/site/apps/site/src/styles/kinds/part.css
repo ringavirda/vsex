@@ -1,0 +1,80 @@
+/* A part or material page: the graph of how it is made and a panel for each state. */
+.wiki-body .graphbox { border: 1px solid var(--line); border-radius: 4px; background: var(--surface); padding: 0.9rem; margin: 1rem 0; }
+.wiki-body .graphhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.7rem; }
+.wiki-body .graphhead h3 { font-size: 15px; margin: 0; border: 0; padding: 0; }
+.wiki-body .graphhead .btn { font: inherit; font-size: 13px; line-height: 1.2; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.wiki-body .graphhead .btn:hover { border-color: var(--accent); }
+
+.graphbox.js .graphview[data-view="whole"] { display: none; }
+.graphbox.js.whole .graphview[data-view="whole"] { display: block; }
+.graphbox.js.whole .graphview[data-view="own"] { display: none; }
+.graphview + .graphview { margin-top: 1rem; }
+
+/* The top-to-bottom layout always shows on a narrow screen and for the whole route; the left-to-right one is written only when it fits the column. */
+.graph > div { position: relative; }
+/* A graph wider than its box scrolls inside the frame; a fade marks each edge that has more. */
+.graphframe { position: relative; }
+.graphscroll { overflow-x: auto; }
+.graphframe::before, .graphframe::after { content: ""; position: absolute; top: 0; bottom: 0; width: 28px; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 1; background: linear-gradient(to right, var(--surface), transparent); }
+.graphframe::after { right: 0; transform: scaleX(-1); }
+.graphframe.more-left::before, .graphframe.more-right::after { opacity: 1; }
+.wiki-body .graphhint { margin: 0.4rem 0 0; font-size: 12px; color: var(--muted); }
+.wiki-body .members { margin-top: 1.2rem; }
+.wiki-body .members ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.graph .graph-lr { display: none; }
+@media (min-width: 1400px) {
+  .graph[data-lr] .graph-lr { display: block; }
+  .graph[data-lr] .graph-tb { display: none; }
+}
+.graphview[data-view="whole"] .graph-lr { display: none !important; }
+.graphview[data-view="whole"] .graph-tb { display: block !important; }
+
+.gedges { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.gedge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.gedge.gkept { stroke-dasharray: 4 3; }
+.ghead { fill: var(--muted); stroke: none; }
+.gcount { fill: var(--muted); font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+
+.gnode { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.1rem; padding: 0.3rem 0.4rem; border-radius: 4px; text-align: center; font-size: 13px; line-height: 1.25; color: var(--text); overflow: hidden; }
+.gnode .gname { font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+.gnode .gcountn { color: var(--heading); font-weight: 600; }
+.gnode .gnote, .gnode .gwork { font-size: 12px; color: var(--muted); }
+.gnode .gkind { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-2); }
+.gnode .gpic { max-height: 28px; width: auto; }
+.gitem { border: 1px solid var(--line); background: var(--bg); }
+a.gitem:hover { border-color: var(--accent); text-decoration: none; }
+.gitem.gstate { border-width: 2px; }
+.gitem.gstate.open { border-color: var(--accent); }
+.gitem.gloop, .gitem.gfolded { border-style: dashed; }
+.gstep { background: var(--surface-2); }
+
+.wiki-body .states { margin-top: 1rem; }
+.wiki-body .state { margin: 1.5rem 0; }
+.wiki-body .statehead { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 0 0 0.75rem; }
+.wiki-body .statehead figure { margin: 0; flex: none; max-width: 110px; }
+.wiki-body .statehead figure.block-render, .wiki-body .statehead figure.item-render { max-width: 100%; }
+.wiki-body .statehead figure img { max-width: 100%; height: auto; }
+.wiki-body .statehead figcaption { display: none; }
+.wiki-body .statehead > :not(figure) { flex: 1 1 15rem; min-width: 0; }
+.wiki-body .statehead h2 { margin: 0; font-size: 23px; border: 0; padding: 0; }
+.wiki-body .statelead { margin: 0 0 1rem; color: var(--muted); max-width: 78ch; }
+.wiki-body .facts { display: flex; flex-wrap: wrap; gap: 0.1rem 1.4rem; margin: 0.2rem 0 0; font-size: 0.86em; }
+.wiki-body .facts div { display: flex; gap: 0.4rem; }
+.wiki-body .facts dt { color: var(--muted); }
+.wiki-body .facts dd { margin: 0; }
+.wiki-body .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; font-size: 0.94em; line-height: 1.5; }
+.wiki-body .cols > div { min-width: 0; }
+.wiki-body .coltitle { margin: 0 0 0.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 600; color: var(--heading); }
+.wiki-body .cols ul { margin: 0; padding: 0; list-style: none; }
+.wiki-body .cols li { padding: 0.25rem 0; }
+.wiki-body .cols p { margin: 0 0 0.5rem; }
+.wiki-body .cols .n { display: inline-block; min-width: 2em; color: var(--accent-2); }
+.wiki-body .cols .station { margin: 0.6rem 0 0.2rem; font-weight: 600; color: var(--heading); }
+.wiki-body .more summary { cursor: pointer; color: var(--muted); padding: 0.25rem 0; }
+
+.wiki-body .waystitle { margin: 1.2rem 0 0.3rem; font-size: 16px; font-weight: 600; color: var(--heading); }
+.wiki-body .ways ul { margin: 0 0 0.5rem; padding-left: 1.2rem; }
+.wiki-body .ways > ul > li > b { display: block; margin-top: 0.6rem; color: var(--heading); }
+.wiki-body .ways li li { padding: 0.15rem 0; }
+
+.wiki-body table.tackle td code { white-space: nowrap; }

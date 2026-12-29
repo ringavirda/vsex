@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/rollingmill-screwboxblank-threaded",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwboxblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwboxblank-threaded"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "faceplate",
+    "clip": "feed-l21",
+    "tooling": [
+      { "from": 0, "tool": "BoringBar" },
+      { "from": 114, "tool": "CutterRod" }
+    ]
+  },
+  "work": {
+    "step": "bore",
+    "material": "wroughtiron",
+    "length": 3.25,
+    "across": 4.28,
+    "wear": 1
+  }
+}

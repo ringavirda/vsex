@@ -1,0 +1,1 @@
+Mill Scale falls off any pass on the Rolling Mill, iron the mill did not keep in the finished piece. One of it grid-crafts into three Puddling Fettle, as one Tap Cinder does; crushed iron ore takes four.

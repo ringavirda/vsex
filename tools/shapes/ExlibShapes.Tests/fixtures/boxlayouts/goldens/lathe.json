@@ -1,0 +1,277 @@
+{
+  "code": "forming",
+  "class": "iiex.BlockLathe",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "attributes": {
+    "handbook": {
+      "page": "iiex-lathe",
+      "groupBy": [
+        "forming-lathe-*"
+      ]
+    },
+    "machinekind": "iiex:lathe",
+    "layout": "iiex:forming/lathe",
+    "fillerOffsets": [
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorFlushPortMember",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft",
+              "flushPort": true
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "lathe"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "shape": {
+    "base": "iiex:forming/lathe",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Base/*"
+    ]
+  },
+  "entityClass": "iiex.BlockEntityLathe",
+  "entityBehaviors": [
+    {
+      "name": "Animatable"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "spindle",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:assembly-lathespindle",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathespindleset"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lathe-faceplate",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathefaceplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lathe-poppet",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathepoppet"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathespindlepinion"
+              },
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 7,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "gears",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathedriveshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:turnedrod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathebackshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-lathegearpinion"
+              },
+              {
+                "type": "item",
+                "code": "iiex:spurgear",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathegearspur"
+              },
+              {
+                "type": "item",
+                "code": "iiex:shaftkey",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shaftkey"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "turret",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:lathe-saddle",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathesaddle"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lathe-crossslide",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathecrossslide"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lathe-brackets",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lathebrackets"
+              },
+              {
+                "type": "item",
+                "code": "iiex:feedscrew",
+                "quantity": 7,
+                "name": "iiex:rcc-ingredient-lathefeedscrew"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-lathechangepinion"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "fittings",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 9,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rackbar",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-rackbar"
+              },
+              {
+                "type": "item",
+                "code": "iiex:crankhandle",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-crankhandle"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lever",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lever"
+              }
+            ],
+            "tool": "game:hammer-*"
+          }
+        ]
+      }
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

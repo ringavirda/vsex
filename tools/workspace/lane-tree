@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Builds the test tree: int plus the lane branches listed in ROOT/work/master/test-tree.txt.
+lane test-tree: reads the list (one lane branch per line in merge order, `#` comments), takes ROOT/.test-tree.lock and merges
+          each branch onto the int tip as a `git merge-tree --write-tree` tree under a `<Branch> merged into the test tree.`
+          commit with the branch and the previous head as parents. The tree is ROOT/sessions/.worktrees/<repo>-test on branch
+          `test`, made on the first run and moved to the composed head by `checkout -B test`; its untracked files stay. A
+          merge that conflicts moves nothing and prints one `test-tree: <branch> conflicts with <other>: <file>, ...` line per
+          branch already merged that conflicts with <branch> pairwise (one <branch> descends from is skipped) and exits 1; when
+          none does, the line reads `conflicts with the composition (first touched by <other>): ...`, <other> being the
+          earliest merged branch whose diff against the int tip holds the first conflicted file, or `conflicts with int`. A
+          merge whose every conflicted file is a PublicAPI.*.txt with both sides present takes the union of both sides' lines.
+          Before the tree moves it is checked for tracked changes and for an untracked file in the way (exit 3). Then
+          `scripts/exmod.sh build -Tests` runs in it under the build lock, logged in LANE_LOGS; a red build moves the tree back to
+          its previous head, so it always holds the last green build.
+lane test-tree --try [BRANCH...]: composes as the build does, the listed branches, then each BRANCH not listed. It takes no
+          lock, builds nothing and moves nothing. Ends with `try: clean` (exit 0) or `try: conflict` (exit 1).
+Exit 0 built green, 1 a conflict or a red build, 2 usage, 3 refused (an unknown branch, a missing list, a tree that cannot
+move). ROOT and LANE_LOGS are described in lanes.py."""
+import fcntl
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+from lanes import INT, MAIN, ROOT, Runner, add_worktree, git, head_of, lane_path
+
+LIST = ROOT / 'work' / 'master' / 'test-tree.txt'
+TREE = lane_path('test')
+PUBLIC_API = re.compile(r'(^|/)PublicAPI\.[^/]*\.txt$')
+
+
+def refuse(msg):
+    print(f'test-tree: {msg}', file=sys.stderr)
+    sys.exit(3)
+
+
+
+def listed_branches():
+    if not LIST.is_file():
+        refuse(f'no {LIST}')
+    lines = (l.split('#', 1)[0].strip() for l in LIST.read_text().splitlines())
+    return [l for l in lines if l]
+
+
+def conflict_files(out):
+    names = []
+    for line in out.splitlines()[1:]:
+        if not line:
+            break
+        if line not in names:
+            names.append(line)
+    return names
+
+
+def blob(oid):
+    return subprocess.run(['git', '-C', str(MAIN), 'cat-file', 'blob', oid], capture_output=True,
+                          check=True).stdout
+
+
+def union(head, branch):
+    """Resolves a merge whose only conflicts are PublicAPI.*.txt files by keeping both sides' lines.
+
+    Returns the resolved tree, or None when a conflict is elsewhere or a side lacks the file."""
+    p = git(MAIN, 'merge-tree', '--write-tree', head, branch)
+    lines = p.stdout.split('\n\n', 1)[0].splitlines()
+    stages = {}
+    for line in lines[1:]:
+        meta, path = line.split('\t', 1)
+        mode, oid, stage = meta.split()
+        stages.setdefault(path, {})[stage] = (mode, oid)
+    if not stages or not all(PUBLIC_API.search(f) and {'2', '3'} <= set(s) for f, s in stages.items()):
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        index = os.path.join(tmp, 'index')
+        env = {**os.environ, 'GIT_INDEX_FILE': index}
+        def run(*args, **kw):
+            return subprocess.run(['git', '-C', str(MAIN), *args], capture_output=True, text=True, env=env,
+                                  check=True, **kw)
+        run('read-tree', lines[0])
+        for path, s in stages.items():
+            sides = []
+            for stage in ('2', '1', '3'):
+                f = os.path.join(tmp, stage)
+                with open(f, 'wb') as out:
+                    out.write(blob(s[stage][1]) if stage in s else b'')
+                sides.append(f)
+            merged = subprocess.run(['git', 'merge-file', '--union', '-p', *sides], capture_output=True).stdout
+            oid = subprocess.run(['git', '-C', str(MAIN), 'hash-object', '-w', '--stdin'], input=merged,
+                                 capture_output=True, check=True).stdout.decode().strip()
+            run('update-index', '--cacheinfo', f'{s["2"][0]},{oid},{path}')
+        return run('write-tree').stdout.strip()
+
+
+def conflicts_of(tip, merged, branch, files):
+    """Returns the conflict lines for branch, which conflicts with the composition over files.
+
+    One line per already-merged lane that conflicts pairwise with branch (not one branch descends from, and not one
+    whose only conflicts the PublicAPI union resolves); else one line naming the earliest lane whose diff against tip
+    holds the first conflicted file, or int."""
+    lines = []
+    others = [o for o in merged if git(MAIN, 'merge-base', '--is-ancestor', o, branch).returncode != 0]
+    for other in others:
+        p = git(MAIN, 'merge-tree', '--write-tree', '--name-only', other, branch)
+        if p.returncode == 1 and not union(other, branch):
+            lines.append(f'test-tree: {branch} conflicts with {other}: {", ".join(conflict_files(p.stdout))}')
+    if lines:
+        return lines
+    for other in others:
+        if files[0] in git(MAIN, 'diff', '--name-only', f'{tip}...{other}').stdout.splitlines():
+            return [f'test-tree: {branch} conflicts with the composition (first touched by {other}): '
+                    f'{", ".join(files)}']
+
+
+def compose(branches):
+    """Merges each branch onto the int tip without a worktree. Returns (tip, head); exits 1 on a conflict."""
+    tip = head_of(INT)
+    if not tip:
+        refuse(f'no int worktree {INT}; `lane new int` makes it')
+    head, merged = tip, []
+    for branch in branches:
+        p = git(MAIN, 'merge-tree', '--write-tree', '--name-only', head, branch)
+        tree = p.stdout.split()[0] if p.returncode == 0 else None
+        if p.returncode == 1:
+            tree = union(head, branch)
+        if p.returncode == 1 and not tree:
+            print('\n'.join(conflicts_of(tip, merged, branch, conflict_files(p.stdout))), file=sys.stderr)
+            sys.exit(1)
+        if not tree:
+            refuse(f'merge-tree {branch}: {p.stderr.strip()}')
+        c = git(MAIN, 'commit-tree', tree, '-p', head, '-p', branch, '-m',
+                f'{branch[0].upper()}{branch[1:]} merged into the test tree.')
+        if c.returncode != 0:
+            refuse(f'commit-tree {branch}: {c.stderr.strip()}')
+        head = c.stdout.strip()
+        merged.append(branch)
+        print(f'merged {branch}', flush=True)
+    return tip, head
+
+
+def move(head):
+    if TREE.exists():
+        p = git(TREE, 'checkout', '-q', '-B', 'test', head)
+        error = p.stderr.strip() if p.returncode else ''
+    else:
+        error = add_worktree(TREE, '-B', 'test', head)
+    if error:
+        refuse(f'cannot move {TREE}: {error}')
+
+
+def main():
+    args = sys.argv[1:]
+    if args and args[0] != '--try':
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
+    branches = list(dict.fromkeys(listed_branches() + args[1:]))
+    for b in branches:
+        if not head_of(MAIN, f'refs/heads/{b}'):
+            refuse(f'no branch {b}')
+    if args:
+        try:
+            compose(branches)
+        except SystemExit as e:
+            if e.code == 1:
+                print('try: conflict')
+            raise
+        print('try: clean')
+        return
+    lock = open(ROOT / '.test-tree.lock', 'a')
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print('test-tree: waiting for .test-tree.lock', flush=True)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+    tip, head = compose(branches)
+    before = head_of(TREE) if TREE.exists() else None
+    if before:
+        if git(TREE, 'status', '--porcelain', '--untracked-files=no').stdout.strip():
+            refuse(f'{TREE} has tracked changes')
+        p = git(TREE, 'read-tree', '-n', '-m', '-u', 'HEAD', head)
+        if p.returncode != 0:
+            refuse(f'cannot move {TREE}: {p.stderr.strip()}')
+    move(head)
+    print(f'test-tree: {head} (int {tip}, {len(branches)} lanes)', flush=True)
+    code, _ = Runner('test-tree').step('build', TREE, ['build', '-Tests'], build_lock=True)
+    if code != 0 and before:
+        move(before)
+        print(f'test-tree: red build, back at {before}', flush=True)
+    sys.exit(0 if code == 0 else 1)
+
+
+if __name__ == '__main__':
+    main()

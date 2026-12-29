@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "machine": "iiex:riveter",
+  "name": "iiex:jobmachine-riveter",
+  "action": "iiex:jobmachine-riveter-action",
+  "line": "iiex:jobmachine-riveter-line",
+  "blocks": [
+    "iiex:forming-riveter-*"
+  ],
+  "department": "mill",
+  "work": "strokes",
+  "seats": {
+    "tool": { "origin": [-7.73, 14.5, 8] },
+    "piece": { "origin": [-8, 13.54, 8] }
+  }
+}

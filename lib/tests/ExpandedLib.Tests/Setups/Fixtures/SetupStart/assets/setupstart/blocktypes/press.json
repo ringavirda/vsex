@@ -1,0 +1,26 @@
+{
+  "code": "press",
+  "class": "ExFilledMegastructure",
+  "entityClass": "SetupStartPress",
+  "variantgroups": [{ "code": "side", "states": ["n", "w"] }],
+  "attributes": { "layout": "setupstart:press" },
+  "shape": { "base": "setupstart:block/press" },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          { "name": "frame" },
+          {
+            "name": "plated",
+            "requireStacks": [{ "type": "item", "code": "setupcraft:plate", "quantity": 2 }]
+          },
+          {
+            "name": "studded",
+            "requireStacks": [{ "type": "item", "code": "setupcraft:stud", "quantity": 1 }]
+          }
+        ]
+      }
+    }
+  ]
+}

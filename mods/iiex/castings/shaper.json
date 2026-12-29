@@ -1,0 +1,505 @@
+{
+  "machine": "shaper",
+  "source": {
+    "shape": "machine-tools/shaper/machine-mp-megablock-shaper-proposed.json",
+    "sha": "ea26c81"
+  },
+  "allowance": 0.125,
+  "users": [
+    {
+      "blank": "castslide",
+      "groups": [
+        "Root/ItemBed/MovableBed/Cube57"
+      ],
+      "at": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "shaper-saddle",
+        "from": "castslide",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Cube57",
+              "SaddleCheekW",
+              "SaddleCheekE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "casttoolhead-swivel",
+      "groups": [
+        "Root/WorkPart/Ram/SwivelPlate/Cube440",
+        "Root/WorkPart/Ram/SwivelPlate/Cube441",
+        "Root/WorkPart/Ram/SwivelPlate/Cube442",
+        "Root/WorkPart/Ram/SwivelPlate/Cube443",
+        "Root/WorkPart/Ram/SwivelPlate/Cube444",
+        "Root/WorkPart/Ram/SwivelPlate/Cube445",
+        "Root/WorkPart/Ram/SwivelPlate/Cube446",
+        "Root/WorkPart/Ram/SwivelPlate/Cube447",
+        "Root/WorkPart/Ram/SwivelPlate/Cube448",
+        "Root/WorkPart/Ram/SwivelPlate/Cube449",
+        "Root/WorkPart/Ram/SwivelPlate/Cube450",
+        "Root/WorkPart/Ram/SwivelPlate/Cube451",
+        "Root/WorkPart/Ram/SwivelPlate/Cube452",
+        "Root/WorkPart/Ram/SwivelPlate/Cube453",
+        "Root/WorkPart/Ram/SwivelPlate/Cube454",
+        "Root/WorkPart/Ram/SwivelPlate/Cube455",
+        "Root/WorkPart/Ram/SwivelPlate/SwivelGuideW",
+        "Root/WorkPart/Ram/SwivelPlate/SwivelGuideE",
+        "Root/WorkPart/Ram/SwivelPlate/ScrewBoss",
+        "Root/WorkPart/Ram/SwivelPlate/ScrewBracketW",
+        "Root/WorkPart/Ram/SwivelPlate/ScrewBracketE"
+      ],
+      "at": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "shaper-swivel",
+        "from": "casttoolhead-swivel",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "SwivelPlate"
+            ]
+          },
+          {
+            "step": "drill",
+            "cuts": [
+              "ScrewBossBore"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "casttoolhead-slide",
+      "groups": [
+        "element:Root/WorkPart/Ram/SwivelPlate/ToolSlide",
+        "Root/WorkPart/Ram/SwivelPlate/ToolSlide/SlideTable",
+        "Root/WorkPart/Ram/SwivelPlate/ToolSlide/ClapperEarW",
+        "Root/WorkPart/Ram/SwivelPlate/ToolSlide/ClapperEarE"
+      ],
+      "at": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "shaper-toolslide",
+        "from": "casttoolhead-slide",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "ToolSlide"
+            ]
+          },
+          {
+            "step": "drill",
+            "cuts": [
+              "ClapperEarPinW",
+              "ClapperEarPinE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "casttoolhead-clapper",
+      "groups": [
+        "Root/WorkPart/Ram/SwivelPlate/ToolSlide/Clapper"
+      ],
+      "at": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "shaper-clapper",
+        "from": "casttoolhead-clapper",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "ClapperBed"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "castings": [
+    {
+      "item": "cast-shaper-frame",
+      "station": "long",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/Base/Bed"
+          },
+          {
+            "element": "Root/Base/Bed/BedPlinthN"
+          },
+          {
+            "element": "Root/Base/Bed/BedPlinthS"
+          },
+          {
+            "element": "Root/Base/Bed/BedTopN"
+          },
+          {
+            "element": "Root/Base/Bed/BedTopS"
+          }
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "-x",
+          "offset": 17
+        },
+        "y": {
+          "axis": "-y",
+          "offset": 8
+        },
+        "z": {
+          "axis": "z",
+          "offset": -7
+        }
+      }
+    },
+    {
+      "item": "cast-shaper-cover",
+      "station": "long",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/Base/Standard/Cube4/WestCover"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/WestCover/CoverPlate"
+          }
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "y",
+          "offset": 6.8
+        },
+        "y": {
+          "axis": "-x",
+          "offset": 11
+        },
+        "z": {
+          "axis": "z",
+          "offset": 5.7
+        }
+      }
+    },
+    {
+      "item": "cast-shaper-ram",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/WorkPart/Ram"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamWallE"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFlangeW"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFlangeE"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamTopW"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamTopE"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamTopN"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamTopS"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFloorW"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFloorE"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFloorS"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamEndN"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamWallW2"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamWallE2"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFlangeW2"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFlangeE2"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamTop2"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamFloor2"
+          },
+          {
+            "element": "Root/WorkPart/Ram/RamEndS"
+          },
+          {
+            "element": "Root/WorkPart/Ram/Items/RamCore1"
+          },
+          {
+            "element": "Root/WorkPart/Ram/Items/RamCore2"
+          }
+        ]
+      },
+      "station": "long",
+      "lie": {
+        "x": {
+          "axis": "y",
+          "offset": -17.375
+        },
+        "y": {
+          "axis": "x",
+          "offset": 0
+        },
+        "z": {
+          "axis": "-z",
+          "offset": -23
+        }
+      },
+      "worked": [
+        {
+          "item": "shaper-ram",
+          "steps": [
+            {
+              "step": "plane",
+              "cuts": [
+                "Ram"
+              ]
+            }
+          ]
+        }
+      ],
+      "cores": [
+        {
+          "feature": "RamBore"
+        }
+      ]
+    },
+    {
+      "item": "cast-shaper-rocker",
+      "source": {
+        "groups": [
+          "Root/Base/Standard/Cube4/Rocker"
+        ]
+      },
+      "station": "long",
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 18.75
+        },
+        "y": {
+          "axis": "x",
+          "offset": 1.25
+        },
+        "z": {
+          "axis": "y",
+          "offset": -19.0815
+        }
+      }
+    },
+    {
+      "item": "cast-shaper-standard",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/Base/Standard/Cube4"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/Cube133"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/Cube132"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/Cube131"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/Cube130"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/Cube129"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/Cube128"
+          },
+          {
+            "element": "Root/Base/Standard/Cube4/Cube127"
+          },
+          "Root/Base/Standard/Cube4/Cube5",
+          "Root/Base/Standard/Cube4/Cube18",
+          "Root/Base/Standard/Cube4/CrankBoss",
+          "Root/Base/Standard/Cube4/FulcrumBoss",
+          "Root/Base/Standard/Cube4/RaiseBracket",
+          "Root/Base/Standard/Cube76",
+          "Root/Base/Standard/FootN",
+          "Root/Base/Standard/FootW",
+          "Root/Base/Standard/FootE",
+          "Root/Base/Standard/FootSW",
+          "Root/Base/Standard/FootSE"
+        ]
+      },
+      "station": "pit",
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 6.25
+        },
+        "y": {
+          "axis": "-y",
+          "offset": 14.375
+        },
+        "z": {
+          "axis": "-z",
+          "offset": -5.5
+        }
+      }
+    },
+    {
+      "item": "cast-shaper-table",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/ItemBed/MovableBed/Table"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW/TableTopFloor"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW/TableTopFloor/TableMidW"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW/TableTopFloor/TableMidW/TableBarW"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW/TableTopFloor/TableMidM"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW/TableTopFloor/TableMidM/TableBarM"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW/TableTopFloor/TableMidE"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallW/TableTopFloor/TableMidE/TableBarE"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableWallE"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableBack"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableEndSill"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableEndSill/TableEndJambW"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableEndSill/TableEndJambW/TableEndHead"
+          },
+          {
+            "element": "Root/ItemBed/MovableBed/Table/TableFloor/TableEndSill/TableEndJambE"
+          }
+        ]
+      },
+      "station": "pit",
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 8
+        },
+        "y": {
+          "axis": "-z",
+          "offset": 16.375
+        },
+        "z": {
+          "axis": "y",
+          "offset": -8.125
+        }
+      }
+    },
+    {
+      "item": "cast-shaper-ways",
+      "source": {
+        "groups": [
+          "Root/Base/Ways"
+        ]
+      },
+      "station": "long",
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 2.5
+        },
+        "y": {
+          "axis": "-y",
+          "offset": 29.875
+        },
+        "z": {
+          "axis": "-z",
+          "offset": -9
+        }
+      },
+      "worked": [
+        {
+          "item": "shaper-ways",
+          "steps": [
+            {
+              "step": "plane",
+              "cuts": [
+                "Ways",
+                "Cube80"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

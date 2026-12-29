@@ -1,0 +1,101 @@
+{
+  "code": "tool-paddle",
+  "shape": {
+    "base": "iiex:item/tool-paddle",
+    "selectiveElements": [
+      "Shaft1/*"
+    ]
+  },
+  "class": "iiex.ItemPuddlingTool",
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "WallHalves",
+        "wallOffY": 3,
+        "ctrlKey": true,
+        "selectionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1,
+          "y2": 0.1,
+          "z2": 1
+        },
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 0,
+          "y2": 0,
+          "z2": 0
+        }
+      }
+    },
+    {
+      "name": "AnimationAuthoritative",
+      "properties": {
+        "onlyOnEntity": true,
+        "strikeSound": "game:sounds/player/strike"
+      }
+    }
+  ],
+  "attributes": {
+    "groundStorageTransform": {
+      "translation": {
+        "x": 0,
+        "y": 0.02,
+        "z": -0.18
+      },
+      "rotation": {
+        "x": 16,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.87
+    },
+    "materialUnits": 200
+  },
+  "attackpower": 2.25,
+  "heldTpHitAnimation": "breaktool",
+  "heldTpIdleAnimation": "spearidle",
+  "heldRightReadyAnimation": "spearidle",
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.5,
+      "y": -1.031,
+      "z": -0.494
+    },
+    "rotation": {
+      "x": -90,
+      "y": 0,
+      "z": -90
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 1.0544,
+      "z": 0.5
+    },
+    "scale": 1.0
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "maxstacksize": 1,
+  "materialDensity": 7800,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "code": "strokecounter",
+  "class": "iiex.ItemStrokeCounter",
+  "shape": {
+    "base": "iiex:item/strokecounter"
+  },
+  "maxstacksize": 16,
+  "groundTransform": {
+    "translation": {
+      "x": 0.0,
+      "y": 0.0825,
+      "z": 0.0
+    },
+    "rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 90.0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.0516,
+      "z": 0.5
+    },
+    "scale": 4.8
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.103125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

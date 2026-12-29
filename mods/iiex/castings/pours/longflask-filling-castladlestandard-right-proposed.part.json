@@ -1,0 +1,209 @@
+{
+  "shape": "longflask-filling-castladlestandard-right-proposed.json",
+  "pour": {
+    "station": "long",
+    "mould": "closed",
+    "cast": "castladlestandard",
+    "pattern": "pattern-castladlestandard",
+    "pieces": [
+      {
+        "at": [
+          -1,
+          0,
+          0,
+          22.9375,
+          0,
+          0,
+          -1,
+          -1,
+          0,
+          -1,
+          0,
+          -23.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          -1,
+          0,
+          0,
+          22.9375,
+          0,
+          0,
+          -1,
+          -1,
+          0,
+          -1,
+          0,
+          13,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            -2.9,
+            14,
+            25,
+            -2,
+            15.6
+          ],
+          [
+            23,
+            -2.9,
+            12,
+            25,
+            -2,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Sprue",
+        "kind": "sprue",
+        "boxes": [
+          [
+            23,
+            -9,
+            10,
+            25,
+            -2,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            -9,
+            -25,
+            25,
+            -8,
+            10
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.875,
+            -9,
+            -25,
+            23,
+            -8,
+            -24
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Spur2",
+        "kind": "runner",
+        "boxes": [
+          [
+            21.9375,
+            -9,
+            8.125,
+            23,
+            -8,
+            10.125
+          ]
+        ]
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            20.44320610948537,
+            -9,
+            8.625,
+            21.9375,
+            -8,
+            9.625
+          ]
+        ],
+        "into": 2
+      },
+      {
+        "name": "Riser1",
+        "kind": "riser",
+        "boxes": [
+          [
+            12.9375,
+            -8,
+            -54.75,
+            16.9375,
+            -2,
+            -51.75
+          ]
+        ]
+      },
+      {
+        "name": "Riser2",
+        "kind": "riser",
+        "boxes": [
+          [
+            12.6875,
+            -8.1625,
+            -14.5,
+            14.6875,
+            -2,
+            -12.5
+          ]
+        ]
+      }
+    ],
+    "fill": "chain",
+    "order": "columns",
+    "units": {
+      "perPiece": 1039,
+      "share": 312
+    },
+    "cavity": [
+      [
+        7.9375,
+        -12.25,
+        -58,
+        21.9375,
+        -8,
+        -23.5
+      ],
+      [
+        7.9375,
+        -12.25,
+        -21.5,
+        21.9375,
+        -8,
+        13
+      ]
+    ],
+    "exposure": 1.9147,
+    "job": {
+      "count": 2,
+      "for": "iiex:molten-ladle-n"
+    },
+    "fit": 2,
+    "class": "closed",
+    "side": "right",
+    "pair": "longflask-cope-filling-castladlestandard-right"
+  }
+}

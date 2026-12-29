@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castwallbox",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2800 }],
+  "outputs": [{ "type": "item", "code": "iiex:castwallbox", "quantity": 4 }],
+  "needs": { "tool": "iiex:pattern-castwallbox", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castwallbox" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.1429
+  }
+}

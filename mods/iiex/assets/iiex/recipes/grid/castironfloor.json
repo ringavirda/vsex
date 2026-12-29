@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Floor-Plate Floor (Coloured Brick)",
+    "ingredientPattern": "HBM,PT_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-floor-{brick}",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:castplate-chequer",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Floor-Plate Floor (Fire Brick)",
+    "ingredientPattern": "HBM,PT_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-floor-fire",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:castplate-chequer",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Floor-Plate Floor (Refractory Brick)",
+    "ingredientPattern": "HBM,PT_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-floor-fire",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:castplate-chequer",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Floor-Plate Floor (Slag Brick)",
+    "ingredientPattern": "HBM,PT_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-floor-slag",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:slagbrick",
+        "quantity": 4
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:castplate-chequer",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

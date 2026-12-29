@@ -1,0 +1,567 @@
+{
+  "machine": "drillpress",
+  "source": {
+    "shape": "machine-tools/drilling-press/machine-mp-megablock-drillpress-proposed.json",
+    "sha": "5dc5045"
+  },
+  "allowance": 0.125,
+  "users": [
+    {
+      "blank": "castsoleplatefull",
+      "groups": [
+        "element:Root/Base/Cube2/Cube54"
+      ],
+      "worked": {
+        "item": "drillingpress-soleplate",
+        "from": "castsoleplatefull",
+        "steps": []
+      }
+    }
+  ],
+  "castings": [
+    {
+      "item": "cast-drillpress-tie",
+      "station": "long",
+      "source": {
+        "groups": [
+          "Root/Base/Cube2/Cube40"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 8
+        },
+        "y": {
+          "axis": "y",
+          "offset": 6.98
+        },
+        "z": {
+          "axis": "z",
+          "offset": 11
+        }
+      }
+    },
+    {
+      "item": "cast-drillpress-brackets",
+      "station": "small",
+      "groups": [
+        {
+          "groups": [
+            {
+              "element": "Root/Base/Cube2/Cube54/Cube73"
+            },
+            "Root/Base/Cube2/Cube54/Cube73/TopBracketBoss"
+          ],
+          "lie": {
+            "x": {
+              "axis": "-x",
+              "offset": 18.2
+            },
+            "y": {
+              "axis": "z",
+              "offset": 5.2
+            },
+            "z": {
+              "axis": "y",
+              "offset": -13.0
+            }
+          }
+        },
+        {
+          "groups": [
+            {
+              "element": "Root/Base/Cube2/Cube54/Cube73/Cube72"
+            },
+            "Root/Base/Cube2/Cube54/Cube73/Cube72/FootBracketBoss"
+          ],
+          "lie": {
+            "x": {
+              "axis": "-x",
+              "offset": 23.75
+            },
+            "y": {
+              "axis": "z",
+              "offset": 4.5
+            },
+            "z": {
+              "axis": "y",
+              "offset": 4.0
+            }
+          }
+        }
+      ],
+      "worked": [
+        {
+          "item": "drillpress-brackets",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "TopBracketBoss",
+                "FootBracketBoss"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-column",
+      "station": "long",
+      "source": {
+        "groups": [
+          "Items/ColumnCore1",
+          "Items/ColumnCore2",
+          {
+            "element": "Root/Base/Cube2"
+          },
+          "Root/Base/Cube35",
+          "Root/Base/Cube2/ColumnBoss",
+          "Root/Base/Cube2/ColumnWallE",
+          "Root/Base/Cube2/Cube3",
+          "Root/Base/Cube2/Cube38",
+          "Root/Base/Cube2/Cube39",
+          "Root/Base/Cube2/Cube6",
+          {
+            "element": "Root/Base/Cube2/Cube7"
+          },
+          {
+            "element": "Root/Base/Cube2/FootRingE"
+          },
+          "Root/Base/Cube2/FootRingN",
+          "Root/Base/Cube2/FootRingS"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 11.0
+        },
+        "y": {
+          "axis": "x",
+          "offset": 0.0
+        },
+        "z": {
+          "axis": "y",
+          "offset": -28.75
+        }
+      },
+      "cores": [
+        {
+          "feature": "ColumnHollow"
+        }
+      ],
+      "worked": [
+        {
+          "item": "drillpress-column",
+          "steps": [
+            {
+              "step": "plane",
+              "cuts": [
+                "ColumnWays"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-table",
+      "station": "long",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/Bed"
+          },
+          {
+            "element": "Root/Bed/KneeFace"
+          },
+          "Root/Bed/TableFloor",
+          "Root/Bed/TableRim",
+          "Root/Bed/KneeFace/KneeCheekE",
+          "Root/Bed/KneeFace/KneeCheekW",
+          "Root/Bed/KneeFace/KneeGibE",
+          "Root/Bed/KneeFace/KneeGibW",
+          "Root/Bed/KneeFace/KneeLugE",
+          "Root/Bed/KneeFace/KneeLugN",
+          "Root/Bed/KneeFace/KneeLugS",
+          "Root/Bed/KneeFace/KneeLugW",
+          "Root/Bed/KneeFace/KneeRib",
+          "Root/Bed/KneeFace/KneeSeat",
+          "Root/Bed/KneeFace/KneeWebE",
+          "Root/Bed/KneeFace/KneeWebELow",
+          "Root/Bed/KneeFace/KneeWebW",
+          "Root/Bed/KneeFace/KneeWebWLow"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 7.3
+        },
+        "y": {
+          "axis": "y",
+          "offset": 1.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": -31.8
+        }
+      },
+      "worked": [
+        {
+          "item": "drillpress-table",
+          "steps": [
+            {
+              "step": "plane",
+              "cuts": [
+                "KneeFace"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-head",
+      "station": "pit",
+      "source": {
+        "groups": [
+          "Items/HeadCore",
+          "Items/HeadCoreEyeN",
+          "Items/HeadCoreEyeS",
+          {
+            "element": "Root/DrillHousing/Cube107"
+          },
+          {
+            "element": "Root/DrillHousing/Cube107/Cube108"
+          },
+          "Root/DrillHousing/Cube107/Cube108/Cube109",
+          "Root/DrillHousing/Cube107/Cube108/Cube151",
+          "Root/DrillHousing/Cube107/Cube108/HeadNorthE",
+          "Root/DrillHousing/Cube107/Cube108/HeadNorthTop",
+          "Root/DrillHousing/Cube107/Cube108/HeadNorthW",
+          "Root/DrillHousing/Cube107/Cube108/HeadSouth",
+          "Root/DrillHousing/Cube107/Cube108/HeadSouthE",
+          "Root/DrillHousing/Cube107/Cube108/HeadSouthTop",
+          "Root/DrillHousing/Cube107/Cube108/HeadSouthW",
+          {
+            "element": "Root/DrillHousing/Cube107/Cube108/HeadTop"
+          },
+          "Root/DrillHousing/Cube107/Cube108/HeadWallE"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 8.0
+        },
+        "y": {
+          "axis": "-y",
+          "offset": 37.0
+        },
+        "z": {
+          "axis": "-z",
+          "offset": 6.55
+        }
+      },
+      "cores": [
+        {
+          "feature": "HeadHollow"
+        }
+      ],
+      "worked": [
+        {
+          "item": "drillpress-head",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "Cube152",
+                "Cube109"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-headframe",
+      "station": "long",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/DrillHousing/Cube107/Cube108/Cube114"
+          },
+          {
+            "element": "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120"
+          },
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube121",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube122",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube126",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/FrameEarE",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/FrameEarW",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/HeadPostE",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/HeadPostW",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube309",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube310",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube311",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube312",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube313",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube314",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube315",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube316",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube317",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube318",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube319",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube320",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube321",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube322",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube323",
+          "Root/DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube324"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 8.0
+        },
+        "y": {
+          "axis": "y",
+          "offset": -18.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": -35.2779
+        }
+      },
+      "worked": [
+        {
+          "item": "drillpress-headframe",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "Cube120",
+                "Cube126"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-upperbearing",
+      "station": "long",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/DrillHousing/Cube107/Cube64"
+          },
+          {
+            "element": "Root/DrillHousing/Cube107/Cube64/Cube65"
+          },
+          {
+            "element": "Root/DrillHousing/Cube107/Cube64/Cube65/Cube115"
+          },
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube117",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube277",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube278",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube279",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube280",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube281",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube282",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube283",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube284",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube285",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube286",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube287",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube288",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube289",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube290",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube291",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube292",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube115/BeamPad1",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube115/BeamPad2",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube115/BeamPad3",
+          "Root/DrillHousing/Cube107/Cube64/Cube65/Cube115/BeamPad4"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "-y",
+          "offset": 55.98
+        },
+        "y": {
+          "axis": "x",
+          "offset": 0.0
+        },
+        "z": {
+          "axis": "z",
+          "offset": -30.5
+        }
+      },
+      "worked": [
+        {
+          "item": "drillpress-upperbearing",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "Cube65"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-sleeve",
+      "station": "long",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/DrillHousing/Sleeve"
+          },
+          "Root/DrillHousing/Sleeve/Cube244",
+          "Root/DrillHousing/Sleeve/Rack",
+          {
+            "element": "Root/DrillHousing/Sleeve/SleeveFoot"
+          },
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube245",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube246",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube247",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube248",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube249",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube250",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube251",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube252",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube253",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube254",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube255",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube256",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube257",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube258",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube259",
+          "Root/DrillHousing/Sleeve/SleeveFoot/Cube260"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": -2.4912
+        },
+        "y": {
+          "axis": "x",
+          "offset": 0.0
+        },
+        "z": {
+          "axis": "y",
+          "offset": -44.995
+        }
+      },
+      "worked": [
+        {
+          "item": "drillpress-sleeve",
+          "steps": [
+            {
+              "step": "slot",
+              "cuts": [
+                "Teeth"
+              ]
+            },
+            {
+              "step": "bore",
+              "cuts": [
+                "SleeveFoot"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-headcone",
+      "station": "small",
+      "source": {
+        "groups": [
+          "Root/DrillHousing/Shaft5/Shaft6",
+          "Root/DrillHousing/Shaft5/Shaft7"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "-x",
+          "offset": 16.0
+        },
+        "y": {
+          "axis": "z",
+          "offset": 15.01
+        },
+        "z": {
+          "axis": "y",
+          "offset": -25.0
+        }
+      },
+      "worked": [
+        {
+          "item": "drillpress-headcone",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "Shaft6Rim",
+                "Shaft7Hub"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-drillpress-basecone",
+      "station": "small",
+      "source": {
+        "groups": [
+          "Root/Base/Shaft2/Shaft8",
+          "Root/Base/Shaft2/Shaft9"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "-x",
+          "offset": 16.0
+        },
+        "y": {
+          "axis": "z",
+          "offset": 15.01
+        },
+        "z": {
+          "axis": "y",
+          "offset": 0.0
+        }
+      },
+      "worked": [
+        {
+          "item": "drillpress-basecone",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "Shaft8Hub",
+                "Shaft9Rim"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "standard": [
+    {
+      "item": "castcouplingbox",
+      "count": 1
+    }
+  ]
+}

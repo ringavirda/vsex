@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castladlesupportlaunder",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 328 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-ladlesupport-launder", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castladlesupportlaunder",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castladlesupportlaunder"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.1145
+  }
+}

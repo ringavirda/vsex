@@ -1,0 +1,68 @@
+{
+  "code": "squarebarhalf",
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/block/ingot",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/squarebarhalf",
+        "stackingTextures": {
+          "metal": "game:block/metal/sheet-plain/iron5"
+        },
+        "stackingCapacity": 256,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 0.0625,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.0625,
+          "z2": 1.0
+        }
+      }
+    }
+  ],
+  "shape": {
+    "base": "iiex:forming/pile",
+    "selectiveElements": [
+      "SquareBarHalf/*"
+    ]
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "maxstacksize": 64,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 25.0,
+    "forgable": true,
+    "inForgeTransform": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.75
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "class": "iiex.ItemSquareBar"
+}

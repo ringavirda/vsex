@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "iiex:planer/rollingmill-screwbox",
+  "machine": "iiex:planer",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwboxblank-threaded"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwbox"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "plane",
+    "material": "wroughtiron",
+    "removed": 1.0,
+    "wear": 1
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "name": "Breast Wheel (from diagram)",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-mpenergy-breastwheel",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:mpenergy-breastwheel-normal-{brick}-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "name": "Breast Wheel, large (from diagram)",
+    "ingredientPattern": "MB",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-mpenergy-breastwheel",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:mpenergy-breastwheel-large-{brick}-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 21
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 5
+      }
+    }
+  }
+]

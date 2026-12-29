@@ -1,0 +1,55 @@
+{
+ "textures": {"iron": "block/metal/plate/iron"},
+ "elements": [
+  {"name": "Wheel", "from": [4, 4, 7], "to": [12, 12, 9], "rotationOrigin": [8, 8, 8],
+   "faces": {"north": {"texture": "#iron", "uv": [0, 0, 8, 8]}, "south": {"texture": "#iron", "uv": [0, 0, 8, 8]}}},
+  {"name": "Rod", "from": [0, 0, 0], "to": [2, 2, 2],
+   "faces": {"north": {"texture": "#iron", "uv": [0, 0, 2, 2]}, "up": {"texture": "#iron", "uv": [0, 0, 2, 2]}}},
+  {"name": "Pivot", "from": [8, 8, 8], "to": [8, 8, 8]}
+ ],
+ "animations": [
+  {"code": "vanilla", "quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 0}}},
+   {"frame": 59, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 354, "rotShortestDistanceZ": true}}}]},
+  {"code": "pop", "quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 0}}},
+   {"frame": 59, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 360}}}]},
+  {"code": "hitch", "quantityframes": 60, "keyframes": [
+   {"frame": 0, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 0}}},
+   {"frame": 59, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 360, "rotShortestDistanceZ": true}}}]},
+  {"code": "rest", "quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 30, "elements": {"Rod": {"offsetX": 4, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 50, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 59, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}}]},
+  {"code": "reverse", "quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 30, "elements": {"Rod": {"offsetX": 4, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 59, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}}]},
+  {"code": "return", "quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 40, "elements": {"Rod": {"offsetX": 4, "offsetY": 0, "offsetZ": 0}}}]},
+  {"code": "oneend", "quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 0},
+                             "Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 30, "elements": {"Rod": {"offsetX": 4, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 59, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 354, "rotShortestDistanceZ": true}}}]},
+  {"code": "stroke", "quantityframes": 30, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 4, "elements": {"Rod": {"offsetX": 0, "offsetY": -10, "offsetZ": 0}}}]},
+  {"code": "creep", "quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 50, "elements": {"Rod": {"offsetX": 0, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 51, "elements": {"Rod": {"offsetX": 0.05, "offsetY": 0, "offsetZ": 0}}},
+   {"frame": 59, "elements": {"Rod": {"offsetX": 0.05, "offsetY": 0, "offsetZ": 0}}}]},
+  {"code": "slow", "quantityframes": 600, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 0}}},
+   {"frame": 599, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 360, "rotShortestDistanceZ": true}}}]},
+  {"code": "empty","quantityframes": 60, "onAnimationEnd": "Repeat", "keyframes": [
+   {"frame": 0, "elements": {"Pivot": {"rotationX": 0, "rotationY": 0, "rotationZ": 0}}},
+   {"frame": 59, "elements": {"Pivot": {"rotationX": 0, "rotationY": 0, "rotationZ": 90}}}]},
+  {"code": "open", "quantityframes": 10, "onAnimationEnd": "Hold", "keyframes": [
+   {"frame": 0, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 0}}},
+   {"frame": 9, "elements": {"Wheel": {"rotationX": 0, "rotationY": 0, "rotationZ": 90}}}]}
+ ]
+}

@@ -1,0 +1,305 @@
+{
+  "code": "bandedbrick",
+  "class": "iiex.BlockBandedBrick",
+  "blockmaterial": "Ceramic",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 64,
+  "resistance": 2.5,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 99,
+  "textures": {
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "lining": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    }
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "multicell"
+    },
+    "handbook": {
+      "groupBy": [
+        "bandedbrick-*"
+      ]
+    }
+  },
+  "attributesByType": {
+    "*-thincorner-*": {
+      "itemViews": {
+        "guiRotation": [
+          -40.0,
+          45.0,
+          0.0
+        ]
+      }
+    },
+    "*": {
+      "itemViews": {
+        "guiRotation": [
+          -20.0,
+          45.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "texturesByType": {
+    "*-tier1-*": {
+      "front1": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      }
+    },
+    "*-tier2-*": {
+      "front1": {
+        "base": "game:block/clay/refractory/tier2/front1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/refractory/tier2/front1"
+      }
+    },
+    "*-tier3-*": {
+      "front1": {
+        "base": "game:block/clay/refractory/tier3/front1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/refractory/tier3/front1"
+      }
+    },
+    "*-fire-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/fire1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/fire1"
+      }
+    },
+    "*-clinkerrough-*": {
+      "front1": {
+        "base": "game:block/clay/brick/irregular/clinker/clinker1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/irregular/clinker/clinker1"
+      }
+    },
+    "*-black-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      }
+    },
+    "*-brown-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      }
+    },
+    "*-cream-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      }
+    },
+    "*-gray-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      }
+    },
+    "*-orange-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      }
+    },
+    "*-red-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      }
+    },
+    "*-tan-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      }
+    },
+    "*-clinker-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      }
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "kind",
+      "states": [
+        "lined",
+        "linedcorner",
+        "linedface",
+        "linedtop"
+      ]
+    },
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "clinkerrough",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "clinker"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "skipVariants": [
+    "*-linedtop-clinkerrough-*"
+  ],
+  "shapebytype": {
+    "*-lined-*-n": {
+      "base": "iiex:furnace/bandedbricklined",
+      "rotateY": 0
+    },
+    "*-lined-*-w": {
+      "base": "iiex:furnace/bandedbricklined",
+      "rotateY": 90
+    },
+    "*-lined-*-s": {
+      "base": "iiex:furnace/bandedbricklined",
+      "rotateY": 180
+    },
+    "*-lined-*-e": {
+      "base": "iiex:furnace/bandedbricklined",
+      "rotateY": 270
+    },
+    "*-linedcorner-*-n": {
+      "base": "iiex:furnace/bandedbricklinedcorner",
+      "rotateY": 0
+    },
+    "*-linedcorner-*-w": {
+      "base": "iiex:furnace/bandedbricklinedcorner",
+      "rotateY": 90
+    },
+    "*-linedcorner-*-s": {
+      "base": "iiex:furnace/bandedbricklinedcorner",
+      "rotateY": 180
+    },
+    "*-linedcorner-*-e": {
+      "base": "iiex:furnace/bandedbricklinedcorner",
+      "rotateY": 270
+    },
+    "*-linedface-*-n": {
+      "base": "iiex:furnace/bandedbricklinedface",
+      "rotateY": 0
+    },
+    "*-linedface-*-w": {
+      "base": "iiex:furnace/bandedbricklinedface",
+      "rotateY": 90
+    },
+    "*-linedface-*-s": {
+      "base": "iiex:furnace/bandedbricklinedface",
+      "rotateY": 180
+    },
+    "*-linedface-*-e": {
+      "base": "iiex:furnace/bandedbricklinedface",
+      "rotateY": 270
+    },
+    "*-linedtop-*-n": {
+      "base": "iiex:furnace/bandedbricklinedtop",
+      "rotateY": 0
+    },
+    "*-linedtop-*-w": {
+      "base": "iiex:furnace/bandedbricklinedtop",
+      "rotateY": 90
+    },
+    "*-linedtop-*-s": {
+      "base": "iiex:furnace/bandedbricklinedtop",
+      "rotateY": 180
+    },
+    "*-linedtop-*-e": {
+      "base": "iiex:furnace/bandedbricklinedtop",
+      "rotateY": 270
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

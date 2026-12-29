@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/belly-helve-anvil",
+  "name": "Belly Helve Anvil (on the Top)",
+  "aliases": ["iiex:belly helve anvil (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-bellyhelve-anvil" }],
+  "outputs": [{ "type": "item", "code": "iiex:bellyhelve-anvil" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 12,
+        "cuts": true,
+        "help": "iiex:craftstep-bellyhelve-anvil-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "hits": 4,
+        "cuts": true,
+        "help": "iiex:craftstep-bellyhelve-anvil-2"
+      }
+    ]
+  }
+}

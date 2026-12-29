@@ -1,0 +1,45 @@
+{
+  "code": "castsoleplate-half",
+  "shape": {
+    "base": "iiex:castiron/item/castsoleplate-half"
+  },
+  "maxstacksize": 4,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnits": 480
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/castsoleplate-half",
+        "stackingTextures": {
+          "metal": "iiex:block/metal/castiron"
+        },
+        "stackingCapacity": 20,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 0.5,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

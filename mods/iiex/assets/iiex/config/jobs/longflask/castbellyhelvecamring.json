@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castbellyhelvecamring",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2915 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-bellyhelve-camring", "quantity": 5 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbellyhelvecamring",
+    "temperature": 1300
+  },
+  "show": { "filling": "iiex:casting/longflask-filling-castbellyhelvecamring" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 283,
+    "exposure": 1.5446,
+    "right": { "exposure": 1.5379 }
+  }
+}

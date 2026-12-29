@@ -1,0 +1,517 @@
+{
+  "setup": "cast-pipes-cases",
+  "description": "The cast pipe pit flask taken as a player gets its cores right and wrong: a dry core offered on a rammed pit with no piece pressed is refused, and with three pieces pressed a green core and another kind's dry core are refused, each leaving the seated cores at none; two dry cores of the straight's kind then seat in the first two pieces and iron poured at the canal start by its receive call fills the pit to 3050 u. Shaken out, the two cored pieces come as 2 cast straights and the uncored third returns its metal as 310 cast iron bits, the head with it. The day the green cores dry is accounted by the advance step's draws and gives.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:knife-generic-iron",
+    "game:hammer-iron"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "4": [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "..........."
+      ],
+      "3": [
+        "ggggg..gggg",
+        "S===E..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "2": [
+        "ggggg..gggg",
+        "ggggg..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "1": [
+        "ggggg..gggg",
+        "ggggg..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "0": [
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 5
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          3,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          7,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-smallflask",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          1,
+          -1
+        ],
+        "to": [
+          6,
+          3,
+          -1
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-floorflask-pit-n",
+        "at": [
+          5,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-pipe-cast",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castpipestraight"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:corebox-castpipestraight"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:corebox-castpipebend"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castpipestraight",
+        "times": 4
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castpipebend",
+        "times": 1
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castpipestraight": 3
+      },
+      "gives": {
+        "iiex:drysandcore-castpipestraight": 3
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castpipebend": 1
+      },
+      "gives": {
+        "iiex:drysandcore-castpipebend": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:greensandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipebend"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 3050
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castpipe-straight": 2,
+        "iiex:metalbit-castiron": 310
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:castpipe-straight",
+        "count": 2
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:metalbit-castiron",
+        "count": 310
+      }
+    }
+  ],
+  "seconds": 6,
+  "steady": [
+    3,
+    5
+  ],
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:charcoal": 2,
+      "game:paper-parchment": 2,
+      "game:plank-oak": 20,
+      "game:resin": 5,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:sand-granite": 8,
+      "game:clay-blue": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "iiex:greensandcore-castpipestraight": 1,
+        "iiex:drysandcore-castpipebend": 1,
+        "iiex:castpipe-straight": 1
+      }
+    }
+  },
+  "timeout": 240
+}

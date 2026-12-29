@@ -1,0 +1,108 @@
+[
+  {
+    "block": "iiex:forming-shear-n",
+    "tree": {
+      "posx:int": 1680,
+      "posy:int": 60,
+      "posz:int": 900,
+      "blockCode:string": "iiex:forming-shear-n",
+      "ff_ports:intarray": [
+        1680,
+        60,
+        900
+      ],
+      "ff_peers:intarray": [
+        1676,
+        61,
+        903,
+        1685,
+        60,
+        902
+      ],
+      "turnRun": {
+        "s0": {
+          "x:int": 1684,
+          "y:int": 60,
+          "z:int": 900,
+          "sl:int": 0,
+          "r:float": -1.0
+        }
+      },
+      "currentStage:int": 2,
+      "inventory": {
+        "qslots:int": 2,
+        "slots": {
+          "0:itemstack": {
+            "item": "iiex:shearblade-iron",
+            "size": 1,
+            "attributes": {}
+          }
+        }
+      },
+      "benchRemaining:float": 0.0,
+      "benchRunSpeed:float": 0.0,
+      "shearSkip:bool": true,
+      "shearCut:bool": true,
+      "shearTempC:float": 750.0,
+      "shearGauge:float": 0.25,
+      "shearWidth:float": 0.75,
+      "shearStrokesOf:int": 3,
+      "shearStrokesDone:int": 1,
+      "shearWaiting:bool": false,
+      "shearBeltSlips:bool": false
+    }
+  },
+  {
+    "block": "iiex:forming-shear-n",
+    "tree": {
+      "posx:int": 1680,
+      "posy:int": 60,
+      "posz:int": 900,
+      "blockCode:string": "iiex:forming-shear-n",
+      "ff_ports:intarray": [
+        1680,
+        60,
+        900
+      ],
+      "ff_peers:intarray": [
+        1676,
+        61,
+        903,
+        1685,
+        60,
+        902
+      ],
+      "turnRun": {
+        "s0": {
+          "x:int": 1684,
+          "y:int": 60,
+          "z:int": 900,
+          "sl:int": 3,
+          "r:float": 2.5
+        }
+      },
+      "currentStage:int": 2,
+      "inventory": {
+        "qslots:int": 2,
+        "slots": {
+          "0:itemstack": {
+            "item": "iiex:shearblade-iron",
+            "size": 1,
+            "attributes": {}
+          }
+        }
+      },
+      "benchRemaining:float": 2.5,
+      "benchRunSpeed:float": 0.0,
+      "shearSkip:bool": true,
+      "shearCut:bool": true,
+      "shearTempC:float": 750.0,
+      "shearGauge:float": 0.25,
+      "shearWidth:float": 0.75,
+      "shearStrokesOf:int": 3,
+      "shearStrokesDone:int": 1,
+      "shearWaiting:bool": true,
+      "shearBeltSlips:bool": true
+    }
+  }
+]

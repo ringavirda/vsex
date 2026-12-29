@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Shear Blades",
+    "ingredientPattern": "PP,SS,_H",
+    "width": 2,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "iiex:shearblade-steel",
+      "quantity": 1
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-iron",
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "game:metalplate-steel",
+        "quantity": 1
+      },
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      }
+    }
+  },
+  {
+    "name": "Shear Blades (Crucible Steel)",
+    "ingredientPattern": "PP,SS,_H",
+    "width": 2,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "iiex:shearblade-steel",
+      "quantity": 1
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-iron",
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:metalplate-cruciblesteel",
+        "quantity": 1
+      },
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      }
+    }
+  }
+]

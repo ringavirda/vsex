@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castrollerblanks",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 7360 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castrollerblank", "quantity": 2 }
+  ],
+  "needs": { "tool": "iiex:pattern-castrollerblanks", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-rollerblanks" },
+  "work": {
+    "metals": ["iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.305
+  }
+}

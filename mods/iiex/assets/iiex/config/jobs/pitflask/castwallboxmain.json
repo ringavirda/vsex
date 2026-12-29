@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castwallboxmain",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1760 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-wallbox-main", "quantity": 2 }
+  ],
+  "needs": { "tool": "iiex:pattern-castwallboxmain", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castwallboxmain" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 1086,
+    "exposure": 2.25
+  }
+}

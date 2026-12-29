@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "operator",
+      "kind": "control",
+      "alsoIds": ["plate", "die"],
+      "stage": "cutter",
+      "elements": [
+        "CutterGroup/JawSlide",
+        "CutterGroup/GripSlide",
+        "CutterGroup/HeadingRam",
+        "MachineCasing/Cube29/Cube78/FixedDie",
+        "-CutterGroup/HeadingRam/RamPin"
+      ]
+    },
+    {"id": "bin", "kind": "control", "elements": ["NailTray"]}
+  ],
+  "stages": [
+    {
+      "name": "frame",
+      "elements": [
+        "Base",
+        "MachineCasing/Cube29/FrontRail",
+        "MachineCasing/Cube29/CheekEFront",
+        "MachineCasing/Cube29/CheekWFront",
+        "MachineCasing/Cube29/CheekE",
+        "MachineCasing/Cube29/CheekW",
+        "MachineCasing/Cube29/HousingFoot",
+        "MachineCasing/Cube29/Cube48",
+        "MachineCasing/Cube29/Cube51",
+        "MachineCasing/Cube29/Cube52",
+        "MachineCasing/Cube29/Cube61",
+        "MachineCasing/Cube29/Cube87",
+        "MachineCasing/Cube29/Bolt1",
+        "MachineCasing/Cube29/Bolt2",
+        "MachineCasing/Cube29/Bolt3",
+        "MachineCasing/Cube29/Bolt4",
+        "MachineCasing/Cube29/CheekWLegN",
+        "MachineCasing/Cube29/CheekWLegS",
+        "MachineCasing/Cube29/CheekWHaunchN",
+        "MachineCasing/Cube29/CheekWHaunchS",
+        "MachineCasing/Cube29/CheekELegN",
+        "MachineCasing/Cube29/CheekELegS",
+        "MachineCasing/Cube29/CheekEHaunchN",
+        "MachineCasing/Cube29/CheekEHaunchS",
+        "MachineCasing/Cube29/FootLipN",
+        "MachineCasing/Cube29/Cube78/Cube555",
+        "MachineCasing/Cube29/Cube78/Cube556",
+        "MachineCasing/Cube29/Cube78/Cube557",
+        "MachineCasing/Cube29/Cube78/Cube558",
+        "MachineCasing/Cube29/Cube78/FixedDie",
+        "MachineCasing/Cube29East",
+        "MachineCasing/Cube29Lintel",
+        "MachineCasing/Cube29Sill",
+        "NailTray/Box/SideW",
+        "NailTray/Box/SideE",
+        "NailTray/Box/EndN",
+        "NailTray/Box/EndS",
+        "NailTray/Box/Handle"
+      ]
+    },
+    {
+      "name": "shaft",
+      "elements": [
+        "ShaftGroup/Shaft/Cube333",
+        "ShaftGroup/Shaft/Cube433",
+        "ShaftGroup/Shaft/Cube53",
+        "ShaftGroup/Shaft/Cube63",
+        "ShaftGroup/Shaft/Cube73",
+        "ShaftGroup/Shaft/Flywheel",
+        "ShaftGroup/Shaft/CouplingWLipN",
+        "ShaftGroup/Shaft/CouplingWLipS",
+        "ShaftGroup/Shaft/CouplingWJoint",
+        "ShaftGroup/ShaftBushW",
+        "ShaftGroup/ShaftBushE"
+      ]
+    },
+    {
+      "name": "cutter",
+      "elements": [
+        "CutterGroup/Cube64",
+        "CutterGroup/Leaver",
+        "CutterGroup/TransmissionRod",
+        "CutterGroup/CutterRod",
+        "CutterGroup/JawSlide",
+        "CutterGroup/HeadingRam",
+        "CutterGroup/RamLever",
+        "CutterGroup/RamLinkUp",
+        "CutterGroup/RamLinkDown",
+        "CutterGroup/ToggleLever",
+        "CutterGroup/ToggleLink",
+        "CutterGroup/GripLink",
+        "CutterGroup/GripSlide",
+        "CutterGroup/Cutter/Cube75",
+        "CutterGroup/Cutter/HingeEye",
+        "CutterGroup/Cutter/Cube551",
+        "CutterGroup/Cutter/Cube552",
+        "CutterGroup/Cutter/Cube553",
+        "CutterGroup/Cutter/Cube554"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [1, 0, 0, 15, 16, 13]}, {"box": [4, 0, 3, 12, 6, 16]}],
+      "selection": [{"box": [1, 0, 0, 15, 16, 13]}, {"box": [4, 0, 3, 12, 6, 16]}],
+      "controls": [{"id": "bin", "box": {"box": [4, 0, 3, 12, 6, 16]}}]
+    },
+    {
+      "at": [0, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}, {"box": [1, 0, 3, 15, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}, {"box": [1, 0, 3, 15, 16, 16]}]
+    },
+    {
+      "at": [0, 1, -1],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 16, 16]},
+        {"box": [1, 0, 3, 15, 11, 16]},
+        {"box": [-1, 1, 1, 4, 15, 15]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 16, 16]},
+        {"box": [1, 0, 3, 15, 11, 16]},
+        {"box": [-1, 1, 1, 4, 15, 15]}
+      ]
+    },
+    {"at": [1, 1, -1], "pinned": true, "emptied": true},
+    {
+      "at": [0, 1, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [12, 0, 0, 14, 9, 11]},
+        {"box": [2, 0, 0, 4, 9, 11]},
+        {"box": [4, -1, 0, 13, 8, 10], "stage": "cutter"}
+      ],
+      "selection": [{"box": [12, 0, 0, 14, 9, 11]}, {"box": [2, 0, 0, 4, 9, 11]}],
+      "controls": [
+        {
+          "id": "operator",
+          "box": {"box": [4, -1, 0, 13, 8, 10], "stage": "cutter"}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,920 @@
+{
+  "setup": "long-flask-two-feeds",
+  "description": "The long flask rammed and pressed with the slab pattern, an open pattern, with a canal run to each of its two launder faces. The iron is fed at both canal starts together at the cupola's tap temperature, 1585 C, six pours of 100 u each, so the north tap drains beside the south one: both canals' ends stand empty and the cell holds the 1200 u the two runs gave it. Stand-ins: the cupola's iron is poured at the canal start by the start's own receive call, drawn from the metal the cupola setup ends on; the long flask's cope castings and the bolt blanks are granted until the casting plant and the pieces are smithed. A closed pattern takes the south face only, the north end being drawn for open work.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:knife-generic-iron"
+  ],
+  "game": "1.22",
+  "ground": 1,
+  "layout": {
+    "origin": [
+      0,
+      -5
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "6": {
+        "id": "north-start",
+        "code": "iiex:molten-canal-start-fire-s"
+      },
+      "u": {
+        "run": "north-feed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "f": {
+        "id": "north-end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      }
+    },
+    "layers": {
+      "1": [
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        ".........",
+        "........."
+      ],
+      "0": [
+        "g6ggggggg",
+        "guggggggg",
+        "guggggggg",
+        "guggggggg",
+        "gfggggggg",
+        "g..gggggg",
+        "g..gggggg",
+        "g..gggggg",
+        "g..gggggg",
+        "g..gggggg",
+        "gEggggggg",
+        "g=ggggggg",
+        "g=ggggggg",
+        "gSggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 8
+        },
+        "seconds": 16.5
+      },
+      "gives": {
+        "iiex:bolt": 8
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          5,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          7,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-smallflask",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "use": {
+        "id": "flask",
+        "at": [
+          1,
+          -1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-smallflask"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 1
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "complete": {
+        "of": "flask",
+        "to": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 5
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-item-stock",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castslab"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesideeast",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copewest",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesidemiddle",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendnorth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendsouth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copebar",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copehinge",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeanchor",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "CopeFitted",
+        "equals": false
+      }
+    },
+    {
+      "wait": 0
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 8
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "CopeFitted",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "CopeOpen",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:pattern-castslab"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 1
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "north-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "north-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "north-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "north-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "north-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "north-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1585
+          ]
+        },
+        "draws": {
+          "metal:castiron": 100
+        }
+      }
+    },
+    {
+      "at": 50,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "end"
+            },
+            "member": "CellAmount",
+            "max": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "north-end"
+            },
+            "member": "CellAmount",
+            "max": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "flask"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 1100,
+            "max": 1200
+          }
+        }
+      ]
+    }
+  ],
+  "seconds": 60,
+  "steady": [
+    56,
+    59
+  ],
+  "checks": [
+    {
+      "id": "a",
+      "says": "the long flask never takes more than the slab's 5400 u",
+      "always": {
+        "series": "flask.metal",
+        "max": 5400
+      }
+    }
+  ],
+  "record": {
+    "runs": {
+      "feed": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "north-feed": {
+        "entered": {
+          "at": {
+            "of": "north-start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "flask": {
+        "code": "iiex:casting-longflask-fire-n",
+        "series": {
+          "metal": {
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": {
+                    "member": "BEBehaviorMoltenCell.MaxUnitCapacity"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              {
+                "when": {
+                  "member": "HasImpression",
+                  "equals": true
+                },
+                "word": "pressed"
+              },
+              "bare"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "ends": {
+      "standing": []
+    },
+    "gathered": {
+      "game:charcoal": 3,
+      "game:paper-parchment": 3,
+      "game:burnedbrick-fire": 97,
+      "game:clay-fire": 20,
+      "game:mortar": 14,
+      "game:plank-oak": 8,
+      "game:resin": 2,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:sand-granite": 9,
+      "game:clay-blue": 1,
+      "game:rod-iron": 4
+    },
+    "grants": [
+      {
+        "code": "iiex:boltblank",
+        "count": 8,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 6,
+        "until": "CL1"
+      }
+    ],
+    "after": {
+      "iiex/setups/cupola": 11,
+      "iiex/setups/casting-plant-foundry": 1
+    }
+  }
+}

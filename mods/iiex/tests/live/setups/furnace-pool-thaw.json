@@ -1,0 +1,723 @@
+{
+  "setup": "furnace-pool-thaw",
+  "description": "One cupola built, charged and lit as in furnace-pool-cases, its heat granted by command at each lighting. A grant of 9 280 u of cast iron fills the pool past the tuyeres and the cupola goes out. The iron cools by `advance` and sets where it lies. A crowbar use and a chisel use with a hammer in the off hand break 640 u out of the set layer, which leaves the pool below the tuyeres, and the cupola is relit with a torch at the open iron tap and plugged with fire clay. The lit chamber melts the set layer back to liquid, and the iron tap, shut by the set layer while it stood, opens its notch to the iron and runs it out when the rabble draws the plug.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:clay-fire",
+    "game:torch-basic-lit-up",
+    "game:ingot-castiron",
+    "game:ingot-slag",
+    "game:crowbar-iron",
+    "game:pickaxe-iron",
+    "game:chisel-iron",
+    "game:hammer-iron"
+  ],
+  "layout": {
+    "origin": [
+      2,
+      10
+    ],
+    "legend": {
+      "S": {
+        "id": "iron-start",
+        "code": "iiex:molten-canal-start-fire-w"
+      },
+      "=": {
+        "run": "iron-run",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "E": {
+        "id": "iron-end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "B": {
+        "id": "iron-bed",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "b": {
+        "cells": "iron-bed"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "............................",
+        ".............gggg...........",
+        "............gbbbbg..........",
+        "............gbbbbg..........",
+        "............gbbbbg..........",
+        "............gbbbbg..........",
+        "............gbbbbg..........",
+        "............gBbbbg..........",
+        ".............Eggg...........",
+        ".............=..............",
+        ".............===S...........",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          2,
+          0,
+          10
+        ],
+        "to": [
+          29,
+          0,
+          30
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cupola",
+        "code": "iiex:furnace-cupolahearth-n",
+        "at": [
+          20,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "door",
+        "code": "iiex:furnace-cupolatop-n",
+        "at": [
+          21,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "cupola"
+      }
+    },
+    {
+      "complete": {
+        "of": "door"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": true
+      }
+    },
+    {
+      "complete": {
+        "of": "iron-bed"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "iron-bed"
+        },
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          -1,
+          6
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:chargingbox"
+        },
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "w",
+        "control": "irontap"
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": {
+          "_internalTemp": 1370
+        }
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "with": {
+          "stack": "game:torch-basic-lit-up"
+        },
+        "seconds": 4.2,
+        "keys": [
+          "sneak"
+        ],
+        "face": "w"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 5
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "with": {
+          "stack": "game:clay-fire",
+          "count": 4
+        },
+        "returns": true,
+        "face": "w",
+        "control": "irontap"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "InternalTemperature",
+        "min": 0
+      }
+    }
+  ],
+  "record": {
+    "runs": {
+      "iron-run": {
+        "entered": {
+          "at": {
+            "of": "iron-start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "cupola": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Idle"
+                },
+                "word": "idle"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Melting"
+                },
+                "word": "melting"
+              },
+              "lit"
+            ]
+          },
+          "temp": {
+            "member": "InternalTemperature",
+            "unit": "C"
+          },
+          "pool": {
+            "member": "Pool.TotalUnits",
+            "unit": "u"
+          },
+          "iron": {
+            "member": "Pool.LiquidIronUnits",
+            "unit": "u"
+          },
+          "slag": {
+            "member": "Pool.LiquidSlagUnits",
+            "unit": "u"
+          },
+          "pouring": {
+            "when": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "IronHole.IsPouring",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      }
+    }
+  },
+  "plot": [
+    32,
+    12,
+    34
+  ],
+  "timeout": 900,
+  "seconds": 75,
+  "steady": [
+    3,
+    10
+  ],
+  "during": [
+    {
+      "at": 13,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "cupola"
+            },
+            "method": "PoolIntoHearth",
+            "args": [
+              9280,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 16,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "cupola"
+            },
+            "member": "State",
+            "equals": "Idle"
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "Pool.LiquidIronUnits",
+              "max": 0
+            },
+            "max": 60,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 24,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "cupola"
+            },
+            "member": "Pool.TotalUnits",
+            "equals": 9280
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              20,
+              2,
+              20
+            ],
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 27,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "PoolHardened",
+              "equals": true
+            },
+            "max": 60,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "cupola"
+            },
+            "member": "PoolHardened",
+            "equals": true
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              20,
+              2,
+              20
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            },
+            "seconds": 0,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 30,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "cupola"
+            },
+            "member": "Pool.TotalUnits",
+            "equals": 8640
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "door"
+            },
+            "control": "tunneldoor",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "door"
+            },
+            "member": "IsOpen",
+            "equals": true
+          }
+        },
+        {
+          "use": {
+            "at": [
+              21,
+              -1,
+              6
+            ],
+            "face": "u",
+            "with": {
+              "stack": "iiex:chargingbox"
+            },
+            "offHand": {
+              "stack": "game:coke",
+              "count": 12
+            },
+            "seconds": 0,
+            "keep": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "door"
+            },
+            "keep": false,
+            "returns": true,
+            "control": "tunneldoor"
+          }
+        },
+        {
+          "wait": {
+            "until": {
+              "at": {
+                "of": "door"
+              },
+              "member": "TankCount",
+              "equals": 0
+            },
+            "max": 120
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "door"
+            },
+            "control": "tunneldoor",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "door"
+            },
+            "member": "IsOpen",
+            "equals": false
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "returns": true,
+            "with": {
+              "stack": "iiex:tool-rabble"
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        },
+        {
+          "set": {
+            "at": {
+              "of": "cupola"
+            },
+            "member": {
+              "_internalTemp": 1370
+            }
+          }
+        },
+        {
+          "use": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "with": {
+              "stack": "game:torch-basic-lit-up"
+            },
+            "seconds": 4.2,
+            "keys": [
+              "sneak"
+            ],
+            "face": "w"
+          }
+        },
+        {
+          "wait": {
+            "seconds": 5
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "with": {
+              "stack": "game:clay-fire",
+              "count": 4
+            },
+            "returns": true,
+            "face": "w",
+            "control": "irontap"
+          }
+        }
+      ]
+    },
+    {
+      "at": 38,
+      "steps": [
+        {
+          "wait": {
+            "until": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "Pool.LiquidIronUnits",
+              "min": 1
+            },
+            "max": 60
+          }
+        }
+      ]
+    },
+    {
+      "at": 50,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "cupola"
+            },
+            "member": "Pool.LiquidIronUnits",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              19,
+              2,
+              20
+            ],
+            "returns": true,
+            "with": {
+              "stack": "iiex:tool-rabble"
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        },
+        {
+          "wait": {
+            "until": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "Pool.TotalUnits",
+              "max": 8640
+            },
+            "max": 40
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "hold",
+      "says": "the lit cupola holds above 1300 C before the pool is granted",
+      "window": "steady",
+      "always": {
+        "series": "cupola.temp",
+        "min": 1300
+      }
+    }
+  ]
+}

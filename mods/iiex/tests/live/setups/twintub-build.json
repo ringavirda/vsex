@@ -1,0 +1,60 @@
+{
+  "setup": "twintub-build",
+  "description": "The twin-tub blower and the sand casting bed, each placed as a frame and built stage by stage by the construction walk, which right-clicks every stage as the player: the blower's leather tubs, drive, receiver and blast, and the bed's two brick bases and its green sand. A stage a click does not reach fails the walk.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "blower",
+        "code": "iiex:furnace-twintubblower-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "place": {
+        "id": "bed",
+        "code": "iiex:casting-sandbed-n",
+        "at": [
+          10,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bed"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blower"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:hammer-iron": 1,
+      "game:wrench-iron": 1
+    }
+  }
+}

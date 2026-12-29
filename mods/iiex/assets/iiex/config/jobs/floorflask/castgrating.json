@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castgrating",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 780 }],
+  "outputs": [
+    { "type": "block", "code": "iiex:castiron-grating", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castgrating", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castgrating" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.6923
+  }
+}

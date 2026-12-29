@@ -1,0 +1,200 @@
+{
+  "code": "pipe",
+  "class": "iiex.BlockPipeSegment",
+  "entityClass": "iiex.BlockEntityPipeSegment",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 8,
+  "creativeinventory": {
+    "general": [
+      "*-corner-unw"
+    ],
+    "iiex": [
+      "*-corner-unw"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "pipe-cast-corner-*"
+      ]
+    },
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 2,
+      "cap": "iiex:pipecap-cast"
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "Lockable"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "PipeCorner"
+      }
+    }
+  ],
+  "renderpass": "OpaqueNoCull",
+  "faceCullMode": "NeverCull",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "variantgroups": [
+    {
+      "code": "tier",
+      "states": [
+        "cast"
+      ]
+    },
+    {
+      "code": "type",
+      "states": [
+        "corner"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "unw",
+        "uen",
+        "use",
+        "uws",
+        "dnw",
+        "den",
+        "dse",
+        "dws"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-corner-unw": {
+      "base": "iiex:pipe/cast/corner"
+    },
+    "*-corner-uen": {
+      "base": "iiex:pipe/cast/corner",
+      "rotateY": 270
+    },
+    "*-corner-use": {
+      "base": "iiex:pipe/cast/corner",
+      "rotateY": 180
+    },
+    "*-corner-uws": {
+      "base": "iiex:pipe/cast/corner",
+      "rotateY": 90
+    },
+    "*-corner-den": {
+      "base": "iiex:pipe/cast/corner",
+      "rotateZ": 180
+    },
+    "*-corner-dnw": {
+      "base": "iiex:pipe/cast/corner",
+      "rotateY": 90,
+      "rotateZ": 180
+    },
+    "*-corner-dws": {
+      "base": "iiex:pipe/cast/corner",
+      "rotateY": 180,
+      "rotateZ": 180
+    },
+    "*-corner-dse": {
+      "base": "iiex:pipe/cast/corner",
+      "rotateY": 270,
+      "rotateZ": 180
+    }
+  },
+  "collisionboxes": [
+    {
+      "x1": 0.25,
+      "y1": 0.25,
+      "z1": 0.25,
+      "x2": 0.75,
+      "y2": 0.75,
+      "z2": 0.75
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.3125,
+      "z1": 0.0,
+      "x2": 0.6875,
+      "y2": 0.6875,
+      "z2": 0.25
+    },
+    {
+      "x1": 0.0,
+      "y1": 0.3125,
+      "z1": 0.3125,
+      "x2": 0.25,
+      "y2": 0.6875,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.75,
+      "z1": 0.3125,
+      "x2": 0.6875,
+      "y2": 1.0,
+      "z2": 0.6875
+    }
+  ],
+  "selectionboxes": [
+    {
+      "x1": 0.25,
+      "y1": 0.25,
+      "z1": 0.25,
+      "x2": 0.75,
+      "y2": 0.75,
+      "z2": 0.75
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.3125,
+      "z1": 0.0,
+      "x2": 0.6875,
+      "y2": 0.6875,
+      "z2": 0.25
+    },
+    {
+      "x1": 0.0,
+      "y1": 0.3125,
+      "z1": 0.3125,
+      "x2": 0.25,
+      "y2": 0.6875,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.75,
+      "z1": 0.3125,
+      "x2": 0.6875,
+      "y2": 1.0,
+      "z2": 0.6875
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

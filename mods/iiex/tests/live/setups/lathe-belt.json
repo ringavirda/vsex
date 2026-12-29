@@ -1,0 +1,991 @@
+{
+  "setup": "lathe-belt",
+  "description": "A belt drive to the lathe off a bevel branch: a harness source on a cast main run along x (1000 N*m at rest, falling to nothing at 6 rad/s) turns a bevel junction whose side shaft runs north three cells to a size 2 pulley; a belt runs from it 3 cells over and 4 down (5.0 blocks) to a size 1 pulley on a cast main that enters the lathe's drive cell from the south. The cutter is fitted and an iron rod set at the tailstock and chucked at 5 s, the turret stands unheld until 15 s, is held for 6 s and is let go, and the rod is turned by 22 s. The variants: direct (the lathe on the side shaft itself, no belt), belt-1to1 (a size 1 pulley on the drive) and unheld (the turret never held, the rod stays uncut).",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:hammer-iron",
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          5,
+          8
+        ],
+        "to": [
+          16,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          17,
+          5,
+          10
+        ],
+        "to": [
+          18,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "lathe",
+        "code": "iiex:forming-lathe-e",
+        "at": [
+          13,
+          2,
+          4
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "s0",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          18,
+          6,
+          10
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          17,
+          6,
+          10
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "side1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "side2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drive",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "junction",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          10
+        ]
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "junction"
+        },
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "junction"
+        },
+        "hit": [
+          15,
+          8,
+          8
+        ],
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "junction"
+        },
+        "block": "iiex:mpenergy-bevel-ns"
+      }
+    },
+    {
+      "place": {
+        "id": "input",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "driven",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "s0"
+        },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    }
+  ],
+  "seconds": 30,
+  "during": [
+    {
+      "at": 1,
+      "steps": [
+        {
+          "fit": {
+            "at": {
+              "of": "drive"
+            },
+            "stack": "iiex:pulley-2-main"
+          }
+        },
+        {
+          "fit": {
+            "at": {
+              "of": "driven"
+            },
+            "stack": "iiex:pulley-1-main"
+          }
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "steps": [
+        {
+          "use": {
+            "at": {
+              "of": "drive"
+            },
+            "with": {
+              "stack": "iiex:belt"
+            },
+            "seconds": 0,
+            "keep": true
+          }
+        },
+        {
+          "use": {
+            "at": {
+              "of": "driven"
+            },
+            "seconds": 0,
+            "keep": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                1,
+                1,
+                -1
+              ]
+            },
+            "with": {
+              "stack": "iiex:machinecutter-steel"
+            },
+            "returns": true,
+            "control": "cutter"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true,
+            "control": "tailstock"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true,
+            "control": "chuck"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "game:rod-iron"
+          }
+        }
+      ]
+    },
+    {
+      "at": 15,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 6,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 22,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:turnedrod-iron"
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "lathe": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsCutting",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              {
+                "when": {
+                  "member": "IsRunning",
+                  "equals": true
+                },
+                "word": "held"
+              },
+              {
+                "member": "Verdict"
+              }
+            ]
+          },
+          "speed": {
+            "member": "ReadDrive().SpeedRadS",
+            "unit": "rad/s"
+          },
+          "given": {
+            "member": "ReadDrive().AvailableTorqueNm",
+            "unit": "N*m"
+          },
+          "standing": {
+            "member": "StandingNm",
+            "unit": "N*m"
+          },
+          "torque": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                1,
+                0,
+                0
+              ]
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          },
+          "nodes": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                1,
+                0,
+                0
+              ]
+            },
+            "network": "mpshaft",
+            "member": "Store.NodeCount",
+            "unit": "n"
+          },
+          "progress": {
+            "member": "Progress",
+            "unit": "x"
+          }
+        }
+      },
+      "s1": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "s1"
+                  },
+                  "network": "mpshaft",
+                  "member": "NodeTorqueNm()",
+                  "min": 0.5
+                },
+                "word": "carrying"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "at": {
+              "of": "s1"
+            },
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "torque": {
+            "at": {
+              "of": "s1"
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          },
+          "nodes": {
+            "at": {
+              "of": "s1"
+            },
+            "network": "mpshaft",
+            "member": "Store.NodeCount",
+            "unit": "n"
+          }
+        }
+      },
+      "junction": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "junction"
+                  },
+                  "network": "mpshaft",
+                  "member": "NodeTorqueNm()",
+                  "min": 0.5
+                },
+                "word": "carrying"
+              },
+              "idle"
+            ]
+          },
+          "torque": {
+            "at": {
+              "of": "junction"
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          }
+        }
+      },
+      "drive": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorPulley._slipping",
+                  "equals": true
+                },
+                "word": "slipping"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorMpBelt.Engaged",
+                  "equals": true
+                },
+                "word": "holds"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorPulley.Belted",
+                  "equals": true
+                },
+                "word": "disengaged"
+              },
+              "bare"
+            ]
+          },
+          "ratio": {
+            "member": "BEBehaviorMpBelt.Ratio",
+            "unit": "x"
+          },
+          "sign": {
+            "member": "BEBehaviorMpBelt.Sign",
+            "unit": "x"
+          },
+          "cap": {
+            "member": "BEBehaviorMpBelt.CapNm",
+            "unit": "N*m"
+          },
+          "carried": {
+            "at": {
+              "of": "drive"
+            },
+            "network": "mpshaft",
+            "member": "CarriedNm()",
+            "unit": "N*m"
+          },
+          "torque": {
+            "at": {
+              "of": "drive"
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          }
+        }
+      },
+      "driven": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "driven"
+                  },
+                  "network": "mpshaft",
+                  "member": "NodeTorqueNm()",
+                  "min": 0.5
+                },
+                "word": "carrying"
+              },
+              "idle"
+            ]
+          },
+          "torque": {
+            "at": {
+              "of": "driven"
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          },
+          "nodes": {
+            "at": {
+              "of": "driven"
+            },
+            "network": "mpshaft",
+            "member": "Store.NodeCount",
+            "unit": "n"
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "direct": {
+      "drop": [
+        "drive",
+        "driven",
+        "input"
+      ],
+      "replace": {
+        "lathe": {
+          "place": {
+            "id": "lathe",
+            "code": "iiex:forming-lathe-e",
+            "at": [
+              16,
+              6,
+              6
+            ],
+            "complete": "all"
+          }
+        }
+      },
+      "during": [
+        {
+          "at": 5,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true,
+                "control": "cutter"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true,
+                "control": "tailstock"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true,
+                "control": "chuck"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "game:rod-iron"
+              }
+            }
+          ]
+        },
+        {
+          "at": 15,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 6,
+                "returns": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 22,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:turnedrod-iron"
+              }
+            }
+          ]
+        }
+      ],
+      "record": "lathe-belt-direct"
+    },
+    "belt-1to1": {
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "driven"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "driven"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true,
+                "control": "cutter"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true,
+                "control": "tailstock"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true,
+                "control": "chuck"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "game:rod-iron"
+              }
+            }
+          ]
+        },
+        {
+          "at": 15,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 6,
+                "returns": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 22,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:turnedrod-iron"
+              }
+            }
+          ]
+        }
+      ],
+      "record": "lathe-belt-1to1"
+    },
+    "unheld": {
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "driven"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "driven"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true,
+                "control": "cutter"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true,
+                "control": "tailstock"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true,
+                "control": "chuck"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "game:rod-iron"
+              }
+            }
+          ]
+        }
+      ],
+      "record": "lathe-belt-unheld"
+    }
+  }
+}

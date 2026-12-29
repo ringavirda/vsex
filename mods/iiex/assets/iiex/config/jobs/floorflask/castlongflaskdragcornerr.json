@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castlongflaskdragcornerr",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 409 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-longflask-dragcornerr",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castlongflaskdragcornerr",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castlongflaskdragcornerr"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 5.0454
+  }
+}

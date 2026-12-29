@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/line-gear-16-from-the-drilled-blank",
+  "name": "Line Gear 16 from the Drilled Blank (on the Top)",
+  "aliases": ["iiex:line gear 16 from the drilled blank (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:linegearblank-16-drilled" }],
+  "outputs": [{ "type": "item", "code": "iiex:linegear-16-main" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 102,
+        "cuts": true,
+        "help": "iiex:craftstep-gearcut-1"
+      },
+      { "tool": "iiex:file-*", "hits": 9, "cuts": true, "help": "iiex:craftstep-gearcut-2" },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-gearcut-3" }
+    ],
+    "teeth": 24
+  }
+}

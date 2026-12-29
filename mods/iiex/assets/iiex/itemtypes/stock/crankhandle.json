@@ -1,0 +1,45 @@
+{
+  "code": "crankhandle",
+  "shape": {
+    "base": "iiex:item/crankhandle"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    }
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump"
+    },
+    "materialUnits": 100
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Halves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.2,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

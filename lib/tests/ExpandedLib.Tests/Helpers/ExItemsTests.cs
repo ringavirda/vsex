@@ -1,0 +1,93 @@
+using System.Collections.Generic;
+using ExpandedLib.Helpers;
+using ExpandedLib.Testing;
+using NSubstitute;
+using Vintagestory.API.Common;
+using Xunit;
+
+namespace ExpandedLib.Tests;
+
+/// <summary><see cref="ExItems.WrenchStacks"/>: one stack per registered wrench item, cached per
+/// world in the API's <c>ObjectCache</c>.</summary>
+public class ExItemsTests {
+  private static IWorldAccessor WorldWith(params Item[] items) {
+    var api = Substitute.For<ICoreAPI>();
+    api.ObjectCache.Returns(new Dictionary<string, object>());
+    var world = Substitute.For<IWorldAccessor>();
+    world.Api.Returns(api);
+    world.Items.Returns(items);
+    return world;
+  }
+
+  private static Item ItemNamed(string code) =>
+    new() { Code = new AssetLocation(code) };
+
+  [Fact]
+  public void WrenchStacks_returns_one_stack_per_item_whose_path_contains_wrench() {
+    IWorldAccessor world = WorldWith(
+      ItemNamed("iiex:wrench-basic"),
+      ItemNamed("iiex:hammer"),
+      ItemNamed("iiex:wrench-fancy")
+    );
+
+    ItemStack[] stacks = ExItems.WrenchStacks(world);
+
+    Assert.Equal(2, stacks.Length);
+    Assert.Contains(stacks, s => s.Collectible.Code.Path == "wrench-basic");
+    Assert.Contains(stacks, s => s.Collectible.Code.Path == "wrench-fancy");
+  }
+
+  [Fact]
+  public void WrenchStacks_is_empty_when_no_item_matches() {
+    IWorldAccessor world = WorldWith(ItemNamed("iiex:hammer"));
+
+    Assert.Empty(ExItems.WrenchStacks(world));
+  }
+
+  [Fact]
+  public void WrenchStacks_is_cached_and_not_rebuilt_on_a_second_call() {
+    IWorldAccessor world = WorldWith(ItemNamed("iiex:wrench-basic"));
+
+    ItemStack[] first = ExItems.WrenchStacks(world);
+    ItemStack[] second = ExItems.WrenchStacks(world);
+
+    Assert.Same(first, second);
+  }
+
+  [Fact]
+  public void WrenchStacks_rebuilds_for_a_different_worlds_cache() {
+    IWorldAccessor first = WorldWith(ItemNamed("iiex:wrench-basic"));
+    IWorldAccessor second = WorldWith(ItemNamed("iiex:wrench-fancy"));
+
+    ItemStack[] firstStacks = ExItems.WrenchStacks(first);
+    ItemStack[] secondStacks = ExItems.WrenchStacks(second);
+
+    Assert.NotSame(firstStacks, secondStacks);
+    Assert.Equal("wrench-fancy", secondStacks[0].Collectible.Code.Path);
+  }
+
+  // Fails when a cold temperature is written (mutant: the default temperature guard of SetHeat removed).
+  [Fact]
+  public void SetHeat_writes_nothing_for_a_cold_temperature() {
+    using var w = new TestWorld();
+    var stack = new ItemStack(w.RegisterItem("test:bar"));
+
+    ExItems.SetHeat(w.World, stack, 20f);
+
+    Assert.False(stack.Attributes.HasAttribute("temperature"));
+  }
+
+  // Fails when the heat is not written, or the wrong stack's is read (mutant: CarryHeat reading `to`).
+  [Fact]
+  public void CarryHeat_gives_the_target_the_source_heat() {
+    using var w = new TestWorld();
+    Item item = w.RegisterItem("test:bar");
+    var from = new ItemStack(item);
+    var to = new ItemStack(item);
+    ExItems.SetHeat(w.World, from, 800f);
+
+    ExItems.CarryHeat(w.World, from, to);
+
+    Assert.Equal(800f, to.Collectible.GetTemperature(w.World, to), 0f);
+  }
+}

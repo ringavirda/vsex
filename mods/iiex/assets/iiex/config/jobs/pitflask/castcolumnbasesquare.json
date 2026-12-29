@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castcolumnbasesquare",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2310 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castcolumn-square-base", "quantity": 3 }
+  ],
+  "needs": { "tool": "iiex:pattern-castcolumnbasesquare", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castcolumnbasesquare" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 295,
+    "core": "iiex:drysandcore-castcolumnsquare",
+    "exposure": 2.83
+  }
+}

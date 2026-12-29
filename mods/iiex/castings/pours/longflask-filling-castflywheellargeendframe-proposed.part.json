@@ -1,0 +1,163 @@
+{
+  "shape": "longflask-filling-castflywheellargeendframe-proposed.json",
+  "pour": {
+    "station": "long",
+    "mould": "closed",
+    "cast": "castflywheellargeendframe",
+    "pattern": "pattern-castflywheellargeendframe",
+    "pieces": [
+      {
+        "at": [
+          0,
+          0,
+          1,
+          9.5,
+          -1,
+          0,
+          0,
+          -36,
+          0,
+          -1,
+          0,
+          12,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            7,
+            -2.9,
+            14,
+            9,
+            -2,
+            15.6
+          ],
+          [
+            7,
+            -2.9,
+            12,
+            9,
+            -2,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Sprue",
+        "kind": "sprue",
+        "boxes": [
+          [
+            7,
+            -9,
+            10,
+            9,
+            -2,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            7,
+            -9,
+            -25.5,
+            9,
+            -8,
+            10
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            9,
+            -9,
+            -0.5,
+            10.5625,
+            -8,
+            0.5
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            9,
+            -9,
+            -25.5,
+            10.5625,
+            -8,
+            -24.5
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Riser1",
+        "kind": "riser",
+        "boxes": [
+          [
+            19.5,
+            -7,
+            5.5,
+            23.5,
+            -2,
+            8.5
+          ]
+        ]
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 2615,
+      "share": 220
+    },
+    "cavity": [
+      [
+        [
+          10,
+          -12,
+          -12,
+          25.5,
+          -4,
+          12
+        ],
+        [
+          10,
+          -12,
+          -37,
+          25.5,
+          -4,
+          -13
+        ]
+      ]
+    ],
+    "exposure": 1.9895,
+    "job": {
+      "count": 2,
+      "for": "iiex:mpenergy-flywheel-large-ns"
+    },
+    "fit": 1,
+    "class": "closed",
+    "side": "left",
+    "pair": "longflask-cope-filling-castflywheellargeendframe"
+  }
+}

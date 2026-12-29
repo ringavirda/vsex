@@ -1,0 +1,1130 @@
+{
+  "setup": "blower-hands",
+  "description": "A twin-tub blower of each hand, each on its own vanilla waterwheel and plain wooden axle with the port filler on the inner side: the drawn one has its filler and counter east of its port, the mirrored one west. Both make air, and a stroke counter fitted at each one's own seat counts. Stand-ins and grants: the wheels and blowers are placed by their codes, the blowers are completed by the setup, the water is placed by fill and the counters are granted.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:rapidwater-*",
+    "game:water-*",
+    "game:waterwheel-*",
+    "game:woodenaxle-*"
+  ],
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          4,
+          11
+        ],
+        "to": [
+          11,
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          29,
+          4,
+          11
+        ],
+        "to": [
+          32,
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          4,
+          15
+        ],
+        "to": [
+          15,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          5,
+          16
+        ],
+        "to": [
+          7,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          15
+        ],
+        "to": [
+          14,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          17
+        ],
+        "to": [
+          14,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          5,
+          16
+        ],
+        "to": [
+          15,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          16
+        ],
+        "to": [
+          8,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          7,
+          15
+        ],
+        "to": [
+          8,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          8,
+          16
+        ],
+        "to": [
+          5,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          8,
+          15
+        ],
+        "to": [
+          9,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          8,
+          17
+        ],
+        "to": [
+          9,
+          8,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          6,
+          15
+        ],
+        "to": [
+          9,
+          7,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          6,
+          17
+        ],
+        "to": [
+          9,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel-drawn",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          10,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel-drawn"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "drawn-axle1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drawn-axle2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          14
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drawn-axle3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drawn",
+        "code": "iiex:furnace-twintubblower-w",
+        "at": [
+          10,
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "drawn"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          6,
+          8,
+          16
+        ],
+        "to": [
+          6,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          7,
+          8,
+          16
+        ],
+        "to": [
+          7,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          8,
+          8,
+          16
+        ],
+        "to": [
+          8,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          9,
+          8,
+          16
+        ],
+        "to": [
+          9,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          7,
+          16
+        ],
+        "to": [
+          9,
+          7,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          6,
+          16
+        ],
+        "to": [
+          9,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          5,
+          16
+        ],
+        "to": [
+          9,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          10,
+          5,
+          16
+        ],
+        "to": [
+          10,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          11,
+          5,
+          16
+        ],
+        "to": [
+          11,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          12,
+          5,
+          16
+        ],
+        "to": [
+          12,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          13,
+          5,
+          16
+        ],
+        "to": [
+          13,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          14,
+          5,
+          16
+        ],
+        "to": [
+          14,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          27,
+          4,
+          15
+        ],
+        "to": [
+          35,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          27,
+          5,
+          16
+        ],
+        "to": [
+          27,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          28,
+          5,
+          15
+        ],
+        "to": [
+          34,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          28,
+          5,
+          17
+        ],
+        "to": [
+          34,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          35,
+          5,
+          16
+        ],
+        "to": [
+          35,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          28,
+          5,
+          16
+        ],
+        "to": [
+          28,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          25,
+          7,
+          15
+        ],
+        "to": [
+          28,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          25,
+          8,
+          16
+        ],
+        "to": [
+          25,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          26,
+          8,
+          15
+        ],
+        "to": [
+          29,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          26,
+          8,
+          17
+        ],
+        "to": [
+          29,
+          8,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          29,
+          6,
+          15
+        ],
+        "to": [
+          29,
+          7,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          29,
+          6,
+          17
+        ],
+        "to": [
+          29,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel-mirror",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          30,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel-mirror"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "mirror-axle1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          30,
+          6,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "mirror-axle2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          30,
+          6,
+          14
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "mirror-axle3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          30,
+          6,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "mirror",
+        "code": "iiex:furnace-twintubblowermirror-e",
+        "at": [
+          30,
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "mirror"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          26,
+          8,
+          16
+        ],
+        "to": [
+          26,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          27,
+          8,
+          16
+        ],
+        "to": [
+          27,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          28,
+          8,
+          16
+        ],
+        "to": [
+          28,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          29,
+          8,
+          16
+        ],
+        "to": [
+          29,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          29,
+          7,
+          16
+        ],
+        "to": [
+          29,
+          7,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          29,
+          6,
+          16
+        ],
+        "to": [
+          29,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          29,
+          5,
+          16
+        ],
+        "to": [
+          29,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          30,
+          5,
+          16
+        ],
+        "to": [
+          30,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          31,
+          5,
+          16
+        ],
+        "to": [
+          31,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          32,
+          5,
+          16
+        ],
+        "to": [
+          32,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          33,
+          5,
+          16
+        ],
+        "to": [
+          33,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          34,
+          5,
+          16
+        ],
+        "to": [
+          34,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "drawn"
+          },
+          "member": "PortSpeed()",
+          "min": 0.27
+        },
+        "max": 60
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mirror"
+          },
+          "member": "PortSpeed()",
+          "min": 0.27
+        },
+        "max": 60
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel-drawn"
+        },
+        "member": "BEBehaviorMPWaterWheel.suitablePowerSourceBlockCount",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "PortSpeed()",
+        "min": 0.27
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          10,
+          6,
+          12
+        ],
+        "network": "mechanical",
+        "member": "Speed",
+        "min": 0.27
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          10,
+          6,
+          11
+        ],
+        "block": "exlib:structurefiller"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          8,
+          6,
+          12
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "min": 0.1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drawn",
+          "cell": [
+            1,
+            1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:strokecounter"
+        },
+        "returns": true,
+        "control": "counter"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "BEBehaviorStrokeCounter.Fitted",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel-mirror"
+        },
+        "member": "BEBehaviorMPWaterWheel.suitablePowerSourceBlockCount",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "PortSpeed()",
+        "min": 0.27
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          30,
+          6,
+          12
+        ],
+        "network": "mechanical",
+        "member": "Speed",
+        "min": 0.27
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          30,
+          6,
+          11
+        ],
+        "block": "exlib:structurefiller"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          32,
+          6,
+          12
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "min": 0.1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mirror",
+          "cell": [
+            -1,
+            1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:strokecounter"
+        },
+        "returns": true,
+        "control": "counter"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "BEBehaviorStrokeCounter.Fitted",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "drawn"
+          },
+          "member": "BEBehaviorStrokeCounter.Strokes",
+          "min": 2
+        },
+        "max": 60
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "BEBehaviorStrokeCounter.Strokes",
+        "min": 2
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mirror"
+          },
+          "member": "BEBehaviorStrokeCounter.Strokes",
+          "min": 2
+        },
+        "max": 60
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "BEBehaviorStrokeCounter.Strokes",
+        "min": 2
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {}
+}

@@ -1,0 +1,242 @@
+using ExpandedLib.FastForwarding;
+using ExpandedLib.Machines;
+using ExpandedLib.Testing;
+using NSubstitute;
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+using Xunit;
+
+namespace ExpandedLib.Tests;
+
+/// <summary>A concrete production machine for driving the base tick lifecycle in tests.</summary>
+internal sealed class TestProductionMachine : BlockEntityProductionMachine {
+  public bool Operational = true;
+  public bool AutoStart = true;
+  public int ProductionTicks;
+  public int IdleTicks;
+  public float LastProductionDt;
+  public float LastIdleDt;
+  public double LastTickGameHours;
+  public FastForwardMode Mode = FastForwardMode.Replay;
+
+  protected override bool CanRunProduction => Operational;
+
+  protected override FastForwardMode FastForwardMode => Mode;
+
+  protected override bool AutoStartProduction => AutoStart;
+
+  protected override void OnProductionTick(float dt) {
+    ProductionTicks++;
+    LastProductionDt = dt;
+    LastTickGameHours = TickGameHours;
+  }
+
+  protected override void OnIdleProductionTick(float dt) {
+    IdleTicks++;
+    LastIdleDt = dt;
+  }
+
+  /// <summary>Exposes the protected registration, for starting the tick without a full Initialize.</summary>
+  public void StartTicking() => StartProductionTick();
+}
+
+/// <summary>The shared production-tick template: it gates each tick on <c>CanRunProduction</c>.</summary>
+public class ProductionMachineTests {
+  private static (TestWorld world, TestProductionMachine machine) NewMachine() {
+    var world = new TestWorld();
+    var machine = new TestProductionMachine { Pos = new BlockPos(0, 0, 0) };
+    world.Attach(machine);
+    machine.StartTicking();
+    return (world, machine);
+  }
+
+  [Fact]
+  public void Runs_production_each_tick_while_operational() {
+    var (world, machine) = NewMachine();
+
+    world.FireBlockEntityTicks(times: 3);
+
+    Assert.Equal(3, machine.ProductionTicks);
+    Assert.Equal(0, machine.IdleTicks);
+  }
+
+  [Fact]
+  public void Routes_to_idle_while_not_operational() {
+    var (world, machine) = NewMachine();
+    machine.Operational = false;
+
+    world.FireBlockEntityTicks(times: 2);
+
+    Assert.Equal(0, machine.ProductionTicks);
+    Assert.Equal(2, machine.IdleTicks);
+  }
+
+  [Fact]
+  public void Resumes_production_when_it_becomes_operational_again() {
+    var (world, machine) = NewMachine();
+
+    machine.Operational = false;
+    world.FireBlockEntityTicks();
+    machine.Operational = true;
+    world.FireBlockEntityTicks();
+
+    Assert.Equal(1, machine.ProductionTicks);
+    Assert.Equal(1, machine.IdleTicks);
+  }
+
+  #region Catch-up dt clamp (rejoin/hitch guard)
+
+  // Catch-up dt clamps to 2x the tick interval (default 1000 ms -> 2 s).
+  [Fact]
+  public void Clamps_an_oversized_catchup_dt_to_2x_the_interval() {
+    var (world, machine) = NewMachine();
+
+    world.FireBlockEntityTicks(dt: 3600f); // one hour of catch-up in a single tick
+
+    Assert.Equal(1, machine.ProductionTicks);
+    Assert.Equal(2f, machine.LastProductionDt); // 2 x 1000ms interval, not 3600
+  }
+
+  [Fact]
+  public void Passes_a_normal_dt_through_unclamped() {
+    var (world, machine) = NewMachine();
+
+    world.FireBlockEntityTicks(dt: 1f);
+
+    Assert.Equal(1f, machine.LastProductionDt);
+  }
+
+  [Fact]
+  public void Clamps_the_idle_tick_dt_too() {
+    var (world, machine) = NewMachine();
+    machine.Operational = false;
+
+    world.FireBlockEntityTicks(dt: 3600f);
+
+    Assert.Equal(2f, machine.LastIdleDt);
+  }
+
+  #endregion
+
+  #region Loaded mode
+
+  private static (TestWorld world, TestProductionMachine machine) Loaded() {
+    var (world, machine) = NewMachine();
+    machine.Mode = FastForwardMode.Loaded;
+    return (world, machine);
+  }
+
+  // 1 s at SpeedOfTime 60 and CalendarSpeedMul 0.5 is 30 game seconds.
+  private const double LoadedSecond = 30.0 / 3600;
+
+  // Fails when either calendar factor is dropped from a Loaded tick's hours.
+  [Theory]
+  [InlineData(60f, 0.5f, 1)]
+  [InlineData(180f, 0.5f, 3)]
+  [InlineData(60f, 1.5f, 3)]
+  public void A_loaded_tick_covers_its_seconds_at_the_calendar_speed(
+    float speedOfTime,
+    float speedMul,
+    int times
+  ) {
+    var (world, machine) = Loaded();
+    world.Calendar.SpeedOfTime.Returns(speedOfTime);
+    world.Calendar.CalendarSpeedMul.Returns(speedMul);
+
+    machine.DriveProductionTick(1f);
+
+    Assert.Equal(times * LoadedSecond, machine.LastTickGameHours, 9);
+  }
+
+  // Fails when a Loaded machine takes the span since a stamp.
+  [Fact]
+  public void A_calendar_jump_gives_a_loaded_machine_nothing() {
+    var (world, machine) = Loaded();
+    world.FireBlockEntityTicks();
+    world.AdvanceHours(10);
+
+    world.FireBlockEntityTicks();
+
+    Assert.Equal(2, machine.ProductionTicks);
+    Assert.Equal(LoadedSecond, machine.LastTickGameHours, 9);
+  }
+
+  // Fails when a Loaded tick's dt is clamped to twice the interval.
+  [Fact]
+  public void A_loaded_tick_keeps_its_whole_dt() {
+    var (_, machine) = Loaded();
+
+    machine.DriveProductionTick(5f);
+
+    Assert.Equal(5f, machine.LastProductionDt);
+    Assert.Equal(5 * LoadedSecond, machine.LastTickGameHours, 9);
+  }
+
+  // Fails when the Loaded tick bypasses the readiness gate.
+  [Fact]
+  public void A_loaded_machine_that_is_not_ready_idles() {
+    var (_, machine) = Loaded();
+    machine.Operational = false;
+
+    machine.DriveProductionTick(1f);
+
+    Assert.Equal(0, machine.ProductionTicks);
+    Assert.Equal(1, machine.IdleTicks);
+  }
+
+  // Fails when a Loaded tick reads a calendar without a world.
+  [Fact]
+  public void A_loaded_machine_without_a_world_covers_no_hours() {
+    var machine = new TestProductionMachine {
+      Pos = new BlockPos(0, 0, 0),
+      Mode = FastForwardMode.Loaded,
+    };
+
+    machine.DriveProductionTick(1f);
+
+    Assert.Equal(1, machine.ProductionTicks);
+    Assert.Equal(0, machine.LastTickGameHours);
+  }
+
+  #endregion
+
+  #region Test seams (DriveProductionTick, DriveIdleTick)
+
+  // The seam other suites' fixtures call to advance the counter without a TestWorld tick.
+  [Fact]
+  public void DriveProductionTick_advances_the_same_counter_a_real_tick_advances() {
+    var machine = new TestProductionMachine { Pos = new BlockPos(0, 0, 0) };
+
+    machine.DriveProductionTick(1f);
+
+    Assert.Equal(1, machine.ProductionTicks);
+    Assert.Equal(0, machine.IdleTicks);
+    Assert.Equal(1f, machine.LastProductionDt);
+  }
+
+  [Fact]
+  public void DriveProductionTick_still_honours_the_readiness_gate() {
+    var machine = new TestProductionMachine {
+      Pos = new BlockPos(0, 0, 0),
+      Operational = false,
+    };
+
+    machine.DriveProductionTick(1f);
+
+    Assert.Equal(0, machine.ProductionTicks);
+    Assert.Equal(1, machine.IdleTicks);
+  }
+
+  // Runs the idle path directly, bypassing CanRunProduction.
+  [Fact]
+  public void DriveIdleTick_runs_the_idle_path_even_while_operational() {
+    var machine = new TestProductionMachine { Pos = new BlockPos(0, 0, 0) };
+
+    machine.DriveIdleTick(1f);
+
+    Assert.Equal(0, machine.ProductionTicks);
+    Assert.Equal(1, machine.IdleTicks);
+  }
+
+  #endregion
+}

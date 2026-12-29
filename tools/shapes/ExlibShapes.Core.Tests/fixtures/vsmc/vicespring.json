@@ -1,0 +1,58 @@
+{
+	"editor": {
+		"collapsedPaths": "",
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {
+		"iron5": "block/metal/sheet-plain/iron5"
+	},
+	"elements": [
+		{
+			"name": "ViceSpringRoot",
+			"from": [ 7.5, 3.8282, 7.5001 ],
+			"to": [ 8.5, 5.8282, 7.7501 ],
+			"rotationOrigin": [ 7.5, 3.8282, 7.5001 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 7.0, 0.0, 8.0, 2.0 ] },
+				"east": { "texture": "#iron5", "uv": [ 14.5, 11.5, 14.75, 13.5 ] },
+				"south": { "texture": "#iron5", "uv": [ 1.5, 13.5, 2.5, 15.5 ] },
+				"west": { "texture": "#iron5", "uv": [ 0.0, 8.0, 0.25, 10.0 ] },
+				"up": { "texture": "#iron5", "uv": [ 0.0, 5.0, 1.0, 5.25 ] },
+				"down": { "texture": "#iron5", "uv": [ 12.0, 3.0, 13.0, 3.25 ] }
+			}
+		},
+		{
+			"name": "ViceRivet",
+			"from": [ 7.75, 4.5782, 7.7501 ],
+			"to": [ 8.25, 5.0782, 7.9501 ],
+			"rotationOrigin": [ 7.75, 4.5782, 7.7501 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 8.0, 5.5, 8.5, 6.0 ] },
+				"east": { "texture": "#iron5", "uv": [ 2.0, 9.5, 2.2, 10.0 ] },
+				"south": { "texture": "#iron5", "uv": [ 0.5, 5.5, 1.0, 6.0 ] },
+				"west": { "texture": "#iron5", "uv": [ 5.0, 9.5, 5.2, 10.0 ] },
+				"up": { "texture": "#iron5", "uv": [ 6.5, 6.5, 7.0, 6.7 ] },
+				"down": { "texture": "#iron5", "uv": [ 4.5, 7.5, 5.0, 7.7 ] }
+			}
+		},
+		{
+			"name": "ViceSpring",
+			"from": [ 7.52, -0.0718, 7.5001 ],
+			"to": [ 8.48, 3.9282, 7.7501 ],
+			"rotationOrigin": [ 7.52, 3.9282, 7.5001 ],
+			"rotationX": -10.87,
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 3.0, 3.0, 3.96, 7.0 ] },
+				"east": { "texture": "#iron5", "uv": [ 2.0, 9.5, 2.25, 13.5 ] },
+				"south": { "texture": "#iron5", "uv": [ 7.0, 2.5, 7.96, 6.5 ] },
+				"west": { "texture": "#iron5", "uv": [ 13.0, 0.5, 13.25, 4.5 ] },
+				"up": { "texture": "#iron5", "uv": [ 6.0, 13.5, 6.96, 13.75 ] },
+				"down": { "texture": "#iron5", "uv": [ 6.0, 6.0, 6.96, 6.25 ] }
+			}
+		}
+	]
+}

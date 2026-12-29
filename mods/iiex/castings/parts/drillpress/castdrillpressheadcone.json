@@ -1,0 +1,45 @@
+{
+  "blank": "castdrillpressheadcone",
+  "size": [
+    8.0,
+    7.98,
+    8.0
+  ],
+  "form": {
+    "shape": "items/cast-drillpress-headcone-true-proposed.json",
+    "sha": "9b4b619",
+    "groups": [
+      "Shaft6"
+    ]
+  },
+  "stations": [
+    {
+      "station": "small",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castdrillpressheadcone",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 0
+    },
+    "y": {
+      "axis": "z",
+      "offset": 15.01
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 41
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "small": {
+      "filling": "../../../assets/iiex/shapes/casting/smallflask-filling-castdrillpressheadcone.json"
+    }
+  }
+}

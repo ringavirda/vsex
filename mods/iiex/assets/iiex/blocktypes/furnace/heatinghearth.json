@@ -1,0 +1,189 @@
+{
+  "code": "furnace",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "fillerOffsets": [
+      {
+        "x": -1,
+        "y": 0,
+        "z": -1
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": -1
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": 0,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "allowAttach": true
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "allowAttach": true
+      }
+    ],
+    "heatGlow": {
+      "groups": {
+        "Fillings": {
+          "surfaceTextures": [
+            "hematite"
+          ]
+        }
+      }
+    }
+  },
+  "class": "iiex.BlockHeatingHearth",
+  "entityClass": "iiex.BlockEntityHeatingHearth",
+  "blockmaterial": "Ceramic",
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "heatinghearth"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/heatinghearth",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Base/*",
+        "BaseExtension/*",
+        "Bed/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/heatinghearth",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Base/*",
+        "BaseExtension/*",
+        "Bed/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/heatinghearth",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Base/*",
+        "BaseExtension/*",
+        "Bed/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/heatinghearth",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Base/*",
+        "BaseExtension/*",
+        "Bed/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Base/*",
+      "BaseExtension/*",
+      "Bed/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 2.200000047683716,
+  "lightAbsorption": 0,
+  "sounds": {
+    "byTool": {
+      "Pickaxe": {
+        "hit": "game:block/rock-hit-pickaxe",
+        "break": "game:block/rock-break-pickaxe"
+      }
+    },
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

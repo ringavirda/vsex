@@ -1,0 +1,43 @@
+{
+  "code": "cast-breastwheellarge-stays",
+  "shape": {
+    "base": "iiex:item/cast-breastwheellarge-stays"
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributes": {
+    "materialUnits": 112,
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.0625,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Cupola Hearth",
+  "ingredientPattern": "S",
+  "width": 1,
+  "height": 1,
+  "attributes": {
+    "diagram": "iiex:diagram-furnace-cupola",
+    "consumeDiagram": false
+  },
+  "showInCreatedBy": false,
+  "output": {
+    "type": "block",
+    "code": "iiex:furnace-cupolahearth-n"
+  },
+  "ingredients": {
+    "S": {
+      "type": "item",
+      "code": "game:metalplate-*",
+      "name": "metal",
+      "allowedVariants": [
+        "iron"
+      ],
+      "quantity": 2
+    }
+  }
+}

@@ -1,0 +1,2141 @@
+{
+  "setup": "belly-helve",
+  "description": "The belly helve built by its seven stages on play-power's main and worked with the stages' own balls and blooms. The breast wheel, coupling, flywheel and main run east from the wheel with the helve's ring cell on the main (the helve is placed north-facing, so its main runs west to east). The diagram is drawn at the design table, the stock is laid at the bench from it with three oak planks, and the helve, the two standards, the cam ring, the prop stand and the anvil are worked at the bench and vice by their routes (file, calipers, chisel and hammer, hand drill) from granted castings; each stage is then paid by complete. Stand-ins and grants: the bolt blanks and screw plate, the vice parts, file, calipers, hand drill and rendered fat (CL1), the cast stock, helve, standards, cam ring, prop stand, anvil (CL3), the smithed lifter, prop and faces (BH-C4), the four main shafts (SH1), ten hot puddled balls, a hot bloom and five hot bloom piles (BH-C4). Added stand-ins: the trowel the wheel's masonry takes live (IG32t), the pig (BH-C4), game:tongs gathered, and a second unbuilt helve frame from a second cast stock. The cases are the repeat blocks after the build, in order. 1: with the prop set a ball is laid, the prop knocked out, and after 4 s the bloom is still unfinished; it finishes as an iiex:stock-bloom, which leaves the pad as a dropped stack and is picked up with tongs in the off hand. 2: a second ball is refused while one lies. 3: a lone bloom is refused, the two-bloom pile welds to one game:ingot-iron. 4: the four-bloom pile flattens to one game:metalplate-iron, and a second pile is refused while it lies. 6: a hot ball offered to a vanilla iron anvil is refused. 7: a cold ball is refused at laying, and a ball cooled four game hours is struck for 5 s and stays a ball. 8: propped with the main turning no blow lands and the ring cell carries its standing torque only; knocked out it carries the cam peaks, and the run proves their mean (1.53 kN m on the physical network) on the standing 100 N m. 10: a helve frame short of its stages is not constructed and does not work with its prop out. 11: a pig on the pad is broken and the pad cleared. 12: a hand hammer on the pad changes nothing. Case 9 (above 40 rpm the helve rides) is the unit test alone: the working cams hold the plant under the 4.19 rad/s limit, and the only step-up, the x2 transmission, stands north-facing on a z-line while the helve is only placeable north-facing on an x-line. 13: with the sluice closed three notches (Notch 1) the plant with its normal flywheel stalls: a four-bloom pile is laid at 1100 C, the prop knocked out, and after 60 s the main stands at 0 rad/s and the plate is unfinished (the flywheel's standing torque, FlywheelStandingNormalNm, is the load the wheel cannot carry at that notch). The prop is set again, the pad emptied and the sluice opened one notch to Notch 2, the lowest notch the plant works at; the main spins up to 2 rad/s unloaded, a four-bloom pile is laid at 1100 C, the prop knocked out, and the plate pile finishes with the main at 2 rad/s or less. Both runners run 120 real s to the game hour, and vanilla holds a heated stack for 0.5 game hour (60 s) before it cools, so the pile keeps its heat through the blows. The sluice is opened to full after.",
+  "load": [
+    "game:wrench-iron",
+    "game:saw-iron",
+    "game:knife-generic-iron",
+    "game:water-still-7",
+    "game:anvil-iron",
+    "game:tongs"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 21
+        },
+        "seconds": 42.5
+      },
+      "gives": {
+        "iiex:bolt": 21
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:legvice"
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-bellyhelve",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-helve"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-standard",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-camring"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-propstand"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:bellyhelve-anvil"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:forming-bellyhelve-n"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:forming-bellyhelve-n"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          11,
+          2,
+          16
+        ],
+        "to": [
+          13,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          13,
+          3,
+          16
+        ],
+        "to": [
+          13,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          11,
+          3,
+          16
+        ],
+        "to": [
+          11,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-e",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          14,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-w-drawn",
+        "at": [
+          15,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-we",
+        "at": [
+          16,
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          17,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          18,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "helve",
+        "code": "iiex:forming-bellyhelve-n",
+        "at": [
+          19,
+          1,
+          15
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "helve"
+      }
+    },
+    {
+      "place": {
+        "id": "s4",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          20,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-2",
+        "from": [
+          12,
+          3,
+          16
+        ],
+        "to": [
+          12,
+          3,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-3",
+        "from": [
+          12,
+          3,
+          17
+        ],
+        "to": [
+          12,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-4",
+        "from": [
+          12,
+          3,
+          18
+        ],
+        "to": [
+          12,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-5",
+        "from": [
+          12,
+          3,
+          19
+        ],
+        "to": [
+          12,
+          3,
+          19
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-6",
+        "from": [
+          12,
+          3,
+          20
+        ],
+        "to": [
+          12,
+          3,
+          20
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-7",
+        "from": [
+          12,
+          3,
+          21
+        ],
+        "to": [
+          12,
+          3,
+          21
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          12,
+          3,
+          22
+        ],
+        "to": [
+          12,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "helve",
+            "cell": [
+              0,
+              1,
+              -2
+            ]
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "min": 2.0
+        },
+        "max": 90
+      }
+    },
+    {
+      "wait": {
+        "seconds": 30
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "IsPropped",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "helve"
+        },
+        "member": "IsWorking",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:puddled-ironball",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 1
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Blooms",
+              "equals": 0
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:puddled-ironball",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 1
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "IsWorking",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 4
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Finished",
+              "equals": false
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve"
+                },
+                "member": "Pad.Kind",
+                "equals": "None"
+              },
+              "max": 40
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "IsPropped",
+              "equals": true
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "code": "iiex:stock-bloom",
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-bloom",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Blooms",
+              "equals": 0
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-bloompile2",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Blooms",
+              "equals": 2
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve"
+                },
+                "member": "Pad.Kind",
+                "equals": "None"
+              },
+              "max": 40
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "code": "game:ingot-iron",
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-bloompile4",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Blooms",
+              "equals": 4
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-bloompile2",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Blooms",
+              "equals": 4
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve"
+                },
+                "member": "Pad.Kind",
+                "equals": "None"
+              },
+              "max": 60
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "code": "game:metalplate-iron",
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          6,
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "anvil"
+              },
+              "returns": false,
+              "with": {
+                "stack": "iiex:puddled-ironball",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "anvil"
+              },
+              "member": "SelectedRecipeId",
+              "equals": -1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:puddled-ironball",
+                "temperature": 20
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 0
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:puddled-ironball",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 1
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "advance": {
+              "hours": 0.5
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 5
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 1
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad._struck",
+              "equals": false
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Finished",
+              "equals": false
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Kind",
+              "equals": "None"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:puddled-ironball",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 1
+            }
+          },
+          {
+            "wait": {
+              "seconds": 4
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad._struck",
+              "equals": false
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "IsWorking",
+              "equals": false
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -2
+                ]
+              },
+              "network": "mpshaft",
+              "member": "NodeTorqueNm()",
+              "max": 150
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "IsWorking",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve",
+                  "cell": [
+                    0,
+                    1,
+                    -2
+                  ]
+                },
+                "network": "mpshaft",
+                "member": "NodeTorqueNm()",
+                "min": 1500
+              },
+              "max": 30
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve"
+                },
+                "member": "Pad.Kind",
+                "equals": "None"
+              },
+              "max": 40
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "code": "iiex:stock-bloom",
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "place": {
+              "id": "short",
+              "code": "iiex:forming-bellyhelve-n",
+              "at": [
+                27,
+                1,
+                15
+              ]
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "short"
+              },
+              "member": "IsConstructed",
+              "equals": false
+            }
+          },
+          {
+            "set": {
+              "at": {
+                "of": "short"
+              },
+              "member": {
+                "_propped": false
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "short"
+              },
+              "member": "IsPropped",
+              "equals": false
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "short"
+              },
+              "member": "IsWorking",
+              "equals": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:pig",
+                "temperature": 20
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Kind",
+              "equals": "Break"
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Laid",
+              "equals": "iiex:pig"
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve"
+                },
+                "member": "Pad.Kind",
+                "equals": "None"
+              },
+              "max": 90
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:puddled-ironball",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 1
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "game:hammer-iron",
+                "temperature": 20
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Balls",
+              "equals": 1
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Kind",
+              "equals": "Pile"
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Kind",
+              "equals": "None"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 1,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true,
+              "keys": [
+                "sneak"
+              ]
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true,
+              "keys": [
+                "sneak"
+              ]
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true,
+              "keys": [
+                "sneak"
+              ]
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "wheel"
+              },
+              "member": "Notch",
+              "equals": 1
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-bloompile4",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Blooms",
+              "equals": 4
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 60
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -2
+                ]
+              },
+              "network": "mpshaft",
+              "member": "Speed",
+              "max": 0.05
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Finished",
+              "equals": false
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Kind",
+              "equals": "None"
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "wheel"
+              },
+              "member": "Notch",
+              "equals": 2
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve",
+                  "cell": [
+                    0,
+                    1,
+                    -2
+                  ]
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 2.0
+              },
+              "max": 200
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "control": "anvil",
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-bloompile4",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve"
+              },
+              "member": "Pad.Blooms",
+              "equals": 4
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propped",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve"
+                },
+                "member": "Pad.Kind",
+                "equals": "None"
+              },
+              "max": 300
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -2
+                ]
+              },
+              "network": "mpshaft",
+              "member": "Speed",
+              "max": 2.0
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              "control": "propout",
+              "returns": true
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "helve",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "code": "game:metalplate-iron",
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "helve",
+                  "cell": [
+                    0,
+                    1,
+                    -2
+                  ]
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": 3.0
+              },
+              "max": 200
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "seconds": 70,
+  "steady": [
+    10,
+    69
+  ],
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1
+    },
+    "gathered": {
+      "game:charcoal": 7,
+      "game:paper-parchment": 7,
+      "game:burnedbrick-cream": 30,
+      "game:mortar": 8,
+      "game:rod-iron": 117,
+      "game:metalplate-iron": 44,
+      "game:metalnailsandstrips-iron": 40,
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:woodenaxle-ns": 1,
+      "game:angledgears-nu": 1,
+      "game:quern-granite": 1,
+      "game:woodenaxle-we": 3,
+      "game:angledgears-es": 1,
+      "game:plank-*": 100,
+      "game:stick": 60,
+      "game:resin": 20,
+      "game:supportbeam-*": 16,
+      "game:log-placed-aged-ud": 6,
+      "game:leather-normal-plain": 4,
+      "game:hub-light4way-iron": 1,
+      "game:candle": 3,
+      "game:woodenaxle-ud": 2,
+      "game:ingot-brass": 1,
+      "game:clay-fire": 40,
+      "game:stone-*": 2,
+      "game:sand-granite": 20,
+      "game:clay-blue": 5,
+      "game:anvil-iron": 1,
+      "game:tongs": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:boltblank",
+        "count": 21,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:viceleg-fixed",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:viceleg-hinged",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicejaw",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicescrew",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicespring",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "game:fat-rendered",
+        "count": 4,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-stock",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-helve",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-standard",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-camring",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-propstand",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-anvil",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:helvelifter",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:helveprop",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:helveface",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:helvepad",
+        "count": 1,
+        "until": "BH-C4b"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 4,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 6,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:puddled-ironball",
+        "count": 10,
+        "until": "BH-C4"
+      },
+      {
+        "code": "iiex:pig",
+        "count": 1,
+        "until": "BH-C4"
+      },
+      {
+        "code": "iiex:bush-brass",
+        "count": 2,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 2,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:stock-bloom",
+        "count": 1,
+        "until": "BH-C4"
+      },
+      {
+        "code": "iiex:stock-bloompile2",
+        "count": 2,
+        "until": "BH-C4"
+      },
+      {
+        "code": "iiex:stock-bloompile4",
+        "count": 3,
+        "until": "BH-C4"
+      }
+    ]
+  },
+  "record": {
+    "machines": {
+      "helve": {
+        "series": {
+          "balls": {
+            "member": "Pad.Balls",
+            "unit": "balls"
+          },
+          "blooms": {
+            "member": "Pad.Blooms",
+            "unit": "blooms"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Pad.Balls",
+                  "min": 1
+                },
+                "word": "ball"
+              },
+              {
+                "when": {
+                  "member": "Pad.Blooms",
+                  "min": 1
+                },
+                "word": "blooms"
+              },
+              "bare"
+            ]
+          },
+          "speed": {
+            "at": {
+              "of": "helve",
+              "cell": [
+                0,
+                1,
+                -2
+              ]
+            },
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "temp": {
+            "member": "Pad.WorkTemperature",
+            "unit": "C"
+          },
+          "torque": {
+            "at": {
+              "of": "helve",
+              "cell": [
+                0,
+                1,
+                -2
+              ]
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "run",
+      "says": "the helve is on a turning run",
+      "always": {
+        "series": "helve.speed",
+        "min": 0
+      }
+    },
+    {
+      "id": "load",
+      "says": "the working helve loads the main by the cam profile's mean, 1.53 kN m, on its standing 100 N m",
+      "window": "steady",
+      "mean": {
+        "series": "helve.torque",
+        "equals": 1620,
+        "within": 400
+      }
+    }
+  ],
+  "timeout": 6000,
+  "config": {
+    "iiex": {
+      "RollingCoolRate": 0
+    }
+  },
+  "during": [
+    {
+      "at": 1,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "helve",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "propped",
+            "returns": true
+          }
+        }
+      ]
+    }
+  ]
+}

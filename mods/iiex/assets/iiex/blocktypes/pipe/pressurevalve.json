@@ -1,0 +1,244 @@
+{
+  "code": "pipe",
+  "class": "iiex.BlockPressureValve",
+  "entityClass": "iiex.BlockEntityPressureValve",
+  "attributes": {
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 2,
+      "cap": "iiex:pipecap-cast"
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "Lockable"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "DirectedAxis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    },
+    {
+      "name": "ClipActions"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 1,
+  "creativeinventory": {
+    "general": [
+      "*-pressurevalve-sn-e"
+    ],
+    "iiex": [
+      "*-pressurevalve-sn-e"
+    ]
+  },
+  "variantgroups": [
+    {
+      "code": "tier",
+      "states": [
+        "cast"
+      ]
+    },
+    {
+      "code": "type",
+      "states": [
+        "pressurevalve"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud",
+        "sn",
+        "ew",
+        "du"
+      ]
+    },
+    {
+      "code": "turn",
+      "states": [
+        "u",
+        "d",
+        "n",
+        "s",
+        "e",
+        "w"
+      ]
+    }
+  ],
+  "skipVariants": [
+    "*-ns-u",
+    "*-ns-d",
+    "*-ns-n",
+    "*-ns-s",
+    "*-we-u",
+    "*-we-d",
+    "*-we-e",
+    "*-we-w",
+    "*-ud-u",
+    "*-ud-d",
+    "*-sn-u",
+    "*-sn-d",
+    "*-sn-n",
+    "*-sn-s",
+    "*-ew-u",
+    "*-ew-d",
+    "*-ew-e",
+    "*-ew-w",
+    "*-du-u",
+    "*-du-d"
+  ],
+  "renderpass": "OpaqueNoCull",
+  "faceCullMode": "NeverCull",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "shapebytype": {
+    "*-cast-pressurevalve-ns-e": {
+      "base": "iiex:pipe/pressurevalve"
+    },
+    "*-cast-pressurevalve-ns-w": {
+      "base": "iiex:pipe/pressurevalve",
+      "rotateZ": 180
+    },
+    "*-cast-pressurevalve-we-n": {
+      "base": "iiex:pipe/pressurevalve",
+      "rotateY": 90
+    },
+    "*-cast-pressurevalve-we-s": {
+      "base": "iiex:pipe/pressurevalve",
+      "rotateY": 90,
+      "rotateZ": 180
+    },
+    "*-cast-pressurevalve-ud-n": {
+      "base": "iiex:pipe/pressurevalve-riser-ud",
+      "rotateY": 90
+    },
+    "*-cast-pressurevalve-ud-s": {
+      "base": "iiex:pipe/pressurevalve-riser-ud",
+      "rotateY": 270
+    },
+    "*-cast-pressurevalve-ud-e": {
+      "base": "iiex:pipe/pressurevalve-riser-ud"
+    },
+    "*-cast-pressurevalve-ud-w": {
+      "base": "iiex:pipe/pressurevalve-riser-ud",
+      "rotateY": 180
+    },
+    "*-cast-pressurevalve-sn-e": {
+      "base": "iiex:pipe/pressurevalve",
+      "rotateY": 180,
+      "rotateZ": 180
+    },
+    "*-cast-pressurevalve-sn-w": {
+      "base": "iiex:pipe/pressurevalve",
+      "rotateY": 180
+    },
+    "*-cast-pressurevalve-ew-n": {
+      "base": "iiex:pipe/pressurevalve",
+      "rotateY": -90,
+      "rotateZ": 180
+    },
+    "*-cast-pressurevalve-ew-s": {
+      "base": "iiex:pipe/pressurevalve",
+      "rotateY": -90
+    },
+    "*-cast-pressurevalve-du-n": {
+      "base": "iiex:pipe/pressurevalve-riser-du",
+      "rotateY": 90
+    },
+    "*-cast-pressurevalve-du-s": {
+      "base": "iiex:pipe/pressurevalve-riser-du",
+      "rotateY": 270
+    },
+    "*-cast-pressurevalve-du-e": {
+      "base": "iiex:pipe/pressurevalve-riser-du"
+    },
+    "*-cast-pressurevalve-du-w": {
+      "base": "iiex:pipe/pressurevalve-riser-du",
+      "rotateY": 180
+    }
+  },
+  "attributesByType": {
+    "*-cast-pressurevalve-ud-*": {
+      "layout": "iiex:pipe/pressurevalve-riser-ud",
+      "clipActions": [
+        {
+          "clip": "gate",
+          "by": [
+            "iiex:blockhelp-pressurevalve-increase",
+            "iiex:blockhelp-pressurevalve-decrease"
+          ],
+          "seconds": 2.0
+        },
+        {
+          "clip": "lift",
+          "state": "venting"
+        }
+      ]
+    },
+    "*-cast-pressurevalve-du-*": {
+      "layout": "iiex:pipe/pressurevalve-riser-du",
+      "clipActions": [
+        {
+          "clip": "gate",
+          "by": [
+            "iiex:blockhelp-pressurevalve-increase",
+            "iiex:blockhelp-pressurevalve-decrease"
+          ],
+          "seconds": 2.0
+        },
+        {
+          "clip": "lift",
+          "state": "venting"
+        }
+      ]
+    },
+    "*-cast-pressurevalve-*": {
+      "layout": "iiex:pipe/pressurevalve",
+      "clipActions": [
+        {
+          "clip": "gate",
+          "by": [
+            "iiex:blockhelp-pressurevalve-increase",
+            "iiex:blockhelp-pressurevalve-decrease"
+          ],
+          "seconds": 2.0
+        },
+        {
+          "clip": "lift",
+          "state": "venting"
+        }
+      ]
+    }
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

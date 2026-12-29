@@ -1,0 +1,87 @@
+{
+	"editor": {
+		"collapsedPaths": "",
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {
+		"front1": "block/clay/refractory/tier3/front1",
+		"iron5": "block/metal/sheet-plain/iron5"
+	},
+	"elements": [
+		{
+			"name": "Brick",
+			"from": [ 0.0, 0.0, 0.0 ],
+			"to": [ 16.0, 16.0, 16.0 ],
+			"rotationOrigin": [ 0.0, 0.0, 0.0 ],
+			"faces": {
+				"north": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"east": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"south": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"west": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"up": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"down": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] }
+			}
+		},
+		{
+			"name": "BandNorthW",
+			"from": [ 0.0, 11.5, -0.5 ],
+			"to": [ 8.0, 12.75, 0.0 ],
+			"rotationOrigin": [ 0.0, 11.5, -0.5 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 7.0, 6.0, 15.0, 7.25 ] },
+				"east": { "texture": "#iron5", "uv": [ 7.0, 10.5, 7.5, 11.75 ] },
+				"south": { "texture": "#iron5", "uv": [ 4.5, 10.0, 12.5, 11.25 ] },
+				"west": { "texture": "#iron5", "uv": [ 13.0, 13.0, 13.5, 14.25 ] },
+				"up": { "texture": "#iron5", "uv": [ 0.0, 1.5, 8.0, 2.0 ] },
+				"down": { "texture": "#iron5", "uv": [ 4.0, 14.5, 12.0, 15.0 ] }
+			}
+		},
+		{
+			"name": "BandNorthE",
+			"from": [ 8.0, 11.52, -0.5 ],
+			"to": [ 16.0, 12.77, 0.0 ],
+			"rotationOrigin": [ 8.0, 11.52, -0.5 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 6.5, 0.0, 14.5, 1.25 ] },
+				"east": { "texture": "#iron5", "uv": [ 1.0, 7.5, 1.5, 8.75 ] },
+				"south": { "texture": "#iron5", "uv": [ 1.0, 2.5, 9.0, 3.75 ] },
+				"west": { "texture": "#iron5", "uv": [ 11.0, 1.0, 11.5, 2.25 ] },
+				"up": { "texture": "#iron5", "uv": [ 6.0, 10.0, 14.0, 10.5 ] },
+				"down": { "texture": "#iron5", "uv": [ 1.0, 12.5, 9.0, 13.0 ] }
+			}
+		},
+		{
+			"name": "EyeNorth",
+			"from": [ 6.8, 11.35, -1.4 ],
+			"to": [ 9.2, 12.92, 0.1 ],
+			"rotationOrigin": [ 6.8, 11.35, -1.4 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 0.5, 3.5, 2.9, 5.07 ] },
+				"east": { "texture": "#iron5", "uv": [ 14.5, 0.0, 16.0, 1.57 ] },
+				"south": { "texture": "#iron5", "uv": [ 8.0, 4.0, 10.4, 5.57 ] },
+				"west": { "texture": "#iron5", "uv": [ 7.0, 13.5, 8.5, 15.07 ] },
+				"up": { "texture": "#iron5", "uv": [ 8.0, 12.5, 10.4, 14.0 ] },
+				"down": { "texture": "#iron5", "uv": [ 8.5, 1.5, 10.9, 3.0 ] }
+			}
+		},
+		{
+			"name": "KeyNorth",
+			"from": [ 7.6, 10.5, -1.15 ],
+			"to": [ 8.4, 13.95, -0.45 ],
+			"rotationOrigin": [ 7.6, 10.5, -1.15 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 3.0, 11.5, 3.8, 14.95 ] },
+				"east": { "texture": "#iron5", "uv": [ 12.0, 9.5, 12.7, 12.95 ] },
+				"south": { "texture": "#iron5", "uv": [ 8.5, 11.5, 9.3, 14.95 ] },
+				"west": { "texture": "#iron5", "uv": [ 2.5, 4.0, 3.2, 7.45 ] },
+				"up": { "texture": "#iron5", "uv": [ 12.0, 5.5, 12.8, 6.2 ] },
+				"down": { "texture": "#iron5", "uv": [ 12.0, 8.5, 12.8, 9.2 ] }
+			}
+		}
+	],
+	"animations": []
+}

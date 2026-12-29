@@ -1,0 +1,967 @@
+{
+  "setup": "castanvil-cases",
+  "description": "The cast anvil's refusals, the vanilla anvil's tier and the horn. A second rough casting is planed on the bench into a bare anvil; a key or face is smithed from an iron ingot on the bench anvil before each case that holds one, the smith called in place of the hammer blows. A hot copper ingot on the bare anvil is refused for want of a face; the key before a plate is refused with the key still in hand. On a second bare anvil the face is seated and the key slid in; a copper ingot is refused while the key is loose, the hammer on the key drives it (iiex:castanvil-iron) and the same ingot is then taken. A hot crucible steel ingot is refused on vanilla's tin bronze anvil. On the standing steel anvil a second face is refused, the same ingot is taken and smithed into the steel face, a copper ingot aimed at the horn is face work and not horn work, a second blank on a taken horn is refused, and a knock-out with work on the anvil is refused until the work is taken, when the hammer frees the key, the empty hand takes the key and the face and the anvil is bare. Each refusal is a click the block answers true and leaves its block, members and held stack as they were. Stand-ins: the smith and the horn's picker are called on the entity. The pack takes 1 run of play-castanvil; the ingots, the plate, the rod and the tin bronze anvil are gathered, the rough casting is granted as a second pour of play-castanvil's, and the crucible steel ingot is granted until CR1.",
+  "timeout": 600,
+  "plot": [
+    36,
+    24,
+    68
+  ],
+  "ground": 2,
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          12,
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "place": {
+        "id": "anvil-bench",
+        "code": "game:anvil-iron",
+        "at": [
+          6,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:castanvil-bare",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          0,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bare",
+        "code": "iiex:castanvil-bare",
+        "at": [
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bare"
+        },
+        "block": "iiex:castanvil-bare"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bare"
+        },
+        "with": {
+          "stack": "game:ingot-copper",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bare"
+        },
+        "member": "IsHot",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bare"
+        },
+        "info": {
+          "lang": "iiex:castanvil-info-bare"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:anvilkey"
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bare"
+        },
+        "with": {
+          "stack": "iiex:anvilkey"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:anvilkey",
+        "count": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bare"
+        },
+        "info": {
+          "lang": "iiex:castanvil-info-bare"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bare"
+        },
+        "member": "KeyLoose",
+        "equals": false
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "fitting",
+        "code": "iiex:castanvil-bare",
+        "at": [
+          4,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "block": "iiex:castanvil-bare"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:anvilkey"
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "fitting"
+        },
+        "with": {
+          "stack": "iiex:anvilface-iron"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "info": {
+          "lang": "iiex:castanvil-info-seated"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "fitting"
+        },
+        "with": {
+          "stack": "iiex:anvilkey"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "member": "KeyLoose",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "fitting"
+        },
+        "with": {
+          "stack": "game:ingot-copper",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "member": "IsHot",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "member": "KeyLoose",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "info": {
+          "lang": "iiex:castanvil-info-keyloose"
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "fitting"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "key",
+        "seconds": 2,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "block": "iiex:castanvil-iron"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "member": "KeyLoose",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "fitting"
+        },
+        "with": {
+          "stack": "game:ingot-copper",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fitting"
+        },
+        "member": "IsHot",
+        "equals": true
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          8,
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bronze",
+        "code": "game:anvil-tinbronze",
+        "at": [
+          8,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bronze"
+        },
+        "with": {
+          "stack": "iiex:ingot-cruciblesteel",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bronze"
+        },
+        "member": "IsHot",
+        "equals": false
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          8,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "steel",
+        "code": "iiex:castanvil-steel",
+        "at": [
+          8,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "block": "iiex:castanvil-steel"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:anvilface-iron"
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "with": {
+          "stack": "iiex:anvilface-iron"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "block": "iiex:castanvil-steel"
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:anvilface-iron",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "with": {
+          "stack": "iiex:ingot-cruciblesteel",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "IsHot",
+        "equals": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "steel"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:anvilface-steel"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "IsHot",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "with": {
+          "stack": "game:ingot-copper",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true,
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "IsHot",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "HornSlot.Empty",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "face": "u",
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "IsHot",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "with": {
+          "stack": "game:rod-iron",
+          "temperature": 20
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "steel"
+        },
+        "method": "SeatPicked",
+        "args": [
+          "player",
+          "iiex:castanvil-horn/hoop"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "HornSlot.Empty",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "returns": true,
+        "with": {
+          "stack": "game:metalplate-iron",
+          "temperature": 20
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "HornSlot.StackSize",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "slot": 4,
+        "code": "game:metalplate-iron",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "HornSlot.Empty",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "code": "game:rod-iron",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "with": {
+          "stack": "game:ingot-copper",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "key",
+        "seconds": 2,
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "block": "iiex:castanvil-steel"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "IsHot",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "face": "u",
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "IsHot",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "key",
+        "seconds": 2,
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "block": "iiex:castanvil-bare"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "KeyLoose",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "control": "key",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "member": "KeyLoose",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "steel"
+        },
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "steel"
+        },
+        "info": {
+          "lang": "iiex:castanvil-info-bare"
+        }
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "after": {
+      "iiex/setups/play-castanvil": 1
+    },
+    "gathered": {
+      "game:ingot-copper": 3,
+      "game:ingot-iron": 3,
+      "game:metalplate-iron": 1,
+      "game:rod-iron": 1,
+      "game:anvil-tinbronze": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:castanvil-rough",
+        "count": 1,
+        "until": "CASTANVIL-2"
+      },
+      {
+        "code": "iiex:ingot-cruciblesteel",
+        "count": 1,
+        "until": "CR1"
+      }
+    ]
+  }
+}

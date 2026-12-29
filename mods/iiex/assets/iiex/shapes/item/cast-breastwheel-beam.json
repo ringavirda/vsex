@@ -1,0 +1,91 @@
+{
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron"
+ },
+ "elements": [
+  {
+   "name": "BeamGroup",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "children": [
+    {
+     "name": "Beam",
+     "from": [
+      0.5,
+      0.0,
+      7.5
+     ],
+     "to": [
+      16.0,
+      1.5,
+      8.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        3.5,
+        16.0,
+        5.0
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.0,
+        10.0,
+        4.0,
+        11.5
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        6.0,
+        15.5,
+        7.5
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        8.5,
+        10.5,
+        10.0
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        4.0,
+        16.0,
+        5.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        10.5,
+        15.5,
+        11.5
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

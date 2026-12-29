@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castlathesaddle",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 840 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-lathe-saddle", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castlathesaddle", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castlathesaddle" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 0,
+    "exposure": 1.667
+  }
+}

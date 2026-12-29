@@ -1,0 +1,31 @@
+{
+  "name": "Cupola Top",
+  "ingredientPattern": "PB",
+  "width": 2,
+  "height": 1,
+  "attributes": {
+    "diagram": "iiex:diagram-furnace-cupola",
+    "consumeDiagram": false
+  },
+  "showInCreatedBy": false,
+  "output": {
+    "type": "block",
+    "code": "iiex:furnace-cupolatop-n"
+  },
+  "ingredients": {
+    "P": {
+      "type": "item",
+      "code": "game:metalplate-*",
+      "name": "metal",
+      "allowedVariants": [
+        "iron"
+      ],
+      "quantity": 1
+    },
+    "B": {
+      "type": "item",
+      "code": "iiex:bolt",
+      "quantity": 1
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "forms": {
+    "lumps": {
+      "tile": 8,
+      "w": [3, 4, 5],
+      "d": [2, 3],
+      "h": [2, 3],
+      "count": [0, 1, 1, 2],
+      "tier": [2, 2.5, 2],
+      "lodgedW": [3, 4, 5],
+      "lodgedD": 3,
+      "lodgedH": 2,
+      "yaw": [-60, -45, -30, -15, 0, 15, 30, 45, 60, 75],
+      "lodgedYaw": [-30, -15, 0, 15, 30]
+    },
+    "bits": {
+      "prefixes": ["nugget-", "metalbit-", "cuttings-"],
+      "tile": 4,
+      "w": [2, 2, 3],
+      "d": [1, 2],
+      "h": [1, 1.5],
+      "count": [0, 1, 1, 2],
+      "lodgedW": [2, 3],
+      "lodgedD": 2,
+      "lodgedH": 1.5,
+      "yaw": [-60, -45, -30, -15, 0, 15, 30, 45, 60, 75],
+      "lodgedYaw": [-30, -15, 0, 15, 30]
+    },
+    "bars": {
+      "codes": ["iiex:pig", "iiex:metalchunk-pigiron"],
+      "length": [15.25, 5.1],
+      "maxLength": 7,
+      "section": 1.5,
+      "tile": 8,
+      "count": [0],
+      "tier": [1.5, 2, 1.5],
+      "yaw": [-60, -45, -30, -15, 0, 15, 30, 45, 60, 75],
+      "lodgedYaw": [-30, -15, 0, 15, 30]
+    },
+    "fuel": {
+      "pitch": 5,
+      "size": [3, 4],
+      "rise": [-0.5, 0, 0.5, 1, 1.5],
+      "recess": [0, 0.5, 1]
+    },
+    "granular": {
+      "tile": 8,
+      "range": 1
+    }
+  }
+}

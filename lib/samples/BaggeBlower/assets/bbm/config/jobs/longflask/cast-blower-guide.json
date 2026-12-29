@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "bbm:longflask/cast-blower-guide",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 930 }],
+  "outputs": [
+    { "type": "item", "code": "bbm:cast-blower-guide", "quantity": 3 }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-guide",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/longflask-filling-cast-blower-guide"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "open",
+    "exposure": 3.1438
+  }
+}

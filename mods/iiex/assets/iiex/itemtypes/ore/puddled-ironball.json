@@ -1,0 +1,120 @@
+{
+  "code": "puddled-ironball",
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/block/ingot",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.203125,
+          "z2": 1.0
+        }
+      }
+    },
+    {
+      "name": "ExTongCarry"
+    }
+  ],
+  "class": "iiex.ItemPuddledBall",
+  "shape": {
+    "base": "iiex:item/puddled-ironball"
+  },
+  "textures": {
+    "all": {
+      "base": "game:item/resource/ironbloom"
+    }
+  },
+  "maxstacksize": 128,
+  "materialDensity": 7800,
+  "attributes": {
+    "materialUnits": 50,
+    "forgable": true
+  },
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": -29,
+      "y": -31,
+      "z": -180
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.1,
+      "z": 0.5
+    },
+    "scale": 3
+  },
+  "fpHandTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 1,
+      "y": 90,
+      "z": 0
+    },
+    "scale": 1
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.71,
+      "y": -0.05,
+      "z": -0.29
+    },
+    "rotation": {
+      "x": -82,
+      "y": -170,
+      "z": 100
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.1,
+      "z": 0.5
+    },
+    "scale": 1
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 4.5
+  },
+  "combustibleProps": {
+    "meltingPoint": 1500,
+    "meltingDuration": 30,
+    "smeltedRatio": 1
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  }
+}

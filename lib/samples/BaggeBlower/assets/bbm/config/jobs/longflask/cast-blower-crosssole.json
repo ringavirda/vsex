@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "bbm:longflask/cast-blower-crosssole",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1936 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "bbm:cast-blower-crosssole",
+      "quantity": 4
+    }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-crosssole",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/longflask-filling-cast-blower-crosssole"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "open",
+    "exposure": 2.0645
+  }
+}

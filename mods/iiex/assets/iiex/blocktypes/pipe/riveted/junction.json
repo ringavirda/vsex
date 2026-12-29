@@ -1,0 +1,203 @@
+{
+  "code": "pipe",
+  "class": "iiex.BlockPipeSegment",
+  "entityClass": "iiex.BlockEntityPipeSegment",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 8,
+  "creativeinventory": {
+    "general": [
+      "*-junction-nsweud"
+    ],
+    "iiex": [
+      "*-junction-nsweud"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "pipe-riveted-junction-*"
+      ]
+    },
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 1,
+      "cap": "iiex:pipecap-riveted"
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "Lockable"
+    }
+  ],
+  "renderpass": "OpaqueNoCull",
+  "faceCullMode": "NeverCull",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "variantgroups": [
+    {
+      "code": "tier",
+      "states": [
+        "riveted"
+      ]
+    },
+    {
+      "code": "type",
+      "states": [
+        "junction"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "nsweud"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-junction-nsweud": {
+      "base": "iiex:pipe/riveted/junction"
+    }
+  },
+  "collisionboxes": [
+    {
+      "x1": 0.25,
+      "y1": 0.25,
+      "z1": 0.25,
+      "x2": 0.75,
+      "y2": 0.75,
+      "z2": 0.75
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.3125,
+      "z1": 0.0,
+      "x2": 0.6875,
+      "y2": 0.6875,
+      "z2": 0.25
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.3125,
+      "z1": 0.75,
+      "x2": 0.6875,
+      "y2": 0.6875,
+      "z2": 1.0
+    },
+    {
+      "x1": 0.75,
+      "y1": 0.3125,
+      "z1": 0.3125,
+      "x2": 1.0,
+      "y2": 0.6875,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.0,
+      "y1": 0.3125,
+      "z1": 0.3125,
+      "x2": 0.25,
+      "y2": 0.6875,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.75,
+      "z1": 0.3125,
+      "x2": 0.6875,
+      "y2": 1.0,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.0,
+      "z1": 0.3125,
+      "x2": 0.6875,
+      "y2": 0.25,
+      "z2": 0.6875
+    }
+  ],
+  "selectionboxes": [
+    {
+      "x1": 0.25,
+      "y1": 0.25,
+      "z1": 0.25,
+      "x2": 0.75,
+      "y2": 0.75,
+      "z2": 0.75
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.3125,
+      "z1": 0.0,
+      "x2": 0.6875,
+      "y2": 0.6875,
+      "z2": 0.25
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.3125,
+      "z1": 0.75,
+      "x2": 0.6875,
+      "y2": 0.6875,
+      "z2": 1.0
+    },
+    {
+      "x1": 0.75,
+      "y1": 0.3125,
+      "z1": 0.3125,
+      "x2": 1.0,
+      "y2": 0.6875,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.0,
+      "y1": 0.3125,
+      "z1": 0.3125,
+      "x2": 0.25,
+      "y2": 0.6875,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.75,
+      "z1": 0.3125,
+      "x2": 0.6875,
+      "y2": 1.0,
+      "z2": 0.6875
+    },
+    {
+      "x1": 0.3125,
+      "y1": 0.0,
+      "z1": 0.3125,
+      "x2": 0.6875,
+      "y2": 0.25,
+      "z2": 0.6875
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/metal/sheet/iron4"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,44 @@
+{
+  "code": "castlinegearblank-11",
+  "shape": {
+    "base": "iiex:item/castlinegearblank-11"
+  },
+  "maxstacksize": 1,
+  "storageFlags": 257,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributes": {
+    "materialUnits": 1752,
+    "itemViews": {
+      "kind": "plate"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.375,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

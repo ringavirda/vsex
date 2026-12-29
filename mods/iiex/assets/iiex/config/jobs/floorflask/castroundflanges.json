@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castroundflanges",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 440 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castflange-round", "quantity": 4 }
+  ],
+  "needs": { "tool": "iiex:pattern-castroundflanges", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castroundflanges" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.3096
+  }
+}

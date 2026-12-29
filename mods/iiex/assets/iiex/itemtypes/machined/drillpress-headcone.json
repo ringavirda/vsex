@@ -1,0 +1,40 @@
+{
+  "code": "drillpress-headcone",
+  "shape": {
+    "base": "iiex:item/drillpress-headcone"
+  },
+  "maxstacksize": 2,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnits": 633,
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.49875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

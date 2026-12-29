@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/bush-brass",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:bushblank-brass"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bush-brass"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-brass",
+      "quantity": 7
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "faceplate",
+    "clip": "feed-l6",
+    "tooling": [
+      { "from": 0, "tool": "BoringBar" },
+      { "from": 74, "tool": "PartingBlade" },
+      { "from": 113, "tool": "CutterRod" }
+    ]
+  },
+  "work": {
+    "step": "turn",
+    "material": "wroughtiron",
+    "length": 4.3,
+    "across": 5.5,
+    "wear": 1
+  }
+}

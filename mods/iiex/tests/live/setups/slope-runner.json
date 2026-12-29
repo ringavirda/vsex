@@ -1,0 +1,429 @@
+{
+  "setup": "slope-runner",
+  "description": "A slope runner from a canal start to a second canal start and a level canal: two level straights, the ten-cell slope runner set against the second straight with its drop one block above the lower start, then a straight and a bend toward a tap, with a canal plate driven into the bend's joint to the tap. Three 40 u iron pours enter at the start; each pour is put into the start by a call to its ReceiveLiquidMetal in place of a tap on a furnace, which is the file's third stand-in; the pour runs down the slope into the lower canal, which backs up against the plate; the runner's drop pours up to 20 u a second into the lower start, so the runner's cells stand empty once the pour has passed. The upper run stands on granite piers under x 0 to 11 where a player would lay stone or brick.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "up",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "R": {
+        "id": "runner",
+        "code": "iiex:molten-canal-slope-fire-w"
+      },
+      "r": {
+        "cells": "runner"
+      },
+      "F": {
+        "id": "lowerstart",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "~": {
+        "run": "down",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*"
+        ]
+      },
+      "T": {
+        "id": "tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "2": [
+        "S=ERrrrrrrrrr"
+      ],
+      "1": [
+        "ggggggggggggF~~",
+        "..............T"
+      ],
+      "0": [
+        "ggggggggggggggg",
+        "ggggggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "stand": {
+        "at": [
+          14,
+          1,
+          -1
+        ]
+      }
+    },
+    {
+      "fit": {
+        "at": [
+          14,
+          1,
+          0
+        ],
+        "hit": [
+          8,
+          8,
+          16
+        ],
+        "stack": "iiex:canalplate"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          14,
+          1,
+          0
+        ],
+        "member": "HasPlate",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 60,
+  "steady": [
+    50,
+    59
+  ],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    }
+  ],
+  "record": {
+    "runs": {
+      "up": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "start": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "equals": 0
+                },
+                "word": "empty"
+              },
+              "holding"
+            ]
+          },
+          "above": {
+            "sum": [
+              {
+                "at": [
+                  0,
+                  2,
+                  0
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  1,
+                  2,
+                  0
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  0
+                ],
+                "member": "CellAmount"
+              }
+            ],
+            "unit": "u"
+          },
+          "slopes": {
+            "sum": [
+              {
+                "at": [
+                  3,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  7,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  8,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  10,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  12,
+                  2,
+                  0
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              }
+            ],
+            "unit": "u"
+          },
+          "below": {
+            "sum": [
+              {
+                "at": [
+                  12,
+                  1,
+                  0
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  13,
+                  1,
+                  0
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  14,
+                  1,
+                  0
+                ],
+                "member": "CellAmount"
+              }
+            ],
+            "unit": "u"
+          },
+          "tap": {
+            "sum": [
+              {
+                "at": [
+                  14,
+                  1,
+                  1
+                ],
+                "member": "CellAmount"
+              }
+            ],
+            "unit": "u"
+          },
+          "held": {
+            "sum": [
+              {
+                "at": [
+                  12,
+                  1,
+                  0
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  13,
+                  1,
+                  0
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  14,
+                  1,
+                  0
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  14,
+                  1,
+                  1
+                ],
+                "member": "CellAmount"
+              }
+            ],
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "the two level cells before the runner hold the 10 u skin each and the runner draws the rest of the charge down the fall",
+      "window": "steady",
+      "always": {
+        "series": "start.above",
+        "equals": 20
+      }
+    },
+    {
+      "id": "c",
+      "says": "the runner's cells stand empty: the stream conveyed down whatever the lower canal holds",
+      "window": "steady",
+      "always": {
+        "series": "start.slopes",
+        "max": 0
+      }
+    },
+    {
+      "id": "b",
+      "says": "the pour reaches the lower start and the level canal below it: 100 of the 120 u stand there, the runner's cells standing empty",
+      "window": "steady",
+      "always": {
+        "series": "start.below",
+        "min": 100
+      }
+    },
+    {
+      "id": "d",
+      "says": "the plated joint holds the tap back: it takes none of the pour",
+      "window": "steady",
+      "always": {
+        "series": "start.tap",
+        "max": 0
+      }
+    }
+  ]
+}

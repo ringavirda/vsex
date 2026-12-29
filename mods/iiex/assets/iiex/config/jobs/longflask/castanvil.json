@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castanvil",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1849 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castanvil-rough", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castanvil", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castanvil" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.4319,
+    "right": { "exposure": 1.4318 }
+  }
+}

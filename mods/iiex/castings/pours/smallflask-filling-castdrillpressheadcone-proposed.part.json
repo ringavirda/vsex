@@ -1,0 +1,86 @@
+{
+  "shape": "smallflask-filling-castdrillpressheadcone-proposed.json",
+  "pour": {
+    "station": "small",
+    "mould": "open",
+    "cast": "castdrillpressheadcone",
+    "pattern": "pattern-castdrillpressheadcone",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          8.881784197001252e-16,
+          0,
+          0,
+          1,
+          15.01,
+          0,
+          -1,
+          0,
+          39.25,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            7,
+            13,
+            11,
+            9,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            7.5,
+            13.5,
+            10.087539766255642,
+            8.5,
+            14,
+            11
+          ]
+        ],
+        "into": 1
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 637,
+      "share": 0
+    },
+    "cavity": [
+      [
+        4,
+        6.02,
+        2.2500000000000018,
+        12.000000000000002,
+        14,
+        10.25
+      ]
+    ],
+    "exposure": 2.0227,
+    "job": {
+      "stock": true
+    },
+    "fit": 1,
+    "class": "round",
+    "margin": 0.25
+  }
+}

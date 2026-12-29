@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castpulley1",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 854 }],
+  "outputs": [{ "type": "item", "code": "iiex:castpulley-1", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castpulley1", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castpulley1" },
+  "work": {
+    "metals": ["iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.4013,
+    "right": { "exposure": 2.4013 }
+  }
+}

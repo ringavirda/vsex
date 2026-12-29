@@ -1,0 +1,8 @@
+{
+  // A sub-machine: it sits in the engine's drive cell, and the two are paired
+  // by the folder their files share.
+  code: "fluidpump",
+  variantgroups: [{ code: "side", loadFromProperties: "abstract/horizontalorientation" }],
+  maxstacksize: 1,
+  blockmaterial: "Metal",
+}

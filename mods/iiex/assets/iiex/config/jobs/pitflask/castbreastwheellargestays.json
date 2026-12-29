@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castbreastwheellargestays",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 112 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-breastwheellarge-stays",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheellargestays",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/pitflask-filling-castbreastwheellargestays"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 1383,
+    "exposure": 6.8863
+  }
+}

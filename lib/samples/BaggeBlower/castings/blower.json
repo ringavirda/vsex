@@ -1,0 +1,610 @@
+{
+  "machine": "blower",
+  "source": {
+    "shape": "blower.json",
+    "sha": "1e5bc5581"
+  },
+  "allowance": 0.125,
+  "castings": [
+    {
+      "item": "cast-blower-framehalf",
+      "station": "long",
+      "perPour": 2,
+      "source": {
+        "groups": [
+          "S7Frames/Frame0/Half0N/Out0_0",
+          "S7Frames/Frame0/Half0N/Out0_1",
+          "S7Frames/Frame0/Half0N/Out0_2",
+          "S7Frames/Frame0/Half0N/Out1_0",
+          "S7Frames/Frame0/Half0N/Upper0_0",
+          "S7Frames/Frame0/Half0N/Upper1_0",
+          "S7Frames/Frame0/Half0N/Upper2_0",
+          "S7Frames/Frame0/Half0N/Upper3_0",
+          "S7Frames/Frame0/Half0N/Upper4_0",
+          "S7Frames/Frame0/Half0N/Upper5_0",
+          "S7Frames/Frame0/Half0N/Upper6_0",
+          "S7Frames/Frame0/Half0N/Upper7_0",
+          "S7Frames/Frame0/Half0N/Upper8_0",
+          "S7Frames/Frame0/Half0N/Lower0_0",
+          "S7Frames/Frame0/Half0N/Lower1_0",
+          "S7Frames/Frame0/Half0N/Lower2_0",
+          "S7Frames/Frame0/Half0N/Lower3_0",
+          "S7Frames/Frame0/Half0N/Lower4_0",
+          "S7Frames/Frame0/Half0N/LegOut0_0",
+          "S7Frames/Frame0/Half0N/LegOut0_1",
+          "S7Frames/Frame0/Half0N/LegOut0_2",
+          "S7Frames/Frame0/Half0N/LegIn0_0",
+          "S7Frames/Frame0/Half0N/LegIn0_1",
+          "S7Frames/Frame0/Half0N/LegIn0_2",
+          "S7Frames/Frame0/Half0N/Round0_1_0",
+          "S7Frames/Frame0/Half0N/Round1_0_0",
+          "S7Frames/Frame0/Half0N/Round1_1_0",
+          "S7Frames/Frame0/Half0N/Round1_2_0",
+          "S7Frames/Frame0/Half0N/Round2_1_0",
+          "S7Frames/Frame0/Half0N/BarWeb",
+          "S7Frames/Frame0/Half0N/TieWeb",
+          "S7Frames/Frame0/Half0N/Pad",
+          "S7Frames/Frame0/Half0N/FlangeTop",
+          "S7Frames/Frame0/Half0N/FlangeTie"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 14
+        },
+        "y": {
+          "axis": "x",
+          "offset": -11.5
+        },
+        "z": {
+          "axis": "y",
+          "offset": -34
+        }
+      }
+    },
+    {
+      "item": "cast-blower-soleplate",
+      "station": "long",
+      "perPour": 2,
+      "across": 2,
+      "open": true,
+      "source": {
+        "groups": [
+          "S3Soles/SoleN_0",
+          "S3Soles/SoleN_1",
+          "S3Soles/SoleN_2",
+          "S3Soles/SoleN_3",
+          "S3Soles/SoleN_4"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 18.01
+        },
+        "y": {
+          "axis": "y",
+          "offset": -12.75
+        },
+        "z": {
+          "axis": "-x",
+          "offset": 12.5
+        }
+      }
+    },
+    {
+      "item": "cast-blower-crosssole",
+      "station": "long",
+      "perPour": 4,
+      "across": 2,
+      "open": true,
+      "source": {
+        "groups": [
+          "S3Soles/Cross0_0",
+          "S3Soles/Cross0_1"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 9
+        },
+        "y": {
+          "axis": "y",
+          "offset": -12.75
+        },
+        "z": {
+          "axis": "z",
+          "offset": -18.99
+        }
+      }
+    },
+    {
+      "item": "cast-blower-guide",
+      "station": "long",
+      "perPour": 3,
+      "open": true,
+      "source": {
+        "groups": [
+          "S9Guides/Guide0N/Web0",
+          "S9Guides/Guide0N/Web1",
+          "S9Guides/Guide0N/Seat0",
+          "S9Guides/Guide0N/Seat1",
+          "S9Guides/Guide0N/Seat2",
+          "S9Guides/Guide0N/Lug00",
+          "S9Guides/Guide0N/Lug10",
+          "S9Guides/Guide0N/Slide0_0",
+          "S9Guides/Guide0N/Slide1_0",
+          "S9Guides/Guide0N/Rib0_0",
+          "S9Guides/Guide0N/Rib1_0",
+          "S9Guides/Guide0N/Head0",
+          "S9Guides/Guide0N/RoundW0_0",
+          "S9Guides/Guide0N/RoundW1_0",
+          "S9Guides/Guide0N/RoundW2_0",
+          "S9Guides/Guide0N/RoundE0_0",
+          "S9Guides/Guide0N/RoundE1_0",
+          "S9Guides/Guide0N/RoundE2_0"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 5
+        },
+        "y": {
+          "axis": "-z",
+          "offset": -0.51
+        },
+        "z": {
+          "axis": "y",
+          "offset": -38.5
+        }
+      }
+    },
+    {
+      "item": "cast-blower-rod",
+      "station": "long",
+      "perPour": 3,
+      "across": 2,
+      "open": true,
+      "source": {
+        "groups": [
+          "S10Rods/RodSlide0/Rod0/Eye0",
+          "S10Rods/RodSlide0/Rod0/Eye1",
+          "S10Rods/RodSlide0/Rod0/Eye2",
+          "S10Rods/RodSlide0/Rod0/Eye3",
+          "S10Rods/RodSlide0/Rod0/Eye4",
+          "S10Rods/RodSlide0/Rod0/Eye5",
+          "S10Rods/RodSlide0/Rod0/Eye6",
+          "S10Rods/RodSlide0/Rod0/Eye7",
+          "S10Rods/RodSlide0/Rod0/Shank0",
+          "S10Rods/RodSlide0/Rod0/Shank1",
+          "S10Rods/RodSlide0/Rod0/Foot",
+          "S10Rods/RodSlide0/Rod0/Cap"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 2.61
+        },
+        "y": {
+          "axis": "x",
+          "offset": -17.9
+        },
+        "z": {
+          "axis": "y",
+          "offset": -37.25
+        }
+      },
+      "pile": true
+    },
+    {
+      "item": "cast-blower-crosshead",
+      "station": "floor",
+      "perPour": 3,
+      "open": true,
+      "source": {
+        "groups": [
+          "S10Cross/Crosshead0/Cheek0",
+          "S10Cross/Crosshead0/Cheek1",
+          "S10Cross/Crosshead0/Beam0",
+          "S10Cross/Crosshead0/Beam1",
+          "S10Cross/Crosshead0/Shoe0",
+          "S10Cross/Crosshead0/Shoe1",
+          "S10Cross/Crosshead0/Web",
+          "S10Cross/Crosshead0/Boss0",
+          "S10Cross/Crosshead0/Boss1",
+          "S10Cross/Crosshead0/Boss2",
+          "S10Cross/Crosshead0/Boss3"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 5.91
+        },
+        "y": {
+          "axis": "-y",
+          "offset": 58.5
+        },
+        "z": {
+          "axis": "x",
+          "offset": -3
+        }
+      }
+    },
+    {
+      "item": "cast-blower-throw",
+      "station": "long",
+      "perPour": 3,
+      "groups": [
+        {
+          "groups": [
+            {
+              "element": "S6Crank/Throw0/Neck0WCore"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WShaft2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer1"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer3"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer4"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A0"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A1"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A2"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A3"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A4"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A5"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A6"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0A7"
+            },
+            {
+              "element": "S6Crank/Throw0/Arm0W/Arm0W"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0B0"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0B4"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0B5"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0B6"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0B7"
+            },
+            {
+              "element": "S6Crank/Throw0/Pin0W"
+            },
+            {
+              "element": "S6Crank/Throw0/Pin0E"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0C0"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0C1"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0C2"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0C3"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0C4"
+            },
+            {
+              "element": "S6Crank/Throw0/Arm0E/Arm0E"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D0"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D1"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D2"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D3"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D4"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D5"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D6"
+            },
+            {
+              "element": "S6Crank/Throw0/Elbow0D7"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0ECore"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EShaft2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer1"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer3"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer4"
+            }
+          ]
+        },
+        {
+          "groups": [
+            {
+              "element": "S6Crank/Throw0/Neck0WCore"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WShaft2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer1"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer3"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer4"
+            }
+          ],
+          "at": {
+            "offset": [
+              -4.05,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "groups": [
+            {
+              "element": "S6Crank/Throw0/Neck0WCore"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WShaft2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer1"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer3"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0WChamfer4"
+            }
+          ],
+          "at": {
+            "offset": [
+              6.95,
+              7,
+              0
+            ]
+          }
+        },
+        {
+          "groups": [
+            {
+              "element": "S6Crank/Throw0/Neck0ECore"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EShaft2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer1"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer3"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer4"
+            }
+          ],
+          "at": {
+            "offset": [
+              2,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "groups": [
+            {
+              "element": "S6Crank/Throw0/Neck0ECore"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EShaft2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer1"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer2"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer3"
+            },
+            {
+              "element": "S6Crank/Throw0/Neck0EChamfer4"
+            }
+          ],
+          "at": {
+            "offset": [
+              -19.95,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "lie": {
+        "x": {
+          "axis": "y",
+          "offset": -2
+        },
+        "y": {
+          "axis": "z",
+          "offset": -19.49005
+        },
+        "z": {
+          "axis": "x",
+          "offset": -9.45
+        }
+      }
+    },
+    {
+      "item": "cast-blower-deck",
+      "station": "floor",
+      "perPour": 1,
+      "open": true,
+      "source": {
+        "groups": [
+          "S11Deck/Deck0/EdgeN0",
+          "S11Deck/Deck0/EdgeN1",
+          "S11Deck/Deck0/EdgeS0",
+          "S11Deck/Deck0/EdgeS1",
+          "S11Deck/Deck0/EdgeW0",
+          "S11Deck/Deck0/EdgeW1",
+          "S11Deck/Deck0/EdgeE0",
+          "S11Deck/Deck0/EdgeE1",
+          "S11Deck/Deck0/Round00",
+          "S11Deck/Deck0/Round01",
+          "S11Deck/Deck0/Round02",
+          "S11Deck/Deck0/Round10",
+          "S11Deck/Deck0/Round11",
+          "S11Deck/Deck0/Round12",
+          "S11Deck/Deck0/Round20",
+          "S11Deck/Deck0/Round21",
+          "S11Deck/Deck0/Round22",
+          "S11Deck/Deck0/Round30",
+          "S11Deck/Deck0/Round31",
+          "S11Deck/Deck0/Round32"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 2.5
+        },
+        "y": {
+          "axis": "y",
+          "offset": -33.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": -11.49
+        }
+      }
+    },
+    {
+      "item": "cast-blower-cover",
+      "station": "floor",
+      "perPour": 1,
+      "open": true,
+      "source": {
+        "groups": [
+          "S14Covers/Cover0/Rim",
+          "S14Covers/Cover0/Hub",
+          "S14Covers/Cover0/Arms"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 2.5
+        },
+        "y": {
+          "axis": "y",
+          "offset": -52.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": -11.49
+        }
+      }
+    },
+    {
+      "item": "cast-blower-toprail",
+      "station": "floor",
+      "perPour": 3,
+      "open": true,
+      "source": {
+        "groups": [
+          "S9Rails/Rail0N/Web0",
+          "S9Rails/Rail0N/Web1",
+          "S9Rails/Rail0N/Top0",
+          "S9Rails/Rail0N/Top1",
+          "S9Rails/Rail0N/Belly0_0",
+          "S9Rails/Rail0N/Belly1_0",
+          "S9Rails/Rail0N/Belly2_0",
+          "S9Rails/Rail0N/Lug00",
+          "S9Rails/Rail0N/Lug10"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 4.5
+        },
+        "y": {
+          "axis": "y",
+          "offset": -32.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": 4.16
+        }
+      }
+    }
+  ]
+}

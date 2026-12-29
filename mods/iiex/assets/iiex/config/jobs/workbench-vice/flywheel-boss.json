@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/flywheel-boss",
+  "name": "Flywheel Boss (at the Vice)",
+  "aliases": ["iiex:flywheel boss (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-flywheel-boss" }],
+  "outputs": [{ "type": "item", "code": "iiex:flywheel-boss" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 22.5, 23.5], "rotation": [90, 0, 0] } },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 5,
+        "cuts": true,
+        "help": "iiex:craftstep-flywheelboss-1"
+      },
+      { "tool": "iiex:file-*", "hits": 2, "cuts": true, "help": "iiex:craftstep-flywheelboss-2" },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-flywheelboss-3" }
+    ]
+  }
+}

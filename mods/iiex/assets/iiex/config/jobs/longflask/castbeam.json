@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castbeam",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1131 }],
+  "outputs": [{ "type": "item", "code": "iiex:castbeam", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castbeam", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castbeam" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 235,
+    "exposure": 2.2119
+  }
+}

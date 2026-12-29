@@ -1,0 +1,46 @@
+{
+  "code": "headingrod",
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/block/ingot",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.015625,
+          "z2": 1.0
+        }
+      }
+    }
+  ],
+  "shape": {
+    "base": "iiex:forming/pile",
+    "selectiveElements": [
+      "HeadingRod/*"
+    ]
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "maxstacksize": 128,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 3.125
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "class": "iiex.ItemBenchStock"
+}

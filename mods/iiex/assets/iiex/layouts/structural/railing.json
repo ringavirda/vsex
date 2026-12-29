@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id": "newelnw", "kind": "part"},
+    {"id": "newelne", "kind": "part"},
+    {"id": "newelse", "kind": "part"},
+    {"id": "newelsw", "kind": "part"},
+    {"id": "railn", "kind": "part"},
+    {"id": "raile", "kind": "part"},
+    {"id": "rails", "kind": "part"},
+    {"id": "railw", "kind": "part"}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [],
+      "controls": [
+        {"id": "newelnw", "box": {"box": [0.5, 0, 0.5, 4.5, 21.5, 4.5]}},
+        {"id": "newelne", "box": {"box": [11.5, 0, 0.5, 15.5, 21.5, 4.5]}},
+        {"id": "newelse", "box": {"box": [11.5, 0, 11.5, 15.5, 21.5, 15.5]}},
+        {"id": "newelsw", "box": {"box": [0.5, 0, 11.5, 4.5, 21.5, 15.5]}},
+        {"id": "railn", "box": {"box": [0, 0, 1, 16, 24, 4]}},
+        {"id": "raile", "box": {"box": [12, 0, 0, 15, 24, 16]}},
+        {"id": "rails", "box": {"box": [0, 0, 12, 16, 24, 15]}},
+        {"id": "railw", "box": {"box": [1, 0, 0, 4, 24, 16]}}
+      ]
+    }
+  ]
+}

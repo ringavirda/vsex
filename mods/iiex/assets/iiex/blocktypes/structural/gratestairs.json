@@ -1,0 +1,162 @@
+{
+  "code": "castiron-gratestairs",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "layout": "iiex:structural/gratestairs",
+    "handbook": {
+      "groupBy": [
+        "castiron-gratestairs-north"
+      ]
+    },
+    "materialUnits": 1020,
+    "chiselShapeFromCollisionBox": true,
+    "canChisel": true,
+    "drawReach": {
+      "up": 1.375,
+      "down": 0.19,
+      "sides": 0.06
+    },
+    "itemViewsByType": {
+      "*-north": {
+        "guiRotation": [
+          -30,
+          140,
+          0
+        ]
+      },
+      "*-west": {
+        "guiRotation": [
+          -30,
+          50,
+          0
+        ]
+      },
+      "*-south": {
+        "guiRotation": [
+          -30,
+          40,
+          0
+        ]
+      },
+      "*-east": {
+        "guiRotation": [
+          -30,
+          -50,
+          0
+        ]
+      }
+    }
+  },
+  "class": "iiex.BlockCastIronStairs",
+  "entityClass": "iiex.BlockEntityCastIronStair",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/grating*",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 2,
+  "storageFlags": 257,
+  "behaviors": [
+    {
+      "name": "WrenchOrientable",
+      "properties": {
+        "baseCode": "castiron-gratestairs-*"
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "loadFromProperties": "game:abstract/horizontalorientation"
+    }
+  ],
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "emitSideAo": {
+    "all": false
+  },
+  "collisionSelectionBoxes": [
+    {
+      "x1": 0,
+      "y1": 0.375,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.5,
+      "z2": 0.5,
+      "rotateYByType": {
+        "*-north-*": 180,
+        "*-east-*": 90,
+        "*-south-*": 0,
+        "*-west-*": 270,
+        "*-north": 180,
+        "*-east": 90,
+        "*-south": 0,
+        "*-west": 270
+      }
+    },
+    {
+      "x1": 0,
+      "y1": 0.875,
+      "z1": 0.5,
+      "x2": 1,
+      "y2": 1,
+      "z2": 1,
+      "rotateYByType": {
+        "*-north-*": 180,
+        "*-east-*": 90,
+        "*-south-*": 0,
+        "*-west-*": 270,
+        "*-north": 180,
+        "*-east": 90,
+        "*-south": 0,
+        "*-west": 270
+      }
+    }
+  ],
+  "shapebytype": {
+    "*-north": {
+      "base": "iiex:castiron/gratestairs",
+      "rotateY": 0
+    },
+    "*-west": {
+      "base": "iiex:castiron/gratestairs",
+      "rotateY": 90
+    },
+    "*-south": {
+      "base": "iiex:castiron/gratestairs",
+      "rotateY": 180
+    },
+    "*-east": {
+      "base": "iiex:castiron/gratestairs",
+      "rotateY": 270
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-north"
+    ],
+    "iiex": [
+      "*-north"
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/linegearblank-11-drilled",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castlinegearblank-11"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:linegearblank-11-drilled"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 9
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "blank",
+    "clip": "feed-line11"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 168.75,
+    "wear": 1
+  }
+}

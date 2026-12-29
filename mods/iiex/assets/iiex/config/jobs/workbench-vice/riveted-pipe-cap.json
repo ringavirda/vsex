@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/riveted-pipe-cap",
+  "name": "Riveted Pipe Cap (at the Vice)",
+  "aliases": ["iiex:riveted pipe cap (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [
+    { "type": "item", "code": "game:metalplate-*", "name": "metal", "allowedVariants": ["iron"] }
+  ],
+  "outputs": [{ "type": "item", "code": "iiex:pipecap-riveted" }],
+  "byproducts": [{ "type": "item", "code": "game:metalbit-iron", "quantity": 1 }],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 21, 23.5], "rotation": [90, 0, 0] } },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-pipecapriveted-1"
+      },
+      {
+        "tool": "iiex:handdrill-*",
+        "hits": 8,
+        "cuts": true,
+        "help": "iiex:craftstep-pipecapriveted-2"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-pipecapriveted-3"
+      }
+    ]
+  }
+}

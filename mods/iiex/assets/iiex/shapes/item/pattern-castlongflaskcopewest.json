@@ -1,0 +1,632 @@
+{
+ "textures": {
+  "wood": "iiex:block/wood/patternpine"
+ },
+ "elements": [
+  {
+   "name": "Side",
+   "from": [
+    0.0,
+    1.0,
+    -7.0
+   ],
+   "to": [
+    1.0,
+    9.0,
+    9.0
+   ],
+   "rotationOrigin": [
+    0.0,
+    1.0,
+    -7.0
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lug",
+   "from": [
+    -6.0,
+    0.0,
+    6.0
+   ],
+   "to": [
+    -5.0,
+    2.0,
+    8.0
+   ],
+   "rotationOrigin": [
+    -6.0,
+    0.0,
+    6.0
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Side2",
+   "from": [
+    0.0,
+    1.0,
+    9.0
+   ],
+   "to": [
+    1.0,
+    9.0,
+    23.0
+   ],
+   "rotationOrigin": [
+    0.0,
+    1.0,
+    9.0
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Staple_Side",
+   "from": [
+    0.0,
+    1.0,
+    25.0
+   ],
+   "to": [
+    1.0,
+    9.0,
+    39.0
+   ],
+   "rotationOrigin": [
+    0.0,
+    1.0,
+    25.0
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Staple_StapleLegN",
+   "from": [
+    -7.0,
+    0.0,
+    25.0
+   ],
+   "to": [
+    -6.0,
+    0.5,
+    25.5
+   ],
+   "rotationOrigin": [
+    -7.0,
+    0.0,
+    25.0
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Staple_StapleLegS",
+   "from": [
+    -7.0,
+    0.0,
+    26.5
+   ],
+   "to": [
+    -6.0,
+    0.5,
+    27.0
+   ],
+   "rotationOrigin": [
+    -7.0,
+    0.0,
+    26.5
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Staple_StapleBow",
+   "from": [
+    -7.0,
+    0.0,
+    25.5
+   ],
+   "to": [
+    -6.5,
+    0.5,
+    26.5
+   ],
+   "rotationOrigin": [
+    -7.0,
+    0.0,
+    25.5
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Staple_Side2",
+   "from": [
+    0.0,
+    1.0,
+    39.0
+   ],
+   "to": [
+    1.0,
+    9.0,
+    55.0
+   ],
+   "rotationOrigin": [
+    0.0,
+    1.0,
+    39.0
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Staple_Lug",
+   "from": [
+    -6.0,
+    0.0,
+    40.0
+   ],
+   "to": [
+    -5.0,
+    2.0,
+    42.0
+   ],
+   "rotationOrigin": [
+    -6.0,
+    0.0,
+    40.0
+   ],
+   "rotationZ": 90.0,
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "enabled": false
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    }
+   }
+  }
+ ]
+}

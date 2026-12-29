@@ -1,0 +1,79 @@
+<p>
+  The shared framework of Fallenstar's Expanded mods. It adds nothing to the game by itself: install it when a mod you
+  play asks for it. Other modders can build on it too. It carries block networks, large machines that span many blocks,
+  building in stages, live config and tests that run with no game open.
+</p>
+
+<h2>Versions</h2>
+<ul>
+  <li><strong>0.9.0</strong> is needed by <a href="https://mods.vintagestory.at/iiex">Iron Industry Expanded</a> and runs <a href="https://mods.vintagestory.at/ppex">Pipes and Power Expanded</a> 0.7.1 and <a href="https://mods.vintagestory.at/smex">Steelmaking Expanded</a> 0.10.1. Update those two to these versions first. With older ones, keep the exlib you have.</li>
+  <li><strong>0.8.3</strong> is only for a world that stays on Pipes and Power Expanded 0.7.0 or Steelmaking Expanded 0.10.0.</li>
+  <li><strong>0.7.2</strong> is only for a world that stays on Pipes and Power Expanded 0.6.8 and Steelmaking Expanded 0.9.8. 0.9.0 names the outdated versions in the log and in chat, with the exlib to keep.</li>
+  <li>A mod that needs this framework says so on its own page, with the version. Install that version.</li>
+</ul>
+
+<h2>For modders</h2>
+<p>
+  <strong>Start from an example.</strong> The <a href="https://github.com/ringavirda/vsex/tree/main/lib/samples/BaggeBlower">Bagge Blower</a> is a whole mod built on this
+  framework, with its source, assets and tests: a large machine raised in stages, turned by a shaft and blowing into a
+  pipe main, with its own castings, patterns, machining jobs and handbook page. Its
+  <a href="https://github.com/ringavirda/vsex/tree/main/lib/samples/BaggeBlower#readme">readme</a> says which file shows what.
+</p>
+<ul>
+  <li><strong>Smaller examples</strong> - <a href="https://github.com/ringavirda/vsex/tree/main/lib/samples">six more sample mods</a>, one system each: a machine with a power port on a pipe network, a building raised in stages, a pipe tier, a multiblock chimney, a casting added in JSON and machine jobs from job files.</li>
+  <li><strong>The wiki</strong> - <a href="https://exwiki.felled-stars.org/modders/">exwiki.felled-stars.org</a>: installing, a first block, a first machine, a page for every system, and the supported API.</li>
+  <li><strong>NuGet packages</strong> - <code>ExpandedLib</code> (the framework), <code>ExpandedLib.Industry</code> (pipes, molten metal and mechanical power), <code>ExpandedLib.Testing</code> (the test harness) and <code>ExpandedLib.Templates</code> (<code>dotnet new</code> templates for blocks, items, recipes, structures, network nodes, config, commands, migrations and a test project).</li>
+  <li><strong>Not stable yet</strong> - until 1.0.0 a minor release can change or remove a public signature. The <a href="https://github.com/ringavirda/vsex/blob/main/lib/CHANGELOG.md">changelog</a> marks what breaks.</li>
+</ul>
+
+<h2>Compatibility</h2>
+<ul>
+  <li><strong>Game version:</strong> built for Vintage Story 1.22.</li>
+  <li><strong>Multiplayer:</strong> works in singleplayer and on dedicated servers.</li>
+  <li><strong>Requires:</strong> nothing. This is itself a dependency for other mods.</li>
+  <li><strong>Languages:</strong> English, Russian, Ukrainian.</li>
+  <li><strong>Save safety:</strong> safe to add to an existing world. Only remove it once no installed mod depends on it.</li>
+</ul>
+
+<h2>What it provides</h2>
+<ul>
+  <li><strong>Block networks</strong> - blocks that join into runs, merge and split, and turn themselves to fit their neighbours. Pipes, molten metal and mechanical power ride on them.</li>
+  <li><strong>Large structures</strong> - multiblocks and machines of many cells: the outline of what is still missing (sneak + sprint + right click), collision in every cell, and a preview of a large machine before it is placed.</li>
+  <li><strong>Building in stages</strong> - a machine is set down and raised on the spot, and gives its materials back when it is broken.</li>
+  <li><strong>Machines</strong> - a base for machines that work over time, that catch up after a sleep and stand still in unloaded chunks, with moving parts the server can follow.</li>
+  <li><strong>Jobs and castings as data</strong> - another mod adds its own work to a machine, or its own casting to a mould, from JSON files.</li>
+  <li><strong>Definitions</strong> - blocks, items and recipes written in C#, so a wrong name fails a test and not a world.</li>
+  <li><strong>Looks</strong> - hot metal that glows by its temperature, and items that sit right in the hand, the slot and on the ground without hand-made transforms.</li>
+  <li><strong>Live config</strong> - values that players change in game with <code>/exmod config</code>, and cheaper or normal recipe costs with <code>/exmod recipes</code>.</li>
+  <li><strong>Care for saves</strong> - renamed blocks are rewritten as chunks load, and a machine that lost its data is given it back.</li>
+  <li><strong>Checks and tests</strong> - missing names, dangling codes and broken recipes are found at load, and blocks are tested against the real game code with no game running.</li>
+</ul>
+
+<h2>Commands</h2>
+<ul>
+  <li><code>/exmod config &lt;mod&gt;</code> - see or change a mod's config values (admin).</li>
+  <li><code>/exmod recipes &lt;mod&gt;</code> - switch a mod's recipe costs (admin).</li>
+  <li><code>/exmod verify</code> - check the content of the mods built on the framework (admin).</li>
+  <li><code>/exmod heal</code> - give lost data back to machines in loaded chunks (admin).</li>
+  <li><code>.exmod network hi</code> / <code>unhi</code> - colour every network, to find where one is broken.</li>
+  <li><code>.exmod measure metric</code> / <code>imperial</code> - choose the units you read.</li>
+  <li><code>.exmod sound 0</code> to <code>3</code> - the volume of machine sounds in all the Expanded mods.</li>
+</ul>
+
+<h2>FAQ</h2>
+<ul>
+  <li><strong>Which version do I install?</strong> The one the mod you play names. Iron Industry Expanded needs 0.9.0. Pipes and Power Expanded 0.7.1 and Steelmaking Expanded 0.10.1 take 0.8.4 or later, 0.9.0 included.</li>
+  <li><strong>Do I need to configure anything?</strong> No. It works as it is.</li>
+  <li><strong>Can I remove it?</strong> Only once nothing else needs it. Removing it while a mod that depends on it is installed breaks that mod.</li>
+  <li><strong>I see unknown blocks after updating a dependent mod.</strong> Migrations run on load; if any slipped through, replace them in creative.</li>
+</ul>
+
+<h2>Links and credits</h2>
+<ul>
+  <li><strong>Source and releases:</strong> <a href="https://github.com/ringavirda/vsex">github.com/ringavirda/vsex</a></li>
+  <li><strong>Packages:</strong> <a href="https://www.nuget.org/packages/ExpandedLib">nuget.org/packages/ExpandedLib</a></li>
+  <li><strong>Example mod:</strong> <a href="https://github.com/ringavirda/vsex/tree/main/lib/samples/BaggeBlower">Bagge Blower</a></li>
+  <li><strong>Wiki:</strong> <a href="https://exwiki.felled-stars.org">exwiki.felled-stars.org</a></li>
+  <li><strong>Contact:</strong> discord fallenstar1975</li>
+  <li><strong>Logo art:</strong> <a href="https://x.com/ariburin_sfw">ariburin</a></li>
+</ul>

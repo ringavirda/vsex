@@ -1,0 +1,60 @@
+{
+  "setup": "strokecounter-bench",
+  "description": "The stroke counter at the workbench: the cast case, the brass plate and the wheel train laid in a row under the counter's diagram, and the bare-handed step held until the counter is made. The brass plate comes from the pack; the case, the movement and the diagram are granted, standing for the pattern casting, the anvil work and the drawn diagram.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:strokecounter",
+        "recipe": "iiex:stroke counter (from diagram)"
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:metalplate-brass": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:castcountercase",
+        "count": 1,
+        "until": "CL2"
+      },
+      {
+        "code": "iiex:countermovement",
+        "count": 1,
+        "until": "CL2"
+      },
+      {
+        "code": "iiex:diagram-strokecounter",
+        "count": 1,
+        "until": "CL2"
+      }
+    ]
+  }
+}

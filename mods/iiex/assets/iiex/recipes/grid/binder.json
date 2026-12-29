@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Binder",
+    "ingredientPattern": "HR",
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "block",
+      "code": "iiex:binder-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 2
+      }
+    }
+  }
+]

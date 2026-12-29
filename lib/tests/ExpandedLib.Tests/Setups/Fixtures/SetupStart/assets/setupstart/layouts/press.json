@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "controls": [
+    { "id": "lever", "kind": "lever" },
+    { "id": "hatch", "kind": "door" },
+    { "id": "wheel", "kind": "valve" }
+  ],
+  "stages": [
+    { "name": "frame", "elements": ["Frame"] },
+    { "name": "plated", "elements": [] },
+    { "name": "studded", "elements": [] }
+  ],
+  "moving": {
+    "wheel": {
+      "element": "Wheel",
+      "source": "clip",
+      "control": "wheel",
+      "boxes": { "selection": [[0, 0, 0, 8, 8, 8]] }
+    }
+  },
+  "cells": [
+    { "at": [0, 0, 0] },
+    {
+      "at": [1, 0, 0],
+      "controls": [{ "id": "lever", "box": { "box": [0, 0, 0, 8, 8, 8] } }]
+    },
+    {
+      "at": [2, 0, 0],
+      "doors": [
+        {
+          "control": "hatch",
+          "shut": [[0, 0, 0, 16, 16, 1.6]],
+          "open": [[0, 0, 0, 1.6, 16, 16]],
+          "opening": [[0, 0, 0, 16, 16, 1.6]]
+        }
+      ]
+    }
+  ]
+}

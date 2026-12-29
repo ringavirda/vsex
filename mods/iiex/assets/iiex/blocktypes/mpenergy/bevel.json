@@ -1,0 +1,129 @@
+{
+  "code": "mpenergy",
+  "class": "iiex.BlockCastIronBevel",
+  "entityClass": "iiex.BlockEntityCastIronBevel",
+  "attributes": {
+    "handAssembly": {
+      "tool": "game:hammer-*",
+      "fastener": "iiex:shaftkey",
+      "perJoint": 1,
+      "perFit": 1,
+      "takeOff": "game:crowbar-*"
+    },
+    "handbook": {
+      "exclude": true
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Axis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    },
+    {
+      "name": "exlib.BEBehaviorTurningParts"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 8,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "bevel"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    }
+  ],
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "ShaftNS/*",
+      "HubS/*",
+      "Hanger/*"
+    ]
+  },
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:mpenergy/bevelgear",
+      "rotateY": 0,
+      "selectiveElements": [
+        "ShaftNS/*",
+        "HubS/*",
+        "Hanger/*"
+      ]
+    },
+    "*-we": {
+      "base": "iiex:mpenergy/bevelgear",
+      "rotateY": 90,
+      "selectiveElements": [
+        "ShaftNS/*",
+        "HubS/*",
+        "Hanger/*"
+      ]
+    },
+    "*-ud": {
+      "base": "iiex:mpenergy/bevelgear",
+      "rotateX": 90,
+      "selectiveElements": [
+        "ShaftNS/*",
+        "HubS/*",
+        "Hanger/*"
+      ]
+    }
+  },
+  "collisionbox": {
+    "x1": 0.375,
+    "y1": 0.375,
+    "z1": 0.0,
+    "x2": 0.625,
+    "y2": 0.625,
+    "z2": 1.0
+  },
+  "selectionbox": {
+    "x1": 0.3125,
+    "y1": 0.3125,
+    "z1": 0.0,
+    "x2": 0.6875,
+    "y2": 0.6875,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,119 @@
+{
+  "code": "enginehorizontal",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "groupBy": [
+        "enginehorizontal-*"
+      ]
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 2
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 3,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMPFillerPort",
+            "face": "east"
+          },
+          {
+            "code": "exlib.BEBehaviorMPFillerPort",
+            "face": "west"
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "portFace": "u",
+        "portNetwork": "pipe"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 1
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 2
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      }
+    ],
+    "structureTurn": 180
+  },
+  "class": "iiex.BlockEngineHorizontal",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:engine/horizontal",
+    "rotateYByType": {
+      "*-n": 180,
+      "*-e": 90,
+      "*-s": 0,
+      "*-w": 270
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

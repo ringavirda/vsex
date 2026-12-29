@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "bbm:workbench-vice/drill-blower-crankwheel",
+  "name": "Bored Blowing Engine Crank Wheel (on the Top)",
+  "aliases": ["bbm:bored blowing engine crank wheel (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "bbm:cast-blower-crankwheel" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-crankwheel-bored" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      { "tool": "iiex:handdrill-*", "hits": 5, "cuts": true, "help": "iiex:craftstep-eye-1" },
+      { "tool": "iiex:file-*", "hits": 10, "cuts": true, "help": "iiex:craftstep-eye-2" }
+    ]
+  }
+}

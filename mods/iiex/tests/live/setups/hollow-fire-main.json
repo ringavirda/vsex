@@ -1,0 +1,883 @@
+{
+  "setup": "hollow-fire-main",
+  "description": "One vanilla waterwheel turns the twin-tub blower on a plain wooden axle as in twintub-wheel, and a run of cast air pipe leads from the blower's port down to the back of the hollow fire built by the hollow-fire stage, open toward its principal. The fire's east leaf is lifted, four coke are laid and lit. With the blast valve shut the main's air is not drawn; the valve is opened and the main's blast reads at least 0.1 as the blower runs; the valve is shut and the blast falls to 0. Drawn from earlier stages: the fire (hollow-fire, standing). Gathered: four coke, plus a wrench and a hammer. Placed free under the pack's scope stacks: the waterwheel, the three wooden axles, the twin-tub blower and its completion and the cast air pipe run, with the granite channel and the water filled. Granted: the trowel (IG32t). No stand-in: the held flame is the harness and live `ignite` step.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:rapidwater-*",
+    "game:water-*",
+    "game:waterwheel-*",
+    "game:woodenaxle-*"
+  ],
+  "layout": {
+    "origin": [
+      7,
+      1
+    ],
+    "legend": {
+      "B": {
+        "id": "blower",
+        "code": "iiex:furnace-twintubblower-w"
+      },
+      "b": {
+        "cells": "blower"
+      },
+      "p": {
+        "port": "blower"
+      },
+      "r": {
+        "run": "main",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "10": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "..bb",
+        "..bb"
+      ],
+      "9": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ".bbb",
+        ".bbb"
+      ],
+      "8": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ".bbbb",
+        ".bbbb"
+      ],
+      "7": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ".bbbb",
+        ".bbbb"
+      ],
+      "6": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ".bbbb",
+        "rpbbb"
+      ],
+      "5": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ".bbbb",
+        "rbbBb"
+      ],
+      "4": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "r"
+      ],
+      "3": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "r"
+      ],
+      "2": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "r"
+      ],
+      "1": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "r"
+      ],
+      "0": [
+        "rrrr",
+        "r..o",
+        "r",
+        "r",
+        "r",
+        "r",
+        "r",
+        "r",
+        "r",
+        "r",
+        "r",
+        "r"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          4,
+          15
+        ],
+        "to": [
+          15,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          5,
+          16
+        ],
+        "to": [
+          7,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          15
+        ],
+        "to": [
+          14,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          17
+        ],
+        "to": [
+          14,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          5,
+          16
+        ],
+        "to": [
+          15,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          16
+        ],
+        "to": [
+          8,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          7,
+          15
+        ],
+        "to": [
+          8,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          8,
+          16
+        ],
+        "to": [
+          5,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          8,
+          15
+        ],
+        "to": [
+          9,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          8,
+          17
+        ],
+        "to": [
+          9,
+          8,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          6,
+          15
+        ],
+        "to": [
+          9,
+          7,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          6,
+          17
+        ],
+        "to": [
+          9,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          10,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "axle1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          14
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          13
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          6,
+          8,
+          16
+        ],
+        "to": [
+          6,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          7,
+          8,
+          16
+        ],
+        "to": [
+          7,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          8,
+          8,
+          16
+        ],
+        "to": [
+          8,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          9,
+          8,
+          16
+        ],
+        "to": [
+          9,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          7,
+          16
+        ],
+        "to": [
+          9,
+          7,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          6,
+          16
+        ],
+        "to": [
+          9,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          5,
+          16
+        ],
+        "to": [
+          9,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          10,
+          5,
+          16
+        ],
+        "to": [
+          10,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          11,
+          5,
+          16
+        ],
+        "to": [
+          11,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          12,
+          5,
+          16
+        ],
+        "to": [
+          12,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          13,
+          5,
+          16
+        ],
+        "to": [
+          13,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          14,
+          5,
+          16
+        ],
+        "to": [
+          14,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "blower"
+          },
+          "member": "PortSpeed()",
+          "min": 0.27
+        },
+        "max": 60
+      }
+    },
+    {
+      "place": {
+        "id": "fire",
+        "code": "iiex:furnace-hollowfire-n",
+        "at": [
+          10,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "fire"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          3
+        ],
+        "control": "leverE"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": [
+                10,
+                1,
+                3
+              ],
+              "control": "fuel",
+              "with": {
+                "stack": "game:coke",
+                "count": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Coke",
+        "equals": 4
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          10,
+          1,
+          3
+        ],
+        "control": "fuel"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "CockOpen",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "MainBlast",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          10,
+          0,
+          2
+        ],
+        "control": "cock"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "CockOpen",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "seconds": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "MainBlast",
+        "min": 0.1
+      }
+    },
+    {
+      "wait": {
+        "seconds": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "MainBlast",
+        "min": 0.1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          10,
+          0,
+          2
+        ],
+        "control": "cock"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "CockOpen",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "MainBlast",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Blast",
+        "equals": 0
+      }
+    }
+  ],
+  "seconds": 40,
+  "record": {
+    "machines": {
+      "fire": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Lit",
+                  "equals": true
+                },
+                "word": "lit"
+              },
+              "unlit"
+            ]
+          },
+          "coke": {
+            "member": "Coke",
+            "unit": "u"
+          },
+          "mainblast": {
+            "member": "MainBlast",
+            "unit": "fraction"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "after": {
+      "iiex/setups/hollow-fire": 1
+    },
+    "gathered": {
+      "game:coke": 4,
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  },
+  "timeout": 6000
+}

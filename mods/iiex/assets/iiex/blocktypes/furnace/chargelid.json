@@ -1,0 +1,104 @@
+{
+  "code": "furnace",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "clipActions": [
+      {
+        "clip": "open",
+        "pose": "play",
+        "state": "mainOpen",
+        "when": 1.0
+      },
+      {
+        "clip": "closed",
+        "pose": "play",
+        "state": "mainOpen",
+        "when": 0.0
+      }
+    ],
+    "layout": "iiex:furnace/chargelid"
+  },
+  "class": "iiex.BlockChargeDoor",
+  "entityClass": "iiex.BlockEntityChargeDoor",
+  "entityBehaviors": [
+    {
+      "name": "ClipActions"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "chargelid"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/chargelid",
+      "rotateY": 0
+    },
+    "*-e": {
+      "base": "iiex:furnace/chargelid",
+      "rotateY": 270
+    },
+    "*-s": {
+      "base": "iiex:furnace/chargelid",
+      "rotateY": 180
+    },
+    "*-w": {
+      "base": "iiex:furnace/chargelid",
+      "rotateY": 90
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 9.5,
+  "lightAbsorption": 3,
+  "sounds": {
+    "place": "game:block/chute",
+    "break": "game:block/chute",
+    "hit": "game:block/chute",
+    "walk": "game:walk/stone"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

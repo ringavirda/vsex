@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castbreastwheellargeringshroud",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1534 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-breastwheellarge-ringshroud",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheellargeringshroud",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castbreastwheellargeringshroud"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.5314,
+    "right": { "exposure": 1.5312 }
+  }
+}

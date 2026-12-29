@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castlongflaskcopeanchor",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 8 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-longflask-copeanchor", "quantity": 2 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castlongflaskcopeanchor",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/pitflask-filling-castlongflaskcopeanchor"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 53,
+    "exposure": 9.6429
+  }
+}

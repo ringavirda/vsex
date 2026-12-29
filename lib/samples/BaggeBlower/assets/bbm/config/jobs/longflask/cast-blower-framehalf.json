@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "bbm:longflask/cast-blower-framehalf",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1782 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "bbm:cast-blower-framehalf",
+      "quantity": 2
+    }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-framehalf",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/longflask-filling-cast-blower-framehalf"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 60,
+    "exposure": 2.883
+  }
+}

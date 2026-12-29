@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Spent Machine Drill Bits (iron)",
+    "ingredientPattern": "C,I",
+    "width": 1,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "game:metalbit-iron",
+      "quantity": 4
+    },
+    "showInCreatedBy": false,
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true
+      },
+      "I": {
+        "type": "item",
+        "code": "iiex:spentmachinedrill-iron",
+        "quantity": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The MSBuild tasks of the build step in build/ExpandedLib.Defs.targets. Source mode only: the
+       package does not carry it, and a package consumer builds from the expanded files its
+       repository tracks. The definition expander is the asset library, tools/assets. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <!-- MSBuild loads the task from this output folder, so what it depends on lies beside it. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference
+      Include="Microsoft.Build.Utilities.Core"
+      ExcludeAssets="runtime"
+      PrivateAssets="all"
+    />
+    <ProjectReference Include="..\..\..\tools\assets\ExlibAssets\ExlibAssets.csproj" />
+  </ItemGroup>
+</Project>

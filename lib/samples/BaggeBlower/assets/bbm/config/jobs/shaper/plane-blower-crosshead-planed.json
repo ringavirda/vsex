@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:shaper/plane-blower-crosshead-planed",
+  "machine": "iiex:shaper",
+  "inputs": [{ "type": "item", "code": "bbm:cast-blower-crosshead" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-crosshead-planed" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 1 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "crosshead", "clip": "feed-couplingbox", "stroke": "cyclearbor" },
+  "work": { "step": "plane", "material": "castiron", "wear": 1 }
+}

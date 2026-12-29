@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "bbm:floorflask/cast-blower-crosshead",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 795 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "bbm:cast-blower-crosshead",
+      "quantity": 3
+    }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-crosshead",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/floorflask-filling-cast-blower-crosshead"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "open",
+    "exposure": 2.1194
+  }
+}

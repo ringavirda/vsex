@@ -1,0 +1,52 @@
+/* A book's page: its figures and what it explains in the game. */
+
+.wiki-body .library-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 1.5rem;
+  align-items: start;
+}
+
+.wiki-body .library-figures > h2 {
+  grid-column: 1 / -1;
+}
+
+.wiki-body .library-figure {
+  margin: 0.5rem 0 1.5rem;
+}
+
+.wiki-body .library-figure img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.wiki-body .library-rows table {
+  margin: 0.5rem 0 1.5rem;
+  line-height: 1.5;
+}
+
+.wiki-body .library-rows th,
+.wiki-body .library-rows td {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 1.1rem 0.65rem 0;
+  background: none;
+}
+
+.wiki-body .library-rows tbody tr:nth-child(even) {
+  background: none;
+}
+
+.wiki-body .library-rows thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.wiki-body .library-rows td:first-child {
+  width: 4.5rem;
+  color: var(--accent-2);
+  font-weight: 600;
+  white-space: nowrap;
+}

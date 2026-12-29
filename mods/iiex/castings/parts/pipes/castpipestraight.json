@@ -1,0 +1,53 @@
+{
+  "blank": "castpipestraight",
+  "size": [
+    8.0,
+    8.0,
+    16.0
+  ],
+  "form": {
+    "shape": "items/castpipe-straight-proposed.json",
+    "sha": "26a074c",
+    "groups": [
+      "Barrel",
+      "FlangeN",
+      "FlangeS",
+      "Bore"
+    ]
+  },
+  "stations": [
+    {
+      "station": "pit",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castpipestraight",
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 8.0
+    },
+    "y": {
+      "axis": "z",
+      "offset": -3.5
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "cores": [
+    {
+      "feature": "Bore",
+      "print": {
+        "length": 2.0,
+        "run": "z"
+      }
+    }
+  ],
+  "feeds": "auto",
+  "course": 1.0
+}

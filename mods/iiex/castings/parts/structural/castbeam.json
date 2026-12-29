@@ -1,0 +1,71 @@
+{
+  "blank": "castbeam",
+  "size": [
+    10.0,
+    16.0,
+    16.0
+  ],
+  "form": {
+    "shape": "structural/items/castbeam.json",
+    "sha": "c56e17d",
+    "groups": [
+      "FlangeBottom",
+      "Web",
+      "FlangeTop"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    },
+    {
+      "station": "pit",
+      "mould": "open",
+      "ruled": true,
+      "lie": {
+        "x": {
+          "axis": "-y",
+          "offset": 24.0
+        },
+        "y": {
+          "axis": "x",
+          "offset": -0.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": -8.0
+        }
+      }
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:castiron-beam-n"
+  },
+  "type": "castbeam",
+  "lie": {
+    "x": {
+      "axis": "-y",
+      "offset": 20.0
+    },
+    "y": {
+      "axis": "x",
+      "offset": -16.0
+    },
+    "z": {
+      "axis": "z",
+      "offset": -10
+    }
+  },
+  "feeds": "auto",
+  "draw": {
+    "waived": "one-piece pattern by the game's liberty"
+  },
+  "drawn": {
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-castbeam.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-castbeam-right.json"
+    }
+  }
+}

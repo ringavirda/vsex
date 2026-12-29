@@ -1,0 +1,124 @@
+{
+  "setup": "drill-shaft",
+  "description": "The drilling machine on a shaft line: a harness source on a cast main run along z (1000 N*m at rest, falling to nothing at 6 rad/s) turns a second cast main that meets the machine's port, the cell north of the principal, from the north, the machine standing north-facing at (16, 6, 10), raised through its stages by complete. The steel bit is fitted at 2 s and a faced cast shaft mounted on the bed; the lever is held for 3 s from 4 s and the piece is the main shaft block by 8 s.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "drill",
+        "code": "iiex:forming-drillingpress-n",
+        "at": [16, 6, 10],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [16, 6, 8]
+      }
+    },
+    {
+      "place": {
+        "id": "s0",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [16, 6, 7]
+      }
+    },
+    {
+      "power": {
+        "at": { "of": "s0" },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {
+    "machines": {
+      "drill": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": { "of": "drill", "cell": [0, 0, -1] },
+                  "network": "mpshaft",
+                  "member": "Speed",
+                  "max": -0.1
+                },
+                "word": "turning"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "at": { "of": "drill", "cell": [0, 0, -1] },
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      }
+    }
+  },
+  "during": [
+    {
+      "at": 2,
+      "steps": [
+        {
+          "interact": {
+            "at": { "of": "drill", "cell": [0, 1, 1] },
+            "with": { "stack": "iiex:machinedrill-steel" },
+            "returns": true,
+            "control": "bit"
+          }
+        },
+        {
+          "interact": {
+            "at": { "of": "drill", "cell": [0, 0, 1] },
+            "with": { "stack": "iiex:castshaft-faced" },
+            "returns": true,
+            "control": "bed"
+          }
+        },
+        {
+          "expect": {
+            "at": { "of": "drill" },
+            "member": "_piece",
+            "equals": "iiex:castshaft-faced"
+          }
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "steps": [
+        {
+          "interact": {
+            "at": { "of": "drill", "cell": [0, 1, 1] },
+            "control": "hold",
+            "seconds": 3,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 8,
+      "steps": [
+        {
+          "expect": {
+            "at": { "of": "drill" },
+            "member": "_piece",
+            "equals": "iiex:mpenergy-shaft-main-ns"
+          }
+        }
+      ]
+    }
+  ]
+}

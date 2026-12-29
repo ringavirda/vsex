@@ -1,0 +1,153 @@
+{
+  "code": "mpenergy",
+  "class": "iiex.BlockCastIronShaft",
+  "entityClass": "iiex.BlockEntityCastIronShaft",
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "shaft"
+      ]
+    },
+    {
+      "code": "size",
+      "states": [
+        "main"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:mpenergy/shaft",
+      "rotateY": 0
+    },
+    "*-we": {
+      "base": "iiex:mpenergy/shaft",
+      "rotateY": 90
+    },
+    "*-ud": {
+      "base": "iiex:mpenergy/shaft",
+      "rotateX": 90
+    }
+  },
+  "shapeInventory": {
+    "base": "iiex:mpenergy/shaft",
+    "selectiveElements": [
+      "Shaft1/Core",
+      "Shaft1/Shaft2",
+      "Shaft1/Chamfer1",
+      "Shaft1/Chamfer2",
+      "Shaft1/Chamfer3",
+      "Shaft1/Chamfer4",
+      "Shaft1/EndNLipN/*",
+      "Shaft1/EndNJoint/*",
+      "Shaft1/EndSLipS/*",
+      "Shaft1/EndSJoint/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-ns"
+    ],
+    "iiex": [
+      "*-ns"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "mpenergy-shaft-*"
+      ]
+    },
+    "handAssembly": {
+      "tool": "game:hammer-*",
+      "fastener": "iiex:shaftkey",
+      "perJoint": 1,
+      "perFit": 1,
+      "takeOff": "game:crowbar-*"
+    }
+  },
+  "selectionbox": {
+    "x1": 0.3125,
+    "y1": 0.3125,
+    "z1": 0.0,
+    "x2": 0.6875,
+    "y2": 0.6875,
+    "z2": 1.0
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Axis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    },
+    {
+      "name": "exlib.BEBehaviorTurningParts"
+    },
+    {
+      "name": "iiex.BEBehaviorPulley"
+    },
+    {
+      "name": "exlib.BEBehaviorMpBelt"
+    },
+    {
+      "name": "exlib.BEBehaviorMpMesh"
+    },
+    {
+      "name": "iiex.BEBehaviorLineGear"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 16,
+  "collisionbox": {
+    "x1": 0.375,
+    "y1": 0.375,
+    "z1": 0.0,
+    "x2": 0.625,
+    "y2": 0.625,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "iron-forged": {
+      "base": "iiex:block/metal/iron-forged"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

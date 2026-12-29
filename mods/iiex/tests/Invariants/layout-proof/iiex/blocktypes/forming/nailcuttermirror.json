@@ -1,0 +1,349 @@
+{
+  "sets": {
+    "*": {
+      "cells": [
+        {
+          "x": -1,
+          "y": 1,
+          "z": -1,
+          "collisionBoxes": [],
+          "selectionBoxes": []
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -1,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.9375,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.9375,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -1,
+          "behaviors": [
+            {
+              "code": "iiex.BEBehaviorBenchPort",
+              "face": "east",
+              "properties": {
+                "networkType": "mpshaft"
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.9375,
+              "y2": 0.6875,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0625,
+              "z1": 0.0625,
+              "x2": 1.0625,
+              "y2": 0.9375,
+              "z2": 0.9375
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.9375,
+              "y2": 0.6875,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0625,
+              "z1": 0.0625,
+              "x2": 1.0625,
+              "y2": 0.9375,
+              "z2": 0.9375
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": 0.125,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.25,
+              "y2": 0.5625,
+              "z2": 0.6875
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.875,
+              "y2": 0.5625,
+              "z2": 0.6875
+            },
+            {
+              "x1": 0.1875,
+              "y1": -0.0625,
+              "z1": 0.0,
+              "x2": 0.75,
+              "y2": 0.5,
+              "z2": 0.625,
+              "stage": 2
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.125,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.25,
+              "y2": 0.5625,
+              "z2": 0.6875
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.875,
+              "y2": 0.5625,
+              "z2": 0.6875
+            },
+            {
+              "x1": 0.1875,
+              "y1": -0.0625,
+              "z1": 0.0,
+              "x2": 0.75,
+              "y2": 0.5,
+              "z2": 0.625,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "operator",
+              "box": {
+                "x1": 0.1875,
+                "y1": -0.0625,
+                "z1": 0.0,
+                "x2": 0.75,
+                "y2": 0.5,
+                "z2": 0.625,
+                "stage": 2
+              }
+            }
+          ]
+        }
+      ],
+      "principal": {
+        "collisionBoxes": [
+          {
+            "x1": 0.0625,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 0.9375,
+            "y2": 1.0,
+            "z2": 0.8125
+          },
+          {
+            "x1": 0.25,
+            "y1": 0.0,
+            "z1": 0.1875,
+            "x2": 0.75,
+            "y2": 0.375,
+            "z2": 1.0
+          }
+        ],
+        "selectionBoxes": [
+          {
+            "x1": 0.0625,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 0.9375,
+            "y2": 1.0,
+            "z2": 0.8125
+          },
+          {
+            "x1": 0.25,
+            "y1": 0.0,
+            "z1": 0.1875,
+            "x2": 0.75,
+            "y2": 0.375,
+            "z2": 1.0
+          }
+        ],
+        "controls": [
+          {
+            "id": "bin",
+            "box": {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.75,
+              "y2": 0.375,
+              "z2": 1.0
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "operator",
+          "kind": "control",
+          "alsoIds": [
+            "plate",
+            "die"
+          ],
+          "stage": 2
+        },
+        {
+          "id": "bin",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 0
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "adds": [
+        "Base",
+        "MachineCasing/Cube29/FrontRail",
+        "MachineCasing/Cube29/CheekEFront",
+        "MachineCasing/Cube29/CheekWFront",
+        "MachineCasing/Cube29/CheekE",
+        "MachineCasing/Cube29/CheekW",
+        "MachineCasing/Cube29/HousingFoot",
+        "MachineCasing/Cube29/Cube48",
+        "MachineCasing/Cube29/Cube51",
+        "MachineCasing/Cube29/Cube52",
+        "MachineCasing/Cube29/Cube61",
+        "MachineCasing/Cube29/Cube87",
+        "MachineCasing/Cube29/Bolt1",
+        "MachineCasing/Cube29/Bolt2",
+        "MachineCasing/Cube29/Bolt3",
+        "MachineCasing/Cube29/Bolt4",
+        "MachineCasing/Cube29/CheekWLegN",
+        "MachineCasing/Cube29/CheekWLegS",
+        "MachineCasing/Cube29/CheekWHaunchN",
+        "MachineCasing/Cube29/CheekWHaunchS",
+        "MachineCasing/Cube29/CheekELegN",
+        "MachineCasing/Cube29/CheekELegS",
+        "MachineCasing/Cube29/CheekEHaunchN",
+        "MachineCasing/Cube29/CheekEHaunchS",
+        "MachineCasing/Cube29/FootLipN",
+        "MachineCasing/Cube29/Cube78/Cube555",
+        "MachineCasing/Cube29/Cube78/Cube556",
+        "MachineCasing/Cube29/Cube78/Cube557",
+        "MachineCasing/Cube29/Cube78/Cube558",
+        "MachineCasing/Cube29/Cube78/FixedDie",
+        "MachineCasing/Cube29East",
+        "MachineCasing/Cube29Lintel",
+        "MachineCasing/Cube29Sill",
+        "NailTray/Box/SideW",
+        "NailTray/Box/SideE",
+        "NailTray/Box/EndN",
+        "NailTray/Box/EndS",
+        "NailTray/Box/Handle"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "ShaftGroup/Shaft/Cube333",
+        "ShaftGroup/Shaft/Cube433",
+        "ShaftGroup/Shaft/Cube53",
+        "ShaftGroup/Shaft/Cube63",
+        "ShaftGroup/Shaft/Cube73",
+        "ShaftGroup/Shaft/Flywheel",
+        "ShaftGroup/Shaft/CouplingWLipN",
+        "ShaftGroup/Shaft/CouplingWLipS",
+        "ShaftGroup/Shaft/CouplingWJoint",
+        "ShaftGroup/ShaftBushW",
+        "ShaftGroup/ShaftBushE"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "CutterGroup/Cube64",
+        "CutterGroup/Leaver",
+        "CutterGroup/TransmissionRod",
+        "CutterGroup/CutterRod",
+        "CutterGroup/JawSlide",
+        "CutterGroup/HeadingRam",
+        "CutterGroup/RamLever",
+        "CutterGroup/RamLinkUp",
+        "CutterGroup/RamLinkDown",
+        "CutterGroup/ToggleLever",
+        "CutterGroup/ToggleLink",
+        "CutterGroup/GripLink",
+        "CutterGroup/GripSlide",
+        "CutterGroup/Cutter/Cube75",
+        "CutterGroup/Cutter/HingeEye",
+        "CutterGroup/Cutter/Cube551",
+        "CutterGroup/Cutter/Cube552",
+        "CutterGroup/Cutter/Cube553",
+        "CutterGroup/Cutter/Cube554"
+      ],
+      "removes": []
+    }
+  ]
+}

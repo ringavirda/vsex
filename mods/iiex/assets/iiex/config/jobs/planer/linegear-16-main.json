@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "iiex:planer/linegear-16-main",
+  "machine": "iiex:planer",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:linegearblank-16-drilled"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:linegear-16-main"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 16
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "strokes": 24,
+    "teeth": 24,
+    "wear": 1
+  }
+}

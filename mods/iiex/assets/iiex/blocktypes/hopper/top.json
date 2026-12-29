@@ -1,0 +1,74 @@
+{
+  "code": "hopper-top",
+  "class": "iiex.BlockHopperTop",
+  "entityClass": "iiex.BlockEntityHopperTop",
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    }
+  ],
+  "blockmaterial": "Ceramic",
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:furnace/hoppertop"
+  },
+  "textures": {
+    "fire1": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 3.5,
+  "sounds": {
+    "byTool": {
+      "Pickaxe": {
+        "hit": "game:block/rock-hit-pickaxe",
+        "break": "game:block/rock-break-pickaxe"
+      }
+    },
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "particlesTextureCode": "mainmaterial"
+}

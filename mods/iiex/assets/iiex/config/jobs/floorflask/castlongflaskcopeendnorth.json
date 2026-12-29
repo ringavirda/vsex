@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castlongflaskcopeendnorth",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 490 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-longflask-copeendnorth",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castlongflaskcopeendnorth",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castlongflaskcopeendnorth"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.3316
+  }
+}

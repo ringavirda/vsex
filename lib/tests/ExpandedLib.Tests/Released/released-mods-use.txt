@@ -1,0 +1,811 @@
+# What released mods use of exlib's assemblies. ReleasedModsContractTests resolves every line
+# against the assemblies built here. Each line starts with the mods that use it.
+#   type <name> <kind>
+#   field|method <access> <static|instance> <type> <signature>
+#   override <access> <declaring type> <signature>
+#   derives <kind> <library type> <mod type>
+#   abstract <library type> <signature>    every member a derived class had to supply
+# Generated, never edited: run the ReleasedModsContractTests class with
+#   EXLIB_RELEASED_LIB=<folder of the released exlib dlls>
+#   EXLIB_RELEASED_MODS=<id version=path of the mod dll>;...
+# ppex 0.7.1, smex 0.10.1
+ppex,smex abstract ExpandedLib.Assembling.ICapOverlayMesh CapOverlay`0(Vintagestory.API.Client.ICoreClientAPI,Vintagestory.API.MathTools.BlockFacing):Vintagestory.API.Client.MeshData
+ppex,smex abstract ExpandedLib.Config.IExVersionedConfig get_ConfigVersion`0():System.String
+ppex,smex abstract ExpandedLib.Config.IExVersionedConfig set_ConfigVersion`0(System.String):System.Void
+ppex,smex abstract ExpandedLib.Helpers.SurfaceRenderer BindSurfaceTexture`0(Vintagestory.API.Client.IRenderAPI):System.Boolean
+ppex,smex abstract ExpandedLib.Helpers.SurfaceRenderer ConfigureShader`0(Vintagestory.API.Client.IStandardShaderProgram,Vintagestory.API.Client.IRenderAPI):System.Void
+ppex,smex abstract ExpandedLib.Helpers.SurfaceRenderer get_RenderOrder`0():System.Double
+ppex,smex abstract ExpandedLib.Helpers.SurfaceRenderer get_ShouldRender`0():System.Boolean
+ppex,smex abstract ExpandedLib.Helpers.SurfaceRenderer get_SurfaceY`0():System.Single
+smex abstract ExpandedLib.Industry.Molten.IChiselableMolten ChiselOut`0():Vintagestory.API.Common.ItemStack
+smex abstract ExpandedLib.Industry.Molten.IChiselableMolten get_CanChiselOut`0():System.Boolean
+smex abstract ExpandedLib.Industry.Molten.IChiselableMolten get_ChiselBlockedError`0():System.String
+smex abstract ExpandedLib.Industry.Molten.IChiselableMolten get_HasChiselableContent`0():System.Boolean
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell DrainMetal`0(System.Int32):System.Int32
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell EnsureMetalStack`0(Vintagestory.API.Common.IWorldAccessor):System.Void
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell PushMetalRaw`0(System.Int32,System.String,System.Single,Vintagestory.API.Common.IWorldAccessor):System.Int32
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell UpdateThermal`0(Vintagestory.API.Common.IWorldAccessor):System.Void
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_AcceptsSubMinimumFlow`0():System.Boolean
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_CellAmount`0():System.Int32
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_CellMetalType`0():System.String
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_CellTemperature`0():System.Single
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_IsFlowSource`0():System.Boolean
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_MaxUnitCapacity`0():System.Int32
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_Sealed`0():System.Boolean
+smex abstract ExpandedLib.Industry.Molten.IMoltenCell get_Solidified`0():System.Boolean
+ppex,smex abstract ExpandedLib.Industry.Pipes.IBurstablePipe get_BurstPressure`0():System.Single
+ppex,smex abstract ExpandedLib.Industry.Pipes.IBurstablePipe get_CanBurst`0():System.Boolean
+smex abstract ExpandedLib.Industry.Pipes.IPipeDraught get_GivesDraught`0():System.Boolean
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode TryConsume`0(System.Single):System.Single
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode TryProduce`0(System.Single,System.Single,System.String,System.Single,System.Boolean):System.Boolean
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode get_IsLiquid`0():System.Boolean
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode get_MaxVolume`0():System.Single
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode get_Medium`0():System.String
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode get_Pressure`0():System.Single
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode get_Temperature`0():System.Single
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeNode get_Volume`0():System.Single
+ppex,smex abstract ExpandedLib.Industry.Pipes.IPipeVentSource CreateVentStrategy`0():ExpandedLib.Industry.Pipes.IPipeVentStrategy
+ppex,smex abstract ExpandedLib.Industry.Pipes.IThroughputLimitedPipe get_MaxThroughput`0():System.Single
+ppex,smex abstract ExpandedLib.Machines.BlockEntityProductionMachine OnProductionTick`0(System.Single):System.Void
+ppex,smex abstract ExpandedLib.Machines.BlockEntityProductionMachine get_CanRunProduction`0():System.Boolean
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner OnIdleProductionTick`0(System.Single):System.Void
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner OnProductionTick`0(System.Single):System.Void
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner get_AutoStartProduction`0():System.Boolean
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner get_AwayCatchupStepSeconds`0():System.Single
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner get_FastForwardMode`0():ExpandedLib.FastForwarding.FastForwardMode
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner get_GameStepHours`0():System.Double
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner get_MaxAwayCatchupSteps`0():System.Int32
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner get_MaxGameHoursPerTick`0():System.Double
+ppex,smex abstract ExpandedLib.Machines.IProductionHostOwner get_ProductionTickMs`0():System.Int32
+ppex,smex abstract ExpandedLib.Machines.IProductionReadiness get_IsReadyToProduce`0():System.Boolean
+ppex,smex abstract ExpandedLib.Migrations.IBlockCodeMigration GetRemaps`0(Vintagestory.API.Server.ICoreServerAPI):System.Collections.Generic.IEnumerable`1<System.ValueTuple`2<Vintagestory.API.Common.AssetLocation,Vintagestory.API.Common.AssetLocation>>
+ppex,smex abstract ExpandedLib.Migrations.IBlockCodeMigration get_Name`0():System.String
+smex abstract ExpandedLib.Migrations.IBlockEntityMigration MigrateBlockEntity`0(Vintagestory.API.Common.AssetLocation,Vintagestory.API.Common.AssetLocation,Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.BlockEntity,Vintagestory.API.Common.IWorldAccessor):System.Void
+smex abstract ExpandedLib.Migrations.IBlockRemoval GetRemovals`0(Vintagestory.API.Server.ICoreServerAPI):System.Collections.Generic.IEnumerable`1<Vintagestory.API.Common.AssetLocation>
+smex abstract ExpandedLib.Migrations.IBlockRemoval get_Name`0():System.String
+smex abstract ExpandedLib.Migrations.IItemCodeMigration GetRemaps`0(Vintagestory.API.Server.ICoreServerAPI):System.Collections.Generic.IEnumerable`1<System.ValueTuple`2<Vintagestory.API.Common.AssetLocation,Vintagestory.API.Common.AssetLocation>>
+smex abstract ExpandedLib.Migrations.IItemCodeMigration get_Name`0():System.String
+ppex,smex abstract ExpandedLib.Networks.BlockEntityNetworkNode get_NetworkType`0():System.String
+ppex,smex abstract ExpandedLib.Networks.BlockEntityNetworkNode set_NetworkType`0(System.String):System.Void
+ppex,smex abstract ExpandedLib.Networks.BlockNetworkNode get_NetworkType`0():System.String
+ppex,smex abstract ExpandedLib.Networks.INetworkConnector HasConnectorAt`0(Vintagestory.API.MathTools.BlockFacing):System.Boolean
+ppex,smex abstract ExpandedLib.Networks.INetworkMember HasConnectorAt`0(Vintagestory.API.Common.IBlockAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockFacing):System.Boolean
+ppex,smex abstract ExpandedLib.Networks.INetworkMember get_NetworkType`0():System.String
+ppex,smex abstract ExpandedLib.Networks.INetworkNode HasConnectorAt`0(Vintagestory.API.MathTools.BlockFacing):System.Boolean
+ppex,smex abstract ExpandedLib.Networks.INetworkNode OnLeak`0(Vintagestory.API.MathTools.BlockFacing[],System.Boolean,System.Single):System.Void
+ppex,smex abstract ExpandedLib.Networks.INetworkNode OnNetworkUpdate`0(System.Object):System.Void
+ppex,smex abstract ExpandedLib.Networks.INetworkNode OnOpenConnectorsChanged`0(Vintagestory.API.MathTools.BlockFacing[]):System.Void
+ppex,smex abstract ExpandedLib.Networks.INetworkNode get_NetworkType`0():System.String
+ppex,smex abstract ExpandedLib.Networks.INetworkNode get_Orientation`0():System.String
+ppex,smex abstract ExpandedLib.Networks.INetworkNode get_PossibleOrientations`0():System.String[]
+smex abstract ExpandedLib.Registries.IExSubCommand Register`0(Vintagestory.API.Common.ICoreAPI,Vintagestory.API.Common.Mod,Vintagestory.API.Common.IChatCommand):System.Void
+smex abstract ExpandedLib.Registries.IExSubCommand get_ParentName`0():System.String
+ppex,smex abstract ExpandedLib.Structures.BlockEntityMultiblockMachine GetCompleteMessage`0():System.String
+ppex,smex abstract ExpandedLib.Structures.BlockEntityMultiblockMachine GetIncompleteMessage`0(System.Int32):System.String
+ppex,smex abstract ExpandedLib.Structures.BlockEntityMultiblockMachine OnProductionTick`0(System.Single):System.Void
+ppex,smex abstract ExpandedLib.Structures.BlockEntityMultiblockMachine UpdateStructureRotation`0():System.Void
+ppex,smex abstract ExpandedLib.Structures.BlockEntityMultiblockStructure GetCompleteMessage`0():System.String
+ppex,smex abstract ExpandedLib.Structures.BlockEntityMultiblockStructure GetIncompleteMessage`0(System.Int32):System.String
+ppex,smex abstract ExpandedLib.Structures.BlockEntityMultiblockStructure UpdateStructureRotation`0():System.Void
+ppex,smex abstract ExpandedLib.Structures.IFillerHost get_FillerOffsets`0():Vintagestory.API.Datastructures.JsonObject
+smex abstract ExpandedLib.Structures.IFillerHostedBehavior ConfigureFromFiller`0(Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockFacing,Vintagestory.API.Datastructures.JsonObject):System.Void
+ppex,smex abstract ExpandedLib.Structures.IFillerInteractionTarget GetFillerInteractionHelp`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.BlockSelection,Vintagestory.API.Common.IPlayer,Vintagestory.API.MathTools.BlockPos):Vintagestory.API.Client.WorldInteraction[]
+ppex,smex abstract ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStart`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Boolean
+ppex,smex abstract ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStep`0(System.Single,Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Boolean
+ppex,smex abstract ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStop`0(System.Single,Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Void
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner GetCompleteMessage`0():System.String
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner GetIncompleteMessage`0(System.Int32):System.String
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner OnStructureCompleted`0():System.Void
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner OnStructureLost`0():System.Void
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner UnfinishedReason`0(Vintagestory.API.MathTools.BlockPos):System.String
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner UpdateStructureRotation`0():System.Void
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner get_CanRunProduction`0():System.Boolean
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner get_CompletionTickMs`0():System.Int32
+ppex,smex abstract ExpandedLib.Structures.IMultiblockLayoutOwner get_CurrentAngle`0():System.Int32&
+ppex derives class ExpandedLib.Helpers.SurfaceRenderer PipesAndPowerExpanded.BlockStructures.Boiler.BoilerWaterRenderer
+smex derives class ExpandedLib.Helpers.SurfaceRenderer SteelmakingExpanded.BlockNetworkMolten.MoltenRenderer
+smex derives class ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BEBehaviorMpBlowerPort
+ppex derives class ExpandedLib.Industry.Pipes.BlockEntityPipe PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPipeOutlet
+ppex derives class ExpandedLib.Industry.Pipes.BlockEntityPipe PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPressureValve
+ppex derives class ExpandedLib.Industry.Pipes.BlockEntityPipe PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityValve
+smex derives class ExpandedLib.Industry.Pipes.BlockEntityPipe SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityTuyere
+ppex derives class ExpandedLib.Industry.Pipes.BlockPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives class ExpandedLib.Industry.Pipes.BlockPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives class ExpandedLib.Industry.Pipes.BlockPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives class ExpandedLib.Industry.Pipes.BlockPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives class ExpandedLib.Industry.Pipes.BlockPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+smex derives class ExpandedLib.Industry.Pipes.BlockPipe SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives class ExpandedLib.Industry.Pipes.BlockPipe SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives class ExpandedLib.Machines.BlockEntityProductionMachine PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineCornish
+ppex derives class ExpandedLib.Machines.BlockEntityProductionMachine PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineFluidPump
+ppex derives class ExpandedLib.Machines.BlockEntityProductionMachine PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineMpGenerator
+ppex derives class ExpandedLib.Machines.BlockEntityProductionMachine PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineWatt
+ppex derives class ExpandedLib.Machines.BlockEntityProductionMachine PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngine
+ppex derives class ExpandedLib.Machines.BlockEntityProductionMachine PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine
+smex derives class ExpandedLib.Machines.BlockEntityProductionMachine SteelmakingExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineAirBlower
+ppex derives class ExpandedLib.Networks.BlockEntityNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityFluidIntake
+ppex derives class ExpandedLib.Networks.BlockEntityNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPipeOutlet
+ppex derives class ExpandedLib.Networks.BlockEntityNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPressureValve
+ppex derives class ExpandedLib.Networks.BlockEntityNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityValve
+smex derives class ExpandedLib.Networks.BlockEntityNetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanal
+smex derives class ExpandedLib.Networks.BlockEntityNetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalMoldPedestal
+smex derives class ExpandedLib.Networks.BlockEntityNetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalStart
+smex derives class ExpandedLib.Networks.BlockEntityNetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalTap
+smex derives class ExpandedLib.Networks.BlockEntityNetworkNode SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityTuyere
+ppex derives class ExpandedLib.Networks.BlockNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockFluidIntake
+ppex derives class ExpandedLib.Networks.BlockNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives class ExpandedLib.Networks.BlockNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives class ExpandedLib.Networks.BlockNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives class ExpandedLib.Networks.BlockNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives class ExpandedLib.Networks.BlockNetworkNode PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+smex derives class ExpandedLib.Networks.BlockNetworkNode SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanal
+smex derives class ExpandedLib.Networks.BlockNetworkNode SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalMoldPedestal
+smex derives class ExpandedLib.Networks.BlockNetworkNode SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalStart
+smex derives class ExpandedLib.Networks.BlockNetworkNode SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalTap
+smex derives class ExpandedLib.Networks.BlockNetworkNode SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives class ExpandedLib.Networks.BlockNetworkNode SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives class ExpandedLib.Structures.BlockEntityMultiblockMachine PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerCornish
+ppex derives class ExpandedLib.Structures.BlockEntityMultiblockMachine PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerLancashire
+ppex derives class ExpandedLib.Structures.BlockEntityMultiblockMachine PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntityBoiler
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockMachine SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityBlastFurnace
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockMachine SteelmakingExpanded.BlockStructures.Converter.BlockEntities.BlockEntityConverterControl
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockMachine SteelmakingExpanded.BlockStructures.CowperStove.BlockEntities.BlockEntityCowperStove
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockMachine SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+ppex derives class ExpandedLib.Structures.BlockEntityMultiblockStructure PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerCornish
+ppex derives class ExpandedLib.Structures.BlockEntityMultiblockStructure PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerLancashire
+ppex derives class ExpandedLib.Structures.BlockEntityMultiblockStructure PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntityBoiler
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockStructure SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityBlastFurnace
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockStructure SteelmakingExpanded.BlockStructures.Converter.BlockEntities.BlockEntityConverterControl
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockStructure SteelmakingExpanded.BlockStructures.CowperStove.BlockEntities.BlockEntityCowperStove
+smex derives class ExpandedLib.Structures.BlockEntityMultiblockStructure SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+ppex derives interface ExpandedLib.Assembling.ICapOverlayMesh PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives interface ExpandedLib.Assembling.ICapOverlayMesh PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Assembling.ICapOverlayMesh PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives interface ExpandedLib.Assembling.ICapOverlayMesh PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives interface ExpandedLib.Assembling.ICapOverlayMesh PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+smex derives interface ExpandedLib.Assembling.ICapOverlayMesh SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives interface ExpandedLib.Assembling.ICapOverlayMesh SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives interface ExpandedLib.Config.IExVersionedConfig PipesAndPowerExpanded.PpexConfig
+ppex derives interface ExpandedLib.Config.IExVersionedConfig PipesAndPowerExpanded.PpexRecipeConfig
+smex derives interface ExpandedLib.Config.IExVersionedConfig SteelmakingExpanded.SmexConfig
+smex derives interface ExpandedLib.Config.IExVersionedConfig SteelmakingExpanded.SmexRecipeConfig
+ppex derives interface ExpandedLib.Definitions.IExBlockDefProvider PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives interface ExpandedLib.Definitions.IExBlockDefProvider PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Definitions.IExBlockDefProvider PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives interface ExpandedLib.Definitions.IExBlockDefProvider PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives interface ExpandedLib.Definitions.IExBlockDefProvider PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+smex derives interface ExpandedLib.Definitions.IExBlockDefProvider SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives interface ExpandedLib.Definitions.IExBlockDefProvider SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+smex derives interface ExpandedLib.Industry.Molten.IChiselableMolten SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenBarrel
+smex derives interface ExpandedLib.Industry.Molten.IChiselableMolten SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanal
+smex derives interface ExpandedLib.Industry.Molten.IChiselableMolten SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalMoldPedestal
+smex derives interface ExpandedLib.Industry.Molten.IChiselableMolten SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalStart
+smex derives interface ExpandedLib.Industry.Molten.IChiselableMolten SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalTap
+smex derives interface ExpandedLib.Industry.Molten.IChiselableMolten SteelmakingExpanded.BlockStructures.Converter.BlockEntities.BlockEntityConverterBessemer
+smex derives interface ExpandedLib.Industry.Molten.IMoltenCell SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanal
+smex derives interface ExpandedLib.Industry.Molten.IMoltenCell SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalMoldPedestal
+smex derives interface ExpandedLib.Industry.Molten.IMoltenCell SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalStart
+smex derives interface ExpandedLib.Industry.Molten.IMoltenCell SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalTap
+ppex derives interface ExpandedLib.Industry.Pipes.IBurstablePipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives interface ExpandedLib.Industry.Pipes.IBurstablePipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Industry.Pipes.IBurstablePipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives interface ExpandedLib.Industry.Pipes.IBurstablePipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives interface ExpandedLib.Industry.Pipes.IBurstablePipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+smex derives interface ExpandedLib.Industry.Pipes.IBurstablePipe SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives interface ExpandedLib.Industry.Pipes.IBurstablePipe SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives interface ExpandedLib.Industry.Pipes.IChimneyVentable PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Industry.Pipes.IChimneyVentable PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+smex derives interface ExpandedLib.Industry.Pipes.IChimneyVentable SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+smex derives interface ExpandedLib.Industry.Pipes.IPipeDraught SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+ppex derives interface ExpandedLib.Industry.Pipes.IPipeNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPipeOutlet
+ppex derives interface ExpandedLib.Industry.Pipes.IPipeNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPressureValve
+ppex derives interface ExpandedLib.Industry.Pipes.IPipeNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityValve
+smex derives interface ExpandedLib.Industry.Pipes.IPipeNode SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityTuyere
+smex derives interface ExpandedLib.Industry.Pipes.IPipeNode SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+ppex derives interface ExpandedLib.Industry.Pipes.IPipeVentSource PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Industry.Pipes.IPipeVentSource PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+smex derives interface ExpandedLib.Industry.Pipes.IPipeVentSource SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives interface ExpandedLib.Industry.Pipes.IThroughputLimitedPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives interface ExpandedLib.Industry.Pipes.IThroughputLimitedPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Industry.Pipes.IThroughputLimitedPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives interface ExpandedLib.Industry.Pipes.IThroughputLimitedPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives interface ExpandedLib.Industry.Pipes.IThroughputLimitedPipe PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+smex derives interface ExpandedLib.Industry.Pipes.IThroughputLimitedPipe SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives interface ExpandedLib.Industry.Pipes.IThroughputLimitedPipe SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerCornish
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerLancashire
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntityBoiler
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineCornish
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineFluidPump
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineMpGenerator
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineWatt
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngine
+ppex derives interface ExpandedLib.Machines.IProductionHostOwner PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine
+smex derives interface ExpandedLib.Machines.IProductionHostOwner SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityBlastFurnace
+smex derives interface ExpandedLib.Machines.IProductionHostOwner SteelmakingExpanded.BlockStructures.Converter.BlockEntities.BlockEntityConverterControl
+smex derives interface ExpandedLib.Machines.IProductionHostOwner SteelmakingExpanded.BlockStructures.CowperStove.BlockEntities.BlockEntityCowperStove
+smex derives interface ExpandedLib.Machines.IProductionHostOwner SteelmakingExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineAirBlower
+smex derives interface ExpandedLib.Machines.IProductionHostOwner SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerCornish
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerLancashire
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntityBoiler
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineCornish
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineFluidPump
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineMpGenerator
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineWatt
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngine
+ppex derives interface ExpandedLib.Machines.IProductionReadiness PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine
+smex derives interface ExpandedLib.Machines.IProductionReadiness SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityBlastFurnace
+smex derives interface ExpandedLib.Machines.IProductionReadiness SteelmakingExpanded.BlockStructures.Converter.BlockEntities.BlockEntityConverterControl
+smex derives interface ExpandedLib.Machines.IProductionReadiness SteelmakingExpanded.BlockStructures.CowperStove.BlockEntities.BlockEntityCowperStove
+smex derives interface ExpandedLib.Machines.IProductionReadiness SteelmakingExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineAirBlower
+smex derives interface ExpandedLib.Machines.IProductionReadiness SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+ppex derives interface ExpandedLib.Migrations.IBlockCodeMigration PipesAndPowerExpanded.BlockMigrations.PipeMigration
+smex derives interface ExpandedLib.Migrations.IBlockCodeMigration SteelmakingExpanded.BlockMigrations.BessemerToConverterMigration
+smex derives interface ExpandedLib.Migrations.IBlockCodeMigration SteelmakingExpanded.BlockMigrations.BlastFurnaceTierMigration
+smex derives interface ExpandedLib.Migrations.IBlockCodeMigration SteelmakingExpanded.BlockMigrations.BrickVariantMigration
+smex derives interface ExpandedLib.Migrations.IBlockCodeMigration SteelmakingExpanded.BlockMigrations.PpexMigration
+smex derives interface ExpandedLib.Migrations.IBlockCodeMigration SteelmakingExpanded.BlockMigrations.ToolMoldDomainMigration
+smex derives interface ExpandedLib.Migrations.IBlockEntityMigration SteelmakingExpanded.BlockMigrations.ToolMoldDomainMigration
+smex derives interface ExpandedLib.Migrations.IBlockRemoval SteelmakingExpanded.BlockMigrations.GasPipeRemoval
+smex derives interface ExpandedLib.Migrations.IBlockRemoval SteelmakingExpanded.BlockMigrations.MoldRemoval
+smex derives interface ExpandedLib.Migrations.IItemCodeMigration SteelmakingExpanded.BlockMigrations.BurdenRenameMigration
+smex derives interface ExpandedLib.Migrations.IItemCodeMigration SteelmakingExpanded.BlockMigrations.CrushedCokeMigration
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockFluidIntake
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockSteamCondenser
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.Boiler.BlockBoiler
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerCornish
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerLancashire
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.Engine.BlockEngine
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineCornish
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineFluidPump
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineWatt
+ppex derives interface ExpandedLib.Networks.INetworkConnector PipesAndPowerExpanded.BlockStructures.ManualPump.Blocks.BlockManualFluidPump
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanal
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalMoldPedestal
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalStart
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalTap
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockStructures.Converter.Blocks.BlockConverterIntake
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockStructures.CowperStove.Blocks.BlockCowperStoveIntake
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockStructures.Engine.Blocks.BlockEngineAirBlower
+smex derives interface ExpandedLib.Networks.INetworkConnector SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockFluidIntake
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipeOutlet
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPressureValve
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockSteamCondenser
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockValve
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.Boiler.BlockBoiler
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerCornish
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerLancashire
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.Engine.BlockEngine
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineCornish
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineFluidPump
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineWatt
+ppex derives interface ExpandedLib.Networks.INetworkMember PipesAndPowerExpanded.BlockStructures.ManualPump.Blocks.BlockManualFluidPump
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanal
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalMoldPedestal
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalStart
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockNetworkMolten.Blocks.BlockMoltenCanalTap
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockStructures.Converter.Blocks.BlockConverterIntake
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockStructures.CowperStove.Blocks.BlockCowperStoveIntake
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockStructures.Engine.Blocks.BlockEngineAirBlower
+smex derives interface ExpandedLib.Networks.INetworkMember SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+ppex derives interface ExpandedLib.Networks.INetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityFluidIntake
+ppex derives interface ExpandedLib.Networks.INetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPipeOutlet
+ppex derives interface ExpandedLib.Networks.INetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPressureValve
+ppex derives interface ExpandedLib.Networks.INetworkNode PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities.BlockEntityValve
+smex derives interface ExpandedLib.Networks.INetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanal
+smex derives interface ExpandedLib.Networks.INetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalMoldPedestal
+smex derives interface ExpandedLib.Networks.INetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalStart
+smex derives interface ExpandedLib.Networks.INetworkNode SteelmakingExpanded.BlockNetworkMolten.BlockEntities.BlockEntityMoltenCanalTap
+smex derives interface ExpandedLib.Networks.INetworkNode SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityTuyere
+smex derives interface ExpandedLib.Networks.INetworkNode SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+smex derives interface ExpandedLib.Registries.IExSubCommand SteelmakingExpanded.Commands.MoldsSubCommand
+ppex derives interface ExpandedLib.Structures.IFillerHost PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerCornish
+ppex derives interface ExpandedLib.Structures.IFillerHost PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerLancashire
+ppex derives interface ExpandedLib.Structures.IFillerHost PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineCornish
+ppex derives interface ExpandedLib.Structures.IFillerHost PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineWatt
+ppex derives interface ExpandedLib.Structures.IFillerHost PipesAndPowerExpanded.BlockStructures.ManualPump.Blocks.BlockManualFluidPump
+ppex derives interface ExpandedLib.Structures.IFillerHost PipesAndPowerExpanded.BlockStructures.MpPump.Blocks.BlockMpFluidPump
+smex derives interface ExpandedLib.Structures.IFillerHost SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockMpBlower
+smex derives interface ExpandedLib.Structures.IFillerHost SteelmakingExpanded.BlockStructures.Converter.Blocks.BlockConverterBessemer
+smex derives interface ExpandedLib.Structures.IFillerHostedBehavior SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BEBehaviorMpBlowerPort
+ppex derives interface ExpandedLib.Structures.IFillerInteractionTarget PipesAndPowerExpanded.BlockStructures.Boiler.BlockBoiler
+ppex derives interface ExpandedLib.Structures.IFillerInteractionTarget PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerCornish
+ppex derives interface ExpandedLib.Structures.IFillerInteractionTarget PipesAndPowerExpanded.BlockStructures.Boiler.Blocks.BlockBoilerLancashire
+ppex derives interface ExpandedLib.Structures.IFillerInteractionTarget PipesAndPowerExpanded.BlockStructures.Engine.BlockEngine
+ppex derives interface ExpandedLib.Structures.IFillerInteractionTarget PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineCornish
+ppex derives interface ExpandedLib.Structures.IFillerInteractionTarget PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineWatt
+ppex derives interface ExpandedLib.Structures.IFillerInteractionTarget PipesAndPowerExpanded.BlockStructures.ManualPump.Blocks.BlockManualFluidPump
+smex derives interface ExpandedLib.Structures.IFillerInteractionTarget SteelmakingExpanded.BlockStructures.Converter.Blocks.BlockConverterBessemer
+ppex derives interface ExpandedLib.Structures.IMultiblockLayoutOwner PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerCornish
+ppex derives interface ExpandedLib.Structures.IMultiblockLayoutOwner PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities.BlockEntityBoilerLancashire
+ppex derives interface ExpandedLib.Structures.IMultiblockLayoutOwner PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntityBoiler
+smex derives interface ExpandedLib.Structures.IMultiblockLayoutOwner SteelmakingExpanded.BlockStructures.BlastFurnace.BlockEntities.BlockEntityBlastFurnace
+smex derives interface ExpandedLib.Structures.IMultiblockLayoutOwner SteelmakingExpanded.BlockStructures.Converter.BlockEntities.BlockEntityConverterControl
+smex derives interface ExpandedLib.Structures.IMultiblockLayoutOwner SteelmakingExpanded.BlockStructures.CowperStove.BlockEntities.BlockEntityCowperStove
+smex derives interface ExpandedLib.Structures.IMultiblockLayoutOwner SteelmakingExpanded.BlockStructures.SmokeStack.BlockEntities.BlockEntitySmokeStack
+smex field protected instance ExpandedLib.Helpers.SurfaceRenderer Api:Vintagestory.API.Client.ICoreClientAPI
+ppex field protected instance ExpandedLib.Networks.BlockEntityNetworkNode _networkState:System.Object
+ppex field protected instance ExpandedLib.Networks.BlockEntityNetworkNode _savedNetworkState:System.Object
+smex field protected instance ExpandedLib.Structures.BlockEntityMultiblockStructure _currentAngle:System.Int32
+smex field public static ExpandedLib.Industry.Helpers.ExParticles GlowSpark:System.Int32
+smex field public static ExpandedLib.Industry.Helpers.ExParticles Smoke:System.Int32
+smex field public static ExpandedLib.Industry.Helpers.ExSounds AnvilHit:Vintagestory.API.Common.AssetLocation
+ppex,smex field public static ExpandedLib.Industry.Helpers.ExSounds AnvilMergeHit:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Bellows:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Build:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds CokeOvenDoorClose:Vintagestory.API.Common.AssetLocation
+ppex,smex field public static ExpandedLib.Industry.Helpers.ExSounds CokeOvenDoorOpen:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Embers:Vintagestory.API.Common.AssetLocation
+ppex,smex field public static ExpandedLib.Industry.Helpers.ExSounds Extinguish:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Fire:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds GearboxTurn:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds HeavyMetalHit:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Ignite:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Ingot:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Latch:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds Lava:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds MediumExplosion:Vintagestory.API.Common.AssetLocation
+ppex,smex field public static ExpandedLib.Industry.Helpers.ExSounds MetalGrinding:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds MoltenMetal:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds PlanetaryGears:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds PourMetal:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds Sizzle:Vintagestory.API.Common.AssetLocation
+smex field public static ExpandedLib.Industry.Helpers.ExSounds StoneCrush:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds Swoosh:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds ToggleSwitch:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds TorchUnequip:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds WaterPour:Vintagestory.API.Common.AssetLocation
+ppex field public static ExpandedLib.Industry.Helpers.ExSounds Watering:Vintagestory.API.Common.AssetLocation
+ppex,smex method protected instance ExpandedLib.Helpers.SurfaceRenderer .ctor`0(Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Client.ICoreClientAPI,Vintagestory.API.MathTools.Cuboidf[],System.Single,System.Boolean):System.Void
+ppex method protected instance ExpandedLib.Industry.Pipes.BlockEntityPipe set_Pressure`0(System.Single):System.Void
+ppex method protected instance ExpandedLib.Machines.BlockEntityProductionMachine .ctor`0():System.Void
+ppex,smex method protected instance ExpandedLib.Networks.BlockEntityNetworkNode .ctor`0():System.Void
+ppex,smex method protected instance ExpandedLib.Networks.BlockNetworkNode .ctor`0():System.Void
+smex method protected instance ExpandedLib.Networks.BlockNetworkNode CanWrenchRotate`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos):System.Boolean
+smex method protected instance ExpandedLib.Networks.BlockNetworkNode GetRotations`0(System.String,System.Single&,System.Single&,System.Single&):System.Void
+ppex,smex method protected instance ExpandedLib.Structures.BlockEntityMultiblockMachine .ctor`0():System.Void
+smex method protected instance ExpandedLib.Structures.BlockEntityMultiblockStructure EnsureStructureLoaded`0():System.Void
+smex method protected instance ExpandedLib.Structures.BlockEntityMultiblockStructure GetGlobalPos`0(System.Int32,System.Int32,System.Int32):Vintagestory.API.MathTools.BlockPos
+ppex method protected instance ExpandedLib.Structures.BlockEntityMultiblockStructure IncompleteBlockCount`0(System.Action`1<ExpandedLib.Structures.BlockEntityMultiblockStructure/MissingCell>):System.Int32
+ppex,smex method protected instance ExpandedLib.Structures.BlockEntityMultiblockStructure SetStructureAngle`0(System.Int32,System.Int32):System.Void
+ppex,smex method protected instance ExpandedLib.Structures.BlockEntityMultiblockStructure UpdateStructureRotation`0():System.Void
+ppex method public instance ExpandedLib.Blocks.ExRightClickConstructable GetConstructionDrops`0(System.Single,System.Random):Vintagestory.API.Common.ItemStack[]
+ppex,smex method public instance ExpandedLib.Blocks.ExRightClickConstructable add_OnShapeChanged`0(System.Action`1<Vintagestory.API.Common.CompositeShape>):System.Void
+ppex,smex method public instance ExpandedLib.Blocks.ExRightClickConstructable get_IsComplete`0():System.Boolean
+ppex,smex method public instance ExpandedLib.Blocks.ExRightClickConstructable get_shape`0():Vintagestory.API.Common.CompositeShape
+ppex,smex method public instance ExpandedLib.Blocks.ExRightClickConstructable remove_OnShapeChanged`0(System.Action`1<Vintagestory.API.Common.CompositeShape>):System.Void
+ppex method public instance ExpandedLib.Catalogues.IMediumTaxonomy Compatible`0(System.String,System.String):System.Boolean
+ppex,smex method public instance ExpandedLib.Config.ExConfigAccessorAttribute .ctor`0(System.Type):System.Void
+ppex method public instance ExpandedLib.Config.ExConfigDocument GetSection`1(System.String):!!0
+ppex method public instance ExpandedLib.Config.ExConfigDocument HasSection`0(System.String):System.Boolean
+ppex,smex method public instance ExpandedLib.Config.ExConfigMigration .ctor`0():System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigMigration set_ResetFields`0(System.String[]):System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigMigration set_ToVersion`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigRangeAttribute .ctor`0(System.Double,System.Double):System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegisterAttribute .ctor`0(System.String,System.String):System.Void
+ppex method public instance ExpandedLib.Config.ExConfigRegisterAttribute get_LegacyFileNames`0():System.String[]
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegisterAttribute set_LegacyFileNames`0(System.String[]):System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegisterAttribute set_Manageable`0(System.Boolean):System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegister`1 .ctor`0(System.String,System.String,ExpandedLib.Config.ExConfigMigration[]):System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegister`1 Load`0(Vintagestory.API.Common.ICoreAPI):System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegister`1 Save`0():System.Void
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegister`1 get_Config`0():!0
+ppex,smex method public instance ExpandedLib.Config.ExConfigRegister`1 set_LegacyFileNames`0(System.Collections.Generic.IReadOnlyList`1<System.String>):System.Void
+ppex method public instance ExpandedLib.Helpers.GraceTimer FromTree`0(Vintagestory.API.Datastructures.ITreeAttribute,System.String):System.Void
+ppex method public instance ExpandedLib.Helpers.GraceTimer Remaining`0(System.Single):System.Single
+ppex method public instance ExpandedLib.Helpers.GraceTimer Reset`0():System.Void
+ppex method public instance ExpandedLib.Helpers.GraceTimer ToTree`0(Vintagestory.API.Datastructures.ITreeAttribute,System.String):System.Void
+ppex method public instance ExpandedLib.Helpers.GraceTimer Update`0(System.Boolean,System.Single,System.Single):System.Boolean
+ppex method public instance ExpandedLib.Helpers.GraceTimer get_IsCounting`0():System.Boolean
+ppex,smex method public instance ExpandedLib.Helpers.SurfaceRenderer Dispose`0():System.Void
+ppex,smex method public instance ExpandedLib.Industry.Helpers.ExSoundLoop .ctor`0(Vintagestory.API.Common.AssetLocation,System.Single,System.Single,System.Single):System.Void
+ppex,smex method public instance ExpandedLib.Industry.Helpers.ExSoundLoop Dispose`0():System.Void
+ppex,smex method public instance ExpandedLib.Industry.Helpers.ExSoundLoop Update`0(Vintagestory.API.Common.ICoreAPI,Vintagestory.API.MathTools.BlockPos,System.Boolean):System.Void
+ppex method public instance ExpandedLib.Industry.Helpers.ExSoundLoop set_Pitch`0(System.Single):System.Void
+ppex method public instance ExpandedLib.Industry.Helpers.ExSoundLoop set_Volume`0(System.Single):System.Void
+smex method public instance ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort .ctor`0(Vintagestory.API.Common.BlockEntity):System.Void
+smex method public instance ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort GetResistance`0():System.Single
+smex method public instance ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort get_CurrentAngleRad`0():System.Single
+smex method public instance ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort get_IsTurning`0():System.Boolean
+smex method public instance ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort get_Speed`0():System.Single
+smex method public instance ExpandedLib.Industry.Molten.IChiselableMolten ChiselOut`0():Vintagestory.API.Common.ItemStack
+smex method public instance ExpandedLib.Industry.Molten.IChiselableMolten get_CanChiselOut`0():System.Boolean
+smex method public instance ExpandedLib.Industry.Molten.IChiselableMolten get_ChiselBlockedError`0():System.String
+smex method public instance ExpandedLib.Industry.Molten.IChiselableMolten get_HasChiselableContent`0():System.Boolean
+smex method public instance ExpandedLib.Industry.Molten.IMoltenCell EnsureMetalStack`0(Vintagestory.API.Common.IWorldAccessor):System.Void
+smex method public instance ExpandedLib.Industry.Molten.IMoltenCell PushMetalRaw`0(System.Int32,System.String,System.Single,Vintagestory.API.Common.IWorldAccessor):System.Int32
+smex method public instance ExpandedLib.Industry.Molten.IMoltenCell UpdateThermal`0(Vintagestory.API.Common.IWorldAccessor):System.Void
+smex method public instance ExpandedLib.Industry.Molten.IMoltenCell get_AcceptsSubMinimumFlow`0():System.Boolean
+smex method public instance ExpandedLib.Industry.Molten.IMoltenCell get_FlowRules`0():System.Nullable`1<ExpandedLib.Industry.Molten.MoltenFlowRules>
+smex method public instance ExpandedLib.Industry.Molten.IMoltenCell get_IsFlowSource`0():System.Boolean
+smex method public instance ExpandedLib.Industry.Molten.MoltenFlowRules .ctor`0(System.Int32,System.Int32,System.Boolean,System.Boolean):System.Void
+ppex,smex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe .ctor`0():System.Void
+ppex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe GetBlockInfo`0(Vintagestory.API.Common.IPlayer,System.Text.StringBuilder):System.Void
+ppex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe Initialize`0(Vintagestory.API.Common.ICoreAPI):System.Void
+ppex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe OnBlockRemoved`0():System.Void
+ppex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+smex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe TryConsume`0(System.Single):System.Single
+smex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe get_Medium`0():System.String
+smex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe get_Temperature`0():System.Single
+ppex,smex method public instance ExpandedLib.Industry.Pipes.BlockEntityPipe get_Volume`0():System.Single
+ppex method public instance ExpandedLib.Industry.Pipes.BlockPipe .ctor`0():System.Void
+ppex method public instance ExpandedLib.Industry.Pipes.BlockPipe get_BurstPressure`0():System.Single
+ppex method public instance ExpandedLib.Industry.Pipes.ChimneyVent .ctor`0(System.Func`1<System.Single>):System.Void
+smex method public instance ExpandedLib.Industry.Pipes.IPipeNode TryConsume`0(System.Single):System.Single
+smex method public instance ExpandedLib.Industry.Pipes.IPipeNode TryProduce`0(System.Single,System.Single,System.String,System.Single,System.Boolean):System.Boolean
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetwork HasDraught`0(Vintagestory.API.Common.IBlockAccessor):System.Boolean
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetwork ProduceGasMeasured`0(System.Single,System.Single,System.String,Vintagestory.API.Common.IBlockAccessor,System.Single,System.Boolean):System.Single
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetwork ProduceLiquidMeasured`0(System.Single,System.Single,System.Single,Vintagestory.API.Common.IBlockAccessor):System.Single
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetwork TryConsumeGas`0(System.Single,Vintagestory.API.Common.IBlockAccessor):System.Single
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetwork TryConsumeLiquid`0(System.Single,Vintagestory.API.Common.IBlockAccessor):System.Single
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetwork TryProduceGas`0(System.Single,System.Single,System.String,Vintagestory.API.Common.IBlockAccessor,System.Single,System.Boolean):System.Boolean
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetwork TryProduceLiquid`0(System.Single,System.Single,System.Single,Vintagestory.API.Common.IBlockAccessor):System.Boolean
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetwork get_State`0():ExpandedLib.Industry.Pipes.PipeNetworkState
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_IsLeaking`0():System.Boolean
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_IsLiquid`0():System.Boolean
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_MaxVolume`0():System.Single
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_MediumType`0():System.String
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_Pressure`0():System.Single
+ppex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_SettledPressure`0():System.Single
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_Temperature`0():System.Single
+ppex,smex method public instance ExpandedLib.Industry.Pipes.PipeNetworkState get_Volume`0():System.Single
+ppex method public instance ExpandedLib.Machines.BlockEntityProductionMachine FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex method public instance ExpandedLib.Machines.BlockEntityProductionMachine ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex,smex method public instance ExpandedLib.Networks.BlockEntityNetworkNode FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex,smex method public instance ExpandedLib.Networks.BlockEntityNetworkNode ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex,smex method public instance ExpandedLib.Networks.BlockEntityNetworkNode get_NetworkSystem`0():ExpandedLib.Networks.BlockNetworkModSystem
+ppex,smex method public instance ExpandedLib.Networks.BlockEntityNetworkNode get_NetworkType`0():System.String
+smex method public instance ExpandedLib.Networks.BlockEntityNetworkNode get_Orientation`0():System.String
+ppex method public instance ExpandedLib.Networks.BlockNetwork get_Nodes`0():System.Collections.Generic.HashSet`1<Vintagestory.API.MathTools.BlockPos>
+ppex,smex method public instance ExpandedLib.Networks.BlockNetworkModSystem AddNode`0(Vintagestory.API.Common.IBlockAccessor,Vintagestory.API.MathTools.BlockPos,System.String,System.Boolean):System.Void
+ppex,smex method public instance ExpandedLib.Networks.BlockNetworkModSystem GetConnectedNetworkAcross`0(Vintagestory.API.Common.IBlockAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockFacing):ExpandedLib.Networks.BlockNetwork
+ppex,smex method public instance ExpandedLib.Networks.BlockNetworkModSystem GetNetworkAt`0(Vintagestory.API.MathTools.BlockPos):ExpandedLib.Networks.BlockNetwork
+smex method public instance ExpandedLib.Networks.BlockNetworkModSystem GetOpenConnectorFaces`0(Vintagestory.API.Common.IBlockAccessor,Vintagestory.API.MathTools.BlockPos,ExpandedLib.Networks.INetworkMember):Vintagestory.API.MathTools.BlockFacing[]
+smex method public instance ExpandedLib.Networks.BlockNetworkModSystem RebuildFromRoot`0(Vintagestory.API.Common.IBlockAccessor,Vintagestory.API.MathTools.BlockPos,System.String,System.Boolean):ExpandedLib.Networks.BlockNetwork
+ppex,smex method public instance ExpandedLib.Networks.BlockNetworkModSystem RemoveNode`0(Vintagestory.API.Common.IBlockAccessor,Vintagestory.API.MathTools.BlockPos,System.Boolean):System.Void
+smex method public instance ExpandedLib.Networks.BlockNetworkNode GetConnectorFaces`0():Vintagestory.API.MathTools.BlockFacing[]
+smex method public instance ExpandedLib.Networks.BlockNetworkNode GetDrops`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.IPlayer,System.Single):Vintagestory.API.Common.ItemStack[]
+ppex,smex method public instance ExpandedLib.Networks.BlockNetworkNode GetPlacedBlockInteractionHelp`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.BlockSelection,Vintagestory.API.Common.IPlayer):Vintagestory.API.Client.WorldInteraction[]
+ppex,smex method public instance ExpandedLib.Networks.BlockNetworkNode HasConnectorAt`0(Vintagestory.API.MathTools.BlockFacing):System.Boolean
+smex method public instance ExpandedLib.Networks.BlockNetworkNode OnBlockBroken`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.IPlayer,System.Single):System.Void
+smex method public instance ExpandedLib.Networks.BlockNetworkNode OnBlockPlaced`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.ItemStack):System.Void
+smex method public instance ExpandedLib.Networks.BlockNetworkNode OnLoaded`0(Vintagestory.API.Common.ICoreAPI):System.Void
+smex method public instance ExpandedLib.Networks.BlockNetworkNode OnNeighbourBlockChange`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockPos):System.Void
+ppex method public instance ExpandedLib.Networks.BlockNetworkNode RecalculateAndSyncOrientations`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos):System.Void
+ppex method public instance ExpandedLib.Networks.BlockNetworkNode TryPlaceBlock`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.ItemStack,Vintagestory.API.Common.BlockSelection,System.String&):System.Boolean
+ppex,smex method public instance ExpandedLib.Networks.BlockNetworkNode get_Orientation`0():System.String
+smex method public instance ExpandedLib.Networks.BlockNetworkNode get_Type`0():System.String
+ppex,smex method public instance ExpandedLib.Registries.BlockEntityBehaviorRegisterAttribute .ctor`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Registries.BlockEntityRegisterAttribute .ctor`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Registries.BlockRegisterAttribute .ctor`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Registries.ExPublishedSaveKeysAttribute .ctor`0():System.Void
+smex method public instance ExpandedLib.Registries.ItemRegisterAttribute .ctor`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeCostEntry .ctor`0():System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeCostEntry set_Match`0(System.String):System.Void
+ppex method public instance ExpandedLib.Registries.RecipeCostEntry set_Profiles`0(System.Collections.Generic.Dictionary`2<System.String,ExpandedLib.Registries.RecipeProfileCost>):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeCostEntry set_Type`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeProfile .ctor`0():System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeProfile set_Catalogue`0(System.Func`1<System.Collections.Generic.IDictionary`2<System.String,ExpandedLib.Registries.RecipeCostEntry>>):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeProfile set_Code`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeProfile set_Defaults`0(System.Func`1<System.Collections.Generic.IReadOnlyDictionary`2<System.String,ExpandedLib.Registries.RecipeCostEntry>>):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeProfile set_GetLevel`0(System.Func`1<System.String>):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeProfile set_SaveCatalogue`0(System.Action):System.Void
+ppex,smex method public instance ExpandedLib.Registries.RecipeProfile set_SetLevel`0(System.Action`1<System.String>):System.Void
+ppex method public instance ExpandedLib.Registries.RecipeProfileCost .ctor`0():System.Void
+ppex method public instance ExpandedLib.Registries.RecipeProfileCost set_Quantity`0(System.Nullable`1<System.Int32>):System.Void
+smex method public instance ExpandedLib.Registries.SubCommandRegisterAttribute .ctor`0():System.Void
+smex method public instance ExpandedLib.Registries.SubCommandRegisterAttribute set_Side`0(Vintagestory.API.Common.EnumAppSide):System.Void
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityMultiblockMachine FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityMultiblockMachine ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityMultiblockStructure Initialize`0(Vintagestory.API.Common.ICoreAPI):System.Void
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityMultiblockStructure OnBlockRemoved`0():System.Void
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityMultiblockStructure OnBlockUnloaded`0():System.Void
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityMultiblockStructure get_StructureComplete`0():System.Boolean
+smex method public instance ExpandedLib.Structures.BlockEntityStructureFiller SetHostedBehaviors`0(ExpandedLib.Structures.FillerBehavior[]):System.Void
+smex method public instance ExpandedLib.Structures.BlockEntityStructureFiller get_Principal`0():Vintagestory.API.MathTools.BlockPos
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityStructureFiller set_PortFace`0(System.String):System.Void
+ppex,smex method public instance ExpandedLib.Structures.BlockEntityStructureFiller set_PortNetworkType`0(System.String):System.Void
+smex method public instance ExpandedLib.Structures.FillerCell get_Behaviors`0():ExpandedLib.Structures.FillerBehavior[]
+smex method public instance ExpandedLib.Structures.FillerCell get_Pos`0():Vintagestory.API.MathTools.BlockPos
+ppex method public instance ExpandedLib.Structures.IFillerInteractionTarget GetFillerInteractionHelp`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.BlockSelection,Vintagestory.API.Common.IPlayer,Vintagestory.API.MathTools.BlockPos):Vintagestory.API.Client.WorldInteraction[]
+ppex method public instance ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStart`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Boolean
+ppex method public instance ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStep`0(System.Single,Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Boolean
+ppex method public instance ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStop`0(System.Single,Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Void
+ppex,smex method public static ExpandedLib.Blocks.ExRccSettings RegisterBrokenDropsRatio`0(System.String,System.Func`1<System.Single>):System.Void
+ppex method public static ExpandedLib.Catalogues.ExLiquids get_Taxonomy`0():ExpandedLib.Catalogues.IMediumTaxonomy
+smex method public static ExpandedLib.Checks.ExlibChecks Exempt`0(System.String,System.String,System.String,System.String):System.Void
+ppex method public static ExpandedLib.Checks.ExlibChecks Exempt`0(System.String,System.String,System.String[],System.String):System.Void
+smex method public static ExpandedLib.Checks.ExlibChecks Produces`0(System.String,System.String,System.String):System.Void
+ppex method public static ExpandedLib.Config.ExConfigDocument ForFile`0(Vintagestory.API.Common.ICoreAPI,System.String):ExpandedLib.Config.ExConfigDocument
+ppex,smex method public static ExpandedLib.Config.ExConfigProfiles Register`0(ExpandedLib.Config.IExConfigAccess):System.Void
+ppex method public static ExpandedLib.ExlibValues get_EvaporationLitresPerDay`0():System.Single
+ppex method public static ExpandedLib.ExlibValues get_GasLeakRate`0():System.Single
+ppex method public static ExpandedLib.ExlibValues get_LiquidLeakRate`0():System.Single
+ppex,smex method public static ExpandedLib.ExlibValues get_LitresPerPipe`0():System.Single
+smex method public static ExpandedLib.Helpers.ExBlockNames Decorate`0(Vintagestory.API.Common.Block,System.String):System.String
+ppex,smex method public static ExpandedLib.Helpers.ExContentGate HideFromCreativeAndHandbook`0(Vintagestory.API.Common.ICoreAPI,System.Func`2<Vintagestory.API.Common.CollectibleObject,System.Boolean>):System.Int32
+ppex,smex method public static ExpandedLib.Helpers.ExCreativeTabs EnsureTab`0(System.String):System.Void
+smex method public static ExpandedLib.Helpers.ExInventory CountHotbar`0(Vintagestory.API.Common.IPlayer,System.Func`2<Vintagestory.API.Common.ItemStack,System.Boolean>):System.Int32
+ppex method public static ExpandedLib.Helpers.ExInventory Count`0(Vintagestory.API.Common.IPlayer,System.Func`2<Vintagestory.API.Common.ItemStack,System.Boolean>):System.Int32
+smex method public static ExpandedLib.Helpers.ExInventory TakeHotbar`0(Vintagestory.API.Common.IPlayer,System.Func`2<Vintagestory.API.Common.ItemStack,System.Boolean>,System.Int32):System.Int32
+ppex method public static ExpandedLib.Helpers.ExInventory Take`0(Vintagestory.API.Common.IPlayer,System.Func`2<Vintagestory.API.Common.ItemStack,System.Boolean>,System.Int32):System.Int32
+ppex,smex method public static ExpandedLib.Helpers.ExItems WrenchStacks`0(Vintagestory.API.Common.IWorldAccessor):Vintagestory.API.Common.ItemStack[]
+ppex,smex method public static ExpandedLib.Helpers.ExMeasure FlowRate`0(System.Single,System.String):System.String
+ppex method public static ExpandedLib.Helpers.ExMeasure PressureRange`0(System.Single,System.Single,System.String):System.String
+ppex,smex method public static ExpandedLib.Helpers.ExMeasure Pressure`0(System.Single,System.String):System.String
+smex method public static ExpandedLib.Helpers.ExMeasure TemperatureDelta`0(System.Single,System.String):System.String
+ppex,smex method public static ExpandedLib.Helpers.ExMeasure Temperature`0(System.Single,System.String):System.String
+ppex method public static ExpandedLib.Helpers.ExMeasure VolumeRange`0(System.Single,System.Single,System.String):System.String
+ppex,smex method public static ExpandedLib.Helpers.ExMeasure Volume`0(System.Single,System.String):System.String
+ppex,smex method public static ExpandedLib.Helpers.ExOrientation AngleFromSide`0(System.String):System.Int32
+smex method public static ExpandedLib.Helpers.ExOrientation GlobalPos`0(Vintagestory.API.MathTools.BlockPos,System.Int32,System.Int32,System.Int32,System.Int32):Vintagestory.API.MathTools.BlockPos
+ppex,smex method public static ExpandedLib.Helpers.ExOrientation RotateAroundCenter`0(System.Single&,System.Single&,System.Int32,System.Single):System.Void
+ppex method public static ExpandedLib.Helpers.ExOrientation RotateBoxes`0(Vintagestory.API.MathTools.Cuboidf[],System.Int32):Vintagestory.API.MathTools.Cuboidf[]
+ppex,smex method public static ExpandedLib.Helpers.ExOrientation RotateFacing`0(Vintagestory.API.MathTools.BlockFacing,System.Int32):Vintagestory.API.MathTools.BlockFacing
+smex method public static ExpandedLib.Helpers.ExOrientation RotateOffset`0(System.Int32,System.Int32,System.Int32,System.Int32):Vintagestory.API.MathTools.Vec3i
+ppex method public static ExpandedLib.Helpers.ExOrientation RotateOffset`0(Vintagestory.API.MathTools.Vec3i,System.Int32):Vintagestory.API.MathTools.Vec3i
+ppex,smex method public static ExpandedLib.Helpers.ExOrientation WorldPosFromAttr`0(Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Datastructures.JsonObject,Vintagestory.API.MathTools.Vec3i,System.Int32):Vintagestory.API.MathTools.BlockPos
+ppex method public static ExpandedLib.Helpers.ExWorldData Get`1(Vintagestory.API.Server.ICoreServerAPI,System.String,System.String,!!0):!!0
+ppex method public static ExpandedLib.Helpers.ExWorldData Set`1(Vintagestory.API.Server.ICoreServerAPI,System.String,System.String,!!0):System.Void
+smex method public static ExpandedLib.Industry.Helpers.ExParticles AirInhale`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.Vec3d,System.Int32):System.Void
+smex method public static ExpandedLib.Industry.Helpers.ExParticles FallingDust`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos):System.Void
+smex method public static ExpandedLib.Industry.Helpers.ExParticles GasColor`0(System.String,System.Boolean):System.Nullable`1<System.Int32>
+smex method public static ExpandedLib.Industry.Helpers.ExParticles GasLeak`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockFacing,System.Single):System.Void
+ppex method public static ExpandedLib.Industry.Helpers.ExParticles GasVent`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockFacing,System.String):System.Void
+smex method public static ExpandedLib.Industry.Helpers.ExParticles RisingPlume`0(Vintagestory.API.Common.IWorldAccessor,System.Int32,Vintagestory.API.MathTools.Vec3d,Vintagestory.API.MathTools.Vec3d,Vintagestory.API.MathTools.Vec3f,Vintagestory.API.MathTools.Vec3f,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Nullable`1<Vintagestory.API.MathTools.EvolvingNatFloat>,System.Nullable`1<Vintagestory.API.MathTools.EvolvingNatFloat>):System.Void
+ppex method public static ExpandedLib.Industry.Helpers.ExParticles SmokeCloud`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.Vec3d,System.Int32):System.Void
+ppex method public static ExpandedLib.Industry.Helpers.ExParticles SteamPlume`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,System.Int32):System.Void
+ppex method public static ExpandedLib.Industry.Helpers.ExParticles SteamPuff`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.Vec3d,System.Int32):System.Void
+ppex method public static ExpandedLib.Industry.Helpers.ExParticles WaterJet`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockFacing,System.Single):System.Void
+smex method public static ExpandedLib.Industry.Helpers.ExSounds ClipLengthMs`0(Vintagestory.API.Common.AssetLocation):System.Int64
+ppex method public static ExpandedLib.Industry.Helpers.ExSounds HissSound`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos):System.Void
+ppex,smex method public static ExpandedLib.Industry.Helpers.ExSounds PlayAt`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.AssetLocation,Vintagestory.API.Common.IPlayer,System.Boolean,System.Single,System.Single):System.Void
+ppex,smex method public static ExpandedLib.Industry.Helpers.ExSounds PlayLocal`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.AssetLocation,System.Single,System.Single,System.Boolean):System.Void
+smex method public static ExpandedLib.Industry.Helpers.ExSounds PlayThrottled`0(Vintagestory.API.Common.ICoreAPI,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.AssetLocation,System.Int64&,System.Int64,System.Single,System.Single):System.Void
+ppex,smex method public static ExpandedLib.Industry.Helpers.ExSounds Play`0(Vintagestory.API.Common.ICoreAPI,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.AssetLocation,System.Single,System.Single):System.Void
+ppex method public static ExpandedLib.Industry.Helpers.ExSounds SplashSound`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos):System.Void
+ppex,smex method public static ExpandedLib.Industry.MechanicalPower.MPAnim LockFrameToAngle`0(Vintagestory.API.Common.AnimationUtil,System.String,System.Single,System.Boolean):System.Void
+smex method public static ExpandedLib.Industry.Molten.MoltenChisel ChiselHelp`0(Vintagestory.API.Common.IWorldAccessor,System.String):Vintagestory.API.Client.WorldInteraction
+smex method public static ExpandedLib.Industry.Molten.MoltenChisel IsTool`0(Vintagestory.API.Common.ItemStack,Vintagestory.API.Common.EnumTool):System.Boolean
+smex method public static ExpandedLib.Industry.Molten.MoltenChisel TryChisel`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.MathTools.BlockPos,ExpandedLib.Industry.Molten.IChiselableMolten,Vintagestory.API.Common.AssetLocation,System.Boolean,System.Double):ExpandedLib.Industry.Molten.ChiselOutcome
+smex method public static ExpandedLib.Industry.Molten.MoltenContents Read`0(Vintagestory.API.Common.ItemStack,System.String,Vintagestory.API.Common.IWorldAccessor):System.ValueTuple`2<Vintagestory.API.Common.ItemStack,System.Int32>
+smex method public static ExpandedLib.Industry.Molten.MoltenContents Write`0(Vintagestory.API.Common.ItemStack,System.String,Vintagestory.API.Common.ItemStack,System.Int32):System.Void
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal CreateStack`0(Vintagestory.API.Common.IWorldAccessor,System.String,System.Single,System.Nullable`1<System.Single>):Vintagestory.API.Common.ItemStack
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal DisplayName`0(System.String):System.String
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal FormatTemperature`0(System.Single):System.String
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal GetTemperature`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.ItemStack):System.Single
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal GlowLevel`0(System.Single):System.Byte
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal IsHardened`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.ItemStack):System.Boolean
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal IsLiquid`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.ItemStack):System.Boolean
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal MeltingPointOf`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.ItemStack):System.Single
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal SetCooldownSpeed`0(Vintagestory.API.Common.ItemStack,System.Single):System.Void
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal SetTemperature`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.ItemStack,System.Single):System.Void
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal StateOf`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.ItemStack):ExpandedLib.Industry.Molten.MoltenState
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal SyncCooldownSpeed`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.ItemStack,System.Nullable`1<System.Single>):System.Void
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal get_HardenedThreshold`0():System.Single
+smex method public static ExpandedLib.Industry.Molten.MoltenMetal get_LiquidThreshold`0():System.Single
+ppex,smex method public static ExpandedLib.Machines.MachinePorts ConnectedNetwork`1(Vintagestory.API.Common.BlockEntity,Vintagestory.API.MathTools.BlockFacing):!!0
+ppex,smex method public static ExpandedLib.Machines.MachinePorts NetworkAt`1(Vintagestory.API.Common.BlockEntity,Vintagestory.API.MathTools.BlockPos):!!0
+smex method public static ExpandedLib.Machines.MachinePorts NetworkSystem`0(Vintagestory.API.Common.BlockEntity):ExpandedLib.Networks.BlockNetworkModSystem
+ppex,smex method public static ExpandedLib.Registries.CommandRegistry RegisterAll`0(Vintagestory.API.Common.ICoreAPI,Vintagestory.API.Common.Mod,System.Reflection.Assembly):System.Void
+ppex method public static ExpandedLib.Registries.EntityRegistry AliasBlockEntity`0(Vintagestory.API.Common.ICoreAPI,System.String,System.Type):System.Void
+ppex,smex method public static ExpandedLib.Registries.EntityRegistry RegisterAll`0(Vintagestory.API.Common.ICoreAPI,Vintagestory.API.Common.Mod,System.Reflection.Assembly):System.Void
+ppex,smex method public static ExpandedLib.Registries.ExRecipeProfiles Register`0(ExpandedLib.Registries.RecipeProfile):System.Void
+ppex,smex method public static ExpandedLib.Structures.StructureFillers CanPlace`0(Vintagestory.API.Common.IWorldAccessor,System.Collections.Generic.IEnumerable`1<ExpandedLib.Structures.FillerCell>):System.Boolean
+ppex,smex method public static ExpandedLib.Structures.StructureFillers FootprintCells`0(ExpandedLib.Structures.IFillerHost,Vintagestory.API.MathTools.BlockPos,System.Int32):System.Collections.Generic.List`1<ExpandedLib.Structures.FillerCell>
+ppex,smex method public static ExpandedLib.Structures.StructureFillers PlaceFillers`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,System.Collections.Generic.IEnumerable`1<ExpandedLib.Structures.FillerCell>):System.Void
+ppex,smex method public static ExpandedLib.Structures.StructureFillers RemoveFillers`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,System.Collections.Generic.IEnumerable`1<ExpandedLib.Structures.FillerCell>):System.Void
+ppex,smex override protected ExpandedLib.Helpers.SurfaceRenderer BindSurfaceTexture`0(Vintagestory.API.Client.IRenderAPI):System.Boolean
+ppex,smex override protected ExpandedLib.Helpers.SurfaceRenderer ConfigureShader`0(Vintagestory.API.Client.IStandardShaderProgram,Vintagestory.API.Client.IRenderAPI):System.Void
+ppex,smex override protected ExpandedLib.Helpers.SurfaceRenderer get_ShouldRender`0():System.Boolean
+ppex,smex override protected ExpandedLib.Helpers.SurfaceRenderer get_SurfaceY`0():System.Single
+ppex override protected ExpandedLib.Helpers.SurfaceRenderer get_UseBlend`0():System.Boolean
+ppex override protected ExpandedLib.Machines.BlockEntityProductionMachine OnIdleProductionTick`0(System.Single):System.Void
+ppex override protected ExpandedLib.Machines.BlockEntityProductionMachine OnProductionTick`0(System.Single):System.Void
+ppex override protected ExpandedLib.Machines.BlockEntityProductionMachine get_CanRunProduction`0():System.Boolean
+smex override protected ExpandedLib.Networks.BlockNetworkNode CanWrenchRotate`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos):System.Boolean
+ppex,smex override protected ExpandedLib.Networks.BlockNetworkNode GetFallbackOrientation`0(System.String):System.String
+smex override protected ExpandedLib.Networks.BlockNetworkNode GetRotations`0(System.String,System.Single&,System.Single&,System.Single&):System.Void
+ppex override protected ExpandedLib.Networks.BlockNetworkNode get_IsFullCube`0():System.Boolean
+ppex,smex override protected ExpandedLib.Structures.BlockEntityMultiblockMachine OnProductionTick`0(System.Single):System.Void
+ppex,smex override protected ExpandedLib.Structures.BlockEntityMultiblockStructure GetCompleteMessage`0():System.String
+smex override protected ExpandedLib.Structures.BlockEntityMultiblockStructure GetGlobalPos`0(System.Int32,System.Int32,System.Int32):Vintagestory.API.MathTools.BlockPos
+ppex,smex override protected ExpandedLib.Structures.BlockEntityMultiblockStructure GetIncompleteMessage`0(System.Int32):System.String
+smex override protected ExpandedLib.Structures.BlockEntityMultiblockStructure OnStructureCompleted`0():System.Void
+smex override protected ExpandedLib.Structures.BlockEntityMultiblockStructure OnStructureLost`0():System.Void
+ppex,smex override protected ExpandedLib.Structures.BlockEntityMultiblockStructure UpdateStructureRotation`0():System.Void
+smex override protected ExpandedLib.Structures.BlockEntityMultiblockStructure get_CompletionTickMs`0():System.Int32
+ppex,smex override public ExpandedLib.Config.IExVersionedConfig get_ConfigVersion`0():System.String
+ppex,smex override public ExpandedLib.Config.IExVersionedConfig set_ConfigVersion`0(System.String):System.Void
+ppex,smex override public ExpandedLib.Helpers.SurfaceRenderer get_RenderOrder`0():System.Double
+smex override public ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort GetResistance`0():System.Single
+smex override public ExpandedLib.Industry.Molten.IChiselableMolten ChiselOut`0():Vintagestory.API.Common.ItemStack
+smex override public ExpandedLib.Industry.Molten.IMoltenCell DrainMetal`0(System.Int32):System.Int32
+smex override public ExpandedLib.Industry.Molten.IMoltenCell get_CellAmount`0():System.Int32
+smex override public ExpandedLib.Industry.Molten.IMoltenCell get_CellMetalType`0():System.String
+smex override public ExpandedLib.Industry.Molten.IMoltenCell get_CellTemperature`0():System.Single
+smex override public ExpandedLib.Industry.Molten.IMoltenCell get_MaxUnitCapacity`0():System.Int32
+smex override public ExpandedLib.Industry.Molten.IMoltenCell get_Sealed`0():System.Boolean
+smex override public ExpandedLib.Industry.Molten.IMoltenCell get_Solidified`0():System.Boolean
+ppex override public ExpandedLib.Industry.Pipes.BlockEntityPipe FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex override public ExpandedLib.Industry.Pipes.BlockEntityPipe GetBlockInfo`0(Vintagestory.API.Common.IPlayer,System.Text.StringBuilder):System.Void
+ppex override public ExpandedLib.Industry.Pipes.BlockEntityPipe Initialize`0(Vintagestory.API.Common.ICoreAPI):System.Void
+ppex override public ExpandedLib.Industry.Pipes.BlockEntityPipe OnBlockRemoved`0():System.Void
+ppex override public ExpandedLib.Industry.Pipes.BlockEntityPipe ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex override public ExpandedLib.Industry.Pipes.BlockPipe get_BurstPressure`0():System.Single
+ppex override public ExpandedLib.Industry.Pipes.BlockPipe get_CanBurst`0():System.Boolean
+ppex override public ExpandedLib.Industry.Pipes.BlockPipe get_JointFamily`0():System.String
+ppex override public ExpandedLib.Industry.Pipes.BlockPipe get_MaxThroughput`0():System.Single
+ppex override public ExpandedLib.Industry.Pipes.IBurstablePipe get_BurstPressure`0():System.Single
+ppex override public ExpandedLib.Industry.Pipes.IBurstablePipe get_CanBurst`0():System.Boolean
+smex override public ExpandedLib.Industry.Pipes.IPipeDraught get_GivesDraught`0():System.Boolean
+smex override public ExpandedLib.Industry.Pipes.IPipeNode TryConsume`0(System.Single):System.Single
+smex override public ExpandedLib.Industry.Pipes.IPipeNode TryProduce`0(System.Single,System.Single,System.String,System.Single,System.Boolean):System.Boolean
+smex override public ExpandedLib.Industry.Pipes.IPipeNode get_IsLiquid`0():System.Boolean
+smex override public ExpandedLib.Industry.Pipes.IPipeNode get_MaxVolume`0():System.Single
+smex override public ExpandedLib.Industry.Pipes.IPipeNode get_Medium`0():System.String
+smex override public ExpandedLib.Industry.Pipes.IPipeNode get_Pressure`0():System.Single
+smex override public ExpandedLib.Industry.Pipes.IPipeNode get_Temperature`0():System.Single
+smex override public ExpandedLib.Industry.Pipes.IPipeNode get_Volume`0():System.Single
+ppex override public ExpandedLib.Industry.Pipes.IPipeVentSource CreateVentStrategy`0():ExpandedLib.Industry.Pipes.IPipeVentStrategy
+ppex override public ExpandedLib.Industry.Pipes.IThroughputLimitedPipe get_MaxThroughput`0():System.Single
+ppex override public ExpandedLib.Machines.BlockEntityProductionMachine FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex override public ExpandedLib.Machines.BlockEntityProductionMachine ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex override public ExpandedLib.Machines.IProductionHostOwner OnIdleProductionTick`0(System.Single):System.Void
+ppex,smex override public ExpandedLib.Machines.IProductionHostOwner OnProductionTick`0(System.Single):System.Void
+ppex,smex override public ExpandedLib.Migrations.IBlockCodeMigration GetRemaps`0(Vintagestory.API.Server.ICoreServerAPI):System.Collections.Generic.IEnumerable`1<System.ValueTuple`2<Vintagestory.API.Common.AssetLocation,Vintagestory.API.Common.AssetLocation>>
+ppex,smex override public ExpandedLib.Migrations.IBlockCodeMigration get_Name`0():System.String
+smex override public ExpandedLib.Migrations.IBlockEntityMigration MigrateBlockEntity`0(Vintagestory.API.Common.AssetLocation,Vintagestory.API.Common.AssetLocation,Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.BlockEntity,Vintagestory.API.Common.IWorldAccessor):System.Void
+smex override public ExpandedLib.Migrations.IBlockRemoval GetRemovals`0(Vintagestory.API.Server.ICoreServerAPI):System.Collections.Generic.IEnumerable`1<Vintagestory.API.Common.AssetLocation>
+smex override public ExpandedLib.Migrations.IBlockRemoval get_Name`0():System.String
+smex override public ExpandedLib.Migrations.IItemCodeMigration GetRemaps`0(Vintagestory.API.Server.ICoreServerAPI):System.Collections.Generic.IEnumerable`1<System.ValueTuple`2<Vintagestory.API.Common.AssetLocation,Vintagestory.API.Common.AssetLocation>>
+smex override public ExpandedLib.Migrations.IItemCodeMigration get_Name`0():System.String
+ppex,smex override public ExpandedLib.Networks.BlockEntityNetworkNode FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex,smex override public ExpandedLib.Networks.BlockEntityNetworkNode IsConnectionBroken`0():System.Boolean
+ppex,smex override public ExpandedLib.Networks.BlockEntityNetworkNode ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex,smex override public ExpandedLib.Networks.BlockEntityNetworkNode get_NetworkType`0():System.String
+ppex,smex override public ExpandedLib.Networks.BlockEntityNetworkNode set_NetworkType`0(System.String):System.Void
+smex override public ExpandedLib.Networks.BlockNetworkNode AcceptsNeighbour`0(Vintagestory.API.Common.Block):System.Boolean
+ppex override public ExpandedLib.Networks.BlockNetworkNode CanAttachBlockAt`0(Vintagestory.API.Common.IBlockAccessor,Vintagestory.API.Common.Block,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockFacing,Vintagestory.API.MathTools.Cuboidi):System.Boolean
+smex override public ExpandedLib.Networks.BlockNetworkNode GetDrops`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.IPlayer,System.Single):Vintagestory.API.Common.ItemStack[]
+ppex,smex override public ExpandedLib.Networks.BlockNetworkNode GetPlacedBlockInteractionHelp`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.BlockSelection,Vintagestory.API.Common.IPlayer):Vintagestory.API.Client.WorldInteraction[]
+ppex override public ExpandedLib.Networks.BlockNetworkNode HasConnectorAt`0(Vintagestory.API.MathTools.BlockFacing):System.Boolean
+smex override public ExpandedLib.Networks.BlockNetworkNode OnBlockBroken`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.IPlayer,System.Single):System.Void
+smex override public ExpandedLib.Networks.BlockNetworkNode OnBlockPlaced`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.Common.ItemStack):System.Void
+smex override public ExpandedLib.Networks.BlockNetworkNode OnLoaded`0(Vintagestory.API.Common.ICoreAPI):System.Void
+ppex,smex override public ExpandedLib.Networks.BlockNetworkNode OnNeighbourBlockChange`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos,Vintagestory.API.MathTools.BlockPos):System.Void
+smex override public ExpandedLib.Networks.BlockNetworkNode OnPickBlock`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.MathTools.BlockPos):Vintagestory.API.Common.ItemStack
+ppex override public ExpandedLib.Networks.BlockNetworkNode TryPlaceBlock`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.ItemStack,Vintagestory.API.Common.BlockSelection,System.String&):System.Boolean
+ppex,smex override public ExpandedLib.Networks.BlockNetworkNode get_AllowedOrientations`0():System.Collections.Generic.Dictionary`2<System.String,System.String[]>
+ppex override public ExpandedLib.Networks.BlockNetworkNode get_IsNetworkEndPoint`0():System.Boolean
+ppex,smex override public ExpandedLib.Networks.BlockNetworkNode get_NetworkType`0():System.String
+ppex,smex override public ExpandedLib.Networks.INetworkConnector HasConnectorAt`0(Vintagestory.API.MathTools.BlockFacing):System.Boolean
+smex override public ExpandedLib.Networks.INetworkMember AcceptsNeighbour`0(Vintagestory.API.Common.Block):System.Boolean
+ppex override public ExpandedLib.Networks.INetworkMember get_IsNetworkEndPoint`0():System.Boolean
+ppex,smex override public ExpandedLib.Networks.INetworkMember get_NetworkType`0():System.String
+smex override public ExpandedLib.Networks.INetworkNode HasConnectorAt`0(Vintagestory.API.MathTools.BlockFacing):System.Boolean
+ppex,smex override public ExpandedLib.Networks.INetworkNode IsConnectionBroken`0():System.Boolean
+smex override public ExpandedLib.Networks.INetworkNode OnLeak`0(Vintagestory.API.MathTools.BlockFacing[],System.Boolean,System.Single):System.Void
+smex override public ExpandedLib.Networks.INetworkNode OnNetworkUpdate`0(System.Object):System.Void
+smex override public ExpandedLib.Networks.INetworkNode OnOpenConnectorsChanged`0(Vintagestory.API.MathTools.BlockFacing[]):System.Void
+ppex,smex override public ExpandedLib.Networks.INetworkNode get_NetworkType`0():System.String
+smex override public ExpandedLib.Networks.INetworkNode get_Orientation`0():System.String
+smex override public ExpandedLib.Networks.INetworkNode get_PossibleOrientations`0():System.String[]
+smex override public ExpandedLib.Registries.IExSubCommand Register`0(Vintagestory.API.Common.ICoreAPI,Vintagestory.API.Common.Mod,Vintagestory.API.Common.IChatCommand):System.Void
+smex override public ExpandedLib.Registries.IExSubCommand get_ParentName`0():System.String
+ppex,smex override public ExpandedLib.Structures.BlockEntityMultiblockMachine FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex,smex override public ExpandedLib.Structures.BlockEntityMultiblockMachine ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex,smex override public ExpandedLib.Structures.BlockEntityMultiblockStructure FromTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute,Vintagestory.API.Common.IWorldAccessor):System.Void
+ppex,smex override public ExpandedLib.Structures.BlockEntityMultiblockStructure Initialize`0(Vintagestory.API.Common.ICoreAPI):System.Void
+ppex,smex override public ExpandedLib.Structures.BlockEntityMultiblockStructure OnBlockRemoved`0():System.Void
+ppex,smex override public ExpandedLib.Structures.BlockEntityMultiblockStructure OnBlockUnloaded`0():System.Void
+ppex,smex override public ExpandedLib.Structures.BlockEntityMultiblockStructure ToTreeAttributes`0(Vintagestory.API.Datastructures.ITreeAttribute):System.Void
+ppex,smex override public ExpandedLib.Structures.IFillerHost get_FillerOffsets`0():Vintagestory.API.Datastructures.JsonObject
+ppex,smex override public ExpandedLib.Structures.IFillerInteractionTarget GetFillerInteractionHelp`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.BlockSelection,Vintagestory.API.Common.IPlayer,Vintagestory.API.MathTools.BlockPos):Vintagestory.API.Client.WorldInteraction[]
+ppex,smex override public ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStart`0(Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Boolean
+ppex,smex override public ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStep`0(System.Single,Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Boolean
+ppex,smex override public ExpandedLib.Structures.IFillerInteractionTarget OnFillerInteractStop`0(System.Single,Vintagestory.API.Common.IWorldAccessor,Vintagestory.API.Common.IPlayer,Vintagestory.API.Common.BlockSelection,Vintagestory.API.MathTools.BlockPos):System.Void
+ppex,smex override public ExpandedLib.Structures.IMultiblockLayoutOwner GetCompleteMessage`0():System.String
+ppex,smex override public ExpandedLib.Structures.IMultiblockLayoutOwner GetIncompleteMessage`0(System.Int32):System.String
+smex override public ExpandedLib.Structures.IMultiblockLayoutOwner OnStructureCompleted`0():System.Void
+smex override public ExpandedLib.Structures.IMultiblockLayoutOwner OnStructureLost`0():System.Void
+ppex,smex override public ExpandedLib.Structures.IMultiblockLayoutOwner UpdateStructureRotation`0():System.Void
+smex override public ExpandedLib.Structures.IMultiblockLayoutOwner get_CompletionTickMs`0():System.Int32
+ppex type ExpandedLib.Blocks.ExConstructionIngredient class
+ppex,smex type ExpandedLib.Blocks.ExRccSettings class
+ppex,smex type ExpandedLib.Blocks.ExRightClickConstructable class
+ppex type ExpandedLib.Catalogues.ExLiquids class
+ppex type ExpandedLib.Catalogues.IMediumTaxonomy interface
+ppex,smex type ExpandedLib.Checks.ExlibChecks class
+ppex,smex type ExpandedLib.Config.ExConfigAccessorAttribute class
+ppex type ExpandedLib.Config.ExConfigDocument class
+ppex,smex type ExpandedLib.Config.ExConfigMigration class
+ppex,smex type ExpandedLib.Config.ExConfigProfiles class
+ppex,smex type ExpandedLib.Config.ExConfigRangeAttribute class
+ppex,smex type ExpandedLib.Config.ExConfigRegisterAttribute class
+ppex,smex type ExpandedLib.Config.ExConfigRegister`1 class
+ppex,smex type ExpandedLib.Config.IExConfigAccess interface
+ppex,smex type ExpandedLib.Config.IExVersionedConfig interface
+ppex,smex type ExpandedLib.ExlibValues class
+smex type ExpandedLib.Helpers.ExBlockNames class
+ppex,smex type ExpandedLib.Helpers.ExContentGate class
+ppex,smex type ExpandedLib.Helpers.ExCreativeTabs class
+ppex,smex type ExpandedLib.Helpers.ExInventory class
+ppex,smex type ExpandedLib.Helpers.ExItems class
+ppex,smex type ExpandedLib.Helpers.ExMeasure class
+ppex,smex type ExpandedLib.Helpers.ExOrientation class
+ppex type ExpandedLib.Helpers.ExWorldData class
+ppex type ExpandedLib.Helpers.GraceTimer struct
+ppex,smex type ExpandedLib.Helpers.SurfaceRenderer class
+ppex,smex type ExpandedLib.Industry.Helpers.ExParticles class
+ppex,smex type ExpandedLib.Industry.Helpers.ExSoundLoop class
+ppex,smex type ExpandedLib.Industry.Helpers.ExSounds class
+smex type ExpandedLib.Industry.MechanicalPower.BEBehaviorMPFillerPort class
+ppex,smex type ExpandedLib.Industry.MechanicalPower.MPAnim class
+smex type ExpandedLib.Industry.Molten.ChiselOutcome enum
+smex type ExpandedLib.Industry.Molten.IChiselableMolten interface
+smex type ExpandedLib.Industry.Molten.IMoltenCell interface
+smex type ExpandedLib.Industry.Molten.MoltenChisel class
+smex type ExpandedLib.Industry.Molten.MoltenContents class
+smex type ExpandedLib.Industry.Molten.MoltenFlowRules struct
+smex type ExpandedLib.Industry.Molten.MoltenMetal class
+smex type ExpandedLib.Industry.Molten.MoltenState enum
+ppex,smex type ExpandedLib.Industry.Pipes.BlockEntityPipe class
+ppex,smex type ExpandedLib.Industry.Pipes.BlockEntityPipePassthrough class
+ppex type ExpandedLib.Industry.Pipes.BlockPipe class
+ppex type ExpandedLib.Industry.Pipes.ChimneyVent class
+ppex type ExpandedLib.Industry.Pipes.IChimneyVentable interface
+smex type ExpandedLib.Industry.Pipes.IPipeDraught interface
+smex type ExpandedLib.Industry.Pipes.IPipeNode interface
+ppex type ExpandedLib.Industry.Pipes.IPipeVentSource interface
+ppex type ExpandedLib.Industry.Pipes.IPipeVentStrategy interface
+ppex,smex type ExpandedLib.Industry.Pipes.PipeNetwork class
+ppex,smex type ExpandedLib.Industry.Pipes.PipeNetworkState class
+ppex type ExpandedLib.Machines.BlockEntityProductionMachine class
+ppex,smex type ExpandedLib.Machines.MachinePorts class
+ppex,smex type ExpandedLib.Migrations.IBlockCodeMigration interface
+smex type ExpandedLib.Migrations.IBlockEntityMigration interface
+smex type ExpandedLib.Migrations.IBlockRemoval interface
+smex type ExpandedLib.Migrations.IItemCodeMigration interface
+ppex,smex type ExpandedLib.Networks.BlockEntityNetworkNode class
+ppex,smex type ExpandedLib.Networks.BlockNetwork class
+ppex,smex type ExpandedLib.Networks.BlockNetworkModSystem class
+ppex,smex type ExpandedLib.Networks.BlockNetworkNode class
+ppex,smex type ExpandedLib.Networks.INetworkConnector interface
+ppex,smex type ExpandedLib.Networks.INetworkMember interface
+smex type ExpandedLib.Networks.INetworkNode interface
+ppex,smex type ExpandedLib.Registries.BlockEntityBehaviorRegisterAttribute class
+ppex,smex type ExpandedLib.Registries.BlockEntityRegisterAttribute class
+ppex,smex type ExpandedLib.Registries.BlockRegisterAttribute class
+ppex,smex type ExpandedLib.Registries.CommandRegistry class
+ppex,smex type ExpandedLib.Registries.EntityRegistry class
+ppex,smex type ExpandedLib.Registries.ExPublishedSaveKeysAttribute class
+ppex,smex type ExpandedLib.Registries.ExRecipeProfiles class
+smex type ExpandedLib.Registries.IExSubCommand interface
+smex type ExpandedLib.Registries.ItemRegisterAttribute class
+ppex,smex type ExpandedLib.Registries.RecipeCostEntry class
+ppex,smex type ExpandedLib.Registries.RecipeProfile class
+ppex type ExpandedLib.Registries.RecipeProfileCost class
+smex type ExpandedLib.Registries.SubCommandRegisterAttribute class
+ppex,smex type ExpandedLib.Structures.BlockEntityMultiblockMachine class
+ppex,smex type ExpandedLib.Structures.BlockEntityMultiblockStructure class
+ppex type ExpandedLib.Structures.BlockEntityMultiblockStructure/MissingCell struct
+ppex,smex type ExpandedLib.Structures.BlockEntityStructureFiller class
+smex type ExpandedLib.Structures.BlockStructureFiller class
+smex type ExpandedLib.Structures.FillerBehavior struct
+ppex,smex type ExpandedLib.Structures.FillerCell struct
+ppex,smex type ExpandedLib.Structures.IFillerHost interface
+ppex,smex type ExpandedLib.Structures.IFillerInteractionTarget interface
+ppex,smex type ExpandedLib.Structures.StructureFillers class

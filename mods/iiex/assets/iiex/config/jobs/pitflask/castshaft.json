@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castshaft",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2460 }],
+  "outputs": [{ "type": "item", "code": "iiex:castshaft", "quantity": 4 }],
+  "needs": { "tool": "iiex:pattern-castshaft", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castshaft" },
+  "work": {
+    "metals": ["iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 150,
+    "exposure": 1.4466
+  }
+}

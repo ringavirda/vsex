@@ -1,0 +1,33 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Crank handle",
+  "pattern": [
+    [
+      "###______",
+      "#_#######",
+      "###_____#",
+      "________#",
+      "________#"
+    ],
+    [
+      "###______",
+      "#_#######",
+      "###_____#",
+      "________#",
+      "________#"
+    ]
+  ],
+  "code": "crankhandle-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:crankhandle",
+    "stacksize": 1
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "setup": "twintub-wheel",
+  "description": "One vanilla waterwheel turns the twin-tub blower on a plain wooden axle with no gearing: a head race above it falls down one side of the wheel and runs back under it, and the blower makes air.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:rapidwater-*",
+    "game:water-*",
+    "game:waterwheel-*",
+    "game:woodenaxle-*"
+  ],
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          4,
+          15
+        ],
+        "to": [
+          15,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          5,
+          16
+        ],
+        "to": [
+          7,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          15
+        ],
+        "to": [
+          14,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          17
+        ],
+        "to": [
+          14,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          5,
+          16
+        ],
+        "to": [
+          15,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          5,
+          16
+        ],
+        "to": [
+          8,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          7,
+          15
+        ],
+        "to": [
+          8,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          8,
+          16
+        ],
+        "to": [
+          5,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          8,
+          15
+        ],
+        "to": [
+          9,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          8,
+          17
+        ],
+        "to": [
+          9,
+          8,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          6,
+          15
+        ],
+        "to": [
+          9,
+          7,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          6,
+          17
+        ],
+        "to": [
+          9,
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          10,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "axle1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          14
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          6,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blower",
+        "code": "iiex:furnace-twintubblower-w",
+        "at": [
+          10,
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          6,
+          8,
+          16
+        ],
+        "to": [
+          6,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          7,
+          8,
+          16
+        ],
+        "to": [
+          7,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          8,
+          8,
+          16
+        ],
+        "to": [
+          8,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          9,
+          8,
+          16
+        ],
+        "to": [
+          9,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          7,
+          16
+        ],
+        "to": [
+          9,
+          7,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          6,
+          16
+        ],
+        "to": [
+          9,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          5,
+          16
+        ],
+        "to": [
+          9,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          10,
+          5,
+          16
+        ],
+        "to": [
+          10,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          11,
+          5,
+          16
+        ],
+        "to": [
+          11,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          12,
+          5,
+          16
+        ],
+        "to": [
+          12,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          13,
+          5,
+          16
+        ],
+        "to": [
+          13,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          14,
+          5,
+          16
+        ],
+        "to": [
+          14,
+          5,
+          16
+        ]
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "blower"
+          },
+          "member": "PortSpeed()",
+          "min": 0.27
+        },
+        "max": 60
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "BEBehaviorMPWaterWheel.suitablePowerSourceBlockCount",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "BEBehaviorMPWaterWheel.flowRate",
+        "min": 14
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blower"
+        },
+        "member": "PortSpeed()",
+        "min": 0.27
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          10,
+          6,
+          12
+        ],
+        "network": "mechanical",
+        "member": "Speed",
+        "min": 0.27
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          8,
+          6,
+          12
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "min": 0.1
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {}
+}

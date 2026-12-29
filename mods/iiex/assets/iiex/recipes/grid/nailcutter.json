@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Nail Machine (from diagram)",
+    "ingredientPattern": "WK_,T__",
+    "width": 3,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-nailcutter",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-nailcutter-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "W": {
+        "type": "item",
+        "code": "iiex:cast-nailmachine-basewalls",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "iiex:cast-nailmachine-basedeck",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

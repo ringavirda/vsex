@@ -1,0 +1,1 @@
+The Spur Gear is the drive gear every forming-shop machine seats one of: the Rolling Mill, the Shearing Machine, both fastener benches. It is cut from the spur gear blank, which is cast from cast iron only; no ingot is smithed into it.

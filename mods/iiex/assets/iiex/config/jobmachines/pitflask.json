@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "iiex:pitflask",
+  "name": "iiex:castingstation-pitflask",
+  "action": "iiex:jobmachine-pitflask-action",
+  "blocks": ["iiex:casting-floorflask-pit-*"],
+  "department": "foundry",
+  "work": "casting",
+  "data": {
+    "moulds": ["open"],
+    "sand": {
+      "base": "iiex:casting/pitflask-filling-base",
+      "half": "iiex:casting/pitflask-filling-half",
+      "item": "iiex:greensand"
+    },
+    "surface": "exlib:casting/filling"
+  }
+}

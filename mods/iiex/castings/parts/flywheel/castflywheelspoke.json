@@ -1,0 +1,68 @@
+{
+  "blank": "castflywheelspoke",
+  "size": [
+    17.9476,
+    18.4496,
+    4.0
+  ],
+  "form": {
+    "shape": "items/cast-flywheel-spoke-proposed.json",
+    "sha": "18fc8b9",
+    "groups": [
+      "Spoke"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    },
+    {
+      "station": "long",
+      "mould": "open",
+      "lie": {
+        "x": {
+          "axis": "y",
+          "offset": 4.0
+        },
+        "y": {
+          "axis": "-z",
+          "offset": 4.0
+        },
+        "z": {
+          "axis": "-x",
+          "offset": 8.0
+        }
+      }
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castflywheelspoke",
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 4.0
+    },
+    "y": {
+      "axis": "-z",
+      "offset": 20.0
+    },
+    "z": {
+      "axis": "-x",
+      "offset": 8.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castflywheelspoke.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castflywheelspoke-right.json"
+    },
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castflywheelspoke.json",
+      "right": "../../../assets/iiex/shapes/casting/floorflask-filling-castflywheelspoke-right.json"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castlinegearblank16",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2732 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castlinegearblank-16", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castlinegearblank16", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castlinegearblank16" },
+  "work": {
+    "metals": ["iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.2186
+  }
+}

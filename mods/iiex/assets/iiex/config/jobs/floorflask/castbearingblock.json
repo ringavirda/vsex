@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castbearingblock",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1084 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castbearingblock", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castbearingblock", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castbearingblock" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.8688
+  }
+}

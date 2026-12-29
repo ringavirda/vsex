@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""The box editor: boxedit [--exmods DIR] [--port N] [--exshapes DIR] [--game DIR] [--dry-run]
+
+Builds the shape tool (Release, under the build lock) when a source file is newer than the built exe, builds the
+viewer (`pnpm install --frozen-lockfile && pnpm build`) when its sources are newer than viewer/dist, then runs
+`exlib-shapes serve` on 127.0.0.1 and prints the page URL. The server runs in the foreground; Ctrl-C stops it.
+
+The build lock is $EXMOD_BUILD_LOCK, else ROOT/.exmods-build.lock. ROOT is the tree holding this script, or
+BOXEDIT_ROOT when set. Defaults:
+  --exshapes  ROOT/tools/shapes
+  --exmods    ROOT
+  --port      5180
+--game is passed through when given. --dry-run prints the steps that would run, one per line, and runs none.
+Exit codes: 0 stopped; 1 a build failed or the built exe is missing; 2 bad arguments.
+"""
+import argparse
+import os
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+LOCK_WAIT_SECONDS = 170
+SOURCE_SUFFIXES = {".cs", ".csproj", ".props", ".targets", ".json"}
+VIEWER_SOURCES = ["src", "index.html", "package.json", "pnpm-lock.yaml", "vite.config.ts", "tsconfig.json"]
+SKIPPED_DIRS = {"bin", "obj", "node_modules", "dist", ".git", ".vs"}
+BUILD_INPUTS = ["ExlibShapes", "ExlibShapes.Core", "ExlibShapes.Ops", "ExlibShapes.Checks", "ExlibShapes.Generators"]
+SHAPES_BUILD_FILES = ["Directory.Build.targets"]
+TREE_BUILD_FILES = [
+    "tools/assets/ExlibAssets", "tools/Directory.Build.props", "tools/Directory.Build.targets",
+    "Directory.Packages.props", "global.json", "versions.json", "lib/build/schemas/layout.1.json",
+]
+
+
+def newest(paths, suffixes=None):
+    """Newest mtime under the files and folders of paths, skipping build output; 0.0 when none exists."""
+    best = 0.0
+    for p in paths:
+        if p.is_file():
+            best = max(best, p.stat().st_mtime)
+        elif p.is_dir():
+            for dirpath, dirnames, files in os.walk(p):
+                dirnames[:] = [d for d in dirnames if d not in SKIPPED_DIRS]
+                for f in files:
+                    if suffixes is None or Path(f).suffix in suffixes:
+                        best = max(best, (Path(dirpath) / f).stat().st_mtime)
+    return best
+
+
+def mtime(path):
+    """mtime of path, or None when it is missing."""
+    return path.stat().st_mtime if path.exists() else None
+
+
+def plan(args, root, lock):
+    """The steps to run, each (label, argv, cwd), from parsed args, the tree root and the build lock path.
+    The last step is the server."""
+    exshapes = Path(args.exshapes or root / "tools" / "shapes").resolve()
+    exmods = Path(args.exmods or root).resolve()
+    viewer = exshapes / "viewer"
+    dll = exshapes / "ExlibShapes" / "bin" / "Release" / "net10.0" / "exlib-shapes.dll"
+    steps = []
+
+    built = mtime(dll)
+    inputs = [exshapes / n for n in BUILD_INPUTS + SHAPES_BUILD_FILES]
+    inputs += [root / n for n in TREE_BUILD_FILES]
+    if built is None or newest(inputs, SOURCE_SUFFIXES) > built:
+        steps.append((
+            "exshapes",
+            ["flock", "-w", str(LOCK_WAIT_SECONDS), "-o", str(lock),
+             "dotnet", "build", str(exshapes / "ExlibShapes" / "ExlibShapes.csproj"), "-c", "Release", "-clp:ErrorsOnly"],
+            exshapes,
+        ))
+
+    bundled = mtime(viewer / "dist" / "index.html")
+    if bundled is None or newest([viewer / n for n in VIEWER_SOURCES]) > bundled:
+        steps.append(("viewer", ["sh", "-c", "pnpm install --frozen-lockfile && pnpm build"], viewer))
+
+    serve = ["dotnet", str(dll), "serve", "--exmods", str(exmods),
+             "--port", str(args.port), "--ui", str(viewer / "dist")]
+    if args.game:
+        serve += ["--game", args.game]
+    steps.append(("serve", serve, exshapes))
+    return steps
+
+
+def parse(argv):
+    ap = argparse.ArgumentParser(prog="boxedit", description="Serve the box editor.")
+    ap.add_argument("--exmods")
+    ap.add_argument("--port", type=int, default=5180)
+    ap.add_argument("--exshapes")
+    ap.add_argument("--game")
+    ap.add_argument("--dry-run", action="store_true")
+    return ap.parse_args(argv)
+
+
+def main(argv):
+    args = parse(argv)
+    root = Path(os.environ.get("BOXEDIT_ROOT") or Path(__file__).resolve().parents[2])
+    steps = plan(args, root, Path(os.environ.get("EXMOD_BUILD_LOCK") or root / ".exmods-build.lock"))
+    if args.dry_run:
+        for label, cmd, cwd in steps:
+            print(f"{label}: cd {shlex.quote(str(cwd))} && {shlex.join(cmd)}")
+        return 0
+    for label, cmd, cwd in steps[:-1]:
+        print(f"boxedit: {label} is stale, building", flush=True)
+        if subprocess.run(cmd, cwd=cwd).returncode != 0:
+            print(f"boxedit: the {label} build failed", file=sys.stderr)
+            return 1
+    _, cmd, cwd = steps[-1]
+    if not Path(cmd[1]).is_file():
+        print(f"boxedit: {cmd[1]} is missing", file=sys.stderr)
+        return 1
+    print(f"boxedit: http://127.0.0.1:{args.port}/#/cupolahearth", flush=True)
+    os.chdir(cwd)
+    os.execvp(cmd[0], cmd)
+
+
+sys.exit(main(sys.argv[1:]))

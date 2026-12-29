@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castendplates",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 560 }],
+  "outputs": [{ "type": "item", "code": "iiex:castendplate", "quantity": 2 }],
+  "needs": { "tool": "iiex:pattern-castendplates", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castendplates" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.3929
+  }
+}

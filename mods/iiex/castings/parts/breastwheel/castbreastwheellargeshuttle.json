@@ -1,0 +1,79 @@
+{
+  "blank": "castbreastwheellargeshuttle",
+  "size": [
+    8.4397,
+    25.1009,
+    47.98
+  ],
+  "form": {
+    "shape": "items/cast-breastwheellarge-shuttle-proposed.json",
+    "sha": "838b734",
+    "groups": [
+      "Shuttle",
+      "RackN",
+      "RackS"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:breastwheellarge-shuttle"
+  },
+  "type": "castbreastwheellargeshuttle",
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 3.6826
+    },
+    "y": {
+      "axis": "x",
+      "offset": -10.9506
+    },
+    "z": {
+      "axis": "-z",
+      "offset": 24.0
+    }
+  },
+  "lies": {
+    "RackN": {
+      "x": {
+        "axis": "y",
+        "offset": -6.9
+      },
+      "y": {
+        "axis": "z",
+        "offset": -3.6
+      },
+      "z": {
+        "axis": "x",
+        "offset": -34.5
+      }
+    },
+    "RackS": {
+      "x": {
+        "axis": "y",
+        "offset": -6.9
+      },
+      "y": {
+        "axis": "z",
+        "offset": -49.6
+      },
+      "z": {
+        "axis": "x",
+        "offset": -44.5
+      }
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castbreastwheellargeshuttle.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castbreastwheellargeshuttle-right.json"
+    }
+  }
+}

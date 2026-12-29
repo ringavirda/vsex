@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castpipetjunction",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2500 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castpipe-tjunction", "quantity": 2 }
+  ],
+  "needs": { "tool": "iiex:pattern-castpipetjunction", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castpipetjunction" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 200,
+    "core": "iiex:drysandcore-castpipetjunction",
+    "exposure": 2.39
+  }
+}

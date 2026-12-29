@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/rolling-mill-standard",
+  "name": "Rolling Mill Standard (on the Top)",
+  "aliases": ["iiex:rolling mill standard (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:shaped-rollingmill-standard" }],
+  "outputs": [{ "type": "item", "code": "iiex:rollingmill-standard" }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:handdrill-*",
+        "hits": 1,
+        "cuts": true,
+        "help": "iiex:craftstep-rollingmill-standard-3"
+      },
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-rollingmill-standard-4"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-rollingmill-standard-5"
+      }
+    ],
+    "chips": "iiex:metalbit-castiron"
+  }
+}

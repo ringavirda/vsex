@@ -1,0 +1,275 @@
+{
+  "code": "mpenergy",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-powerline",
+      "groupBy": [
+        "mpenergy-takeoff-*"
+      ]
+    },
+    "placed": {
+      "front": "south",
+      "worked": false
+    },
+    "layout": "iiex:mpenergy/takeoff",
+    "fillerOffsets": [
+      {
+        "x": -1,
+        "y": 1,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorTakeoffRun",
+            "face": "north",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorTakeoffPort",
+            "face": "north",
+            "properties": {
+              "ratio": 3.0,
+              "ratedNm": 3280.0
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockTakeoff",
+  "entityClass": "iiex.BlockEntityTakeoff",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "bed"
+          },
+          {
+            "name": "standard-a",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:takeoff-standard",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-takeoffstandard"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "standard-b",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:takeoff-standard",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-takeoffstandard"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "bushes",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-takeoffbush"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "wheel-shaft",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-takeoffslowshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:takeoff-pitwheel",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-takeoffpitwheel"
+              },
+              {
+                "type": "item",
+                "code": "iiex:castcouplingbox",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-takeoffsocket"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "cogs",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cog-*",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-takeoffcogs",
+                "allowedVariants": [
+                  "birch",
+                  "oak",
+                  "maple",
+                  "pine",
+                  "acacia",
+                  "kapok",
+                  "baldcypress",
+                  "larch",
+                  "redwood",
+                  "ebony",
+                  "walnut",
+                  "purpleheart"
+                ],
+                "storeWildCard": "wood"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "main-shaft",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-takeoffmain"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-takeoffpinion"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          }
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "takeoff"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:mpenergy/takeoff",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Bed/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:mpenergy/takeoff",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Bed/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:mpenergy/takeoff",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Bed/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:mpenergy/takeoff",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Bed/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Bed/*"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,48 @@
+{
+  "blank": "castbellyhelvecamring",
+  "size": [
+    3.5,
+    11.6,
+    11.9
+  ],
+  "form": {
+    "shape": "items/cast-bellyhelve-camring-proposed.json",
+    "sha": "bca43b1",
+    "groups": [
+      "CamRing"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castbellyhelvecamring",
+  "lie": {
+    "x": {
+      "axis": "z",
+      "offset": 8.0
+    },
+    "y": {
+      "axis": "x",
+      "offset": -16.0
+    },
+    "z": {
+      "axis": "y",
+      "offset": -0.75
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castbellyhelvecamring.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castbellyhelvecamring-right.json",
+      "cope": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castbellyhelvecamring.json",
+      "copeRight": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castbellyhelvecamring-right.json"
+    }
+  }
+}

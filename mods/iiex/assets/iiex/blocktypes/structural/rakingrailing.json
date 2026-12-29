@@ -1,0 +1,107 @@
+{
+  "code": "castiron-rakingrailing",
+  "class": "iiex.BlockCastIronRakingRailing",
+  "entityClass": "iiex.BlockEntityCastIronStair",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/iron*",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    },
+    "layout": "iiex:structural/rakingrailing",
+    "drawReach": {
+      "up": 1.375,
+      "down": 0.5
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "hand",
+      "states": [
+        "left",
+        "right",
+        "both"
+      ]
+    },
+    {
+      "loadFromProperties": "game:abstract/horizontalorientation"
+    }
+  ],
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "emitSideAo": {
+    "all": false
+  },
+  "shapebytype": {
+    "*-left-north": {
+      "base": "iiex:castiron/railing-raking-left",
+      "rotateY": 0
+    },
+    "*-right-north": {
+      "base": "iiex:castiron/railing-raking-right",
+      "rotateY": 0
+    },
+    "*-both-north": {
+      "base": "iiex:castiron/railing-raking-both",
+      "rotateY": 0
+    },
+    "*-left-west": {
+      "base": "iiex:castiron/railing-raking-left",
+      "rotateY": 90
+    },
+    "*-right-west": {
+      "base": "iiex:castiron/railing-raking-right",
+      "rotateY": 90
+    },
+    "*-both-west": {
+      "base": "iiex:castiron/railing-raking-both",
+      "rotateY": 90
+    },
+    "*-left-south": {
+      "base": "iiex:castiron/railing-raking-left",
+      "rotateY": 180
+    },
+    "*-right-south": {
+      "base": "iiex:castiron/railing-raking-right",
+      "rotateY": 180
+    },
+    "*-both-south": {
+      "base": "iiex:castiron/railing-raking-both",
+      "rotateY": 180
+    },
+    "*-left-east": {
+      "base": "iiex:castiron/railing-raking-left",
+      "rotateY": 270
+    },
+    "*-right-east": {
+      "base": "iiex:castiron/railing-raking-right",
+      "rotateY": 270
+    },
+    "*-both-east": {
+      "base": "iiex:castiron/railing-raking-both",
+      "rotateY": 270
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

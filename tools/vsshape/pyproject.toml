@@ -1,0 +1,26 @@
+[project]
+name = "vsshape"
+version = "0.1.0"
+description = "Vintage Story shape toolkit: geometry, lints, textured renderer, construction recipes"
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+views = ["pillow"]
+
+[dependency-groups]
+dev = ["pytest==9.1.1"]
+
+[project.scripts]
+vsshape = "vsshape.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vsshape*"]
+
+[tool.setuptools.package-data]
+vsshape = ["lints/zfight-allow.tsv"]

@@ -1,0 +1,1373 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "mainhatch",
+      "kind": "door",
+      "elements": ["Stage24Front/MainHatch", "-Stage24Front/MainHatch/FdShutter"]
+    },
+    {"id": "manhatch", "kind": "door", "elements": ["Stage30ManHole/ManHatch"]},
+    {
+      "id": "slits",
+      "kind": "door",
+      "elements": ["Stage24Front/MainHatch/FdShutter"]
+    },
+    {
+      "id": "ashpit",
+      "kind": "door",
+      "elements": ["Stage24Front/AshPit/MxAshPitDoor"]
+    },
+    {
+      "id": "damper",
+      "kind": "control",
+      "elements": [
+        "Stage23Damper/Damper/DmHandle",
+        "Stage23Damper/Damper/DmRack",
+        "Stage23Damper/Damper/DmPeg1",
+        "Stage23Damper/Damper/DmPeg2",
+        "Stage23Damper/Damper/DmPeg3",
+        "Stage23Damper/Damper/DmPeg4",
+        "Stage23Damper/Damper/DmPeg5"
+      ]
+    },
+    {
+      "id": "stopvalve",
+      "kind": "control",
+      "elements": ["Stage28Steam/StopValve/StvWheel"]
+    },
+    {
+      "id": "safetyvalve",
+      "kind": "control",
+      "elements": ["SvValve", "-SvValve/SvEscape", "Stage20Shell6/SafetyValve/SvSeat"]
+    },
+    {
+      "id": "watergauge",
+      "kind": "instrument",
+      "elements": [
+        "Stage25WaterGauge/WaterGauge",
+        "-Stage25WaterGauge/WaterGauge/TestCockT",
+        "-Stage25WaterGauge/WaterGauge/TestCockM",
+        "-Stage25WaterGauge/WaterGauge/TestCockB",
+        "-Stage25WaterGauge/WaterGauge/TestCockTh",
+        "-Stage25WaterGauge/WaterGauge/TestCockMh",
+        "-Stage25WaterGauge/WaterGauge/TestCockBh",
+        "-Stage25WaterGauge/WaterGauge/TestCockTt",
+        "-Stage25WaterGauge/WaterGauge/TestCockMt",
+        "-Stage25WaterGauge/WaterGauge/TestCockBt",
+        "-Stage25WaterGauge/WaterGauge/WgGlass/Cube530",
+        "-Stage25WaterGauge/WaterGauge/WgGlass/Cube532"
+      ]
+    },
+    {
+      "id": "pressuregauge",
+      "kind": "instrument",
+      "elements": ["Stage26PressureGauge/PressureGauge"]
+    },
+    {
+      "id": "testcockt",
+      "kind": "control",
+      "elements": [
+        "Stage25WaterGauge/WaterGauge/TestCockT",
+        "Stage25WaterGauge/WaterGauge/TestCockTh",
+        "Stage25WaterGauge/WaterGauge/TestCockTt"
+      ]
+    },
+    {
+      "id": "testcockm",
+      "kind": "control",
+      "elements": [
+        "Stage25WaterGauge/WaterGauge/TestCockM",
+        "Stage25WaterGauge/WaterGauge/TestCockMh",
+        "Stage25WaterGauge/WaterGauge/TestCockMt"
+      ]
+    },
+    {
+      "id": "testcockb",
+      "kind": "control",
+      "elements": [
+        "Stage25WaterGauge/WaterGauge/TestCockB",
+        "Stage25WaterGauge/WaterGauge/TestCockBh",
+        "Stage25WaterGauge/WaterGauge/TestCockBt"
+      ]
+    },
+    {
+      "id": "fluedoorw",
+      "kind": "door",
+      "elements": ["Stage04FlueDoors/MxFlueDoorW"]
+    },
+    {
+      "id": "fluedoore",
+      "kind": "door",
+      "elements": ["Stage04FlueDoors/MxFlueDoorE"]
+    },
+    {
+      "id": "setting",
+      "kind": "part",
+      "elements": ["Stage01Bed", "Stage02Course1", "Stage21Course2", "Stage22Course3"]
+    },
+    {
+      "id": "flues",
+      "kind": "part",
+      "elements": [
+        "Stage03Exhaust",
+        "Stage04FlueDoors",
+        "-Stage04FlueDoors/MxFlueDoorW",
+        "-Stage04FlueDoors/MxFlueDoorE"
+      ]
+    },
+    {
+      "id": "frontplate",
+      "kind": "part",
+      "elements": ["Stage05FrontPlate", "Stage24Front/FmFront"]
+    },
+    {
+      "id": "shell",
+      "kind": "part",
+      "elements": [
+        "Stage06Tube1",
+        "Stage07Tube2",
+        "Stage08Tube3",
+        "Stage09Tube4",
+        "Stage10Tube5",
+        "Stage11Tube6",
+        "Stage12Grate",
+        "Stage13Bridge",
+        "Stage14BackPlate",
+        "Stage15Shell1",
+        "Stage16Shell2",
+        "Stage17Shell3",
+        "Stage18Shell4",
+        "Stage19Shell5",
+        "Stage20Shell6",
+        "-Stage20Shell6/SafetyValve"
+      ]
+    },
+    {
+      "id": "fittings",
+      "kind": "part",
+      "elements": [
+        "Stage27Feed",
+        "Stage28Steam",
+        "-Stage28Steam/StopValve",
+        "Stage29LowWater",
+        "Stage30ManHole/ManSeat",
+        "Stage26PressureGauge/Thermometer",
+        "Stage23Damper",
+        "-Stage23Damper/Damper/DmHandle",
+        "-Stage23Damper/Damper/DmRack",
+        "-Stage23Damper/Damper/DmPeg1",
+        "-Stage23Damper/Damper/DmPeg2",
+        "-Stage23Damper/Damper/DmPeg3",
+        "-Stage23Damper/Damper/DmPeg4",
+        "-Stage23Damper/Damper/DmPeg5"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "name": "boiler",
+      "elements": [
+        "Stage01Bed",
+        "Stage02Course1",
+        "Stage03Exhaust",
+        "Stage04FlueDoors",
+        "Stage05FrontPlate",
+        "Stage06Tube1",
+        "Stage07Tube2",
+        "Stage08Tube3",
+        "Stage09Tube4",
+        "Stage10Tube5",
+        "Stage11Tube6",
+        "Stage12Grate",
+        "Stage13Bridge",
+        "Stage14BackPlate",
+        "Stage15Shell1",
+        "Stage16Shell2",
+        "Stage17Shell3",
+        "Stage18Shell4",
+        "Stage19Shell5",
+        "Stage20Shell6",
+        "Stage21Course2",
+        "Stage22Course3",
+        "Stage23Damper",
+        "Stage24Front",
+        "Stage25WaterGauge",
+        "Stage26PressureGauge",
+        "Stage27Feed",
+        "Stage28Steam",
+        "Stage29LowWater",
+        "Stage30ManHole",
+        "CoalLayers"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 9, 14, 5, 15, 16]},
+        {"box": [0, 9, 14, 6, 14, 15]},
+        {"box": [0, 10, 0, 4, 16, 16]},
+        {"box": [3, 14, 0, 14, 16, 15]},
+        {"box": [5, 8, 0, 6, 11, 16]},
+        {"box": [6, 10, 0, 10, 11, 15]},
+        {"box": [10, 8, 0, 11, 11, 16]},
+        {"box": [10, 10, 14, 16, 14, 15]},
+        {"box": [11, 9, 14, 16, 15, 16]},
+        {"box": [12, 10, 0, 16, 16, 16]}
+      ],
+      "selection": [
+        {"box": [0, 8, 14, 16, 16, 16]},
+        {"box": [0, 8, 0, 16, 16, 14]},
+        {"box": [0, 0, 0, 16, 8, 14]}
+      ],
+      "controls": [
+        {"id": "frontplate", "box": {"box": [0, 8, 14, 16, 16, 16]}},
+        {"id": "shell", "box": {"box": [0, 8, 0, 16, 16, 14]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 8, 14]}}
+      ],
+      "doors": [
+        {
+          "control": "mainhatch",
+          "shut": [[4, 14, 14, 14, 16, 16]],
+          "open": [[12, 14, 14, 16, 16, 16]],
+          "opening": [[4, 15, 15, 14, 16, 16]],
+          "openCollides": true
+        },
+        {
+          "control": "ashpit",
+          "shut": [[4, 8, 14, 12, 16, 16]],
+          "open": [],
+          "opening": [[5, 9, 0, 11, 15, 16]],
+          "openCollides": true
+        },
+        {
+          "control": "fluedoorw",
+          "shut": [],
+          "open": [[0, 0, 14, 2, 10, 16]],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [-1, 0, -8],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "setting", "box": {"box": [0, 0, 0, 16, 16, 16]}}]
+    },
+    {
+      "at": [0, 0, -8],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "setting", "box": {"box": [0, 0, 0, 16, 16, 16]}}]
+    },
+    {
+      "at": [1, 0, -8],
+      "selection": [
+        {"box": [0, 4, 4, 16, 12, 12]},
+        {"box": [12, 12, 5, 14, 16, 11]},
+        {"box": [0, 0, 0, 14, 12, 4]},
+        {"box": [0, 0, 12, 14, 12, 16]},
+        {"box": [0, 12, 0, 12, 16, 16]},
+        {"box": [12, 12, 11, 14, 16, 16]}
+      ],
+      "controls": [
+        {"id": "flues", "box": {"box": [0, 4, 4, 16, 12, 12]}},
+        {"id": "fittings", "box": {"box": [12, 12, 5, 14, 16, 11]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 14, 12, 4]}},
+        {"id": "setting", "box": {"box": [0, 0, 12, 14, 12, 16]}},
+        {"id": "setting", "box": {"box": [0, 12, 0, 12, 16, 16]}},
+        {"id": "setting", "box": {"box": [12, 12, 11, 14, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -7],
+      "selection": [
+        {"box": [10, 10, 8, 16, 16, 16]},
+        {"box": [0, 0, 0, 10, 16, 16]},
+        {"box": [10, 0, 0, 16, 10, 16]}
+      ],
+      "controls": [
+        {"id": "shell", "box": {"box": [10, 10, 8, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 10, 16, 16]}},
+        {"id": "setting", "box": {"box": [10, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, -7],
+      "collision": [
+        {"box": [0, 0, 0, 16, 6, 16]},
+        {"box": [0, 8, 0, 16, 16, 10]},
+        {"box": [0, 8, 8, 16, 16, 16]}
+      ],
+      "selection": [{"box": [0, 8, 8, 16, 16, 16]}, {"box": [0, 0, 0, 16, 16, 8]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 8, 8, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 16, 8]}}
+      ]
+    },
+    {
+      "at": [1, 0, -7],
+      "selection": [
+        {"box": [0, 10, 8, 6, 16, 16]},
+        {"box": [0, 0, 0, 6, 10, 16]},
+        {"box": [6, 0, 0, 16, 16, 16]}
+      ],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 10, 8, 6, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 6, 10, 16]}},
+        {"id": "setting", "box": {"box": [6, 0, 0, 16, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -6],
+      "selection": [{"box": [10, 10, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [10, 10, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, -6],
+      "collision": [{"box": [0, 0, 0, 16, 4, 16]}, {"box": [0, 8, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 8, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 4, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 8, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 4, 16]}}
+      ]
+    },
+    {
+      "at": [1, 0, -6],
+      "selection": [{"box": [0, 10, 0, 6, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 10, 0, 6, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -5],
+      "selection": [{"box": [10, 10, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [10, 10, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, -5],
+      "collision": [
+        {"box": [0, 0, 0, 16, 4, 16]},
+        {"box": [0, 8, 0, 4, 16, 16]},
+        {"box": [0, 8, 0, 16, 12, 16]},
+        {"box": [12, 8, 0, 16, 16, 16]}
+      ],
+      "selection": [{"box": [0, 8, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 4, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 8, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 4, 16]}}
+      ]
+    },
+    {
+      "at": [1, 0, -5],
+      "selection": [{"box": [0, 10, 0, 6, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 10, 0, 6, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -4],
+      "selection": [{"box": [10, 10, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [10, 10, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, -4],
+      "collision": [{"box": [0, 0, 0, 16, 4, 16]}, {"box": [0, 8, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 8, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 4, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 8, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 4, 16]}}
+      ]
+    },
+    {
+      "at": [1, 0, -4],
+      "selection": [{"box": [0, 10, 0, 6, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 10, 0, 6, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -3],
+      "selection": [{"box": [10, 10, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [10, 10, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, -3],
+      "collision": [{"box": [0, 0, 0, 16, 4, 16]}, {"box": [0, 8, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 8, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 4, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 8, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 4, 16]}}
+      ]
+    },
+    {
+      "at": [1, 0, -3],
+      "selection": [{"box": [0, 10, 0, 6, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 10, 0, 6, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -2],
+      "selection": [{"box": [10, 10, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [10, 10, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, -2],
+      "collision": [{"box": [0, 0, 0, 16, 4, 16]}, {"box": [0, 8, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 8, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 4, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 8, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 4, 16]}}
+      ]
+    },
+    {
+      "at": [1, 0, -2],
+      "selection": [{"box": [0, 10, 0, 6, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 10, 0, 6, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -1],
+      "collision": [
+        {"box": [0, 0, 0, 12, 16, 16]},
+        {"box": [10, 0, 0, 16, 4, 16]},
+        {"box": [14, 10, 0, 16, 12, 16]}
+      ],
+      "selection": [{"box": [10, 10, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [10, 10, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, -1],
+      "selection": [{"box": [0, 8, 0, 16, 16, 16]}, {"box": [0, 0, 0, 16, 8, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 8, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 8, 16]}}
+      ]
+    },
+    {
+      "at": [1, 0, -1],
+      "collision": [
+        {"box": [0, 0, 0, 6, 4, 16]},
+        {"box": [0, 10, 0, 2, 12, 16]},
+        {"box": [4, 0, 0, 16, 16, 16]}
+      ],
+      "selection": [{"box": [0, 10, 0, 6, 16, 16]}, {"box": [0, 0, 0, 16, 10, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 10, 0, 6, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, 0],
+      "collision": [
+        {"box": [0, 0, 0, 6, 16, 14]},
+        {"box": [4, 0, 0, 16, 4, 14]},
+        {"box": [4, 14, 0, 12, 16, 16]},
+        {"box": [6, 8, 12, 10, 16, 14]},
+        {"box": [10, 4, 12, 16, 15, 14]},
+        {"box": [10, 4, 14, 11, 8, 15]},
+        {"box": [10, 10, 14, 16, 16, 16]},
+        {"box": [14, 10, 0, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [10, 10, 14, 16, 16, 16]},
+        {"box": [10, 3, 14, 12, 9, 16]},
+        {"box": [10, 10, 0, 16, 16, 14]},
+        {"box": [0, 0, 0, 16, 10, 14]}
+      ],
+      "controls": [
+        {"id": "frontplate", "box": {"box": [10, 10, 14, 16, 16, 16]}},
+        {"id": "flues", "box": {"box": [10, 3, 14, 12, 9, 16]}},
+        {"id": "shell", "box": {"box": [10, 10, 0, 16, 16, 14]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 14]}}
+      ],
+      "doors": [
+        {
+          "control": "fluedoorw",
+          "shut": [[4, 2, 12, 12, 10, 16]],
+          "open": [[10, 3, 14, 16, 9, 16]],
+          "opening": [[5, 3, 0, 12, 9, 16]],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [1, 0, 0],
+      "collision": [
+        {"box": [0, 0, 0, 8, 4, 14]},
+        {"box": [0, 4, 12, 4, 13, 14]},
+        {"box": [0, 10, 0, 2, 12, 16]},
+        {"box": [0, 10, 14, 6, 16, 16]},
+        {"box": [4, 8, 12, 8, 16, 14]},
+        {"box": [4, 14, 0, 6, 16, 16]},
+        {"box": [8, 0, 0, 16, 16, 14]},
+        {"box": [8, 4, 14, 9, 8, 15]}
+      ],
+      "selection": [
+        {"box": [13, 15, 13, 16, 16, 15]},
+        {"box": [0, 10, 14, 6, 16, 16]},
+        {"box": [8, 3, 14, 10, 9, 16]},
+        {"box": [0, 10, 0, 6, 16, 14]},
+        {"box": [0, 0, 0, 16, 10, 14]}
+      ],
+      "controls": [
+        {"id": "damper", "box": {"box": [13, 15, 13, 16, 16, 15]}},
+        {"id": "frontplate", "box": {"box": [0, 10, 14, 6, 16, 16]}},
+        {"id": "flues", "box": {"box": [8, 3, 14, 10, 9, 16]}},
+        {"id": "shell", "box": {"box": [0, 10, 0, 6, 16, 14]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 10, 14]}}
+      ],
+      "doors": [
+        {
+          "control": "mainhatch",
+          "shut": [],
+          "open": [[0, 14, 14, 6, 16, 16]],
+          "opening": [],
+          "openCollides": true
+        },
+        {
+          "control": "fluedoore",
+          "shut": [[2, 2, 12, 10, 10, 16]],
+          "open": [[8, 3, 14, 15, 9, 16]],
+          "opening": [[3, 3, 0, 10, 9, 16]],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [{"box": [5, 10, 0, 11, 11, 1]}, {"box": [12, 14, 0, 16, 16, 2]}],
+      "selection": [{"box": [5, 10, 0, 14, 16, 2]}],
+      "controls": [{"id": "frontplate", "box": {"box": [5, 10, 0, 14, 16, 2]}}],
+      "doors": [
+        {
+          "control": "mainhatch",
+          "shut": [[4, 14, 0, 14, 16, 2]],
+          "open": [[12, 14, 0, 16, 16, 2]],
+          "opening": [[4, 15, 0, 14, 16, 16]],
+          "openCollides": true
+        },
+        {
+          "control": "ashpit",
+          "shut": [[4, 8, 0, 12, 16, 2]],
+          "open": [[5, 6, 0, 11, 11, 3]],
+          "opening": [[5, 9, 0, 11, 15, 16]],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [1, 1, -9],
+      "collision": [{"box": [12, 14, 14, 16, 16, 16]}],
+      "selection": [{"box": [12, 4, 14, 15, 16, 16]}],
+      "controls": [{"id": "fittings", "box": {"box": [12, 4, 14, 15, 16, 16]}}]
+    },
+    {
+      "at": [-1, 1, -8],
+      "selection": [{"box": [2, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "setting", "box": {"box": [2, 0, 0, 16, 16, 16]}}]
+    },
+    {
+      "at": [0, 1, -8],
+      "collision": [{"box": [0, 0, 0, 16, 12, 6]}, {"box": [0, 12, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "setting", "box": {"box": [0, 0, 0, 16, 16, 16]}}]
+    },
+    {
+      "at": [1, 1, -8],
+      "selection": [{"box": [12, 0, 0, 16, 16, 6]}, {"box": [0, 0, 0, 12, 16, 16]}],
+      "controls": [
+        {"id": "fittings", "box": {"box": [12, 0, 0, 16, 16, 6]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 12, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 1, -7],
+      "collision": [
+        {"box": [0, 0, 0, 6, 16, 16]},
+        {"box": [6, 10, 0, 16, 16, 16]},
+        {"box": [8, 0, 8, 10, 10, 16]},
+        {"box": [8, 0, 8, 16, 12, 10]}
+      ],
+      "selection": [{"box": [8, 0, 8, 16, 16, 16]}, {"box": [0, 0, 0, 16, 16, 8]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [8, 0, 8, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 16, 8]}}
+      ]
+    },
+    {
+      "at": [0, 1, -7],
+      "collision": [
+        {"box": [0, 0, 8, 12, 10, 16]},
+        {"box": [0, 0, 8, 16, 12, 10]},
+        {"box": [0, 12, 0, 16, 16, 10]},
+        {"box": [12, 0, 8, 16, 10, 16]}
+      ],
+      "selection": [{"box": [0, 0, 9, 16, 16, 16]}, {"box": [0, 12, 0, 16, 16, 9]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 9, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 12, 0, 16, 16, 9]}}
+      ]
+    },
+    {
+      "at": [1, 1, -7],
+      "collision": [
+        {"box": [0, 0, 8, 8, 12, 10]},
+        {"box": [0, 10, 0, 10, 16, 16]},
+        {"box": [6, 0, 8, 16, 16, 16]},
+        {"box": [10, 0, 0, 16, 16, 16]}
+      ],
+      "selection": [{"box": [0, 0, 8, 8, 16, 16]}, {"box": [0, 0, 0, 16, 16, 8]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 8, 8, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 16, 16, 8]}}
+      ]
+    },
+    {
+      "at": [-1, 1, -6],
+      "collision": [{"box": [0, 0, 0, 10, 16, 16]}, {"box": [14, 0, 12, 16, 4, 16]}],
+      "selection": [{"box": [8, 0, 0, 16, 16, 16]}, {"box": [0, 0, 0, 8, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [8, 0, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 8, 16, 16]}}
+      ]
+    },
+    {
+      "at": [0, 1, -6],
+      "collision": [
+        {"box": [0, 0, 0, 4, 10, 16]},
+        {"box": [0, 6, 12, 16, 12, 16]},
+        {"box": [4, 8, 0, 12, 10, 16]},
+        {"box": [12, 0, 0, 16, 10, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 16, 11, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 0, 0, 16, 11, 16]}}]
+    },
+    {
+      "at": [1, 1, -6],
+      "collision": [{"box": [0, 0, 12, 2, 4, 16]}, {"box": [6, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 8, 16, 16]}, {"box": [8, 0, 0, 16, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 8, 16, 16]}},
+        {"id": "setting", "box": {"box": [8, 0, 0, 16, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 1, -5],
+      "collision": [{"box": [0, 0, 0, 10, 16, 16]}],
+      "selection": [{"box": [8, 0, 0, 16, 16, 16]}, {"box": [0, 0, 0, 8, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [8, 0, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 8, 16, 16]}}
+      ]
+    },
+    {
+      "at": [0, 1, -5],
+      "collision": [
+        {"box": [0, 0, 0, 4, 10, 16]},
+        {"box": [4, 8, 0, 12, 10, 16]},
+        {"box": [12, 6, 0, 16, 10, 16]},
+        {"box": [14, 0, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 16, 11, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 0, 0, 16, 11, 16]}}]
+    },
+    {
+      "at": [1, 1, -5],
+      "collision": [{"box": [6, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 8, 16, 16]}, {"box": [8, 0, 0, 16, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 8, 16, 16]}},
+        {"id": "setting", "box": {"box": [8, 0, 0, 16, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 1, -4],
+      "collision": [{"box": [0, 0, 0, 10, 16, 16]}, {"box": [14, 0, 0, 16, 4, 2]}],
+      "selection": [{"box": [8, 0, 0, 16, 16, 16]}, {"box": [0, 0, 0, 8, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [8, 0, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 8, 16, 16]}}
+      ]
+    },
+    {
+      "at": [0, 1, -4],
+      "collision": [
+        {"box": [0, 0, 0, 4, 10, 16]},
+        {"box": [0, 6, 0, 16, 12, 2]},
+        {"box": [4, 8, 0, 12, 10, 16]},
+        {"box": [12, 0, 0, 16, 10, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 16, 11, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 0, 0, 16, 11, 16]}}]
+    },
+    {
+      "at": [1, 1, -4],
+      "collision": [{"box": [0, 0, 0, 2, 4, 2]}, {"box": [6, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 8, 16, 16]}, {"box": [8, 0, 0, 16, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 8, 16, 16]}},
+        {"id": "setting", "box": {"box": [8, 0, 0, 16, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 1, -3],
+      "collision": [{"box": [0, 0, 0, 10, 16, 16]}, {"box": [14, 0, 4, 16, 4, 6]}],
+      "selection": [{"box": [8, 0, 0, 16, 16, 16]}, {"box": [0, 0, 0, 8, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [8, 0, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 8, 16, 16]}}
+      ]
+    },
+    {
+      "at": [0, 1, -3],
+      "collision": [
+        {"box": [0, 0, 0, 4, 10, 16]},
+        {"box": [0, 6, 4, 16, 12, 6]},
+        {"box": [4, 8, 0, 12, 10, 16]},
+        {"box": [12, 0, 0, 16, 10, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 16, 11, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 0, 0, 16, 11, 16]}}]
+    },
+    {
+      "at": [1, 1, -3],
+      "collision": [{"box": [0, 0, 4, 2, 4, 6]}, {"box": [6, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 8, 16, 16]}, {"box": [8, 0, 0, 16, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 8, 16, 16]}},
+        {"id": "setting", "box": {"box": [8, 0, 0, 16, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 1, -2],
+      "collision": [{"box": [0, 0, 0, 10, 16, 16]}, {"box": [14, 0, 8, 16, 4, 10]}],
+      "selection": [{"box": [8, 0, 0, 16, 16, 16]}, {"box": [0, 0, 0, 8, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [8, 0, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 8, 16, 16]}}
+      ]
+    },
+    {
+      "at": [0, 1, -2],
+      "collision": [
+        {"box": [0, 0, 0, 4, 10, 16]},
+        {"box": [0, 0, 12, 16, 6, 16]},
+        {"box": [0, 6, 0, 16, 12, 16]},
+        {"box": [12, 0, 0, 16, 10, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 16, 11, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 0, 0, 16, 11, 16]}}]
+    },
+    {
+      "at": [1, 1, -2],
+      "collision": [{"box": [0, 0, 8, 2, 4, 10]}, {"box": [6, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 8, 16, 16]}, {"box": [8, 0, 0, 16, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 8, 16, 16]}},
+        {"id": "setting", "box": {"box": [8, 0, 0, 16, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 1, -1],
+      "collision": [{"box": [0, 0, 0, 10, 16, 16]}, {"box": [14, 0, 12, 16, 4, 16]}],
+      "selection": [{"box": [8, 0, 0, 16, 16, 16]}, {"box": [0, 0, 0, 8, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [8, 0, 0, 16, 16, 16]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 8, 16, 16]}}
+      ]
+    },
+    {
+      "at": [0, 1, -1],
+      "collision": [
+        {"box": [0, 0, 0, 16, 8, 16]},
+        {"box": [0, 8, 0, 16, 10, 16]},
+        {"box": [0, 8, 12, 16, 12, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 16, 11, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 0, 0, 16, 11, 16]}}]
+    },
+    {
+      "at": [1, 1, -1],
+      "collision": [{"box": [0, 0, 12, 2, 4, 16]}, {"box": [6, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 8, 16, 16]}, {"box": [8, 0, 0, 16, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 8, 16, 16]}},
+        {"id": "setting", "box": {"box": [8, 0, 0, 16, 16, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 1, 0],
+      "collision": [{"box": [0, 0, 0, 10, 16, 16]}, {"box": [8, 0, 14, 16, 16, 16]}],
+      "selection": [
+        {"box": [8, 0, 14, 16, 16, 16]},
+        {"box": [8, 0, 0, 11, 16, 14]},
+        {"box": [0, 0, 0, 8, 16, 14]}
+      ],
+      "controls": [
+        {"id": "frontplate", "box": {"box": [8, 0, 14, 16, 16, 16]}},
+        {"id": "shell", "box": {"box": [8, 0, 0, 11, 16, 14]}},
+        {"id": "setting", "box": {"box": [0, 0, 0, 8, 16, 14]}}
+      ]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [
+        {"box": [0, 0, 0, 2, 8, 16]},
+        {"box": [0, 4, 14, 2, 10, 16]},
+        {"box": [0, 6, 0, 4, 10, 16]},
+        {"box": [0, 6, 14, 16, 16, 15]},
+        {"box": [1, 0, 0, 5, 5, 15]},
+        {"box": [1, 7, 14, 16, 11, 16]},
+        {"box": [2, 2, 14, 5, 9, 15]},
+        {"box": [4, 0, 0, 12, 5, 10]},
+        {"box": [4, 8, 0, 12, 10, 16]},
+        {"box": [5, 5, 14, 6, 9, 15]},
+        {"box": [10, 5, 14, 14, 9, 15]},
+        {"box": [11, 0, 0, 16, 5, 15]},
+        {"box": [11, 2, 14, 12, 9, 15]},
+        {"box": [12, 2, 0, 14, 4, 16]},
+        {"box": [12, 7, 0, 14, 9, 15]},
+        {"box": [14, 0, 0, 16, 8, 16]}
+      ],
+      "selection": [
+        {"box": [0, 8, 14, 2, 16, 16]},
+        {"box": [2, 8, 14, 3, 10, 16]},
+        {"box": [2, 10, 14.75, 2.25, 11, 16]},
+        {"box": [2.25, 10, 14.75, 2.5, 10.5, 16]},
+        {"box": [2, 13, 14, 4, 15, 16]},
+        {"box": [2, 11, 14.75, 2.5, 11.75, 16]},
+        {"box": [2.5, 10, 14.75, 4, 11.75, 16]},
+        {"box": [2, 0, 14, 3, 8, 16]},
+        {"box": [2, 11.75, 14, 3, 13, 16]},
+        {"box": [2.25, 10.5, 14, 2.5, 11, 16]},
+        {"box": [3, 0, 14, 4, 10, 16]},
+        {"box": [3, 11.75, 14, 4, 13, 16]},
+        {"box": [4, 0, 14, 16, 16, 16]},
+        {"box": [0, 0, 0, 16, 10, 14]}
+      ],
+      "controls": [
+        {"id": "watergauge", "box": {"box": [0, 8, 14, 2, 16, 16]}},
+        {"id": "watergauge", "box": {"box": [2, 8, 14, 3, 10, 16]}},
+        {"id": "watergauge", "box": {"box": [2, 10, 14.75, 2.25, 11, 16]}},
+        {"id": "watergauge", "box": {"box": [2.25, 10, 14.75, 2.5, 10.5, 16]}},
+        {"id": "testcockm", "box": {"box": [2, 13, 14, 4, 15, 16]}},
+        {"id": "testcockb", "box": {"box": [2, 11, 14.75, 2.5, 11.75, 16]}},
+        {"id": "testcockb", "box": {"box": [2.5, 10, 14.75, 4, 11.75, 16]}},
+        {"id": "frontplate", "box": {"box": [2, 0, 14, 3, 8, 16]}},
+        {"id": "frontplate", "box": {"box": [2, 11.75, 14, 3, 13, 16]}},
+        {"id": "frontplate", "box": {"box": [2.25, 10.5, 14, 2.5, 11, 16]}},
+        {"id": "frontplate", "box": {"box": [3, 0, 14, 4, 10, 16]}},
+        {"id": "frontplate", "box": {"box": [3, 11.75, 14, 4, 13, 16]}},
+        {"id": "frontplate", "box": {"box": [4, 0, 14, 16, 16, 16]}},
+        {"id": "shell", "box": {"box": [0, 0, 0, 16, 10, 14]}}
+      ],
+      "doors": [
+        {
+          "control": "mainhatch",
+          "shut": [[4, 0, 14, 14, 8, 16]],
+          "open": [[12, 0, 15, 16, 7, 16]],
+          "opening": [[4, 0, 0, 14, 7, 16]],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [1, 1, 0],
+      "collision": [{"box": [0, 0, 14, 8, 16, 16]}, {"box": [6, 0, 0, 16, 16, 16]}],
+      "selection": [
+        {"box": [13, 0, 13, 16, 5, 15]},
+        {"box": [0, 0, 14, 8, 16, 16]},
+        {"box": [5, 0, 0, 8, 16, 14]},
+        {"box": [13, 5, 11, 16, 16, 15]},
+        {"box": [8, 0, 0, 16, 16, 11]},
+        {"box": [8, 0, 11, 16, 5, 13]}
+      ],
+      "controls": [
+        {"id": "damper", "box": {"box": [13, 0, 13, 16, 5, 15]}},
+        {"id": "frontplate", "box": {"box": [0, 0, 14, 8, 16, 16]}},
+        {"id": "shell", "box": {"box": [5, 0, 0, 8, 16, 14]}},
+        {"id": "fittings", "box": {"box": [13, 5, 11, 16, 16, 15]}},
+        {"id": "setting", "box": {"box": [8, 0, 0, 16, 16, 11]}},
+        {"id": "setting", "box": {"box": [8, 0, 11, 16, 5, 13]}}
+      ],
+      "doors": [
+        {
+          "control": "mainhatch",
+          "shut": [],
+          "open": [[0, 0, 14, 6, 8, 16]],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [0, 1, 1],
+      "collision": [
+        {"box": [0, 8, 0, 2, 16, 2]},
+        {"box": [12, 0, 0, 14, 7, 1]},
+        {"box": [12, 2, 1, 14, 4, 2]}
+      ],
+      "selection": [
+        {"box": [0, 8, 0, 2, 16, 2]},
+        {"box": [2, 8, 0, 3, 10, 2]},
+        {"box": [2, 10, 0, 2.25, 11, 2]},
+        {"box": [2.25, 10, 0, 2.5, 10.5, 2]},
+        {"box": [2, 13, 0, 4, 15, 3]},
+        {"box": [2, 11, 0, 2.5, 11.75, 2.25]},
+        {"box": [2.25, 10.5, 0.5, 2.5, 11, 1.75]},
+        {"box": [2.5, 10, 0, 4, 11.75, 2.25]},
+        {"box": [12, 0, 0, 14, 7, 2]}
+      ],
+      "controls": [
+        {"id": "watergauge", "box": {"box": [0, 8, 0, 2, 16, 2]}},
+        {"id": "watergauge", "box": {"box": [2, 8, 0, 3, 10, 2]}},
+        {"id": "watergauge", "box": {"box": [2, 10, 0, 2.25, 11, 2]}},
+        {"id": "watergauge", "box": {"box": [2.25, 10, 0, 2.5, 10.5, 2]}},
+        {"id": "testcockm", "box": {"box": [2, 13, 0, 4, 15, 3]}},
+        {"id": "testcockb", "box": {"box": [2, 11, 0, 2.5, 11.75, 2.25]}},
+        {"id": "testcockb", "box": {"box": [2.25, 10.5, 0.5, 2.5, 11, 1.75]}},
+        {"id": "testcockb", "box": {"box": [2.5, 10, 0, 4, 11.75, 2.25]}},
+        {"id": "frontplate", "box": {"box": [12, 0, 0, 14, 7, 2]}}
+      ],
+      "doors": [
+        {
+          "control": "mainhatch",
+          "shut": [[4, 0, 0, 14, 8, 2]],
+          "open": [[12, 0, 0, 16, 7, 2]],
+          "opening": [[4, 0, 0, 14, 7, 16]],
+          "openCollides": true
+        },
+        {
+          "control": "slits",
+          "shut": [[6, 0, 0, 12, 6, 2]],
+          "open": [],
+          "opening": [[6, 0, 0, 11, 5, 16]],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [1, 2, -9],
+      "collision": [{"box": [12, 0, 14, 16, 2, 16]}],
+      "selection": [{"box": [12, 0, 15, 15, 2, 16]}],
+      "controls": [{"id": "fittings", "box": {"box": [12, 0, 15, 15, 2, 16]}}]
+    },
+    {
+      "at": [1, 2, -8],
+      "collision": [{"box": [12, 0, 0, 16, 4, 6]}],
+      "selection": [{"box": [12, 0, 0, 16, 3, 16]}],
+      "controls": [{"id": "fittings", "box": {"box": [12, 0, 0, 16, 3, 16]}}]
+    },
+    {
+      "at": [-1, 2, -7],
+      "collision": [
+        {"box": [10, 0, 8, 12, 2, 16]},
+        {"box": [10, 0, 8, 16, 4, 10]},
+        {"box": [12, 0, 8, 16, 6, 10]},
+        {"box": [14, 4, 8, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 8, 16, 6, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [10, 0, 8, 16, 6, 16]}}]
+    },
+    {
+      "at": [0, 2, -7],
+      "collision": [{"box": [0, 0, 8, 16, 8, 10]}, {"box": [0, 6, 8, 16, 8, 16]}],
+      "selection": [{"box": [0, 0, 8, 16, 9, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 0, 8, 16, 9, 16]}}]
+    },
+    {
+      "at": [1, 2, -7],
+      "collision": [
+        {"box": [0, 0, 8, 6, 6, 10]},
+        {"box": [0, 4, 8, 2, 6, 16]},
+        {"box": [4, 0, 8, 6, 2, 16]}
+      ],
+      "selection": [{"box": [0, 0, 8, 6, 6, 16]}, {"box": [14, 2, 0, 15, 3, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 8, 6, 6, 16]}},
+        {"id": "fittings", "box": {"box": [14, 2, 0, 15, 3, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 2, -6],
+      "collision": [
+        {"box": [10, 0, 0, 12, 2, 16]},
+        {"box": [12, 0, 10, 16, 4, 16]},
+        {"box": [14, 4, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 0, 16, 6, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [10, 0, 0, 16, 6, 16]}}]
+    },
+    {
+      "at": [0, 2, -6],
+      "collision": [{"box": [0, 6, 0, 16, 8, 16]}, {"box": [6, 8, 0, 10, 16, 6]}],
+      "selection": [
+        {"box": [5, 7, 2, 16, 16, 6]},
+        {"box": [0, 5, 0, 16, 9, 2]},
+        {"box": [0, 5, 2, 5, 9, 6]},
+        {"box": [0, 5, 6, 16, 9, 16]}
+      ],
+      "controls": [
+        {"id": "safetyvalve", "box": {"box": [5, 7, 2, 16, 16, 6]}},
+        {"id": "shell", "box": {"box": [0, 5, 0, 16, 9, 2]}},
+        {"id": "shell", "box": {"box": [0, 5, 2, 5, 9, 6]}},
+        {"id": "shell", "box": {"box": [0, 5, 6, 16, 9, 16]}}
+      ]
+    },
+    {
+      "at": [1, 2, -6],
+      "collision": [
+        {"box": [0, 0, 10, 4, 4, 16]},
+        {"box": [0, 4, 0, 2, 6, 16]},
+        {"box": [4, 0, 0, 6, 2, 16]}
+      ],
+      "selection": [
+        {"box": [0, 7, 2, 3, 16, 6]},
+        {"box": [0, 0, 0, 6, 6, 16]},
+        {"box": [14, 2, 0, 15, 3, 16]}
+      ],
+      "controls": [
+        {"id": "safetyvalve", "box": {"box": [0, 7, 2, 3, 16, 6]}},
+        {"id": "shell", "box": {"box": [0, 0, 0, 6, 6, 16]}},
+        {"id": "fittings", "box": {"box": [14, 2, 0, 15, 3, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 2, -5],
+      "collision": [
+        {"box": [10, 0, 0, 12, 2, 16]},
+        {"box": [12, 0, 14, 16, 4, 16]},
+        {"box": [14, 4, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 0, 16, 6, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [10, 0, 0, 16, 6, 16]}}]
+    },
+    {
+      "at": [0, 2, -5],
+      "collision": [
+        {"box": [0, 6, 0, 16, 8, 16]},
+        {"box": [4, 10, 6, 16, 16, 12]},
+        {"box": [6, 4, 0, 10, 16, 16]}
+      ],
+      "selection": [{"box": [0, 5, 0, 16, 9, 16]}, {"box": [5, 9, 3, 11, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 5, 0, 16, 9, 16]}},
+        {"id": "fittings", "box": {"box": [5, 9, 3, 11, 16, 16]}}
+      ]
+    },
+    {
+      "at": [1, 2, -5],
+      "collision": [
+        {"box": [0, 0, 14, 4, 4, 16]},
+        {"box": [0, 4, 0, 2, 6, 16]},
+        {"box": [0, 10, 6, 2, 16, 10]},
+        {"box": [4, 0, 0, 6, 2, 16]}
+      ],
+      "selection": [
+        {"box": [0, 8, 4, 4, 16, 12]},
+        {"box": [0, 0, 0, 6, 6, 16]},
+        {"box": [14, 2, 0, 15, 3, 16]}
+      ],
+      "controls": [
+        {"id": "stopvalve", "box": {"box": [0, 8, 4, 4, 16, 12]}},
+        {"id": "shell", "box": {"box": [0, 0, 0, 6, 6, 16]}},
+        {"id": "fittings", "box": {"box": [14, 2, 0, 15, 3, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 2, -4],
+      "collision": [
+        {"box": [10, 0, 0, 12, 2, 16]},
+        {"box": [12, 0, 0, 16, 4, 2]},
+        {"box": [14, 4, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 0, 16, 6, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [10, 0, 0, 16, 6, 16]}}]
+    },
+    {
+      "at": [0, 2, -4],
+      "collision": [
+        {"box": [0, 6, 0, 16, 8, 16]},
+        {"box": [0, 6, 4, 16, 16, 16]},
+        {"box": [0, 14, 0, 16, 16, 16]},
+        {"box": [4, 4, 0, 12, 16, 16]}
+      ],
+      "selection": [{"box": [0, 5, 0, 16, 9, 16]}, {"box": [1, 9, 0, 15, 16, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 5, 0, 16, 9, 16]}},
+        {"id": "fittings", "box": {"box": [1, 9, 0, 15, 16, 16]}}
+      ]
+    },
+    {
+      "at": [1, 2, -4],
+      "collision": [
+        {"box": [0, 0, 0, 4, 4, 2]},
+        {"box": [0, 4, 0, 2, 6, 16]},
+        {"box": [4, 0, 0, 6, 2, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 6, 6, 16]}, {"box": [14, 2, 0, 15, 3, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 6, 6, 16]}},
+        {"id": "fittings", "box": {"box": [14, 2, 0, 15, 3, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 2, -3],
+      "collision": [
+        {"box": [10, 0, 0, 12, 2, 16]},
+        {"box": [12, 0, 0, 16, 4, 6]},
+        {"box": [14, 4, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 0, 16, 6, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [10, 0, 0, 16, 6, 16]}}]
+    },
+    {
+      "at": [0, 2, -3],
+      "collision": [
+        {"box": [0, 6, 0, 2, 8, 16]},
+        {"box": [2, 7, 0, 13, 8, 9]},
+        {"box": [2, 7, 7, 5, 8, 16]},
+        {"box": [3, 9, 11, 4, 10, 16]},
+        {"box": [4, 8, 0, 12, 16, 2]},
+        {"box": [4, 8, 11, 5, 9, 16]},
+        {"box": [4, 9, 9, 5, 10, 16]},
+        {"box": [5, 8, 8, 11, 10, 9]},
+        {"box": [5, 8, 9, 6, 9, 10]},
+        {"box": [7, 5, 0, 9, 10, 9]},
+        {"box": [10, 8, 9, 11, 9, 10]},
+        {"box": [11, 7, 7, 13, 8, 16]},
+        {"box": [11, 8, 11, 12, 9, 16]},
+        {"box": [11, 9, 9, 12, 10, 16]},
+        {"box": [12, 9, 11, 13, 10, 16]},
+        {"box": [14, 6, 0, 16, 8, 16]}
+      ],
+      "selection": [{"box": [0, 5, 0, 16, 9, 16]}, {"box": [2, 9, 0, 13, 15, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 5, 0, 16, 9, 16]}},
+        {"id": "fittings", "box": {"box": [2, 9, 0, 13, 15, 16]}}
+      ],
+      "doors": [
+        {
+          "control": "manhatch",
+          "shut": [[2, 8, 6, 14, 12, 16]],
+          "open": [[0, 8, 6, 2, 16, 16], [3, 9, 11, 4, 10, 16]],
+          "opening": [[2, 0, 7, 13, 16, 16]],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [1, 2, -3],
+      "collision": [
+        {"box": [0, 0, 0, 4, 4, 6]},
+        {"box": [0, 4, 0, 2, 6, 16]},
+        {"box": [4, 0, 0, 6, 2, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 6, 6, 16]}, {"box": [14, 2, 0, 15, 3, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 6, 6, 16]}},
+        {"id": "fittings", "box": {"box": [14, 2, 0, 15, 3, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 2, -2],
+      "collision": [
+        {"box": [10, 0, 0, 12, 2, 16]},
+        {"box": [12, 0, 6, 16, 4, 10]},
+        {"box": [14, 4, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 0, 16, 6, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [10, 0, 0, 16, 6, 16]}}]
+    },
+    {
+      "at": [0, 2, -2],
+      "collision": [
+        {"box": [0, 6, 0, 2, 8, 16]},
+        {"box": [0, 6, 8, 16, 8, 16]},
+        {"box": [2, 7, 0, 5, 8, 8]},
+        {"box": [3, 9, 0, 4, 10, 1]},
+        {"box": [4, 8, 0, 5, 10, 1]},
+        {"box": [4, 9, 1, 5, 10, 3]},
+        {"box": [5, 7, 3, 11, 8, 8]},
+        {"box": [5, 8, 2, 6, 9, 4]},
+        {"box": [5, 8, 3, 11, 10, 4]},
+        {"box": [7, 8, 4, 9, 10, 5]},
+        {"box": [10, 8, 2, 11, 9, 4]},
+        {"box": [11, 7, 0, 13, 8, 8]},
+        {"box": [11, 8, 0, 12, 10, 1]},
+        {"box": [11, 9, 1, 12, 10, 3]},
+        {"box": [12, 9, 0, 13, 10, 1]},
+        {"box": [14, 6, 0, 16, 8, 16]}
+      ],
+      "selection": [{"box": [0, 5, 0, 16, 9, 16]}, {"box": [2, 9, 0, 13, 11, 6]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 5, 0, 16, 9, 16]}},
+        {"id": "fittings", "box": {"box": [2, 9, 0, 13, 11, 6]}}
+      ],
+      "doors": [
+        {
+          "control": "manhatch",
+          "shut": [[2, 8, 0, 14, 12, 6]],
+          "open": [[0, 8, 0, 2, 16, 6], [3, 9, 0, 4, 10, 1]],
+          "opening": [[2, 0, 0, 13, 16, 5]],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [1, 2, -2],
+      "collision": [
+        {"box": [0, 0, 6, 4, 4, 10]},
+        {"box": [0, 4, 0, 2, 6, 16]},
+        {"box": [4, 0, 0, 6, 2, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 6, 6, 16]}, {"box": [14, 2, 0, 15, 3, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 6, 6, 16]}},
+        {"id": "fittings", "box": {"box": [14, 2, 0, 15, 3, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 2, -1],
+      "collision": [
+        {"box": [10, 0, 0, 12, 2, 16]},
+        {"box": [12, 0, 10, 16, 4, 16]},
+        {"box": [14, 4, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 0, 16, 6, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [10, 0, 0, 16, 6, 16]}}]
+    },
+    {
+      "at": [0, 2, -1],
+      "collision": [{"box": [0, 6, 0, 16, 8, 16]}],
+      "selection": [{"box": [0, 5, 0, 16, 9, 16]}],
+      "controls": [{"id": "shell", "box": {"box": [0, 5, 0, 16, 9, 16]}}]
+    },
+    {
+      "at": [1, 2, -1],
+      "collision": [
+        {"box": [0, 0, 10, 4, 4, 16]},
+        {"box": [0, 4, 0, 2, 6, 16]},
+        {"box": [4, 0, 0, 6, 2, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 6, 6, 16]}, {"box": [14, 2, 0, 15, 3, 16]}],
+      "controls": [
+        {"id": "shell", "box": {"box": [0, 0, 0, 6, 6, 16]}},
+        {"id": "fittings", "box": {"box": [14, 2, 0, 15, 3, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 2, 0],
+      "collision": [
+        {"box": [10, 0, 0, 12, 2, 16]},
+        {"box": [10, 0, 14, 16, 4, 16]},
+        {"box": [12, 0, 14, 16, 6, 16]},
+        {"box": [14, 4, 0, 16, 6, 16]}
+      ],
+      "selection": [{"box": [10, 0, 14, 16, 6, 15]}, {"box": [10, 0, 0, 16, 6, 14]}],
+      "controls": [
+        {"id": "frontplate", "box": {"box": [10, 0, 14, 16, 6, 15]}},
+        {"id": "shell", "box": {"box": [10, 0, 0, 16, 6, 14]}}
+      ]
+    },
+    {
+      "at": [0, 2, 0],
+      "collision": [
+        {"box": [0, 0, 14, 16, 8, 16]},
+        {"box": [0, 6, 0, 16, 8, 16]},
+        {"box": [4, 8, 0, 16, 16, 8]},
+        {"box": [6, 8, 14, 10, 16, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 14, 2, 4, 16]},
+        {"box": [2, 1.75, 15.25, 2.25, 2.5, 16]},
+        {"box": [2, 2.5, 14, 3, 4, 16]},
+        {"box": [10, 1, 14, 16, 10, 16]},
+        {"box": [2, 0.5, 14.75, 2.5, 1.75, 16]},
+        {"box": [2, 1.75, 14.75, 2.5, 2.25, 15.25]},
+        {"box": [2.25, 1.75, 15.25, 2.5, 2.5, 16]},
+        {"box": [2.5, 0.5, 14.75, 4, 2.5, 16]},
+        {"box": [2, 0, 14, 3, 1.75, 14.75]},
+        {"box": [2, 2.25, 14, 3, 2.5, 14.75]},
+        {"box": [2, 2.25, 14.75, 2.5, 2.5, 15]},
+        {"box": [2, 4, 14, 3, 8, 15]},
+        {"box": [2.5, 1.75, 14, 3, 2.25, 14.75]},
+        {"box": [3, 0, 14, 4, 2.5, 14.75]},
+        {"box": [3, 2.5, 14, 4, 8, 15]},
+        {"box": [4, 0, 14, 10, 8, 15]},
+        {"box": [0, 5, 0, 16, 9, 14]},
+        {"box": [4, 2, 2, 14, 5, 14]},
+        {"box": [4, 9, 2, 14, 15, 14]},
+        {"box": [4, 9, 14, 10, 15, 16]}
+      ],
+      "controls": [
+        {"id": "watergauge", "box": {"box": [0, 0, 14, 2, 4, 16]}},
+        {"id": "watergauge", "box": {"box": [2, 1.75, 15.25, 2.25, 2.5, 16]}},
+        {"id": "watergauge", "box": {"box": [2, 2.5, 14, 3, 4, 16]}},
+        {"id": "pressuregauge", "box": {"box": [10, 1, 14, 16, 10, 16]}},
+        {"id": "testcockt", "box": {"box": [2, 0.5, 14.75, 2.5, 1.75, 16]}},
+        {"id": "testcockt", "box": {"box": [2, 1.75, 14.75, 2.5, 2.25, 15.25]}},
+        {"id": "testcockt", "box": {"box": [2.25, 1.75, 15.25, 2.5, 2.5, 16]}},
+        {"id": "testcockt", "box": {"box": [2.5, 0.5, 14.75, 4, 2.5, 16]}},
+        {"id": "frontplate", "box": {"box": [2, 0, 14, 3, 1.75, 14.75]}},
+        {"id": "frontplate", "box": {"box": [2, 2.25, 14, 3, 2.5, 14.75]}},
+        {"id": "frontplate", "box": {"box": [2, 2.25, 14.75, 2.5, 2.5, 15]}},
+        {"id": "frontplate", "box": {"box": [2, 4, 14, 3, 8, 15]}},
+        {"id": "frontplate", "box": {"box": [2.5, 1.75, 14, 3, 2.25, 14.75]}},
+        {"id": "frontplate", "box": {"box": [3, 0, 14, 4, 2.5, 14.75]}},
+        {"id": "frontplate", "box": {"box": [3, 2.5, 14, 4, 8, 15]}},
+        {"id": "frontplate", "box": {"box": [4, 0, 14, 10, 8, 15]}},
+        {"id": "shell", "box": {"box": [0, 5, 0, 16, 9, 14]}},
+        {"id": "fittings", "box": {"box": [4, 2, 2, 14, 5, 14]}},
+        {"id": "fittings", "box": {"box": [4, 9, 2, 14, 15, 14]}},
+        {"id": "fittings", "box": {"box": [4, 9, 14, 10, 15, 16]}}
+      ]
+    },
+    {
+      "at": [1, 2, 0],
+      "collision": [
+        {"box": [0, 0, 14, 6, 6, 16]},
+        {"box": [0, 4, 0, 2, 6, 16]},
+        {"box": [4, 0, 0, 6, 2, 16]},
+        {"box": [12, 0, 10, 16, 4, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 14, 6, 6, 15]},
+        {"box": [0, 0, 0, 6, 6, 14]},
+        {"box": [13, 0, 0, 16, 3, 15]}
+      ],
+      "controls": [
+        {"id": "frontplate", "box": {"box": [0, 0, 14, 6, 6, 15]}},
+        {"id": "shell", "box": {"box": [0, 0, 0, 6, 6, 14]}},
+        {"id": "fittings", "box": {"box": [13, 0, 0, 16, 3, 15]}}
+      ]
+    }
+  ]
+}

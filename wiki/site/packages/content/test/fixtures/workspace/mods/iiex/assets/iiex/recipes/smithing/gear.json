@@ -1,0 +1,13 @@
+[
+  {
+    ingredient: {
+      type: "item",
+      code: "game:ingot-*",
+      name: "metal",
+      allowedVariants: ["iron", "steel"],
+    },
+    name: "Gear",
+    pattern: [["_#_", "###", "_#_"]],
+    output: { type: "item", code: "iiex:gear-{metal}", stacksize: 2 },
+  },
+]

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "machine": "iiex:shaper",
+  "name": "iiex:jobmachine-shaper",
+  "action": "iiex:jobmachine-shaper-action",
+  "blocks": ["iiex:forming-shaper-*", "iiex:forming-shapermirror-*"],
+  "department": "machineshop",
+  "work": "machining",
+  "seats": {
+    "gearlarge": {
+      "origin": [8, 12.9, 16.15],
+      "rotation": [90, 0, 0],
+      "evenAlong": "x",
+      "hides": ["Table"]
+    },
+    "lapfaces": {
+      "origin": [14.18, 19.125, 10.0],
+      "rotation": [90, 0, 270],
+      "evenAlong": "x"
+    },
+    "joints": {
+      "origin": [17.4, 18.5, 11.0],
+      "rotation": [0, 0, 90],
+      "evenAlong": "x"
+    },
+    "camring": {
+      "origin": [7.68, 20.6366, 15.75],
+      "rotation": [0, 90, 180],
+      "evenAlong": "x"
+    },
+    "boss": { "origin": [7.68, 23.0, 22.0], "rotation": [0, 270, 270] },
+    "pulley": { "origin": [7.68, 24.8463, 22.0], "rotation": [0, 270, 270] },
+    "bosslarge": { "origin": [7.68, 25.0, 27.9], "rotation": [0, 270, 270] },
+    "screwbox": { "origin": [7.68, 19.1362, 16.4], "rotation": [90, 0, 0] },
+    "chock": { "origin": [7.68, 25.0, 11.8], "rotation": [0, 0, 0] },
+    "chockshaped": { "origin": [2.68, 18.625, 11.8], "rotation": [0, 0, 90] },
+    "crosshead": {
+      "origin": [6.93, 18.5, 11.5],
+      "rotation": [0, 0, 90],
+      "evenAlong": "x"
+    },
+    "guide": {
+      "origin": [7.68, 17.52, 13.0],
+      "rotation": [90, 180, 0],
+      "evenAlong": "x"
+    },
+    "rod": {
+      "origin": [8.71, 18.25, 18.6],
+      "rotation": [0, 180, 90],
+      "evenAlong": "x"
+    },
+    "throw": { "origin": [11.18, 19.01, 21.0], "rotation": [270, 0, 270] },
+    "crankwheel": {
+      "origin": [8, 12.9, 14.15],
+      "rotation": [90, 11.25, 90],
+      "evenAlong": "x",
+      "hides": ["Table"]
+    }
+  },
+  "data": {
+    "ratedSpeed": 5.0,
+    "standing": 21,
+    "feed": "self",
+    "pieceControl": "window",
+    "spindle": { "axis": "z", "through": [8, 12.9, 0], "degPerSecond": 1 },
+    "stroke": { "turns": 2, "index": 0.95 },
+    "steps": {
+      "slot": { "motion": "reciprocating", "power": 570, "tooling": "cutter" },
+      "plane": { "motion": "reciprocating", "power": 570, "tooling": "cutter" }
+    }
+  }
+}

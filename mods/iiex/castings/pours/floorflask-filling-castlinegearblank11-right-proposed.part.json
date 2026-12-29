@@ -1,0 +1,116 @@
+{
+  "shape": "floorflask-filling-castlinegearblank11-right-proposed.json",
+  "pour": {
+    "station": "floor",
+    "mould": "open",
+    "cast": "castlinegearblank11",
+    "pattern": "pattern-castlinegearblank11",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          7.936700000000001,
+          0,
+          -1,
+          0,
+          14,
+          0,
+          0,
+          -1,
+          7.938300000000002,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            -3.625,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            20.931819937948895,
+            13.5,
+            -3.625,
+            23,
+            14,
+            -2.625
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            20.971721172570078,
+            13.5,
+            2.4375,
+            23,
+            14,
+            3.4375
+          ]
+        ],
+        "into": 1
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 1752,
+      "share": 0
+    },
+    "cavity": [
+      [
+        9.8734,
+        7.999999999999999,
+        -6.125,
+        22,
+        14,
+        6.0016000000000025
+      ]
+    ],
+    "exposure": 0.7503,
+    "job": {
+      "count": 1,
+      "for": "drillpress: iiex:linegearblank-11-drilled"
+    },
+    "fit": 1,
+    "class": "round",
+    "side": "right"
+  }
+}

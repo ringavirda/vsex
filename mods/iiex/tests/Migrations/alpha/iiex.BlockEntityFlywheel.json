@@ -1,0 +1,112 @@
+[
+  {
+    "block": "iiex:mpenergy-flywheel-normal-ns",
+    "tree": {
+      "posx:int": 1410,
+      "posy:int": 60,
+      "posz:int": 900,
+      "blockCode:string": "iiex:mpenergy-flywheel-normal-ns",
+      "turnRun": {
+        "s0": {
+          "x:int": 1410,
+          "y:int": 60,
+          "z:int": 905,
+          "sl:int": 0,
+          "r:float": 0.5
+        }
+      },
+      "currentStage:int": 3,
+      "rimStrain:float": 0.25,
+      "turnRadS:float": 1.75,
+      "mpRun": {
+        "v:int": 1,
+        "w:float": 1.75,
+        "i:float": 10300.0
+      }
+    },
+    "fillers": {
+      "0 1 0": {
+        "posx:int": 1410,
+        "posy:int": 61,
+        "posz:int": 900,
+        "blockCode:string": "exlib:structurefiller",
+        "cx:int": 1410,
+        "cy:int": 60,
+        "cz:int": 900,
+        "ox:int": 0,
+        "oy:int": -1,
+        "oz:int": 0,
+        "allowAttach:bool": true,
+        "cboxes:floatarray": [
+          0.25,
+          0.0,
+          0.0,
+          0.75,
+          0.5,
+          1.0
+        ],
+        "hostedBehaviors": {
+          "n:int": 1,
+          "c0:string": "iiex.BEBehaviorFlywheelHub",
+          "f0:string": "north",
+          "p0:bytearray": "{\n  \"networkType\": \"mpshaft\",\n  \"passThrough\": true\n}"
+        }
+      }
+    }
+  },
+  {
+    "block": "iiex:mpenergy-flywheel-normal-ns",
+    "tree": {
+      "posx:int": 1410,
+      "posy:int": 60,
+      "posz:int": 900,
+      "blockCode:string": "iiex:mpenergy-flywheel-normal-ns",
+      "turnRun": {
+        "s0": {
+          "x:int": 1410,
+          "y:int": 60,
+          "z:int": 905,
+          "sl:int": 3,
+          "r:float": 0.5
+        }
+      },
+      "currentStage:int": 3,
+      "rimStrain:float": 0.25,
+      "turnRadS:float": 1.75,
+      "mpRun": {
+        "v:int": 1,
+        "w:float": 1.75,
+        "i:float": 10300.0
+      }
+    },
+    "fillers": {
+      "0 1 0": {
+        "posx:int": 1410,
+        "posy:int": 61,
+        "posz:int": 900,
+        "blockCode:string": "exlib:structurefiller",
+        "cx:int": 1410,
+        "cy:int": 60,
+        "cz:int": 900,
+        "ox:int": 0,
+        "oy:int": -1,
+        "oz:int": 0,
+        "allowAttach:bool": true,
+        "cboxes:floatarray": [
+          0.25,
+          0.0,
+          0.0,
+          0.75,
+          0.5,
+          1.0
+        ],
+        "hostedBehaviors": {
+          "n:int": 1,
+          "c0:string": "iiex.BEBehaviorFlywheelHub",
+          "f0:string": "north",
+          "p0:bytearray": "{\n  \"networkType\": \"mpshaft\",\n  \"passThrough\": true\n}"
+        }
+      }
+    }
+  }
+]

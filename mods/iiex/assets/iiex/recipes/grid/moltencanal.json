@@ -1,0 +1,807 @@
+[
+  {
+    "name": "Molten Canal (Straight, Colored Brick)",
+    "ingredientPattern": "_____,__M__,FKKKF,_____,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-straight-{brick}-ns",
+      "quantity": 2
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Straight, Fire Brick)",
+    "ingredientPattern": "_____,__M__,FKKKF,_____,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-straight-fire-ns",
+      "quantity": 2
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Straight, Refractory Brick)",
+    "ingredientPattern": "_____,__M__,FKKKF,_____,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-straight-fire-ns",
+      "quantity": 2
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Bend, Colored Brick)",
+    "ingredientPattern": "_____,__M__,FKK__,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-bend-{brick}-nw",
+      "quantity": 2
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Bend, Fire Brick)",
+    "ingredientPattern": "_____,__M__,FKK__,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-bend-fire-nw",
+      "quantity": 2
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Bend, Refractory Brick)",
+    "ingredientPattern": "_____,__M__,FKK__,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-bend-fire-nw",
+      "quantity": 2
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (T-Junction, Colored Brick)",
+    "ingredientPattern": "_____,__M__,FKKKF,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-tjunction-{brick}-esw",
+      "quantity": 3
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (T-Junction, Fire Brick)",
+    "ingredientPattern": "_____,__M__,FKKKF,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-tjunction-fire-esw",
+      "quantity": 3
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (T-Junction, Refractory Brick)",
+    "ingredientPattern": "_____,__M__,FKKKF,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-tjunction-fire-esw",
+      "quantity": 3
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (X-Junction, Colored Brick)",
+    "ingredientPattern": "__F__,_MK__,FKKKF,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-xjunction-{brick}-nswe",
+      "quantity": 4
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (X-Junction, Fire Brick)",
+    "ingredientPattern": "__F__,_MK__,FKKKF,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-xjunction-fire-nswe",
+      "quantity": 4
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (X-Junction, Refractory Brick)",
+    "ingredientPattern": "__F__,_MK__,FKKKF,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-xjunction-fire-nswe",
+      "quantity": 4
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Start, Colored Brick)",
+    "ingredientPattern": "_____,__M__,__K__,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-start-{brick}-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Start, Fire Brick)",
+    "ingredientPattern": "_____,__M__,__K__,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-start-fire-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Start, Refractory Brick)",
+    "ingredientPattern": "_____,__M__,__K__,__K__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-start-fire-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Slope, Colored Brick)",
+    "ingredientPattern": "_____,__M__,__K__,___F_,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-slope-{brick}-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 10
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 5
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 20
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Slope, Fire Brick)",
+    "ingredientPattern": "_____,__M__,__K__,___F_,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-slope-fire-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 10
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 5
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 20
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Slope, Refractory Brick)",
+    "ingredientPattern": "_____,__M__,__K__,___F_,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-slope-fire-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 10
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 5
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 20
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Tap, Colored Brick)",
+    "ingredientPattern": "_____,__M__,__K__,__F__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-tap-{brick}-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Tap, Fire Brick)",
+    "ingredientPattern": "_____,__M__,__K__,__F__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-tap-fire-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Molten Canal (Tap, Refractory Brick)",
+    "ingredientPattern": "_____,__M__,__K__,__F__,__F__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-canal",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-canal-tap-fire-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "F": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 4
+      }
+    }
+  }
+]

@@ -1,0 +1,161 @@
+{
+  "code": "chargingbox-placed",
+  "class": "iiex.BlockChargingBoxPlaced",
+  "entityClass": "iiex.BlockEntityChargingBoxPlaced",
+  "blockmaterial": "Metal",
+  "resistance": 1.0,
+  "lightAbsorption": 0,
+  "variantgroups": [
+    {
+      "code": "state",
+      "states": [
+        "empty",
+        "loaded"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "textures": {
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "iron3": {
+      "base": "game:block/metal/riveted/iron3"
+    },
+    "load": {
+      "base": "game:block/coal/orecoalmix"
+    },
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "drops": [],
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    }
+  },
+  "sounds": {
+    "place": "game:block/chute",
+    "break": "game:block/chute",
+    "hit": "game:block/chute",
+    "walk": "game:walk/stone"
+  },
+  "shapebytype": {
+    "*-empty-n": {
+      "base": "iiex:item/chargingbox",
+      "rotateY": 0
+    },
+    "*-loaded-n": {
+      "base": "iiex:item/chargingbox-full",
+      "rotateY": 0
+    },
+    "*-empty-e": {
+      "base": "iiex:item/chargingbox",
+      "rotateY": 270
+    },
+    "*-loaded-e": {
+      "base": "iiex:item/chargingbox-full",
+      "rotateY": 270
+    },
+    "*-empty-s": {
+      "base": "iiex:item/chargingbox",
+      "rotateY": 180
+    },
+    "*-loaded-s": {
+      "base": "iiex:item/chargingbox-full",
+      "rotateY": 180
+    },
+    "*-empty-w": {
+      "base": "iiex:item/chargingbox",
+      "rotateY": 90
+    },
+    "*-loaded-w": {
+      "base": "iiex:item/chargingbox-full",
+      "rotateY": 90
+    }
+  },
+  "collisionboxByType": {
+    "*-n": {
+      "x1": 0.19059999287128448,
+      "y1": 0.0,
+      "z1": 0.2281000018119812,
+      "x2": 0.8094000220298767,
+      "y2": 0.49059998989105225,
+      "z2": 0.7781000137329102
+    },
+    "*-e": {
+      "x1": 0.22189998626708984,
+      "y1": 0.0,
+      "z1": 0.19059999287128448,
+      "x2": 0.7718999981880188,
+      "y2": 0.49059998989105225,
+      "z2": 0.8094000220298767
+    },
+    "*-s": {
+      "x1": 0.1905999779701233,
+      "y1": 0.0,
+      "z1": 0.22189998626708984,
+      "x2": 0.8094000220298767,
+      "y2": 0.49059998989105225,
+      "z2": 0.7718999981880188
+    },
+    "*-w": {
+      "x1": 0.2281000018119812,
+      "y1": 0.0,
+      "z1": 0.1905999779701233,
+      "x2": 0.7781000137329102,
+      "y2": 0.49059998989105225,
+      "z2": 0.8094000220298767
+    }
+  },
+  "selectionboxByType": {
+    "*-n": {
+      "x1": 0.19059999287128448,
+      "y1": 0.0,
+      "z1": 0.2281000018119812,
+      "x2": 0.8094000220298767,
+      "y2": 0.49059998989105225,
+      "z2": 0.7781000137329102
+    },
+    "*-e": {
+      "x1": 0.22189998626708984,
+      "y1": 0.0,
+      "z1": 0.19059999287128448,
+      "x2": 0.7718999981880188,
+      "y2": 0.49059998989105225,
+      "z2": 0.8094000220298767
+    },
+    "*-s": {
+      "x1": 0.1905999779701233,
+      "y1": 0.0,
+      "z1": 0.22189998626708984,
+      "x2": 0.8094000220298767,
+      "y2": 0.49059998989105225,
+      "z2": 0.7718999981880188
+    },
+    "*-w": {
+      "x1": 0.2281000018119812,
+      "y1": 0.0,
+      "z1": 0.1905999779701233,
+      "x2": 0.7781000137329102,
+      "y2": 0.49059998989105225,
+      "z2": 0.8094000220298767
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,389 @@
+{
+  "sets": {
+    "*": {
+      "cells": [
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.3125,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 0.6875,
+            "stage": 2
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.6875,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "gauge",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.3125,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 0.6875,
+                "stage": 2
+              }
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.3125,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 0.6875,
+            "stage": 2
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.6875,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "gauge",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.3125,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 0.6875,
+                "stage": 2
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "behaviors": [
+            {
+              "code": "iiex.BEBehaviorFlywheelHub",
+              "face": "north",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.6875,
+              "stage": 2
+            },
+            {
+              "x1": 0.1875,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.8125,
+              "y2": 0.75,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.1875,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.8125,
+              "y2": 0.75,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.6875,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "gauge",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.3125,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 0.6875,
+                "stage": 2
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.3125,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 0.6875,
+            "stage": 2
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.6875,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "gauge",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.3125,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 0.6875,
+                "stage": 2
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.3125,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 0.6875,
+            "stage": 2
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.6875,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "gauge",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.3125,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 0.6875,
+                "stage": 2
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.3125,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 0.6875,
+            "stage": 2
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.6875,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "gauge",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.3125,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 0.6875,
+                "stage": 2
+              }
+            }
+          ]
+        }
+      ],
+      "principal": {
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "gauge",
+          "kind": "instrument",
+          "alsoIds": [],
+          "stage": 2
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "adds": [
+        "Supports",
+        "SolePlates"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "AxleShaft/Shaft/Cross",
+        "AxleShaft/Shaft/ChamferNW",
+        "AxleShaft/Shaft/ChamferSW",
+        "AxleShaft/Shaft/ChamferNE",
+        "AxleShaft/Shaft/ChamferSE",
+        "AxleShaft/Shaft/EndNLipN",
+        "AxleShaft/Shaft/EndNJoint",
+        "AxleShaft/Shaft/EndSLipS",
+        "AxleShaft/Shaft/EndSJoint",
+        "AxleShaft/Boss",
+        "AxleShaft/Key",
+        "ShaftHousing"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Mass/Spoke1",
+        "Mass/Spoke3",
+        "Mass/Spoke5",
+        "Mass/Spoke7"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Mass/Spoke2",
+        "Mass/Spoke4",
+        "Mass/Spoke6",
+        "Mass/Spoke8"
+      ],
+      "removes": []
+    }
+  ]
+}

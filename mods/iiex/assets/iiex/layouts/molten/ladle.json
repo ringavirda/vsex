@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "stopper",
+      "kind": "control",
+      "stage": "lever",
+      "elements": ["Lever"]
+    },
+    {
+      "id": "vessel",
+      "kind": "control",
+      "alsoIds": ["readout"],
+      "stage": "bottom",
+      "elements": ["Vessel", "VesselLining/Bath"]
+    }
+  ],
+  "stages": [
+    {"name": "stand", "elements": ["Stand"]},
+    {
+      "name": "bottom",
+      "elements": ["Vessel/ShellBottomIn", "Vessel/ShellBottomOut"]
+    },
+    {"name": "shell1", "elements": ["Vessel/Shell1", "Vessel/Band1"]},
+    {"name": "shell2", "elements": ["Vessel/Shell2", "Vessel/Band2"]},
+    {
+      "name": "shell3",
+      "elements": ["Vessel/Shell3", "Vessel/RimBand", "Vessel/LugN", "Vessel/LugS"]
+    },
+    {
+      "name": "floor",
+      "elements": ["VesselLining/FloorIn", "VesselLining/FloorOut", "VesselLining/Well"]
+    },
+    {"name": "lining1", "elements": ["VesselLining/Lining1"]},
+    {"name": "lining2", "elements": ["VesselLining/Lining2"]},
+    {
+      "name": "nozzle",
+      "elements": ["Vessel/Nozzle", "Fittings/GuideLow", "Fittings/GuideHigh", "Stopper"]
+    },
+    {"name": "lever", "elements": ["Lever", "Fittings/LeverBracket"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [{"box": [0, 4, 0, 16, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 4, 0, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [0, -1, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 6]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 6]}]
+    },
+    {
+      "at": [0, -1, 1],
+      "collision": [{"box": [0, 0, 10, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 10, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, -1],
+      "collision": [{"box": [3, 6, 3, 16, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [3, 6, 3, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [0, 0, -1],
+      "collision": [
+        {"box": [0, 6, 3, 16, 16, 16], "stage": "bottom"},
+        {"box": [2, 0, 0, 14, 22, 6]}
+      ],
+      "selection": [{"box": [2, 0, 0, 14, 22, 6]}],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 6, 3, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [1, 0, -1],
+      "collision": [{"box": [0, 6, 3, 13, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 6, 3, 13, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 0, 0],
+      "collision": [{"box": [3, 6, 0, 16, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [3, 6, 0, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [1, 0, 0],
+      "collision": [
+        {"box": [0, 6, 0, 13, 16, 16], "stage": "bottom"},
+        {"box": [13, 10, 6, 16, 14, 23], "stage": "lever"}
+      ],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 6, 0, 13, 16, 16], "stage": "bottom"}
+        },
+        {
+          "id": "stopper",
+          "box": {"box": [13, 10, 6, 16, 14, 23], "stage": "lever"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 0, 1],
+      "collision": [{"box": [3, 6, 0, 16, 16, 13], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [3, 6, 0, 16, 16, 13], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [
+        {"box": [0, 6, 0, 16, 16, 13], "stage": "bottom"},
+        {"box": [2, 0, 10, 14, 22, 16]}
+      ],
+      "selection": [{"box": [2, 0, 10, 14, 22, 16]}],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 6, 0, 16, 16, 13], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [1, 0, 1],
+      "collision": [{"box": [0, 6, 0, 13, 16, 13], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 6, 0, 13, 16, 13], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, -1],
+      "collision": [{"box": [3, 0, 3, 16, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [3, 0, 3, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [0, 1, -1],
+      "collision": [{"box": [0, 0, 3, 16, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 0, 3, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [1, 1, -1],
+      "collision": [{"box": [0, 0, 3, 13, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 0, 3, 13, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 0],
+      "collision": [{"box": [3, 0, 0, 16, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [3, 0, 0, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 0, 0, 16, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [1, 1, 0],
+      "collision": [{"box": [0, 0, 0, 13, 16, 16], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 0, 0, 13, 16, 16], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 1],
+      "collision": [{"box": [3, 0, 0, 16, 16, 13], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [3, 0, 0, 16, 16, 13], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [0, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 13], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 0, 0, 16, 16, 13], "stage": "bottom"}
+        }
+      ]
+    },
+    {
+      "at": [1, 1, 1],
+      "collision": [{"box": [0, 0, 0, 13, 16, 13], "stage": "bottom"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "vessel",
+          "box": {"box": [0, 0, 0, 13, 16, 13], "stage": "bottom"}
+        }
+      ]
+    }
+  ]
+}

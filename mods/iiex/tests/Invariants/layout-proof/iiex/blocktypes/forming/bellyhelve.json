@@ -1,0 +1,369 @@
+{
+  "sets": {
+    "*": {
+      "cells": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": -3,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.9375,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 1.3125,
+              "z2": 0.75
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0625,
+              "x2": 0.25,
+              "y2": 0.9375,
+              "z2": 0.9375
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.0625,
+              "x2": 1.0,
+              "y2": 0.9375,
+              "z2": 0.9375
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.9375,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 1.3125,
+              "z2": 0.75
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0625,
+              "x2": 0.25,
+              "y2": 0.9375,
+              "z2": 0.9375
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.0625,
+              "x2": 1.0,
+              "y2": 0.9375,
+              "z2": 0.9375
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -2,
+          "behaviors": [
+            {
+              "code": "iiex.BEBehaviorBellyHelveRing",
+              "face": "west",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.125,
+            "x2": 1.0,
+            "y2": 0.875,
+            "z2": 0.875
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.125,
+              "x2": 1.0,
+              "y2": 0.875,
+              "z2": 0.875
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -1,
+          "collisionBoxes": [
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.625,
+              "x2": 0.75,
+              "y2": 1.25,
+              "z2": 1.0,
+              "stage": 4
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.0625,
+              "x2": 0.75,
+              "y2": 0.6875,
+              "z2": 1.0,
+              "stage": 4
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.625,
+              "x2": 0.75,
+              "y2": 1.25,
+              "z2": 1.0,
+              "stage": 4
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.0625,
+              "x2": 0.75,
+              "y2": 0.6875,
+              "z2": 1.0,
+              "stage": 4
+            }
+          ],
+          "controls": [
+            {
+              "id": "propped",
+              "box": {
+                "x1": 0.25,
+                "y1": 0.0,
+                "z1": 0.625,
+                "x2": 0.75,
+                "y2": 1.25,
+                "z2": 1.0,
+                "stage": 4
+              }
+            },
+            {
+              "id": "propout",
+              "box": {
+                "x1": 0.25,
+                "y1": 0.0,
+                "z1": 0.0625,
+                "x2": 0.75,
+                "y2": 0.6875,
+                "z2": 1.0,
+                "stage": 4
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.1875,
+            "x2": 1.0,
+            "y2": 0.625,
+            "z2": 0.8125,
+            "stage": 5
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 1.0,
+              "y2": 0.625,
+              "z2": 0.8125,
+              "stage": 5
+            }
+          ],
+          "controls": [
+            {
+              "id": "anvil",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.1875,
+                "x2": 1.0,
+                "y2": 0.625,
+                "z2": 0.8125,
+                "stage": 5
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -3,
+          "collisionBox": {
+            "x1": 0.25,
+            "y1": -0.25,
+            "z1": 0.375,
+            "x2": 0.75,
+            "y2": 0.5,
+            "z2": 1.0
+          },
+          "selectionBoxes": []
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -2,
+          "collisionBox": {
+            "x1": 0.25,
+            "y1": -0.25,
+            "z1": 0.0,
+            "x2": 0.75,
+            "y2": 0.5,
+            "z2": 1.0
+          },
+          "selectionBoxes": []
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -1,
+          "collisionBox": {
+            "x1": 0.25,
+            "y1": -0.25,
+            "z1": 0.0,
+            "x2": 0.75,
+            "y2": 0.5,
+            "z2": 1.0
+          },
+          "selectionBoxes": []
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.25,
+            "y1": -0.25,
+            "z1": 0.0,
+            "x2": 0.75,
+            "y2": 0.5,
+            "z2": 0.75
+          },
+          "selectionBoxes": []
+        }
+      ],
+      "principal": {
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "propout",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 4
+        },
+        {
+          "id": "propped",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 4
+        },
+        {
+          "id": "anvil",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 5
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "adds": [
+        "Stock"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Standards"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "CamRing/Shaft",
+        "CamRing/Cam1",
+        "CamRing/Cam2",
+        "CamRing/Cam3",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/Shaft2",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/Chamfer1",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/Chamfer2",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/Chamfer3",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/Chamfer4",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/CouplingWLipN",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/CouplingWLipS",
+        "CamRing/MainLaps/CouplingWStub/CouplingWStubBar/CouplingWJoint",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/Shaft2",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/Chamfer1",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/Chamfer2",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/Chamfer3",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/Chamfer4",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/CouplingELipN",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/CouplingELipS",
+        "CamRing/MainLaps/CouplingEStub/CouplingEStubBar/CouplingEJoint",
+        "Plummers"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Helve"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Prop"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Anvil"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Faces"
+      ],
+      "removes": []
+    }
+  ]
+}

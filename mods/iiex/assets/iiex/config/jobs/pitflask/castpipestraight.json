@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castpipestraight",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 3000 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castpipe-straight", "quantity": 4 }
+  ],
+  "needs": { "tool": "iiex:pattern-castpipestraight", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castpipestraight" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 800,
+    "core": "iiex:drysandcore-castpipestraight",
+    "exposure": 2.5558,
+    "right": { "exposure": 2.5212 }
+  }
+}

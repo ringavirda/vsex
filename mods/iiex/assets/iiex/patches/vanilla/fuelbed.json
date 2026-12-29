@@ -1,0 +1,29 @@
+[
+  {
+    "comment": "The fuel each of vanilla's fuels stands for in a fuel bed (exlib's fuelbed attribute): it picks the item's mass, the bed's texture and whether a furnace refuses it. The masses stay in iiex's config.",
+    "file": "game:itemtypes/resource/coke.json",
+    "op": "add",
+    "side": "Server",
+    "path": "/attributes/fuelbed",
+    "value": { "as": "coke" }
+  },
+  {
+    "file": "game:itemtypes/resource/charcoal.json",
+    "op": "add",
+    "side": "Server",
+    "path": "/attributes/fuelbed",
+    "value": { "as": "charcoal" }
+  },
+  {
+    "comment": "The coals are variants of one ore itemtype, so the attribute is by type.",
+    "file": "game:itemtypes/resource/ore-ungraded.json",
+    "op": "add",
+    "side": "Server",
+    "path": "/attributes/fuelbedByType",
+    "value": {
+      "*-bituminouscoal": { "as": "bituminous" },
+      "*-anthracite": { "as": "anthracite" },
+      "*-lignite": { "as": "lignite" }
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/casthollowfireframe",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 515 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-hollowfire-frame", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-casthollowfireframe", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-casthollowfireframe" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.7969
+  }
+}

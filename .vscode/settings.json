@@ -1,0 +1,31 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "**/mods/*/defs/**/*.json",
+        "**/lib/samples/*/defs/**/*.json"
+      ],
+      "url": "./lib/build/schemas/def.1.json"
+    },
+    {
+      "fileMatch": ["**/assets/*/config/jobmachines/*.json"],
+      "url": "./lib/build/schemas/jobmachines.1.json"
+    },
+    {
+      "fileMatch": ["**/assets/*/config/jobs/**/*.json"],
+      "url": "./lib/build/schemas/jobs.1.json"
+    },
+    {
+      "fileMatch": ["**/assets/*/layouts/**/*.json"],
+      "url": "./lib/build/schemas/layout.1.json"
+    },
+    {
+      "fileMatch": ["**/assets/*/config/stockforms/*.json"],
+      "url": "./lib/build/schemas/stockforms.1.json"
+    },
+    {
+      "fileMatch": ["**/assets/*/surfaces/**/*.json"],
+      "url": "./lib/build/schemas/surfaces.1.json"
+    }
+  ]
+}

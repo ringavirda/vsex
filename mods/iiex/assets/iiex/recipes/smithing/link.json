@@ -1,0 +1,29 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Link",
+  "pattern": [
+    [
+      "###___###",
+      "#_#####_#",
+      "###___###"
+    ],
+    [
+      "###___###",
+      "#_#####_#",
+      "###___###"
+    ]
+  ],
+  "code": "link-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:link",
+    "stacksize": 1
+  }
+}

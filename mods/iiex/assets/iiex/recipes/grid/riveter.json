@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Riveter (from diagram)",
+    "ingredientPattern": "BNS,X__",
+    "width": 3,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-riveter",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-riveter-w",
+      "quantity": 1
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "iiex:cast-rivetmachine-bed",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:cast-rivetmachine-framen",
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:cast-rivetmachine-frames",
+        "quantity": 1
+      },
+      "X": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 2
+      }
+    }
+  }
+]

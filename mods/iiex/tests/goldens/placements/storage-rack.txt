@@ -1,0 +1,17 @@
+iiex:storage-rack-n | clear | lands iiex:storage-rack-s at (0,0,0) with 2 fillers | - | from the north *; from above s; from below s
+iiex:storage-rack-n | wall | refused notreplaceable | (0,0,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:storage-rack-n | player | refused entityintersecting | (0,0,0) (0,0,1) (0,0,2) | from the north *; from above s; from below s
+iiex:storage-rack-n | animal | refused entityintersecting | (0,0,0) (0,0,1) (0,0,2) | from the north *; from above s; from below s
+iiex:storage-rack-n | wall | refused notenoughspace | (0,0,1) (0,0,2) | from the north *; from above s; from below s
+iiex:storage-rack-n | clear | lands iiex:storage-rack-w at (0,0,0) with 2 fillers | - | from the east *; from above w; from below w
+iiex:storage-rack-n | wall | refused notenoughspace | (-2,0,0) (-1,0,0) | from the east *; from above w; from below w
+iiex:storage-rack-n | player | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) | from the east *; from above w; from below w
+iiex:storage-rack-n | animal | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) | from the east *; from above w; from below w
+iiex:storage-rack-n | clear | lands iiex:storage-rack-n at (0,0,0) with 2 fillers | - | from the south *; from above nud; from below nud
+iiex:storage-rack-n | wall | refused notenoughspace | (0,0,-2) (0,0,-1) | from the south *; from above nud; from below nud
+iiex:storage-rack-n | player | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) | from the south *; from above nud; from below nud
+iiex:storage-rack-n | animal | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) | from the south *; from above nud; from below nud
+iiex:storage-rack-n | clear | lands iiex:storage-rack-e at (0,0,0) with 2 fillers | - | from the west *; from above e; from below e
+iiex:storage-rack-n | player | refused entityintersecting | (0,0,0) (1,0,0) (2,0,0) | from the west *; from above e; from below e
+iiex:storage-rack-n | animal | refused entityintersecting | (0,0,0) (1,0,0) (2,0,0) | from the west *; from above e; from below e
+iiex:storage-rack-n | wall | refused notenoughspace | (1,0,0) (2,0,0) | from the west *; from above e; from below e

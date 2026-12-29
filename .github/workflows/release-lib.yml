@@ -1,0 +1,108 @@
+name: release-lib
+
+# Publishes a lib/v* tag: the exlib zip, the developer bundle and the four framework packages as
+# GitHub release assets, and the packages to NuGet.org.
+on:
+  push:
+    tags:
+      - 'lib/v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # ReleasedCodesManifestTests reads the release tags.
+          fetch-depth: 0
+
+      - name: Read versions.json
+        id: versions
+        uses: ./.github/actions/versions
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.versions.outputs.dotnet }}
+
+      - name: Cache Vintage Story install
+        uses: actions/cache@v4
+        with:
+          path: .game
+          key: vs-game-server-${{ steps.versions.outputs.game }}
+
+      - name: Provision Vintage Story (server assemblies)
+        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind server
+
+      - name: Test
+        uses: ./.github/actions/test
+        with:
+          filter: FullyQualifiedName!~IronIndustryExpanded.&FullyQualifiedName!~ExpandedLib.Shapes.&FullyQualifiedName!~ExpandedLib.Assets.&FullyQualifiedName!~ExpandedLib.Verify.
+          assemblies: '(ExpandedLib|TwinTubBlower|BurdenMaker|RivetedPipes|SmokeStack|SashWeights|WasherPunch|BaggeBlower)\.Tests'
+
+      - name: Package (mod zips, developer bundle, NuGet packages)
+        run: bash scripts/exmod.sh pack -All
+
+      - name: Collect release assets
+        run: |
+          mkdir -p dist/assets
+          cp dist/Releases/*/exlib_*.zip dist/Releases/*/exlib-testing_*.zip dist/assets/
+          cp dist/nuget/ExpandedLib.[0-9]*.nupkg dist/nuget/ExpandedLib.{Industry,Testing,Templates}.*.nupkg dist/assets/
+
+      - name: Upload the release assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: assets
+          path: dist/assets/
+          if-no-files-found: error
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read versions.json
+        id: versions
+        uses: ./.github/actions/versions
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.versions.outputs.dotnet }}
+
+      - name: Download the release assets
+        uses: actions/download-artifact@v4
+        with:
+          name: assets
+          path: assets
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*
+          generate_release_notes: true
+          # A tag with a suffix (<area>/v1.2.3-preview.1) is a prerelease.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+
+      # NuGet.org trusted publishing: a policy on nuget.org names this repository and release-lib.yml,
+      # glob ExpandedLib*, and the job's OIDC token buys a key good for one hour. Off until the repository
+      # variable NUGET_USER holds the nuget.org profile name.
+      - name: NuGet login (OIDC, no stored key)
+        if: vars.NUGET_USER != ''
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push to NuGet.org
+        if: vars.NUGET_USER != ''
+        run: dotnet nuget push "assets/*.nupkg" --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

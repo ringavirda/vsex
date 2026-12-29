@@ -1,0 +1,124 @@
+{
+  "shape": "longflask-filling-castbellyhelvehelve-proposed.json",
+  "pour": {
+    "station": "long",
+    "mould": "closed",
+    "cast": "castbellyhelvehelve",
+    "pattern": "pattern-castbellyhelvehelve",
+    "pieces": [
+      {
+        "at": [
+          -1,
+          0,
+          0,
+          20,
+          0,
+          1,
+          0,
+          -10,
+          0,
+          0,
+          -1,
+          6.394421488503134,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            7,
+            -2.9,
+            14,
+            9,
+            -2,
+            15.6
+          ],
+          [
+            7,
+            -2.9,
+            12,
+            9,
+            -2,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Sprue",
+        "kind": "sprue",
+        "boxes": [
+          [
+            7,
+            -9,
+            10,
+            9,
+            -2,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            7.5,
+            -9,
+            8.831921488503134,
+            8.5,
+            -8,
+            10
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Riser1",
+        "kind": "riser",
+        "boxes": [
+          [
+            10,
+            -4.097104570849412,
+            -43.4375,
+            14,
+            -2,
+            -40.4375
+          ]
+        ]
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 2302,
+      "share": 133
+    },
+    "cavity": [
+      [
+        4,
+        -10.5819,
+        -44.1875,
+        20,
+        -3.5000476565672067,
+        8.894421488503134
+      ]
+    ],
+    "exposure": 1.4595,
+    "job": {
+      "count": 1,
+      "for": "iiex:bellyhelve-helve"
+    },
+    "fit": 1,
+    "class": "closed",
+    "side": "left",
+    "pair": "longflask-cope-filling-castbellyhelvehelve"
+  }
+}

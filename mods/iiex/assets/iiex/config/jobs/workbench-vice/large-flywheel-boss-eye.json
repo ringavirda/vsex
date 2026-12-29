@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/large-flywheel-boss-eye",
+  "name": "Large Flywheel Boss Eye (on the Top)",
+  "aliases": ["iiex:large flywheel boss eye (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-flywheellarge-boss" }],
+  "outputs": [{ "type": "item", "code": "iiex:bored-flywheellarge-boss" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      { "tool": "iiex:handdrill-*", "hits": 1, "cuts": true, "help": "iiex:craftstep-eye-1" },
+      { "tool": "iiex:file-*", "hits": 4, "cuts": true, "help": "iiex:craftstep-eye-2" }
+    ]
+  }
+}

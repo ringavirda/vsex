@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castchequerplates",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2328 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castplate-chequer", "quantity": 8 }
+  ],
+  "needs": { "tool": "iiex:pattern-castchequerplates", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castchequerplates" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.3957
+  }
+}

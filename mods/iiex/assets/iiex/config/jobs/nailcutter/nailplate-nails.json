@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "iiex:nailcutter/nailplate-nails",
+  "machine": "iiex:nailcutter",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:nailplate"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "game:metalnailsandstrips-iron"
+    }
+  ],
+  "needs": {
+    "tool": "iiex:nailcutters"
+  },
+  "show": {
+    "help": "iiex:bench-toward-nails"
+  },
+  "work": {
+    "strokes": 4,
+    "cut": {
+      "kind": "cut",
+      "widthVx": 4,
+      "depthVx": 0.25,
+      "travelVx": 1.26,
+      "ratio": 1
+    }
+  }
+}

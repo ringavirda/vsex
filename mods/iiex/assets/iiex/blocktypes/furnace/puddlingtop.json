@@ -1,0 +1,181 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockPuddlingTop",
+  "entityClass": "iiex.BlockEntityPuddlingTop",
+  "entityBehaviors": [
+    {
+      "name": "Motion"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "base"
+          },
+          {
+            "name": "bolts",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "lever",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lever",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lever"
+              },
+              {
+                "type": "item",
+                "code": "iiex:link",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-link"
+              }
+            ],
+            "tool": "game:hammer-*"
+          }
+        ]
+      }
+    }
+  ],
+  "blockmaterial": "Metal",
+  "maxstacksize": 1,
+  "attributes": {
+    "itemViews": {
+      "kind": "multicell",
+      "guiRotation": [
+        -30.0,
+        -45.0,
+        0.0
+      ],
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "handbook": {
+      "page": "iiex-puddlingfurnace"
+    },
+    "layout": "iiex:furnace/puddlingtop",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 2
+      }
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "puddlingtop"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/puddlingtop",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/puddlingtop",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/puddlingtop",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/puddlingtop",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Stage0/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 6.0,
+  "lightAbsorption": 0,
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

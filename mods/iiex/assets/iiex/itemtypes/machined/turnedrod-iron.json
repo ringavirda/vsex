@@ -1,0 +1,50 @@
+{
+  "code": "turnedrod-iron",
+  "shape": {
+    "base": "iiex:item/turnedrod"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/plate/iron"
+    }
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 75
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/turnedrod-iron",
+        "stackingTextures": {
+          "metal": "game:block/metal/plate/iron"
+        },
+        "stackingCapacity": 64,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 0.125,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

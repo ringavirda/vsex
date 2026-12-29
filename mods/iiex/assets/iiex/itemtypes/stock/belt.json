@@ -1,0 +1,39 @@
+{
+  "code": "belt",
+  "class": "iiex.ItemBelt",
+  "shape": {
+    "base": "iiex:item/belt"
+  },
+  "maxstacksize": 64,
+  "attributes": {
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Halves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.25,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

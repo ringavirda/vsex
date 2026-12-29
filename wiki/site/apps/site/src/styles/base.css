@@ -1,0 +1,1227 @@
+:root {
+  color-scheme: dark;
+  --bg: oklch(17% 0.006 250);
+  --surface: oklch(22% 0.008 250);
+  --surface-2: oklch(27% 0.01 250);
+  --line: oklch(34% 0.01 250);
+  --text: oklch(90% 0.01 80);
+  --muted: oklch(68% 0.014 80);
+  --heading: oklch(96% 0.006 80);
+  --accent: oklch(63% 0.19 35);
+  --accent-2: oklch(74% 0.11 80);
+  --code-bg: oklch(14% 0.006 250);
+
+  /* The media a live setup's pipes and dots are coloured by. */
+  --medium-steam: oklch(86% 0.025 230);
+  --medium-water: oklch(70% 0.12 240);
+  --medium-air: oklch(78% 0.09 175);
+  --medium-exhaust: oklch(58% 0.02 60);
+  --medium-molten-iron: oklch(72% 0.17 55);
+  --medium-molten-pigiron: oklch(70% 0.19 40);
+  --medium-molten-slag: oklch(80% 0.12 90);
+  --medium-mechanical: oklch(76% 0.02 250);
+
+  --shiki-light: initial;
+  --shiki-light-bg: initial;
+  --shiki-dark: initial;
+  --shiki-dark-bg: initial;
+
+  --font-display: "Michroma", "Arial Black", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root[data-scheme="light"] {
+  color-scheme: light;
+  --bg: oklch(97% 0.006 80);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(94% 0.008 80);
+  --line: oklch(86% 0.01 80);
+  --text: oklch(24% 0.012 250);
+  --muted: oklch(46% 0.014 250);
+  --heading: oklch(18% 0.012 250);
+  --accent: oklch(52% 0.19 35);
+  --accent-2: oklch(52% 0.11 80);
+  --code-bg: oklch(96% 0.006 80);
+  --medium-steam: oklch(58% 0.04 230);
+  --medium-water: oklch(50% 0.14 245);
+  --medium-air: oklch(55% 0.1 175);
+  --medium-exhaust: oklch(45% 0.02 60);
+  --medium-molten-iron: oklch(60% 0.18 50);
+  --medium-molten-pigiron: oklch(58% 0.2 40);
+  --medium-molten-slag: oklch(55% 0.12 90);
+  --medium-mechanical: oklch(48% 0.02 250);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-scheme="dark"]) {
+    color-scheme: light;
+    --bg: oklch(97% 0.006 80);
+    --surface: oklch(100% 0 0);
+    --surface-2: oklch(94% 0.008 80);
+    --line: oklch(86% 0.01 80);
+    --text: oklch(24% 0.012 250);
+    --muted: oklch(46% 0.014 250);
+    --heading: oklch(18% 0.012 250);
+    --accent: oklch(52% 0.19 35);
+    --accent-2: oklch(52% 0.11 80);
+    --code-bg: oklch(96% 0.006 80);
+    --medium-steam: oklch(58% 0.04 230);
+    --medium-water: oklch(50% 0.14 245);
+    --medium-air: oklch(55% 0.1 175);
+    --medium-exhaust: oklch(45% 0.02 60);
+    --medium-molten-iron: oklch(60% 0.18 50);
+    --medium-molten-pigiron: oklch(58% 0.2 40);
+    --medium-molten-slag: oklch(55% 0.12 90);
+    --medium-mechanical: oklch(48% 0.02 250);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+p a {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.92em;
+  background: var(--surface-2);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+/* An article's body text wraps a long unspaced run (a slash-joined list, a
+   long identifier), so a phone's layout stays inside its viewport; a code
+   block keeps its formatting and scrolls sideways (.wiki-body pre below). */
+.wiki-body {
+  overflow-wrap: anywhere;
+}
+
+.wiki-body pre,
+.wiki-body pre code {
+  overflow-wrap: normal;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Icons: a 36px hit target, transparent by default, --surface-2 on hover. */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: color 120ms, background-color 120ms, border-color 120ms;
+}
+
+.icon-button:hover {
+  background: var(--surface-2);
+}
+
+.icon-button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-bar {
+  height: 56px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  /* Above the sticky contents and card, whose stacking contexts come later in the page; below the lightbox. */
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--heading);
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--pic);
+  overflow: hidden;
+  flex: none;
+}
+
+.brand-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-word {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  font-size: 15px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1 1 auto;
+}
+
+.site-nav a {
+  color: var(--text);
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.site-nav a:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.site-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-toggle,
+.search-toggle {
+  display: none;
+}
+
+.site-nav-mobile {
+  display: none;
+}
+
+.site-search {
+  display: none;
+}
+
+@media (min-width: 800px) {
+  .site-search {
+    display: block;
+    width: 220px;
+    flex: none;
+  }
+}
+
+@media (max-width: 799px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle,
+  .search-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav-mobile {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1.5rem 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-nav-mobile a {
+    color: var(--text);
+    padding: 0.5rem 0;
+  }
+
+  /* The one Search instance the header ever mounts (see Header.tsx): inline
+     and hidden by default at this width, dropped as an overlay panel under
+     the bar when the search button opens it. */
+  .site-search.open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+}
+
+/* Search: the field, and its results dropped over the page from under it. */
+.search-box {
+  width: 100%;
+  max-width: 320px;
+}
+
+.search-box input {
+  width: 100%;
+  height: 36px;
+  padding: 0 0.6rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.search-drawer {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  width: min(560px, calc(100vw - 3rem));
+  max-height: calc(100vh - 72px);
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.search-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.search-scope button,
+.search-more {
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  font-size: 0.85em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-scope button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.search-count {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.search-drawer ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-result {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-result p {
+  margin: 0.1rem 0;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.search-title {
+  font-weight: 600;
+}
+
+.search-part {
+  display: block;
+  padding-left: 0.75rem;
+  font-size: 0.85em;
+}
+
+/* Breadcrumbs */
+
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.4rem;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--text);
+}
+
+/* Article content */
+
+.wiki-body {
+  max-width: 72ch;
+}
+
+/* The link beside a heading is a control: 24px square at the least. */
+.wiki-body .heading-anchor {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.wiki-body h2 .icon-link,
+.wiki-body h3 .icon-link {
+  margin-left: 0.4em;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+}
+
+.wiki-body h2:hover .icon-link,
+.wiki-body h3:hover .icon-link {
+  opacity: 1;
+}
+
+.wiki-body .icon-link::before {
+  content: "#";
+}
+
+.wiki-body pre {
+  overflow-x: auto;
+  padding: 1em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--shiki-light-bg, var(--code-bg));
+  position: relative;
+  font-size: 14.5px;
+}
+
+.wiki-body .shiki span {
+  color: var(--shiki-light);
+}
+
+:root[data-scheme="dark"] .wiki-body pre {
+  background: var(--shiki-dark-bg, var(--code-bg));
+}
+
+:root[data-scheme="dark"] .wiki-body .shiki span {
+  color: var(--shiki-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) .wiki-body pre {
+    background: var(--shiki-dark-bg, var(--code-bg));
+  }
+
+  :root:not([data-scheme="light"]) .wiki-body .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+
+.wiki-body pre[data-language]::after {
+  content: attr(data-language);
+  position: absolute;
+  top: 0.4em;
+  right: 0.7em;
+  color: var(--muted);
+  font-size: 0.75em;
+  text-transform: uppercase;
+}
+
+.wiki-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+}
+
+/* A prose table sizes to its words and scrolls sideways past the column; the article's
+   wrap-anywhere rule would otherwise squeeze every column and split identifiers. */
+.wiki-body table:not(.recipe):not(.materials):not(.construction):not(.schematic-legend) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.wiki-body th,
+.wiki-body td {
+  border: 1px solid var(--line);
+  padding: 0.5em 0.75em;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+
+.wiki-body th code,
+.wiki-body td code {
+  white-space: nowrap;
+}
+
+.wiki-body th {
+  background: var(--surface-2);
+}
+
+.wiki-body tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+.wiki-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* No picture is taller than the window; a rule that sets its own cap sits above this one. */
+:where(.wiki-body) img {
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.wiki-body figure {
+  max-width: 100%;
+  margin: 1.5em 0;
+}
+
+.wiki-body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.wiki-body figure img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wiki-body figcaption {
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-top: 0.5em;
+}
+
+/* Consecutive images in one paragraph: two to a row, one on a phone. */
+.wiki-body .image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  margin: 1.5em 0;
+}
+
+.wiki-body .image-grid figure {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .wiki-body .image-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A line the generator writes under a figure, read as its caption. */
+.wiki-body .figure-note {
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-top: -0.75em;
+}
+
+.icon-external {
+  margin-left: 0.25em;
+  vertical-align: -0.05em;
+}
+
+.wiki-body .callout {
+  background: var(--surface-2);
+  border-left: 2px solid var(--muted);
+  border-radius: 4px;
+  padding: 0.75em 1em;
+  margin: 1.5em 0;
+}
+
+.wiki-body .callout-label {
+  margin: 0 0 0.35em;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.wiki-body .callout-warning .callout-label {
+  color: var(--accent);
+}
+
+.wiki-body .callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* A structure's figure: the isometric drawing at the figure's full width,
+   the layer plans in a row beneath it, then the caption and the legend. */
+
+.wiki-body figure.schematic {
+  max-width: 100%;
+}
+
+.wiki-body figure.schematic .schematic-iso {
+  width: 100%;
+  height: auto;
+}
+
+.wiki-body figure.schematic .schematic-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  align-items: start;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.wiki-body figure.schematic .schematic-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.wiki-body figure.schematic .schematic-plan img {
+  width: 100%;
+  height: auto;
+}
+
+.wiki-body figure.schematic .schematic-plan-label {
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* A shape's clip: the looping animation beside the still iso, the two
+   side by side where both fit at 260px and one above the other below that.
+   Under reduced motion the picture shows the clip's first frame. */
+.wiki-body figure.shape .shape-motion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+.wiki-body figure.shape .shape-motion > * {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.wiki-body figure.shape .shape-anim img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wiki-body figure.schematic figcaption {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.wiki-body figure.schematic .schematic-swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 2px;
+  vertical-align: -0.1em;
+}
+
+/* The first column keys the plan cells - the colour of each cell, or the
+   number where the tool prints one - and the selector is read against the
+   mod's data: neither ever breaks across lines. */
+.schematic-legend td:first-child,
+.schematic-legend th:first-child,
+.schematic-legend:not(.schematic-named) td:last-child,
+.schematic-legend:not(.schematic-named) th:last-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.schematic-legend .schematic-matches {
+  color: var(--muted);
+}
+
+/* The selectors never wrap, so the legend scrolls sideways inside the figure
+   instead of widening the page. */
+.wiki-body table.schematic-legend {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* A legend in a page's own words wraps them and fills the figure. */
+.wiki-body table.schematic-named {
+  display: table;
+  width: 100%;
+}
+
+.schematic-named th:last-child {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .wiki-body figure.schematic .schematic-plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The roadmap. Compact: the stage chips in rows, as many to a row as keep a
+   chip 6.5rem wide, each with its number, a bar, done over total and its
+   title on at most two lines; the earliest unfinished stage outlined in the
+   accent. Full: the stages down a rail, each with its bar and its items.
+   A bar fills the done share solid in the accent and the share in progress
+   hatched in the second accent. */
+
+.wiki-body figure.roadmap {
+  max-width: 100%;
+}
+
+.wiki-body .roadmap-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.wiki-body .roadmap-bar-done {
+  background: var(--accent);
+}
+
+.wiki-body .roadmap-bar-progress {
+  background: repeating-linear-gradient(135deg, var(--accent-2) 0 2px, transparent 2px 5px);
+}
+
+.wiki-body .roadmap-now {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wiki-body .roadmap-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-body .roadmap-chip {
+  margin: 0;
+}
+
+.wiki-body .roadmap-chip-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0.45em 0.5em 0.5em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.wiki-body a.roadmap-chip-link:hover {
+  border-color: var(--muted);
+  text-decoration: none;
+}
+
+.wiki-body .roadmap-current .roadmap-chip-link {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.wiki-body .roadmap-chip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+
+.wiki-body .roadmap-chip-number {
+  font-family: var(--font-display);
+  font-size: 0.8em;
+  color: var(--heading);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.wiki-body .roadmap-chip-count {
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.wiki-body .roadmap-chip-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.72em;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.wiki-body .roadmap-finished .roadmap-chip-number {
+  color: var(--accent);
+}
+
+.wiki-body .roadmap-current .roadmap-chip-title {
+  color: var(--text);
+}
+
+.wiki-body .roadmap-compact figcaption a {
+  white-space: nowrap;
+}
+
+.wiki-body .roadmap-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-body .roadmap-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0 1em;
+  margin: 0;
+  padding-bottom: 1.75em;
+}
+
+.wiki-body .roadmap-stage:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 2.25rem;
+  bottom: 0;
+  left: calc(1.125rem - 1px);
+  width: 2px;
+  background: var(--line);
+}
+
+.wiki-body .roadmap-finished:not(:last-child)::before {
+  background: var(--accent);
+}
+
+.wiki-body .roadmap-marker {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.72em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.wiki-body .roadmap-finished .roadmap-marker {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.wiki-body .roadmap-current .roadmap-marker {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 25%, transparent);
+}
+
+.wiki-body .roadmap-stage h3 {
+  margin: 0.2em 0 0.15em;
+}
+
+.wiki-body .roadmap-release + .roadmap-release {
+  margin-top: 2em;
+}
+
+.wiki-body .roadmap-release > h2 {
+  margin-bottom: 0.2em;
+}
+
+.wiki-body .roadmap-release-line {
+  margin: 0 0 1.25em;
+  color: var(--muted);
+}
+
+.wiki-body .roadmap-summary {
+  margin: 0.35em 0 0.6em;
+}
+
+.wiki-body .roadmap-stage-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.wiki-body .roadmap-stage-progress .roadmap-bar {
+  flex: 1 1 auto;
+  max-width: 16rem;
+}
+
+.wiki-body .roadmap-stage-count {
+  color: var(--muted);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.wiki-body .roadmap-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.4em 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-body .roadmap-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.35em 0.6em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.92em;
+}
+
+.wiki-body .roadmap-item::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 0.65em;
+  height: 0.65em;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+
+.wiki-body .roadmap-item.roadmap-done::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.wiki-body .roadmap-item.roadmap-progress::before {
+  border-color: var(--accent-2);
+  background: linear-gradient(90deg, var(--accent-2) 50%, transparent 50%);
+}
+
+.wiki-body .roadmap-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: normal;
+}
+
+.wiki-body .roadmap-state {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wiki-body .roadmap-done .roadmap-state {
+  color: var(--accent);
+}
+
+.wiki-body .roadmap-progress .roadmap-state {
+  color: var(--accent-2);
+}
+
+/* On a phone the chips keep everything, fewer to a row. */
+@media (max-width: 600px) {
+  .wiki-body .roadmap-chips {
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0.3em;
+  }
+
+  .wiki-body .roadmap-stage {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0 0.75em;
+  }
+
+  .wiki-body .roadmap-marker {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .wiki-body .roadmap-stage:not(:last-child)::before {
+    top: 1.75rem;
+    left: calc(0.875rem - 1px);
+  }
+}
+
+/* A live setup: the drawing at the figure's full width, the tooltip above the
+   box or pipe it describes, then the play button, the time slider and its
+   reading, and the caption. */
+
+/* The drawing is scaled to the figure's width, so its 12 px label text shows at
+   12 * width / drawn width; the caption and the time reading take that size. */
+.wiki-body figure.plant {
+  max-width: 100%;
+  container-type: inline-size;
+}
+
+.wiki-body figure.plant .plant-stage {
+  position: relative;
+}
+
+.wiki-body figure.plant .plant-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wiki-body figure.plant .plant-box:focus-visible,
+.wiki-body figure.plant .plant-run:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Raised 8px clear of its anchor, centred on it or, near a side of the
+   drawing, reaching 1.5em back past it (Plant's data-align). The ::after strip spans that gap and 4px
+   past it over the anchor, so a pointer moving up from the box onto the
+   tooltip never leaves both, even where a pipe leaves the box's top. */
+.wiki-body figure.plant .plant-tooltip {
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.wiki-body figure.plant .plant-tooltip[data-align="start"] {
+  transform: translate(-1.5em, calc(-100% - 8px));
+}
+
+.wiki-body figure.plant .plant-tooltip[data-align="end"] {
+  transform: translate(calc(-100% + 1.5em), calc(-100% - 8px));
+}
+
+.wiki-body figure.plant .plant-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 13px;
+}
+
+.wiki-body figure.plant .plant-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 0.5em;
+}
+
+.wiki-body figure.plant .plant-controls button {
+  min-width: 4.5em;
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.wiki-body figure.plant .plant-controls button:hover:enabled {
+  background: var(--surface-2);
+}
+
+.wiki-body figure.plant .plant-controls button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.wiki-body figure.plant .plant-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wiki-body figure.plant .plant-controls input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.wiki-body figure.plant .plant-time {
+  min-width: 7em;
+  color: var(--muted);
+  font-size: calc(100cqw * 12 / var(--plant-width));
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.wiki-body figure.plant figcaption {
+  color: var(--muted);
+  font-size: calc(100cqw * 12 / var(--plant-width));
+}
+
+/* The enlarged image: the page's own ground at 92%, the image fitted by
+   Article.tsx, and a click anywhere on the overlay closing it. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  cursor: zoom-out;
+}
+
+.lightbox-image {
+  max-width: 96vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.lightbox-caption {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.not-found {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}

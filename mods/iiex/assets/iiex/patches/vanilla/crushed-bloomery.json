@@ -1,0 +1,21 @@
+[
+  {
+    "op": "addmerge",
+    "path": "/combustiblePropsByType/*-iron",
+    "value": {
+      "meltingPoint": 1482,
+      "meltingDuration": 30,
+      "smeltedRatio": 20,
+      "smeltedStack": { "type": "item", "code": "game:ironbloom" }
+    },
+    "file": "game:itemtypes/resource/crushed/crushed.json",
+    "side": "Server"
+  },
+  {
+    "file": "game:itemtypes/resource/crushed/crushed.json",
+    "op": "replace",
+    "path": "/maxstacksize",
+    "value": 128,
+    "side": "Server"
+  }
+]

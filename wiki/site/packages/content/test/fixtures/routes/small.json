@@ -1,0 +1,663 @@
+{
+ "steps": [
+  {
+   "id": "plank-to-board-resin",
+   "makes": {
+    "code": "iiex:patternboard",
+    "count": 4
+   },
+   "takes": [
+    {
+     "code": "game:plank-oak",
+     "count": 4
+    },
+    {
+     "code": "iiex:resin",
+     "count": 1
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "plank-to-board-wax",
+   "makes": {
+    "code": "iiex:patternboard",
+    "count": 4
+   },
+   "takes": [
+    {
+     "code": "game:plank-oak",
+     "count": 4
+    },
+    {
+     "code": "game:beeswax",
+     "count": 1
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "pattern-castshaft",
+   "makes": {
+    "code": "iiex:pattern-castshaft",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:patternboard",
+     "count": 2
+    },
+    {
+     "code": "iiex:diagram-castshaft",
+     "count": 1,
+     "kept": true
+    }
+   ],
+   "station": "iiex:crafting-workbench-n",
+   "mode": "hand",
+   "work": [
+    {
+     "tool": "iiex:knife",
+     "hits": 2
+    }
+   ]
+  },
+  {
+   "id": "greensand",
+   "makes": {
+    "code": "iiex:greensand",
+    "count": 8
+   },
+   "takes": [
+    {
+     "code": "game:sand-*",
+     "count": 8
+    },
+    {
+     "code": "game:clay-blue",
+     "count": 1
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "pour-castshaft",
+   "makes": {
+    "code": "iiex:castshaft",
+    "count": 4
+   },
+   "takes": [
+    {
+     "code": "iiex:pattern-castshaft",
+     "count": 1,
+     "kept": true
+    },
+    {
+     "code": "iiex:greensand",
+     "count": 8
+    },
+    {
+     "code": "iiex:pig",
+     "count": 615,
+     "unit": "u"
+    }
+   ],
+   "station": "iiex:casting-floorflask-pit-ns",
+   "mode": "hand",
+   "heat": 1300
+  },
+  {
+   "id": "vice-shaft",
+   "makes": {
+    "code": "iiex:shaft",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:castshaft",
+     "count": 1
+    }
+   ],
+   "byproducts": [
+    {
+     "code": "iiex:castironbit",
+     "count": 1
+    }
+   ],
+   "station": "iiex:crafting-workbench-n",
+   "mode": "hand",
+   "work": [
+    {
+     "tool": "iiex:file",
+     "hits": 4
+    },
+    {
+     "tool": "iiex:bracebit",
+     "seconds": 4
+    },
+    {
+     "tool": "iiex:file",
+     "hits": 2
+    }
+   ]
+  },
+  {
+   "id": "shape-castshaft",
+   "makes": {
+    "code": "iiex:castshaft-faced",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:castshaft",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-shaper-ns",
+   "mode": "machine"
+  },
+  {
+   "id": "drill-shaft",
+   "makes": {
+    "code": "iiex:shaft",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:castshaft-faced",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-drillingpress-ns",
+   "mode": "machine"
+  },
+  {
+   "id": "burden",
+   "makes": {
+    "code": "iiex:burden",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:crushedore",
+     "count": 1
+    },
+    {
+     "code": "iiex:crushedlimestone",
+     "count": 1
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "smelt-pig",
+   "makes": {
+    "code": "iiex:pig",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:burden",
+     "count": 1
+    },
+    {
+     "code": "game:charcoal",
+     "count": 1
+    }
+   ],
+   "station": "iiex:furnace-coldblasthearth-*",
+   "mode": "machine",
+   "heat": 1300
+  },
+  {
+   "id": "crush-ore",
+   "makes": {
+    "code": "iiex:crushedore",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "game:nugget-limonite",
+     "count": 1
+    }
+   ],
+   "station": "iiex:pulverizer",
+   "mode": "machine"
+  },
+  {
+   "id": "crush-limestone",
+   "makes": {
+    "code": "iiex:crushedlimestone",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "game:stone-limestone",
+     "count": 1
+    }
+   ],
+   "station": "iiex:pulverizer",
+   "mode": "machine"
+  },
+  {
+   "id": "pattern-castdrillpresshead",
+   "makes": {
+    "code": "iiex:pattern-castdrillpresshead",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:patternboard",
+     "count": 2
+    },
+    {
+     "code": "iiex:diagram-castdrillpresshead",
+     "count": 1,
+     "kept": true
+    }
+   ],
+   "station": "iiex:crafting-workbench-n",
+   "mode": "hand",
+   "work": [
+    {
+     "tool": "iiex:knife",
+     "hits": 2
+    }
+   ]
+  },
+  {
+   "id": "corebox-castdrillpresshead",
+   "makes": {
+    "code": "iiex:corebox-castdrillpresshead",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:patternboard",
+     "count": 3
+    },
+    {
+     "code": "iiex:diagram-castdrillpresshead",
+     "count": 1,
+     "kept": true
+    }
+   ],
+   "station": "iiex:crafting-workbench-n",
+   "mode": "hand",
+   "work": [
+    {
+     "tool": "iiex:knife",
+     "hits": 2
+    }
+   ]
+  },
+  {
+   "id": "greensandcore",
+   "makes": {
+    "code": "iiex:greensandcore",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:corebox-castdrillpresshead",
+     "count": 1,
+     "kept": true
+    },
+    {
+     "code": "iiex:greensand",
+     "count": 1
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "dry-core",
+   "makes": {
+    "code": "iiex:drysandcore",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:greensandcore",
+     "count": 1
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "pour-drillpress-head",
+   "makes": {
+    "code": "iiex:cast-drillpress-head",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:pattern-castdrillpresshead",
+     "count": 1,
+     "kept": true
+    },
+    {
+     "code": "iiex:greensand",
+     "count": 8
+    },
+    {
+     "code": "iiex:drysandcore",
+     "count": 1
+    },
+    {
+     "code": "iiex:pig",
+     "count": 1470,
+     "unit": "u"
+    }
+   ],
+   "station": "iiex:casting-floorflask-pit-ns",
+   "mode": "hand",
+   "heat": 1300
+  },
+  {
+   "id": "bench-drillpress-head",
+   "makes": {
+    "code": "iiex:drillpress-head",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:cast-drillpress-head",
+     "count": 1
+    }
+   ],
+   "station": "iiex:crafting-workbench-n",
+   "mode": "hand",
+   "work": [
+    {
+     "tool": "iiex:chisel",
+     "hits": 3
+    },
+    {
+     "tool": "iiex:file",
+     "hits": 2
+    },
+    {
+     "tool": "iiex:calipers",
+     "hits": 1
+    }
+   ]
+  },
+  {
+   "id": "pattern-castrollerblanks",
+   "makes": {
+    "code": "iiex:pattern-castrollerblanks",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:patternboard",
+     "count": 2
+    },
+    {
+     "code": "iiex:diagram-castrollerblanks",
+     "count": 1,
+     "kept": true
+    }
+   ],
+   "station": "iiex:crafting-workbench-n",
+   "mode": "hand",
+   "work": [
+    {
+     "tool": "iiex:knife",
+     "hits": 2
+    }
+   ]
+  },
+  {
+   "id": "pour-rollerblank",
+   "makes": {
+    "code": "iiex:castrollerblank",
+    "count": 2
+   },
+   "takes": [
+    {
+     "code": "iiex:pattern-castrollerblanks",
+     "count": 1,
+     "kept": true
+    },
+    {
+     "code": "iiex:greensand",
+     "count": 8
+    },
+    {
+     "code": "iiex:pig",
+     "count": 3680,
+     "unit": "u"
+    }
+   ],
+   "station": "iiex:casting-floorflask-pit-ns",
+   "mode": "hand",
+   "heat": 1300
+  },
+  {
+   "id": "lathe-roll-flat-top",
+   "makes": {
+    "code": "iiex:roll-flat-top",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:castrollerblank",
+     "count": 1
+    },
+    {
+     "code": "iiex:diagram-roll-flat-top",
+     "count": 1,
+     "kept": true
+    }
+   ],
+   "station": "iiex:lathe",
+   "mode": "machine"
+  },
+  {
+   "id": "puddle-ball",
+   "makes": {
+    "code": "iiex:puddled-ironball",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:pig",
+     "count": 1
+    }
+   ],
+   "station": "iiex:furnace-puddlinghearth-*",
+   "mode": "machine",
+   "heat": 1300
+  },
+  {
+   "id": "shingle-bloom",
+   "makes": {
+    "code": "iiex:stock-bloom",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:puddled-ironball",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-bellyhelve-ns",
+   "mode": "machine",
+   "work": [
+    {
+     "tool": "iiex:helve",
+     "hits": 6
+    }
+   ],
+   "heat": 1300
+  },
+  {
+   "id": "bloom-pile4",
+   "makes": {
+    "code": "iiex:stock-bloompile4",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-bloom",
+     "count": 4
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "shingle-plate",
+   "makes": {
+    "code": "game:metalplate-iron",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-bloompile4",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-bellyhelve-ns",
+   "mode": "machine",
+   "work": [
+    {
+     "tool": "iiex:helve",
+     "hits": 8
+    }
+   ],
+   "heat": 1300
+  },
+  {
+   "id": "roll-merchantbar",
+   "makes": {
+    "code": "iiex:stock-merchantbar",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-bloom",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-rollingmill-ns",
+   "mode": "machine",
+   "work": [
+    {
+     "tool": "iiex:roll-flat",
+     "passes": [
+      1.5,
+      1.0,
+      0.75,
+      0.5
+     ]
+    }
+   ],
+   "heat": 1300
+  },
+  {
+   "id": "roll-squarebar",
+   "makes": {
+    "code": "iiex:stock-squarebar",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-bloom",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-rollingmill-ns",
+   "mode": "machine",
+   "work": [
+    {
+     "tool": "iiex:roll-grooved",
+     "passes": [
+      1.75,
+      1.5,
+      1.25,
+      1.0
+     ]
+    }
+   ],
+   "heat": 1300
+  },
+  {
+   "id": "pile-merchantbar4",
+   "makes": {
+    "code": "iiex:stock-pile4",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-merchantbar",
+     "count": 4
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "pile-squarebar4",
+   "makes": {
+    "code": "iiex:stock-pile4",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-squarebar",
+     "count": 4
+    }
+   ],
+   "mode": "hand"
+  },
+  {
+   "id": "cut-pile4",
+   "makes": {
+    "code": "iiex:stock-squarebar",
+    "count": 4
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-pile4",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-shear-ns",
+   "mode": "machine",
+   "work": [
+    {
+     "tool": "iiex:roll-grooved",
+     "passes": [
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roll-plate",
+   "makes": {
+    "code": "game:metalplate-iron",
+    "count": 1
+   },
+   "takes": [
+    {
+     "code": "iiex:stock-pile4",
+     "count": 1
+    }
+   ],
+   "station": "iiex:forming-rollingmill-ns",
+   "mode": "machine",
+   "work": [
+    {
+     "tool": "iiex:roll-flat-wide",
+     "passes": [
+      1.5,
+      1.0
+     ]
+    }
+   ],
+   "heat": 1300
+  }
+ ]
+}

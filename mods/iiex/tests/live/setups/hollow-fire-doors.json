@@ -1,0 +1,249 @@
+{
+  "setup": "hollow-fire-doors",
+  "description": "The hollow fire built by the hollow-fire stage stands in the plot and its east leaf is lifted by the east lever. Four coke are laid at the mouth over the back row and the heap reads four. A flame held at the lifted leaf lights the coke and the fire reads lit. The leaf is shut by the lever and clicked with a bloom in hand: the click lifts the leaf and the east back place stays empty. The bloom is then clicked into the mouth over the back row and lies in the east back place. Drawn from earlier stages: the fire (hollow-fire, standing). Gathered: four coke and two blooms, plus a wrench and a hammer. Granted: the trowel (IG32t). No stand-in: the held flame is the harness and live `ignite` step, which runs the fire's own IIgnitable.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "fire",
+        "code": "iiex:furnace-hollowfire-n",
+        "at": [
+          10,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "fire"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          3
+        ],
+        "control": "leverE"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": [
+                10,
+                1,
+                3
+              ],
+              "control": "fuel",
+              "with": {
+                "stack": "game:coke",
+                "count": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Coke",
+        "equals": 4
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          10,
+          1,
+          3
+        ],
+        "control": "fuel"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          3
+        ],
+        "control": "leverE"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "EastLifted",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          3
+        ],
+        "control": "doorE",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "count": 1
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "tree": "stock.p2.n",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "EastLifted",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          3
+        ],
+        "control": "mouth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "count": 1
+        },
+        "hit": [
+          0.25,
+          0.25,
+          -0.25
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "tree": "stock.p2.s0",
+        "or": "",
+        "matches": "Code iiex:stock-bloom"
+      }
+    }
+  ],
+  "seconds": 12,
+  "record": {
+    "machines": {
+      "fire": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Lit",
+                  "equals": true
+                },
+                "word": "lit"
+              },
+              "unlit"
+            ]
+          },
+          "coke": {
+            "member": "Coke",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/hollow-fire": 1
+    },
+    "gathered": {
+      "game:coke": 4,
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:stock-bloom",
+        "count": 2,
+        "until": "BH-C3"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  },
+  "timeout": 6000
+}

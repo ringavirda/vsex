@@ -1,0 +1,41 @@
+{
+  "code": "shaper-ways",
+  "shape": {
+    "base": "iiex:item/shaper-ways"
+  },
+  "maxstacksize": 2,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnits": 743,
+    "itemViews": {
+      "kind": "bulk",
+      "held": "hidden"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

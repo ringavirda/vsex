@@ -1,0 +1,40 @@
+{
+  "code": "lathe-poppet",
+  "shape": {
+    "base": "iiex:item/lathe-poppet"
+  },
+  "maxstacksize": 2,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnits": 710,
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Halves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.375,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

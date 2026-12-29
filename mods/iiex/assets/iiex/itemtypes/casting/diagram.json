@@ -1,0 +1,493 @@
+{
+  "code": "diagram",
+  "attributes": {
+    "exlibStorageExempt": "scroll rack",
+    "scrollrackable": true,
+    "onscrollrackTransform": {
+      "translation": {
+        "x": -0.4997,
+        "y": -0.0625,
+        "z": 0.4969
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "scale": 1.0
+    },
+    "itemViews": {
+      "kind": "plate",
+      "guiRotation": [
+        -120.0,
+        0.0,
+        -135.0
+      ]
+    },
+    "designByType": {
+      "diagram-pipe-riveted": {
+        "trade": "pipes",
+        "stage": 8,
+        "kind": "set",
+        "systems": [
+          "steam",
+          "water",
+          "air"
+        ]
+      },
+      "diagram-pipe-cast": {
+        "trade": "pipes",
+        "stage": 8,
+        "kind": "set",
+        "systems": [
+          "steam",
+          "water",
+          "air"
+        ]
+      },
+      "diagram-pipe-fittings": {
+        "trade": "pipes",
+        "stage": 8,
+        "kind": "set",
+        "systems": [
+          "steam",
+          "water",
+          "air"
+        ]
+      },
+      "diagram-molten-canal": {
+        "trade": "casting",
+        "stage": 1,
+        "kind": "set",
+        "systems": [
+          "molten"
+        ]
+      },
+      "diagram-shankladle": {
+        "trade": "casting",
+        "kind": "item",
+        "systems": [
+          "molten"
+        ]
+      },
+      "diagram-molten-sandbed": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "megablock",
+        "systems": [
+          "molten"
+        ]
+      },
+      "diagram-molten-smallflask": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "set",
+        "systems": [
+          "molten"
+        ]
+      },
+      "diagram-furnace-blast": {
+        "trade": "furnaces",
+        "stage": 3,
+        "kind": "multiblock",
+        "systems": [
+          "air",
+          "molten"
+        ]
+      },
+      "diagram-furnace-cupola": {
+        "trade": "furnaces",
+        "stage": 3,
+        "kind": "multiblock",
+        "systems": [
+          "air",
+          "molten"
+        ]
+      },
+      "diagram-furnace-hollowfire": {
+        "trade": "furnaces",
+        "kind": "megablock",
+        "systems": [
+          "fire",
+          "air"
+        ]
+      },
+      "diagram-furnace-twintubblower": {
+        "trade": "furnaces",
+        "stage": 3,
+        "kind": "megablock",
+        "systems": [
+          "vanillamp",
+          "air"
+        ]
+      },
+      "diagram-hopper-top": {
+        "trade": "benches",
+        "kind": "block",
+        "systems": []
+      },
+      "diagram-ore-beddingfloor": {
+        "trade": "benches",
+        "kind": "megablock",
+        "systems": [
+          "items"
+        ]
+      },
+      "diagram-mpenergy-flywheel": {
+        "trade": "power",
+        "stage": 4,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-mpenergy-disengagingcoupling": {
+        "trade": "power",
+        "stage": 4,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-mpenergy-takeoff": {
+        "trade": "power",
+        "kind": "megablock",
+        "systems": [
+          "mpenergy",
+          "vanillamp"
+        ]
+      },
+      "diagram-drillingpress": {
+        "trade": "machinetools",
+        "stage": 6,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-strokecounter": {
+        "trade": "benches",
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-bellyhelve": {
+        "trade": "forming",
+        "stage": 3,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-furnace-puddlinghearth": {
+        "trade": "furnaces",
+        "stage": 5,
+        "kind": "megablock",
+        "systems": []
+      },
+      "diagram-molten-ladle": {
+        "trade": "casting",
+        "kind": "megablock",
+        "systems": [
+          "molten"
+        ]
+      },
+      "diagram-bearing-plain": {
+        "trade": "power",
+        "stage": 4,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-mpenergy-breastwheel": {
+        "trade": "power",
+        "stage": 4,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy",
+          "water"
+        ]
+      },
+      "diagram-furnace-kiln": {
+        "trade": "furnaces",
+        "kind": "multiblock",
+        "systems": [
+          "fire"
+        ]
+      },
+      "diagram-furnace-hollowfireair": {
+        "trade": "furnaces",
+        "kind": "set",
+        "systems": [
+          "air"
+        ]
+      },
+      "diagram-shear": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-lathe": {
+        "trade": "machinetools",
+        "stage": 6,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-shaper": {
+        "trade": "machinetools",
+        "stage": 6,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-rollingmill": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-nailcutter": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-boltcutter": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-riveter": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "megablock",
+        "systems": [
+          "mpenergy"
+        ]
+      },
+      "diagram-item-rollersflat-top": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-rollersflat-bottom": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-rollersgrooved-top": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-rollersgrooved-bottom": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-rollersflatwide": {
+        "trade": "forming",
+        "stage": 7,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-plate": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-castingotmold": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-stock": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-castshaft": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-gearblank": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-structural": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-castwallboxmain": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-column": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-longflaskcope": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-longflaskdrag": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-castanvil": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      },
+      "diagram-item-bushblankbrass": {
+        "trade": "casting",
+        "stage": 3,
+        "kind": "item",
+        "systems": []
+      }
+    }
+  },
+  "behaviors": [
+    {
+      "name": "exlib.ExRolledSheet",
+      "properties": {
+        "rolledShape": "game:item/lore/scroll-unbound"
+      }
+    }
+  ],
+  "class": "iiex.ItemDiagram",
+  "shape": {
+    "base": "exlib:item/diag-base"
+  },
+  "textures": {
+    "paper": {
+      "base": "exlib:item/diagram/paper",
+      "overlays": [
+        "iiex:item/diagram/diag-{type}"
+      ]
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "pipe-riveted",
+        "pipe-cast",
+        "pipe-fittings",
+        "molten-canal",
+        "shankladle",
+        "molten-sandbed",
+        "molten-smallflask",
+        "furnace-blast",
+        "furnace-cupola",
+        "furnace-hollowfire",
+        "furnace-twintubblower",
+        "hopper-top",
+        "ore-beddingfloor",
+        "mpenergy-flywheel",
+        "mpenergy-disengagingcoupling",
+        "mpenergy-takeoff",
+        "drillingpress",
+        "strokecounter",
+        "bellyhelve",
+        "furnace-puddlinghearth",
+        "molten-ladle",
+        "bearing-plain",
+        "mpenergy-breastwheel",
+        "furnace-kiln",
+        "furnace-hollowfireair",
+        "shear",
+        "lathe",
+        "shaper",
+        "rollingmill",
+        "nailcutter",
+        "boltcutter",
+        "riveter",
+        "item-rollersflat-top",
+        "item-rollersflat-bottom",
+        "item-rollersgrooved-top",
+        "item-rollersgrooved-bottom",
+        "item-rollersflatwide",
+        "item-plate",
+        "item-castingotmold",
+        "item-stock",
+        "item-castshaft",
+        "item-gearblank",
+        "item-structural",
+        "item-castwallboxmain",
+        "item-column",
+        "item-longflaskcope",
+        "item-longflaskdrag",
+        "item-castanvil",
+        "item-bushblankbrass"
+      ]
+    }
+  ],
+  "maxstacksize": 64,
+  "storageFlags": 257,
+  "materialDensity": 100,
+  "tpHandTransform": {
+    "translation": {
+      "x": -1.7903,
+      "y": 0.2173,
+      "z": -0.0887
+    },
+    "rotation": {
+      "x": -90.0,
+      "y": -75.0,
+      "z": -60.0
+    },
+    "origin": {
+      "x": 0.4407,
+      "y": 0.0,
+      "z": 0.0666
+    },
+    "scale": 0.45
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-patterns": [
+      "*"
+    ]
+  }
+}

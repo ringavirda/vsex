@@ -1,0 +1,173 @@
+{
+  "code": "castiron-wallboxmain",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handAssembly": {
+      "tool": "game:hammer-*",
+      "fastener": "iiex:shaftkey",
+      "perJoint": 1,
+      "perFit": 1,
+      "takeOff": "game:crowbar-*"
+    },
+    "handbook": {
+      "groupBy": [
+        "castiron-wallboxmain-*"
+      ]
+    }
+  },
+  "class": "iiex.BlockShaftWallBox",
+  "entityClass": "iiex.BlockEntityShaftWallBox",
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Axis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "blockmaterial": "Stone",
+  "sounds": {
+    "place": "game:block/chute",
+    "break": "game:block/chute",
+    "hit": "game:block/chute",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 16,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "andesite",
+        "chalk",
+        "chert",
+        "conglomerate",
+        "limestone",
+        "claystone",
+        "granite",
+        "sandstone",
+        "shale",
+        "basalt",
+        "peridotite",
+        "phyllite",
+        "slate",
+        "obsidian",
+        "kimberlite",
+        "bauxite",
+        "suevite",
+        "whitemarble",
+        "redmarble",
+        "greenmarble"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:mpenergy/wallbox-main",
+      "rotateY": 0
+    },
+    "*-we": {
+      "base": "iiex:mpenergy/wallbox-main",
+      "rotateY": 90
+    },
+    "*-ud": {
+      "base": "iiex:mpenergy/wallbox-main-ud"
+    }
+  },
+  "textures": {
+    "wall": {
+      "base": "game:block/stone/cobblestone/{type}1"
+    },
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "shapeInventory": {
+    "base": "iiex:mpenergy/wallbox-main",
+    "selectiveElements": [
+      "Wall/*",
+      "Box/*",
+      "Seat/*",
+      "Shaft1/Core",
+      "Shaft1/Shaft2",
+      "Shaft1/Chamfer1",
+      "Shaft1/Chamfer2",
+      "Shaft1/Chamfer3",
+      "Shaft1/Chamfer4",
+      "Shaft1/EndNLipN/*",
+      "Shaft1/EndNJoint/*",
+      "Shaft1/EndSLipS/*",
+      "Shaft1/EndSJoint/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-ns"
+    ],
+    "iiex": [
+      "*-ns"
+    ]
+  },
+  "collisionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaqueByType": {
+    "*-ns": {
+      "north": false,
+      "south": false
+    },
+    "*-we": {
+      "west": false,
+      "east": false
+    },
+    "*-ud": {
+      "up": false,
+      "down": false
+    }
+  },
+  "lightAbsorption": 99,
+  "particlesTextureCode": "mainmaterial"
+}

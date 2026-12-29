@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/bored-pulley-2",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castpulley-2"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bored-pulley-2"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "blank",
+    "clip": "feed-pulley2"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 16.83,
+    "wear": 1
+  }
+}

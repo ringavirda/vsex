@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castbellyhelvepropstand",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1864 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-bellyhelve-propstand", "quantity": 8 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbellyhelvepropstand",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castbellyhelvepropstand"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.6517
+  }
+}

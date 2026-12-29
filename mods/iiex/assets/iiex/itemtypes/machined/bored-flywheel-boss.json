@@ -1,0 +1,44 @@
+{
+  "code": "bored-flywheel-boss",
+  "shape": {
+    "base": "iiex:item/bored-flywheel-boss"
+  },
+  "maxstacksize": 1,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributes": {
+    "materialUnits": 1162,
+    "cuttingMaterial": "castiron",
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.3125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

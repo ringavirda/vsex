@@ -1,0 +1,113 @@
+"""The commands that read the checkout holding the tools: `starter` (its samples and lib/), `scaffold` (its
+lib/templates) and `release -Mod tools|shapes` (versions.json and the product's changelog)."""
+
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from exmod_harness import PWSH, ROOT, exmod_env, exmod_script, touch  # noqa: E402
+
+TREE = os.path.dirname(os.path.dirname(ROOT))
+# The dotnet on PATH and the SDK a checkout provisions for itself.
+SDKS = [p for p in (shutil.which("dotnet"), os.path.join(TREE, ".dotnet", "dotnet")) if p and os.path.exists(p)]
+
+
+def read_json(*parts):
+    with open(os.path.join(*parts), encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+@unittest.skipUnless(PWSH and shutil.which("git"), "needs pwsh and git")
+class TreeCommands(unittest.TestCase):
+    def setUp(self):
+        self.tmp = os.path.realpath(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.repo = os.path.join(self.tmp, "repo")
+        touch(os.path.join(self.repo, "exmod.json"), '{"mods": {}}')
+
+    def pwsh(self, body, path=None):
+        env = exmod_env(os.path.join(self.tmp, "local"), TEST_REPO=self.repo, HOME=self.tmp,
+                        GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        if path:
+            env["PATH"] = path + os.pathsep + env["PATH"]
+        done = subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-Command", exmod_script(body)],
+                              env=env, capture_output=True, text=True)
+        return done.stdout + done.stderr
+
+    def test_the_starter_is_generated_from_the_samples_of_the_tree_holding_the_tools(self):
+        # Mutation: the lib/ folder dropped from the path New-StarterMod is given. Fails here.
+        dest = os.path.join(self.tmp, "starter")
+        out = self.pwsh(f"Invoke-Starter @('{dest}')")
+        samples = read_json(TREE, "exmod.json")["samples"]
+        self.assertTrue(os.path.exists(os.path.join(dest, "exmod.json")), out)
+        self.assertEqual(sorted(samples), sorted(read_json(dest, "exmod.json")["mods"]), out)
+        version = read_json(TREE, "lib", "src", "ExpandedLib", "modinfo.json")["version"]
+        for mod in samples:
+            self.assertEqual(version, read_json(dest, "mods", mod, "src", "modinfo.json")["dependencies"]["exlib"])
+
+    def test_the_starter_solution_lists_each_project_once_on_every_sdk(self):
+        # Mutation: --include-references false dropped from New-StarterSolution, so adding a mod also adds
+        # the sample it references and the later add of that sample fails.
+        for number, sdk in enumerate(SDKS):
+            with self.subTest(sdk=sdk):
+                dest = os.path.join(self.tmp, f"starter{number}")
+                out = self.pwsh(f"Invoke-Starter @('{dest}')", path=os.path.dirname(sdk))
+                sln = os.path.join(dest, f"starter{number}.sln")
+                self.assertTrue(os.path.exists(os.path.join(dest, "exmod.json")), out)
+                with open(sln, encoding="utf-8-sig") as f:
+                    listed = sorted(line.split('"')[5].replace("\\", "/")
+                                    for line in f if line.startswith("Project(") and ".csproj" in line)
+                there = sorted(os.path.relpath(p, dest)
+                               for p in glob.glob(os.path.join(dest, "mods", "**", "*.csproj"), recursive=True))
+                self.assertEqual(there, listed, out)
+
+    def test_a_new_mod_joins_the_starter_solution_on_every_sdk(self):
+        # Mutation: --include-references false dropped from Invoke-New, so adding the mod's tests after
+        # the mod fails on the project already listed.
+        tree = self.repo
+        for number, sdk in enumerate(SDKS):
+            with self.subTest(sdk=sdk):
+                self.repo = tree
+                dest = os.path.join(self.tmp, f"grown{number}")
+                out = self.pwsh(f"Invoke-Starter @('{dest}')", path=os.path.dirname(sdk))
+                self.assertTrue(os.path.exists(os.path.join(dest, "exmod.json")), out)
+                self.repo = dest
+                out = self.pwsh("Invoke-New @('probemod')", path=os.path.dirname(sdk))
+                with open(os.path.join(dest, f"grown{number}.sln"), encoding="utf-8-sig") as f:
+                    listed = [line.split('"')[5].replace("\\", "/") for line in f if line.startswith("Project(")]
+                self.assertEqual(1, listed.count("mods/probemod/src/Probemod.csproj"), out)
+                self.assertEqual(1, listed.count("mods/probemod/tests/Probemod.Tests.csproj"), out)
+
+    def test_scaffold_installs_the_templates_under_lib(self):
+        # Mutation: the template folder looked for anywhere but lib/templates/content. Fails here.
+        os.makedirs(os.path.join(self.repo, "lib", "templates", "content", "exlib-block"))
+        out = self.pwsh("function dotnet { Write-Host \"dotnet $args\"; $global:LASTEXITCODE = 0 }\n"
+                        "Install-ScaffoldTemplate 'block'")
+        self.assertIn(f"dotnet new install {self.repo}/lib/templates/content/exlib-block --force", out)
+
+    def test_releasing_the_tools_tags_them_under_tools(self):
+        # Mutation: the product's area read from its changelog folder, which is tools/exmod. Fails here.
+        version = read_json(TREE, "versions.json")["products"]["tools"]
+        touch(os.path.join(self.repo, "tools", "exmod", "CHANGELOG.md"), f"## [{version}]\n")
+        subprocess.run(["git", "init", "-q", self.repo], check=True)
+        out = self.pwsh("Invoke-Release @('-Mod', 'tools')")
+        self.assertIn(f"tag tools/v{version}", out)
+
+    def test_releasing_a_product_reads_its_version_and_changelog(self):
+        # Mutation: the product branch removed from Invoke-Release, so -Mod shapes names no mod. Fails here.
+        version = read_json(TREE, "versions.json")["products"]["shapes"]
+        touch(os.path.join(self.repo, "tools", "shapes", "CHANGELOG.md"), f"## [Unreleased]\n\n## [{version}]\n")
+        subprocess.run(["git", "init", "-q", self.repo], check=True)
+        out = self.pwsh("Invoke-Release @('-Mod', 'shapes')")
+        self.assertIn(f"newest entry is {version}", out)
+        self.assertIn(f"tag shapes/v{version}", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

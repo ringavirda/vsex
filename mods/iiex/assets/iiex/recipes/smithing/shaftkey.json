@@ -1,0 +1,37 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Shaft keys",
+  "pattern": [
+    [
+      "#######",
+      "___#___",
+      "#######",
+      "___#___",
+      "#######",
+      "___#___",
+      "#######"
+    ],
+    [
+      "#_____#",
+      "_______",
+      "#_____#",
+      "_______",
+      "#_____#",
+      "_______",
+      "#_____#"
+    ]
+  ],
+  "code": "shaftkey-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:shaftkey",
+    "stacksize": 8
+  }
+}

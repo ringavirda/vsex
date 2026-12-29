@@ -1,0 +1,154 @@
+{
+  "code": "woodenaxlewall",
+  "class": "iiex.BlockAxleWall",
+  "entityClass": "iiex.BlockEntityAxleWall",
+  "entityBehaviors": [
+    {
+      "name": "iiex.BEBehaviorMPAxleWall",
+      "properties": {
+        "withStands": false
+      }
+    }
+  ],
+  "blockmaterial": "Ceramic",
+  "sounds": {
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 16,
+  "attributes": {
+    "axleStandLocWest": "game:block/wood/mechanics/axle-stand-west",
+    "axleStandLocEast": "game:block/wood/mechanics/axle-stand-east",
+    "handbook": {
+      "groupBy": [
+        "woodenaxlewall-*"
+      ]
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "slag"
+      ]
+    },
+    {
+      "code": "rotation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:mpenergy/axlewall",
+      "rotateY": 0
+    },
+    "*-we": {
+      "base": "iiex:mpenergy/axlewall",
+      "rotateY": 90
+    },
+    "*-ud": {
+      "base": "iiex:mpenergy/axlewall-ud"
+    }
+  },
+  "texturesByType": {
+    "*-slag-*": {
+      "wall": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      },
+      "mainmaterial": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      }
+    },
+    "*": {
+      "wall": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      }
+    }
+  },
+  "textures": {
+    "plank": {
+      "base": "game:block/wood/planks/generic"
+    },
+    "wood": {
+      "base": "game:block/wood/planks/generic"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-ud"
+    ],
+    "iiex": [
+      "*-ud"
+    ]
+  },
+  "collisionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaqueByType": {
+    "*-ns": {
+      "north": false,
+      "south": false
+    },
+    "*-we": {
+      "west": false,
+      "east": false
+    },
+    "*-ud": {
+      "up": false,
+      "down": false
+    }
+  },
+  "lightAbsorption": 99,
+  "drops": [
+    {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-{brick}-ud"
+    }
+  ],
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/rollingmill-screwbox",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwboxblank-threaded"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwbox"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "screwbox",
+    "clip": "feed-screwbox"
+  },
+  "work": {
+    "step": "plane",
+    "material": "wroughtiron",
+    "removed": 1.0,
+    "wear": 1
+  }
+}

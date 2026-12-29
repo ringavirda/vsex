@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castdrillpressbasecone",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 438 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-drillpress-basecone", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castdrillpressbasecone",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/smallflask-filling-castdrillpressbasecone"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.278
+  }
+}

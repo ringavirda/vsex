@@ -1,0 +1,54 @@
+{
+  "code": "shearblade",
+  "shape": {
+    "base": "iiex:item/shearblade"
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "steel"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "attributesByType": {
+    "*-iron": {
+      "machinetool": {
+        "schema": 2,
+        "tier": 1,
+        "kind": "shearblade"
+      },
+      "handbook": {
+        "exclude": true
+      }
+    },
+    "*-steel": {
+      "machinetool": {
+        "schema": 2,
+        "tier": 2,
+        "kind": "shearblade"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-steel"
+    ],
+    "iiex-parts": [
+      "*-steel"
+    ]
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/metal/plate/iron"
+    }
+  },
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "exlibStorageExempt": "longer than 24 voxels, stays in inventories"
+  }
+}

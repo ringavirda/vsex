@@ -1,0 +1,181 @@
+{
+  "setup": "hand-assembly-fittings",
+  "description": "The riveted and cast fittings laid by hand on hand-assembly-cast's ground with iiex's FlowPipes setting on. A riveted run and two cast runs are laid through the handler, a cast pressure valve is fixed beside a cast straight at its turn s across the run, picked by its turn because the second turn offered is the one toward the player, which the harness and the live player stand differently for, and a cast passthrough is fixed in a brick wall beside a cast straight. The valve and the passthrough are end points that record no joints, so they are read as fixed and the valve by its turned code, and spend no bolts; the runs' joints spend them, shown by the pack after the steps. Not covered: the valve's other orientations, which PipeTurns' tests hold, and the riveted passthrough, which no recipe makes. Granted in place of play: the bolts (8, the joints' draw) until CC4b, the riveted straights until CC19a, the cast straights and passthrough until CPPS2 and the pressure valve until CC19b.",
+  "load": [
+    "game:wrench-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "config": {
+    "iiex": {
+      "FlowPipes": true
+    }
+  },
+  "ground": 1,
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "-": {
+        "run": "riveted",
+        "code": "iiex:pipe-riveted-straight-we"
+      },
+      "o": {
+        "open": true
+      },
+      "B": {
+        "code": "game:claybricks-good-fire"
+      },
+      "=": {
+        "run": "cast",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "w": {
+        "run": "wire",
+        "code": "iiex:pipe-cast-straight-we"
+      }
+    },
+    "layers": {
+      "1": [
+        "",
+        "",
+        "",
+        "   B",
+        "   B",
+        "   B"
+      ],
+      "0": [
+        "o---o",
+        "",
+        "o==o",
+        "   B",
+        "owwo",
+        "   B"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "assemble": {
+        "id": "valve",
+        "code": "iiex:pipe-cast-pressurevalve-we-n",
+        "at": [
+          3,
+          0,
+          2
+        ],
+        "arms": "ew",
+        "turn": "s"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          0,
+          2
+        ],
+        "asm": "fixed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          0,
+          2
+        ],
+        "block": "iiex:pipe-cast-pressurevalve-we-s",
+        "equals": true
+      }
+    },
+    {
+      "assemble": {
+        "id": "s3",
+        "code": "iiex:pipe-cast-straight-we",
+        "at": [
+          4,
+          0,
+          2
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "assemble": {
+        "id": "thru",
+        "code": "iiex:pipe-cast-passthrough-fire-we",
+        "at": [
+          3,
+          0,
+          4
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "assemble": {
+        "id": "w2",
+        "code": "iiex:pipe-cast-straight-we",
+        "at": [
+          4,
+          0,
+          4
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          0,
+          4
+        ],
+        "asm": "fixed",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 6,
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:claybricks-good-fire": 5
+    },
+    "grants": [
+      {
+        "code": "iiex:bolt",
+        "count": 8,
+        "until": "CC4b"
+      },
+      {
+        "code": "iiex:pipe-riveted-straight-we",
+        "count": 3,
+        "until": "CC19a"
+      },
+      {
+        "code": "iiex:pipe-cast-straight-we",
+        "count": 6,
+        "until": "CPPS2"
+      },
+      {
+        "code": "iiex:pipe-cast-passthrough-fire-we",
+        "count": 1,
+        "until": "CPPS2"
+      },
+      {
+        "code": "iiex:pipe-cast-pressurevalve-we-n",
+        "count": 1,
+        "until": "CC19b"
+      }
+    ]
+  },
+  "record": {}
+}

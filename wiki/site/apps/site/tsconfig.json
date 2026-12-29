@@ -1,0 +1,5 @@
+{
+  "extends": "@exwiki/config/tsconfig.react.json",
+  "include": ["src/**/*", "test/**/*", "*.config.ts"],
+  "compilerOptions": { "noEmit": true, "types": ["@testing-library/jest-dom/vitest", "vite/client"] }
+}

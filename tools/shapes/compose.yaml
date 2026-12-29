@@ -1,0 +1,22 @@
+services:
+  boxedit:
+    image: exlib-boxedit:latest
+    build:
+      context: .
+      additional_contexts:
+        tree: ../..
+        game: ../../.game/1.22-server
+    restart: unless-stopped
+    # The server answers loopback peers only; host networking keeps it on the host's loopback.
+    network_mode: host
+    user: "1000:1000"
+    environment:
+      VINTAGE_STORY: /game
+    command:
+      - --exmods
+      - /tree
+      - --port
+      - "5181"
+    volumes:
+      - ../..:/tree
+      - ../../.game/1.22-server:/game:ro

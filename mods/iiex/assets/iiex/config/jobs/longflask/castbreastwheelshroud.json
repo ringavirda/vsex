@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castbreastwheelshroud",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1416 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-breastwheel-shroud", "quantity": 3 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheelshroud",
+    "temperature": 1300
+  },
+  "show": { "filling": "iiex:casting/longflask-filling-castbreastwheelshroud" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.4607,
+    "right": { "exposure": 2.4593 }
+  }
+}

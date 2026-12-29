@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castshapertable",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1200 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-shaper-table", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castshapertable", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castshapertable" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 375,
+    "exposure": 2.14
+  }
+}

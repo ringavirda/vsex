@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castlathepoppet",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 710 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-lathe-poppet", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castlathepoppet", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castlathepoppet" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 0,
+    "exposure": 2.17
+  }
+}

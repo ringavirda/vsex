@@ -1,0 +1,907 @@
+{
+  "setup": "molten-skull",
+  "description": "A start, eight level canals and a tap with a ladle parked under it and open. A cast of 120 u of iron leaves a skull of 80 u (the 10 u skin in each) along the start and the first seven canals and drains the other 40 u into the ladle; the skull sets where it stands: the start is set first, the next pour is refused, and the iron is still too hot for the chisel. A crowbar use breaks out the struck cell and the set cells joined to it, three at most, so uses at the first, fourth and seventh canals clear the eight set cells and the run is one network again; the next iron cast reaches the ladle. The same cast is then broken out again, and a copper cast, which the iron ladle does not take, backs up through the tap and all nine cells: the same three uses clear the nine and a fourth at the tap clears its cell.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "1": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n1"
+      },
+      "2": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n2"
+      },
+      "3": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n3"
+      },
+      "4": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n4"
+      },
+      "5": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n5"
+      },
+      "6": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n6"
+      },
+      "7": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n7"
+      },
+      "8": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n8"
+      },
+      "T": {
+        "id": "tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "S12345678T"
+      ],
+      "0": [
+        "gggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "stand": {
+        "at": [
+          9,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "with": {
+          "stack": "iiex:molten-shankladle-riveted-dried-n"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsLadle",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 150,
+  "steady": [
+    146,
+    149
+  ],
+  "record": {
+    "runs": {
+      "line": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    }
+  },
+  "checks": [],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1650
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1650
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1650
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "n7"
+              },
+              "member": "Solidified",
+              "equals": true
+            },
+            "max": 400,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "Solidified",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n7"
+            },
+            "member": "Solidified",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "IsHardened",
+            "equals": false
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "CanReceive",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              }
+            ],
+            "returns": false
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1650
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "max": 10
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "LadleCurrentUnits",
+            "min": 38,
+            "max": 49
+          }
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "n1"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n1"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n2"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n3"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n4"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n5"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n6"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n7"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n6"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n7"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "same": {
+              "of": "tap"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 30,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1650
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1650
+          ]
+        }
+      }
+    },
+    {
+      "at": 32,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1650
+          ]
+        }
+      }
+    },
+    {
+      "at": 40,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "n7"
+              },
+              "member": "Solidified",
+              "equals": true
+            },
+            "max": 400,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "LadleCurrentUnits",
+            "min": 78
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n1"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n1"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n2"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n3"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n4"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n5"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n6"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n7"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n6"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n7"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        }
+      ]
+    },
+    {
+      "at": 50,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 51,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 52,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 60,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "n8"
+              },
+              "member": "Solidified",
+              "equals": true
+            },
+            "max": 400,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n8"
+            },
+            "member": "Solidified",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellMetalType",
+            "equals": "game:ingot-copper"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n8"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n1"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n1"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n2"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n3"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n4"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n5"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n6"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n7"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n6"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n7"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n8"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "tap"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:crowbar-iron"
+            },
+            "seconds": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        }
+      ]
+    },
+    {
+      "at": 65,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "same": {
+              "of": "tap"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

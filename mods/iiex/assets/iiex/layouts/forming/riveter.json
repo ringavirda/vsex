@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "operator",
+      "kind": "control",
+      "alsoIds": ["rod", "handle"],
+      "stage": "press"
+    },
+    {
+      "id": "bed",
+      "kind": "control",
+      "alsoIds": ["botdie", "topdie"],
+      "stage": "press"
+    },
+    {"id": "bin", "kind": "control", "elements": ["Tray"]},
+    {"id": "frame", "kind": "part", "elements": ["Base"]}
+  ],
+  "stages": [
+    {
+      "name": "frame",
+      "elements": [
+        "Base",
+        "Tray/Back",
+        "Tray/Front",
+        "Tray/SideW",
+        "Tray/SideE",
+        "Tray/Floor"
+      ]
+    },
+    {
+      "name": "shaft",
+      "elements": [
+        "ShaftGroup/Shaft1/Cube32",
+        "ShaftGroup/Shaft1/Cube33",
+        "ShaftGroup/Shaft1/Cube34",
+        "ShaftGroup/Shaft1/Cube35",
+        "ShaftGroup/Shaft1/Cube36",
+        "ShaftGroup/Shaft1/PinionHub1",
+        "ShaftGroup/Shaft1/CouplingNStub/Shaft2",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer1",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer2",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer3",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer4",
+        "ShaftGroup/Shaft1/CouplingNStub/CouplingNLipN",
+        "ShaftGroup/Shaft1/CouplingNStub/CouplingNLipS",
+        "ShaftGroup/Shaft1/CouplingNStub/CouplingNJoint",
+        "ShaftGroup/Shaft1/CouplingSStub/Shaft2",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer1",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer2",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer3",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer4",
+        "ShaftGroup/Shaft1/CouplingSStub/CouplingSLipN",
+        "ShaftGroup/Shaft1/CouplingSStub/CouplingSLipS",
+        "ShaftGroup/Shaft1/CouplingSStub/CouplingSJoint",
+        "ShaftGroup/Shaft3",
+        "FrameBearings"
+      ]
+    },
+    {"name": "press", "elements": ["RiviterBottom", "RiviterTop", "Levers"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 4, 16], "stage": "press"},
+        {"box": [1, 4, 0, 15, 9, 4]},
+        {"box": [0, 4, 13, 16, 16, 16]},
+        {"box": [2, 4, 4, 16, 8, 13]}
+      ],
+      "selection": [
+        {"box": [1, 4, 0, 15, 9, 4]},
+        {"box": [0, 4, 13, 16, 16, 16]},
+        {"box": [2, 4, 4, 16, 8, 13]}
+      ],
+      "controls": [
+        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16], "stage": "press"}},
+        {"id": "bin", "box": {"box": [1, 4, 0, 15, 9, 4]}}
+      ]
+    },
+    {
+      "at": [1, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "frame", "box": {"box": [0, 0, 0, 16, 16, 16]}}]
+    },
+    {
+      "at": [-1, 1, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 13, 16, 16, 16]},
+        {"box": [2, -8, 4, 16, 14, 12], "stage": "press"}
+      ],
+      "selection": [{"box": [0, 0, 13, 16, 16, 16]}],
+      "controls": [
+        {
+          "id": "operator",
+          "box": {"box": [2, -8, 4, 16, 14, 12], "stage": "press"}
+        }
+      ]
+    },
+    {
+      "at": [0, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "frame", "box": {"box": [0, 0, 0, 16, 16, 16]}}]
+    },
+    {
+      "at": [1, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "frame", "box": {"box": [0, 0, 0, 16, 16, 16]}}]
+    }
+  ]
+}

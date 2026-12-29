@@ -1,0 +1,529 @@
+{
+  "setup": "lathe-hands",
+  "description": "A lathe of each hand side by side: the drawn one is driven through the south face of its headstock end, the mirrored one through the west face of its own. Each first has a powered shaft at the far end of its bed, and with the turret held the rod stays uncut; then a shaft at the headstock end is powered and the held turret turns the rod. Stand-ins and grants: the lathes are placed by their codes and completed by the setup, and harness sources turn the shafts.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:hammer-iron",
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          10,
+          1,
+          3
+        ],
+        "to": [
+          10,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          10,
+          1,
+          10
+        ],
+        "to": [
+          10,
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          25,
+          1,
+          8
+        ],
+        "to": [
+          25,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          18,
+          1,
+          8
+        ],
+        "to": [
+          18,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drawn",
+        "code": "iiex:forming-lathe-e",
+        "at": [
+          10,
+          2,
+          8
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "mirror",
+        "code": "iiex:forming-lathemirror-n",
+        "at": [
+          20,
+          2,
+          8
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "far-drawn",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          10,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "head-drawn",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          10,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "far-mirror",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          25,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "head-mirror",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          18,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "far-drawn"
+        },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "far-mirror"
+        },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    }
+  ],
+  "seconds": 36,
+  "during": [
+    {
+      "at": 1,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "drawn",
+              "cell": [
+                1,
+                1,
+                -1
+              ]
+            },
+            "with": {
+              "stack": "iiex:machinecutter-steel"
+            },
+            "returns": true,
+            "control": "cutter"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "drawn",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true,
+            "control": "tailstock"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "drawn",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true,
+            "control": "chuck"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "mirror",
+              "cell": [
+                -1,
+                1,
+                -1
+              ]
+            },
+            "with": {
+              "stack": "iiex:machinecutter-steel"
+            },
+            "returns": true,
+            "control": "cutter"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "mirror",
+              "cell": [
+                1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true,
+            "control": "tailstock"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "mirror",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true,
+            "control": "chuck"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drawn"
+            },
+            "member": "_piece",
+            "equals": "game:rod-iron"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mirror"
+            },
+            "member": "_piece",
+            "equals": "game:rod-iron"
+          }
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "drawn"
+            },
+            "control": "turret",
+            "seconds": 6,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "mirror"
+            },
+            "control": "turret",
+            "seconds": 6,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 17,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "far-drawn"
+            },
+            "network": "mpshaft",
+            "member": "Speed",
+            "min": 5
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far-mirror"
+            },
+            "network": "mpshaft",
+            "member": "Speed",
+            "min": 5
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drawn"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drawn"
+            },
+            "member": "_piece",
+            "equals": "game:rod-iron"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mirror"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mirror"
+            },
+            "member": "_piece",
+            "equals": "game:rod-iron"
+          }
+        }
+      ]
+    },
+    {
+      "at": 18,
+      "steps": [
+        {
+          "power": {
+            "at": {
+              "of": "head-drawn"
+            },
+            "network": "mpshaft",
+            "speed": 6,
+            "torque": 1000
+          }
+        },
+        {
+          "power": {
+            "at": {
+              "of": "head-mirror"
+            },
+            "network": "mpshaft",
+            "speed": 6,
+            "torque": 1000
+          }
+        }
+      ]
+    },
+    {
+      "at": 20,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "drawn"
+            },
+            "control": "turret",
+            "seconds": 6,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 27,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "mirror"
+            },
+            "control": "turret",
+            "seconds": 6,
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 34,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drawn"
+            },
+            "member": "_piece",
+            "equals": "iiex:turnedrod-iron"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mirror"
+            },
+            "member": "_piece",
+            "equals": "iiex:turnedrod-iron"
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "drawn": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsCutting",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              {
+                "when": {
+                  "member": "IsRunning",
+                  "equals": true
+                },
+                "word": "held"
+              },
+              {
+                "member": "Verdict"
+              }
+            ]
+          },
+          "speed": {
+            "member": "ReadDrive().SpeedRadS",
+            "unit": "rad/s"
+          },
+          "progress": {
+            "member": "Progress",
+            "unit": "x"
+          }
+        }
+      },
+      "mirror": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsCutting",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              {
+                "when": {
+                  "member": "IsRunning",
+                  "equals": true
+                },
+                "word": "held"
+              },
+              {
+                "member": "Verdict"
+              }
+            ]
+          },
+          "speed": {
+            "member": "ReadDrive().SpeedRadS",
+            "unit": "rad/s"
+          },
+          "progress": {
+            "member": "Progress",
+            "unit": "x"
+          }
+        }
+      }
+    }
+  }
+}

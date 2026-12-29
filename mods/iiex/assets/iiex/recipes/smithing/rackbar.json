@@ -1,0 +1,27 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Rack bar",
+  "pattern": [
+    [
+      "###########",
+      "#_#_#_#_#_#"
+    ],
+    [
+      "###########",
+      "#_#_#_#_#_#"
+    ]
+  ],
+  "code": "rackbar-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:rackbar",
+    "stacksize": 1
+  }
+}

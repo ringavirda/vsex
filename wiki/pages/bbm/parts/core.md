@@ -1,0 +1,1 @@
+The barrel of the [Bagge Blowing Machine](/current/bbm/machines/blower/) is hollow, so it is cast round a core. Make the core box from pattern boards, ram green sand in it, and let the green core dry before it goes into the [pit flask](/current/iiex/stations/floorflask/).

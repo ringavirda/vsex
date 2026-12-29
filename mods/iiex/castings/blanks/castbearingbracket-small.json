@@ -1,0 +1,47 @@
+{
+  "blank": "castbearingbracketsmall",
+  "size": [
+    3,
+    5.1,
+    3.785
+  ],
+  "form": {
+    "shape": "machine-tools/lathe/machine-mp-megablock-lathe-proposed.json",
+    "sha": "60a4749",
+    "groups": [
+      "Root/TurretGroup/ScrewBracketW"
+    ],
+    "stretch": [
+      {
+        "axis": "y",
+        "plane": 1.6
+      }
+    ]
+  },
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 4
+    },
+    "y": {
+      "axis": "x",
+      "offset": 65
+    },
+    "z": {
+      "axis": "-z",
+      "offset": 6
+    }
+  },
+  "feeds": "auto",
+  "stations": [
+    {
+      "station": "small",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:lathe-screwbracket"
+  },
+  "type": "castbearingbracketsmall"
+}

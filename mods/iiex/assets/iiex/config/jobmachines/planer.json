@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "iiex:planer",
+  "name": "iiex:jobmachine-planer",
+  "action": "iiex:jobmachine-planer-action",
+  "blocks": ["iiex:forming-planer-*"],
+  "department": "machineshop",
+  "work": "machining",
+  "data": {
+    "ratedSpeed": 5.0,
+    "feed": "self",
+    "stroke": { "turns": 2, "index": 0.95 },
+    "steps": {
+      "plane": { "motion": "reciprocating", "power": 780, "tooling": "cutter" },
+      "slot": { "motion": "reciprocating", "power": 780, "tooling": "cutter" }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Pull hook",
+  "pattern": [
+    [
+      "###________",
+      "#_#########",
+      "###_______#",
+      "_______####"
+    ],
+    [
+      "___________",
+      "___########",
+      "__________#",
+      "_______####"
+    ]
+  ],
+  "code": "pullhook-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:pullhook",
+    "stacksize": 1
+  }
+}

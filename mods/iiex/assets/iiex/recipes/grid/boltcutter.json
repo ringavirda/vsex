@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Bolt Cutter (from diagram)",
+    "ingredientPattern": "WHL,T__",
+    "width": 3,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-boltcutter",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-boltcutter-s",
+      "quantity": 1
+    },
+    "ingredients": {
+      "W": {
+        "type": "item",
+        "code": "iiex:cast-boltcutter-bed",
+        "quantity": 1
+      },
+      "H": {
+        "type": "item",
+        "code": "iiex:cast-boltcutter-head",
+        "quantity": 1
+      },
+      "L": {
+        "type": "item",
+        "code": "iiex:cast-boltcutter-legs",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 2
+      }
+    }
+  }
+]

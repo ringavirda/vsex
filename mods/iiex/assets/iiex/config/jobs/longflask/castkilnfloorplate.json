@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castkilnfloorplate",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2020 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-kiln-floorplate", "quantity": 4 }
+  ],
+  "needs": { "tool": "iiex:pattern-castkilnfloorplate", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castkilnfloorplate" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.752
+  }
+}

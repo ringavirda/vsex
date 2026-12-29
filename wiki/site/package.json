@@ -1,0 +1,27 @@
+{
+  "name": "exwiki",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "content": "pnpm --filter @exwiki/content run build-content",
+    "dist": "bash scripts/dist.sh",
+    "e2e": "node --test --test-timeout=400000 apps/site/e2e/site.e2e.mjs apps/site/e2e/public.e2e.mjs apps/site/e2e/crawl.e2e.mjs apps/site/e2e/parts.e2e.mjs apps/site/e2e/guidegrid.e2e.mjs",
+    "e2e:live": "node --test --test-timeout=170000 apps/site/e2e/live.e2e.mjs"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0",
+    "playwright": "^1.62.1",
+    "prettier": "^3.9.6",
+    "turbo": "^2.5.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/shaper-ram",
+  "name": "Shaper Ram (on the Top)",
+  "aliases": ["iiex:shaper ram (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-shaper-ram" }],
+  "outputs": [{ "type": "item", "code": "iiex:shaper-ram" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:scraper-*",
+        "seconds": 2,
+        "cuts": true,
+        "shape": "iiex:item/worked/shaper-ram-1",
+        "help": "iiex:craftstep-shaper-ram-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "shape": "iiex:item/shaper-ram",
+        "help": "iiex:craftstep-shaper-ram-2"
+      }
+    ]
+  }
+}

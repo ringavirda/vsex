@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "family": "bloom",
+  "shape": "iiex:forming/bloom",
+  "stages": [
+    {
+      "thickness": 1.5,
+      "acceptedBy": ["flat"],
+      "element": "Merchant150"
+    },
+    {
+      "thickness": 1.0,
+      "acceptedBy": ["flat"],
+      "element": "Merchant100"
+    },
+    {
+      "thickness": 0.75,
+      "acceptedBy": ["flat"],
+      "element": "Merchant075"
+    },
+    {
+      "thickness": 0.5,
+      "acceptedBy": ["flat"],
+      "element": "MerchantBar",
+      "code": "iiex:merchantbar",
+      "generate": false
+    },
+    {
+      "thickness": 1.75,
+      "acceptedBy": ["grooved"],
+      "halfStep": true
+    },
+    {
+      "thickness": 1.5,
+      "acceptedBy": ["grooved"],
+      "element": "Square150"
+    },
+    {
+      "thickness": 1.25,
+      "acceptedBy": ["grooved"],
+      "halfStep": true
+    },
+    {
+      "thickness": 1.0,
+      "acceptedBy": ["grooved"],
+      "element": "SquareBar",
+      "code": "iiex:squarebar",
+      "generate": false
+    },
+    {
+      "thickness": 1.5,
+      "acceptedBy": ["flatwide"],
+      "element": "Plate150"
+    },
+    {
+      "thickness": 1.0,
+      "acceptedBy": ["flatwide"],
+      "element": "Plate100"
+    },
+    {
+      "thickness": 0.75,
+      "acceptedBy": ["flatwide"],
+      "element": "Plate075"
+    },
+    {
+      "thickness": 0.5,
+      "acceptedBy": ["flatwide"],
+      "element": "Plate050"
+    },
+    {
+      "thickness": 0.25,
+      "acceptedBy": ["flatwide"],
+      "element": "PlateBar",
+      "code": "iiex:platebar",
+      "generate": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:shaper/slot-blower-crankwheel",
+  "machine": "iiex:shaper",
+  "inputs": [{ "type": "item", "code": "bbm:blower-crankwheel-bored" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-crankwheel" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 20 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "crankwheel", "clip": "feed-arbor-l21", "stroke": "cyclearbor-l21" },
+  "work": { "step": "slot", "material": "castiron", "strokes": 36, "teeth": 36, "wear": 1 }
+}

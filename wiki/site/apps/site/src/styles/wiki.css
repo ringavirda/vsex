@@ -1,0 +1,867 @@
+.section-home {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.section-home h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.section-note {
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.later-line {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.section-pages {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.section-pages a {
+  font-weight: 600;
+}
+
+.section-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+}
+
+.section-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-card a,
+.section-card-disabled {
+  display: flex;
+  flex: 1;
+  min-height: 7.5rem;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.section-card .successor a {
+  display: inline;
+  flex: none;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.section-card a:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+.section-card-disabled {
+  opacity: 0.6;
+}
+
+.section-card-logo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-card-tile {
+  font-family: var(--font-display);
+  font-size: 0.7em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.section-card-name {
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.section-card-key {
+  font-size: 0.75em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.section-card-summary {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.section-card-counts {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.8em;
+  color: var(--accent-2);
+}
+
+.not-found {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.not-found h2 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 19px;
+}
+
+.not-found ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.not-found .search-box {
+  position: relative;
+}
+
+.not-found .search-drawer {
+  right: auto;
+  left: 0;
+}
+
+/* The three-column wiki layout. */
+
+.wiki {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 72ch);
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .wiki {
+    grid-template-columns: 260px minmax(0, 72ch) 200px;
+  }
+}
+
+/* A full-width page: the sidebar and the article, no right column. */
+@media (min-width: 800px) {
+  .wiki.wide {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+}
+
+.wiki.wide .wiki-body {
+  max-width: none;
+}
+
+.wiki.wide .wiki-body > :is(p, ul, ol, blockquote, figure) {
+  max-width: 78ch;
+}
+
+.page-links {
+  margin: 2rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92em;
+}
+
+.page-links p {
+  margin: 0.3rem 0;
+}
+
+.page-links-title {
+  display: inline-block;
+  min-width: 6rem;
+  margin-right: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.page-links a {
+  margin-right: 1rem;
+}
+
+.contents-toggle {
+  display: none;
+}
+
+.sidebar-panel {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+@media (max-width: 799px) {
+  .wiki {
+    display: block;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  /* Floated so the breadcrumb or the guide bar shares its line. */
+  .contents-toggle {
+    float: right;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.6rem;
+    margin: 0 0 0.5rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .wiki-card,
+  .wiki-page h1,
+  .sidebar-panel.open {
+    clear: both;
+  }
+
+  .wiki-page h1 {
+    margin-top: 0;
+  }
+
+  .wiki .breadcrumbs ol {
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 2.25rem;
+    margin-bottom: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .contents-toggle-icon {
+    transform: rotate(90deg);
+    transition: transform 120ms;
+  }
+
+  .contents-toggle-icon.open {
+    transform: rotate(-90deg);
+  }
+
+  .sidebar-panel {
+    display: none;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+  }
+
+  .sidebar-panel.open {
+    display: block;
+  }
+}
+
+.sidebar {
+  font-size: 0.92em;
+}
+
+.sidebar-filter {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  margin-bottom: 0.75rem;
+  padding: 0 0.6rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0.75rem;
+}
+
+.sidebar-group {
+  margin-bottom: 1rem;
+}
+
+.sidebar-group:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar .sidebar-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sidebar-group-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  transition: transform 120ms;
+}
+
+.sidebar-group-icon.open {
+  transform: rotate(90deg);
+}
+
+.sidebar a {
+  display: block;
+  color: var(--text);
+  padding: 0.2rem 0;
+}
+
+.sidebar a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.sidebar .sidebar-home {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.sidebar a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.guide-sidebar {
+  font-size: 0.82em;
+  line-height: 1.3;
+}
+
+.guide-sidebar .sidebar-home,
+.guide-sidebar .sidebar-filter {
+  margin-bottom: 0.35rem;
+}
+
+.guide-sidebar .sidebar-filter {
+  height: 28px;
+}
+
+.guide-sidebar .sidebar-group {
+  margin-bottom: 0.35rem;
+}
+
+.guide-sidebar .sidebar-group-title {
+  margin-bottom: 0.1rem;
+}
+
+.guide-sidebar a {
+  padding: 0.08rem 0;
+}
+
+.wiki-page {
+  min-width: 0;
+}
+
+.toc {
+  font-size: 0.85em;
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .toc {
+    display: block;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.toc-title {
+  display: block;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc a {
+  display: block;
+  color: var(--muted);
+  padding: 0.15rem 0;
+}
+
+.toc a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.toc-depth-3 {
+  padding-left: 0.75rem;
+}
+
+.key-tabs {
+  display: flex;
+  gap: 1.25rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.key-tabs a {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+
+.key-tabs .set-apart {
+  margin-left: auto;
+}
+
+.key-tabs .key-home-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: 0.5rem;
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.key-tabs .key-home-tab img {
+  border-radius: 50%;
+}
+
+@media (max-width: 799px) {
+  .key-tabs {
+    gap: 0.9rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.35rem 1rem 0;
+    font-size: 0.85em;
+    line-height: 1.35;
+  }
+
+  .key-tabs a {
+    flex: none;
+    padding-bottom: 0.15rem;
+  }
+}
+
+.key-tabs a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.version-switch {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.version-switch a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.page-version {
+  margin-top: -0.5rem;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.comment-link {
+  margin-top: 1.5rem;
+}
+
+.edit-link {
+  margin-top: 1.5rem;
+  font-size: 0.85em;
+}
+
+.edit-link a {
+  color: var(--muted);
+}
+
+.breadcrumbs [data-pagefind-meta] {
+  color: var(--accent-2);
+}
+
+/* The card: the right column from 1100px, above the article below it. */
+
+.wiki-card {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+}
+
+.wiki.has-card .wiki-page {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+@media (min-width: 1100px) {
+  .wiki-card {
+    grid-column: 3;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+
+  .wiki.has-card .wiki-page {
+    grid-row: 1;
+  }
+}
+
+/* The headings list under a card, when the page carries both. */
+.wiki-card .toc {
+  margin-top: 1.5rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  font-size: 0.9em;
+}
+
+.card dl {
+  margin: 0;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-row:last-child {
+  border-bottom: none;
+}
+
+.card dt {
+  color: var(--muted);
+}
+
+.card dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A code is copied into a command, so it breaks only where the card offers a
+   break, which Card.tsx puts after each of its own separators. */
+.card dd code {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* A row whose value is a code takes the card's whole width: the value column
+   alone is too narrow for an id to stay in one piece. */
+.card-row-wide {
+  display: block;
+}
+
+.card-row-wide dt {
+  margin-bottom: 0.15rem;
+}
+
+.card-variants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card-variant-summary {
+  margin: 0 0 0.25rem;
+}
+
+.card-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.card-section h2 {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+
+.card-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card-section li {
+  padding: 0.15rem 0;
+}
+
+.card-count,
+.card-note {
+  color: var(--muted);
+}
+
+/* The recipe and materials tables: article width, never the card. */
+
+table.recipe {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+}
+
+table.recipe caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.85em;
+  padding-bottom: 0.25rem;
+}
+
+table.recipe td {
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.4rem;
+  font-size: 0.85em;
+  vertical-align: top;
+}
+
+table.recipe .recipe-empty {
+  background: var(--surface-2);
+}
+
+table.recipe tfoot td {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.recipe-variants,
+.recipe-tool {
+  color: var(--muted);
+}
+
+.recipe-line {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+/* What a recipe or a construction takes in all, and the note that the amounts
+   are the level the mod ships. */
+.recipe-total {
+  margin: 0.4rem 0 0;
+  font-size: 0.9em;
+}
+
+.recipe-note {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+:is(table.recipe, .recipe-line, .recipe-total) + :is(table.recipe, .recipe-line) {
+  margin-top: 1rem;
+}
+
+table.materials {
+  width: 100%;
+}
+
+table.materials td:last-child,
+table.materials th:last-child {
+  width: 5rem;
+  text-align: right;
+}
+
+table.construction {
+  width: 100%;
+}
+
+table.construction td:first-child,
+table.construction th:first-child {
+  width: 5rem;
+}
+
+/* A variant or element gallery's own picture: a small fixed size rather than
+   the render's own, since a gallery can list dozens of rows. The table is not
+   excluded from base.css's generic rule, so it already scrolls sideways past
+   the article width when a row's own content (a Made-by recipe) forces it
+   wider, on a narrow screen just as on a wide one. */
+.wiki-body table.gallery :is(img, .render-iso, .render-view, .render-icon, .render-footprint) {
+  width: 3rem;
+  height: 3rem;
+  max-width: none;
+  object-fit: contain;
+}
+
+.wiki-body table.gallery figure {
+  margin: 0;
+}
+
+/* A block's views: the isometric drawing at the size the tool drew it, the
+   five sides in a strip beneath it at one height, and, for a family that
+   claims filler cells, the footprint plan in a second column. */
+
+.wiki-body figure.block-render {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-items: start;
+  gap: 1em;
+  margin: 0 0 1.5em;
+}
+
+.wiki-body figure.block-render.has-footprint {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+/* Pixel art painted past its own size is blur: the iso fits the column and is
+   never stretched to it. */
+.wiki-body figure.block-render .render-iso {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.wiki-body figure.block-render .render-footprint {
+  justify-self: stretch;
+  width: 100%;
+  height: auto;
+}
+
+.wiki-body figure.block-render .render-sides {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75em;
+}
+
+.wiki-body figure.block-render .render-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+}
+
+/* One height for every side, so the five stand at one scale and their labels
+   sit on one baseline. */
+.wiki-body figure.block-render .render-view {
+  height: 9em;
+  width: auto;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.wiki-body figure.block-render .render-label,
+.wiki-body figure.block-render figcaption,
+.wiki-body figure.item-render figcaption {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.wiki-body figure.block-render figcaption {
+  grid-column: 1 / -1;
+}
+
+/* An item's picture, where a block page carries its views. */
+.wiki-body figure.item-render {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1em;
+  margin: 0 0 1.5em;
+}
+
+.wiki-body figure.item-render img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.wiki-body figure.item-render figcaption {
+  flex-basis: 100%;
+}
+
+@media (min-width: 1100px) {
+  .wiki-body figure.block-render .render-view {
+    height: 11em;
+  }
+}
+
+@media (max-width: 700px) {
+  .wiki-body figure.block-render,
+  .wiki-body figure.block-render.has-footprint {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wiki-body figure.block-render .render-sides {
+    grid-column: 1 / -1;
+  }
+}

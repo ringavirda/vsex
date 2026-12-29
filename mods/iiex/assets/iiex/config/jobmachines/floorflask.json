@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "iiex:floorflask",
+  "name": "iiex:castingstation-floorflask",
+  "action": "iiex:jobmachine-floorflask-action",
+  "blocks": ["iiex:casting-floorflask-floor-*"],
+  "department": "foundry",
+  "work": "casting",
+  "data": {
+    "moulds": ["open"],
+    "sand": {
+      "base": "iiex:casting/floorflask-filling-base",
+      "half": "iiex:casting/floorflask-filling-half",
+      "item": "iiex:greensand"
+    },
+    "surface": "exlib:casting/filling"
+  }
+}

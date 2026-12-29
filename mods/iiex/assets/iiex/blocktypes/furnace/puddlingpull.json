@@ -1,0 +1,177 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockPuddlingPull",
+  "entityClass": "iiex.BlockEntityPuddlingPull",
+  "entityBehaviors": [
+    {
+      "name": "Motion"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "base"
+          },
+          {
+            "name": "bolts",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "blockmaterial": "Metal",
+  "maxstacksize": 1,
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "handbook": {
+      "page": "iiex-puddlingfurnace"
+    },
+    "layout": "iiex:furnace/puddlingpull"
+  },
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "puddlingpull"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/puddlingpull",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/puddlingpull",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/puddlingpull",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/puddlingpull",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    }
+  },
+  "attributesByType": {
+    "*-n": {
+      "itemViews": {
+        "guiRotation": [
+          -22.6,
+          -30.0,
+          0.0
+        ]
+      }
+    },
+    "*-s": {
+      "itemViews": {
+        "guiRotation": [
+          -22.6,
+          -30.0,
+          0.0
+        ]
+      }
+    },
+    "*-e": {
+      "itemViews": {
+        "guiRotation": [
+          -22.6,
+          -60.0,
+          0.0
+        ]
+      }
+    },
+    "*-w": {
+      "itemViews": {
+        "guiRotation": [
+          -22.6,
+          -60.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Stage0/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 6.0,
+  "lightAbsorption": 0,
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

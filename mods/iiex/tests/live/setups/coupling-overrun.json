@@ -1,0 +1,880 @@
+{
+  "setup": "coupling-overrun",
+  "description": "The play-power plant's breast wheel on its rapid stream, the disengaging coupling, the flywheel and the cast main, with a forming shear on the main at each end as the speed probe of its side: the wheel side (driver) and the far side past the flywheel (driven). The sluice is shut at 12 s and the driver shear, fitted with a blade, is given a cold plate bar by a click. Its cut, 20 kJ over a 1.24 rad arc (16.2 kN*m), takes more than the driver side holds at that speed, so the shear stalls in the cut and holds the driver side still while the flywheel, whose journals stand against it alone, runs on: the driven side runs ahead and the coupling overruns, carrying nothing. The wrench frees the plate and the sluice is opened, and the coupling meets and locks again; then the lever throws the coupling out and the flywheel side coasts down while the wheel keeps its speed. The lever engages it again with the sluice shut and the wheel is broken away; once the line stands the coupling is broken and another placed in its cell, which takes its driving side and sense from the source, and a source stood on the driver side past the line's stall torque drives the flywheel through it, slipping at 0.8 of the 17.0 kN*m cap. Stand-ins and grants: the plant is the standing blocks of the play-power stage, the rapid stream is placed by fill, the two shears and the spare main shaft are placed free under pack scope stacks, which the creative source's power step needs; the shears are built complete so their shafts join the run, the driven one a probe that carries no blade and takes no stock; the cold plate bar is granted and the blade crafted from four plates and the hammer, the sluice and the lever are worked by interact as a player does, the slip source is the creative mpenergy source the power step stands beside the driver shear, and MpShaftFailure is off so the main carrying more than its rating does not part. The shear runs on its shipped strength; the bare wheel gives 5.0 kN*m at stall, so the opened sluice alone would not free it.",
+  "load": [
+    "game:wrench-iron",
+    "game:water-still-7"
+  ],
+  "config": {
+    "exlib.industry": {
+      "MpShaftFailure": false
+    }
+  },
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:shearblade-steel"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "driver",
+        "code": "iiex:forming-shear-n",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "driver"
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "driver"
+        },
+        "stack": "iiex:shearblade-steel",
+        "slot": 0
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "driven",
+        "code": "iiex:forming-shear-n",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "driven"
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s4",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    }
+  ],
+  "seconds": 240,
+  "during": [
+    {
+      "at": 12,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "wheel"
+            },
+            "member": "Notch",
+            "equals": 4
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "Overrunning",
+            "equals": false
+          }
+        },
+        {
+          "repeat": {
+            "times": 4,
+            "steps": [
+              {
+                "interact": {
+                  "at": {
+                    "of": "wheel",
+                    "cell": [
+                      3,
+                      3,
+                      0
+                    ]
+                  },
+                  "control": "sluice",
+                  "returns": true,
+                  "keys": [
+                    "sneak"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "wheel"
+            },
+            "member": "Notch",
+            "equals": 0
+          }
+        }
+      ]
+    },
+    {
+      "at": 14,
+      "steps": [
+        {
+          "wait": {
+            "until": {
+              "at": {
+                "of": "driver"
+              },
+              "member": "Speed",
+              "max": 2.55
+            },
+            "max": 60
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "driver",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "iiex:platebar"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "driver"
+            },
+            "member": "IsStroking",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 28,
+      "steps": [
+        {
+          "wait": {
+            "until": [
+              {
+                "at": {
+                  "of": "driver"
+                },
+                "member": "Speed",
+                "max": 0.05
+              },
+              {
+                "at": {
+                  "of": "coupling"
+                },
+                "member": "Overrunning",
+                "equals": true
+              }
+            ],
+            "max": 60
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "driver"
+            },
+            "member": "IsStroking",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "Overrunning",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "CarriedNm()",
+            "network": "mpshaft",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "driver"
+            },
+            "member": "Speed",
+            "max": 0.05
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "driven"
+            },
+            "member": "Speed",
+            "min": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "at": 32,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "driver",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:wrench-iron"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "driver"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        },
+        {
+          "repeat": {
+            "times": 4,
+            "steps": [
+              {
+                "interact": {
+                  "at": {
+                    "of": "wheel",
+                    "cell": [
+                      3,
+                      3,
+                      0
+                    ]
+                  },
+                  "control": "sluice",
+                  "returns": true
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 55,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "Overrunning",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "Thrown",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "driver"
+            },
+            "member": "Speed",
+            "min": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "at": 70,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "Overrunning",
+            "equals": false
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "coupling"
+            },
+            "returns": true,
+            "control": "lever"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "Thrown",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 75,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "driven"
+            },
+            "member": "Speed",
+            "min": 2.2
+          }
+        }
+      ]
+    },
+    {
+      "at": 95,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "driven"
+            },
+            "member": "Speed",
+            "max": 3.75
+          }
+        }
+      ]
+    },
+    {
+      "at": 100,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "coupling"
+            },
+            "returns": true,
+            "control": "lever"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "coupling"
+            },
+            "member": "Thrown",
+            "equals": false
+          }
+        },
+        {
+          "repeat": {
+            "times": 4,
+            "steps": [
+              {
+                "interact": {
+                  "at": {
+                    "of": "wheel",
+                    "cell": [
+                      3,
+                      3,
+                      0
+                    ]
+                  },
+                  "control": "sluice",
+                  "returns": true,
+                  "keys": [
+                    "sneak"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "wheel"
+            },
+            "by": "world"
+          }
+        },
+        {
+          "place": {
+            "id": "tail",
+            "code": "iiex:mpenergy-shaft-main-ns",
+            "at": [
+              13,
+              2,
+              11
+            ]
+          }
+        },
+        {
+          "wait": {
+            "until": [
+              {
+                "at": {
+                  "of": "driver"
+                },
+                "member": "Speed",
+                "min": -0.02,
+                "max": 0.02
+              },
+              {
+                "at": {
+                  "of": "driven"
+                },
+                "member": "Speed",
+                "min": -0.02,
+                "max": 0.02
+              }
+            ],
+            "max": 120
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "coupling"
+            },
+            "by": "world"
+          }
+        },
+        {
+          "place": {
+            "id": "refitted",
+            "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+            "at": [
+              13,
+              2,
+              9
+            ]
+          }
+        },
+        {
+          "power": {
+            "at": {
+              "of": "tail"
+            },
+            "network": "mpshaft",
+            "speed": 16,
+            "torque": 60000
+          }
+        },
+        {
+          "wait": {
+            "seconds": 2
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "refitted"
+            },
+            "member": "CarriedNm()",
+            "network": "mpshaft",
+            "min": 13500,
+            "max": 13700
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "wheel": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Notch",
+                  "equals": 0,
+                  "or": 0
+                },
+                "word": "shut"
+              },
+              "open"
+            ]
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches",
+            "or": 0
+          }
+        }
+      },
+      "driver": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Speed",
+                  "min": 0.1
+                },
+                "word": "turning"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "driven": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Speed",
+                  "min": 0.1
+                },
+                "word": "turning"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "coupling": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Overrunning",
+                  "equals": true,
+                  "or": false
+                },
+                "word": "overrunning"
+              },
+              {
+                "when": {
+                  "member": "Thrown",
+                  "equals": true,
+                  "or": false
+                },
+                "word": "thrown"
+              },
+              "locked"
+            ]
+          },
+          "carried": {
+            "member": "CarriedNm()",
+            "unit": "N*m",
+            "network": "mpshaft",
+            "or": 0
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "after": {
+      "iiex/setups/play-power": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:metalplate-iron": 2,
+      "game:metalplate-steel": 2
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:platebar",
+        "count": 1,
+        "until": "M7c"
+      }
+    ]
+  },
+  "timeout": 6000
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/casthollowfireroofplate",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2700 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-hollowfire-roofplate", "quantity": 4 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-casthollowfireroofplate",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-casthollowfireroofplate"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.26
+  }
+}

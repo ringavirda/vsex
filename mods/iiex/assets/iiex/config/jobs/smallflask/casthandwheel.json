@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/casthandwheel",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 35 }],
+  "outputs": [{ "type": "item", "code": "iiex:casthandwheel", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-casthandwheel", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-casthandwheel" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 7.3513
+  }
+}

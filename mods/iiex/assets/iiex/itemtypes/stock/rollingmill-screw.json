@@ -1,0 +1,40 @@
+{
+  "code": "rollingmill-screw",
+  "shape": {
+    "base": "iiex:item/rollingmill-screw"
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 89,
+    "itemViews": {
+      "kind": "bar"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Halves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

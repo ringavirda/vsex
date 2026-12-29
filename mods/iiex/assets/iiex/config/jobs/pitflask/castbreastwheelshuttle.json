@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castbreastwheelshuttle",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 282 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-breastwheel-shuttle", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheelshuttle",
+    "temperature": 1300
+  },
+  "show": { "filling": "iiex:casting/pitflask-filling-castbreastwheelshuttle" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 804,
+    "exposure": 5.5046,
+    "right": { "exposure": 5.4873 }
+  }
+}

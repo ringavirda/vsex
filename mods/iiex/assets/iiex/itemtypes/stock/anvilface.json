@@ -1,0 +1,148 @@
+{
+  "code": "anvilface",
+  "shape": {
+    "base": "iiex:item/anvilface"
+  },
+  "class": "iiex.ItemAnvilFace",
+  "attributes": {
+    "itemViews": {
+      "kind": "lump",
+      "guiRotation": [
+        149.0,
+        54.0,
+        0.0
+      ]
+    },
+    "materialUnits": 300,
+    "forgable": true
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "meteoriciron",
+        "steel"
+      ]
+    }
+  ],
+  "maxstacksize": 4,
+  "storageFlags": 257,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "combustiblePropsByType": {
+    "*-iron": {
+      "meltingPoint": 1482
+    },
+    "*-meteoriciron": {
+      "meltingPoint": 1476
+    },
+    "*-steel": {
+      "meltingPoint": 1502
+    }
+  },
+  "texturesByType": {
+    "*-iron": {
+      "face": {
+        "base": "game:block/metal/anvil/iron"
+      }
+    },
+    "*-meteoriciron": {
+      "face": {
+        "base": "game:block/metal/anvil/meteoriciron"
+      }
+    },
+    "*-steel": {
+      "face": {
+        "base": "game:block/metal/anvil/steel"
+      }
+    }
+  },
+  "behaviorsByType": {
+    "*-iron": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "Stacking",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": true,
+          "stackingModel": "iiex:block/pile/anvilface-iron",
+          "stackingTextures": {
+            "metal": "game:block/metal/anvil/iron"
+          },
+          "stackingCapacity": 16,
+          "transferQuantity": 1,
+          "bulkTransferQuantity": 4,
+          "cbScaleYByLayer": 0.5,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.125,
+            "z2": 1.0
+          }
+        }
+      }
+    ],
+    "*-meteoriciron": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "Stacking",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": true,
+          "stackingModel": "iiex:block/pile/anvilface-meteoriciron",
+          "stackingTextures": {
+            "metal": "game:block/metal/anvil/meteoriciron"
+          },
+          "stackingCapacity": 16,
+          "transferQuantity": 1,
+          "bulkTransferQuantity": 4,
+          "cbScaleYByLayer": 0.5,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.125,
+            "z2": 1.0
+          }
+        }
+      }
+    ],
+    "*-steel": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "Stacking",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": true,
+          "stackingModel": "iiex:block/pile/anvilface-steel",
+          "stackingTextures": {
+            "metal": "game:block/metal/anvil/steel"
+          },
+          "stackingCapacity": 16,
+          "transferQuantity": 1,
+          "bulkTransferQuantity": 4,
+          "cbScaleYByLayer": 0.5,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.125,
+            "z2": 1.0
+          }
+        }
+      }
+    ]
+  }
+}

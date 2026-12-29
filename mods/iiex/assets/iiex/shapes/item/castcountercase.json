@@ -1,0 +1,878 @@
+{
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron"
+ },
+ "elements": [
+  {
+   "name": "Case",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "children": [
+    {
+     "name": "CaseFoot",
+     "from": [
+      6.8,
+      0.0,
+      6.15
+     ],
+     "to": [
+      8.45,
+      0.2,
+      9.85
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.5,
+        4.0,
+        5.15,
+        4.2
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.0,
+        14.0,
+        6.7,
+        14.2
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.5,
+        4.5,
+        9.15,
+        4.7
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        4.0,
+        4.2,
+        4.2
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        10.5,
+        12.15,
+        14.2
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.5,
+        2.5,
+        5.15,
+        6.2
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseWallW",
+     "from": [
+      6.9,
+      0.2,
+      6.75
+     ],
+     "to": [
+      7.02,
+      0.8,
+      9.75
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.0,
+        6.0,
+        10.12,
+        6.6
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.5,
+        12.0,
+        9.5,
+        12.6
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        11.5,
+        10.62,
+        12.1
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.0,
+        7.5,
+        14.0,
+        8.1
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        15.0,
+        7.5,
+        15.12,
+        10.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        13.5,
+        7.0,
+        13.62,
+        10.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseWallE",
+     "from": [
+      7.88,
+      0.2,
+      6.75
+     ],
+     "to": [
+      8.0,
+      0.8,
+      9.75
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        12.5,
+        3.5,
+        12.62,
+        4.1
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.5,
+        12.5,
+        14.5,
+        13.1
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        0.0,
+        9.62,
+        0.6
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        13.0,
+        2.0,
+        16.0,
+        2.6
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        13.0,
+        13.0,
+        13.12,
+        16.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.5,
+        1.5,
+        7.62,
+        4.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseWallN",
+     "from": [
+      7.02,
+      0.2,
+      6.75
+     ],
+     "to": [
+      7.88,
+      0.8,
+      6.87
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        10.0,
+        10.36,
+        10.6
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.0,
+        10.0,
+        1.12,
+        10.6
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.0,
+        10.5,
+        7.86,
+        11.1
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        2.0,
+        7.5,
+        2.12,
+        8.1
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        14.0,
+        9.36,
+        14.12
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        2.0,
+        0.5,
+        2.86,
+        0.62
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseWallS",
+     "from": [
+      7.02,
+      0.2,
+      9.63
+     ],
+     "to": [
+      7.88,
+      0.8,
+      9.75
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.5,
+        14.0,
+        7.36,
+        14.6
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        15.0,
+        0.62,
+        15.6
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.5,
+        3.0,
+        7.36,
+        3.6
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.5,
+        3.0,
+        11.62,
+        3.6
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        13.5,
+        7.0,
+        14.36,
+        7.12
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        15.0,
+        1.36,
+        15.12
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseBoss",
+     "from": [
+      7.98,
+      0.02,
+      8.01
+     ],
+     "to": [
+      9.2,
+      0.98,
+      8.49
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.0,
+        4.5,
+        2.22,
+        5.46
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.0,
+        3.0,
+        1.48,
+        3.96
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.5,
+        2.0,
+        5.72,
+        2.96
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        14.5,
+        11.5,
+        14.98,
+        12.46
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.0,
+        3.9582,
+        6.22,
+        4.4382
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.0,
+        2.3194,
+        6.22,
+        2.7994
+       ],
+       "rotation": 180.0
+      }
+     }
+    },
+    {
+     "name": "CaseBossCross",
+     "from": [
+      7.99,
+      0.26,
+      7.77
+     ],
+     "to": [
+      9.19,
+      0.74,
+      8.73
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.01,
+        3.1388,
+        6.21,
+        3.6188
+       ],
+       "rotation": 180.0
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.0,
+        0.0,
+        11.96,
+        0.48
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.01,
+        1.5,
+        6.21,
+        1.98
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        13.5,
+        6.0,
+        14.46,
+        6.48
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.0,
+        12.5,
+        10.2,
+        13.46
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.0,
+        12.0,
+        8.2,
+        12.96
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseBossChamfer0",
+     "from": [
+      8.0,
+      0.02,
+      8.49
+     ],
+     "to": [
+      9.18,
+      0.26,
+      8.826
+     ],
+     "rotationOrigin": [
+      8.0,
+      0.02,
+      8.49
+     ],
+     "rotationX": -45.0,
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.0,
+        12.5,
+        2.18,
+        12.74
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.5,
+        14.0,
+        3.836,
+        14.24
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.0,
+        10.0,
+        11.18,
+        10.24
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.0,
+        11.0,
+        9.336,
+        11.24
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.0,
+        15.0,
+        8.18,
+        15.336
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.02,
+        1.9834,
+        6.2,
+        2.3194
+       ],
+       "rotation": 180.0
+      }
+     }
+    },
+    {
+     "name": "CaseBossChamfer1",
+     "from": [
+      8.0,
+      0.2576,
+      7.7724
+     ],
+     "to": [
+      9.18,
+      0.4976,
+      8.1084
+     ],
+     "rotationOrigin": [
+      8.0,
+      0.2576,
+      7.7724
+     ],
+     "rotationX": 45.0,
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        8.5,
+        11.68,
+        8.74
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.5,
+        7.0,
+        6.836,
+        7.24
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.5,
+        9.0,
+        6.68,
+        9.24
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        8.0,
+        8.836,
+        8.24
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.0,
+        5.0,
+        12.18,
+        5.336
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.02,
+        2.7994,
+        6.2,
+        3.1354
+       ],
+       "rotation": 180.0
+      }
+     }
+    },
+    {
+     "name": "CaseBossChamfer2",
+     "from": [
+      8.0,
+      0.8103,
+      8.3203
+     ],
+     "to": [
+      9.18,
+      1.0503,
+      8.6563
+     ],
+     "rotationOrigin": [
+      8.0,
+      0.8103,
+      8.3203
+     ],
+     "rotationX": 45.0,
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.0,
+        8.5,
+        10.18,
+        8.74
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.0,
+        7.0,
+        6.336,
+        7.24
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        14.0,
+        10.0,
+        15.18,
+        10.24
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.0,
+        6.5,
+        6.336,
+        6.74
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.02,
+        4.4382,
+        6.2,
+        4.7742
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.5,
+        10.0,
+        2.68,
+        10.336
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseBossChamfer3",
+     "from": [
+      8.0,
+      0.5727,
+      7.9421
+     ],
+     "to": [
+      9.18,
+      0.8127,
+      8.2781
+     ],
+     "rotationOrigin": [
+      8.0,
+      0.5727,
+      7.9421
+     ],
+     "rotationX": -45.0,
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        14.5,
+        2.5,
+        15.68,
+        2.74
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        14.0,
+        8.836,
+        14.24
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.0,
+        11.5,
+        7.18,
+        11.74
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        14.0,
+        5.0,
+        14.336,
+        5.24
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.02,
+        3.6222,
+        6.2,
+        3.9582
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.5,
+        4.0,
+        6.68,
+        4.336
+       ]
+      }
+     }
+    },
+    {
+     "name": "CaseLid",
+     "from": [
+      6.9,
+      0.8,
+      6.75
+     ],
+     "to": [
+      8.0,
+      1.0,
+      9.75
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        10.0,
+        11.6,
+        10.2
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.0,
+        13.0,
+        8.0,
+        13.2
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        0.0,
+        11.6,
+        0.2
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.0,
+        10.5,
+        12.0,
+        10.7
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        11.5,
+        10.6,
+        14.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.0,
+        1.0,
+        4.1,
+        4.0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

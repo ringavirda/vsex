@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castpipecap",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 124 }],
+  "outputs": [{ "type": "item", "code": "iiex:pipecap-cast", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castpipecap", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-pipecap" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.63
+  }
+}

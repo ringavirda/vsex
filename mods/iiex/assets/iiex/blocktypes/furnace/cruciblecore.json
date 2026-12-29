@@ -1,0 +1,591 @@
+{
+  "code": "furnace",
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "cruciblecore"
+      ]
+    },
+    {
+      "code": "tier",
+      "states": [
+        "tier1",
+        "tier2",
+        "tier3"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "blockmaterial": "Ceramic",
+  "maxstacksize": 4,
+  "replaceable": 700,
+  "resistance": 2.5,
+  "lightAbsorption": 99,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "materialDensity": 2000,
+  "class": "iiex.BlockCrucibleFurnaceCore",
+  "entityClass": "iiex.BlockEntityCrucibleFurnace",
+  "textures": {
+    "all": {
+      "base": "game:block/clay/refractory/{tier}/front1"
+    },
+    "north": {
+      "base": "game:block/clay/refractory/{tier}/front1",
+      "overlays": [
+        "iiex:block/furnace/n"
+      ]
+    },
+    "south": {
+      "base": "game:block/clay/refractory/{tier}/front1",
+      "overlays": [
+        "iiex:block/furnace/cs"
+      ]
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/refractory/{tier}/front1"
+    }
+  },
+  "attributes": {
+    "multiblockStructure": {
+      "blockNumbers": {
+        "game:refractorybricks-good-tier*": 1,
+        "@(claybricks-(good-fire|clinkerrough)|refractorybricks-good-.*|brickcourse-.*)": 2,
+        "game:cokeovendoor-*-north": 3,
+        "iiex:furnace-cruciblecore-*-*": 4,
+        "iiex:furnace-cruciblehearth-*-*": 5,
+        "iiex:furnace-chargelid-n": 6,
+        "game:air": 7
+      },
+      "offsets": [
+        {
+          "x": -1,
+          "y": 0,
+          "z": -3,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -3,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -3,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": -2,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -2,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 4
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": -3,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -3,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -3,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": -2,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -2,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": -1,
+          "w": 3
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": -3,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -3,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": -3,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": -2,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -2,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": -2,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 1,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": -3,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": -3,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": -3,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": -2,
+          "w": 5
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": -2,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": -1,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 3,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "z": -2,
+          "w": 6
+        },
+        {
+          "x": -1,
+          "y": 4,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "z": -1,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 4,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "z": 0,
+          "w": 1
+        },
+        {
+          "x": -1,
+          "y": 4,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "z": 1,
+          "w": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "z": -1,
+          "w": 2
+        },
+        {
+          "x": -1,
+          "y": 5,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "z": 0,
+          "w": 7
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "z": 0,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "z": 1,
+          "w": 2
+        }
+      ]
+    },
+    "multiblockFacings": {
+      "game:cokeovendoor-*-north": [
+        2
+      ],
+      "iiex:furnace-chargelid-n": [
+        2
+      ]
+    },
+    "multiblockRoles": {
+      "Damper": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": -1
+        }
+      ],
+      "Firebox": [
+        {
+          "x": 0,
+          "y": 3,
+          "z": -2
+        }
+      ],
+      "Flue": [
+        {
+          "x": 0,
+          "y": 5,
+          "z": 0
+        }
+      ],
+      "nosnow": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    }
+  },
+  "sounds": {
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

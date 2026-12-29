@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "bbm:floorflask/cast-blower-deck",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 550 }],
+  "outputs": [
+    { "type": "item", "code": "bbm:cast-blower-deck", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-deck",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/floorflask-filling-cast-blower-deck"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "mould": "open",
+    "exposure": 2.7949
+  }
+}

@@ -1,0 +1,1 @@
+Four boards and one resin or one beeswax make 4 Pattern Boards at the crafting grid: boards glued up and shellacked pine, the same whatever wood the boards were. Every Pattern is carved from them with a diagram and a knife. See [[Pattern]] and [[Molten metal and casting]].

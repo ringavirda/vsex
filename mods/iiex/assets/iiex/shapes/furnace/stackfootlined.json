@@ -1,0 +1,161 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"buff1": "iiex:block/furnace/refractorybuff1",
+		"common": "game:block/clay/brick/four/running/red1"
+	},
+	"elements": [
+		{
+			"name": "Brick",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				10
+			],
+			"rotationOrigin": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"north": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#common",
+					"uv": [
+						6.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"enabled": false
+				},
+				"west": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						10.0,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						10.0
+					]
+				},
+				"down": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						6.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Lining",
+			"from": [
+				0,
+				0,
+				10
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotationOrigin": [
+				0,
+				0,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#buff1",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"enabled": false
+				},
+				"east": {
+					"texture": "#buff1",
+					"uv": [
+						0.0,
+						0.0,
+						6.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#buff1",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#buff1",
+					"uv": [
+						10.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#buff1",
+					"uv": [
+						0.0,
+						10.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#buff1",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						6.0
+					]
+				}
+			}
+		}
+	],
+	"animations": []
+}

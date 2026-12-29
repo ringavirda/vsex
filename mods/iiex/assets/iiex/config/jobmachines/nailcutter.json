@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "machine": "iiex:nailcutter",
+  "name": "iiex:jobmachine-nailcutter",
+  "action": "iiex:jobmachine-nailcutter-action",
+  "line": "iiex:jobmachine-nailcutter-line",
+  "blocks": [
+    "iiex:forming-nailcutter-*",
+    "iiex:forming-nailcuttermirror-*"
+  ],
+  "department": "mill",
+  "work": "strokes",
+  "seats": {
+    "tool": { "origin": [8, 20.35, 3.68] },
+    "piece": { "origin": [8, 19.6, 10.68] }
+  }
+}

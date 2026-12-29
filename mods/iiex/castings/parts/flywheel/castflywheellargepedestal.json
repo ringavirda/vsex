@@ -1,0 +1,48 @@
+{
+  "blank": "castflywheellargepedestal",
+  "size": [
+    20.0,
+    44.0,
+    10.0
+  ],
+  "form": {
+    "shape": "items/cast-flywheellarge-pedestal-proposed.json",
+    "sha": "f28ed10",
+    "groups": [
+      "Pedestal"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "count": 2,
+    "for": "iiex:mpenergy-flywheel-large-ns"
+  },
+  "type": "castflywheellargepedestal",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 8.0
+    },
+    "y": {
+      "axis": "-z",
+      "offset": -3.0
+    },
+    "z": {
+      "axis": "y",
+      "offset": -27.0
+    }
+  },
+  "feeds": "auto",
+  "parting": -8,
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castflywheellargepedestal.json",
+      "cope": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castflywheellargepedestal.json"
+    }
+  }
+}

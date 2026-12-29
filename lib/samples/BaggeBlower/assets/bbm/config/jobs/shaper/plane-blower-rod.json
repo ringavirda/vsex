@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:shaper/plane-blower-rod",
+  "machine": "iiex:shaper",
+  "inputs": [{ "type": "item", "code": "bbm:blower-rod-bored" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-rod" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 1 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "rod", "clip": "feed-lapfaces", "stroke": "cyclearbor" },
+  "work": { "step": "plane", "material": "castiron", "wear": 1 }
+}

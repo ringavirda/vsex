@@ -1,0 +1,1611 @@
+{
+  "setup": "play-castvalve",
+  "description": "The cast valve from its pattern to a working stop. The pipe fittings diagram is drafted at the design table and the bench carves the valve body's pattern and core box. A green core is rammed and left a day to dry; the pit flask, drawn as a dug pit with a canal run to its launder face, is rammed full, pressed, cored and poured. The body is shaken out, its seat is cut on a turning lathe with the feed held, and the valve is finished at the bench with the wheel, the brass bush, the spindle and the bolts. It is bolted between two cast straights with capped far ends, opened and shut at the handwheel; air put into the western straight stays on that side until the valve is opened again. A second is made the same way and fitted between two riveted straights. Stand-ins: the iron is poured at the canal start by its receive call; the air is put in by the western straight's produce call; the harness's hotbar does not age items, so the day the green core dries is accounted by the advance step's draws and gives; the pit is drawn, not dug; the bush, spindle rod, handwheel, bolts, lathe cutter, straights and pipe caps are given already made.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:knife-generic-iron",
+    "game:hammer-iron",
+    "game:wrench-iron"
+  ],
+  "seconds": 6,
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "4": [],
+      "3": [
+        "ggggg..gggg",
+        "S===E..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "2": [
+        "ggggg..gggg",
+        "ggggg..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "1": [
+        "ggggg..gggg",
+        "ggggg..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "0": [
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ]
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:charcoal": 2,
+      "game:paper-parchment": 2,
+      "game:plank-oak": 20,
+      "game:resin": 5,
+      "game:hammer-iron": 1,
+      "game:wrench-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:sand-granite": 48,
+      "game:clay-blue": 6
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:bevelgear",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:machinecutter-steel",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handwheel",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bush-brass",
+        "count": 2,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:turnedrod-iron",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 18,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:pipecap-cast",
+        "count": 2,
+        "until": "CC4b"
+      },
+      {
+        "code": "iiex:pipecap-riveted",
+        "count": 2,
+        "until": "CC4b"
+      },
+      {
+        "code": "iiex:pipe-cast-straight-ns",
+        "count": 2,
+        "until": "CC4b"
+      },
+      {
+        "code": "iiex:pipe-riveted-straight-ns",
+        "count": 2,
+        "until": "CC4b"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 5
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          3,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          7,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-molten-smallflask",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-pipe-fittings",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-floorflask-pit-n",
+        "at": [
+          5,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pattern-castvalvebodymain",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:corebox-castvalvebodymain",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          5,
+          8
+        ],
+        "to": [
+          16,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          17,
+          5,
+          10
+        ],
+        "to": [
+          18,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "lathe",
+        "code": "iiex:forming-lathe-e",
+        "at": [
+          16,
+          6,
+          6
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "s0",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          18,
+          6,
+          10
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          17,
+          6,
+          10
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "side1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "side2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "junction",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          10
+        ]
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "junction"
+        },
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "junction"
+        },
+        "hit": [
+          15,
+          8,
+          8
+        ],
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "junction"
+        },
+        "block": "iiex:mpenergy-bevel-ns"
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "s0"
+        },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "lathe",
+          "cell": [
+            1,
+            1,
+            -1
+          ]
+        },
+        "with": {
+          "stack": "iiex:machinecutter-steel"
+        },
+        "returns": true,
+        "control": "cutter"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castvalvebodymain"
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castvalvebodymain": 1
+      },
+      "gives": {
+        "iiex:drysandcore-castvalvebodymain": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castvalvebodymain"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castvalvebodymain"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 1
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 1478
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castvalvebody-main": 1
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "start"
+          },
+          "member": "IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "start"
+        },
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "lathe",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:castvalvebody-main"
+        },
+        "returns": true,
+        "control": "chuck"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "lathe"
+        },
+        "member": "_piece",
+        "equals": "iiex:castvalvebody-main"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "lathe"
+        },
+        "control": "turret",
+        "seconds": 8,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "lathe"
+        },
+        "member": "_piece",
+        "equals": "iiex:castvalvebody-main-turned"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "lathe",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "control": "chuck",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "lathe"
+        },
+        "member": "_piece",
+        "equals": ""
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pipe-cast-valve-sn-u",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "cast-west",
+        "code": "iiex:pipe-cast-straight-we",
+        "arms": "ew",
+        "at": [
+          0,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cast-east",
+        "code": "iiex:pipe-cast-straight-we",
+        "arms": "ew",
+        "at": [
+          2,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cast-valve",
+        "code": "iiex:pipe-cast-valve-we-u",
+        "arms": "ew",
+        "turn": "u",
+        "at": [
+          1,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "face": "w"
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          2,
+          4,
+          4
+        ],
+        "face": "e"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cast-valve"
+        },
+        "member": "IsOpen()",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cast-valve"
+        },
+        "control": "handwheel",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cast-valve"
+        },
+        "member": "IsOpen()",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cast-valve"
+        },
+        "control": "handwheel",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cast-valve"
+        },
+        "member": "IsOpen()",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "call": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "method": "TryProduce",
+        "args": [
+          10,
+          20,
+          "Air",
+          1,
+          false
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "equals": 10
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "State",
+        "equals": ""
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cast-valve"
+        },
+        "control": "handwheel",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cast-valve"
+        },
+        "member": "IsOpen()",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "equals": 10
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "equals": 10
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castvalvebodymain"
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castvalvebodymain": 1
+      },
+      "gives": {
+        "iiex:drysandcore-castvalvebodymain": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castvalvebodymain"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castvalvebodymain"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 1
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 1478
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castvalvebody-main": 1
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "start"
+          },
+          "member": "IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "start"
+        },
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "returns": true,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "lathe",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:castvalvebody-main"
+        },
+        "returns": true,
+        "control": "chuck"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "lathe"
+        },
+        "member": "_piece",
+        "equals": "iiex:castvalvebody-main"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "lathe"
+        },
+        "control": "turret",
+        "seconds": 8,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "lathe"
+        },
+        "member": "_piece",
+        "equals": "iiex:castvalvebody-main-turned"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "lathe",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "control": "chuck",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "lathe"
+        },
+        "member": "_piece",
+        "equals": ""
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pipe-cast-valve-sn-u",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "riveted-west",
+        "code": "iiex:pipe-riveted-straight-we",
+        "arms": "ew",
+        "at": [
+          0,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "riveted-east",
+        "code": "iiex:pipe-riveted-straight-we",
+        "arms": "ew",
+        "at": [
+          2,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "riveted-valve",
+        "code": "iiex:pipe-cast-valve-we-u",
+        "arms": "ew",
+        "turn": "u",
+        "at": [
+          1,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "face": "w"
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          2,
+          4,
+          8
+        ],
+        "face": "e"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "riveted-valve"
+        },
+        "member": "IsOpen()",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "riveted-valve"
+        },
+        "control": "handwheel",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "riveted-valve"
+        },
+        "member": "IsOpen()",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "riveted-valve"
+        },
+        "control": "handwheel",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "riveted-valve"
+        },
+        "member": "IsOpen()",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 1
+      }
+    },
+    {
+      "call": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "method": "TryProduce",
+        "args": [
+          10,
+          20,
+          "Air",
+          1,
+          false
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "equals": 10
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "State",
+        "equals": ""
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "riveted-valve"
+        },
+        "control": "handwheel",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "riveted-valve"
+        },
+        "member": "IsOpen()",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "Nodes.Count",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "equals": 10
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          4,
+          8
+        ],
+        "network": "pipe",
+        "member": "State.Volume",
+        "equals": 10
+      }
+    }
+  ],
+  "record": {}
+}

@@ -1,0 +1,50 @@
+{
+  "blank": "castshaperrocker",
+  "size": [
+    1.6,
+    21.2038,
+    8.0871
+  ],
+  "form": {
+    "shape": "items/cast-shaper-rocker-proposed.json",
+    "sha": "587f696",
+    "groups": [
+      "RockerBody"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "forming#3"
+  },
+  "type": "castshaperrocker",
+  "lie": {
+    "x": {
+      "axis": "z",
+      "offset": 16.7674
+    },
+    "y": {
+      "axis": "x",
+      "offset": -8.0848
+    },
+    "z": {
+      "axis": "y",
+      "offset": -33.0758
+    }
+  },
+  "feeds": "auto",
+  "parting": -8,
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castshaperrocker.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castshaperrocker-right.json",
+      "cope": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castshaperrocker.json",
+      "copeRight": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castshaperrocker-right.json"
+    }
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id": "sand", "kind": "control", "elements": ["Bed"]},
+    {"id": "cope", "kind": "door", "stage": "gear", "elements": ["Cope"]},
+    {
+      "id": "cramp1",
+      "kind": "control",
+      "stage": "gear",
+      "elements": ["CopeGear/Cramp1"]
+    },
+    {
+      "id": "cramp2",
+      "kind": "control",
+      "stage": "gear",
+      "elements": ["CopeGear/Cramp2"]
+    }
+  ],
+  "stages": [
+    {"name": "bed", "elements": ["Bed"]},
+    {"name": "bars", "elements": ["Bars"]},
+    {"name": "sidew", "elements": ["SideW"]},
+    {"name": "sidee", "elements": ["SideE"]},
+    {"name": "endn", "elements": ["EndN"]},
+    {"name": "ends", "elements": ["EndS"]},
+    {"name": "cope", "elements": []},
+    {"name": "gear", "elements": ["CopeGear", "Cope"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [],
+      "selection": [],
+      "controls": [{"id": "cramp2", "box": {"box": [12.75, 0, 14, 15.75, 1, 16]}}]
+    },
+    {
+      "at": [-1, 0, 0],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [],
+      "selection": [],
+      "controls": [{"id": "cramp2", "box": {"box": [12.75, 0, 0, 15.75, 1, 2]}}]
+    },
+    {
+      "at": [-1, 0, 1],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {"at": [0, 0, 2], "collision": [], "selection": []},
+    {
+      "at": [-1, 0, 2],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [0, 0, 3],
+      "collision": [],
+      "selection": [],
+      "controls": [{"id": "cramp1", "box": {"box": [12.75, 0, 14, 15.75, 1, 16]}}]
+    },
+    {
+      "at": [-1, 0, 3],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [0, 0, 4],
+      "collision": [],
+      "selection": [],
+      "controls": [{"id": "cramp1", "box": {"box": [12.75, 0, 0, 15.75, 1, 2]}}]
+    },
+    {
+      "at": [-1, 0, 4],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [0, -1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[0, 8, 2, 12.5, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [-1, -1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[2, 8, 2, 16, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [0, -1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[0, 8, 0, 12.5, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [-1, -1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[2, 8, 0, 16, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [0, -1, 2],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[0, 8, 0, 12.5, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [-1, -1, 2],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[2, 8, 0, 16, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [0, -1, 3],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[0, 8, 0, 12.5, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [-1, -1, 3],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[2, 8, 0, 16, 16, 16]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [0, -1, 4],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[0, 8, 0, 12.5, 16, 14]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [-1, -1, 4],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [{"id": "sand", "box": {"box": [0, 0, 0, 16, 16, 16]}}],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [[2, 8, 0, 16, 16, 14]],
+          "open": [],
+          "opening": [],
+          "openCollides": true
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 0],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 1],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 2],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 3],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 4],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[0, 0, 0, 8, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 0, 0],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 0, 1],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 0, 2],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 0, 3],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 0, 4],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 16, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 1, 0],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 1, 1],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 1, 2],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 1, 3],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 14, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 1, 4],
+      "collision": [],
+      "selection": [],
+      "doors": [
+        {
+          "control": "cope",
+          "shut": [],
+          "open": [[12, 0, 0, 16, 14, 16]],
+          "opening": []
+        }
+      ]
+    }
+  ]
+}

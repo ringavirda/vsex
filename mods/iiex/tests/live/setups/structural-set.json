@@ -1,0 +1,1262 @@
+{
+  "setup": "structural-set",
+  "description": "The structural castings as a player makes and uses them: the sand cell diagram and the structural item diagram drafted at the design table, the end plates and the bracket patterns carved at the bench, and three floor flasks in their dug pits, each with its canal run to the launder face, rammed with green sand, the first pressed twice with the end plates pattern and the other two once each with the bracket pattern. Iron is poured down each canal until the two end plate cavities hold 560 u and each bracket cavity 857 u, left to set and shaken out empty-handed as 2 end plates and 2 brackets. The bench bolts the beam casting up with the two cast end plates, and the two cast brackets up as they came from the sand. Fixed by hand on the west face of a granite wall, with the wrench in the off hand and one bolt, a bracket stands against it with its back plate on the wall; the second bracket fixed on the west face of that one, where no wall stands beside the cell, has no placement to take and nothing is placed; and the beam is fixed on its top with one bolt, along x. The bolts are granted, one a fix. That the bracket breaks with its wall is structural-bracket-live's: the fake world runs no neighbour change on a break. Stand-ins: the cast iron is poured at each canal start by the start's own receive call as floor-flask pours it (the cupola is casting-plant's proof); the beam casting is granted, since it casts closed only at the long flask under its cope, which pattern-casting proves.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:knife-generic-iron",
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      -1,
+      -1
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "T": {
+        "id": "start2",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "-": {
+        "run": "feed2",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "F": {
+        "id": "end2",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "U": {
+        "id": "start3",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "~": {
+        "run": "feed3",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "H": {
+        "id": "end3",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      }
+    },
+    "layers": {
+      "1": [
+        ".gg........gg.........gg.",
+        "g..g......g..g.......g..g",
+        "g..g......g..g.......g..g",
+        ".Eg........Fg......g..Hg.",
+        ".=.........-.......g..~..",
+        ".S.........T.......g..U.."
+      ],
+      "0": [
+        "ggggggggggggggggggggggggg",
+        "ggggggggggggggggggggggggg",
+        "ggggggggggggggggggggggggg",
+        "ggggggggggggggggggggggggg",
+        "ggggggggggggggggggggggggg",
+        "ggggggggggggggggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 2
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          6,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-smallflask",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask"
+      }
+    },
+    {
+      "place": {
+        "id": "flask2",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          10,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask2"
+      }
+    },
+    {
+      "place": {
+        "id": "flask3",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          21,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask3"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-item-structural",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castendplates"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castbracket"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask2"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask2"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask3"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask3"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castendplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castendplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castbracket"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castbracket"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask2"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask3"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 200,
+  "steady": [
+    197,
+    199
+  ],
+  "checks": [
+    {
+      "id": "a",
+      "says": "the end plate cavities never take more than the 560 u the two plates need",
+      "always": {
+        "series": "flask.metal",
+        "max": 560
+      }
+    },
+    {
+      "id": "b",
+      "says": "the bracket cavity never takes more than the 857 u its bracket needs",
+      "always": {
+        "series": "flask2.metal",
+        "max": 857
+      }
+    },
+    {
+      "id": "c",
+      "says": "the shaken-out flasks are bare sand again with their impressions gone",
+      "window": "steady",
+      "always": {
+        "series": "flask.state",
+        "equals": "bare"
+      }
+    },
+    {
+      "id": "d",
+      "says": "the second flask is bare sand again too",
+      "window": "steady",
+      "always": {
+        "series": "flask2.state",
+        "equals": "bare"
+      }
+    },
+    {
+      "id": "e",
+      "says": "the third flask takes no more than the second",
+      "always": {
+        "series": "flask3.metal",
+        "max": 857
+      }
+    },
+    {
+      "id": "f",
+      "says": "the third flask is bare sand again too",
+      "window": "steady",
+      "always": {
+        "series": "flask3.state",
+        "equals": "bare"
+      }
+    }
+  ],
+  "record": {
+    "runs": {
+      "feed": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "feed2": {
+        "entered": {
+          "at": {
+            "of": "start2"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "feed3": {
+        "entered": {
+          "at": {
+            "of": "start3"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "flask": {
+        "series": {
+          "metal": {
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": {
+                    "member": "BEBehaviorMoltenCell.MaxUnitCapacity"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              {
+                "when": {
+                  "member": "HasImpression",
+                  "equals": true
+                },
+                "word": "pressed"
+              },
+              "bare"
+            ]
+          }
+        }
+      },
+      "flask2": {
+        "series": {
+          "metal": {
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": {
+                    "member": "BEBehaviorMoltenCell.MaxUnitCapacity"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              {
+                "when": {
+                  "member": "HasImpression",
+                  "equals": true
+                },
+                "word": "pressed"
+              },
+              "bare"
+            ]
+          }
+        }
+      },
+      "flask3": {
+        "series": {
+          "metal": {
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": {
+                    "member": "BEBehaviorMoltenCell.MaxUnitCapacity"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              {
+                "when": {
+                  "member": "HasImpression",
+                  "equals": true
+                },
+                "word": "pressed"
+              },
+              "bare"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 29,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 33,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 29,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 33,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 90,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "flask"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 560
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "flask2"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 857
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "flask3"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 857
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "flask"
+              },
+              "member": "BEBehaviorMoltenCell.IsHardened",
+              "equals": true
+            },
+            "max": 30,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "flask2"
+              },
+              "member": "BEBehaviorMoltenCell.IsHardened",
+              "equals": true
+            },
+            "max": 30,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "flask3"
+              },
+              "member": "BEBehaviorMoltenCell.IsHardened",
+              "equals": true
+            },
+            "max": 30,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "flask"
+            },
+            "keep": true,
+            "returns": true
+          },
+          "gives": {
+            "iiex:castendplate": 2
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "iiex:castendplate",
+            "count": 2
+          }
+        },
+        {
+          "craft": {
+            "at": {
+              "of": "bench"
+            },
+            "output": "iiex:castiron-beam-n"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "flask2"
+            },
+            "keep": true,
+            "returns": true
+          },
+          "gives": {
+            "iiex:castbracket": 1
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "iiex:castbracket",
+            "count": 1
+          }
+        },
+        {
+          "select": {
+            "slot": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "flask3"
+            },
+            "keep": true,
+            "returns": true
+          },
+          "gives": {
+            "iiex:castbracket": 1
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:castbracket",
+            "count": 2
+          }
+        },
+        {
+          "craft": {
+            "at": {
+              "of": "bench"
+            },
+            "output": "iiex:castiron-bracket-n",
+            "times": 2
+          }
+        },
+        {
+          "assemble": {
+            "id": "bracket",
+            "code": "iiex:castiron-bracket-n",
+            "at": [
+              17,
+              1,
+              3
+            ],
+            "face": "w"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              17,
+              1,
+              3
+            ],
+            "block": "iiex:castiron-bracket-e"
+          }
+        },
+        {
+          "assemble": {
+            "code": "iiex:castiron-bracket-n",
+            "at": [
+              16,
+              1,
+              3
+            ],
+            "face": "w",
+            "fails": "iiex-bracket-needwall"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              16,
+              1,
+              3
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "stand": {
+            "at": [
+              15,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "assemble": {
+            "id": "beam",
+            "code": "iiex:castiron-beam-e",
+            "at": [
+              17,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              17,
+              2,
+              3
+            ],
+            "block": "iiex:castiron-beam-e"
+          }
+        }
+      ]
+    }
+  ],
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:charcoal": 2,
+      "game:paper-parchment": 2,
+      "game:burnedbrick-fire": 2,
+      "game:mortar": 1,
+      "game:plank-oak": 8,
+      "game:resin": 2,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:sand-granite": 8,
+      "game:clay-blue": 1,
+      "game:wrench-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:castbeam",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

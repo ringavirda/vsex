@@ -1,0 +1,338 @@
+{
+  "setup": "casting-plant",
+  "live": "playthrough",
+  "description": "The cope of the casting plant fitted, started from the foundry's ends: the long flask the foundry left standing is carried at its cell [22, 2, 37] and its drag is completed by `complete` to stage 5 (the drag done), the stages paid and drawn from the pack, then the player pays stage 6 with the 15 cope castings the foundry poured (2 east sides, the west casting, 2 middle sides, the north and south ends, 4 bars, 2 hinges, 2 anchors), each kind selected and inserted by interact, and stage 7 with 1 bolt threaded by a held right click with the screw plate and the blanks in the off hand and 4 gathered iron rods, which fits the cope. Grants: 1 bolt blank until CL1 (no earlier stage makes it, as in casting-plant-blast); and the screw plate until CL1, the foundry's own being worn out on its blanks. The long flask stands where the foundry left it and is the one block this file lays; the foundry's plant reaches the later setups through the chain. It hands on the pig chunks, two casing plate castings and the foundry's dried shank ladle.",
+  "timeout": 600,
+  "plot": [
+    36,
+    24,
+    48
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "recipes": true,
+  "load": [],
+  "steps": [
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 1
+        },
+        "seconds": 2.5
+      },
+      "gives": {
+        "iiex:bolt": 1
+      }
+    },
+    {
+      "place": {
+        "id": "long",
+        "code": "iiex:casting-longflask-fire-n",
+        "at": [
+          22,
+          2,
+          37
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "long",
+        "to": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long"
+        },
+        "member": "CopeFitted",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesideeast",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copewest",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesidemiddle",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendnorth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendsouth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copebar",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copehinge",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeanchor",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long"
+        },
+        "member": "CopeFitted",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long"
+        },
+        "member": "CopeFitted",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long"
+        },
+        "member": "CopeOpen",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 12,
+  "record": {},
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/casting-plant-foundry": 1
+    },
+    "gathered": {
+      "game:rod-iron": 4
+    },
+    "grants": [
+      {
+        "code": "iiex:boltblank",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "iiex:metalchunk-pigiron": 2,
+        "metal:castiron": 314,
+        "iiex:castplate-casing": 2,
+        "iiex:molten-shankladle-riveted-dried-n": 1
+      },
+      "standing": [
+        "iiex:casting-longflask-fire-n"
+      ]
+    }
+  }
+}

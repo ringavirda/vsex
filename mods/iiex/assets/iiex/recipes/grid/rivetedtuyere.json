@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Riveted Tuyere (from furnace-blast)",
+    "ingredientPattern": "NPN,NPN,NPN",
+    "width": 3,
+    "height": 3,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-blast",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:riveted-tuyere",
+      "quantity": 1
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "name": "Riveted Tuyere (from furnace-cupola)",
+    "ingredientPattern": "NPN,NPN,NPN",
+    "width": 3,
+    "height": 3,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-cupola",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:riveted-tuyere",
+      "quantity": 1
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 2
+      }
+    }
+  }
+]

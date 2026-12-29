@@ -1,0 +1,2542 @@
+{
+  "setup": "bolt-cutter",
+  "description": "The bolt cutter as a player meets it after the riveter. The design table and the workbench are built and the bolt cutter diagram is drafted on the table with charcoal and parchment. At the bench the player crafts three size 1 pulleys, a size 2 pulley from its cast half and the belt, threads four bolt bundles by hand from the riveter's blank bundles with the screw plate, lays two bolt cutter frames from the diagram with its three castings each and two bundles of those bolts (the frame needs the file, the wrench, the calipers and the hammer), and crafts the nail cutters. The play-power plant is placed with its sluice shut. Machine a stands at the drive main, machine b at the end of a cast main placed at its port; each frame is placed standing and raised through its three stages (the drive shaft with its gears and brass bushes, the two carriages on their pinions and rack bars, the levers of the trip rod). A size 2 pulley is fitted on the drive main and a size 1 on the far main and the belt is strung by a click on each. The cases: a bundle fed to a machine with no die is refused work, and the nail cutters are refused by name and stay in the hand; the steel thread die is fitted; a blank bundle held to the standing machine stays in it with its stroke untouched; the sluice opens, an empty hand held at the operator's place threads it in four strokes (let go after the first ones the bundle stays loaded and the next hold goes on) and one bolt lands in the bin; the belted machine runs at twice the drive main's speed; a click alone loads the bundle and works nothing, and the wrench hands it back; an empty hand on the bed takes nothing and an empty hand on the bin takes the bolt. The stacks are fed by a real held click, one bundle each time the bench is free. Variants: a held stack of three blank bundles is threaded one at a time into three bolts, the third let go in work and finished by a second hold; releasing the hold leaves the bundle loaded and a second hold finishes it; a full bin refuses the bundle and spends nothing; a weak line (the job torque raised) slows the run while the press is not refused; a machine left at its first stage refuses the die and the bundle; size 1 pulleys on both mains keep the speeds equal. Not covered: a die worn to its last bundle breaking, which needs a stack with a set durability that neither runner can hold; FastenerBenchTests covers it. Granted in place of play: the blank bundles (the riveter's output), the screw plate and thread dies (smithed at the anvil, CL1), the castings a machine takes (its frame, the die carriage and the tap carriage; CL3), the brass bushes, the levers and rack bars, the spur gears and pinions, the trowel, the vice, the cast pulleys, the main shafts, the file and the calipers and the bolts the pulleys take. Granite blocks under the shaft line stand the run.",
+  "load": [
+    "game:wrench-iron",
+    "game:saw-iron",
+    "game:knife-generic-iron",
+    "game:water-still-7",
+    "game:water-*"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          13,
+          1,
+          5
+        ],
+        "to": [
+          13,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:legvice"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-boltcutter",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pulley-1-main",
+        "times": 3
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:castpulley-2"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pulley-2-main"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:belt"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 4
+        },
+        "seconds": 8.5
+      },
+      "gives": {
+        "iiex:bolt": 4
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:forming-boltcutter-s",
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:nailcutters",
+        "times": 1
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s4",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s5",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "a",
+        "code": "iiex:forming-boltcutter-s",
+        "at": [
+          13,
+          2,
+          2
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "drive",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "b",
+        "code": "iiex:forming-boltcutter-s",
+        "at": [
+          16,
+          6,
+          2
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "far",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ]
+      }
+    }
+  ],
+  "seconds": 110,
+  "during": [
+    {
+      "at": 1,
+      "steps": [
+        {
+          "fit": {
+            "at": {
+              "of": "drive"
+            },
+            "stack": "iiex:pulley-2-main"
+          }
+        },
+        {
+          "fit": {
+            "at": {
+              "of": "far"
+            },
+            "stack": "iiex:pulley-1-main"
+          }
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "steps": [
+        {
+          "use": {
+            "at": {
+              "of": "drive"
+            },
+            "with": {
+              "stack": "iiex:belt"
+            },
+            "seconds": 0,
+            "keep": true
+          }
+        },
+        {
+          "use": {
+            "at": {
+              "of": "far"
+            },
+            "seconds": 0,
+            "keep": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 3,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsConstructed",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "b"
+            },
+            "member": "IsConstructed",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 4,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "b",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "with": {
+              "stack": "iiex:threaddie-steel"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "HasDie",
+            "equals": false
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "with": {
+              "stack": "iiex:boltblank"
+            },
+            "returns": true,
+            "seconds": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "with": {
+              "stack": "iiex:nailcutters"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "refusal": {
+              "lang": "game:ingameerror-iiex-bench-otherdie-nailcutter"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "HasDie",
+            "equals": false
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "with": {
+              "stack": "iiex:boltblank"
+            },
+            "returns": true,
+            "seconds": 0
+          }
+        },
+        {
+          "expect": {
+            "refusal": {
+              "lang": "game:ingameerror-iiex-bench-nodie-boltcutter"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "with": {
+              "stack": "iiex:threaddie-steel"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "HasDie",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "Speed",
+            "network": "mpshaft",
+            "min": -0.01
+          }
+        }
+      ]
+    },
+    {
+      "at": 7,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "with": {
+              "stack": "iiex:boltblank"
+            },
+            "returns": true,
+            "seconds": 2
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "PieceInWork.StackSize",
+            "equals": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "BinPieces",
+            "equals": 0
+          }
+        }
+      ]
+    },
+    {
+      "at": 10,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "PieceInWork.StackSize",
+            "equals": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "Speed",
+            "max": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "steps": [
+        {
+          "repeat": {
+            "times": 4,
+            "steps": [
+              {
+                "interact": {
+                  "at": {
+                    "of": "wheel",
+                    "cell": [
+                      3,
+                      3,
+                      0
+                    ]
+                  },
+                  "control": "sluice",
+                  "returns": true
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "returns": true,
+            "seconds": 12
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "PieceInWork.StackSize",
+            "equals": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "BinLevel",
+            "equals": 0
+          }
+        }
+      ]
+    },
+    {
+      "at": 26,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "returns": true,
+            "seconds": 40
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "Bin.StackSize",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 75,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "Speed",
+            "network": "mpshaft",
+            "max": -2.7
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "Speed",
+            "min": 2.7
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "b"
+            },
+            "member": "Speed",
+            "min": {
+              "product": [
+                {
+                  "at": {
+                    "of": "drive"
+                  },
+                  "network": "mpshaft",
+                  "member": "Speed"
+                },
+                {
+                  "value": -1.96
+                }
+              ]
+            },
+            "max": {
+              "product": [
+                {
+                  "at": {
+                    "of": "drive"
+                  },
+                  "network": "mpshaft",
+                  "member": "Speed"
+                },
+                {
+                  "value": -2.04
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 76,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "with": {
+              "stack": "iiex:boltblank"
+            },
+            "returns": true,
+            "seconds": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "PieceInWork.StackSize",
+            "equals": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "with": {
+              "stack": "game:wrench-iron"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "PieceInWork",
+            "equals": ""
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "BinLevel",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 78,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "b",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "with": {
+              "stack": "iiex:boltblank"
+            },
+            "returns": true,
+            "seconds": 12
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "b"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 100,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "b"
+            },
+            "member": "IsStroking",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "b"
+            },
+            "member": "Bin.StackSize",
+            "equals": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "b"
+            },
+            "member": "Speed",
+            "min": {
+              "product": [
+                {
+                  "at": {
+                    "of": "drive"
+                  },
+                  "network": "mpshaft",
+                  "member": "Speed"
+                },
+                {
+                  "value": -1.96
+                }
+              ]
+            },
+            "max": {
+              "product": [
+                {
+                  "at": {
+                    "of": "drive"
+                  },
+                  "network": "mpshaft",
+                  "member": "Speed"
+                },
+                {
+                  "value": -2.04
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 101,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                1,
+                -1
+              ]
+            },
+            "control": "operator",
+            "returns": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "Bin.StackSize",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 102,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "a",
+              "cell": [
+                0,
+                0,
+                -2
+              ]
+            },
+            "keep": true,
+            "control": "bin",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "a"
+            },
+            "member": "BinLevel",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:bolt",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "drive": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorPulley.Belted",
+                  "equals": true
+                },
+                "word": "belted"
+              },
+              "bare"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "a": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsStroking",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "bin": {
+            "member": "BinLevel",
+            "unit": "level"
+          }
+        }
+      },
+      "b": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsStroking",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "bin": {
+            "member": "BinLevel",
+            "unit": "level"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:rod-iron": 12,
+      "game:metalplate-iron": 13,
+      "game:metalplate-steel": 1,
+      "game:knife-generic-iron": 1,
+      "game:leather-normal-plain": 2,
+      "game:plank-*": 10,
+      "game:charcoal": 1,
+      "game:paper-parchment": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:bolt",
+        "count": 28,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:castpulley-1",
+        "count": 3,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:castpulley-2-half",
+        "count": 2,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 10,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 10,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:boltblank",
+        "count": 12,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:threaddie-steel",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-boltcutter-bed",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-boltcutter-head",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-boltcutter-legs",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:spurgear",
+        "count": 4,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:pinion",
+        "count": 6,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:bush-brass",
+        "count": 34,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:lever",
+        "count": 12,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:rackbar",
+        "count": 4,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-boltcutter-diecarriage",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-boltcutter-tapcarriage",
+        "count": 2,
+        "until": "POUR-MACH"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "iiex:bolt": 1
+      }
+    }
+  },
+  "timeout": 6000,
+  "variants": {
+    "held-stack": {
+      "seconds": 200,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 6,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:threaddie-steel"
+                },
+                "returns": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 45,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "max": -2.8
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "operator",
+                "with": {
+                  "stack": "iiex:boltblank",
+                  "count": 3
+                },
+                "returns": true,
+                "seconds": 38
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "Feeding",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "PieceInWork.StackSize",
+                "equals": 1
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "Bin.StackSize",
+                "equals": 2
+              }
+            }
+          ]
+        },
+        {
+          "at": 120,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "operator",
+                "returns": true,
+                "seconds": 25
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "Bin.StackSize",
+                "equals": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "release": {
+      "seconds": 90,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 6,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:threaddie-steel"
+                },
+                "returns": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 45,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "max": -2.8
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "operator",
+                "with": {
+                  "stack": "iiex:boltblank"
+                },
+                "returns": true,
+                "seconds": 1
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "Feeding",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "PieceInWork.StackSize",
+                "equals": 1
+              }
+            }
+          ]
+        },
+        {
+          "at": 50,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "operator",
+                "returns": true,
+                "seconds": 30
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "Bin.StackSize",
+                "equals": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "full-bin": {
+      "seconds": 60,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 6,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:threaddie-steel"
+                },
+                "returns": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 40,
+          "steps": [
+            {
+              "set": {
+                "at": {
+                  "of": "a"
+                },
+                "member": {
+                  "_tray": {
+                    "stack": "iiex:bolt",
+                    "count": 64
+                  }
+                }
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "operator",
+                "with": {
+                  "stack": "iiex:boltblank"
+                },
+                "returns": true,
+                "keep": true,
+                "seconds": 2
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "Bin.StackSize",
+                "equals": 64
+              }
+            },
+            {
+              "expect": {
+                "code": "iiex:boltblank",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "weak-line": {
+      "config": {
+        "iiex": {
+          "BenchHotStrength": 25000
+        }
+      },
+      "seconds": 60,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 6,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:threaddie-steel"
+                },
+                "returns": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 45,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "max": -2.8
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "operator",
+                "with": {
+                  "stack": "iiex:boltblank"
+                },
+                "returns": true,
+                "seconds": 4
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -2.0,
+                "max": -0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "unbuilt": {
+      "replace": {
+        "a": {
+          "place": {
+            "id": "a",
+            "code": "iiex:forming-boltcutter-s",
+            "at": [
+              13,
+              2,
+              2
+            ]
+          }
+        }
+      },
+      "seconds": 40,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 6,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    0,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:threaddie-steel"
+                },
+                "returns": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "HasDie",
+                "equals": false
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "a",
+                  "cell": [
+                    0,
+                    1,
+                    -1
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:boltblank"
+                },
+                "returns": true,
+                "seconds": 0
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "a"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "one-to-one": {
+      "seconds": 60,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 45,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "max": -2.8
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "b"
+                },
+                "member": "Speed",
+                "min": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    {
+                      "value": -0.98
+                    }
+                  ]
+                },
+                "max": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    {
+                      "value": -1.02
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

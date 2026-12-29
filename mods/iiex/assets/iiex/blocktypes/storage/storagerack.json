@@ -1,0 +1,85 @@
+{
+  "code": "storage-rack",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": -2,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1,
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockStorageRack",
+  "entityClass": "iiex.BlockEntityStorageRack",
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "iiex:storage/storagerack",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    }
+  },
+  "blockmaterial": "Wood",
+  "resistance": 3.0,
+  "materialDensity": 600,
+  "sounds": {
+    "walk": "game:walk/wood",
+    "place": "game:block/planks",
+    "byTool": {
+      "Axe": {
+        "hit": "game:block/chop",
+        "break": "game:block/chop"
+      }
+    },
+    "break": "game:block/planks",
+    "hit": "game:block/planks"
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/wood/planks/generic"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

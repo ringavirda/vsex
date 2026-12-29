@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Leg Vice",
+    "ingredientPattern": "FJH,VSJ,RNB",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "iiex:legvice",
+      "quantity": 1
+    },
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "iiex:viceleg-fixed",
+        "quantity": 1
+      },
+      "H": {
+        "type": "item",
+        "code": "iiex:viceleg-hinged",
+        "quantity": 1
+      },
+      "J": {
+        "type": "item",
+        "code": "iiex:vicejaw",
+        "quantity": 1
+      },
+      "V": {
+        "type": "item",
+        "code": "iiex:vicescrew",
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:vicespring",
+        "quantity": 1
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,110 @@
+name: wiki
+
+# The site's own checks over the fixture tree, then the whole site. Pushes to dev file the drawn
+# pictures and prerendered pages; a pull request reads them and writes none.
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'wiki/**'
+      - 'lib/**'
+      - 'mods/**/assets/**/lang/**'
+      - 'versions.json'
+      - '.github/workflows/wiki.yml'
+      - '.github/actions/**'
+  pull_request:
+    paths:
+      - 'wiki/**'
+      - 'lib/**'
+      - 'mods/**/assets/**/lang/**'
+      - 'versions.json'
+      - '.github/workflows/wiki.yml'
+      - '.github/actions/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    # A run with no cached pictures draws every one, about half an hour on a 32-thread machine.
+    timeout-minutes: 330
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read versions.json
+        id: versions
+        uses: ./.github/actions/versions
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: wiki/site/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: wiki/site/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+        working-directory: wiki/site
+
+      - run: pnpm --filter @exwiki/content build
+        working-directory: wiki/site
+
+      - run: pnpm -r typecheck
+        working-directory: wiki/site
+
+      - run: pnpm -r test
+        working-directory: wiki/site
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.versions.outputs.dotnet }}
+
+      - name: Cache Vintage Story install
+        uses: actions/cache@v4
+        with:
+          path: |
+            .game
+            !.game/.cache
+          key: vs-game-client-${{ steps.versions.outputs.game }}
+
+      - name: Provision Vintage Story (client)
+        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
+
+      # Where wiki/site/scripts/exlib-shapes.sh looks for the tool.
+      - name: Build the shape tool
+        run: dotnet build tools/shapes/ExlibShapes -c Release
+
+      - name: Restore the drawn pictures and prerendered pages
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/exwiki/renders
+            ~/.cache/exwiki/prerender
+          key: exwiki-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: exwiki-
+
+      # The page an "Edit this page" change lands on, built from the whole content.
+      - name: Build the site
+        run: pnpm dist
+        working-directory: wiki/site
+        env:
+          VINTAGE_STORY: ${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}
+
+      - name: Save the drawn pictures and prerendered pages
+        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/exwiki/renders
+            ~/.cache/exwiki/prerender
+          key: exwiki-${{ github.run_id }}-${{ github.run_attempt }}

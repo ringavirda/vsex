@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castflywheellargerim",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 10118 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-flywheellarge-rim", "quantity": 2 }
+  ],
+  "needs": { "tool": "iiex:pattern-castflywheellargerim", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castflywheellargerim" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 0.6142
+  }
+}

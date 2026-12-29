@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "iiex:shear/stock-pile2-100-squarebar",
+  "machine": "iiex:shear",
+  "inputs": [{ "type": "item", "code": "iiex:stock-pile2" }],
+  "outputs": [
+    { "type": "item", "code": "iiex:squarebar", "quantity": 2 }
+  ],
+  "needs": { "torque": 0.2 },
+  "work": { "stage": 1.0, "family": "grooved" }
+}

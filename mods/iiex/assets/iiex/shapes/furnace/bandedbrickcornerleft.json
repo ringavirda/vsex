@@ -1,0 +1,73 @@
+{
+	"editor": {
+		"collapsedPaths": "",
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {
+		"front1": "game:block/clay/refractory/tier3/front1",
+		"iron5": "game:block/metal/sheet-plain/iron5"
+	},
+	"elements": [
+		{
+			"name": "Brick",
+			"from": [ 0.0, 0.0, 0.0 ],
+			"to": [ 16.0, 16.0, 16.0 ],
+			"rotationOrigin": [ 0.0, 0.0, 0.0 ],
+			"faces": {
+				"north": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"east": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"south": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"west": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"up": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] },
+				"down": { "texture": "#front1", "uv": [ 0.0, 0.0, 16.0, 16.0 ] }
+			}
+		},
+		{
+			"name": "CornerBarNorth",
+			"from": [ 16.35, 0.0, -1.35 ],
+			"to": [ 17.35, 16.0, -0.35 ],
+			"rotationOrigin": [ 16.35, 0.0, -1.35 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 9.0, 0.0, 10.0, 16.0 ] },
+				"east": { "texture": "#iron5", "uv": [ 11.5, 0.0, 12.5, 16.0 ] },
+				"south": { "texture": "#iron5", "uv": [ 8.0, 0.0, 9.0, 16.0 ] },
+				"west": { "texture": "#iron5", "uv": [ 5.0, 0.0, 6.0, 16.0 ] },
+				"up": { "texture": "#iron5", "uv": [ 1.5, 9.5, 2.5, 10.5 ] },
+				"down": { "texture": "#iron5", "uv": [ 6.5, 8.5, 7.5, 9.5 ] }
+			}
+		},
+		{
+			"name": "CornerEyeNorth",
+			"from": [ 15.9, 11.35, -1.75 ],
+			"to": [ 17.75, 12.92, 0.1 ],
+			"rotationOrigin": [ 15.9, 11.35, -1.75 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 8.5, 1.5, 10.35, 3.07 ] },
+				"east": { "texture": "#iron5", "uv": [ 12.0, 5.5, 13.85, 7.07 ] },
+				"south": { "texture": "#iron5", "uv": [ 5.0, 10.0, 6.85, 11.57 ] },
+				"west": { "texture": "#iron5", "uv": [ 10.5, 13.5, 12.35, 15.07 ] },
+				"up": { "texture": "#iron5", "uv": [ 14.0, 8.0, 15.85, 9.85 ] },
+				"down": { "texture": "#iron5", "uv": [ 9.5, 14.0, 11.35, 15.85 ] }
+			}
+		},
+		{
+			"name": "BandEast",
+			"from": [ 16.0, 11.52, 0.0 ],
+			"to": [ 16.5, 12.77, 16.0 ],
+			"rotationOrigin": [ 16.0, 11.52, 0.0 ],
+			"faces": {
+				"north": { "texture": "#iron5", "uv": [ 14.5, 12.0, 15.0, 13.25 ] },
+				"east": { "texture": "#iron5", "uv": [ 0.0, 14.5, 16.0, 15.75 ] },
+				"south": { "texture": "#iron5", "uv": [ 3.5, 9.5, 4.0, 10.75 ] },
+				"west": { "texture": "#iron5", "uv": [ 0.0, 8.5, 16.0, 9.75 ] },
+				"up": { "texture": "#iron5", "uv": [ 5.0, 0.0, 5.5, 16.0 ] },
+				"down": { "texture": "#iron5", "uv": [ 4.5, 0.0, 5.0, 16.0 ] }
+			}
+		}
+	],
+	"animations": []
+}

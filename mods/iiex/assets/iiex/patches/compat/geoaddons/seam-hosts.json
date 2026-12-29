@@ -1,0 +1,27 @@
+[
+  {
+    "comment": "Geology Additions lays mudstone, siltstone and dolostone among the game's sediments; the seams take them as they take claystone, shale and limestone.",
+    "file": "iiex:worldgen/seams/ironstone.json",
+    "op": "add",
+    "path": "/0/attributes/inBlock/allowedVariants/-",
+    "value": "mudstone",
+    "side": "Server",
+    "dependsOn": [{ "modid": "geoaddons" }]
+  },
+  {
+    "file": "iiex:worldgen/seams/ironstone.json",
+    "op": "add",
+    "path": "/0/attributes/inBlock/allowedVariants/-",
+    "value": "siltstone",
+    "side": "Server",
+    "dependsOn": [{ "modid": "geoaddons" }]
+  },
+  {
+    "file": "iiex:worldgen/seams/hematite-flat.json",
+    "op": "add",
+    "path": "/0/attributes/inBlock/allowedVariants/-",
+    "value": "dolostone",
+    "side": "Server",
+    "dependsOn": [{ "modid": "geoaddons" }]
+  }
+]

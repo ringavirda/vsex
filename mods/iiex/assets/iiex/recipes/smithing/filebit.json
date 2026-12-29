@@ -1,0 +1,23 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "File bit",
+  "pattern": [
+    [
+      "___######__",
+      "###########",
+      "___######__"
+    ]
+  ],
+  "code": "filebit-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:filebit-{metal}"
+  }
+}

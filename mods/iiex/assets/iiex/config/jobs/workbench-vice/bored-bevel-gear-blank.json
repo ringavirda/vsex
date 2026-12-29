@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/bored-bevel-gear-blank",
+  "name": "Bored Bevel Gear Blank (at the Vice)",
+  "aliases": ["iiex:bored bevel gear blank (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:castgearblankbevel" }],
+  "outputs": [{ "type": "item", "code": "iiex:gearblankbevel-bored" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 24.314, 23.5], "rotation": [90, 0, 0] } },
+  "work": {
+    "steps": [
+      { "tool": "iiex:handdrill-*", "hits": 3, "cuts": true, "help": "iiex:craftstep-eye-1" },
+      { "tool": "iiex:file-*", "hits": 6, "cuts": true, "help": "iiex:craftstep-eye-2" }
+    ]
+  }
+}

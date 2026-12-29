@@ -1,0 +1,41 @@
+{
+  "blank": "castbreastwheelbeam",
+  "size": [
+    15.5,
+    1.5,
+    1.0
+  ],
+  "form": {
+    "shape": "items/cast-breastwheel-beam-proposed.json",
+    "sha": "838b734",
+    "groups": [
+      "Beam"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 3,
+    "for": "mpenergy#13"
+  },
+  "type": "castbreastwheelbeam",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 3.5
+    },
+    "y": {
+      "axis": "-z",
+      "offset": 21.5
+    },
+    "z": {
+      "axis": "y",
+      "offset": -0.75
+    }
+  },
+  "feeds": "auto"
+}

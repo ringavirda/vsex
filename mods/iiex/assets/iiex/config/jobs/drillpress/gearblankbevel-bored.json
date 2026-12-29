@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/gearblankbevel-bored",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castgearblankbevel"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblankbevel-bored"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 5
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "blank",
+    "clip": "feed-bevel"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 95.977,
+    "wear": 1
+  }
+}

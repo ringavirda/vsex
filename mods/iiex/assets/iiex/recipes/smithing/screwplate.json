@@ -1,0 +1,24 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron",
+      "meteoriciron"
+    ]
+  },
+  "name": "Screw plate",
+  "pattern": [
+    [
+      "_#######_",
+      "##_#_#_##",
+      "_#######_"
+    ]
+  ],
+  "code": "screwplate-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:screwplate-{metal}"
+  }
+}

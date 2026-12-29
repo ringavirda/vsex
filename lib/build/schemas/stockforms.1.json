@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exlib/schemas/stockforms.1.json",
+  "title": "Expanded stock forms, schema 1",
+  "description": "The forms of rolling stock and the feedstock a mill deck converts, one or more a file in config/stockforms.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "modid"
+        ],
+        "properties": {
+          "modid": {
+            "type": "string"
+          },
+          "invert": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "The file is skipped unless every mod named is loaded; invert asks for its absence. As in a vanilla patch."
+    },
+    "forms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/form"
+      }
+    },
+    "feedstock": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feedstock"
+      }
+    }
+  },
+  "$defs": {
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "baseWidth",
+        "baseThickness",
+        "maxWidth",
+        "baseLength"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[^A-Z:]+$",
+          "description": "The form's code, as a roll set's accepts lists it."
+        },
+        "baseWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Width of the base shape, voxels."
+        },
+        "baseThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Thickness of the base shape, voxels."
+        },
+        "maxWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The widest the piece spreads, voxels."
+        },
+        "baseLength": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Length of the base shape, voxels."
+        },
+        "spreadExponent": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Share of the reduction that goes sideways; 0 when absent."
+        },
+        "shape": {
+          "type": "string",
+          "description": "Shape file holding the form's drawn states."
+        },
+        "baseElement": {
+          "type": "string",
+          "description": "The element that is the piece as it arrives."
+        },
+        "formerNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^A-Z:]+$"
+          },
+          "description": "Other names the form resolves by."
+        },
+        "setSpread": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Spread exponent by roll set family, where it differs from spreadExponent."
+        },
+        "pile": {
+          "type": "boolean",
+          "description": "A pile of bars the first pass welds into one piece."
+        },
+        "broadsideOn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Roll set families that take the form across the barrel."
+        },
+        "item": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+$",
+          "description": "The stock item a piece of the form is; <file's domain>:stock-<name> when absent."
+        }
+      }
+    },
+    "feedstock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offered",
+        "entersAs"
+      ],
+      "properties": {
+        "offered": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+$",
+          "description": "Item code admitted at the deck."
+        },
+        "entersAs": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+$",
+          "description": "Stock item code it is converted into."
+        }
+      }
+    }
+  }
+}

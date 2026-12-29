@@ -1,0 +1,601 @@
+{
+  "setup": "breastwheel-hands",
+  "description": "Two normal breast wheels beside each other on their own head races, one of each hand with their gear sides outward: the drawn hand at z 12 drives the main shaft at z 10, the mirrored hand at z 15 the one at z 17. Each has one rapid stream. The handwheel over each pentrough opens its own sluice and no other, and both shafts turn the same way. Stand-ins and grants: the wheels are placed by their codes and completed by the setup, the water is placed by fill.",
+  "load": [
+    "game:wrench-iron",
+    "game:water-still-7"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          14
+        ],
+        "to": [
+          22,
+          3,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          16
+        ],
+        "to": [
+          22,
+          3,
+          16
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drawn",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "drawn"
+      }
+    },
+    {
+      "place": {
+        "id": "mirror",
+        "code": "iiex:mpenergy-breastwheelmirror-normal-cream-n",
+        "at": [
+          12,
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "mirror"
+      }
+    },
+    {
+      "place": {
+        "id": "shaft-drawn",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "shaft-mirror",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          15
+        ],
+        "to": [
+          16,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          15
+        ],
+        "to": [
+          17,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          15
+        ],
+        "to": [
+          18,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          15
+        ],
+        "to": [
+          19,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          15
+        ],
+        "to": [
+          20,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          15
+        ],
+        "to": [
+          21,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          15
+        ],
+        "to": [
+          22,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          12,
+          0,
+          12
+        ],
+        "block": "iiex:mpenergy-breastwheel-normal-cream-n"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "Streams",
+        "min": 0.99,
+        "max": 1.01
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "Notch",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          12,
+          0,
+          15
+        ],
+        "block": "iiex:mpenergy-breastwheelmirror-normal-cream-n"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "Streams",
+        "min": 0.99,
+        "max": 1.01
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "Notch",
+        "equals": 0
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "drawn",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "Notch",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "Notch",
+        "equals": 0
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "mirror",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "Notch",
+        "equals": 4
+      }
+    },
+    {
+      "wait": {
+        "seconds": 10
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "WaterLetOn",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drawn"
+        },
+        "member": "Flow",
+        "min": 0.488,
+        "max": 0.492
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "WaterLetOn",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mirror"
+        },
+        "member": "Flow",
+        "min": 0.488,
+        "max": 0.492
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaft-drawn"
+        },
+        "network": "mpshaft",
+        "member": "Speed",
+        "max": -0.1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaft-mirror"
+        },
+        "network": "mpshaft",
+        "member": "Speed",
+        "max": -0.1
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {
+    "machines": {
+      "drawn": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Notch",
+                  "equals": 0
+                },
+                "word": "shut"
+              },
+              "open"
+            ]
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          }
+        }
+      },
+      "mirror": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Notch",
+                  "equals": 0
+                },
+                "word": "shut"
+              },
+              "open"
+            ]
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Cast Roller Blank is a chilled cast-iron roller off a Pit Flask pour with the roller blanks pattern, 3680 units, two to a pour, turned true at the lathe into one roll. The pattern takes cast iron only. It substitutes for no other cast part - a recipe that wants a roller blank names this item, not a finished roll set.

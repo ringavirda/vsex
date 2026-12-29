@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/lathe-brackets",
+  "name": "Lathe Brackets (on the Top)",
+  "aliases": ["iiex:lathe brackets (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-lathe-brackets" }],
+  "outputs": [{ "type": "item", "code": "iiex:lathe-brackets" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-brackets-1"
+      },
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-brackets-2"
+      },
+      { "tool": "iiex:file-*", "hits": 1, "cuts": true, "help": "iiex:craftstep-lathe-brackets-3" },
+      {
+        "tool": "iiex:file-*",
+        "hits": 1,
+        "cuts": true,
+        "shape": "iiex:item/lathe-brackets",
+        "help": "iiex:craftstep-lathe-brackets-4"
+      },
+      { "tool": "iiex:calipers-*", "seconds": 2, "help": "iiex:craftstep-lathe-brackets-5" }
+    ]
+  }
+}

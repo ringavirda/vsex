@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castrivetmachineframes",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 3520 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-rivetmachine-frames", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castrivetmachineframes",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castrivetmachineframes"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.56
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockKilnHead",
+  "blockmaterial": "Metal",
+  "maxstacksize": 4,
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "kilnhead"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:furnace/kilnhead"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "multicell",
+      "guiRotation": [
+        -35.0,
+        -45.0,
+        0.0
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 4.0,
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

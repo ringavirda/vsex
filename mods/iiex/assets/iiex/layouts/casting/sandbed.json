@@ -1,0 +1,771 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "basin",
+      "kind": "control",
+      "alsoIds": ["basin-hud"],
+      "elements": ["SandRunners/Main/MainChannel", "SandRunners/Main/MainChannelFull"]
+    },
+    {
+      "id": "row1",
+      "kind": "control",
+      "elements": [
+        "SandRunners/Sow1/SowChannel1",
+        "SandRunners/Sow1/SowChannel1Full",
+        "SandRunners/Sow1/Furrow1_1",
+        "SandRunners/Sow1/Furrow1_1Full",
+        "SandRunners/Sow1/Furrow1_2",
+        "SandRunners/Sow1/Furrow1_2Full",
+        "SandRunners/Sow1/Furrow1_3",
+        "SandRunners/Sow1/Furrow1_3Full",
+        "SandRunners/Sow1/Furrow1_4",
+        "SandRunners/Sow1/Furrow1_4Full",
+        "SandRunners/Sow1/Furrow1_5",
+        "SandRunners/Sow1/Furrow1_5Full",
+        "SandRunners/Sow1/Furrow1_6",
+        "SandRunners/Sow1/Furrow1_6Full",
+        "SandRunners/Sow1/Furrow1_7",
+        "SandRunners/Sow1/Furrow1_7Full",
+        "SandRunners/Sow1/Furrow1_8",
+        "SandRunners/Sow1/Furrow1_8Full",
+        "SandRunners/Sow1/Furrow1_9",
+        "SandRunners/Sow1/Furrow1_9Full",
+        "SandRunners/Sow1/Furrow1_10",
+        "SandRunners/Sow1/Furrow1_10Full",
+        "SandRunners/Sow1/Furrow1_11",
+        "SandRunners/Sow1/Furrow1_11Full",
+        "SandRunners/Sow1/Furrow1_12",
+        "SandRunners/Sow1/Furrow1_12Full",
+        "SandRunners/Sow1/Furrow1_13",
+        "SandRunners/Sow1/Furrow1_13Full",
+        "SandRunners/Sow1/Furrow1_14",
+        "SandRunners/Sow1/Furrow1_14Full",
+        "SandRunners/Sow1/Furrow1_15",
+        "SandRunners/Sow1/Furrow1_15Full",
+        "SandRunners/Sow1/Furrow1_16",
+        "SandRunners/Sow1/Furrow1_16Full",
+        "SandRunners/Sow1/Furrow1_17",
+        "SandRunners/Sow1/Furrow1_17Full",
+        "SandRunners/Sow1/Furrow1_18",
+        "SandRunners/Sow1/Furrow1_18Full"
+      ]
+    },
+    {
+      "id": "row2",
+      "kind": "control",
+      "elements": [
+        "SandRunners/Sow2/SowChannel2",
+        "SandRunners/Sow2/SowChannel2Full",
+        "SandRunners/Sow2/Furrow2_1",
+        "SandRunners/Sow2/Furrow2_1Full",
+        "SandRunners/Sow2/Furrow2_2",
+        "SandRunners/Sow2/Furrow2_2Full",
+        "SandRunners/Sow2/Furrow2_3",
+        "SandRunners/Sow2/Furrow2_3Full",
+        "SandRunners/Sow2/Furrow2_4",
+        "SandRunners/Sow2/Furrow2_4Full",
+        "SandRunners/Sow2/Furrow2_5",
+        "SandRunners/Sow2/Furrow2_5Full",
+        "SandRunners/Sow2/Furrow2_6",
+        "SandRunners/Sow2/Furrow2_6Full",
+        "SandRunners/Sow2/Furrow2_7",
+        "SandRunners/Sow2/Furrow2_7Full",
+        "SandRunners/Sow2/Furrow2_8",
+        "SandRunners/Sow2/Furrow2_8Full",
+        "SandRunners/Sow2/Furrow2_9",
+        "SandRunners/Sow2/Furrow2_9Full",
+        "SandRunners/Sow2/Furrow2_10",
+        "SandRunners/Sow2/Furrow2_10Full",
+        "SandRunners/Sow2/Furrow2_11",
+        "SandRunners/Sow2/Furrow2_11Full",
+        "SandRunners/Sow2/Furrow2_12",
+        "SandRunners/Sow2/Furrow2_12Full",
+        "SandRunners/Sow2/Furrow2_13",
+        "SandRunners/Sow2/Furrow2_13Full",
+        "SandRunners/Sow2/Furrow2_14",
+        "SandRunners/Sow2/Furrow2_14Full",
+        "SandRunners/Sow2/Furrow2_15",
+        "SandRunners/Sow2/Furrow2_15Full",
+        "SandRunners/Sow2/Furrow2_16",
+        "SandRunners/Sow2/Furrow2_16Full",
+        "SandRunners/Sow2/Furrow2_17",
+        "SandRunners/Sow2/Furrow2_17Full",
+        "SandRunners/Sow2/Furrow2_18",
+        "SandRunners/Sow2/Furrow2_18Full"
+      ]
+    },
+    {
+      "id": "row3",
+      "kind": "control",
+      "elements": [
+        "SandRunners/Sow3/SowChannel3",
+        "SandRunners/Sow3/SowChannel3Full",
+        "SandRunners/Sow3/Furrow3_1",
+        "SandRunners/Sow3/Furrow3_1Full",
+        "SandRunners/Sow3/Furrow3_2",
+        "SandRunners/Sow3/Furrow3_2Full",
+        "SandRunners/Sow3/Furrow3_3",
+        "SandRunners/Sow3/Furrow3_3Full",
+        "SandRunners/Sow3/Furrow3_4",
+        "SandRunners/Sow3/Furrow3_4Full",
+        "SandRunners/Sow3/Furrow3_5",
+        "SandRunners/Sow3/Furrow3_5Full",
+        "SandRunners/Sow3/Furrow3_6",
+        "SandRunners/Sow3/Furrow3_6Full",
+        "SandRunners/Sow3/Furrow3_7",
+        "SandRunners/Sow3/Furrow3_7Full",
+        "SandRunners/Sow3/Furrow3_8",
+        "SandRunners/Sow3/Furrow3_8Full",
+        "SandRunners/Sow3/Furrow3_9",
+        "SandRunners/Sow3/Furrow3_9Full",
+        "SandRunners/Sow3/Furrow3_10",
+        "SandRunners/Sow3/Furrow3_10Full",
+        "SandRunners/Sow3/Furrow3_11",
+        "SandRunners/Sow3/Furrow3_11Full",
+        "SandRunners/Sow3/Furrow3_12",
+        "SandRunners/Sow3/Furrow3_12Full",
+        "SandRunners/Sow3/Furrow3_13",
+        "SandRunners/Sow3/Furrow3_13Full",
+        "SandRunners/Sow3/Furrow3_14",
+        "SandRunners/Sow3/Furrow3_14Full",
+        "SandRunners/Sow3/Furrow3_15",
+        "SandRunners/Sow3/Furrow3_15Full",
+        "SandRunners/Sow3/Furrow3_16",
+        "SandRunners/Sow3/Furrow3_16Full",
+        "SandRunners/Sow3/Furrow3_17",
+        "SandRunners/Sow3/Furrow3_17Full",
+        "SandRunners/Sow3/Furrow3_18",
+        "SandRunners/Sow3/Furrow3_18Full"
+      ]
+    },
+    {
+      "id": "row4",
+      "kind": "control",
+      "elements": [
+        "SandRunners/Sow4/SowChannel4",
+        "SandRunners/Sow4/SowChannel4Full",
+        "SandRunners/Sow4/Furrow4_1",
+        "SandRunners/Sow4/Furrow4_1Full",
+        "SandRunners/Sow4/Furrow4_2",
+        "SandRunners/Sow4/Furrow4_2Full",
+        "SandRunners/Sow4/Furrow4_3",
+        "SandRunners/Sow4/Furrow4_3Full",
+        "SandRunners/Sow4/Furrow4_4",
+        "SandRunners/Sow4/Furrow4_4Full",
+        "SandRunners/Sow4/Furrow4_5",
+        "SandRunners/Sow4/Furrow4_5Full",
+        "SandRunners/Sow4/Furrow4_6",
+        "SandRunners/Sow4/Furrow4_6Full",
+        "SandRunners/Sow4/Furrow4_7",
+        "SandRunners/Sow4/Furrow4_7Full",
+        "SandRunners/Sow4/Furrow4_8",
+        "SandRunners/Sow4/Furrow4_8Full",
+        "SandRunners/Sow4/Furrow4_9",
+        "SandRunners/Sow4/Furrow4_9Full",
+        "SandRunners/Sow4/Furrow4_10",
+        "SandRunners/Sow4/Furrow4_10Full",
+        "SandRunners/Sow4/Furrow4_11",
+        "SandRunners/Sow4/Furrow4_11Full",
+        "SandRunners/Sow4/Furrow4_12",
+        "SandRunners/Sow4/Furrow4_12Full",
+        "SandRunners/Sow4/Furrow4_13",
+        "SandRunners/Sow4/Furrow4_13Full",
+        "SandRunners/Sow4/Furrow4_14",
+        "SandRunners/Sow4/Furrow4_14Full",
+        "SandRunners/Sow4/Furrow4_15",
+        "SandRunners/Sow4/Furrow4_15Full",
+        "SandRunners/Sow4/Furrow4_16",
+        "SandRunners/Sow4/Furrow4_16Full",
+        "SandRunners/Sow4/Furrow4_17",
+        "SandRunners/Sow4/Furrow4_17Full",
+        "SandRunners/Sow4/Furrow4_18",
+        "SandRunners/Sow4/Furrow4_18Full"
+      ]
+    },
+    {
+      "id": "row5",
+      "kind": "control",
+      "elements": [
+        "SandRunners/Sow5/SowChannel5",
+        "SandRunners/Sow5/SowChannel5Full",
+        "SandRunners/Sow5/Furrow5_1",
+        "SandRunners/Sow5/Furrow5_1Full",
+        "SandRunners/Sow5/Furrow5_2",
+        "SandRunners/Sow5/Furrow5_2Full",
+        "SandRunners/Sow5/Furrow5_3",
+        "SandRunners/Sow5/Furrow5_3Full",
+        "SandRunners/Sow5/Furrow5_4",
+        "SandRunners/Sow5/Furrow5_4Full",
+        "SandRunners/Sow5/Furrow5_5",
+        "SandRunners/Sow5/Furrow5_5Full",
+        "SandRunners/Sow5/Furrow5_6",
+        "SandRunners/Sow5/Furrow5_6Full",
+        "SandRunners/Sow5/Furrow5_7",
+        "SandRunners/Sow5/Furrow5_7Full",
+        "SandRunners/Sow5/Furrow5_8",
+        "SandRunners/Sow5/Furrow5_8Full",
+        "SandRunners/Sow5/Furrow5_9",
+        "SandRunners/Sow5/Furrow5_9Full",
+        "SandRunners/Sow5/Furrow5_10",
+        "SandRunners/Sow5/Furrow5_10Full",
+        "SandRunners/Sow5/Furrow5_11",
+        "SandRunners/Sow5/Furrow5_11Full",
+        "SandRunners/Sow5/Furrow5_12",
+        "SandRunners/Sow5/Furrow5_12Full",
+        "SandRunners/Sow5/Furrow5_13",
+        "SandRunners/Sow5/Furrow5_13Full",
+        "SandRunners/Sow5/Furrow5_14",
+        "SandRunners/Sow5/Furrow5_14Full",
+        "SandRunners/Sow5/Furrow5_15",
+        "SandRunners/Sow5/Furrow5_15Full",
+        "SandRunners/Sow5/Furrow5_16",
+        "SandRunners/Sow5/Furrow5_16Full",
+        "SandRunners/Sow5/Furrow5_17",
+        "SandRunners/Sow5/Furrow5_17Full",
+        "SandRunners/Sow5/Furrow5_18",
+        "SandRunners/Sow5/Furrow5_18Full"
+      ]
+    },
+    {
+      "id": "foundation",
+      "kind": "part",
+      "elements": [
+        "Base",
+        "BaseRow1",
+        "BaseRow2",
+        "BaseRow3",
+        "BaseRow4",
+        "BaseRow5",
+        "BaseRow6"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "name": "bed",
+      "elements": [
+        "Base",
+        "BaseRow1",
+        "BaseRow2",
+        "BaseRow3",
+        "BaseRow4",
+        "BaseRow5",
+        "BaseRow6",
+        "SandRunners"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [12, 0, 4, 16, 12, 16]},
+        {"box": [0, 0, 4, 12, 10, 16]},
+        {"box": [5, 12, 0, 11, 16, 7]},
+        {"box": [7, 11, 4, 10, 12, 16]},
+        {"box": [0, 11, 4, 7, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [12, 0, 4, 16, 12, 16]},
+        {"box": [0, 0, 4, 12, 10, 16]},
+        {"box": [5, 12, 0, 11, 16, 7]},
+        {"box": [7, 11, 4, 10, 12, 16]},
+        {"box": [0, 11, 4, 7, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 12, 4]}},
+        {"id": "foundation", "box": {"box": [12, 0, 4, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 4, 12, 10, 16]}},
+        {"id": "foundation", "box": {"box": [5, 12, 0, 11, 16, 7]}},
+        {"id": "basin", "box": {"box": [7, 11, 4, 10, 12, 16]}},
+        {"id": "row1", "box": {"box": [0, 11, 4, 7, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-3, 0, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [0, 0, 4, 1, 12, 16]},
+        {"box": [1, 0, 4, 16, 10, 16]},
+        {"box": [1, 11, 4, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [0, 0, 4, 1, 12, 16]},
+        {"box": [1, 0, 4, 16, 10, 16]},
+        {"box": [1, 11, 4, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 12, 4]}},
+        {"id": "foundation", "box": {"box": [0, 0, 4, 1, 12, 16]}},
+        {"id": "foundation", "box": {"box": [1, 0, 4, 16, 10, 16]}},
+        {"id": "row1", "box": {"box": [1, 11, 4, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-2, 0, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [0, 0, 4, 16, 10, 16]},
+        {"box": [0, 11, 4, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [0, 0, 4, 16, 10, 16]},
+        {"box": [0, 11, 4, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 12, 4]}},
+        {"id": "foundation", "box": {"box": [0, 0, 4, 16, 10, 16]}},
+        {"id": "row1", "box": {"box": [0, 11, 4, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [0, 0, 4, 16, 10, 16]},
+        {"box": [0, 11, 4, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 12, 4]},
+        {"box": [0, 0, 4, 16, 10, 16]},
+        {"box": [0, 11, 4, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 12, 4]}},
+        {"id": "foundation", "box": {"box": [0, 0, 4, 16, 10, 16]}},
+        {"id": "row1", "box": {"box": [0, 11, 4, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-3, 0, 1],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 5]},
+        {"box": [1, 11, 6, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 5]},
+        {"box": [1, 11, 6, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 1, 12, 16]}},
+        {"id": "foundation", "box": {"box": [1, 0, 0, 16, 10, 16]}},
+        {"id": "row1", "box": {"box": [1, 11, 0, 16, 12, 5]}},
+        {"id": "row2", "box": {"box": [1, 11, 6, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-2, 0, 1],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 5]},
+        {"box": [0, 11, 6, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 5]},
+        {"box": [0, 11, 6, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row1", "box": {"box": [0, 11, 0, 16, 12, 5]}},
+        {"id": "row2", "box": {"box": [0, 11, 6, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, 1],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 5]},
+        {"box": [0, 11, 6, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 5]},
+        {"box": [0, 11, 6, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row1", "box": {"box": [0, 11, 0, 16, 12, 5]}},
+        {"id": "row2", "box": {"box": [0, 11, 6, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, 1],
+      "pinned": true,
+      "collision": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 16]},
+        {"box": [0, 11, 0, 7, 12, 5]},
+        {"box": [0, 11, 6, 7, 12, 16]}
+      ],
+      "selection": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 16]},
+        {"box": [0, 11, 0, 7, 12, 5]},
+        {"box": [0, 11, 6, 7, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [12, 0, 0, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 12, 10, 16]}},
+        {"id": "basin", "box": {"box": [7, 11, 0, 10, 12, 16]}},
+        {"id": "row1", "box": {"box": [0, 11, 0, 7, 12, 5]}},
+        {"id": "row2", "box": {"box": [0, 11, 6, 7, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-3, 0, 2],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 7]},
+        {"box": [1, 11, 8, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 7]},
+        {"box": [1, 11, 8, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 1, 12, 16]}},
+        {"id": "foundation", "box": {"box": [1, 0, 0, 16, 10, 16]}},
+        {"id": "row2", "box": {"box": [1, 11, 0, 16, 12, 7]}},
+        {"id": "row3", "box": {"box": [1, 11, 8, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-2, 0, 2],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 7]},
+        {"box": [0, 11, 8, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 7]},
+        {"box": [0, 11, 8, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row2", "box": {"box": [0, 11, 0, 16, 12, 7]}},
+        {"id": "row3", "box": {"box": [0, 11, 8, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, 2],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 7]},
+        {"box": [0, 11, 8, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 7]},
+        {"box": [0, 11, 8, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row2", "box": {"box": [0, 11, 0, 16, 12, 7]}},
+        {"id": "row3", "box": {"box": [0, 11, 8, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, 2],
+      "pinned": true,
+      "collision": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 16]},
+        {"box": [0, 11, 0, 7, 12, 7]},
+        {"box": [0, 11, 8, 7, 12, 16]}
+      ],
+      "selection": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 16]},
+        {"box": [0, 11, 0, 7, 12, 7]},
+        {"box": [0, 11, 8, 7, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [12, 0, 0, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 12, 10, 16]}},
+        {"id": "basin", "box": {"box": [7, 11, 0, 10, 12, 16]}},
+        {"id": "row2", "box": {"box": [0, 11, 0, 7, 12, 7]}},
+        {"id": "row3", "box": {"box": [0, 11, 8, 7, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-3, 0, 3],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 9]},
+        {"box": [1, 11, 10, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 9]},
+        {"box": [1, 11, 10, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 1, 12, 16]}},
+        {"id": "foundation", "box": {"box": [1, 0, 0, 16, 10, 16]}},
+        {"id": "row3", "box": {"box": [1, 11, 0, 16, 12, 9]}},
+        {"id": "row4", "box": {"box": [1, 11, 10, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-2, 0, 3],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 9]},
+        {"box": [0, 11, 10, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 9]},
+        {"box": [0, 11, 10, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row3", "box": {"box": [0, 11, 0, 16, 12, 9]}},
+        {"id": "row4", "box": {"box": [0, 11, 10, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, 3],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 9]},
+        {"box": [0, 11, 10, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 9]},
+        {"box": [0, 11, 10, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row3", "box": {"box": [0, 11, 0, 16, 12, 9]}},
+        {"id": "row4", "box": {"box": [0, 11, 10, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, 3],
+      "pinned": true,
+      "collision": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 16]},
+        {"box": [0, 11, 0, 7, 12, 9]},
+        {"box": [0, 11, 10, 7, 12, 16]}
+      ],
+      "selection": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 16]},
+        {"box": [0, 11, 0, 7, 12, 9]},
+        {"box": [0, 11, 10, 7, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [12, 0, 0, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 12, 10, 16]}},
+        {"id": "basin", "box": {"box": [7, 11, 0, 10, 12, 16]}},
+        {"id": "row3", "box": {"box": [0, 11, 0, 7, 12, 9]}},
+        {"id": "row4", "box": {"box": [0, 11, 10, 7, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-3, 0, 4],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 11]},
+        {"box": [1, 11, 12, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 1, 12, 16]},
+        {"box": [1, 0, 0, 16, 10, 16]},
+        {"box": [1, 11, 0, 16, 12, 11]},
+        {"box": [1, 11, 12, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 1, 12, 16]}},
+        {"id": "foundation", "box": {"box": [1, 0, 0, 16, 10, 16]}},
+        {"id": "row4", "box": {"box": [1, 11, 0, 16, 12, 11]}},
+        {"id": "row5", "box": {"box": [1, 11, 12, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-2, 0, 4],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 11]},
+        {"box": [0, 11, 12, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 11]},
+        {"box": [0, 11, 12, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row4", "box": {"box": [0, 11, 0, 16, 12, 11]}},
+        {"id": "row5", "box": {"box": [0, 11, 12, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, 4],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 11]},
+        {"box": [0, 11, 12, 16, 12, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 16, 10, 16]},
+        {"box": [0, 11, 0, 16, 12, 11]},
+        {"box": [0, 11, 12, 16, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 16]}},
+        {"id": "row4", "box": {"box": [0, 11, 0, 16, 12, 11]}},
+        {"id": "row5", "box": {"box": [0, 11, 12, 16, 12, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, 4],
+      "pinned": true,
+      "collision": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 14]},
+        {"box": [0, 11, 0, 7, 12, 11]},
+        {"box": [0, 11, 12, 7, 12, 16]}
+      ],
+      "selection": [
+        {"box": [12, 0, 0, 16, 12, 16]},
+        {"box": [0, 0, 0, 12, 10, 16]},
+        {"box": [7, 11, 0, 10, 12, 14]},
+        {"box": [0, 11, 0, 7, 12, 11]},
+        {"box": [0, 11, 12, 7, 12, 16]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [12, 0, 0, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 12, 10, 16]}},
+        {"id": "basin", "box": {"box": [7, 11, 0, 10, 12, 14]}},
+        {"id": "row4", "box": {"box": [0, 11, 0, 7, 12, 11]}},
+        {"id": "row5", "box": {"box": [0, 11, 12, 7, 12, 16]}}
+      ]
+    },
+    {
+      "at": [-3, 0, 5],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [0, 0, 0, 1, 12, 13]},
+        {"box": [1, 0, 0, 16, 10, 13]},
+        {"box": [1, 11, 0, 16, 12, 13]}
+      ],
+      "selection": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [0, 0, 0, 1, 12, 13]},
+        {"box": [1, 0, 0, 16, 10, 13]},
+        {"box": [1, 11, 0, 16, 12, 13]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 13, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 1, 12, 13]}},
+        {"id": "foundation", "box": {"box": [1, 0, 0, 16, 10, 13]}},
+        {"id": "row5", "box": {"box": [1, 11, 0, 16, 12, 13]}}
+      ]
+    },
+    {
+      "at": [-2, 0, 5],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [0, 0, 0, 16, 10, 13]},
+        {"box": [0, 11, 0, 16, 12, 13]}
+      ],
+      "selection": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [0, 0, 0, 16, 10, 13]},
+        {"box": [0, 11, 0, 16, 12, 13]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 13, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 13]}},
+        {"id": "row5", "box": {"box": [0, 11, 0, 16, 12, 13]}}
+      ]
+    },
+    {
+      "at": [-1, 0, 5],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [0, 0, 0, 16, 10, 13]},
+        {"box": [0, 11, 0, 16, 12, 13]}
+      ],
+      "selection": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [0, 0, 0, 16, 10, 13]},
+        {"box": [0, 11, 0, 16, 12, 13]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 13, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 16, 10, 13]}},
+        {"id": "row5", "box": {"box": [0, 11, 0, 16, 12, 13]}}
+      ]
+    },
+    {
+      "at": [0, 0, 5],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [12, 0, 0, 16, 12, 13]},
+        {"box": [0, 0, 0, 12, 10, 13]},
+        {"box": [0, 11, 0, 7, 12, 13]}
+      ],
+      "selection": [
+        {"box": [0, 0, 13, 16, 12, 16]},
+        {"box": [12, 0, 0, 16, 12, 13]},
+        {"box": [0, 0, 0, 12, 10, 13]},
+        {"box": [0, 11, 0, 7, 12, 13]}
+      ],
+      "controls": [
+        {"id": "foundation", "box": {"box": [0, 0, 13, 16, 12, 16]}},
+        {"id": "foundation", "box": {"box": [12, 0, 0, 16, 12, 13]}},
+        {"id": "foundation", "box": {"box": [0, 0, 0, 12, 10, 13]}},
+        {"id": "row5", "box": {"box": [0, 11, 0, 7, 12, 13]}}
+      ]
+    }
+  ]
+}

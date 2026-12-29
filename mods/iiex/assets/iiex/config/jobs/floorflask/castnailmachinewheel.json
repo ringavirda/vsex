@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castnailmachinewheel",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 355 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-nailmachine-wheel", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castnailmachinewheel", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castnailmachinewheel" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.95
+  }
+}

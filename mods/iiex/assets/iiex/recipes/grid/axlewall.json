@@ -1,0 +1,355 @@
+[
+  {
+    "name": "Timber Through-Wall Box (Coloured Brick)",
+    "ingredientPattern": "HC_,WPA,M__",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-{brick}-ud",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 4
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud",
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Timber Through-Wall Box (Fire Brick)",
+    "ingredientPattern": "HC_,WPA,M__",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-fire-ud",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 4
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud",
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Timber Through-Wall Box (Refractory Brick)",
+    "ingredientPattern": "HC_,WPA,M__",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-fire-ud",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 4
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud",
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Timber Through-Wall Box (Slag Brick)",
+    "ingredientPattern": "HC_,WPA,M__",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-slag-ud",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "item",
+        "code": "iiex:slagbrick",
+        "quantity": 4
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 4
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud",
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Timber Through-Wall Box (Stone)",
+    "ingredientPattern": "HC_,WPA,M__",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-{rock}-ud",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stone-*",
+        "name": "rock",
+        "allowedVariants": [
+          "andesite",
+          "chalk",
+          "chert",
+          "conglomerate",
+          "limestone",
+          "claystone",
+          "granite",
+          "sandstone",
+          "shale",
+          "basalt",
+          "peridotite",
+          "phyllite",
+          "slate",
+          "obsidian",
+          "kimberlite",
+          "bauxite",
+          "suevite",
+          "whitemarble",
+          "redmarble",
+          "greenmarble"
+        ],
+        "quantity": 4
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 4
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud",
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:clay-*",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Timber Through-Wall Box (Planks)",
+    "ingredientPattern": "HC_,WPA",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-{wood}-ud",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "item",
+        "code": "game:plank-*",
+        "name": "wood",
+        "allowedVariants": [
+          "birch",
+          "oak",
+          "maple",
+          "pine",
+          "acacia",
+          "kapok",
+          "baldcypress",
+          "larch",
+          "redwood",
+          "ebony",
+          "walnut",
+          "purpleheart",
+          "aged",
+          "veryaged"
+        ],
+        "quantity": 4
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 4
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Timber Through-Wall Box (Aged Planks)",
+    "ingredientPattern": "HC_,WPA",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-{wood}-ud",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "block",
+        "code": "game:planks-*-ud",
+        "name": "wood",
+        "allowedVariants": [
+          "agedacacia",
+          "agedebony",
+          "rottenebony"
+        ],
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 4
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud",
+        "quantity": 1
+      }
+    }
+  }
+]

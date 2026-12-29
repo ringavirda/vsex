@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castlathefaceplate",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 340 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-lathe-faceplate", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castlathefaceplate", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castlathefaceplate" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 98,
+    "exposure": 1.81
+  }
+}

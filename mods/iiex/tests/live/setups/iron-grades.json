@@ -1,0 +1,1807 @@
+{
+  "setup": "iron-grades",
+  "description": "Iron grades from merchant bar to a hafted pickaxe on the mill line of mill-line (breast wheel, coupling, flywheel, the main, the rolling mill) with a crop shear on the main past the mill. The file has no pack: the machines stand free and every stack the hand takes is given. Four plain merchant bars are crafted into a four-bar pile (No. 1, as the grid lays it); a hot pile is fed through four passes of the grooved set, which welds it to No. 2 at the first, and three strokes of the shear cut the pile to four square bars, each No. 2 as the shear carries the pile's grade. The four passes cool the pile under rolling heat and the line cannot carry a cold cut of its section, so each cut sets the pile under the blades to 1100 C, the stand-in for a reheat, once the flywheel has its speed back. Four of those are crafted into a pile (No. 2), a hot pile is fed through the wide set to the plate, which the second weld makes No. 3. A No. 3 pickaxe head, given because the harness loads no game smithing recipe to smith the plate by, is crafted with a stick into a No. 3 pickaxe. A craft lays fresh stacks of its inputs, so the grade between two crafts is read by an expect on the stack the hand picks up at each stage, and the pile fed to a mill is given hot in place of the cold crafted one: the hollow fire's setups prove the heating. The variant mixed crafts three No. 3 square bars and one No. 2 into a pile (No. 2, the lowest of its inputs; the grid refuses a square bar under No. 2) and the wide set rolls it to a No. 3 plate: its weld raises the pile by one.",
+  "timeout": 600,
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:workitem-iron",
+    "game:water-still-7"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "mill",
+        "code": "iiex:forming-rollingmill-w",
+        "at": [
+          13,
+          2,
+          3
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "mill"
+        },
+        "stack": "iiex:rollset-grooved",
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollsRaised",
+        "equals": false
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ],
+        "id": "water"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "place": {
+        "id": "shear",
+        "code": "iiex:forming-shear-n",
+        "at": [
+          13,
+          2,
+          -1
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "s8",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "shear"
+        },
+        "stack": "iiex:shearblade-steel",
+        "slot": 0
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "max": -2.0
+        },
+        "max": 200
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shear"
+        },
+        "member": "ShaftFitted",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shear"
+        },
+        "network": "mpshaft",
+        "member": "Speed",
+        "max": -2.0
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:stock-pile4",
+        "recipe": "iiex:four-bar pile, merchant bar",
+        "with": {
+          "B": [
+            {
+              "code": "iiex:merchantbar"
+            },
+            {
+              "code": "iiex:merchantbar"
+            },
+            {
+              "code": "iiex:merchantbar"
+            },
+            {
+              "code": "iiex:merchantbar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "iiex:stock-pile4",
+        "grade": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "DriveReversed",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true,
+        "with": {
+          "stack": "iiex:stock-pile4",
+          "temperature": 1100
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-pile4",
+        "grade": 2,
+        "attribute": {
+          "key": "stockThickness",
+          "equals": 1.0
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "max": -3.0
+        },
+        "max": 60
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "shear"
+        },
+        "member": {
+          "_tempC": 1100
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "shear"
+          },
+          "member": "IsStroking",
+          "equals": false
+        },
+        "max": 60
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:squarebar",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-pile4",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "max": -3.0
+        },
+        "max": 60
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "shear"
+        },
+        "member": {
+          "_tempC": 1100
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "shear"
+          },
+          "member": "IsStroking",
+          "equals": false
+        },
+        "max": 60
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:squarebar",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:stock-pile4",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "max": -3.0
+        },
+        "max": 60
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "shear"
+        },
+        "member": {
+          "_tempC": 1100
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "shear"
+          },
+          "member": "IsStroking",
+          "equals": false
+        },
+        "max": 60
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:squarebar",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "shear",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "code": "iiex:squarebar",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": "iiex:squarebar",
+        "grade": 2
+      }
+    },
+    {
+      "expect": {
+        "slot": 4,
+        "code": "iiex:squarebar",
+        "grade": 2
+      }
+    },
+    {
+      "expect": {
+        "slot": 5,
+        "code": "iiex:squarebar",
+        "grade": 2
+      }
+    },
+    {
+      "expect": {
+        "slot": 6,
+        "code": "iiex:squarebar",
+        "grade": 2
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:stock-pile4",
+        "recipe": "iiex:four-bar pile, square bar",
+        "with": {
+          "B": [
+            {
+              "code": "iiex:squarebar",
+              "grade": 2
+            },
+            {
+              "code": "iiex:squarebar",
+              "grade": 2
+            },
+            {
+              "code": "iiex:squarebar",
+              "grade": 2
+            },
+            {
+              "code": "iiex:squarebar",
+              "grade": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": "iiex:stock-pile4",
+        "grade": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill"
+        },
+        "control": "rolls",
+        "with": {
+          "stack": "iiex:rollset-flatwide"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 1.5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true,
+        "with": {
+          "stack": "iiex:stock-pile4",
+          "temperature": 1100,
+          "grade": 2
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "max": -2.5
+        },
+        "max": 200
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 90
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "game:metalplate-iron",
+        "grade": 3
+      }
+    },
+    {
+      "craft": {
+        "output": "game:pickaxe-iron",
+        "with": {
+          "T": {
+            "code": "game:pickaxehead-iron",
+            "grade": 3
+          },
+          "S": "game:stick"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 7,
+        "code": "game:pickaxe-iron",
+        "grade": 3
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {
+    "machines": {
+      "mill": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsRolling",
+                  "equals": true
+                },
+                "word": "rolling"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "mixed": {
+      "after": {
+        "water": [
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "max": -3.0
+              },
+              "max": 200
+            }
+          },
+          {
+            "craft": {
+              "output": "iiex:stock-pile4",
+              "recipe": "iiex:four-bar pile, square bar",
+              "with": {
+                "B": [
+                  {
+                    "code": "iiex:squarebar",
+                    "grade": 3
+                  },
+                  {
+                    "code": "iiex:squarebar",
+                    "grade": 3
+                  },
+                  {
+                    "code": "iiex:squarebar",
+                    "grade": 3
+                  },
+                  {
+                    "code": "iiex:squarebar",
+                    "grade": 2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "expect": {
+              "slot": 1,
+              "code": "iiex:stock-pile4",
+              "grade": 2
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill"
+              },
+              "control": "rolls",
+              "with": {
+                "stack": "iiex:rollset-flatwide"
+              },
+              "returns": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  -2,
+                  1,
+                  0
+                ]
+              },
+              "control": "screwwest",
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "RollGap",
+              "equals": 1.5
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-pile4",
+                "temperature": 1100,
+                "grade": 2
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "wait": {
+              "seconds": 1
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "wait": {
+              "seconds": 1
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  -2,
+                  1,
+                  0
+                ]
+              },
+              "control": "screwwest",
+              "returns": true,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "wait": {
+              "seconds": 1
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "max": -2.5
+              },
+              "max": 200
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "wait": {
+              "seconds": 1
+            }
+          },
+          {
+            "expect": {
+              "slot": 0,
+              "code": "game:metalplate-iron",
+              "grade": 3
+            }
+          },
+          {
+            "select": {
+              "slot": 0,
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "interact": {
+              "at": [
+                16,
+                2,
+                11
+              ],
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "select": {
+              "slot": 1
+            }
+          },
+          {
+            "interact": {
+              "at": [
+                16,
+                2,
+                11
+              ]
+            }
+          },
+          {
+            "select": {
+              "slot": 0
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  -2,
+                  1,
+                  0
+                ]
+              },
+              "control": "screwwest",
+              "returns": true,
+              "keys": [
+                "ctrl"
+              ]
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill"
+              },
+              "control": "rolls",
+              "with": {
+                "stack": "iiex:rollset-grooved"
+              },
+              "returns": true
+            }
+          },
+          {
+            "interact": {
+              "at": [
+                16,
+                2,
+                11
+              ]
+            }
+          }
+        ]
+      },
+      "record": "iron-grades-mixed"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "iiex:shear/stock-smallsquare-25-headingrod",
+  "machine": "iiex:shear",
+  "inputs": [{ "type": "item", "code": "iiex:stock-smallsquare" }],
+  "outputs": [
+    { "type": "item", "code": "iiex:headingrod", "quantity": 4 }
+  ],
+  "needs": { "torque": 0.2 },
+  "work": { "stage": 0.25, "family": "grooved" }
+}

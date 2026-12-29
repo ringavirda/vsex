@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:shaper/plane-blower-guide",
+  "machine": "iiex:shaper",
+  "inputs": [{ "type": "item", "code": "bbm:cast-blower-guide" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-guide" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 1 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "guide", "clip": "feed-arbor-l11", "stroke": "cyclearbor" },
+  "work": { "step": "plane", "material": "castiron", "wear": 1 }
+}

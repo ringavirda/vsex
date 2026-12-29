@@ -1,0 +1,159 @@
+[
+  {
+    "comment": "EM absent: an iron ore chunk crushes to the crushed iron its nuggets would give at 1:1 (vanilla's avg is the nugget count times .33): limonite and magnetite 3, 4, 5, 7 by grade, hematite 4, 5, 6, 8. Only quantity.avg is replaced; crushedStack stays vanilla's. Gated off when EM is present, whose ore-graded patch gives its own stack sizes.",
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-poor-limonite-*/quantity/avg",
+    "value": 3,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-medium-limonite-*/quantity/avg",
+    "value": 4,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-rich-limonite-*/quantity/avg",
+    "value": 5,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-bountiful-limonite-*/quantity/avg",
+    "value": 7,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-poor-magnetite-*/quantity/avg",
+    "value": 3,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-medium-magnetite-*/quantity/avg",
+    "value": 4,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-rich-magnetite-*/quantity/avg",
+    "value": 5,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-bountiful-magnetite-*/quantity/avg",
+    "value": 7,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-poor-hematite-*/quantity/avg",
+    "value": 4,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-medium-hematite-*/quantity/avg",
+    "value": 5,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-rich-hematite-*/quantity/avg",
+    "value": 6,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/ore-graded.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/ore-bountiful-hematite-*/quantity/avg",
+    "value": 8,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  }
+]

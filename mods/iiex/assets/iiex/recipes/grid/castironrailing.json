@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Cast-Iron Railing (Straight)",
+    "ingredientPattern": "HSR",
+    "width": 3,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "iiex:castiron-railing-straight",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:caststanchion",
+        "quantity": 1
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Cast-Iron Railing (Raking)",
+    "ingredientPattern": "HS,R_",
+    "width": 2,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "iiex:castrailing-raking",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:caststanchion",
+        "quantity": 1
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 2
+      }
+    }
+  }
+]

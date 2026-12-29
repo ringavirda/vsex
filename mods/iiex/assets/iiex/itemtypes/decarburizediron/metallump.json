@@ -1,0 +1,101 @@
+{
+  "code": "metallump-decarburizediron",
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1482
+  },
+  "attributes": {
+    "materialUnits": 75
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "iiex:item/metallump"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    }
+  },
+  "maxstacksize": 16,
+  "storageFlags": 257,
+  "guiTransform": {
+    "translation": {
+      "x": 2.4982,
+      "y": 0.9144,
+      "z": 0.0
+    },
+    "rotation": {
+      "x": 149,
+      "y": 66,
+      "z": -180
+    },
+    "origin": {
+      "x": 0.5018,
+      "y": 0.0856,
+      "z": 0.5373
+    },
+    "scale": 3.5539,
+    "rotate": true
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.7831,
+      "y": -0.0087,
+      "z": -0.6868
+    },
+    "rotation": {
+      "x": -159.5801,
+      "y": 150.0363,
+      "z": 6.6687
+    },
+    "origin": {
+      "x": 0.5873,
+      "y": 0.0066,
+      "z": 0.5151
+    },
+    "scale": 0.75
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0.0,
+      "y": 0.0822,
+      "z": 0.0
+    },
+    "rotation": {
+      "x": 0,
+      "y": -12,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5018,
+      "y": 0.0856,
+      "z": 0.5373
+    },
+    "scale": 4.8
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1711875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

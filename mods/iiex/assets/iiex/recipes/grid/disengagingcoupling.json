@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Disengaging Coupling",
+    "ingredientPattern": "CB,TR",
+    "width": 2,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-mpenergy-disengagingcoupling",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:mpenergy-disengagingcoupling-n-drawn",
+      "quantity": 1
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "iiex:castcouplingbox",
+        "quantity": 2
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bearing-plain",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 2
+      }
+    }
+  }
+]

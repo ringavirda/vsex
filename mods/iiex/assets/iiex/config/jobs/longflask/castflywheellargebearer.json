@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castflywheellargebearer",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 4040 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-flywheellarge-bearer", "quantity": 2 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castflywheellargebearer",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castflywheellargebearer"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 400,
+    "exposure": 2.1139
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/pinion",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblanksmall-drilled"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:pinion"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 5
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "gearlarge",
+    "outputTurn": [270, 0, 0],
+    "clip": "feed-arbor-pinion",
+    "stroke": "cyclearbor"
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "strokes": 12,
+    "teeth": 12,
+    "wear": 1
+  }
+}

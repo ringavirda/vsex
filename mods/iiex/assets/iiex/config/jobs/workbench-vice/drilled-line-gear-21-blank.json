@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/drilled-line-gear-21-blank",
+  "name": "Drilled Line Gear 21 Blank (on the Top)",
+  "aliases": ["iiex:drilled line gear 21 blank (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:castlinegearblank-21" }],
+  "outputs": [{ "type": "item", "code": "iiex:linegearblank-21-drilled" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      { "tool": "iiex:handdrill-*", "hits": 5, "cuts": true, "help": "iiex:craftstep-eye-1" },
+      { "tool": "iiex:file-*", "hits": 10, "cuts": true, "help": "iiex:craftstep-eye-2" }
+    ]
+  }
+}

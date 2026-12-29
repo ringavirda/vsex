@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "sashweights:pitbox",
+  "name": "sashweights:castingstation-pitbox",
+  "action": "sashweights:jobmachine-pitbox-action",
+  "blocks": ["sashweights:pitbox"],
+  "department": "foundry",
+  "work": "casting",
+  "data": {
+    "moulds": ["open"],
+    "sand": {
+      "base": "sashweights:block/pitbox/sand-base",
+      "half": "sashweights:block/pitbox/sand-half",
+      "item": "game:sand-*"
+    },
+    "surface": "exlib:casting/filling"
+  }
+}

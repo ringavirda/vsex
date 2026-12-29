@@ -1,0 +1,673 @@
+{
+  "setup": "bench-sequences",
+  "description": "The workbench worked by its sequences. The canal set's straight and bend are each crafted from their own 5 by 5 pattern under the molten canal diagram. A flywheel bill for three crafts is laid under its diagram: a knife, which its step does not name, makes nothing and spends nothing; three holds of the hammer let go before the first swing ends make nothing and keep no seconds; a full hold makes one flywheel frame and spends one bill; a long hold repeats the one-step craft until the bill runs out. The belly helve's cast blank is too long for the jaws, so it is laid on the bench top by a right-click: refused with a rod in the hand grid, refused with a block standing in the cell past the bench's end, laid when both are cleared. The file, the calipers, the chisel with the hammer in the off hand and the file again work its four steps on the top, and an empty hand takes the finished helve. The cast blank, the file and the calipers are granted, standing for the casting plant and the fitter's kit.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:molten-canal-straight-fire-ns",
+        "recipe": "iiex:molten canal (straight, fire brick)"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:molten-canal-bend-fire-nw",
+        "recipe": "iiex:molten canal (bend, fire brick)"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "iiex:cast-flywheel-standardsole",
+          "count": 6
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "iiex:bolt",
+          "count": 9
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 26,
+          "stack": "iiex:diagram-mpenergy-flywheel",
+          "count": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 15
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.5,
+        "with": {
+          "stack": "game:knife-generic-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 15
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 0.9,
+        "with": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 0.9,
+        "with": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 0.9,
+        "with": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 15
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.5,
+        "with": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 10
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "count": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 5,
+        "with": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "count": 3
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 3,
+          "stack": "game:rod-iron",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:cast-bellyhelve-helve"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "TopLaid",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "take": {
+          "slot": 3
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:cast-bellyhelve-helve"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "TopLaid",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "take": {
+          "slot": 26
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "fill": {
+        "id": "endblock",
+        "code": "game:rock-granite",
+        "from": [
+          -1,
+          1,
+          0
+        ],
+        "to": [
+          -1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:cast-bellyhelve-helve"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "TopLaid",
+        "equals": false
+      }
+    },
+    {
+      "break": {
+        "at": [
+          -1,
+          1,
+          0
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:cast-bellyhelve-helve"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "TopLaid",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "block": "exlib:structurefiller"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 5.2,
+        "with": {
+          "stack": "iiex:file-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 1.2,
+        "with": {
+          "stack": "iiex:calipers-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 4.7,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 3.2,
+        "with": {
+          "stack": "iiex:file-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "PieceInVice",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "TopLaid",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "PieceInVice",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "TopLaid",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:bellyhelve-helve",
+        "count": 1
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:clay-fire": 16,
+      "game:burnedbrick-fire": 12,
+      "game:mortar": 2,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:rod-iron": 1,
+      "game:metalnailsandstrips-iron": 5,
+      "game:plank-*": 5
+    },
+    "grants": [
+      {
+        "code": "iiex:crafting-workbench-n",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 10,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:diagram-molten-canal",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:diagram-mpenergy-flywheel",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:cast-flywheel-standardsole",
+        "count": 6,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-bellyhelve-helve",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      }
+    ]
+  }
+}

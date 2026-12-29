@@ -1,0 +1,242 @@
+{
+  "shape": "pitflask-filling-castbreastwheelbeam-proposed.json",
+  "pour": {
+    "station": "pit",
+    "mould": "open",
+    "cast": "castbreastwheelbeam",
+    "pattern": "pattern-castbreastwheelbeam",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          9.5,
+          0,
+          0,
+          -1,
+          21.5,
+          0,
+          1,
+          0,
+          -9.4375,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          1,
+          0,
+          0,
+          9.5,
+          0,
+          0,
+          -1,
+          21.5,
+          0,
+          1,
+          0,
+          -0.75,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          1,
+          0,
+          0,
+          9.5,
+          0,
+          0,
+          -1,
+          21.5,
+          0,
+          1,
+          0,
+          7.875,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            7,
+            12,
+            12,
+            9,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Tap2",
+        "kind": "tap",
+        "boxes": [
+          [
+            2,
+            12,
+            7,
+            4,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            7,
+            13,
+            -9.1875,
+            9,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            9,
+            13.5,
+            -9.1875,
+            10.0625,
+            14,
+            -8.1875
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            9,
+            13.5,
+            -0.5,
+            10.0625,
+            14,
+            0.5
+          ]
+        ],
+        "into": 2
+      },
+      {
+        "name": "Gate3",
+        "kind": "gate",
+        "boxes": [
+          [
+            9,
+            13.5,
+            8.125,
+            10.0625,
+            14,
+            9.125
+          ]
+        ],
+        "into": 3
+      },
+      {
+        "name": "Lead2",
+        "kind": "runner",
+        "boxes": [
+          [
+            4,
+            13,
+            7,
+            7,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Head1",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 1
+      },
+      {
+        "name": "Head2",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 2
+      },
+      {
+        "name": "Head3",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 3
+      }
+    ],
+    "fill": "chain",
+    "order": "columns",
+    "units": {
+      "perPiece": 58,
+      "share": 268
+    },
+    "cavity": [
+      [
+        10,
+        13,
+        -9.4375,
+        25.5,
+        14,
+        -7.9375
+      ],
+      [
+        10,
+        13,
+        -0.75,
+        25.5,
+        14,
+        0.75
+      ],
+      [
+        10,
+        13,
+        7.875,
+        25.5,
+        14,
+        9.375
+      ]
+    ],
+    "exposure": 3.4624,
+    "job": {
+      "count": 3,
+      "for": "mpenergy#13"
+    },
+    "fit": 8,
+    "class": "bar",
+    "side": "left"
+  }
+}

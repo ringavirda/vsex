@@ -1,0 +1,109 @@
+{
+  "code": "crackedore",
+  "blockmaterial": "Ore",
+  "requiredMiningTier": 3,
+  "resistance": 6.0,
+  "replaceable": 100,
+  "storageFlags": 5,
+  "maxstacksize": 64,
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "drawtype": "cube",
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "ironstone",
+        "massivehematite"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "BreakIfFloating"
+    },
+    {
+      "name": "UnstableRock"
+    }
+  ],
+  "sounds": {
+    "walk": "game:walk/stone",
+    "byTool": {
+      "Pickaxe": {
+        "hit": "game:block/rock-hit-pickaxe",
+        "break": "game:block/rock-break-pickaxe"
+      }
+    },
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "terrain": [
+      "*"
+    ]
+  },
+  "dropsByType": {
+    "*-ironstone": [
+      {
+        "type": "item",
+        "code": "iiex:ore-ironstone",
+        "quantity": {
+          "avg": 1.25,
+          "var": 0
+        }
+      }
+    ],
+    "*-massivehematite": [
+      {
+        "type": "item",
+        "code": "iiex:hematite-massive-lump",
+        "quantity": {
+          "avg": 1.25,
+          "var": 0
+        }
+      }
+    ]
+  },
+  "attributes": {
+    "propickable": true
+  },
+  "textures": {
+    "all": {
+      "base": "iiex:block/stone/seam/{type}1",
+      "overlays": [
+        "game:block/overlay/rock/cracked1"
+      ],
+      "alternates": [
+        {
+          "base": "iiex:block/stone/seam/{type}2",
+          "overlays": [
+            "game:block/overlay/rock/cracked2"
+          ]
+        },
+        {
+          "base": "iiex:block/stone/seam/{type}3",
+          "overlays": [
+            "game:block/overlay/rock/cracked3"
+          ]
+        },
+        {
+          "base": "iiex:block/stone/seam/{type}4",
+          "overlays": [
+            "game:block/overlay/rock/cracked4"
+          ]
+        }
+      ]
+    },
+    "mainmaterial": {
+      "base": "iiex:block/stone/seam/{type}1",
+      "overlays": [
+        "game:block/overlay/rock/cracked1"
+      ]
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

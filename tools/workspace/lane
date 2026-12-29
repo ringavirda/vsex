@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+# Opens and lands worktree lanes of this repository. The work folder that holds them is LANE_ROOT, default the folder
+# <main checkout>-work beside the main checkout.
+set -u
+
+HERE="$(dirname "$(readlink -f "$0")")"
+MAIN="$(dirname "$(git -C "$HERE" rev-parse --path-format=absolute --git-common-dir)")"
+NAME="$(basename "$MAIN")"
+ROOT="${LANE_ROOT:-$MAIN-work}"
+WT_DIR="$ROOT/sessions/.worktrees"
+
+usage() {
+  cat <<'USAGE'
+usage:
+  lane new [<repo>] <branch> [base]     worktree <work folder>/sessions/.worktrees/<repo>-<branch> off base (dev) with .game,
+                                        .dotnet and .compat linked; <repo> is the main checkout's folder name and may be left
+                                        out; exit 3 for a new branch whose name work/master/test-tree.txt already lists
+  lane land <worktree-path>             run in the main checkout, on the base branch, clean: fast-forward or cherry-pick
+                                        the lane, remove the worktree, delete the branch
+  lane land-code [--frozen] [--branch <name>] [--coverage] [--no-ff] [--no-push] | --resume
+                                        check the commit <name> (int) is at and fast-forward dev to it when every step is
+                                        green (lane-land); --resume goes on with a red landing's commit; the coverage floors are
+                                        checked only with --coverage
+  lane close <worktree> [--light [--filter <expr>]]
+                                        run the lane's closing checks and write its closing record (lane-gate)
+  lane merge-int <branch>... [--accepted] [--dry-run]
+                                        land closed lanes on int (lane-gate)
+  lane park <feature> <section> <setup>...
+                                        park setups in work/master/parked.txt: test runs skip their rows
+  lane unpark <feature> [<setup>...]    unpark the named setups, or the whole feature with none named
+  lane gate <section> [--dry-run]       run the setups parked in a section on the int tip, unpark them and land int (lane-gate)
+  lane hold-status | hold-clear         print the test hold of a landing; remove a stale one (lane-land)
+  lane test-tree [--try [BRANCH...]]    build the test tree, int plus the branches of work/master/test-tree.txt; --try only
+                                        composes it, with BRANCH... appended (lane-tree)
+  lane list                             worktrees beside the main checkout
+  lane gc [--apply] [--keep NAME]...    list worktrees whose branch is merged into dev or cherry-picked into it; --apply
+                                        removes them and their branches. A branch made in the last 24 hours with nothing on
+                                        its reflog since is kept as fresh
+USAGE
+}
+
+die() { echo "lane: $*" >&2; exit 1; }
+
+cmd_new() {
+  [ $# -gt 1 ] && [ "$1" = "$NAME" ] && shift
+  [ $# -ge 1 ] && [ $# -le 2 ] || { usage >&2; exit 2; }
+  local branch="$1" base="${2:-dev}" list="$ROOT/work/master/test-tree.txt" name source
+  local path="$WT_DIR/$NAME-${branch//\//-}"
+  git -C "$MAIN" rev-parse --verify -q "refs/heads/$base" >/dev/null || die "base branch $base does not exist"
+  [ ! -e "$path" ] || die "$path exists"
+  ! git -C "$MAIN" rev-parse --verify -q "refs/heads/$branch" >/dev/null || die "branch $branch exists"
+  if [ -f "$list" ] && sed 's/#.*//; s/^[[:space:]]*//; s/[[:space:]]*$//' "$list" | grep -qxF -- "$branch"; then
+    echo "lane: $branch is already listed in work/master/test-tree.txt and would merge into the test tree; use another name" >&2
+    exit 3
+  fi
+  mkdir -p "$WT_DIR"
+  git -C "$MAIN" worktree add -q -b "$branch" "$path" "$base" || exit 1
+  for source in "$MAIN"/*.local.md; do
+    [ ! -L "$source" ] || ln -s "$(readlink "$source")" "$path/${source##*/}"
+  done
+  for name in .game .dotnet .compat; do
+    source="$ROOT/$name"
+    [ -e "$source" ] || source="$(readlink -f "$MAIN/$name")"
+    [ ! -e "$source" ] || [ -e "$path/$name" ] || ln -s "$source" "$path/$name"
+  done
+  echo "$path"
+}
+
+cmd_land() {
+  [ $# -eq 1 ] || { usage >&2; exit 2; }
+  local wt="$1" base branch
+  [ -e "$wt/.git" ] || die "$wt is not a worktree"
+  wt="$(cd "$wt" && pwd -P)"
+  branch="$(git -C "$wt" symbolic-ref --short -q HEAD)" || die "worktree has no branch"
+  base="$(git symbolic-ref --short -q HEAD)" || die "run in the repo's main checkout, on its base branch"
+  [ "$(git rev-parse --path-format=absolute --git-common-dir)" = "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)" ] \
+    || die "$wt belongs to another repository"
+  [ "$(git rev-parse --show-toplevel)" != "$wt" ] || die "run in the main checkout, not the worktree"
+  [ "$branch" != "$base" ] || die "worktree is on $base"
+  [ -z "$(git status --porcelain)" ] || die "the $base checkout is not clean"
+  [ -z "$(git -C "$wt" status --porcelain)" ] || die "the worktree is not clean"
+
+  local cherried=0
+  if git merge-base --is-ancestor "$branch" "$base"; then
+    :
+  elif git merge-base --is-ancestor "$base" "$branch"; then
+    git merge --ff-only "$branch" || exit 1
+  else
+    if ! git cherry-pick "$base..$branch"; then
+      echo "lane: cherry-pick stopped on conflicts in:" >&2
+      git diff --name-only --diff-filter=U >&2
+      echo "lane: resolve them here, then 'git cherry-pick --continue' and run lane land again" >&2
+      exit 1
+    fi
+    cherried=1
+  fi
+
+  git worktree remove "$wt" || exit 1
+  if [ "$cherried" = 0 ]; then
+    git branch -d "$branch"
+  elif git cherry "$base" "$branch" | grep -q '^+'; then
+    echo "lane: kept branch $branch, git cherry shows commits not in $base:" >&2
+    git cherry "$base" "$branch" | grep '^+' >&2
+  else
+    git branch -D "$branch"
+  fi
+}
+
+cmd_list() {
+  git -C "$MAIN" worktree list --porcelain | awk '/^worktree /{n++; if (n > 1) print substr($0, 10)}'
+}
+
+cmd_gc() {
+  local apply=0 keep=() line path="" branch="" detached=0 prunable=0
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --apply) apply=1 ;;
+      --keep) [ $# -ge 2 ] || { usage >&2; exit 2; }; keep+=("$2"); shift ;;
+      *) usage >&2; exit 2 ;;
+    esac
+    shift
+  done
+
+  # True when the branch's reflog holds only its creation, made less than 24 hours ago; false with no reflog (an
+  # empty time counts as 0).
+  fresh() {
+    local log made
+    log="$(git -C "$1" reflog show --date=unix --format=%gd "refs/heads/$2" 2>/dev/null)" || return 1
+    [ "$(wc -l <<<"$log")" = 1 ] || return 1
+    made="$(tail -n 1 <<<"$log" | sed -E 's/^.*@\{([0-9]+)\}$/\1/')"
+    [ $(( $(date +%s) - made )) -lt 86400 ]
+  }
+
+  gc_one() {
+    local repo="$1" base="$2" path="$3" branch="$4" detached="$5" prunable="$6" k how n
+    if [ "$prunable" = 1 ]; then echo "keep $path ${branch:--} prunable"; return; fi
+    if [ "$detached" = 1 ] || [ -z "$branch" ]; then echo "keep $path - detached"; return; fi
+    if [ -n "$(git -C "$path" status --porcelain)" ]; then echo "keep $path $branch dirty"; return; fi
+    if [ "$branch" = dev ] || [ "$branch" = main ]; then echo "keep $path $branch base"; return; fi
+    if git -C "$repo" merge-base --is-ancestor "$branch" "$base"; then
+      how=merged
+    elif ! git -C "$repo" cherry "$base" "$branch" | grep -q '^+'; then
+      how=cherry-picked
+    else
+      n="$(git -C "$repo" rev-list --count "$base..$branch")"
+      echo "keep $path $branch ahead $n"
+      return
+    fi
+    for k in "${keep[@]+"${keep[@]}"}"; do
+      if [ "$k" = "$(basename "$path")" ]; then echo "keep $path $branch kept"; return; fi
+    done
+    if [ "$how" = merged ] && fresh "$repo" "$branch"; then echo "keep $path $branch fresh"; return; fi
+    echo "remove $path $branch $how"
+    [ "$apply" = 1 ] || return 0
+    git -C "$repo" worktree remove "$path" || return 0
+    if [ "$how" = merged ]; then git -C "$repo" branch -d "$branch" >/dev/null; else git -C "$repo" branch -D "$branch" >/dev/null; fi
+  }
+
+  local n=0
+  while IFS= read -r line || [ -n "$line" ]; do
+    if [ -z "$line" ]; then
+      [ -z "$path" ] || [ "$n" -le 1 ] || gc_one "$MAIN" dev "$path" "$branch" "$detached" "$prunable"
+      path="" branch="" detached=0 prunable=0
+      continue
+    fi
+    case "$line" in
+      "worktree "*) path="${line#worktree }"; n=$((n + 1)) ;;
+      "branch "*) branch="${line#branch refs/heads/}" ;;
+      detached) detached=1 ;;
+      prunable*) prunable=1 ;;
+    esac
+  done < <(git -C "$MAIN" worktree list --porcelain; echo)
+}
+
+case "${1:-}" in
+  new) shift; cmd_new "$@" ;;
+  land) shift; cmd_land "$@" ;;
+  land-code) shift; exec "$HERE/lane-land" "$@" ;;
+  hold-status|hold-clear) exec "$HERE/lane-land" "$@" ;;
+  close|merge-int|park|unpark|gate) exec "$HERE/lane-gate" "$@" ;;
+  test-tree) shift; exec "$HERE/lane-tree" "$@" ;;
+  list) shift; cmd_list ;;
+  gc) shift; cmd_gc "$@" ;;
+  *) usage >&2; exit 2 ;;
+esac

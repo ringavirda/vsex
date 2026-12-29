@@ -1,0 +1,482 @@
+{
+  "setup": "canal-laying",
+  "description": "The page's walk laid with a trowel in the off hand and a piece in the main hand, in survival. The pieces are crafted at the bench from the canal diagram drafted at the design table, and the trowel is granted until IG32t. On a granite floor a start is laid and its outlet stepped once to the next side, a straight is laid in line with it, a bend and a second straight follow, and a tap hangs on the end of the run. Further on a start is laid on a granite pier, two straights follow, and the slope runner is laid whole against the last, its drop one block above a second start laid below it, with a straight and a tap after that. A 40 u iron pour put into the upper start by a call of ReceiveLiquidMetal, in place of a crucible's pour, runs down the runner and reaches the lower tap. The floor is dug from under a laid straight and the straight keeps its turn and its place; a laid straight is broken by the world and its cell stands empty. A straight laid with nothing in the off hand is refused for want of the tool and its cell stays empty. Not covered: the pickaxe's break giving the piece back, which is live only and which no world break without a breaker drops; the world's break stands in for it.",
+  "ground": 1,
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:ingot-iron",
+    "game:rock-granite"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          5
+        ],
+        "to": [
+          11,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          6,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          10,
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-molten-canal",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-start-fire-s",
+        "times": 3,
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-straight-fire-ns",
+        "times": 2,
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-bend-fire-nw",
+        "times": 1,
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-tap-fire-s",
+        "times": 2,
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-slope-fire-n",
+        "times": 1,
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "assemble": {
+        "id": "s1",
+        "code": "iiex:molten-canal-start-fire-e",
+        "at": [
+          0,
+          0,
+          1
+        ],
+        "steps": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "s1"
+        },
+        "block": "iiex:molten-canal-start-fire-e"
+      }
+    },
+    {
+      "assemble": {
+        "id": "l1",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "at": [
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "l1"
+        },
+        "block": "iiex:molten-canal-straight-fire-we"
+      }
+    },
+    {
+      "assemble": {
+        "id": "b1",
+        "code": "iiex:molten-canal-bend-fire-ws",
+        "at": [
+          2,
+          0,
+          1
+        ],
+        "arms": "sw"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "b1"
+        },
+        "block": "iiex:molten-canal-bend-fire-ws"
+      }
+    },
+    {
+      "assemble": {
+        "id": "l2",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "at": [
+          2,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "assemble": {
+        "id": "t1",
+        "code": "iiex:molten-canal-tap-fire-n",
+        "at": [
+          2,
+          0,
+          3
+        ],
+        "arms": "n"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "t1"
+        },
+        "block": "iiex:molten-canal-tap-fire-n"
+      }
+    },
+    {
+      "assemble": {
+        "code": "iiex:molten-canal-straight-fire-we",
+        "at": [
+          6,
+          0,
+          1
+        ],
+        "bare": true,
+        "fails": "exlib-handassembly-needstool"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          6,
+          0,
+          1
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "assemble": {
+        "id": "s2",
+        "code": "iiex:molten-canal-start-fire-e",
+        "at": [
+          0,
+          1,
+          5
+        ],
+        "steps": 1
+      }
+    },
+    {
+      "assemble": {
+        "id": "u1",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "at": [
+          1,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "assemble": {
+        "id": "u2",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "at": [
+          2,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "u1"
+        },
+        "block": "iiex:molten-canal-straight-fire-we"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "u2"
+        },
+        "block": "iiex:molten-canal-straight-fire-we"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "s2"
+        },
+        "block": "iiex:molten-canal-start-fire-e"
+      }
+    },
+    {
+      "assemble": {
+        "id": "s3",
+        "code": "iiex:molten-canal-start-fire-e",
+        "at": [
+          12,
+          0,
+          5
+        ],
+        "steps": 1
+      }
+    },
+    {
+      "assemble": {
+        "id": "r1",
+        "code": "iiex:molten-canal-slope-fire-w",
+        "at": [
+          3,
+          1,
+          5
+        ],
+        "face": "e"
+      }
+    },
+    {
+      "assemble": {
+        "id": "d1",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "at": [
+          13,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "assemble": {
+        "id": "t2",
+        "code": "iiex:molten-canal-tap-fire-w",
+        "at": [
+          14,
+          0,
+          5
+        ],
+        "arms": "w"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "t2"
+        },
+        "block": "iiex:molten-canal-tap-fire-w"
+      }
+    },
+    {
+      "dig": {
+        "at": [
+          1,
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "l1"
+        },
+        "block": "iiex:molten-canal-straight-fire-we"
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "l2"
+        },
+        "by": "world"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "block": "game:air"
+      }
+    }
+  ],
+  "seconds": 40,
+  "steady": [
+    30,
+    39
+  ],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "s2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    }
+  ],
+  "record": {
+    "machines": {
+      "s3": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "equals": 0
+                },
+                "word": "empty"
+              },
+              "holding"
+            ]
+          },
+          "below": {
+            "sum": [
+              {
+                "at": [
+                  12,
+                  0,
+                  5
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  13,
+                  0,
+                  5
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  14,
+                  0,
+                  5
+                ],
+                "member": "CellAmount"
+              }
+            ],
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "the pour put into the laid upper start runs down the laid runner and the lower run and tap hold it",
+      "window": "steady",
+      "always": {
+        "series": "s3.below",
+        "min": 1
+      }
+    }
+  ],
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:charcoal": 1,
+      "game:paper-parchment": 1,
+      "game:hammer-iron": 1,
+      "game:burnedbrick-fire": 44,
+      "game:mortar": 13,
+      "game:clay-fire": 78
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

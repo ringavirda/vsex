@@ -1,0 +1,1084 @@
+{
+  "sets": {
+    "*": {
+      "cells": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0,
+          "behaviors": [
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "east",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            },
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "west",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.3125,
+            "z1": 0.3125,
+            "x2": 1.0625,
+            "y2": 0.6875,
+            "z2": 0.6875
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.3125,
+              "z1": 0.3125,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 0.6875
+            },
+            {
+              "x1": 0.8125,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.1875,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [],
+          "selectionBoxes": [
+            {
+              "x1": 0.8125,
+              "y1": 0.625,
+              "z1": 0.125,
+              "x2": 1.0,
+              "y2": 0.8125,
+              "z2": 0.875
+            }
+          ],
+          "controls": [
+            {
+              "id": "screwwest",
+              "box": {
+                "x1": 0.8125,
+                "y1": 0.625,
+                "z1": 0.125,
+                "x2": 1.0,
+                "y2": 0.8125,
+                "z2": 0.875
+              }
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": -1,
+          "collisionBox": {
+            "x1": 0.3125,
+            "y1": 0.0,
+            "z1": 0.6875,
+            "x2": 1.0,
+            "y2": 0.6875,
+            "z2": 1.25
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.6875,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "decknorth",
+              "box": {
+                "x1": 0.3125,
+                "y1": 0.0,
+                "z1": 0.6875,
+                "x2": 1.0,
+                "y2": 0.6875,
+                "z2": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0,
+          "behaviors": [
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "east",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            },
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "west",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBoxes": [
+            {
+              "x1": 0.0625,
+              "y1": 0.1875,
+              "z1": 0.0,
+              "x2": 0.3125,
+              "y2": 1.5,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.5,
+              "y2": 1.375,
+              "z2": 0.8125
+            },
+            {
+              "x1": -0.1875,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.3125,
+              "y2": 0.1875,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.25,
+              "y2": 0.1875,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0625,
+              "y1": 0.1875,
+              "z1": 0.0,
+              "x2": 0.3125,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.5,
+              "y2": 1.0,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.3125,
+              "y2": 0.1875,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.1875,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 0.25
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.3125,
+              "z1": 0.3125,
+              "x2": 0.0625,
+              "y2": 0.6875,
+              "z2": 0.6875
+            },
+            {
+              "x1": 0.5,
+              "y1": 0.25,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.75
+            },
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.75,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "decknorth",
+              "box": {
+                "x1": 0.3125,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 1.0,
+                "y2": 0.6875,
+                "z2": 0.25
+              }
+            },
+            {
+              "id": "rolls",
+              "box": {
+                "x1": 0.5,
+                "y1": 0.25,
+                "z1": 0.25,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 0.75
+              }
+            },
+            {
+              "id": "decksouth",
+              "box": {
+                "x1": 0.3125,
+                "y1": 0.0,
+                "z1": 0.75,
+                "x2": 1.0,
+                "y2": 0.6875,
+                "z2": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 1,
+          "collisionBox": {
+            "x1": 0.3125,
+            "y1": 0.0,
+            "z1": -0.25,
+            "x2": 1.0,
+            "y2": 0.6875,
+            "z2": 0.375
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 0.375
+            }
+          ],
+          "controls": [
+            {
+              "id": "decksouth",
+              "box": {
+                "x1": 0.3125,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 1.0,
+                "y2": 0.6875,
+                "z2": 0.375
+              }
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": -0.1875,
+              "y1": 0.625,
+              "z1": 0.125,
+              "x2": 0.5625,
+              "y2": 0.8125,
+              "z2": 0.875
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.5,
+              "z1": 0.0,
+              "x2": 0.3125,
+              "y2": 0.625,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.625,
+              "z1": 0.125,
+              "x2": 0.5625,
+              "y2": 0.8125,
+              "z2": 0.875
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.5,
+              "z1": 0.0,
+              "x2": 0.3125,
+              "y2": 0.625,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.3125,
+              "y2": 0.5,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.3125,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 0.5,
+              "y2": 0.375,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.5,
+              "y1": 0.0,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 0.25,
+              "z2": 0.75
+            }
+          ],
+          "controls": [
+            {
+              "id": "screwwest",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.625,
+                "z1": 0.125,
+                "x2": 0.5625,
+                "y2": 0.8125,
+                "z2": 0.875
+              }
+            },
+            {
+              "id": "rolls",
+              "box": {
+                "x1": 0.5,
+                "y1": 0.0,
+                "z1": 0.25,
+                "x2": 1.0,
+                "y2": 0.25,
+                "z2": 0.75
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": -1,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.6875,
+            "x2": 1.1875,
+            "y2": 0.6875,
+            "z2": 1.25
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.6875,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "decknorth",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.6875,
+                "x2": 1.0,
+                "y2": 0.6875,
+                "z2": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": -0.25,
+            "x2": 1.1875,
+            "y2": 0.6875,
+            "z2": 0.375
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 0.375
+            }
+          ],
+          "controls": [
+            {
+              "id": "decksouth",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 1.0,
+                "y2": 0.6875,
+                "z2": 0.375
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 0.25,
+              "z2": 0.75
+            },
+            {
+              "x1": 0.9375,
+              "y1": 0.625,
+              "z1": 0.125,
+              "x2": 1.0,
+              "y2": 0.8125,
+              "z2": 0.875
+            }
+          ],
+          "controls": [
+            {
+              "id": "rolls",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.25,
+                "x2": 1.0,
+                "y2": 0.25,
+                "z2": 0.75
+              }
+            },
+            {
+              "id": "screweast",
+              "box": {
+                "x1": 0.9375,
+                "y1": 0.625,
+                "z1": 0.125,
+                "x2": 1.0,
+                "y2": 0.8125,
+                "z2": 0.875
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": -1,
+          "collisionBoxes": [],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.6875,
+              "x2": 0.1875,
+              "y2": 0.6875,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "decknorth",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.6875,
+                "x2": 0.1875,
+                "y2": 0.6875,
+                "z2": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "behaviors": [
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "east",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            },
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "west",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 1.0,
+              "y2": 1.375,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.1875,
+              "y1": 0.1875,
+              "z1": 0.0,
+              "x2": 0.4375,
+              "y2": 1.5,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.75,
+              "y2": 0.1875,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.1875,
+              "y1": 0.1875,
+              "z1": 0.0,
+              "x2": 0.4375,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.75,
+              "y2": 0.1875,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.1875,
+              "y2": 0.6875,
+              "z2": 0.25
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.25,
+              "y2": 0.1875,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.75,
+              "x2": 0.1875,
+              "y2": 0.6875,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "decknorth",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 0.1875,
+                "y2": 0.6875,
+                "z2": 0.25
+              }
+            },
+            {
+              "id": "decksouth",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.75,
+                "x2": 0.1875,
+                "y2": 0.6875,
+                "z2": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 1,
+          "collisionBoxes": [],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.1875,
+              "y2": 0.6875,
+              "z2": 0.375
+            }
+          ],
+          "controls": [
+            {
+              "id": "decksouth",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 0.1875,
+                "y2": 0.6875,
+                "z2": 0.375
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": -0.0625,
+              "y1": 0.625,
+              "z1": 0.125,
+              "x2": 0.6875,
+              "y2": 0.8125,
+              "z2": 0.875
+            },
+            {
+              "x1": 0.1875,
+              "y1": 0.5,
+              "z1": 0.0,
+              "x2": 0.4375,
+              "y2": 0.625,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.625,
+              "z1": 0.125,
+              "x2": 0.6875,
+              "y2": 0.8125,
+              "z2": 0.875
+            },
+            {
+              "x1": 0.1875,
+              "y1": 0.5,
+              "z1": 0.0,
+              "x2": 0.4375,
+              "y2": 0.625,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 1.0,
+              "y2": 0.375,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.1875,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.4375,
+              "y2": 0.5,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "screweast",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.625,
+                "z1": 0.125,
+                "x2": 0.6875,
+                "y2": 0.8125,
+                "z2": 0.875
+              }
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0,
+          "behaviors": [
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "east",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            },
+            {
+              "code": "exlib.BEBehaviorNetworkMember",
+              "face": "west",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.1875,
+            "x2": 1.0,
+            "y2": 1.375,
+            "z2": 0.8125
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.8125
+            }
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.1875,
+              "x2": 1.0,
+              "y2": 0.375,
+              "z2": 0.8125
+            }
+          ]
+        }
+      ],
+      "principal": {
+        "collisionBoxes": [
+          {
+            "x1": -0.5,
+            "y1": 0.25,
+            "z1": 0.25,
+            "x2": 1.0,
+            "y2": 1.25,
+            "z2": 0.75
+          },
+          {
+            "x1": 0.25,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.25,
+            "y2": 0.1875,
+            "z2": 1.0
+          }
+        ],
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.25,
+            "z1": 0.25,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 0.75
+          },
+          {
+            "x1": 0.25,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 0.1875,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 0.6875,
+            "z2": 0.25
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 0.25,
+            "y2": 0.1875,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.75,
+            "x2": 1.0,
+            "y2": 0.6875,
+            "z2": 1.0
+          }
+        ],
+        "controls": [
+          {
+            "id": "rolls",
+            "box": {
+              "x1": 0.0,
+              "y1": 0.25,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.75
+            }
+          },
+          {
+            "id": "decknorth",
+            "box": {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 0.25
+            }
+          },
+          {
+            "id": "decksouth",
+            "box": {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.75,
+              "x2": 1.0,
+              "y2": 0.6875,
+              "z2": 1.0
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "screweast",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 8
+        },
+        {
+          "id": "screwwest",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 8
+        },
+        {
+          "id": "rolls",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 10
+        },
+        {
+          "id": "decknorth",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 9
+        },
+        {
+          "id": "decksouth",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 10
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "adds": [
+        "Supports/Bed"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Supports/StandardW",
+        "Supports/CapW"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Supports/StandardE",
+        "Supports/CapE"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "ShaftHousings/ChockDownE",
+        "ShaftHousings/ChockDownW"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "ShaftHousings/PinionStand"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "MainShafts/ShaftDown/Shaft03",
+        "MainShafts/ShaftDown/Shaft03Seat",
+        "MainShafts/ShaftDown/Shaft14",
+        "MainShafts/ShaftDown/Shaft14Seat",
+        "MainShafts/ShaftDown/Shaft25",
+        "MainShafts/ShaftDown/Shaft25Seat",
+        "MainShafts/ShaftDown/Shaft36",
+        "MainShafts/ShaftDown/Shaft36Seat",
+        "MainShafts/ShaftDown/Shaft47",
+        "MainShafts/ShaftDown/Shaft47Seat",
+        "MainShafts/ShaftDown/Hub1",
+        "MainShafts/ShaftDown/Shaft13",
+        "MainShafts/ShaftDown/CoreDownW",
+        "MainShafts/ShaftDown/Shaft9",
+        "MainShafts/ShaftDown/Shaft9Bare",
+        "MainShafts/ShaftDown/Shaft9Out",
+        "MainShafts/ShaftDown/NeckDown",
+        "MainShafts/ShaftDown/NeckDownBare",
+        "MainShafts/ShaftDown/NeckDownW",
+        "MainShafts/ShaftDown/BoxADown",
+        "MainShafts/ShaftDown/SpindleDown",
+        "MainShafts/ShaftDown/BoxBDown",
+        "MainShafts/ShaftDown/CouplingEStub/Shaft2",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer1",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer2",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer3",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer4",
+        "MainShafts/ShaftDown/CouplingEStub/CouplingELipN",
+        "MainShafts/ShaftDown/CouplingEStub/CouplingELipS",
+        "MainShafts/ShaftDown/CouplingEStub/CouplingEJoint",
+        "MainShafts/ShaftDown/CouplingWStub/Shaft2",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer1",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer2",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer3",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer4",
+        "MainShafts/ShaftDown/CouplingWStub/CouplingWLipN",
+        "MainShafts/ShaftDown/CouplingWStub/CouplingWLipS",
+        "MainShafts/ShaftDown/CouplingWStub/CouplingWJoint",
+        "MainShafts/PinionUp"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "MainShafts/LiftUp/ShaftUp",
+        "MainShafts/SpindleUp"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "MainShafts/LiftUp/ChockUpE",
+        "MainShafts/LiftUp/ChockUpW",
+        "MainShafts/LiftUp/HangerNE",
+        "MainShafts/LiftUp/HangerNW",
+        "MainShafts/LiftUp/HangerSE",
+        "MainShafts/LiftUp/HangerSW"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "MainShafts/LiftUp/ScrewE",
+        "MainShafts/LiftUp/ScrewW",
+        "MainShafts/LiftUp/PlateE",
+        "MainShafts/LiftUp/PlateW"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "InputTables/ApronN"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "InputTables/ApronS"
+      ],
+      "removes": []
+    }
+  ]
+}

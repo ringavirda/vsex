@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castboltcuttertapcarriage",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 260 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-boltcutter-tapcarriage",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castboltcuttertapcarriage",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castboltcuttertapcarriage"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 4.6132
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "comment": "The off-hand slot takes only stacks carrying the Offhand storage bit, and a workbench or charging gesture reads these from that hand. The metal bit patch covers every vanilla bit variant.",
+    "file": "game:itemtypes/resource/coke.json",
+    "op": "addmerge",
+    "path": "/storageFlags",
+    "value": 257,
+    "side": "Server"
+  },
+  {
+    "file": "game:itemtypes/resource/charcoal.json",
+    "op": "addmerge",
+    "path": "/storageFlags",
+    "value": 257,
+    "side": "Server"
+  },
+  {
+    "file": "game:blocktypes/stone/sand.json",
+    "op": "addmerge",
+    "path": "/storageFlags",
+    "value": 257,
+    "side": "Server"
+  },
+  {
+    "file": "game:blocktypes/stone/sand-layered.json",
+    "op": "addmerge",
+    "path": "/storageFlags",
+    "value": 257,
+    "side": "Server"
+  },
+  {
+    "file": "game:itemtypes/resource/metalbit.json",
+    "op": "replace",
+    "path": "/storageFlags",
+    "value": 261,
+    "side": "Server"
+  }
+]

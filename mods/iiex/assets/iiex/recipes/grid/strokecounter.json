@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Stroke Counter (from diagram)",
+    "ingredientPattern": "CPM",
+    "width": 3,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-strokecounter",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:strokecounter",
+      "quantity": 1
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "iiex:castcountercase",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-brass",
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "iiex:countermovement",
+        "quantity": 1
+      }
+    }
+  }
+]

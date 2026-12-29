@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/gearblankbevel-turned",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblankbevel-bored"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblankbevel-turned"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "faceplate",
+    "clip": "feed-l7"
+  },
+  "work": {
+    "step": "turn",
+    "material": "castiron",
+    "length": 4.05,
+    "across": 7.83,
+    "wear": 1
+  }
+}

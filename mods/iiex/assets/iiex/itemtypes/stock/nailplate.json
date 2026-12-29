@@ -1,0 +1,51 @@
+{
+  "code": "nailplate",
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/block/ingot",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/nailplate",
+        "stackingTextures": {
+          "metal": "game:block/metal/sheet-plain/iron5"
+        },
+        "stackingCapacity": 256,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 0.25,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.015625,
+          "z2": 1.0
+        }
+      }
+    }
+  ],
+  "shape": {
+    "base": "iiex:item/rolled-nailplate"
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "maxstacksize": 64,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 25.0
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "class": "iiex.ItemBenchStock"
+}

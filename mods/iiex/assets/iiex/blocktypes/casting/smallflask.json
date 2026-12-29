@@ -1,0 +1,124 @@
+{
+  "code": "casting-smallflask",
+  "class": "iiex.BlockSandCastingSmallFlask",
+  "entityClass": "iiex.BlockEntitySandCastingCell",
+  "blockmaterial": "Wood",
+  "requiredMiningTier": 0,
+  "resistance": 3.5,
+  "maxstacksize": 16,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "attributes": {
+    "sandStation": {
+      "station": "smallflask",
+      "cup": [
+        9.0,
+        13.0,
+        10.5,
+        12.0,
+        16.0,
+        12.0
+      ]
+    },
+    "moltenSpout": {
+      "lip": [
+        8.0,
+        14.0,
+        11.5
+      ],
+      "landing": 2.0,
+      "width": 2.0,
+      "depth": 1.0
+    }
+  },
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorMoltenCell",
+      "properties": {
+        "capacity": 200,
+        "drainFitting": true
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:casting/sandcastingsmallflask",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    }
+  },
+  "textures": {
+    "plank": {
+      "base": "game:block/wood/planks/pine1"
+    },
+    "backing": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "burned": {
+      "base": "game:block/clay/vessel/sides/burned"
+    },
+    "andesite": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "mainmaterial": {
+      "base": "game:block/wood/planks/pine1"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "collisionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.875,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

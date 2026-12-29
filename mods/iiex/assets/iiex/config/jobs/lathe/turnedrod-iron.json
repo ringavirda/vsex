@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/turnedrod-iron",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "game:rod-iron"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:turnedrod-iron"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-iron"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "rod",
+    "clip": "feed-l4"
+  },
+  "work": {
+    "step": "turn",
+    "material": "wroughtiron",
+    "removed": 19.07,
+    "length": 10.0,
+    "across": 2.0,
+    "cuts": [
+      [8.67, 0.67, 0.95]
+    ],
+    "wear": 1
+  }
+}

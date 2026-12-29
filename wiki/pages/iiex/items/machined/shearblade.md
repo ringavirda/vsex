@@ -1,0 +1,1 @@
+A set of Shear Blades seats in the Shearing Machine's nest, a steel set rated tier 2, and sneaking with an empty hand on the nest takes a fitted set back out. Two iron plates over two steel plates and a hammer make one set at the grid, and every crop the shop makes - square bar, small square, heading rod, nail plate - passes through whichever set is seated.

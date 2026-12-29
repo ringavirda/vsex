@@ -1,0 +1,94 @@
+{
+  "code": "castiron-floor",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/iron*",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 64,
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "castiron-floor-*"
+      ]
+    },
+    "spillFloor": "cast"
+  },
+  "variantgroups": [
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "slag"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:castiron/floor"
+  },
+  "texturesByType": {
+    "*-slag": {
+      "fire1": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      },
+      "cast-iron1": {
+        "base": "iiex:block/metal/castiron"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      }
+    },
+    "*": {
+      "fire1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      }
+    }
+  },
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false,
+    "up": true,
+    "down": true
+  },
+  "lightAbsorption": 99,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

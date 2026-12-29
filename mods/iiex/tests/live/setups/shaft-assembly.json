@@ -1,0 +1,639 @@
+{
+  "setup": "shaft-assembly",
+  "description": "Hand assembly of the cast main shaft, bevel, pulley and wall box, with the iron hammer that fits them, the iron crowbar that takes them off and the keys that fasten them, in four runs a few cells apart. A granite block under each cell that takes a bevel gear stands it, one under the first shaft of the first run stands that run, one under the west-east pair's west shaft stands the pair, and one under each shaft beside the wall box stands it. Each branch is laid from its supported end outward. A north-south run of four shafts is keyed joint by joint; a size 1 pulley is fitted to the second shaft and a bevel gear to the fourth, the pulley is taken off with the crowbar and stops being fitted, and a take-off of the third shaft leaves its cell air. A second run is a north-south branch, a west-east pair and a second branch: a through gear and a branch gear fitted at the first branch's corner join the pair, a size 1 and a size 2 pulley are fitted on the two branches' ends and a belt strung between them makes a 1:2 link, and a through gear is fitted at the second branch's corner and the branch gear there, which closes the ring through the belt, fits and the ring, whose ratios cannot agree, stands Jammed. A wall box is assembled in the opening of a clay brick wall between two shafts. The pack holds fifteen keys, the most the runs hold at once (the joints, the fits and the take-backs counted), the hammer, the crowbar, five bevel gears, three pulleys, one belt and the shafts and the wall box the step draws. A wall box assembled in a cell with a vanilla wooden axle on each of its three axes is refused as iiex-wallbox-vanilla, as every orientation meets one: the cell stays empty and no box is spent.",
+  "load": [
+    "game:hammer-iron",
+    "game:crowbar-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          2,
+          1,
+          2
+        ],
+        "to": [
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          2,
+          1,
+          5
+        ],
+        "to": [
+          2,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          4
+        ],
+        "to": [
+          8,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          11,
+          1,
+          4
+        ],
+        "to": [
+          11,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          1,
+          4
+        ],
+        "to": [
+          9,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "p1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "p2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "p3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          2,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "p4",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          2,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "p2"
+        },
+        "stack": "iiex:pulley-1-main"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "p2"
+        },
+        "member": "BEBehaviorPulley.Fitted",
+        "equals": true
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "p4"
+        },
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "p4"
+        },
+        "block": "iiex:mpenergy-bevel-ns"
+      }
+    },
+    {
+      "takeoff": {
+        "at": {
+          "of": "p2"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "p2"
+        },
+        "member": "BEBehaviorPulley.Fitted",
+        "equals": false
+      }
+    },
+    {
+      "takeoff": {
+        "at": {
+          "of": "p3"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "p3"
+        },
+        "block": "game:air"
+      }
+    },
+    {
+      "place": {
+        "id": "w1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          9,
+          2,
+          4
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "w2",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          10,
+          2,
+          4
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "ca",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          8,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "a2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          8,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "a1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          8,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cb",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          11,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "b2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          11,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "b1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          11,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "ca"
+        },
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "ca"
+        },
+        "hit": [
+          15,
+          8,
+          8
+        ],
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "a1"
+        },
+        "stack": "iiex:pulley-1-main"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "b1"
+        },
+        "stack": "iiex:pulley-2-main"
+      }
+    },
+    {
+      "use": {
+        "at": {
+          "of": "a1"
+        },
+        "with": {
+          "stack": "iiex:belt"
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "use": {
+        "at": {
+          "of": "b1"
+        },
+        "seconds": 0,
+        "keep": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "a1"
+        },
+        "member": "BEBehaviorPulley.Belted",
+        "equals": true
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "cb"
+        },
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "cb"
+        },
+        "hit": [
+          1,
+          8,
+          8
+        ],
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cb"
+        },
+        "member": "GearCount",
+        "equals": 2
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "cb"
+          },
+          "member": "Jammed",
+          "equals": true
+        },
+        "max": 10
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          14,
+          1,
+          4
+        ],
+        "to": [
+          18,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          14,
+          3,
+          4
+        ],
+        "to": [
+          18,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          14,
+          2,
+          4
+        ],
+        "to": [
+          15,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          2,
+          4
+        ],
+        "to": [
+          18,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          1,
+          3
+        ],
+        "to": [
+          16,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "x1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "assemble": {
+        "id": "box",
+        "code": "iiex:castiron-wallboxmain-red-ns",
+        "at": [
+          16,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          1,
+          5
+        ],
+        "to": [
+          16,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "x2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "vax-ns",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          24,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "vax-we",
+        "code": "game:woodenaxle-we",
+        "at": [
+          23,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "vax-ud",
+        "code": "game:woodenaxle-ud",
+        "at": [
+          24,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "assemble": {
+        "code": "iiex:castiron-wallboxmain-red-ns",
+        "at": [
+          24,
+          2,
+          4
+        ],
+        "fails": "iiex-wallbox-vanilla"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          24,
+          2,
+          4
+        ],
+        "block": "game:air"
+      }
+    }
+  ],
+  "seconds": 6,
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:hammer-iron": 1,
+      "game:crowbar-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 20,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-we",
+        "count": 2,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 15,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:castiron-wallboxmain-red-ns",
+        "count": 2,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:bevelgear",
+        "count": 5,
+        "until": "M10d"
+      },
+      {
+        "code": "iiex:pulley-1-main",
+        "count": 2,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:pulley-2-main",
+        "count": 1,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:belt",
+        "count": 1,
+        "until": "M8a"
+      },
+      {
+        "code": "game:woodenaxle-ns",
+        "count": 1,
+        "until": "SH1"
+      },
+      {
+        "code": "game:woodenaxle-we",
+        "count": 1,
+        "until": "SH1"
+      },
+      {
+        "code": "game:woodenaxle-ud",
+        "count": 1,
+        "until": "SH1"
+      }
+    ]
+  },
+  "record": {}
+}

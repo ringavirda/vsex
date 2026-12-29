@@ -1,0 +1,3006 @@
+{
+  "setup": "order-ledger",
+  "description": "The Order Ledger by the player walk of its design page: the office table crafted from the grid, placed and topped, a book from the hand making it the ledger, a plain bearing and four red canal straights drafted over a swapped diagram, the order refused without charcoal and entered with two, one stick taken an order, its bearing block line ticked, the order taken, completed and removed, a third order refused once the charcoal is out, the book filled to 30 open orders and the next refused with nothing taken, and three candles fitted, lit and put out. No step reads what the client draws: the Makes list, the bill and its chart, the rows and greyed buttons of the Orders tab, the sticks and candles in the shape. The key ticked is the one the window would send for that line; the server takes any. The handbook page and a second player's refusals are not run.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:book-normal-brickred"
+  ],
+  "game": "1.22",
+  "ground": 1,
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:crafting-officetable-n",
+        "with": {
+          "P": "game:plank-oak",
+          "N": "game:metalnailsandstrips-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:crafting-officetable-n",
+        "count": 1
+      }
+    },
+    {
+      "place": {
+        "id": "ledger",
+        "code": "iiex:crafting-officetable-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          1,
+          0,
+          0
+        ],
+        "block": "exlib:structurefiller"
+      }
+    },
+    {
+      "complete": {
+        "of": "ledger",
+        "to": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ledger"
+        },
+        "with": {
+          "stack": "game:book-normal-brickred"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-ledger-n"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "help": [
+          {
+            "lang": "iiex:blockhelp-officetable-takeoff"
+          },
+          {
+            "lang": "iiex:blockhelp-ledger-open"
+          }
+        ]
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "iiex:diagram-bearing-plain",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            2,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "more",
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.drafts.0.heads.0.code",
+        "equals": "iiex:bearing-plain"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.drafts.0.heads.0.count",
+        "equals": 2
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "take": {
+          "slot": 0
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "iiex:diagram-molten-canal",
+          "count": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.drafts.0.heads.0.count",
+        "equals": 2
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            33,
+            105,
+            105,
+            101,
+            120,
+            58,
+            109,
+            111,
+            108,
+            116,
+            101,
+            110,
+            45,
+            99,
+            97,
+            110,
+            97,
+            108,
+            45,
+            115,
+            116,
+            114,
+            97,
+            105,
+            103,
+            104,
+            116,
+            45,
+            114,
+            101,
+            100,
+            45,
+            110,
+            115,
+            32,
+            4,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            {
+              "in": "makes",
+              "row": "iiex:molten-canal-straight-red-ns"
+            },
+            "variant",
+            "variant",
+            "variant",
+            "variant",
+            "variant",
+            "more",
+            "more",
+            "more",
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.drafts.0.heads.1.code",
+        "equals": "iiex:molten-canal-straight-red-ns"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.drafts.0.heads.1.count",
+        "equals": 4
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            3,
+            26,
+            0,
+            42,
+            21,
+            66,
+            114,
+            101,
+            97,
+            115,
+            116,
+            32,
+            119,
+            104,
+            101,
+            101,
+            108,
+            32,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            115,
+            50,
+            0
+          ],
+          "clicks": [
+            {
+              "in": "title",
+              "text": "Breast wheel bearings"
+            },
+            {
+              "in": "tabs",
+              "row": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            {
+              "in": "tabs",
+              "row": 0
+            },
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "refusal": {
+          "lang": "ingameerror-iiex-ledger-nomedium"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "Book._drafts.Count",
+        "equals": 1
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:charcoal",
+          "count": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "LastTitle",
+        "equals": "Breast wheel bearings"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "Book._drafts.Count",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.orders.0.number",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.orders.0.author",
+        "matches": ".+"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            6,
+            16,
+            1,
+            26,
+            34,
+            70,
+            111,
+            117,
+            110,
+            100,
+            114,
+            121,
+            124,
+            87,
+            111,
+            114,
+            107,
+            124,
+            105,
+            105,
+            101,
+            120,
+            58,
+            99,
+            97,
+            115,
+            116,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            98,
+            108,
+            111,
+            99,
+            107,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            {
+              "in": "tabs",
+              "row": 1
+            },
+            {
+              "in": "order",
+              "row": "iiex:castbearingblock",
+              "zone": "tick"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.orders.0.ticks.0.key",
+        "equals": "Foundry|Work|iiex:castbearingblock"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.orders.0.ticks.0.by",
+        "matches": ".+"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            7,
+            16,
+            1,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "take"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.orders.0.taker",
+        "matches": ".+"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            9,
+            16,
+            1,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "complete"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "tree": "lg_book.orders.0.completedBy",
+        "matches": ".+"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            10,
+            16,
+            1,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "remove"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "take": {
+          "slot": 0
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "iiex:diagram-bearing-plain",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            {
+              "in": "tabs",
+              "row": 0
+            },
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "refusal": {
+          "lang": "ingameerror-iiex-ledger-nomedium"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:charcoal",
+          "count": 30
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 30
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "refusal": {
+          "lang": "ingameerror-iiex-ledger-full"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 30
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "Book._drafts.Count",
+        "equals": 1
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            10,
+            16,
+            2,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            {
+              "in": "tabs",
+              "row": 1
+            },
+            "open",
+            {
+              "in": "orders",
+              "row": 0
+            },
+            "remove"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            {
+              "in": "tabs",
+              "row": 0
+            },
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "OpenCount",
+        "equals": 30
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "HistoryCount",
+        "equals": 0
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "ledger"
+        },
+        "close": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ledger"
+        },
+        "with": {
+          "stack": "game:candle",
+          "count": 3
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "CandlesFitted",
+        "equals": true
+      }
+    },
+    {
+      "ignite": {
+        "at": {
+          "of": "ledger",
+          "cell": [
+            1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ledger",
+          "cell": [
+            1,
+            1,
+            0
+          ]
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ledger"
+        },
+        "member": "Lit",
+        "equals": false
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {}
+}

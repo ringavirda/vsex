@@ -1,0 +1,1281 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "metal": "game:block/metal/ingot/iron",
+  "iron-forged": "iiex:block/metal/iron-forged",
+  "castiron-turned": "iiex:block/metal/castiron-turned"
+ },
+ "elements": [
+  {
+   "name": "Bar",
+   "from": [
+    1.0,
+    0.0,
+    6.8
+   ],
+   "to": [
+    15.0,
+    1.6,
+    8.0
+   ],
+   "rotationOrigin": [
+    1.0,
+    0.0,
+    6.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron-forged",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      1.6
+     ]
+    },
+    "east": {
+     "texture": "#iron-forged",
+     "uv": [
+      0.0,
+      0.0,
+      1.2,
+      1.6
+     ]
+    },
+    "south": {
+     "texture": "#castiron-turned",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      1.6
+     ]
+    },
+    "west": {
+     "texture": "#iron-forged",
+     "uv": [
+      0.0,
+      0.0,
+      1.2,
+      1.6
+     ]
+    },
+    "up": {
+     "texture": "#iron-forged",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      1.2
+     ]
+    },
+    "down": {
+     "texture": "#iron-forged",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      1.2
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "Tooth1",
+     "from": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "to": [
+      1.0242,
+      1.6,
+      2.4
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.6
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.6
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.2
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.2
+       ]
+      }
+     }
+    },
+    {
+     "name": "Flank1E",
+     "from": [
+      0.7918,
+      0.02,
+      1.0549
+     ],
+     "to": [
+      1.2918,
+      1.58,
+      2.3538
+     ],
+     "rotationOrigin": [
+      1.0418,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": -22.5
+    },
+    {
+     "name": "Tooth2",
+     "from": [
+      2.794,
+      0.0,
+      1.2
+     ],
+     "to": [
+      3.5697,
+      1.6,
+      2.4
+     ],
+     "rotationOrigin": [
+      2.794,
+      0.0,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      }
+     }
+    },
+    {
+     "name": "Flank2W",
+     "from": [
+      2.5264,
+      0.04,
+      1.0549
+     ],
+     "to": [
+      3.0264,
+      1.56,
+      2.3538
+     ],
+     "rotationOrigin": [
+      2.7764,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": 22.5
+    },
+    {
+     "name": "Flank2E",
+     "from": [
+      3.3372,
+      0.02,
+      1.0549
+     ],
+     "to": [
+      3.8372,
+      1.58,
+      2.3538
+     ],
+     "rotationOrigin": [
+      3.5872,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": -22.5
+    },
+    {
+     "name": "Tooth3",
+     "from": [
+      5.3394,
+      0.0,
+      1.2
+     ],
+     "to": [
+      6.1151,
+      1.6,
+      2.4
+     ],
+     "rotationOrigin": [
+      5.3394,
+      0.0,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      }
+     }
+    },
+    {
+     "name": "Flank3W",
+     "from": [
+      5.0719,
+      0.04,
+      1.0549
+     ],
+     "to": [
+      5.5719,
+      1.56,
+      2.3538
+     ],
+     "rotationOrigin": [
+      5.3219,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": 22.5
+    },
+    {
+     "name": "Flank3E",
+     "from": [
+      5.8827,
+      0.02,
+      1.0549
+     ],
+     "to": [
+      6.3827,
+      1.58,
+      2.3538
+     ],
+     "rotationOrigin": [
+      6.1327,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": -22.5
+    },
+    {
+     "name": "Tooth4",
+     "from": [
+      7.8849,
+      0.0,
+      1.2
+     ],
+     "to": [
+      8.6606,
+      1.6,
+      2.4
+     ],
+     "rotationOrigin": [
+      7.8849,
+      0.0,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      }
+     }
+    },
+    {
+     "name": "Flank4W",
+     "from": [
+      7.6173,
+      0.04,
+      1.0549
+     ],
+     "to": [
+      8.1173,
+      1.56,
+      2.3538
+     ],
+     "rotationOrigin": [
+      7.8673,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": 22.5
+    },
+    {
+     "name": "Flank4E",
+     "from": [
+      8.4281,
+      0.02,
+      1.0549
+     ],
+     "to": [
+      8.9281,
+      1.58,
+      2.3538
+     ],
+     "rotationOrigin": [
+      8.6781,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": -22.5
+    },
+    {
+     "name": "Tooth5",
+     "from": [
+      10.4303,
+      0.0,
+      1.2
+     ],
+     "to": [
+      11.206,
+      1.6,
+      2.4
+     ],
+     "rotationOrigin": [
+      10.4303,
+      0.0,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.6
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.7757,
+        1.2
+       ]
+      }
+     }
+    },
+    {
+     "name": "Flank5W",
+     "from": [
+      10.1628,
+      0.04,
+      1.0549
+     ],
+     "to": [
+      10.6628,
+      1.56,
+      2.3538
+     ],
+     "rotationOrigin": [
+      10.4128,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": 22.5
+    },
+    {
+     "name": "Flank5E",
+     "from": [
+      10.9736,
+      0.02,
+      1.0549
+     ],
+     "to": [
+      11.4736,
+      1.58,
+      2.3538
+     ],
+     "rotationOrigin": [
+      11.2236,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.56
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.56
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": -22.5
+    },
+    {
+     "name": "Tooth6",
+     "from": [
+      12.9758,
+      0.0,
+      1.2
+     ],
+     "to": [
+      14.0,
+      1.6,
+      2.4
+     ],
+     "rotationOrigin": [
+      12.9758,
+      0.0,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.6
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.6
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2,
+        1.6
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.2
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        1.0242,
+        1.2
+       ]
+      }
+     }
+    },
+    {
+     "name": "Flank6W",
+     "from": [
+      12.7082,
+      0.04,
+      1.0549
+     ],
+     "to": [
+      13.2082,
+      1.56,
+      2.3538
+     ],
+     "rotationOrigin": [
+      12.9582,
+      0.0,
+      1.7043
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "east": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.52
+       ]
+      },
+      "west": {
+       "texture": "#castiron-turned",
+       "uv": [
+        0.0,
+        0.0,
+        1.2989,
+        1.52
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        1.2989
+       ]
+      }
+     },
+     "rotationY": 22.5
+    }
+   ]
+  }
+ ]
+}

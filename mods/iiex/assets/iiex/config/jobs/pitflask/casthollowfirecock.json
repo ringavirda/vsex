@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/casthollowfirecock",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 185 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-hollowfire-cock", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-casthollowfirecock", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-casthollowfirecock" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 55,
+    "core": "iiex:drysandcore-casthollowfirecock",
+    "exposure": 4.1
+  }
+}

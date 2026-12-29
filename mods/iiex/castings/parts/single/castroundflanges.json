@@ -1,0 +1,45 @@
+{
+  "blank": "castroundflanges",
+  "size": [
+    9.0,
+    1.0,
+    9.0
+  ],
+  "form": {
+    "shape": "structural/items/castflange-round.json",
+    "sha": "e7482d5",
+    "groups": [
+      "FlangeBottom"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castroundflanges",
+  "lie": {
+    "x": {
+      "axis": "-z",
+      "offset": 24.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": 13.0
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castroundflanges.json"
+    }
+  }
+}

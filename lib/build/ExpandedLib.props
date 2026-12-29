@@ -1,0 +1,104 @@
+<Project>
+  <!--
+    ============================================================================================
+    VERSION FACTS. Shipped in the nupkg (build/ExpandedLib.props) and imported into every consuming
+    project's props stage, before its project body. The facts come from versions.json: the copy
+    packed beside this file, else the one at the root of the checkout.
+
+      * $(CurrentGameTfm)/$(AllGameTfms) - csprojs read these for TargetFramework(s)
+      * $(GameSlug) - the game series, and the .game/<slug> folder it provisions into
+      * $(GameVer)/$(CurrentGameVer) - the .0 of the series, the floor the mods stay compatible with
+      * $(GameInstallEnv) - the environment variable that can override the install location
+
+    The first three are guarded with Condition="'$(X)' == ''", so a consumer that sets its own first
+    keeps its values.
+
+    $(TargetFramework) and $(AssetDomain) are set in the CONSUMER'S PROJECT BODY, evaluated after
+    this file, so anything here that depends on them is silently empty - that's why GamePath, the
+    GAME_GE_* constants and the asset globs live in ExpandedLib.targets instead, imported after
+    the body. $(_GameTfm) below works around it for the single-target case only, by falling back
+    to $(CurrentGameTfm) when $(TargetFramework) is still empty.
+    ============================================================================================
+  -->
+  <PropertyGroup>
+    <_VersionsFile>$(MSBuildThisFileDirectory)versions.json</_VersionsFile>
+    <_VersionsFile Condition="!Exists('$(_VersionsFile)')"
+      >$(MSBuildThisFileDirectory)../../versions.json</_VersionsFile>
+    <_VersionsJson>$([System.IO.File]::ReadAllText('$(_VersionsFile)'))</_VersionsJson>
+    <_GameSeries>$([System.Text.RegularExpressions.Regex]::Match($(_VersionsJson), '&quot;series&quot;\s*:\s*\[?\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</_GameSeries>
+    <CurrentGameTfm Condition="'$(CurrentGameTfm)' == ''"
+      >$([System.Text.RegularExpressions.Regex]::Match($(_VersionsJson), '&quot;dotnet&quot;\s*:\s*\[?\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</CurrentGameTfm>
+    <CurrentGameVer Condition="'$(CurrentGameVer)' == ''"
+      >$(_GameSeries).0</CurrentGameVer>
+    <AllGameTfms Condition="'$(AllGameTfms)' == ''"
+      >$(CurrentGameTfm)</AllGameTfms>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_GameTfm>$(TargetFramework)</_GameTfm>
+    <_GameTfm Condition="'$(_GameTfm)' == ''">$(CurrentGameTfm)</_GameTfm>
+    <IsCurrentGame Condition="'$(_GameTfm)' == '$(CurrentGameTfm)'"
+      >true</IsCurrentGame>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsCurrentGame)' == 'true'">
+    <GameVer>$(_GameSeries).0</GameVer>
+    <GameSlug>$(_GameSeries)</GameSlug>
+    <GameInstallEnv>VINTAGE_STORY</GameInstallEnv>
+  </PropertyGroup>
+
+  <!--
+    ============================================================================================
+    ASSEMBLY IDENTITY AND XML DOCS, for the five projects that ship as mods.
+
+    Keyed on the project having its own modinfo.json, NOT on $(AssetDomain): modinfo.json is
+    present for exactly the five mod projects and absent from ExpandedLib.Generators and every
+    test project, so it is both the correct marker and one that is available this early (it's a
+    file check, not a property read from the body). This has to live here, in the props half, not
+    in ExpandedLib.targets: $(GenerateDocumentationFile) drives Microsoft.Common.CurrentVersion
+    .targets's own $(_DocumentationFileProduced) default, computed as a plain (non-Target)
+    property near the TOP of that file - well before Directory.Build.targets (and so this
+    package's .targets half) is imported. Set from there, it arrives one static-evaluation pass
+    too late: the SDK has already locked the doc-file copy off, and dotnet pack ships a dll with
+    no .xml beside it despite Csc having written one.
+
+    VERSION. Every release shipped AssemblyVersion/FileVersion 1.0.0.0, so nothing outside the
+    running game could tell one build from another: the only version identity was a string in
+    modinfo.json, readable at runtime only, after the mod had already loaded and possibly already
+    called a method that no longer exists. modinfo.json stays the single source - the version is read
+    out of it rather than duplicated - so the two cannot drift and a release still edits one file.
+    AssemblyVersion deliberately stays major.minor.0.0 while FileVersion carries the patch: a binding
+    identity that changed on every patch would break a dependent mod's assembly reference over a
+    bugfix, which is not what a patch release means.
+
+    DOCS. Nearly every public member carries a <summary> explaining the engine trap it exists for
+    rather than restating the signature, and none of it reached a consumer - no .xml was produced, so
+    a third party referencing the shipped dll got bare signatures across the whole public surface
+    while vanilla's own types showed full tooltips in the same IntelliSense list. CS1591 (missing
+    comment on a public member) is suppressed rather than gated: producing the file is the change,
+    and burning down the undocumented remainder is a separate pass that should not block it.
+    ============================================================================================
+  -->
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)\modinfo.json')">
+    <ModVersion Condition="'$(ModVersion)' == ''"
+      >$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\modinfo.json')), '"version"\s*:\s*"([^"]+)"').Groups[1].Value)</ModVersion>
+    <!-- The numeric core of the version: a prerelease suffix such as -preview.1 belongs in the
+         package and informational versions, never in the assembly or file version, which the
+         runtime parses as four numbers. -->
+    <_ModVersionCore>$([System.Text.RegularExpressions.Regex]::Match('$(ModVersion)', '^\d+\.\d+\.\d+').Value)</_ModVersionCore>
+    <Version>$(ModVersion)</Version>
+    <FileVersion>$(_ModVersionCore)</FileVersion>
+    <InformationalVersion>$(ModVersion)</InformationalVersion>
+    <AssemblyVersion>$([System.Version]::Parse('$(_ModVersionCore)').Major).$([System.Version]::Parse('$(_ModVersionCore)').Minor).0.0</AssemblyVersion>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591 missing comment on a public member - the undocumented remainder, a separate pass.
+         CS1573 a parameter has no <param> tag - this codebase documents behaviour in <summary> prose
+           rather than tagging every parameter, deliberately, so this fires on the house style.
+         CS0419 an ambiguous cref across an overload set - the link still resolves to one of them.
+         ⛔ CS1574 (a cref that resolves to NOTHING) is deliberately NOT suppressed: it is the only
+         one of these that catches a doc statement which has gone stale against the code, and turning
+         the doc file on found six on the first build. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS0419</NoWarn>
+  </PropertyGroup>
+</Project>

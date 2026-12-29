@@ -1,0 +1,60 @@
+{
+	"editor": {
+		"collapsedPaths": "",
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {
+		"cast-iron1": "materials/cast-iron1",
+		"iron5": "block/metal/sheet-plain/iron5"
+	},
+	"elements": [
+		{
+			"name": "Stay",
+			"from": [ 0.0, 0.0, 0.0 ],
+			"to": [ 0.0, 0.0, 0.0 ],
+			"rotationOrigin": [ 0.0, 0.0, 0.0 ],
+			"faces": {
+				"north": { "texture": "#cast-iron1", "uv": [ 7.5, 1.0, 7.5, 1.0 ] },
+				"east": { "texture": "#cast-iron1", "uv": [ 14.0, 7.5, 14.0, 7.5 ] },
+				"south": { "texture": "#cast-iron1", "uv": [ 14.0, 11.5, 14.0, 11.5 ] },
+				"west": { "texture": "#cast-iron1", "uv": [ 8.0, 10.5, 8.0, 10.5 ] },
+				"up": { "texture": "#cast-iron1", "uv": [ 14.0, 11.0, 14.0, 11.0 ] },
+				"down": { "texture": "#cast-iron1", "uv": [ 2.0, 13.5, 2.0, 13.5 ] }
+			},
+			"children": [
+				{
+					"name": "StayRod_s0",
+					"from": [ 7.75, 0, -7.5 ],
+					"to": [ 8.25, 0.5, 8.5 ],
+					"rotationOrigin": [ 7.75, 0, -7.5 ],
+					"faces": {
+						"north": { "texture": "#iron5", "uv": [ 10.5, 10.5, 11.0, 11.0 ] },
+						"east": { "texture": "#iron5", "uv": [ 0.0, 12.5, 16.0, 13.0 ] },
+						"south": { "texture": "#iron5", "uv": [ 13.5, 2.0, 14.0, 2.5 ] },
+						"west": { "texture": "#iron5", "uv": [ 0.0, 3.5, 16.0, 4.0 ] },
+						"up": { "texture": "#iron5", "uv": [ 1.5, 0.0, 2.0, 16.0 ] },
+						"down": { "texture": "#iron5", "uv": [ 3.0, 0.0, 3.5, 16.0 ] }
+					}
+				},
+				{
+					"name": "StayRod_s1",
+					"from": [ 7.75, 0, 8.5 ],
+					"to": [ 8.25, 0.5, 23.5 ],
+					"rotationOrigin": [ 7.75, 0, 8.5 ],
+					"faces": {
+						"north": { "texture": "#iron5", "uv": [ 15.0, 8.0, 15.5, 8.5 ] },
+						"east": { "texture": "#iron5", "uv": [ 0.0, 12.5, 15.0, 13.0 ] },
+						"south": { "texture": "#iron5", "uv": [ 3.5, 1.0, 4.0, 1.5 ] },
+						"west": { "texture": "#iron5", "uv": [ 0.5, 9.5, 15.5, 10.0 ] },
+						"up": { "texture": "#iron5", "uv": [ 14.0, 0.5, 14.5, 15.5 ] },
+						"down": { "texture": "#iron5", "uv": [ 4.5, 1.0, 5.0, 16.0 ] }
+					}
+				}
+			]
+		}
+	]
+}

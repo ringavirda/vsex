@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/shaped-rollingmill-chock",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-rollingmill-chock"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:shaped-rollingmill-chock"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "chock",
+    "outputSeat": "chockshaped",
+    "clip": "feed-chock"
+  },
+  "work": {
+    "step": "plane",
+    "material": "castiron",
+    "removed": 1.0,
+    "wear": 1
+  }
+}

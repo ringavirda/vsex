@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/bevel-gear-from-the-turned-blank",
+  "name": "Bevel Gear from the Turned Blank (at the Vice)",
+  "aliases": ["iiex:bevel gear from the turned blank (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:gearblankbevel-turned" }],
+  "outputs": [{ "type": "item", "code": "iiex:bevelgear" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": {
+    "seat": "vice",
+    "pose": { "origin": [2.75, 24.314, 23.5], "rotation": [90, 0, 0], "output": [270, 0, 0] }
+  },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 51,
+        "cuts": true,
+        "help": "iiex:craftstep-bevelcut-2"
+      },
+      { "tool": "iiex:file-*", "hits": 34, "cuts": true, "help": "iiex:craftstep-bevelcut-3" },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-bevelcut-4" }
+    ],
+    "teeth": 24
+  }
+}

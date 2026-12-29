@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:bellyhelve/bloompile4-plate",
+  "machine": "iiex:bellyhelve",
+  "inputs": [{ "type": "item", "code": "iiex:stock-bloompile4" }],
+  "outputs": [{ "type": "item", "code": "game:metalplate-iron" }],
+  "work": {
+    "lay": [
+      [4, 0, 5, 6, 2, 10],
+      [10, 0, 5, 12, 2, 10],
+      [4, 2, 5, 6, 4, 10],
+      [10, 2, 5, 12, 4, 10]
+    ],
+    "form": [3, 0, 4, 13, 1, 12],
+    "grade": "raise",
+    "recipe": "iiexshingleplate"
+  }
+}

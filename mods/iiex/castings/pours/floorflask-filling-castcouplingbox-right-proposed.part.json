@@ -1,0 +1,143 @@
+{
+  "shape": "floorflask-filling-castcouplingbox-right-proposed.json",
+  "pour": {
+    "station": "floor",
+    "mould": "open",
+    "cast": "castcouplingbox-cast",
+    "pattern": "pattern-castcouplingbox",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          9.199981869954854,
+          0,
+          -1,
+          0,
+          14,
+          0,
+          0,
+          -1,
+          1.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          1,
+          0,
+          0,
+          9.199981869954854,
+          0,
+          -1,
+          0,
+          14,
+          0,
+          0,
+          -1,
+          14.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            -7,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            19.748981869954854,
+            13,
+            -7,
+            23,
+            14,
+            -6
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            19.748981869954854,
+            13,
+            6,
+            23,
+            14,
+            7
+          ]
+        ],
+        "into": 2
+      }
+    ],
+    "fill": "chain",
+    "order": "columns",
+    "units": {
+      "perPiece": 713,
+      "share": 0
+    },
+    "cavity": [
+      [
+        12.399963739909705,
+        4.399981869954854,
+        -8.5,
+        22.000000000000004,
+        14,
+        -4.5
+      ],
+      [
+        12.399963739909705,
+        4.399981869954854,
+        4.5,
+        22.000000000000004,
+        14,
+        8.5
+      ]
+    ],
+    "exposure": 1.128,
+    "job": {
+      "stock": true
+    },
+    "fit": 2,
+    "class": "block",
+    "side": "right"
+  }
+}

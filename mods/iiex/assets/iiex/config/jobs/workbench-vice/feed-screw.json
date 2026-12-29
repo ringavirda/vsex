@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/feed-screw",
+  "name": "Feed Screw (at the Vice)",
+  "aliases": ["iiex:feed screw (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:turnedrod-iron" }],
+  "outputs": [{ "type": "item", "code": "iiex:feedscrew" }],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 24.5, 16.5], "rotation": [0, 0, 0] } },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:screwplate-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-feedscrew-1"
+      },
+      { "tool": "iiex:file-*", "seconds": 2, "cuts": true, "help": "iiex:craftstep-feedscrew-2" }
+    ],
+    "chips": "game:metalbit-iron"
+  }
+}

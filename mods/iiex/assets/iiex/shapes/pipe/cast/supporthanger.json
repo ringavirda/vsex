@@ -1,0 +1,1905 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron",
+  "iron5": "game:block/metal/sheet-plain/iron5",
+  "iron5x": "game:block/metal/sheet-plain/iron5",
+  "iron-forged": "iiex:block/metal/iron-forged"
+ },
+ "elements": [
+  {
+   "name": "Hanger",
+   "from": [
+    8.0,
+    8.0,
+    7.0
+   ],
+   "to": [
+    8.0,
+    8.0,
+    7.0
+   ],
+   "rotationOrigin": [
+    8.0,
+    8.0,
+    7.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron5x",
+     "uv": [
+      12.0,
+      5.0,
+      12.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "#iron5x",
+     "uv": [
+      14.5,
+      11.0,
+      14.5,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "#iron5x",
+     "uv": [
+      11.5,
+      15,
+      11.5,
+      15
+     ]
+    },
+    "west": {
+     "texture": "#iron5x",
+     "uv": [
+      8.5,
+      4.0,
+      8.5,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "#iron5x",
+     "uv": [
+      3.5,
+      14.0,
+      3.5,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "#iron5x",
+     "uv": [
+      12.5,
+      12.5,
+      12.5,
+      12.5
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "Band",
+     "from": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron5x",
+       "uv": [
+        16.0,
+        9.0,
+        16.0,
+        9.0
+       ]
+      },
+      "east": {
+       "texture": "#iron5x",
+       "uv": [
+        16.0,
+        11.0,
+        16.0,
+        11.0
+       ]
+      },
+      "south": {
+       "texture": "#iron5x",
+       "uv": [
+        15.5,
+        10.0,
+        15.5,
+        10.0
+       ]
+      },
+      "west": {
+       "texture": "#iron5x",
+       "uv": [
+        15.5,
+        0.5,
+        15.5,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#iron5x",
+       "uv": [
+        10.5,
+        11.0,
+        10.5,
+        11.0
+       ]
+      },
+      "down": {
+       "texture": "#iron5x",
+       "uv": [
+        14.0,
+        14.0,
+        14.0,
+        14.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "BandPlate0",
+       "from": [
+        2.98,
+        -0.7419,
+        0.0
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        2.0
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.0,
+          1.5,
+          9.75,
+          2.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.5,
+          3.0,
+          11.5,
+          4.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          15.0,
+          9.0,
+          15.75,
+          10.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          11.0,
+          4.0,
+          13.0,
+          5.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.5,
+          7.5,
+          4.25,
+          9.5
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          10.5,
+          5.0,
+          11.25,
+          7.0
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate1",
+       "from": [
+        2.98,
+        -0.7419,
+        0.01
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.99
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 22.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.5,
+          12.5,
+          10.25,
+          13.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          12.0,
+          10.0,
+          13.98,
+          11.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          15.0,
+          10.0,
+          15.75,
+          11.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.5,
+          8.5,
+          11.48,
+          9.9839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          4.0,
+          2.0,
+          4.75,
+          3.98
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          2.5,
+          4.5,
+          3.25,
+          6.48
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate2",
+       "from": [
+        2.98,
+        -0.7419,
+        0.02
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.98
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 45.0,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          1.0,
+          14.0,
+          1.75,
+          15.4839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          5.0,
+          13.5,
+          6.96,
+          14.9839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.0,
+          11.0,
+          0.75,
+          12.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.5,
+          4.0,
+          11.46,
+          5.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.0,
+          10.5,
+          13.75,
+          12.46
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.0,
+          13.5,
+          0.75,
+          15.46
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate3",
+       "from": [
+        2.98,
+        -0.7419,
+        0.03
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.97
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 67.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          1.5,
+          12.5,
+          2.25,
+          13.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          1.5,
+          13.0,
+          3.44,
+          14.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          1.0,
+          12.0,
+          1.75,
+          13.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          8.0,
+          11.5,
+          9.94,
+          12.9839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          14.5,
+          13.5,
+          15.25,
+          15.44
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          10.5,
+          8.0,
+          11.25,
+          9.94
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandHalf0",
+       "from": [
+        2.98,
+        -0.7419,
+        0.0
+       ],
+       "to": [
+        3.73,
+        -0.51,
+        2.0
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 90.0,
+       "faces": {
+        "north": {
+         "texture": "#iron5x",
+         "uv": [
+          2.5,
+          15.5,
+          3.25,
+          15.7319
+         ]
+        },
+        "east": {
+         "texture": "#iron5x",
+         "uv": [
+          4.5,
+          6.5,
+          6.5,
+          6.7319
+         ]
+        },
+        "south": {
+         "texture": "#iron5x",
+         "uv": [
+          3.5,
+          15.5,
+          4.25,
+          15.7319
+         ]
+        },
+        "west": {
+         "texture": "#iron5x",
+         "uv": [
+          12.5,
+          9.5,
+          14.5,
+          9.7319
+         ]
+        },
+        "up": {
+         "texture": "#iron5x",
+         "uv": [
+          5.5,
+          7.5,
+          6.25,
+          9.5
+         ]
+        },
+        "down": {
+         "texture": "#iron5x",
+         "uv": [
+          6.0,
+          3.0,
+          6.75,
+          5.0
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandHalf1",
+       "from": [
+        2.98,
+        0.51,
+        0.0
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        2.0
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 90.0,
+       "faces": {
+        "north": {
+         "texture": "#iron5x",
+         "uv": [
+          1.0,
+          1.5,
+          1.75,
+          1.7319
+         ]
+        },
+        "east": {
+         "texture": "#iron5x",
+         "uv": [
+          9.5,
+          10.5,
+          11.5,
+          10.7319
+         ]
+        },
+        "south": {
+         "texture": "#iron5x",
+         "uv": [
+          6.0,
+          12.0,
+          6.75,
+          12.2319
+         ]
+        },
+        "west": {
+         "texture": "#iron5x",
+         "uv": [
+          2.5,
+          15.5,
+          4.5,
+          15.7319
+         ]
+        },
+        "up": {
+         "texture": "#iron5x",
+         "uv": [
+          13.0,
+          1.0,
+          13.75,
+          3.0
+         ]
+        },
+        "down": {
+         "texture": "#iron5x",
+         "uv": [
+          1.0,
+          5.5,
+          1.75,
+          7.5
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate5",
+       "from": [
+        2.98,
+        -0.7419,
+        0.01
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.99
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 112.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          7.0,
+          13.0,
+          7.75,
+          14.4839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.0,
+          6.5,
+          14.98,
+          7.9839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.5,
+          11.5,
+          4.25,
+          12.9839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          11.0,
+          9.5,
+          12.98,
+          10.9839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.0,
+          13.5,
+          13.75,
+          15.48
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.0,
+          9.5,
+          13.75,
+          11.48
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate6",
+       "from": [
+        2.98,
+        -0.7419,
+        0.02
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.98
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 135.0,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          10.0,
+          5.5,
+          10.75,
+          6.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          6.0,
+          6.0,
+          7.96,
+          7.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          1.5,
+          8.5,
+          2.25,
+          9.9839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          8.0,
+          4.0,
+          9.96,
+          5.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          10.5,
+          1.5,
+          11.25,
+          3.46
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.0,
+          5.5,
+          13.75,
+          7.46
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate7",
+       "from": [
+        2.98,
+        -0.7419,
+        0.03
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.97
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 157.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.0,
+          6.0,
+          3.75,
+          7.4839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          7.0,
+          6.5,
+          8.94,
+          7.9839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          2.0,
+          3.0,
+          2.75,
+          4.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          1.5,
+          4.0,
+          3.44,
+          5.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          10.0,
+          1.5,
+          10.75,
+          3.44
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          8.0,
+          12.0,
+          8.75,
+          13.94
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate8",
+       "from": [
+        2.98,
+        -0.7419,
+        0.0
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        2.0
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 180.0,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          11.0,
+          7.5,
+          11.75,
+          8.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          11.0,
+          6.0,
+          13.0,
+          7.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.0,
+          2.5,
+          0.75,
+          3.9839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          6.0,
+          14.0,
+          8.0,
+          15.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.0,
+          1.5,
+          13.75,
+          3.5
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          11.5,
+          0.0,
+          12.25,
+          2.0
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate9",
+       "from": [
+        2.98,
+        -0.7419,
+        0.01
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.99
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 202.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          12.0,
+          9.5,
+          12.75,
+          10.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          6.0,
+          10.0,
+          7.98,
+          11.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          11.0,
+          1.0,
+          11.75,
+          2.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.0,
+          8.0,
+          4.98,
+          9.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          4.0,
+          12.5,
+          4.75,
+          14.48
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          4.0,
+          12.5,
+          4.75,
+          14.48
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate10",
+       "from": [
+        2.98,
+        -0.7419,
+        0.02
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.98
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 225.0,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          4.5,
+          2.5,
+          5.25,
+          3.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          1.5,
+          10.5,
+          3.46,
+          11.9839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          6.5,
+          12.0,
+          7.25,
+          13.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          12.5,
+          0.5,
+          14.46,
+          1.9839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.5,
+          13.0,
+          4.25,
+          14.96
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.5,
+          3.0,
+          1.25,
+          4.96
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate11",
+       "from": [
+        2.98,
+        -0.7419,
+        0.03
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.97
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 247.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          14.0,
+          14.0,
+          14.75,
+          15.4839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          2.5,
+          10.0,
+          4.44,
+          11.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          12.0,
+          13.0,
+          12.75,
+          14.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.0,
+          2.0,
+          1.94,
+          3.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.5,
+          9.0,
+          14.25,
+          10.94
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          10.5,
+          9.5,
+          11.25,
+          11.44
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate12",
+       "from": [
+        2.98,
+        -0.7419,
+        0.0
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        2.0
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 270.0,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          11.0,
+          4.5,
+          11.75,
+          5.9839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          7.0,
+          12.5,
+          9.0,
+          13.9839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.5,
+          13.5,
+          4.25,
+          14.9839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.0,
+          9.5,
+          2.0,
+          10.9839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          8.5,
+          11.0,
+          9.25,
+          13.0
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.0,
+          6.0,
+          3.75,
+          8.0
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate13",
+       "from": [
+        2.98,
+        -0.7419,
+        0.01
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.99
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 292.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.0,
+          4.0,
+          9.75,
+          5.4839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.0,
+          10.0,
+          10.98,
+          11.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          6.0,
+          6.0,
+          6.75,
+          7.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.0,
+          6.0,
+          14.98,
+          7.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.0,
+          3.5,
+          0.75,
+          5.48
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          4.5,
+          3.0,
+          5.25,
+          4.98
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate14",
+       "from": [
+        2.98,
+        -0.7419,
+        0.02
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.98
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 315.0,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          5.5,
+          8.0,
+          6.25,
+          9.4839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.0,
+          5.5,
+          4.96,
+          6.9839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          2.0,
+          12.0,
+          2.75,
+          13.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          4.5,
+          0.0,
+          6.46,
+          1.4839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          4.0,
+          10.0,
+          4.75,
+          11.96
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          2.0,
+          0.0,
+          2.75,
+          1.96
+         ]
+        }
+       },
+       "children": []
+      },
+      {
+       "name": "BandPlate15",
+       "from": [
+        2.98,
+        -0.7419,
+        0.03
+       ],
+       "to": [
+        3.73,
+        0.7419,
+        1.97
+       ],
+       "rotationOrigin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "rotationZ": 337.5,
+       "faces": {
+        "north": {
+         "texture": "#iron-forged",
+         "uv": [
+          7.5,
+          14.0,
+          8.25,
+          15.4839
+         ]
+        },
+        "east": {
+         "texture": "#iron-forged",
+         "uv": [
+          0.5,
+          14.0,
+          2.44,
+          15.4839
+         ]
+        },
+        "south": {
+         "texture": "#iron-forged",
+         "uv": [
+          13.5,
+          6.0,
+          14.25,
+          7.4839
+         ]
+        },
+        "west": {
+         "texture": "#iron-forged",
+         "uv": [
+          3.5,
+          3.5,
+          5.44,
+          4.9839
+         ]
+        },
+        "up": {
+         "texture": "#iron-forged",
+         "uv": [
+          9.5,
+          10.0,
+          10.25,
+          11.94
+         ]
+        },
+        "down": {
+         "texture": "#iron-forged",
+         "uv": [
+          6.0,
+          11.0,
+          6.75,
+          12.94
+         ]
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "LugW",
+     "from": [
+      -1.25,
+      3.43,
+      -0.05
+     ],
+     "to": [
+      -0.5,
+      5.73,
+      2.05
+     ],
+     "rotationOrigin": [
+      -1.25,
+      3.43,
+      -0.05
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        15.0,
+        7.5,
+        15.75,
+        9.8
+       ]
+      },
+      "east": {
+       "texture": "#iron-forged",
+       "uv": [
+        8.0,
+        0.0,
+        10.1,
+        2.3
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        11.5,
+        4.5,
+        12.25,
+        6.8
+       ]
+      },
+      "west": {
+       "texture": "#iron-forged",
+       "uv": [
+        11.0,
+        13.0,
+        13.1,
+        15.3
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        13.5,
+        12.0,
+        14.25,
+        14.1
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        8.0,
+        1.0,
+        8.75,
+        3.1
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "LugE",
+     "from": [
+      0.5,
+      3.43,
+      -0.05
+     ],
+     "to": [
+      1.25,
+      5.73,
+      2.05
+     ],
+     "rotationOrigin": [
+      0.5,
+      3.43,
+      -0.05
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        8.0,
+        5.0,
+        8.75,
+        7.3
+       ]
+      },
+      "east": {
+       "texture": "#iron-forged",
+       "uv": [
+        10.5,
+        12.5,
+        12.6,
+        14.8
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        2.0,
+        0.5,
+        2.75,
+        2.8
+       ]
+      },
+      "west": {
+       "texture": "#iron-forged",
+       "uv": [
+        3.5,
+        8.0,
+        5.6,
+        10.3
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        5.5,
+        0.5,
+        6.25,
+        2.6
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        13.0,
+        2.0,
+        13.75,
+        4.1
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "Bolt",
+     "from": [
+      -1.5,
+      4.53,
+      0.6
+     ],
+     "to": [
+      1.5,
+      5.33,
+      1.4
+     ],
+     "rotationOrigin": [
+      -1.5,
+      4.53,
+      0.6
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron5x",
+       "uv": [
+        4.0,
+        7.5,
+        7.0,
+        8.3
+       ]
+      },
+      "east": {
+       "texture": "#iron5x",
+       "uv": [
+        2.0,
+        0.5,
+        2.8,
+        1.3
+       ]
+      },
+      "south": {
+       "texture": "#iron5x",
+       "uv": [
+        4.0,
+        3.5,
+        7.0,
+        4.3
+       ]
+      },
+      "west": {
+       "texture": "#iron5x",
+       "uv": [
+        7.0,
+        2.5,
+        7.8,
+        3.3
+       ]
+      },
+      "up": {
+       "texture": "#iron5x",
+       "uv": [
+        0.0,
+        9.0,
+        3.0,
+        9.8
+       ]
+      },
+      "down": {
+       "texture": "#iron5x",
+       "uv": [
+        13.0,
+        11.5,
+        16.0,
+        12.3
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "Rod",
+     "from": [
+      -0.45,
+      4.93,
+      0.55
+     ],
+     "to": [
+      0.45,
+      7.5,
+      1.45
+     ],
+     "rotationOrigin": [
+      -0.45,
+      4.93,
+      0.55
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        3.5,
+        12.5,
+        4.4,
+        15.07
+       ]
+      },
+      "east": {
+       "texture": "#iron-forged",
+       "uv": [
+        8.0,
+        7.0,
+        8.9,
+        9.57
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        2.0,
+        0.5,
+        2.9,
+        3.07
+       ]
+      },
+      "west": {
+       "texture": "#iron-forged",
+       "uv": [
+        6.5,
+        7.5,
+        7.4,
+        10.07
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        6.0,
+        3.0,
+        6.9,
+        3.9
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        15.0,
+        6.0,
+        15.9,
+        6.9
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "Washer",
+     "from": [
+      -1.5,
+      7.5,
+      -0.5
+     ],
+     "to": [
+      1.5,
+      8.0,
+      2.5
+     ],
+     "rotationOrigin": [
+      -1.5,
+      7.5,
+      -0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.0,
+        8.5,
+        3.0,
+        9.0
+       ]
+      },
+      "east": {
+       "texture": "#iron-forged",
+       "uv": [
+        12.0,
+        4.5,
+        15.0,
+        5.0
+       ]
+      },
+      "south": {
+       "texture": "#iron-forged",
+       "uv": [
+        1.5,
+        8.0,
+        4.5,
+        8.5
+       ]
+      },
+      "west": {
+       "texture": "#iron-forged",
+       "uv": [
+        4.5,
+        15.0,
+        7.5,
+        15.5
+       ]
+      },
+      "up": {
+       "texture": "#iron-forged",
+       "uv": [
+        8.0,
+        1.5,
+        11.0,
+        4.5
+       ]
+      },
+      "down": {
+       "texture": "#iron-forged",
+       "uv": [
+        0.5,
+        12.0,
+        3.5,
+        15.0
+       ]
+      }
+     },
+     "children": []
+    },
+    {
+     "name": "Hinge",
+     "from": [
+      -0.6,
+      -4.18,
+      0.6
+     ],
+     "to": [
+      0.6,
+      -3.43,
+      1.4
+     ],
+     "rotationOrigin": [
+      -0.6,
+      -4.18,
+      0.6
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron5x",
+       "uv": [
+        11.5,
+        7.5,
+        12.7,
+        8.25
+       ]
+      },
+      "east": {
+       "texture": "#iron5x",
+       "uv": [
+        14.0,
+        12.0,
+        14.8,
+        12.75
+       ]
+      },
+      "south": {
+       "texture": "#iron5x",
+       "uv": [
+        1.5,
+        4.5,
+        2.7,
+        5.25
+       ]
+      },
+      "west": {
+       "texture": "#iron5x",
+       "uv": [
+        7.0,
+        15.0,
+        7.8,
+        15.75
+       ]
+      },
+      "up": {
+       "texture": "#iron5x",
+       "uv": [
+        2.0,
+        4.0,
+        3.2,
+        4.8
+       ]
+      },
+      "down": {
+       "texture": "#iron5x",
+       "uv": [
+        11.0,
+        7.0,
+        12.2,
+        7.8
+       ]
+      }
+     },
+     "children": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,743 @@
+{
+  "setup": "rolling-mill-walk",
+  "aim": "ray",
+  "description": "The rolling mill's pass walk by look ray: the grooved set fitted by a held click; a hot bloom refused on the output deck and fed from the input deck; one feed after another down the grooved route, each pass driven to its end and the piece taken back off the output deck, to the last gauge, where a further feed is refused; a pile the fitted wide set cannot roll is refused. AdvancePass stands in for the drive.",
+  "load": [
+    "game:wrench-iron",
+    "game:tongs"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "mill",
+        "code": "iiex:forming-rollingmill-n",
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "control": "rolls",
+        "face": "u",
+        "with": {
+          "stack": "iiex:rollset-grooved"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            1
+          ]
+        },
+        "control": "decksouth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 1100
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "control": "rolls",
+        "face": "u",
+        "with": {
+          "stack": "iiex:stock-bloom"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-bloom",
+        "count": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "info": {
+          "lang": "iiex:rollingmill-info-side"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "with": {
+          "stack": "iiex:rollset-flatwide"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollSet.Family",
+        "equals": "grooved"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "returns": true,
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 1100
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 200,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "mill"
+              },
+              "method": "AdvancePass",
+              "args": [
+                0.25,
+                1.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-bloom",
+        "attribute": {
+          "key": "stockThickness",
+          "equals": 1.75
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 200,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "mill"
+              },
+              "method": "AdvancePass",
+              "args": [
+                0.25,
+                1.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-bloom",
+        "attribute": {
+          "key": "stockThickness",
+          "equals": 1.5
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 200,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "mill"
+              },
+              "method": "AdvancePass",
+              "args": [
+                0.25,
+                1.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-bloom",
+        "attribute": {
+          "key": "stockThickness",
+          "equals": 1.25
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 200,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "mill"
+              },
+              "method": "AdvancePass",
+              "args": [
+                0.25,
+                1.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:squarebar",
+        "count": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 200,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "mill"
+              },
+              "method": "AdvancePass",
+              "args": [
+                0.25,
+                1.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-squarebar",
+        "attribute": {
+          "key": "stockThickness",
+          "equals": 0.75
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 200,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "mill"
+              },
+              "method": "AdvancePass",
+              "args": [
+                0.25,
+                1.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-squarebar",
+        "attribute": {
+          "key": "stockThickness",
+          "equals": 0.5
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "info": {
+          "lang": "iiex:rollingmill-info-finished"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-squarebar",
+        "count": 1
+      }
+    },
+    {
+      "place": {
+        "id": "wide",
+        "code": "iiex:forming-rollingmill-n",
+        "at": [
+          8,
+          0,
+          2
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "wide",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "control": "rolls",
+        "face": "u",
+        "with": {
+          "stack": "iiex:rollset-flatwide"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "wide",
+          "cell": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "with": {
+          "stack": "iiex:stock-pile2",
+          "temperature": 1100
+        },
+        "keep": true,
+        "returns": true,
+        "face": "u"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wide"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-pile2",
+        "count": 1
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:tongs": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:rollset-grooved",
+        "count": 1,
+        "until": "M10a"
+      },
+      {
+        "code": "iiex:rollset-flatwide",
+        "count": 2,
+        "until": "M10a"
+      },
+      {
+        "code": "iiex:stock-bloom",
+        "count": 3,
+        "until": "BH-C3"
+      },
+      {
+        "code": "iiex:stock-pile2",
+        "count": 1,
+        "until": "BH-C3"
+      }
+    ]
+  }
+}

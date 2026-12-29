@@ -1,0 +1,273 @@
+import type {
+  Box,
+  Composed,
+  ControlInfo,
+  ControlState,
+  Doc,
+  DocBox,
+  DocCell,
+} from "./api";
+import { drawKind } from "./role";
+import type { DrawnBox } from "./scene/viewport";
+
+/** The state a control is held at: above the stage it is Hidden whatever was chosen. With nothing chosen a form that is
+ * not the plain one is Hidden. */
+export function effectiveState(
+  control: ControlInfo,
+  stage: number,
+  chosen: Record<string, ControlState>,
+): ControlState {
+  if (control.stage > stage) return "Hidden";
+  const other = control.form !== null && control.form.name !== "plain";
+  return chosen[control.id] ?? (other ? "Hidden" : "Shown");
+}
+
+/** The controls that are forms of the same place as `control`, itself included; empty when it is no form. */
+export function formsOf(
+  controls: ControlInfo[],
+  control: ControlInfo,
+): ControlInfo[] {
+  const of = control.form?.of;
+  return of === undefined ? [] : controls.filter((c) => c.form?.of === of);
+}
+
+/** The states with `form` Shown and every other form of its place Hidden. */
+export function withForm(
+  controls: ControlInfo[],
+  chosen: Record<string, ControlState>,
+  form: ControlInfo,
+): Record<string, ControlState> {
+  const next = { ...chosen };
+  for (const c of formsOf(controls, form))
+    next[c.id] = c.id === form.id ? "Shown" : "Hidden";
+  return next;
+}
+
+/** The `states` query value, `id:State` for every control. */
+export function stateQuery(
+  controls: ControlInfo[],
+  stage: number,
+  chosen: Record<string, ControlState>,
+): string {
+  return controls
+    .map((c) => `${c.id}:${effectiveState(c, stage, chosen)}`)
+    .join(",");
+}
+
+/** The `states` query value of the states the panel set at this stage: a control above the stage is left to the
+ * stage, so the mesh keeps the elements the game draws for it. */
+export function chosenQuery(
+  controls: ControlInfo[],
+  stage: number,
+  chosen: Record<string, ControlState>,
+): string {
+  return controls
+    .filter((c) => c.stage <= stage && chosen[c.id])
+    .map((c) => `${c.id}:${chosen[c.id]}`)
+    .join(",");
+}
+
+/** The boxes the view draws: the composed collision, selection and particle boxes, each under its list's kind with its
+ * document box's control when the uid names one; a box both lists hold at the same place is drawn once, as body. */
+export function composedBoxes(doc: Doc, composed: Composed): DrawnBox[] {
+  const own = new Map<string, DocBox>();
+  for (const c of doc.cells) for (const b of c.boxes) own.set(b.uid, b);
+  const lists = ["collision", "selection", "particle"] as const;
+  return composed.cells.flatMap((c) => {
+    const key = (box: number[]) => box.join(",");
+    const selected = new Set(c.selection.map((p) => key(p.box)));
+    const solid = new Set(c.collision.map((p) => key(p.box)));
+    return lists.flatMap((list) =>
+      c[list].flatMap((p) => {
+        const both = selected.has(key(p.box)) && solid.has(key(p.box));
+        if (both && list === "selection") return [];
+        const kind = both && list === "collision" ? "body" : list;
+        return [
+          {
+            at: c.at,
+            kind,
+            hatched: hatched(own.get(p.uid)),
+            box: {
+              uid: p.uid,
+              kind,
+              box: p.box,
+              control: own.get(p.uid)?.control ?? p.id,
+              leaf: own.get(p.uid)?.leaf ?? null,
+              stage: own.get(p.uid)?.stage ?? 0,
+              until: own.get(p.uid)?.until ?? null,
+              collides: kind === "body" || kind === "collision",
+              selects: kind === "body" || kind === "selection",
+              particles: kind === "particle",
+            },
+          },
+        ];
+      }),
+    );
+  });
+}
+
+/** The doors set in a door that is not shut at this stage and these states: their leaves are not drawn. */
+export function nestedHidden(
+  controls: ControlInfo[],
+  stage: number,
+  chosen: Record<string, ControlState>,
+): Set<string> {
+  const of = new Map(controls.map((c) => [c.id, c]));
+  return new Set(
+    controls
+      .filter((c) => {
+        const outer = c.within ? of.get(c.within) : undefined;
+        return outer && effectiveState(outer, stage, chosen) !== "Shown";
+      })
+      .map((c) => c.id),
+  );
+}
+
+/** Every box of the document, drawn under its own kind, but the leaves of the doors in `hidden`. */
+export function rawBoxes(
+  doc: Doc,
+  hidden: Set<string> = new Set(),
+): DrawnBox[] {
+  return doc.cells.flatMap((c) =>
+    c.boxes
+      .filter((box) => !(box.kind === "door" && hidden.has(box.control ?? "")))
+      .map((box) => ({
+        at: c.at,
+        kind: drawKind(box, c),
+        hatched: hatched(box),
+        box,
+      })),
+  );
+}
+
+/** The boxes a cell's golden ships, drawn as the preview of a reset. */
+export function generatedBoxes(cells: DocCell[]): DrawnBox[] {
+  return cells.flatMap((c) =>
+    (c.generated ?? []).map((box) => ({
+      at: c.at,
+      kind: drawKind(box, c),
+      hatched: false,
+      box,
+    })),
+  );
+}
+
+/** A door leaf that is not the shut one draws hatched. */
+export function hatched(box: DocBox | undefined): boolean {
+  return box?.kind === "door" && box.leaf !== "shut";
+}
+
+export const keyOf = (at: number[]): string => at.join(",");
+
+export const uidCell = (uid: string): number[] =>
+  uid.split("/")[0].split(",").map(Number);
+
+/** The cells on the layer of `a` inside the rectangle `a`..`b`, in the document's order. */
+export function rectangle(doc: Doc, a: number[], b: number[]): number[][] {
+  const [x0, x1] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])];
+  const [z0, z1] = [Math.min(a[2], b[2]), Math.max(a[2], b[2])];
+  return doc.cells
+    .map((c) => c.at as number[])
+    .filter(
+      (c) =>
+        c[1] === a[1] && c[0] >= x0 && c[0] <= x1 && c[2] >= z0 && c[2] <= z1,
+    );
+}
+
+/** The box after `uid` in a cell, wrapping; `back` takes the one before. Null for a cell with no box. */
+export function nextBox(
+  boxes: DocBox[],
+  uid: string | null,
+  back: boolean,
+): string | null {
+  if (boxes.length === 0) return null;
+  const at = boxes.findIndex((b) => b.uid === uid);
+  const to = at < 0 ? (back ? boxes.length - 1 : 0) : at + (back ? -1 : 1);
+  return boxes[(to + boxes.length) % boxes.length].uid;
+}
+
+/** The step of a movement key: arrows follow the camera's ground axes, PageUp and PageDown go up and down. Null for
+ * any other key. */
+export function keyStep(
+  key: string,
+  axes: { away: Step; right: Step },
+): Step | null {
+  const neg = (v: Step): Step => [-v[0] || 0, -v[1] || 0, -v[2] || 0];
+  switch (key) {
+    case "ArrowUp":
+      return axes.away;
+    case "ArrowDown":
+      return neg(axes.away);
+    case "ArrowRight":
+      return axes.right;
+    case "ArrowLeft":
+      return neg(axes.right);
+    case "PageUp":
+      return [0, 1, 0];
+    case "PageDown":
+      return [0, -1, 0];
+    default:
+      return null;
+  }
+}
+
+/** The box with the face on the side of `dir` moved out by `amount` sixteenths, or in when `shrink`. */
+export function resized(
+  box: Box | number[],
+  dir: Step,
+  amount: number,
+  shrink: boolean,
+): number[] {
+  const out = [...box];
+  const sign = shrink ? -1 : 1;
+  for (let a = 0; a < 3; a++) {
+    if (dir[a] > 0) out[a + 3] += sign * amount;
+    if (dir[a] < 0) out[a] -= sign * amount;
+  }
+  return out;
+}
+
+/** The compass name of a world step: E and W on x, N and S on z, Up and Down on y. */
+export function worldName(d: Step): string {
+  if (d[0]) return d[0] > 0 ? "E x+" : "W x-";
+  if (d[2]) return d[2] > 0 ? "S z+" : "N z-";
+  return d[1] > 0 ? "up y+" : "down y-";
+}
+
+/** Why a control's boxes are not in the game now, null when they are: the stage is below it or it is set Hidden. */
+export function hiddenBy(
+  box: DocBox,
+  controls: ControlInfo[],
+  stage: number,
+  chosen: Record<string, ControlState>,
+): string | null {
+  if (box.stage > stage) return `stands from stage ${box.stage}`;
+  if (box.until !== null && box.until <= stage)
+    return `gone from stage ${box.until}`;
+  const c = controls.find((x) => x.id === box.control);
+  if (!c) return null;
+  if (c.stage > stage) return `${c.id} above stage ${stage}`;
+  return effectiveState(c, stage, chosen) === "Hidden"
+    ? `${c.id} Hidden`
+    : null;
+}
+
+/** The box's size as `w x h x d` in sixteenths. */
+export const sizeText = (b: number[]): string =>
+  `${b[3] - b[0]} x ${b[4] - b[1]} x ${b[5] - b[2]}`;
+
+/** A move of one sixteenth on x, y and z. */
+export type Step = [number, number, number];
+
+/** The world axis nearest a view direction on the ground (`fx`, `fz`, any length), as a step of one, and the axis to its
+ * right; at exactly 45 degrees x wins, and a direction straight down counts as looking north (-z). */
+export function groundAxes(
+  fx: number,
+  fz: number,
+): { away: Step; right: Step } {
+  const away: Step =
+    fx !== 0 && Math.abs(fx) >= Math.abs(fz)
+      ? [Math.sign(fx), 0, 0]
+      : [0, 0, Math.sign(fz) || -1];
+  return { away, right: [-away[2], 0, away[0]] };
+}

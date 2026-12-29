@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "iiex:smallflask",
+  "name": "iiex:castingstation-smallflask",
+  "action": "iiex:jobmachine-smallflask-action",
+  "blocks": ["iiex:casting-smallflask-*"],
+  "department": "foundry",
+  "work": "casting",
+  "data": {
+    "moulds": ["open"],
+    "sand": {
+      "base": "iiex:casting/smallflask-filling-base",
+      "half": "iiex:casting/smallflask-filling-half",
+      "item": "iiex:greensand"
+    },
+    "surface": "exlib:casting/filling"
+  }
+}

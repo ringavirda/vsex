@@ -1,0 +1,124 @@
+{
+  "shape": "longflask-filling-castbedsection-right-proposed.json",
+  "pour": {
+    "station": "long",
+    "mould": "closed",
+    "cast": "castbedsection-cast",
+    "pattern": "pattern-castbedsection",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          -1.375,
+          0,
+          1,
+          0,
+          -14.4732,
+          0,
+          0,
+          1,
+          -7.25,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            -2.9,
+            14,
+            25,
+            -2,
+            15.6
+          ],
+          [
+            23,
+            -2.9,
+            12,
+            25,
+            -2,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Sprue",
+        "kind": "sprue",
+        "boxes": [
+          [
+            23,
+            -9,
+            10,
+            25,
+            -2,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            23.5,
+            -9,
+            8.6875,
+            24.5,
+            -8,
+            10
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Riser1",
+        "kind": "riser",
+        "boxes": [
+          [
+            14.625,
+            -5.7232,
+            -7,
+            18.625,
+            -2,
+            -4
+          ]
+        ]
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 2738,
+      "share": 182
+    },
+    "cavity": [
+      [
+        8.625,
+        -12.9732,
+        -7.5,
+        24.625,
+        -5.7232,
+        9
+      ]
+    ],
+    "exposure": 1.2808,
+    "job": {
+      "count": 1,
+      "for": "iiex:lathe-bedsection"
+    },
+    "fit": 1,
+    "class": "closed",
+    "side": "right",
+    "pair": "longflask-cope-filling-castbedsection-right"
+  }
+}

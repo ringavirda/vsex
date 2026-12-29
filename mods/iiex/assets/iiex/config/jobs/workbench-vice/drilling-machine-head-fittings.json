@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/drilling-machine-head-fittings",
+  "name": "Drilling Machine Head Fittings (on the Top)",
+  "aliases": ["iiex:drilling machine head fittings (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-drillpress-headfittings" }],
+  "outputs": [{ "type": "item", "code": "iiex:drillpress-headfittings" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 6,
+        "cuts": true,
+        "help": "iiex:craftstep-drillpress-headfittings-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 4,
+        "cuts": true,
+        "help": "iiex:craftstep-drillpress-headfittings-2"
+      },
+      {
+        "tool": "iiex:calipers-*",
+        "seconds": 2,
+        "help": "iiex:craftstep-drillpress-headfittings-3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/bellyhelve-propstand",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-bellyhelve-propstand"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bellyhelve-propstand"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "propstand",
+    "clip": "feed-d6"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 2.812,
+    "wear": 1
+  }
+}

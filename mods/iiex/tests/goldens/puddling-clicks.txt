@@ -1,0 +1,1086 @@
+unbuilt | shut | bed cell
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | own bed
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | opening, main leaf
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | opening, small door
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | leaf cell
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | lever
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | lever chain
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | tap
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | board
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+unbuilt | shut | body
+  client takes; server takes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-unbuilt] <= fettle, short fettle, pig, chunk
+hot empty | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+hot empty | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+hot empty | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+hot empty | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+hot empty | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+hot empty | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+hot empty | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes fettled=True hand=1 <= fettle
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, chunk
+hot empty | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes fettled=True hand=1 <= fettle
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, chunk
+hot empty | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes fettled=True hand=1 <= fettle, fettle+ctrl
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, pig+ctrl, chunk, chunk+ctrl
+hot empty | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes fettled=True hand=1 <= fettle, fettle+ctrl
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, pig+ctrl, chunk, chunk+ctrl
+hot empty | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+hot empty | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+fettled | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+fettled | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+fettled | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+fettled | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+fettled | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+fettled | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-fettled] <= fettle, short fettle
+  client takes; server takes pigs=1 hand=1 <= pig
+  client takes; server takes chunks=1 hand=1 <= chunk
+fettled | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-fettled] <= fettle, short fettle
+  client takes; server takes pigs=1 hand=1 <= pig
+  client takes; server takes chunks=1 hand=1 <= chunk
+fettled | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-fettled] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes pigs=1 hand=1 <= pig, pig+ctrl
+  client takes; server takes chunks=1 hand=1 <= chunk, chunk+ctrl
+fettled | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-fettled] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes pigs=1 hand=1 <= pig, pig+ctrl
+  client takes; server takes chunks=1 hand=1 <= chunk, chunk+ctrl
+fettled | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+fettled | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | bed cell
+  client takes; server takes [iiex-hearth-mainshut] <= empty, paddle, fettle, short fettle, pig, chunk
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+charged cold | shut | own bed
+  client takes; server takes [iiex-hearth-mainshut] <= empty, paddle, fettle, short fettle, pig, chunk
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+charged cold | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | small open | bed cell
+  client takes; server takes [iiex-hearth-mainshut] <= empty, paddle, fettle, short fettle, pig, chunk
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+charged cold | small open | own bed
+  client takes; server takes [iiex-hearth-mainshut] <= empty, paddle, fettle, short fettle, pig, chunk
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+charged cold | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+charged cold | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+charged cold | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | main open | bed cell
+  client takes; server takes pigs=3 given 1xpig <= empty
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-fettled] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+  client takes; server takes <= casing iron, held block
+charged cold | main open | own bed
+  client takes; server takes pigs=3 given 1xpig <= empty
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-fettled] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+  client takes; server takes <= casing iron, held block
+charged cold | main open | opening, main leaf
+  client takes; server takes pigs=3 given 1xpig <= empty, empty+ctrl
+  client takes press taken; server takes main=False press taken <= empty+shift, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-fettled] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+charged cold | main open | opening, small door
+  client takes; server takes pigs=3 given 1xpig <= empty, empty+ctrl
+  client takes press taken; server takes small=True press taken <= empty+shift, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-fettled] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+charged cold | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+charged cold | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+melting | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+melting | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+melting | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+melting | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+melting | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+melting | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+melting | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+melting | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+melting | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+melting | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-nobath] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+melting | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+boiling | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+boiling | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-boiling] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+boiling | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+boiling | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes working=True <= rabble, rabble+ctrl
+boiling | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes working=True <= rabble, rabble+ctrl
+boiling | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-boiling] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes working=True <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-bathlive] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+boiling | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes working=True <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-bathlive] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+boiling | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes working=True <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-bathlive] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+boiling | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes working=True <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-bathlive] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+boiling | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-boiling] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+boiling | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+balls to draw | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+balls to draw | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-ballstands] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+balls to draw | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+balls to draw | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes balls=2/4 working=True <= rabble, rabble+ctrl
+balls to draw | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes balls=2/4 working=True <= rabble, rabble+ctrl
+balls to draw | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-ballstands] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes balls=2/4 working=True <= rabble
+  client takes; server takes working=True <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-ballstodraw] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+balls to draw | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes balls=2/4 working=True <= rabble
+  client takes; server takes working=True <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-ballstodraw] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+balls to draw | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes balls=2/4 working=True <= rabble, rabble+ctrl
+  client takes; server takes working=True <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-ballstodraw] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+balls to draw | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes balls=2/4 working=True <= rabble, rabble+ctrl
+  client takes; server takes working=True <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-ballstodraw] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+balls to draw | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-ballstands] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+balls to draw | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+worked out | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+worked out | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes plugged=False <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+worked out | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+worked out | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+worked out | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+worked out | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes plugged=False <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-workedout] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-bathlive] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+worked out | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-workedout] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-bathlive] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+worked out | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-bathlive] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+worked out | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-bathlive] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+worked out | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes plugged=False <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+worked out | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+open tap | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+open tap | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | shut | tap
+  client takes; server takes <= empty, rabble
+  client passes; server passes <= paddle, crowbar, chisel, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes plugged=True hand=1 <= clay
+  client takes; server takes [iiex-tapnotenoughclay] <= short clay
+open tap | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+open tap | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+open tap | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+open tap | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+open tap | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | small open | tap
+  client takes; server takes <= empty, rabble
+  client passes; server passes <= paddle, crowbar, chisel, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes plugged=True hand=1 <= clay
+  client takes; server takes [iiex-tapnotenoughclay] <= short clay
+open tap | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-workedout] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-bathlive] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+open tap | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-workedout] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes [iiex-hearth-bathlive] <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+open tap | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-bathlive] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+open tap | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-workedout] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-bathlive] <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+open tap | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | main open | tap
+  client takes; server takes <= empty, rabble
+  client passes; server passes <= paddle, crowbar, chisel, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes plugged=True hand=1 <= clay
+  client takes; server takes [iiex-tapnotenoughclay] <= short clay
+open tap | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | shut | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+open tap, bare bed | shut | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+open tap, bare bed | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | shut | tap
+  client takes; server takes <= empty, rabble
+  client passes; server passes <= paddle, crowbar, chisel, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes plugged=True hand=1 <= clay
+  client takes; server takes [iiex-tapnotenoughclay] <= short clay
+open tap, bare bed | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | small open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+open tap, bare bed | small open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+open tap, bare bed | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+open tap, bare bed | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+open tap, bare bed | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | small open | tap
+  client takes; server takes <= empty, rabble
+  client passes; server passes <= paddle, crowbar, chisel, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes plugged=True hand=1 <= clay
+  client takes; server takes [iiex-tapnotenoughclay] <= short clay
+open tap, bare bed | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | main open | bed cell
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-tapopen] <= fettle
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, chunk
+open tap, bare bed | main open | own bed
+  client takes; server takes <= empty, casing iron, held block
+  client takes; server takes [iiex-hearth-nobath] <= rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, chisel, clay, short clay, stick
+  client takes; server takes [iiex-hearth-tapopen] <= fettle
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, chunk
+open tap, bare bed | main open | opening, main leaf
+  client takes press taken; server takes main=False press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-tapopen] <= fettle, fettle+ctrl
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, pig+ctrl, chunk, chunk+ctrl
+open tap, bare bed | main open | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble+shift, paddle+shift, crowbar, chisel, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-nobath] <= rabble, rabble+ctrl
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes [iiex-hearth-tapopen] <= fettle, fettle+ctrl
+  client takes; server takes [iiex-hearth-fettlefew] <= short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-needsfettle] <= pig, pig+ctrl, chunk, chunk+ctrl
+open tap, bare bed | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | main open | tap
+  client takes; server takes <= empty, rabble
+  client passes; server passes <= paddle, crowbar, chisel, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes plugged=True hand=1 <= clay
+  client takes; server takes [iiex-tapnotenoughclay] <= short clay
+open tap, bare bed | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+open tap, bare bed | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | bed cell
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+set bath | shut | own bed
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+set bath | shut | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | opening, small door
+  client takes press taken; server takes small=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-frozen] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | shut | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | small open | bed cell
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+set bath | small open | own bed
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty
+  client takes; server takes [iiex-hearth-doorshut] <= rabble
+  client takes; server takes [iiex-hearth-mainshut] <= paddle, chisel, fettle, short fettle, pig, chunk
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes <= casing iron, held block
+set bath | small open | opening, main leaf
+  client takes press taken; server takes main=True press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-bathfrozen] <= rabble, rabble+ctrl
+set bath | small open | opening, small door
+  client takes press taken; server takes small=False press taken <= empty, rabble+shift, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-bathfrozen] <= rabble, rabble+ctrl
+set bath | small open | leaf cell
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | small open | lever
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | small open | lever chain
+  client takes press taken; server takes main=True press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | small open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-frozen] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | small open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | small open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | main open | bed cell
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty, rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes wear=99 given 1xmetalchunk-pigiron <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+  client takes; server takes <= casing iron, held block
+set bath | main open | own bed
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty, rabble
+  client takes; server takes [iiex-hearth-noball] <= paddle
+  client passes; server passes <= crowbar, clay, short clay, stick
+  client takes; server takes wear=99 given 1xmetalchunk-pigiron <= chisel
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, short fettle
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, chunk
+  client takes; server takes <= casing iron, held block
+set bath | main open | opening, main leaf
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty, empty+ctrl, rabble, rabble+ctrl
+  client takes press taken; server takes main=False press taken <= empty+shift, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes wear=99 given 1xmetalchunk-pigiron <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+set bath | main open | opening, small door
+  client takes; server takes [iiex-hearth-bathfrozen] <= empty, empty+ctrl, rabble, rabble+ctrl
+  client takes press taken; server takes small=True press taken <= empty+shift, rabble+shift, paddle+shift, crowbar, chisel+shift, clay, short clay, fettle+shift, short fettle+shift, pig+shift, chunk+shift, casing iron, held block, stick
+  client takes; server takes [iiex-hearth-noball] <= paddle, paddle+ctrl
+  client takes; server takes wear=99 given 1xmetalchunk-pigiron <= chisel, chisel+ctrl
+  client takes; server takes [iiex-hearth-fettleheat] <= fettle, fettle+ctrl, short fettle, short fettle+ctrl
+  client takes; server takes [iiex-hearth-cannotcharge] <= pig, pig+ctrl, chunk, chunk+ctrl
+set bath | main open | leaf cell
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | main open | lever
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | main open | lever chain
+  client takes press taken; server takes main=False press taken <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | main open | tap
+  client takes; server takes [iiex-tap-plugneedsrabble] <= empty
+  client takes; server takes [iiex-puddlingtap-frozen] <= rabble
+  client passes; server passes <= paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | main open | board
+  client passes; server passes <= empty, rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick
+set bath | main open | body
+  client takes; server takes <= empty
+  client passes; server passes <= rabble, paddle, crowbar, chisel, clay, short clay, fettle, short fettle, pig, chunk, casing iron, held block, stick

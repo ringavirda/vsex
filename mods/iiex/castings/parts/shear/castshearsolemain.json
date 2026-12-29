@@ -1,0 +1,41 @@
+{
+  "blank": "castshearsolemain",
+  "size": [
+    16.25,
+    4.0,
+    13.0
+  ],
+  "form": {
+    "shape": "items/cast-shear-solemain-proposed.json",
+    "sha": "bde6768",
+    "groups": [
+      "SoleMain"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:forming-shear-ns"
+  },
+  "type": "castshearsolemain",
+  "lie": {
+    "x": {
+      "axis": "z",
+      "offset": 8.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto"
+}

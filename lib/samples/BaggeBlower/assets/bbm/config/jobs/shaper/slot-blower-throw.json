@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:shaper/slot-blower-throw",
+  "machine": "iiex:shaper",
+  "inputs": [{ "type": "item", "code": "bbm:blower-throw-turned" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-throw" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 1 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "throw", "clip": "feed-boss" },
+  "work": { "step": "slot", "material": "castiron", "wear": 1 }
+}

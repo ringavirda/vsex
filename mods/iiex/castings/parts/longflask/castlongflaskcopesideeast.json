@@ -1,0 +1,48 @@
+{
+  "blank": "castlongflaskcopesideeast",
+  "size": [
+    1.9,
+    8.9,
+    30.0
+  ],
+  "form": {
+    "shape": "items/cast-longflask-copesideeast-proposed.json",
+    "sha": "e7482d5",
+    "groups": [
+      "Side",
+      "Side2"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 2,
+    "for": "casting-longflask#7"
+  },
+  "type": "castlongflaskcopesideeast",
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 4.0
+    },
+    "y": {
+      "axis": "-x",
+      "offset": 5.5
+    },
+    "z": {
+      "axis": "z",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castlongflaskcopesideeast.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castlongflaskcopesideeast-right.json"
+    }
+  }
+}

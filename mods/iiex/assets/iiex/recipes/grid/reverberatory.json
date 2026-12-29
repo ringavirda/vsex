@@ -1,0 +1,661 @@
+[
+  {
+    "name": "Reheat Furnace Core",
+    "ingredientPattern": "BPB,RCR,BBB",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-heatingcore-{tier}-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 4
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 2
+      },
+      "C": {
+        "type": "item",
+        "code": "game:clay-fire",
+        "quantity": 8
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Hearth",
+    "ingredientPattern": "S",
+    "width": 1,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlinghearth-n"
+    },
+    "ingredients": {
+      "S": {
+        "type": "item",
+        "code": "iiex:cast-puddlinghearth-sides"
+      }
+    }
+  },
+  {
+    "name": "Puddling Roof",
+    "ingredientPattern": "P",
+    "width": 1,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingroof-n"
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:plank-*",
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "name": "Puddling Chimney Top",
+    "ingredientPattern": "C",
+    "width": 1,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingtop-n"
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "iiex:cast-puddlingchimneytop"
+      }
+    }
+  },
+  {
+    "name": "Puddling Damper Pull",
+    "ingredientPattern": "CC",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingpull-n"
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "iiex:castplate-casing",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Hollow Fire",
+    "ingredientPattern": "B",
+    "width": 1,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-hollowfire",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-hollowfire-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 13
+      }
+    }
+  },
+  {
+    "name": "Reheat Hearth",
+    "ingredientPattern": "_H_,VVV,VVV",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-heatinghearth-n"
+    },
+    "ingredients": {
+      "V": {
+        "type": "item",
+        "code": "iiex:castplate-casing",
+        "quantity": 1
+      },
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      }
+    }
+  },
+  {
+    "name": "Coke Oven Door",
+    "ingredientPattern": "PRC,BSB",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-cokechargedoor-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-tier3",
+        "quantity": 2
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 3
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 2
+      },
+      "S": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 8
+      },
+      "C": {
+        "type": "item",
+        "code": "iiex:chain-iron",
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "name": "Heating Furnace Door",
+    "ingredientPattern": "_H_,PSP,BBB",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-chargedoor-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-tier3",
+        "quantity": 2
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 2
+      },
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      }
+    }
+  },
+  {
+    "name": "Firebox",
+    "ingredientPattern": "BBB,RRR,BBB",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-firebox-{tier}-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "R": {
+        "type": "item",
+        "code": "iiex:castgratebar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-black"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-black",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-brown"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-brown",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-cream"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-cream",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-gray"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-gray",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-orange"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-orange",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-red"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-red",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-tan"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-tan",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-clinker"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-clinker",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:burnedbrick-fire"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:refractorybrick-fired-tier1"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-tier1",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:refractorybrick-fired-tier2"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-tier2",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Puddling Firebox",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-puddlinghearth",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-puddlingfirebox-n",
+      "attributes": {
+        "common": "game:refractorybrick-fired-tier3"
+      }
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-tier3",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  }
+]

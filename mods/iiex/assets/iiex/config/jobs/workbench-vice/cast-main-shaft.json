@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/cast-main-shaft",
+  "name": "Cast Main Shaft (at the Vice)",
+  "aliases": ["iiex:cast main shaft (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:castshaft" }],
+  "outputs": [{ "type": "block", "code": "iiex:mpenergy-shaft-main-ns" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": {
+    "seat": "vice",
+    "pose": { "origin": [2.62, 17.1, 17.625], "rotation": [0, 180, 90], "output": [90, 0, 0] }
+  },
+  "work": {
+    "steps": [
+      { "tool": "iiex:file-*", "hits": 4, "help": "iiex:craftstep-castshaft-1" },
+      { "tool": "iiex:handdrill-*", "seconds": 4, "help": "iiex:craftstep-castshaft-2" },
+      { "tool": "iiex:file-*", "hits": 2, "help": "iiex:craftstep-castshaft-3" }
+    ]
+  }
+}

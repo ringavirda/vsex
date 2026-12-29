@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "sashweights:boxflask",
+  "name": "sashweights:castingstation-boxflask",
+  "action": "sashweights:jobmachine-boxflask-action",
+  "blocks": ["sashweights:boxflask"],
+  "department": "foundry",
+  "work": "casting",
+  "data": {
+    "moulds": ["open"],
+    "sand": {
+      "base": "sashweights:block/boxflask/sand-base",
+      "half": "sashweights:block/boxflask/sand-half",
+      "item": "game:sand-*"
+    },
+    "surface": "exlib:casting/filling"
+  }
+}

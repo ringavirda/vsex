@@ -1,0 +1,3553 @@
+{
+  "setup": "lathe-rollset",
+  "description": "The lathe as a player meets it after the play-power plant. The design table and the workbench stand, the lathe diagram and the five roll diagrams (a second wide-roll one) are drafted on the table with charcoal and parchment, the steel cutter, the scraper bit, the screw blank and the brass screw box blank are smithed at an anvil, the bit and a stick make the scraper at the bench, and at the bench and the vice the player threads six bolts at the screw plate and crafts the parts of the lathe: nine turned rods, seven feed screws, two bushes, six pinions, a spur gear, three cast mains, the cross slide, five planed bed sections, the headstock, the brackets, the saddle, the poppet, the faceplate, the spindle assembly and the lathe frame from its diagram, then the shaped rolling mill chock. The plant of play-power is laid again turned a quarter, the wheel facing east so the main runs forward from it (wheel, coupling, flywheel, three cast mains) with the lathe standing south-facing on its end, so its drive cell (19, 2, 13) is the next cell of the main and the network there holds eight nodes; the lathe is raised through its stages by complete. The run: the cutter is fitted and an iron rod is mounted at 30 s; the turret is held for 1 s, which cuts the rod to a little over half and, released, leaves it there (the pose reads feed-l4); held longer it finishes the rod, which the chuck gives back as a turned rod leaving an iron cuttings stack. Each of the other jobs follows by a held turret: a brass bush from its slug (seven brass cuttings), a cast shaft, the chock, the screw blank (millscale), the brass screw box blank (a thread, no chips) and the five rolls, a top and a bottom of the flat set, a top and a bottom of the grooved set and two wide rolls, each cut with its diagram type held in the off hand; each output is read in the chuck, taken, and the chips are counted. At the bench the rolls are paired into a flat, a grooved and a wide flat roll set (a bench grid recipe, not the vice). Last the chuck stands empty and the turret is held for 12 s, the main running slower than with the standing at 0. Variants: released (the cut stands at its progress and the turret frame while released, and finishes when held again), no-diagram (a roll blank with no diagram in the off hand is not cut until the diagram is held), diagram-kept (a second diagram held in the off hand mid-cut leaves the piece the first type), no-cutter (no tool reads NoTool, nothing cuts until the cutter is fitted), worn-cutter (a cutter with 1 point of durability finishes one job and is spent, the next piece reads NoTool and is not cut), starved (the sluice shut, the main wound down to 0, a held turret cuts nothing; opened, the rod is cut), unbuilt (a lathe not raised takes no cutter, piece or hold), tailstock (idle with nothing mounted, feed-l4 for the short rod, idle after it is taken out, feed-l1 for the roll blank). Held holds keep running after a job ends. Stand-ins and grants: the bolt blanks, screw plate, file, calipers, rendered fat and three cast-iron ingots, the trowel and leg vice, the cast mains' cast shafts (four, the fourth turned on the lathe), the lathe's castings (six half sole plates, five bed sections, headstock kit, slide, saddle, poppet, faceplate, brackets kit), seven cast gear blanks, three brass bush blanks and the cast chock are granted, the lathe's cast and pit-poured parts having no flask in the file; the cast roll blanks and the pieces named in a mount and the diagrams named in an off hand are given by the step's stacks. The kind's standing is 30 N*m.",
+  "load": [
+    "game:wrench-iron",
+    "game:saw-iron",
+    "game:knife-generic-iron",
+    "game:water-still-7",
+    "game:water-*",
+    "game:workitem-iron",
+    "game:workitem-steel",
+    "game:workitem-brass"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:legvice"
+        }
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          8,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-steel",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:machinecutter-steel"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:scraperbit-iron"
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:scraper-iron"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rollingmill-screwblank"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-brass",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rollingmill-screwboxblank"
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-lathe",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-item-rollersflat-top",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-item-rollersflat-bottom",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-item-rollersgrooved-top",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-item-rollersgrooved-bottom",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-item-rollersflatwide",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-item-rollersflatwide",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 6
+        },
+        "seconds": 12.5
+      },
+      "gives": {
+        "iiex:bolt": 6
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:turnedrod-iron",
+        "at": {
+          "of": "bench"
+        },
+        "times": 9
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:feedscrew",
+        "at": {
+          "of": "bench"
+        },
+        "times": 7
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:bush-brass",
+        "at": {
+          "of": "bench"
+        },
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:gearblanksmall-drilled",
+        "at": {
+          "of": "bench"
+        },
+        "times": 6
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pinion",
+        "at": {
+          "of": "bench"
+        },
+        "times": 6
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:gearblankspur-drilled",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:spurgear",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:mpenergy-shaft-main-ns",
+        "at": {
+          "of": "bench"
+        },
+        "times": 3
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:lathe-crossslide",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:shaped-rollingmill-chock",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:lathe-bedsection",
+        "at": {
+          "of": "bench"
+        },
+        "times": 5
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:lathe-headstock",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:lathe-brackets",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:lathe-saddle",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:lathe-poppet",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:lathe-faceplate",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:assembly-lathespindle",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:forming-lathe-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          11,
+          2,
+          16
+        ],
+        "to": [
+          13,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          13,
+          3,
+          16
+        ],
+        "to": [
+          13,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          11,
+          3,
+          16
+        ],
+        "to": [
+          11,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-e",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          14,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-w-drawn",
+        "at": [
+          15,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-we",
+        "at": [
+          16,
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          17,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          18,
+          2,
+          13
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "lathe",
+        "code": "iiex:forming-lathe-s",
+        "at": [
+          20,
+          2,
+          13
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-2",
+        "from": [
+          12,
+          3,
+          16
+        ],
+        "to": [
+          12,
+          3,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-3",
+        "from": [
+          12,
+          3,
+          17
+        ],
+        "to": [
+          12,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-4",
+        "from": [
+          12,
+          3,
+          18
+        ],
+        "to": [
+          12,
+          3,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-5",
+        "from": [
+          12,
+          3,
+          19
+        ],
+        "to": [
+          12,
+          3,
+          19
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-6",
+        "from": [
+          12,
+          3,
+          20
+        ],
+        "to": [
+          12,
+          3,
+          20
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-7",
+        "from": [
+          12,
+          3,
+          21
+        ],
+        "to": [
+          12,
+          3,
+          21
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          12,
+          3,
+          22
+        ],
+        "to": [
+          12,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    }
+  ],
+  "seconds": 286,
+  "during": [
+    {
+      "at": 29,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "IsConstructed",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              19,
+              2,
+              13
+            ],
+            "network": "mpshaft",
+            "member": "Speed",
+            "min": 2.9
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              19,
+              2,
+              13
+            ],
+            "network": "mpshaft",
+            "member": "Store.NodeCount",
+            "equals": 8
+          }
+        }
+      ]
+    },
+    {
+      "at": 30,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                1,
+                1,
+                -1
+              ]
+            },
+            "control": "cutter",
+            "with": {
+              "stack": "iiex:machinecutter-steel"
+            },
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "control": "tailstock",
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "game:rod-iron"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "game:rod-iron"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 1,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "Ready"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "min": 0.05,
+            "max": 0.95
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "IsCutting",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "game:rod-iron"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 4,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:turnedrod-iron"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-iron",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 38,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:bushblank-brass"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:bushblank-brass"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 11,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:bush-brass"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-brass",
+            "count": 7
+          }
+        }
+      ]
+    },
+    {
+      "at": 62,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:shaped-rollingmill-chock"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:shaped-rollingmill-chock"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 5,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:rollingmill-chock"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-castiron",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 70,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "control": "tailstock",
+            "with": {
+              "stack": "iiex:rollingmill-screwblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:rollingmill-screwblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:rollingmill-screwblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 5,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:rollingmill-screw"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:millscale",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 78,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:rollingmill-screwboxblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:rollingmill-screwboxblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 6,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:rollingmill-screwboxblank-threaded"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        }
+      ]
+    },
+    {
+      "at": 86,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "control": "tailstock",
+            "with": {
+              "stack": "iiex:castrollerblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:castrollerblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:castrollerblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "offHand": {
+              "stack": "iiex:diagram-item-rollersflat-top"
+            },
+            "seconds": 32,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:roll-flat-top"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-castiron",
+            "count": 41
+          }
+        }
+      ]
+    },
+    {
+      "at": 121,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:castrollerblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:castrollerblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "control": "turret",
+            "offHand": {
+              "stack": "iiex:diagram-item-rollersflat-bottom"
+            },
+            "seconds": 21,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:roll-flat-bottom"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-castiron",
+            "count": 28
+          }
+        }
+      ]
+    },
+    {
+      "at": 145,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:castrollerblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:castrollerblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "offHand": {
+              "stack": "iiex:diagram-item-rollersgrooved-top"
+            },
+            "seconds": 21,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:roll-grooved-top"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-castiron",
+            "count": 49
+          }
+        }
+      ]
+    },
+    {
+      "at": 169,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:castrollerblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:castrollerblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "control": "turret",
+            "offHand": {
+              "stack": "iiex:diagram-item-rollersgrooved-bottom"
+            },
+            "seconds": 21,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:roll-grooved-bottom"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-castiron",
+            "count": 36
+          }
+        }
+      ]
+    },
+    {
+      "at": 193,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:castrollerblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:castrollerblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "offHand": {
+              "stack": "iiex:diagram-item-rollersflatwide"
+            },
+            "seconds": 21,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:roll-flatwide"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-castiron",
+            "count": 44
+          }
+        }
+      ]
+    },
+    {
+      "at": 217,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "with": {
+              "stack": "iiex:castrollerblank"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:castrollerblank"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "control": "turret",
+            "offHand": {
+              "stack": "iiex:diagram-item-rollersflatwide"
+            },
+            "seconds": 21,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": "iiex:roll-flatwide"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Progress",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "Verdict",
+            "equals": "NoJob"
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "control": "chuck",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "lathe"
+            },
+            "member": "_piece",
+            "equals": ""
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "lathe",
+              "cell": [
+                0,
+                0,
+                0
+              ]
+            },
+            "control": "bed",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:cuttings-castiron",
+            "count": 44
+          }
+        }
+      ]
+    },
+    {
+      "at": 241,
+      "steps": [
+        {
+          "craft": {
+            "output": "iiex:rollset-flat",
+            "at": {
+              "of": "bench"
+            }
+          }
+        },
+        {
+          "craft": {
+            "output": "iiex:rollset-grooved",
+            "at": {
+              "of": "bench"
+            }
+          }
+        },
+        {
+          "craft": {
+            "output": "iiex:rollset-flatwide",
+            "at": {
+              "of": "bench"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 244,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "lathe"
+            },
+            "control": "turret",
+            "seconds": 12,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              19,
+              2,
+              13
+            ],
+            "network": "mpshaft",
+            "member": "Speed",
+            "min": 4.0,
+            "max": 4.02
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "lathe": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsCutting",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              {
+                "member": "Verdict"
+              }
+            ]
+          },
+          "progress": {
+            "member": "Progress",
+            "unit": "x"
+          },
+          "main": {
+            "at": [
+              19,
+              2,
+              13
+            ],
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "nodes": {
+            "at": [
+              19,
+              2,
+              13
+            ],
+            "network": "mpshaft",
+            "member": "Store.NodeCount",
+            "unit": "n"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1,
+      "iiex/setups/pit-flask": 3
+    },
+    "gathered": {
+      "game:charcoal": 7,
+      "game:paper-parchment": 7,
+      "game:rod-iron": 40,
+      "game:metalplate-iron": 4,
+      "game:metalnailsandstrips-iron": 29,
+      "game:ingot-iron": 2,
+      "game:ingot-steel": 1,
+      "game:ingot-brass": 1,
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:saw-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:stick": 1,
+      "game:anvil-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:boltblank",
+        "count": 6,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "game:fat-rendered",
+        "count": 4,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:ingot-castiron",
+        "count": 3,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:castsoleplate-half",
+        "count": 6,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castbedsection",
+        "count": 5,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-lathe-headstock",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castslide",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-lathe-saddle",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-lathe-poppet",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-lathe-faceplate",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-lathe-brackets",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castgearblankpinion",
+        "count": 6,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castgearblankspur",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:bushblank-brass",
+        "count": 3,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-rollingmill-chock",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 4,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:castshaft",
+        "count": 3,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:rackbar",
+        "count": 5,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:crankhandle",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:lever",
+        "count": 1,
+        "until": "CL1"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "iiex:rollingmill-chock": 1,
+        "iiex:rollingmill-screw": 1,
+        "iiex:rollingmill-screwboxblank-threaded": 1
+      }
+    }
+  },
+  "timeout": 6000,
+  "variants": {
+    "released": {
+      "seconds": 50,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "wait": {
+                "seconds": 2
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 1,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "min": 0.3,
+                "max": 0.7
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "IsCutting",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Frame",
+                "min": 49.7,
+                "max": 89.3
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "CurrentPose.Rest",
+                "equals": "feed-l4"
+              }
+            },
+            {
+              "wait": {
+                "seconds": 4
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "min": 0.3,
+                "max": 0.7
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Frame",
+                "min": 49.7,
+                "max": 89.3
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "game:rod-iron"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 6,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:turnedrod-iron"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "no-diagram": {
+      "seconds": 91,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "iiex:castrollerblank"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "iiex:castrollerblank"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 14,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:castrollerblank"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "offHand": {
+                  "stack": "iiex:diagram-item-rollersflat-top"
+                },
+                "seconds": 21,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:roll-flat-top"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "diagram-kept": {
+      "seconds": 91,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "iiex:castrollerblank"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "iiex:castrollerblank"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "offHand": {
+                  "stack": "iiex:diagram-item-rollersflat-top"
+                },
+                "seconds": 12,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "min": 0.03,
+                "max": 0.5
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "offHand": {
+                  "stack": "iiex:diagram-item-rollersflat-bottom"
+                },
+                "seconds": 21,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:roll-flat-top"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "no-cutter": {
+      "seconds": 50,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 3,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Verdict",
+                "equals": "NoTool"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "game:rod-iron"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 6,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:turnedrod-iron"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "worn-cutter": {
+      "seconds": 60,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel",
+                  "durability": 1
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 6,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:turnedrod-iron"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 3,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Verdict",
+                "equals": "NoTool"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "game:rod-iron"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "starved": {
+      "seconds": 200,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true
+              }
+            },
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true,
+                      "keys": [
+                        "sneak"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "wait": {
+                "until": {
+                  "at": [
+                    19,
+                    2,
+                    13
+                  ],
+                  "network": "mpshaft",
+                  "member": "Speed",
+                  "max": 0
+                },
+                "max": 120
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 3,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": [
+                  19,
+                  2,
+                  13
+                ],
+                "network": "mpshaft",
+                "member": "Speed",
+                "max": 0
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "IsCutting",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "game:rod-iron"
+              }
+            },
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "wait": {
+                "until": {
+                  "at": [
+                    19,
+                    2,
+                    13
+                  ],
+                  "network": "mpshaft",
+                  "member": "Speed",
+                  "min": 3.0
+                },
+                "max": 120
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 6,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "_piece",
+                "equals": "iiex:turnedrod-iron"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "unbuilt": {
+      "seconds": 40,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe"
+                },
+                "control": "turret",
+                "seconds": 1,
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "IsConstructed",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "Progress",
+                "equals": 0
+              }
+            }
+          ]
+        }
+      ],
+      "replace": {
+        "lathe": {
+          "place": {
+            "id": "lathe",
+            "code": "iiex:forming-lathe-s",
+            "at": [
+              20,
+              2,
+              13
+            ]
+          }
+        }
+      }
+    },
+    "tailstock": {
+      "seconds": 50,
+      "during": [
+        {
+          "at": 30,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    1,
+                    1,
+                    -1
+                  ]
+                },
+                "control": "cutter",
+                "with": {
+                  "stack": "iiex:machinecutter-steel"
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "CurrentPose.Rest",
+                "equals": "idle"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "game:rod-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "CurrentPose.Rest",
+                "equals": "feed-l4"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "CurrentPose.Rest",
+                "equals": "feed-l4"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "returns": true,
+                "keys": [
+                  "sneak"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "CurrentPose.Rest",
+                "equals": "idle"
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "control": "tailstock",
+                "with": {
+                  "stack": "iiex:castrollerblank"
+                },
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "lathe",
+                  "cell": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                "control": "chuck",
+                "with": {
+                  "stack": "iiex:castrollerblank"
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "lathe"
+                },
+                "member": "CurrentPose.Rest",
+                "equals": "feed-l1-flat-top"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

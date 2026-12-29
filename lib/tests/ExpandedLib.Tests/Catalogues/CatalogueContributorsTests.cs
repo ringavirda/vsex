@@ -1,0 +1,198 @@
+using System.Collections.Generic;
+using ExpandedLib.Catalogues;
+using ExpandedLib.Industry.Metals;
+using ExpandedLib.Registries;
+using ExpandedLib.Testing;
+using NSubstitute;
+using Vintagestory.API.Common;
+using Xunit;
+
+namespace ExpandedLib.Tests;
+
+/// <summary>
+/// Tests <see cref="CatalogueContributors"/> and its use across the five catalogue registries;
+/// shares the "MetalRegistry" xunit collection with the other mutators of that static.
+/// </summary>
+[Collection("MetalRegistry")]
+public class CatalogueContributorsTests {
+  #region CatalogueContributors itself
+  [Fact]
+  public void A_registered_contributor_runs_with_the_given_api() {
+    var contributors = new CatalogueContributors();
+    var api = Substitute.For<ICoreAPI>();
+    ICoreAPI? seen = null;
+    contributors.Register(a => seen = a);
+
+    contributors.Invoke(api, new RecordingLogger());
+
+    Assert.Same(api, seen);
+    Assert.Equal(1, contributors.Count);
+  }
+
+  [Fact]
+  public void Clear_drops_every_contributor() {
+    var contributors = new CatalogueContributors();
+    int ran = 0;
+    contributors.Register(_ => ran++);
+    contributors.Clear();
+
+    contributors.Invoke(Substitute.For<ICoreAPI>(), new RecordingLogger());
+
+    Assert.Equal(0, ran);
+    Assert.Equal(0, contributors.Count);
+  }
+
+  [Fact]
+  public void A_throwing_contributor_is_logged_and_does_not_stop_the_others() {
+    var contributors = new CatalogueContributors();
+    var logger = new RecordingLogger();
+    logger.Expect(EnumLogType.Error, "threw: boom");
+    int ran = 0;
+    contributors.Register(_ =>
+      throw new System.InvalidOperationException("boom")
+    );
+    contributors.Register(_ => ran++);
+
+    contributors.Invoke(Substitute.For<ICoreAPI>(), logger);
+
+    Assert.Equal(1, ran);
+    Assert.Contains("threw: boom", Assert.Single(logger.Errors));
+  }
+  #endregion
+
+  #region Every catalogue's Contributors survives a reload
+  [Fact]
+  public void A_metal_registered_from_C_sharp_survives_two_loads() {
+    MetalRegistry.Clear();
+    MetalRegistry.Contributors.Clear();
+    MetalRegistry.Contributors.Register(_ =>
+      MetalRegistry.Register(
+        new MetalDef { Code = "cshargot", MoltenItem = "test:ingot-cshargot" }
+      )
+    );
+
+    MetalCatalogueLoader.Populate([], [], null, null);
+    MetalRegistry.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.True(MetalRegistry.TryGet("test:ingot-cshargot", out _));
+
+    MetalRegistry.Clear();
+    MetalCatalogueLoader.Populate([], [], null, null);
+    MetalRegistry.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.True(MetalRegistry.TryGet("test:ingot-cshargot", out _));
+
+    MetalRegistry.Contributors.Clear();
+  }
+
+  [Fact]
+  public void A_liquid_registered_from_C_sharp_survives_two_loads() {
+    ExLiquids.Clear();
+    ExLiquids.Contributors.Clear();
+    ExLiquids.Contributors.Register(_ =>
+      ExLiquids.Register(new LiquidDef { Code = "Brine" })
+    );
+
+    ExLiquids.SeedDefaults();
+    ExLiquids.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.True(ExLiquids.TryGet("Brine", out _));
+
+    ExLiquids.Clear();
+    ExLiquids.SeedDefaults();
+    ExLiquids.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.True(ExLiquids.TryGet("Brine", out _));
+
+    ExLiquids.Contributors.Clear();
+  }
+
+  [Fact]
+  public void A_material_role_registered_from_C_sharp_survives_two_loads() {
+    MaterialRoleRegistry.Clear();
+    MaterialRoleRegistry.Contributors.Clear();
+    MaterialRoleRegistry.Contributors.Register(_ =>
+      MaterialRoleRegistry.Register(
+        new MaterialRoleDef { Role = "fuel", Code = "test:coal" }
+      )
+    );
+
+    MaterialRoleRegistry.InvokeContributors(Substitute.For<ICoreAPI>());
+    Assert.True(
+      MaterialRoleRegistry.IsRole("fuel", new AssetLocation("test:coal"))
+    );
+
+    MaterialRoleRegistry.Clear();
+    MaterialRoleRegistry.InvokeContributors(Substitute.For<ICoreAPI>());
+    Assert.True(
+      MaterialRoleRegistry.IsRole("fuel", new AssetLocation("test:coal"))
+    );
+
+    MaterialRoleRegistry.Contributors.Clear();
+  }
+
+  [Fact]
+  public void A_route_registered_from_C_sharp_survives_two_loads() {
+    var registry = new ProcessRouteRegistry();
+    var ex = new ProcessExtensions(registry);
+    ProcessRouteRegistry.Contributors.Clear();
+    ProcessRouteRegistry.Contributors.Register(_ =>
+      ex.AddStages("cshargot", [new ProcessStage(2.0f, "Bar", ["flat"], null)])
+    );
+
+    registry.Clear();
+    ProcessRouteRegistry.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.NotNull(registry.Route("cshargot"));
+
+    registry.Clear();
+    ProcessRouteRegistry.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.NotNull(registry.Route("cshargot"));
+
+    ProcessRouteRegistry.Contributors.Clear();
+  }
+
+  [Fact]
+  public void A_bay_rule_registered_from_C_sharp_survives_two_loads() {
+    var registry = new BayOccupancyRegistry();
+    BayOccupancyRegistry.Contributors.Clear();
+    BayOccupancyRegistry.Contributors.Register(_ =>
+      registry.Contribute(
+        new BayOccupancySet(
+          "cshargotrack",
+          [new BayOccupancy("test:stock-rod", 1)]
+        )
+      )
+    );
+
+    registry.Clear();
+    BayOccupancyRegistry.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.Equal(1, registry.CellsFor("cshargotrack", "test:stock-rod"));
+
+    registry.Clear();
+    BayOccupancyRegistry.Contributors.Invoke(
+      Substitute.For<ICoreAPI>(),
+      new RecordingLogger()
+    );
+    Assert.Equal(1, registry.CellsFor("cshargotrack", "test:stock-rod"));
+
+    BayOccupancyRegistry.Contributors.Clear();
+  }
+  #endregion
+}

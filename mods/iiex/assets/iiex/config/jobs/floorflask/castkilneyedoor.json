@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castkilneyedoor",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 295 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-kilneye-door", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castkilneyedoor", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castkilneyedoor" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.02
+  }
+}

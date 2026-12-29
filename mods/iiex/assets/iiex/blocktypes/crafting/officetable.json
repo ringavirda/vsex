@@ -1,0 +1,158 @@
+{
+  "code": "crafting-officetable",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "handbook": {
+      "page": "iiex-designtable"
+    },
+    "infoLines": [
+      "iiex:officetable-info-board",
+      "iiex:officetable-info-book",
+      "exlib:construction-info-stack"
+    ],
+    "layout": "iiex:crafting/officetable"
+  },
+  "class": "iiex.BlockOfficeTable",
+  "entityClass": "iiex.BlockEntityOfficeTable",
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "drops": [
+    {
+      "type": "block",
+      "code": "iiex:crafting-officetable-n"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "iiex:crafting/ledger",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Frame/*"
+    ]
+  },
+  "blockmaterial": "Wood",
+  "maxstacksize": 1,
+  "resistance": 2.0,
+  "sounds": {
+    "walk": "game:walk/wood",
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks"
+  },
+  "materialDensity": 600,
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "top",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-*",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-plank",
+                "allowedVariants": [
+                  "birch",
+                  "oak",
+                  "maple",
+                  "pine",
+                  "acacia",
+                  "kapok",
+                  "baldcypress",
+                  "larch",
+                  "redwood",
+                  "ebony",
+                  "walnut",
+                  "purpleheart",
+                  "aged",
+                  "veryaged"
+                ],
+                "storeWildCard": "wood",
+                "storeAs": "topwood"
+              },
+              {
+                "type": "item",
+                "code": "metalnailsandstrips-*",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-nailsandstrips",
+                "allowedVariants": [
+                  "iron",
+                  "steel"
+                ],
+                "storeWildCard": "metal",
+                "skipVariants": [
+                  "steel"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "candles",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:candle",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-candle"
+              }
+            ],
+            "optional": true
+          }
+        ]
+      }
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/wood/planks/generic"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

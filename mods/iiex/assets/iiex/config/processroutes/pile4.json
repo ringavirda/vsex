@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "family": "pile4",
+  "shape": "iiex:forming/pile",
+  "stages": [
+    { "thickness": 1.75, "acceptedBy": ["grooved"], "halfStep": true },
+    { "thickness": 1.5, "acceptedBy": ["grooved"], "element": "Square150x4" },
+    { "thickness": 1.25, "acceptedBy": ["grooved"], "halfStep": true },
+    { "thickness": 1.0, "acceptedBy": ["grooved"], "element": "SquareBar80" },
+    { "thickness": 1.5, "acceptedBy": ["flatwide"], "element": "PlatePile150" },
+    {
+      "thickness": 1.0,
+      "acceptedBy": ["flatwide"],
+      "element": "PlatePile100",
+      "code": "game:metalplate-iron",
+      "generate": false
+    }
+  ]
+}

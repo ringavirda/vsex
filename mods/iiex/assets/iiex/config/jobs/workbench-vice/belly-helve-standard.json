@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/belly-helve-standard",
+  "name": "Belly Helve Standard (on the Top)",
+  "aliases": ["iiex:belly helve standard (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-bellyhelve-standard" }],
+  "outputs": [{ "type": "item", "code": "iiex:bellyhelve-standard" }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:file-*",
+        "hits": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-bellyhelve-standard-1"
+      }
+    ],
+    "chips": "iiex:metalbit-castiron"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castflywheellargepedestal",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 3585 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-flywheellarge-pedestal",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castflywheellargepedestal",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castflywheellargepedestal"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 90,
+    "exposure": 1.6018
+  }
+}

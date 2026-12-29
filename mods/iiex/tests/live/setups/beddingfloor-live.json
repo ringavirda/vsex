@@ -1,0 +1,185 @@
+{
+  "setup": "beddingfloor-live",
+  "live": "player break",
+  "description": "The brick bedding floor of beddingfloor, built and bedded the same way, dug twice with an iron shovel struck on a filler cell: each dig drops 16 burden and the floor stays standing. Live only: the harness has no player to break with.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "floor",
+        "code": "iiex:ore-beddingfloor-cream-n",
+        "at": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "floor"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:crushed-iron",
+          "count": 1069
+        },
+        "keys": [
+          "ctrl",
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "iiex:crushed-limestone",
+          "count": 56
+        },
+        "keys": [
+          "ctrl",
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "Bed.Ore",
+        "equals": 1069
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "Bed.Flux",
+        "equals": 56
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "floor",
+          "cell": [
+            1,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:shovel-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:burden",
+            "count": 16
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "block": "iiex:ore-beddingfloor-cream-n"
+      }
+    },
+    {
+      "expect": {
+        "of": "floor",
+        "footprint": "filled"
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "floor",
+          "cell": [
+            1,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:shovel-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:burden",
+            "count": 16
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "block": "iiex:ore-beddingfloor-cream-n"
+      }
+    },
+    {
+      "expect": {
+        "of": "floor",
+        "footprint": "filled"
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:crushed-iron": 1069,
+      "iiex:crushed-limestone": 56,
+      "game:shovel-iron": 2
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

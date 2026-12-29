@@ -1,0 +1,43 @@
+{
+  "code": "cast-rivetmachine-rivetblock",
+  "shape": {
+    "base": "iiex:item/cast-rivetmachine-rivetblock"
+  },
+  "maxstacksize": 1,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributes": {
+    "materialUnits": 1210,
+    "itemViews": {
+      "kind": "bulk"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.76875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

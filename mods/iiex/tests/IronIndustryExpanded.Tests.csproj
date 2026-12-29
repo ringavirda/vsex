@@ -1,0 +1,108 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- GC heap hard limit of every test host, 20 GiB: the walks partition's 16 GiB need x 1.25. -->
+    <RuntimeHostConfigurationOption
+      Include="System.GC.HeapHardLimit"
+      Value="21474836480"
+    />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Private=true (unlike the other test projects, which leave it false). The vstest discoverer
+         probes a test assembly's direct references on disk BEFORE the harness's assembly resolver can
+         run; when a reference is not in the output folder it can silently SKIP the whole assembly
+         ("could not find dependent assembly '<name>, Version=…'") and report zero tests rather than
+         failing. Confirmed
+         for VSSurvivalMod too (`diag.host.*.log`): testhost's own AssemblyResolver fails its first,
+         path-only probe and throws ReflectionTypeLoadException during discovery's type scan, before
+         VsAssemblyResolver gets a chance to answer the same request from the .game install (later
+         requests then resolve "from cache" - too late, discovery already gave up on the assembly).
+         Copying the dll in is dev-only output (never shipped) and makes discovery deterministic. -->
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GamePath)/VintagestoryAPI.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(GamePath)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(GamePath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GamePath)/Lib/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- WorkbenchWindowTests measures wrapped text through the game's TextDrawUtil, whose signatures name Cairo. -->
+    <Reference Include="cairo-sharp">
+      <HintPath>$(GamePath)/Lib/cairo-sharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- ModSystemHarmonyTests patches a test-only class through HarmonyLib directly. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(GamePath)/Lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Machining\ToolJobBridge.cs"
+      Link="Machining\ToolJobBridge.cs"
+    />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <!-- Mocking framework for faking the game's big API interfaces in BE/unit tests. -->
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="Xunit.SkippableFact" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Copy exlib.dll + iiex.dll into the test bin so the runner loads them headlessly; their VS
+         deps are resolved by VsAssemblyResolver from the $(VINTAGE_STORY) install. iiex is the
+         lowest content mod, so this project references NO other mod. -->
+    <ProjectReference Include="..\src\IronIndustryExpanded.csproj" />
+    <!-- PackTrimTests runs the pack's trim tool from the test bin. -->
+    <ProjectReference Include="..\..\..\tools\exmod\trim\ExmodTrim.csproj" />
+  </ItemGroup>
+
+  <!-- Plain (no Private=false): a test project loads exlib.dll and ExpandedLib.Testing.dll at test
+       time, unlike the mod project which never ships either. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\lib\src\ExpandedLib\ExpandedLib.csproj" />
+    <ProjectReference Include="..\..\..\lib\src\ExpandedLib.Testing\ExpandedLib.Testing.csproj" />
+    <!-- The definition build step's library, for the guard that the expanded files stand. -->
+    <ProjectReference Include="..\..\..\lib\src\ExpandedLib.Build\ExpandedLib.Build.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Casting\CastingTestData.cs"
+      Link="Fixtures\CastingTestData.cs"
+    />
+    <Compile
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Casting\CastingTestJobs.cs"
+      Link="Fixtures\CastingTestJobs.cs"
+    />
+  </ItemGroup>
+
+  <!-- The base pipe block + BE live in exlib and the shared pipe builders (PipeTestWorld) here.
+       Exposed project-wide so the many scene/scenario files that build pipe runs do not each need
+       the using; no ambiguity, since these names exist only there. -->
+  <ItemGroup>
+    <Using Include="ExpandedLib.Networks" />
+  </ItemGroup>
+</Project>

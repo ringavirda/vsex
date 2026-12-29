@@ -1,0 +1,47 @@
+{
+  "blank": "castgearblankspur-cast",
+  "size": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "form": {
+    "shape": "items/castgearblankspur-proposed.json",
+    "sha": "6d66dcb",
+    "groups": [
+      "Hub",
+      "Arms",
+      "Rim"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castgearblankspur",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 4.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "-z",
+      "offset": 8.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castgearblankspur.json"
+    }
+  }
+}

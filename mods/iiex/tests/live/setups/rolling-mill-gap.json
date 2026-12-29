@@ -1,0 +1,416 @@
+{
+  "setup": "rolling-mill-gap",
+  "description": "A rolling mill with the wide roll set fitted: it loads at the 2.0 gap, where a hot bloom, 2 thick, has nothing to take; clicks on the two west gap cells screw the top roller down the rungs to 1.5, where the bloom is rolled, and on to 0.16, where the next bloom skids; held raises on the east gap cell walk it back up to 1.5, where the bloom bites again. The mill's drive line is not placed; AdvancePass with a speed stands for the turning rolls.",
+  "load": [
+    "game:wrench-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "mill",
+        "code": "iiex:forming-rollingmill-n",
+        "at": [
+          2,
+          0,
+          2
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "mill"
+        },
+        "stack": "iiex:rollset-flatwide",
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 2.0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 1100
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 1.5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 1100
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 200,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "mill"
+              },
+              "method": "AdvancePass",
+              "args": [
+                0.25,
+                1.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -1,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 1.0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 0.75
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -1,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 0.5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 0.25
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -1,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 0.16
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 1100
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            1,
+            0
+          ]
+        },
+        "control": "screweast",
+        "seconds": 0.4,
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 0.5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            1,
+            0
+          ]
+        },
+        "control": "screweast",
+        "seconds": 0.4,
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 1.0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            1,
+            1,
+            0
+          ]
+        },
+        "control": "screweast",
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 1.5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 1100
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:wrench-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:rollset-flatwide",
+        "count": 1,
+        "until": "M10a"
+      },
+      {
+        "code": "iiex:stock-bloom",
+        "count": 4,
+        "until": "BH-C3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,472 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"cast-iron1": "iiex:block/metal/castiron",
+		"iron5": "game:block/metal/sheet-plain/iron5",
+		"common": "game:block/clay/brick/four/running/red1"
+	},
+	"elements": [
+		{
+			"name": "Brick",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotationOrigin": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"north": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "PlateUpper",
+			"from": [
+				0,
+				8,
+				-1
+			],
+			"to": [
+				16,
+				16,
+				0
+			],
+			"rotationOrigin": [
+				0,
+				8,
+				-1
+			],
+			"faces": {
+				"north": {
+					"texture": "#cast-iron1",
+					"uv": [
+						0.0,
+						2.5,
+						16.0,
+						10.5
+					]
+				},
+				"east": {
+					"texture": "#cast-iron1",
+					"uv": [
+						2.5,
+						1.0,
+						3.5,
+						9.0
+					]
+				},
+				"south": {
+					"texture": "#cast-iron1",
+					"uv": [
+						0.0,
+						6.0,
+						16.0,
+						14.0
+					]
+				},
+				"west": {
+					"texture": "#cast-iron1",
+					"uv": [
+						11.5,
+						2.5,
+						12.5,
+						10.5
+					]
+				},
+				"up": {
+					"texture": "#cast-iron1",
+					"uv": [
+						0.0,
+						10.0,
+						16.0,
+						11.0
+					]
+				},
+				"down": {
+					"texture": "#cast-iron1",
+					"uv": [
+						0.0,
+						1.5,
+						16.0,
+						2.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Bolts",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"faces": {},
+			"children": [
+				{
+					"name": "Bolt1",
+					"from": [
+						1.5,
+						9,
+						-1.5
+					],
+					"to": [
+						2.5,
+						10,
+						-0.955
+					],
+					"rotationOrigin": [
+						1.5,
+						9,
+						-1.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#iron5",
+							"uv": [
+								6.5,
+								10.0,
+								7.5,
+								11.0
+							]
+						},
+						"east": {
+							"texture": "#iron5",
+							"uv": [
+								4.0,
+								11.5,
+								4.545,
+								12.5
+							]
+						},
+						"south": {
+							"texture": "#iron5",
+							"uv": [
+								1.5,
+								10.5,
+								2.5,
+								11.5
+							]
+						},
+						"west": {
+							"texture": "#iron5",
+							"uv": [
+								12.5,
+								0.5,
+								13.045,
+								1.5
+							]
+						},
+						"up": {
+							"texture": "#iron5",
+							"uv": [
+								4.5,
+								5.0,
+								5.5,
+								5.545
+							]
+						},
+						"down": {
+							"texture": "#iron5",
+							"uv": [
+								7.0,
+								10.5,
+								8.0,
+								11.045
+							]
+						}
+					}
+				},
+				{
+					"name": "Bolt2",
+					"from": [
+						1.5,
+						14,
+						-1.5
+					],
+					"to": [
+						2.5,
+						15,
+						-0.955
+					],
+					"rotationOrigin": [
+						1.5,
+						14,
+						-1.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#iron5",
+							"uv": [
+								5.0,
+								0.5,
+								6.0,
+								1.5
+							]
+						},
+						"east": {
+							"texture": "#iron5",
+							"uv": [
+								15.0,
+								0.5,
+								15.545,
+								1.5
+							]
+						},
+						"south": {
+							"texture": "#iron5",
+							"uv": [
+								12.0,
+								4.0,
+								13.0,
+								5.0
+							]
+						},
+						"west": {
+							"texture": "#iron5",
+							"uv": [
+								0.5,
+								7.5,
+								1.045,
+								8.5
+							]
+						},
+						"up": {
+							"texture": "#iron5",
+							"uv": [
+								13.0,
+								13.5,
+								14.0,
+								14.045
+							]
+						},
+						"down": {
+							"texture": "#iron5",
+							"uv": [
+								12.0,
+								9.0,
+								13.0,
+								9.545
+							]
+						}
+					}
+				},
+				{
+					"name": "Bolt3",
+					"from": [
+						13.5,
+						9,
+						-1.5
+					],
+					"to": [
+						14.5,
+						10,
+						-0.955
+					],
+					"rotationOrigin": [
+						13.5,
+						9,
+						-1.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#iron5",
+							"uv": [
+								3.5,
+								3.0,
+								4.5,
+								4.0
+							]
+						},
+						"east": {
+							"texture": "#iron5",
+							"uv": [
+								13.0,
+								14.0,
+								13.545,
+								15.0
+							]
+						},
+						"south": {
+							"texture": "#iron5",
+							"uv": [
+								11.5,
+								7.5,
+								12.5,
+								8.5
+							]
+						},
+						"west": {
+							"texture": "#iron5",
+							"uv": [
+								9.0,
+								1.5,
+								9.545,
+								2.5
+							]
+						},
+						"up": {
+							"texture": "#iron5",
+							"uv": [
+								11.5,
+								10.0,
+								12.5,
+								10.545
+							]
+						},
+						"down": {
+							"texture": "#iron5",
+							"uv": [
+								5.0,
+								12.5,
+								6.0,
+								13.045
+							]
+						}
+					}
+				},
+				{
+					"name": "Bolt4",
+					"from": [
+						13.5,
+						14,
+						-1.5
+					],
+					"to": [
+						14.5,
+						15,
+						-0.955
+					],
+					"rotationOrigin": [
+						13.5,
+						14,
+						-1.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#iron5",
+							"uv": [
+								6.5,
+								6.0,
+								7.5,
+								7.0
+							]
+						},
+						"east": {
+							"texture": "#iron5",
+							"uv": [
+								8.0,
+								5.5,
+								8.545,
+								6.5
+							]
+						},
+						"south": {
+							"texture": "#iron5",
+							"uv": [
+								14.0,
+								9.0,
+								15.0,
+								10.0
+							]
+						},
+						"west": {
+							"texture": "#iron5",
+							"uv": [
+								10.0,
+								14.0,
+								10.545,
+								15.0
+							]
+						},
+						"up": {
+							"texture": "#iron5",
+							"uv": [
+								6.5,
+								6.0,
+								7.5,
+								6.545
+							]
+						},
+						"down": {
+							"texture": "#iron5",
+							"uv": [
+								11.5,
+								0.5,
+								12.5,
+								1.045
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"animations": []
+}

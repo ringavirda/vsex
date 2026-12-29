@@ -1,0 +1,42 @@
+{
+  "blank": "castbearingblock-cast",
+  "size": [
+    12.0,
+    8.0,
+    14.0
+  ],
+  "form": {
+    "shape": "items/castbearingblock-proposed.json",
+    "sha": "e7482d5",
+    "groups": [
+      "Block",
+      "Cap"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:bearing-plain"
+  },
+  "type": "castbearingblock",
+  "lie": {
+    "x": {
+      "axis": "z",
+      "offset": 3.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto"
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "Vanilla's chisel group over workitem-* (index 5 of the array) names game:metalbit-<metal> for every work item, which the workitem-cruciblesteel patch makes include a metal that has no game: bit. Crucible steel's bits are iiex:metalbit-cruciblesteel, chiselled from the work item by iiex's own recipe.",
+    "file": "game:recipes/grid/metalbit.json",
+    "op": "addmerge",
+    "side": "Server",
+    "path": "/5/ingredients/I/skipVariants",
+    "value": ["cruciblesteel"]
+  }
+]

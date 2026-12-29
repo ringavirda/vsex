@@ -1,0 +1,563 @@
+{
+  "setup": "floor-flask",
+  "description": "The floor flask as a player gets it: an iron anvil set down and four iron ingots, each heated to 1100 C and put on it by hand, smithed into the brace's lever, spindle, feed screw and bit, the sand cell diagram drafted at the design table, the flask placed in a dug 2 by 2 pit walled with granite, with a canal run to its launder face, the chequer plate diagram drafted and its pattern carved at the bench, the hand drill assembled there from the smithed parts and a nail, the flask rammed full with green sand and the pattern pressed twice through a filler cell, one press to a plate, then iron poured down the canal until the two plate cavities hold 582 u, left to set and shaken out empty-handed as 2 chequer plates, which the bench lays with fire bricks, mortar and a bolt as an iron floor block that is placed. Stand-in: no piece is struck voxel by voxel; the call of Smith sets the anvil's voxels to the recipe's and runs CheckIfFinished; the file the drill's first bench step takes is granted.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:knife-generic-iron",
+    "game:workitem-iron"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      -1,
+      -1
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        ".gg.......",
+        "g..g......",
+        "g..g......",
+        ".Eg.......",
+        ".=........",
+        ".S........"
+      ],
+      "0": [
+        "gggggggggg",
+        "gggggggggg",
+        "gggggggggg",
+        "gggggggggg",
+        "gggggggggg",
+        "gggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 1
+        },
+        "seconds": 2.5
+      },
+      "gives": {
+        "iiex:bolt": 1
+      }
+    },
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          8,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:bracelever"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:bracespindle"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:bracefeedscrew"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:bracebit-iron"
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          6,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:handdrill-iron"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-smallflask",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-item-plate",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castchequerplates"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castchequerplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castchequerplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 67,
+  "steady": [
+    57,
+    59
+  ],
+  "checks": [
+    {
+      "id": "a",
+      "says": "the two plate cavities never take more than their 582 u",
+      "always": {
+        "series": "flask.metal",
+        "max": 582
+      }
+    },
+    {
+      "id": "b",
+      "says": "the shaken-out flask is bare sand again with its impression gone",
+      "window": "steady",
+      "always": {
+        "series": "flask.state",
+        "equals": "bare"
+      }
+    }
+  ],
+  "record": {
+    "runs": {
+      "feed": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "flask": {
+        "series": {
+          "metal": {
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": {
+                    "member": "BEBehaviorMoltenCell.MaxUnitCapacity"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              {
+                "when": {
+                  "member": "HasImpression",
+                  "equals": true
+                },
+                "word": "pressed"
+              },
+              "bare"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "during": [
+    {
+      "every": 4,
+      "from": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 55,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "flask"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 582
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "flask"
+              },
+              "member": "BEBehaviorMoltenCell.IsHardened",
+              "equals": true
+            },
+            "max": 30,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "flask"
+            },
+            "keep": true,
+            "returns": true
+          },
+          "gives": {
+            "iiex:castplate-chequer": 2
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "iiex:castplate-chequer",
+            "count": 2
+          }
+        },
+        {
+          "craft": {
+            "at": {
+              "of": "bench"
+            },
+            "output": "iiex:castiron-floor-fire"
+          }
+        },
+        {
+          "place": {
+            "id": "floor",
+            "code": "iiex:castiron-floor-fire",
+            "at": [
+              2,
+              1,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pack": {
+    "scope": "stacks",
+    "ends": {
+      "standing": [
+        "iiex:castiron-floor-fire"
+      ]
+    },
+    "gathered": {
+      "game:charcoal": 2,
+      "game:paper-parchment": 2,
+      "game:burnedbrick-fire": 2,
+      "game:mortar": 1,
+      "game:plank-oak": 4,
+      "game:resin": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:sand-granite": 8,
+      "game:clay-blue": 1,
+      "game:anvil-iron": 1,
+      "game:ingot-iron": 4,
+      "game:metalnailsandstrips-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:boltblank",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

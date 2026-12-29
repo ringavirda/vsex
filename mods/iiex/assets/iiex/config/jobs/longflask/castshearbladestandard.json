@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castshearbladestandard",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 3665 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-shear-bladestandard", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castshearbladestandard",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castshearbladestandard"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.1157
+  }
+}

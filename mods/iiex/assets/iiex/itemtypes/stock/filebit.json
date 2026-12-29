@@ -1,0 +1,97 @@
+{
+  "code": "filebit",
+  "shape": {
+    "base": "iiex:item/filebit"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump"
+    },
+    "materialUnits": 9
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "steel"
+      ]
+    }
+  ],
+  "maxstacksize": 64,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "texturesByType": {
+    "*-iron": {
+      "metal": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-steel": {
+      "metal": {
+        "base": "game:block/metal/ingot/steel"
+      }
+    }
+  },
+  "behaviorsByType": {
+    "*-iron": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "Stacking",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": true,
+          "stackingModel": "iiex:block/pile/filebit-iron",
+          "stackingTextures": {
+            "metal": "game:block/metal/ingot/iron"
+          },
+          "stackingCapacity": 440,
+          "transferQuantity": 1,
+          "bulkTransferQuantity": 4,
+          "cbScaleYByLayer": 0.09090909090909091,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.025,
+            "z2": 1.0
+          }
+        }
+      }
+    ],
+    "*-steel": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "Stacking",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": true,
+          "stackingModel": "iiex:block/pile/filebit-steel",
+          "stackingTextures": {
+            "metal": "game:block/metal/ingot/steel"
+          },
+          "stackingCapacity": 440,
+          "transferQuantity": 1,
+          "bulkTransferQuantity": 4,
+          "cbScaleYByLayer": 0.09090909090909091,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.025,
+            "z2": 1.0
+          }
+        }
+      }
+    ]
+  }
+}

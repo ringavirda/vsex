@@ -1,0 +1,1706 @@
+{
+  "setup": "cast-pipes",
+  "description": "The cast pipe parts as a player meets them. The pipe cast diagram is drafted at the design table, and the bench carves the straight's, tee's and cross's patterns and core boxes from them. Green cores are rammed in each core box from green sand and left a day to dry; the pit flask, drawn as a dug 2 by 2 pit three courses deep with a canal run to its launder face, is rammed full and pressed with a pattern once for each piece, a dry core of the pattern's kind laid in each, and cast iron at the cupola's tap temperature, 1585 C, is run down the canal until the cavities hold the pattern's metal. Each pour sets and is shaken out as its parts, and the canal's set iron is chiselled out before the next. The straight pour gives 4 straights, and the set crafts 4 cast straights from them as poured; one is placed between two runs of cast straights and joins both. The tee is poured twice, the cross poured twice, and the set of each crafted from the parts as poured. Stand-ins: the cupola's iron is poured at the canal start by its receive call; the harness's hotbar does not age items, so the day the green cores dry is accounted by the advance step's draws and gives; the pit is drawn, not dug.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:knife-generic-iron",
+    "game:hammer-iron",
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "o": {
+        "open": true
+      },
+      "a": {
+        "run": "west",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "c": {
+        "run": "east",
+        "code": "iiex:pipe-cast-straight-we"
+      }
+    },
+    "layers": {
+      "4": [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "oaaocco...."
+      ],
+      "3": [
+        "ggggg..gggg",
+        "S===E..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "2": [
+        "ggggg..gggg",
+        "ggggg..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "1": [
+        "ggggg..gggg",
+        "ggggg..gggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "0": [
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 5
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          3,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          7,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-smallflask",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-floorflask-pit-n",
+        "at": [
+          5,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-pipe-cast",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castpipestraight"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:corebox-castpipestraight"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castpipetjunction"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:corebox-castpipetjunction"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castpipexjunction"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:corebox-castpipexjunction"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castpipestraight",
+        "times": 4
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castpipestraight": 4
+      },
+      "gives": {
+        "iiex:drysandcore-castpipestraight": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 4
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipestraight"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 4
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 3800
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castpipe-straight": 4
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "start"
+          },
+          "member": "IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "start"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pipe-cast-straight-ns",
+        "times": 2
+      }
+    },
+    {
+      "place": {
+        "id": "joint",
+        "code": "iiex:pipe-cast-straight-we",
+        "arms": "ew",
+        "at": [
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "same": [
+          2,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          4,
+          4
+        ],
+        "network": "pipe",
+        "same": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castpipetjunction",
+        "times": 2
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castpipetjunction": 2
+      },
+      "gives": {
+        "iiex:drysandcore-castpipetjunction": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 2700
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castpipe-tjunction": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "start"
+          },
+          "member": "IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "start"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castpipetjunction",
+        "times": 2
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castpipetjunction": 2
+      },
+      "gives": {
+        "iiex:drysandcore-castpipetjunction": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipetjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 2700
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castpipe-tjunction": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "start"
+          },
+          "member": "IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "start"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pipe-cast-tjunction-uns"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castpipexjunction",
+        "times": 2
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castpipexjunction": 2
+      },
+      "gives": {
+        "iiex:drysandcore-castpipexjunction": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 3140
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castpipe-xjunction": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "start"
+          },
+          "member": "IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "start"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castpipexjunction",
+        "times": 2
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castpipexjunction": 2
+      },
+      "gives": {
+        "iiex:drysandcore-castpipexjunction": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Pressed",
+        "equals": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:drysandcore-castpipexjunction"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Cores",
+        "equals": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 3140
+        },
+        "max": 120,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:castpipe-xjunction": 2
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "start"
+          },
+          "member": "IsHardened",
+          "equals": true
+        },
+        "max": 60,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "start"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          3,
+          1
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pipe-cast-xjunction-nswe"
+      }
+    }
+  ],
+  "seconds": 6,
+  "steady": [
+    3,
+    5
+  ],
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:charcoal": 2,
+      "game:paper-parchment": 2,
+      "game:plank-oak": 20,
+      "game:resin": 5,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:sand-granite": 48,
+      "game:clay-blue": 6,
+      "game:wrench-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "iiex:pipe-cast-tjunction-uns": 3,
+        "iiex:pipe-cast-xjunction-nswe": 4,
+        "iiex:pipe-cast-straight-ns": 3
+      }
+    }
+  },
+  "timeout": 1200
+}

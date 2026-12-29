@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/lathe-headstock",
+  "name": "Lathe Headstock (on the Top)",
+  "aliases": ["iiex:lathe headstock (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-lathe-headstock" }],
+  "outputs": [{ "type": "item", "code": "iiex:lathe-headstock" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-headstock-1"
+      },
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-headstock-2"
+      },
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-headstock-3"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-headstock-4"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-headstock-5"
+      },
+      {
+        "tool": "iiex:file-*",
+        "hits": 1,
+        "cuts": true,
+        "shape": "iiex:item/lathe-headstock",
+        "help": "iiex:craftstep-lathe-headstock-6"
+      },
+      { "tool": "iiex:calipers-*", "seconds": 3, "help": "iiex:craftstep-lathe-headstock-7" }
+    ]
+  }
+}

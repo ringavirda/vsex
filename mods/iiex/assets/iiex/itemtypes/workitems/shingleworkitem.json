@@ -1,0 +1,29 @@
+{
+  "code": "shingleworkitem",
+  "class": "iiex.ItemShingleWorkItem",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron"
+      ]
+    }
+  ],
+  "textures": {
+    "all": {
+      "base": "game:block/metal/tarnished/iron"
+    }
+  },
+  "maxstacksize": 1,
+  "materialDensity": 7800,
+  "attributes": {
+    "materialUnits": 50,
+    "forgable": true,
+    "exlibStorageExempt": "a work item, as vanilla's"
+  },
+  "combustibleProps": {
+    "meltingPoint": 1500,
+    "meltingDuration": 30,
+    "smeltedRatio": 1
+  }
+}

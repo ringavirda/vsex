@@ -1,0 +1,71 @@
+{
+  "blank": "castwallbox",
+  "size": [
+    10.0,
+    10.0,
+    6.0
+  ],
+  "form": {
+    "shape": "structural/items/castwallbox.json",
+    "sha": "c56e17d",
+    "groups": [
+      "BoxBack",
+      "BoxTop",
+      "BoxBottom",
+      "BoxW",
+      "BoxE"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    },
+    {
+      "station": "pit",
+      "mould": "open",
+      "lie": {
+        "x": {
+          "axis": "-x",
+          "offset": 24.0
+        },
+        "y": {
+          "axis": "z",
+          "offset": 6.5
+        },
+        "z": {
+          "axis": "y",
+          "offset": -5.0
+        }
+      }
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castwallbox",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 1.0
+    },
+    "y": {
+      "axis": "-z",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "y",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto",
+  "draw": {
+    "waived": "open face down, the sand lump rises from the drag, no core"
+  },
+  "drawn": {
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-castwallbox.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-castwallbox-right.json"
+    }
+  }
+}

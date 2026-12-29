@@ -1,0 +1,618 @@
+[
+  {
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "op": "add",
+    "path": "/animations/-",
+    "side": "Universal",
+    "value": {
+      "name": "Shank ladle, held",
+      "code": "iiex-ladlehold",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -24.8,
+              "rotationY": 22.1,
+              "rotationZ": 14.7,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.1,
+              "rotationY": -5.1,
+              "rotationZ": -92.9,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "op": "add",
+    "path": "/animations/-",
+    "side": "Universal",
+    "value": {
+      "name": "Shank ladle, held-fp",
+      "code": "iiex-ladlehold-fp",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -24.8,
+              "rotationY": 22.1,
+              "rotationZ": 14.7,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.1,
+              "rotationY": -5.1,
+              "rotationZ": -92.9,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "op": "add",
+    "path": "/animations/-",
+    "side": "Universal",
+    "value": {
+      "name": "Shank ladle, pour",
+      "code": "iiex-ladlepour",
+      "quantityframes": 20,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -24.8,
+              "rotationY": 22.1,
+              "rotationZ": 14.7,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.1,
+              "rotationY": -5.1,
+              "rotationZ": -92.9,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -25.7,
+              "rotationY": 22.6,
+              "rotationZ": 14.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.2,
+              "rotationY": -7.1,
+              "rotationZ": -95.5,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        },
+        {
+          "frame": 19,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -26.2,
+              "rotationY": 23.1,
+              "rotationZ": 15.1,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.3,
+              "rotationY": -9.3,
+              "rotationZ": -97.8,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "op": "add",
+    "path": "/animations/-",
+    "side": "Universal",
+    "value": {
+      "name": "Shank ladle, pour-fp",
+      "code": "iiex-ladlepour-fp",
+      "quantityframes": 20,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -24.8,
+              "rotationY": 22.1,
+              "rotationZ": 14.7,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.1,
+              "rotationY": -5.1,
+              "rotationZ": -92.9,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -25.7,
+              "rotationY": 22.6,
+              "rotationZ": 14.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.2,
+              "rotationY": -7.1,
+              "rotationZ": -95.5,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        },
+        {
+          "frame": 19,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": -28.2,
+              "rotationY": 30.0,
+              "rotationZ": -49.9,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -10.2,
+              "rotationY": -12.7,
+              "rotationZ": -23.2,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -26.2,
+              "rotationY": 23.1,
+              "rotationZ": 15.1,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 38.3,
+              "rotationY": -9.3,
+              "rotationZ": -97.8,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "op": "add",
+    "path": "/animations/-",
+    "side": "Universal",
+    "value": {
+      "name": "Charging box, held",
+      "code": "iiex-boxcarry",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 23.24,
+              "rotationY": -9.74,
+              "rotationZ": -28.04,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -18.58,
+              "rotationY": 4.9,
+              "rotationZ": -52.96,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -13.17,
+              "rotationY": 11.2,
+              "rotationZ": -27.7,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 12.26,
+              "rotationY": -2.3,
+              "rotationZ": -55.93,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": -9.2,
+              "rotationY": -7.4,
+              "rotationZ": 11.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "op": "add",
+    "path": "/animations/-",
+    "side": "Universal",
+    "value": {
+      "name": "Charging box, held-fp",
+      "code": "iiex-boxcarry-fp",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 23.24,
+              "rotationY": -9.74,
+              "rotationZ": -28.04,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": 0.4
+            },
+            "LowerArmR": {
+              "rotationX": -18.58,
+              "rotationY": 4.9,
+              "rotationZ": -52.96,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "UpperArmL": {
+              "rotationX": -13.17,
+              "rotationY": 11.2,
+              "rotationZ": -27.7,
+              "offsetX": 0.0,
+              "offsetY": -0.4,
+              "offsetZ": -0.2
+            },
+            "LowerArmL": {
+              "rotationX": 12.26,
+              "rotationY": -2.3,
+              "rotationZ": -55.93,
+              "offsetX": 0.4,
+              "offsetY": 0.6,
+              "offsetZ": 0.0
+            },
+            "ItemAnchor": {
+              "rotationX": -9.2,
+              "rotationY": -7.4,
+              "rotationZ": 11.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "game:entities/humanoid/player.json",
+    "op": "add",
+    "path": "/client/animations/-",
+    "side": "Universal",
+    "value": {
+      "code": "iiex-ladlehold",
+      "animation": "iiex-ladlehold",
+      "blendMode": "Add",
+      "elementWeight": {
+        "UpperArmR": 100,
+        "LowerArmR": 100,
+        "UpperArmL": 100,
+        "LowerArmL": 100
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "UpperArmL": "AddAverage",
+        "LowerArmL": "AddAverage"
+      }
+    }
+  },
+  {
+    "file": "game:entities/humanoid/player.json",
+    "op": "add",
+    "path": "/client/animations/-",
+    "side": "Universal",
+    "value": {
+      "code": "iiex-ladlehold-fp",
+      "animation": "iiex-ladlehold-fp",
+      "blendMode": "Add",
+      "elementWeight": {
+        "UpperArmR": 100,
+        "LowerArmR": 100,
+        "UpperArmL": 100,
+        "LowerArmL": 100
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "UpperArmL": "AddAverage",
+        "LowerArmL": "AddAverage"
+      }
+    }
+  },
+  {
+    "file": "game:entities/humanoid/player.json",
+    "op": "add",
+    "path": "/client/animations/-",
+    "side": "Universal",
+    "value": {
+      "code": "iiex-ladlepour",
+      "animation": "iiex-ladlepour",
+      "blendMode": "Add",
+      "elementWeight": {
+        "UpperArmR": 100,
+        "LowerArmR": 100,
+        "UpperArmL": 100,
+        "LowerArmL": 100
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "UpperArmL": "AddAverage",
+        "LowerArmL": "AddAverage"
+      },
+      "easeInSpeed": 3,
+      "easeOutSpeed": 5
+    }
+  },
+  {
+    "file": "game:entities/humanoid/player.json",
+    "op": "add",
+    "path": "/client/animations/-",
+    "side": "Universal",
+    "value": {
+      "code": "iiex-ladlepour-fp",
+      "animation": "iiex-ladlepour-fp",
+      "blendMode": "Add",
+      "elementWeight": {
+        "UpperArmR": 100,
+        "LowerArmR": 100,
+        "UpperArmL": 100,
+        "LowerArmL": 100
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "UpperArmL": "AddAverage",
+        "LowerArmL": "AddAverage"
+      },
+      "easeInSpeed": 3,
+      "easeOutSpeed": 5
+    }
+  },
+  {
+    "file": "game:entities/humanoid/player.json",
+    "op": "add",
+    "path": "/client/animations/-",
+    "side": "Universal",
+    "value": {
+      "code": "iiex-boxcarry",
+      "animation": "iiex-boxcarry",
+      "blendMode": "Add",
+      "elementWeight": {
+        "UpperArmR": 20,
+        "LowerArmR": 20,
+        "UpperArmL": 20,
+        "LowerArmL": 20,
+        "ItemAnchor": 20
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "UpperArmL": "AddAverage",
+        "LowerArmL": "AddAverage",
+        "ItemAnchor": "AddAverage"
+      }
+    }
+  },
+  {
+    "file": "game:entities/humanoid/player.json",
+    "op": "add",
+    "path": "/client/animations/-",
+    "side": "Universal",
+    "value": {
+      "code": "iiex-boxcarry-fp",
+      "animation": "iiex-boxcarry-fp",
+      "blendMode": "Add",
+      "elementWeight": {
+        "UpperArmR": 100,
+        "LowerArmR": 100,
+        "UpperArmL": 100,
+        "LowerArmL": 100,
+        "ItemAnchor": 100
+      },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "UpperArmL": "AddAverage",
+        "LowerArmL": "AddAverage",
+        "ItemAnchor": "AddAverage"
+      }
+    }
+  }
+]

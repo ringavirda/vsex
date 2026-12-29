@@ -1,0 +1,48 @@
+{
+  "blank": "castlinegearblank16",
+  "size": [
+    17.46,
+    8.0,
+    17.46
+  ],
+  "form": {
+    "shape": "items/castlinegearblank-16-proposed.json",
+    "sha": "6d66dcb",
+    "groups": [
+      "Hub",
+      "Arms",
+      "Rim"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "drillpress: iiex:linegearblank-16-drilled"
+  },
+  "type": "castlinegearblank16",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 4.73
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "-z",
+      "offset": 8.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castlinegearblank16.json"
+    }
+  }
+}

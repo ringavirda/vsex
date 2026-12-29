@@ -1,0 +1,131 @@
+{
+  "code": "molten-canal",
+  "blockmaterial": "Ceramic",
+  "resistance": 2.0,
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/ceramicplace",
+    "byTool": {
+      "Pickaxe": {
+        "hit": "game:block/rock-hit-pickaxe",
+        "break": "game:block/rock-break-pickaxe"
+      }
+    },
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 4,
+  "creativeinventory": {
+    "general": [
+      "*-tjunction-*-esw"
+    ],
+    "iiex": [
+      "*-tjunction-*-esw"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "molten-canal-tjunction-*"
+      ]
+    },
+    "handAssembly": {
+      "tool": "iiex:trowel-*",
+      "laid": true
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "Lockable"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "CanalTee"
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "tjunction"
+      ]
+    },
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "nes",
+        "esw",
+        "swn",
+        "wne"
+      ]
+    }
+  ],
+  "textures": {
+    "granite1": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    },
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/vessel/sides/burned"
+    }
+  },
+  "shapebytype": {
+    "*-tjunction-*-wne": {
+      "base": "iiex:molten/canal/tjunction"
+    },
+    "*-tjunction-*-nes": {
+      "base": "iiex:molten/canal/tjunction",
+      "rotateY": 270
+    },
+    "*-tjunction-*-esw": {
+      "base": "iiex:molten/canal/tjunction",
+      "rotateY": 180
+    },
+    "*-tjunction-*-swn": {
+      "base": "iiex:molten/canal/tjunction",
+      "rotateY": 90
+    }
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "class": "iiex.BlockMoltenCanal",
+  "entityClass": "iiex.BlockEntityMoltenCanal",
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "particlesTextureCode": "mainmaterial"
+}

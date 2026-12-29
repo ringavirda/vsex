@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/casthollowfirehearthplates",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 410 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-hollowfire-hearthplates",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-casthollowfirehearthplates",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-casthollowfirehearthplates"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.8153
+  }
+}

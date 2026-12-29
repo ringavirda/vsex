@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "bbm:pitflask/cast-blower-barrel",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2091 }],
+  "outputs": [
+    { "type": "item", "code": "bbm:cast-blower-barrel", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-barrel",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/pitflask-filling-cast-blower-barrel"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "share": 821,
+    "core": "bbm:drysandcore-cast-blower-barrel",
+    "exposure": 3.459
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "setup": "worked-steps",
+  "description": "The lathe saddle's casting seated in the bench's vice and worked by its route. A fresh blank draws no stage shape; after the scraper it draws the first stage, after the first file the second, after the second file the finished saddle's own shape, and the calipers make no cut, so the shape the bench draws is the part itself and the saddle is taken from the vice. The bench, the vice, the casting and the tools are granted, standing for the earlier stages.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "recipes": true,
+  "aim": "ray",
+  "steps": [
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:cast-lathe-saddle"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "TopLaid",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "StageShape()",
+        "matches": "^$"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.2,
+        "with": {
+          "stack": "iiex:scraper-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "StageShape()",
+        "equals": "iiex:item/worked/lathe-saddle-1"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.2,
+        "with": {
+          "stack": "iiex:file-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "StageShape()",
+        "equals": "iiex:item/worked/lathe-saddle-2"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.2,
+        "with": {
+          "stack": "iiex:file-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "StageShape()",
+        "equals": "iiex:item/lathe-saddle"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 1.2,
+        "with": {
+          "stack": "iiex:calipers-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "PieceInVice",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "StageShape()",
+        "matches": "^$"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "PieceInVice",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:lathe-saddle",
+        "count": 1
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:plank-*": 5
+    },
+    "grants": [
+      {
+        "code": "iiex:crafting-workbench-n",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:cast-lathe-saddle",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:scraper-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 1,
+        "until": "IG10"
+      }
+    ]
+  }
+}

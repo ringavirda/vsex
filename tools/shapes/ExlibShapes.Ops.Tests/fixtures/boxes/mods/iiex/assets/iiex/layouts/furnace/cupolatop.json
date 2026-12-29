@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "tunneldoor",
+      "kind": "door",
+      "stage": "door",
+      "elements": ["Stage7/Shutter", "Stage7/Lever", "Stage7/Lever/Counterpoise"]
+    },
+    {
+      "id": "tally",
+      "kind": "instrument",
+      "stage": "door",
+      "elements": ["Stage7/TallyBoard", "Stage7/TallyPegCoke", "Stage7/TallyPegBurden"]
+    }
+  ],
+  "stages": [
+    {"name": "frame", "elements": ["Stage0"]},
+    {"name": "first-course", "elements": ["Stage1"]},
+    {"name": "second-course", "elements": ["Stage2"]},
+    {"name": "third-course", "elements": ["Stage3"]},
+    {"name": "fourth-course", "elements": ["Stage4"]},
+    {"name": "hoops", "elements": ["Stage5"]},
+    {"name": "hat", "elements": ["Stage6"]},
+    {"name": "door", "elements": ["Stage7"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "doors": [
+        {
+          "control": "tunneldoor",
+          "shut": [[16, 8, 0, 19, 24, 16]],
+          "open": [[16, 8, 0, 19, 24, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 0, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 0, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 1, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 1, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}, {"box": [16, 8, 10, 18, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}, {"box": [16, 8, 10, 18, 16, 16]}],
+      "controls": [{"id": "tally", "box": {"box": [16, 8, 10, 18, 16, 16]}}],
+      "doors": [
+        {
+          "control": "tunneldoor",
+          "shut": [],
+          "open": [[16, -8, 0, 19, 8, 16]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-2, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 2, -1],
+      "collision": [{"box": [10, 0, 10, 16, 16, 16]}],
+      "selection": [{"box": [10, 0, 10, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 2, -1],
+      "collision": [{"box": [0, 0, 10, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 10, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 2, -1],
+      "collision": [{"box": [0, 0, 10, 6, 16, 16]}],
+      "selection": [{"box": [0, 0, 10, 6, 16, 16]}]
+    },
+    {
+      "at": [-2, 2, 0],
+      "collision": [{"box": [10, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [10, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 2, 0],
+      "collision": [{"box": [0, 0, 0, 6, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 6, 16, 16]}]
+    },
+    {
+      "at": [-2, 2, 1],
+      "collision": [{"box": [10, 0, 0, 16, 16, 6]}],
+      "selection": [{"box": [10, 0, 0, 16, 16, 6]}]
+    },
+    {
+      "at": [-1, 2, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 6]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 6]}]
+    },
+    {
+      "at": [0, 2, 1],
+      "collision": [{"box": [0, 0, 0, 6, 16, 6]}],
+      "selection": [{"box": [0, 0, 0, 6, 16, 6]}]
+    },
+    {
+      "at": [-2, 3, -1],
+      "collision": [{"box": [10, 0, 10, 16, 16, 16]}],
+      "selection": [{"box": [10, 0, 10, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 3, -1],
+      "collision": [{"box": [0, 0, 10, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 10, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 3, -1],
+      "collision": [{"box": [0, 0, 10, 6, 16, 16]}],
+      "selection": [{"box": [0, 0, 10, 6, 16, 16]}]
+    },
+    {
+      "at": [-2, 3, 0],
+      "collision": [{"box": [10, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [10, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 3, 0],
+      "collision": [{"box": [0, 0, 0, 7, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 7, 16, 16]}]
+    },
+    {
+      "at": [-2, 3, 1],
+      "collision": [{"box": [10, 0, 0, 16, 16, 6]}],
+      "selection": [{"box": [10, 0, 0, 16, 16, 6]}]
+    },
+    {
+      "at": [-1, 3, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 6]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 6]}]
+    },
+    {
+      "at": [0, 3, 1],
+      "collision": [{"box": [0, 0, 0, 6, 16, 6]}],
+      "selection": [{"box": [0, 0, 0, 6, 16, 6]}]
+    },
+    {
+      "at": [-1, 4, 0],
+      "collision": [{"box": [-7, 5, -7, 23, 11, 23]}],
+      "selection": [{"box": [-8, 0, -8, 24, 11, 24]}]
+    }
+  ]
+}

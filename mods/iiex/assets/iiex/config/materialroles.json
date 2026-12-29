@@ -1,0 +1,43 @@
+{
+  "materials": [
+    { "role": "flux", "code": "iiex:crushed-limestone" },
+    { "role": "fuel", "code": "game:coke", "value": 2 },
+    { "role": "fuel", "code": "game:charcoal", "value": 0.56 },
+    { "role": "kilnfuel", "code": "game:ore-bituminouscoal", "value": 1 },
+    { "role": "kilnfuel", "code": "game:ore-anthracite", "value": 1 },
+    { "role": "kilnfuel", "code": "game:coke", "value": 1 },
+    { "role": "kilnfuel", "code": "game:charcoal", "value": 0.75 },
+    { "role": "kilnfuel", "code": "game:ore-lignite", "value": 0.6 },
+    { "role": "kilnfuel", "code": "game:peatbrick", "value": 0.5 },
+    { "role": "scrap", "code": "game:metalbit-iron" },
+    { "role": "scrap", "code": "game:metalbit-steel" },
+    { "role": "scrap", "code": "iiex:metalbit-castiron" },
+    { "role": "scrap", "code": "iiex:metalbit-pigiron" },
+    { "role": "scrap", "code": "iiex:metalbit-cruciblesteel" },
+    { "role": "scrap", "code": "iiex:pig" },
+    { "role": "scrap", "code": "iiex:metalchunk-pigiron" },
+    { "role": "scrap", "code": "iiex:metallump-pigiron" },
+    { "role": "scrap", "code": "iiex:metallump-decarburizediron" },
+    { "role": "scrap", "code": "iiex:metalchunk-decarburizediron" },
+    { "role": "scrap", "code": "iiex:metalbit-decarburizediron" },
+    { "role": "scrap", "code": "iiex:anvilface-iron" },
+    { "role": "scrap", "code": "iiex:anvilface-meteoriciron" },
+    { "role": "scrap", "code": "iiex:anvilface-steel" },
+    { "role": "scrap", "code": "iiex:anvilkey" },
+    { "role": "scrap", "code": "iiex:cuttings-castiron" },
+    { "role": "scrap", "code": "iiex:cuttings-iron" },
+    { "role": "ironore", "pathPrefix": "crushed-iron" },
+    { "role": "ironore", "code": "game:crushed-iron", "unlessMods": ["em", "industrialstory"] },
+    { "role": "ironore", "code": "iiex:crushed-ironstone" },
+    { "role": "ironore", "code": "iiex:hematite-massive-crushed" },
+    { "role": "ironore", "code": "iiex:roasted-ironstone" },
+
+    { "role": "ironore", "code": "industrialstory:crushed-hematite", "requiresMod": "industrialstory" },
+    { "role": "ironore", "code": "industrialstory:crushed-magnetite", "requiresMod": "industrialstory" },
+    { "role": "ironore", "code": "industrialstory:roasted-crushed-iron", "requiresMod": "industrialstory" },
+
+    { "role": "ironore", "code": "em:crushed-ore-hematite", "requiresMod": "em" },
+    { "role": "ironore", "code": "em:crushed-ore-limonite", "requiresMod": "em" },
+    { "role": "ironore", "code": "em:crushed-ore-magnetite", "requiresMod": "em" }
+  ]
+}

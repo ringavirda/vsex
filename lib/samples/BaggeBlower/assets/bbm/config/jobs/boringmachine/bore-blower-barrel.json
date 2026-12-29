@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "bbm:boringmachine/bore-blower-barrel",
+  "machine": "iiex:boringmachine",
+  "inputs": [{ "type": "item", "code": "bbm:cast-blower-barrel" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-barrel" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 25 }],
+  "needs": { "tier": 1 },
+  "work": { "step": "bore", "material": "castiron", "wear": 1 }
+}

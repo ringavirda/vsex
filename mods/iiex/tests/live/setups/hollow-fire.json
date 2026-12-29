@@ -1,0 +1,220 @@
+{
+  "setup": "hollow-fire",
+  "description": "The hollow fire as a player builds it. The design table and the workbench stand and the fire's diagram is drafted on the table with charcoal and parchment; at the bench the player crafts the fire from the diagram, thirteen fired bricks, the chisel and the hammer, which gives its first stage, the platform. The fire is placed as the game places the crafted block and every later stage is paid as in play: the air fittings with the wrench, the casting of the fire plates and lintels with the hammer, the lower masonry, the walls and the top course with the trowel and the fireclay, the framework with the wrench, the casting of the front plate and door guides and two posts, and the doors with their levers, rims, plates and chains. One complete pays stages 1 to 8 from the pack and the fire reads built at stage 8. Three stages pay one casting for several parts. Drawn from earlier stages: fifty-four bolts (fifty-four runs of bolt-cutter). Granted in place of play: the trowel (IG32t), the thirty-eight iron rods, the chains and the ten hollow fire castings, each as cast (PLR).",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-furnace-hollowfire",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:furnace-hollowfire-n"
+      }
+    },
+    {
+      "place": {
+        "id": "fire",
+        "code": "iiex:furnace-hollowfire-n",
+        "at": [
+          10,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "fire"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Stage",
+        "equals": 8
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {
+    "machines": {
+      "fire": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsConstructed",
+                  "equals": true
+                },
+                "word": "built"
+              },
+              "building"
+            ]
+          },
+          "stage": {
+            "member": "Stage",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/bolt-cutter": 54
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:charcoal": 1,
+      "game:paper-parchment": 1,
+      "game:metalplate-iron": 2,
+      "game:clay-fire": 1,
+      "game:refractorybrick-fired-tier1": 33
+    },
+    "ends": {
+      "standing": [
+        "iiex:furnace-hollowfire-*"
+      ]
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "game:rod-iron",
+        "count": 38,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:chain-iron",
+        "count": 4,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-reducer",
+        "count": 1,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-cock",
+        "count": 1,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-nozzle",
+        "count": 1,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-tueiron",
+        "count": 1,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-hearthplates",
+        "count": 1,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-upright",
+        "count": 4,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-frame",
+        "count": 1,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-roofplate",
+        "count": 4,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-front",
+        "count": 1,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:cast-hollowfire-doorpost",
+        "count": 2,
+        "until": "PLR"
+      },
+      {
+        "code": "iiex:lever",
+        "count": 2,
+        "until": "PLR"
+      }
+    ]
+  },
+  "timeout": 6000
+}

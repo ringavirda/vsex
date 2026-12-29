@@ -1,0 +1,57 @@
+{
+  "code": "cog",
+  "shape": {
+    "base": "iiex:item/cog"
+  },
+  "maxstacksize": 16,
+  "variantgroups": [
+    {
+      "code": "wood",
+      "states": [
+        "birch",
+        "oak",
+        "maple",
+        "pine",
+        "acacia",
+        "kapok",
+        "baldcypress",
+        "larch",
+        "redwood",
+        "ebony",
+        "walnut",
+        "purpleheart"
+      ]
+    }
+  ],
+  "textures": {
+    "wood": {
+      "base": "game:block/wood/planks/{wood}1"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.161875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

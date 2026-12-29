@@ -1,0 +1,302 @@
+{
+  "code": "castiron-stairs",
+  "class": "iiex.BlockCastIronStairs",
+  "entityClass": "iiex.BlockEntityCastIronStair",
+  "lightAbsorption": 0,
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/iron*",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 64,
+  "resistance": 2.0,
+  "behaviors": [
+    {
+      "name": "WrenchOrientable",
+      "properties": {
+        "baseCode": "castiron-stairs-{brick}-up-*-{cover}"
+      }
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "castiron-stairs-*-up-north-free"
+      ]
+    },
+    "noDownVariant": true,
+    "layout": "iiex:structural/stairs",
+    "chiselShapeFromCollisionBox": true,
+    "partialAttachable": true,
+    "drawReach": {
+      "up": 1.375
+    },
+    "itemViewsByType": {
+      "*-up-north-free": {
+        "guiRotation": [
+          -30,
+          140,
+          0
+        ]
+      },
+      "*-up-north-snow": {
+        "guiRotation": [
+          -20,
+          55,
+          0
+        ]
+      },
+      "*-up-west-free": {
+        "guiRotation": [
+          -30,
+          50,
+          0
+        ]
+      },
+      "*-up-west-snow": {
+        "guiRotation": [
+          -20,
+          -35,
+          0
+        ]
+      },
+      "*-up-south-free": {
+        "guiRotation": [
+          -30,
+          40,
+          0
+        ]
+      },
+      "*-up-south-snow": {
+        "guiRotation": [
+          -20,
+          65,
+          0
+        ]
+      },
+      "*-up-east-free": {
+        "guiRotation": [
+          -30,
+          -50,
+          0
+        ]
+      },
+      "*-up-east-snow": {
+        "guiRotation": [
+          -20,
+          35,
+          0
+        ]
+      }
+    },
+    "liquidBarrierOnSidesByType": {
+      "*-up-north-*": [
+        1.0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "*-up-west-*": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "*-up-south-*": [
+        0.5,
+        0.5,
+        1.0,
+        0.5
+      ],
+      "*-up-east-*": [
+        0.5,
+        1.0,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "slag"
+      ]
+    },
+    {
+      "code": "updown",
+      "states": [
+        "up"
+      ]
+    },
+    {
+      "loadFromProperties": "game:abstract/horizontalorientation"
+    },
+    {
+      "code": "cover",
+      "states": [
+        "free",
+        "snow"
+      ]
+    }
+  ],
+  "texturesByType": {
+    "*-slag-*": {
+      "fire1": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      },
+      "mainmaterial": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      }
+    },
+    "*": {
+      "fire1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      }
+    }
+  },
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "faceCullModeByType": {
+    "*-snow-*": "NeverCull",
+    "*-free-*": "Stairs"
+  },
+  "shapebytype": {
+    "*-up-north-free": {
+      "base": "iiex:castiron/stairs",
+      "rotateY": 0
+    },
+    "*-up-north-snow": {
+      "base": "iiex:castiron/stairs-snow",
+      "rotateY": 0
+    },
+    "*-up-west-free": {
+      "base": "iiex:castiron/stairs",
+      "rotateY": 90
+    },
+    "*-up-west-snow": {
+      "base": "iiex:castiron/stairs-snow",
+      "rotateY": 90
+    },
+    "*-up-south-free": {
+      "base": "iiex:castiron/stairs",
+      "rotateY": 180
+    },
+    "*-up-south-snow": {
+      "base": "iiex:castiron/stairs-snow",
+      "rotateY": 180
+    },
+    "*-up-east-free": {
+      "base": "iiex:castiron/stairs",
+      "rotateY": 270
+    },
+    "*-up-east-snow": {
+      "base": "iiex:castiron/stairs-snow",
+      "rotateY": 270
+    }
+  },
+  "sideSolidOpaqueAoByType": {
+    "*-up-north-*": {
+      "all": false,
+      "down": true,
+      "north": true
+    },
+    "*-up-west-*": {
+      "all": false,
+      "down": true,
+      "west": true
+    },
+    "*-up-south-*": {
+      "all": false,
+      "down": true,
+      "south": true
+    },
+    "*-up-east-*": {
+      "all": false,
+      "down": true,
+      "east": true
+    }
+  },
+  "sideopaqueByType": {
+    "*-up-north-*": {
+      "down": false
+    },
+    "*-up-west-*": {
+      "down": false
+    },
+    "*-up-south-*": {
+      "down": false
+    },
+    "*-up-east-*": {
+      "down": false
+    }
+  },
+  "collisionSelectionBoxes": [
+    {
+      "x1": 0,
+      "y1": 0,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.5,
+      "z2": 1
+    },
+    {
+      "x1": 0,
+      "y1": 0.5,
+      "z1": 0.5,
+      "x2": 1,
+      "y2": 1,
+      "z2": 1,
+      "rotateYByType": {
+        "*-north-*": 180,
+        "*-east-*": 90,
+        "*-south-*": 0,
+        "*-west-*": 270,
+        "*-north": 180,
+        "*-east": 90,
+        "*-south": 0,
+        "*-west": 270
+      }
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-up-north-free"
+    ],
+    "iiex": [
+      "*-up-north-free"
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,2820 @@
+{
+  "setup": "free-belt",
+  "description": "The play-power plant (breast wheel on its rapid stream, coupling, flywheel, cast main) with a belt drive to a second cast main parallel to the first, 3 cells over and 4 up (5.0 blocks), in the one plane across the axis, carrying a crop shear. At the vice bench two size 1 pulleys are bored from granted cast blanks, and a belt is cut; the pulleys are fitted to the two mains by fit and the belt strung by a use on each. A hot iron plate on the shear starts its stroke and, once the crank brings the blade to the plate and the drive pulley carries the cut's load, the belt carries it: the shear turns at the drive main's speed, the belt does not slip and does not wear past its idle figure. A second plate is fed cold: its cut draws 400 N*m, past the 390 N*m grip of a size 1 pair, so the belt slips, the shear stands still, the belt wears and the drive main keeps turning. One game day under advance wears the belt through: it snaps and the shear stands. A second belt (granted) is strung; a granite block set in its path drops it (the pulleys read bare). The variants: dropped (harness only, the live player does not pick up a drop) breaks the block and strings the belt again from the pack, which holds no other belt, so the dropped item came back to it; reach (the far pulley 9 blocks off), plane (one cell along the axis) and blocked (a block already on the path) leave the belt unspent in the hand and the pulleys bare; crossbelt strings a belt first between two more mains whose path crosses the pair's and the pair's belt is refused. size2 fits size 2 pulleys (1.3 kN*m grip): the cold cut passes. halved fits a size 1 on the drive and a size 2 on the far main: the shear turns at half the drive speed and the cold cut passes; halved-slips raises the cold multiplier to 4.5 (900 N*m on the driven shaft, 450 at the drive pulley, past the small pulley's 390 grip though under the size 2 grip) and the belt slips. size2, halved and halved-slips feed the plate cold and let the stroke run from the click, up to two turns of the crank before the blade meets it. Grants: the cast pulley blanks (castpulley-1 x4, castpulley-2-half x6), the belt cut at the bench is crafted and one more belt is granted, bolts, the vice, the files and calipers, the plant's parts as in play-power, and one granite block gathered. The harness has no pickup of the shear's cuttings, so the cut is read from the stroke and the belt, not the nail plates. The live runner runs the main case. The shear's hot strength is set to 1,000 J a vx^3 in config (the shipped 40,000 puts the hot plate bar's cut at 10 kJ over a 1.24 rad arc, 8.1 kN*m, past the 390 N*m grip of a size 1 pair and the 1.3 kN*m of a size 2 pair: no belt carries the shear on the shipped figure, so these belt stories are told on a lighter cut), so the cut draws the 200 N*m hot and 400 N*m cold the belt figures here are set against. Granite blocks under the shaft line stand the run. In reach, plane and crossbelt each moved or added pulley shaft is held by one more main shaft beside it on its axis, standing on a granite block.",
+  "load": [
+    "game:wrench-iron",
+    "game:saw-iron",
+    "game:knife-generic-iron",
+    "game:water-still-7",
+    "game:water-*"
+  ],
+  "config": {
+    "iiex": {
+      "ShearHotStrength": 1000
+    }
+  },
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          13,
+          1,
+          5
+        ],
+        "to": [
+          13,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:legvice"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pulley-1-main",
+        "times": 4
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:castpulley-2",
+        "times": 3
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pulley-2-main",
+        "times": 3
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:belt"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:shearblade-steel"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s4",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drive",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s6",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "shear",
+        "code": "iiex:forming-shear-n",
+        "at": [
+          16,
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "shear"
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "shear"
+        },
+        "stack": "iiex:shearblade-steel",
+        "slot": 0
+      }
+    },
+    {
+      "place": {
+        "id": "m2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "far",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          16,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ]
+      }
+    }
+  ],
+  "seconds": 70,
+  "during": [
+    {
+      "at": 1,
+      "steps": [
+        {
+          "fit": {
+            "at": {
+              "of": "drive"
+            },
+            "stack": "iiex:pulley-1-main"
+          }
+        },
+        {
+          "fit": {
+            "at": {
+              "of": "far"
+            },
+            "stack": "iiex:pulley-1-main"
+          }
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "steps": [
+        {
+          "use": {
+            "at": {
+              "of": "drive"
+            },
+            "with": {
+              "stack": "iiex:belt"
+            },
+            "seconds": 0,
+            "keep": true
+          }
+        },
+        {
+          "use": {
+            "at": {
+              "of": "far"
+            },
+            "seconds": 0,
+            "keep": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 30,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "Speed",
+            "network": "mpshaft",
+            "min": -3.917,
+            "max": -3.817
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shear"
+            },
+            "member": "Speed",
+            "min": 3.817,
+            "max": 3.917
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorMpBelt.Wear",
+            "min": 0,
+            "max": 0.0012
+          }
+        }
+      ]
+    },
+    {
+      "at": 31,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "shear",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "iiex:platebar",
+              "temperature": 1100
+            },
+            "returns": true
+          }
+        },
+        {
+          "wait": {
+            "until": [
+              {
+                "at": {
+                  "of": "drive"
+                },
+                "network": "mpshaft",
+                "member": "CarriedNm()",
+                "min": 160.0
+              }
+            ],
+            "max": 5
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shear"
+            },
+            "member": "Speed",
+            "min": {
+              "product": [
+                {
+                  "at": {
+                    "of": "drive"
+                  },
+                  "network": "mpshaft",
+                  "member": "Speed"
+                },
+                -0.98
+              ]
+            },
+            "max": {
+              "product": [
+                {
+                  "at": {
+                    "of": "drive"
+                  },
+                  "network": "mpshaft",
+                  "member": "Speed"
+                },
+                -1.02
+              ]
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorMpBelt.Wear",
+            "min": 0,
+            "max": 0.0012
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley._slipping",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 35,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "shear",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "iiex:platebar"
+            },
+            "returns": true
+          }
+        },
+        {
+          "wait": {
+            "until": [
+              {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "max": 0.01
+              }
+            ],
+            "max": 8
+          }
+        }
+      ]
+    },
+    {
+      "at": 45,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "Speed",
+            "network": "mpshaft",
+            "min": -3.99,
+            "max": -3.79
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shear"
+            },
+            "member": "Speed",
+            "min": 0,
+            "max": 0.01
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorMpBelt.Wear",
+            "min": 0.004,
+            "max": 0.9
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley._slipping",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorMpBelt.Broken",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 46,
+      "steps": [
+        {
+          "advance": {
+            "hours": 24
+          }
+        }
+      ]
+    },
+    {
+      "at": 54,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "Speed",
+            "network": "mpshaft",
+            "min": -4.09,
+            "max": -3.89
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shear"
+            },
+            "member": "Speed",
+            "min": 0,
+            "max": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "at": 55,
+      "steps": [
+        {
+          "set": {
+            "at": {
+              "of": "shear"
+            },
+            "member": {
+              "_remaining": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 56,
+      "steps": [
+        {
+          "use": {
+            "at": {
+              "of": "drive"
+            },
+            "with": {
+              "stack": "iiex:belt"
+            },
+            "seconds": 0,
+            "keep": true
+          }
+        },
+        {
+          "use": {
+            "at": {
+              "of": "far"
+            },
+            "seconds": 0,
+            "keep": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 60,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shear"
+            },
+            "member": "Speed",
+            "min": 3.82,
+            "max": 4.12
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorMpBelt.Wear",
+            "min": 0,
+            "max": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "at": 61,
+      "steps": [
+        {
+          "place": {
+            "id": "blocker",
+            "code": "game:rock-granite",
+            "at": [
+              14,
+              4,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 63,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far"
+            },
+            "member": "BEBehaviorPulley.Belted",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shear"
+            },
+            "member": "Speed",
+            "min": 0,
+            "max": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "at": 64,
+      "steps": [
+        {
+          "break": {
+            "at": {
+              "of": "blocker"
+            },
+            "by": "world"
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "drive": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorPulley.Belted",
+                  "equals": true
+                },
+                "word": "belted"
+              },
+              "bare"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "wear": {
+            "member": "BEBehaviorMpBelt.Wear",
+            "unit": "of life"
+          }
+        }
+      },
+      "shear": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsStroking",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              {
+                "when": {
+                  "member": "Speed",
+                  "max": -0.1
+                },
+                "word": "turning"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:rod-iron": 5,
+      "game:metalplate-iron": 7,
+      "game:metalplate-steel": 2,
+      "game:knife-generic-iron": 1,
+      "game:leather-normal-plain": 2,
+      "game:plank-*": 10,
+      "game:rock-granite": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:bolt",
+        "count": 22,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:castpulley-1",
+        "count": 4,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:castpulley-2-half",
+        "count": 6,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:belt",
+        "count": 1,
+        "until": "M8a"
+      },
+      {
+        "code": "iiex:spurgear",
+        "count": 3,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:platebar",
+        "count": 2,
+        "until": "M7c"
+      },
+      {
+        "code": "iiex:nailplate",
+        "count": 1,
+        "until": "M7c"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 12,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 14,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 4,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:turnedrod-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:pinion",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "game:fat-rendered",
+        "count": 3,
+        "until": "CL1"
+      }
+    ]
+  },
+  "timeout": 6000,
+  "variants": {
+    "dropped": {
+      "seconds": 75,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -3.917,
+                "max": -3.817
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 3.817,
+                "max": 3.917
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Wear",
+                "min": 0,
+                "max": 0.0012
+              }
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:platebar",
+                  "temperature": 1100
+                },
+                "returns": true
+              }
+            },
+            {
+              "wait": {
+                "until": [
+                  {
+                    "at": {
+                      "of": "drive"
+                    },
+                    "network": "mpshaft",
+                    "member": "CarriedNm()",
+                    "min": 160.0
+                  }
+                ],
+                "max": 5
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    -0.98
+                  ]
+                },
+                "max": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    -1.02
+                  ]
+                }
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Wear",
+                "min": 0,
+                "max": 0.0012
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley._slipping",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 35,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:platebar"
+                },
+                "returns": true
+              }
+            },
+            {
+              "wait": {
+                "until": [
+                  {
+                    "at": {
+                      "of": "shear"
+                    },
+                    "member": "Speed",
+                    "max": 0.01
+                  }
+                ],
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "at": 45,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -3.99,
+                "max": -3.79
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 0,
+                "max": 0.01
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Wear",
+                "min": 0.004,
+                "max": 0.9
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley._slipping",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Broken",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 46,
+          "steps": [
+            {
+              "advance": {
+                "hours": 24
+              }
+            }
+          ]
+        },
+        {
+          "at": 54,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -4.09,
+                "max": -3.89
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 0,
+                "max": 0.01
+              }
+            }
+          ]
+        },
+        {
+          "at": 55,
+          "steps": [
+            {
+              "set": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": {
+                  "_remaining": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 56,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 60,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 3.82,
+                "max": 4.12
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Wear",
+                "min": 0,
+                "max": 0.01
+              }
+            }
+          ]
+        },
+        {
+          "at": 61,
+          "steps": [
+            {
+              "place": {
+                "id": "blocker3",
+                "code": "game:rock-granite",
+                "at": [
+                  14,
+                  4,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 63,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 0,
+                "max": 0.01
+              }
+            }
+          ]
+        },
+        {
+          "at": 64,
+          "steps": [
+            {
+              "break": {
+                "at": {
+                  "of": "blocker3"
+                },
+                "by": "world"
+              }
+            }
+          ]
+        },
+        {
+          "at": 66,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 70,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 3.82,
+                "max": 4.12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "reach": {
+      "after": {
+        "m2": [
+          {
+            "fill": {
+              "code": "game:rock-granite",
+              "from": [
+                13,
+                10,
+                3
+              ],
+              "to": [
+                13,
+                10,
+                3
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "reachstand",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                13,
+                11,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "replace": {
+        "far": {
+          "place": {
+            "id": "far",
+            "code": "iiex:mpenergy-shaft-main-ns",
+            "at": [
+              13,
+              11,
+              4
+            ]
+          }
+        }
+      },
+      "seconds": 10,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "code": "iiex:belt",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "plane": {
+      "after": {
+        "m2": [
+          {
+            "fill": {
+              "code": "game:rock-granite",
+              "from": [
+                16,
+                5,
+                6
+              ],
+              "to": [
+                16,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "planestand",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                16,
+                6,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      "replace": {
+        "far": {
+          "place": {
+            "id": "far",
+            "code": "iiex:mpenergy-shaft-main-ns",
+            "at": [
+              16,
+              6,
+              5
+            ]
+          }
+        }
+      },
+      "seconds": 10,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "code": "iiex:belt",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "blocked": {
+      "after": {
+        "far": [
+          {
+            "place": {
+              "id": "blocker2",
+              "code": "game:rock-granite",
+              "at": [
+                14,
+                4,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "seconds": 10,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "code": "iiex:belt",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "crossbelt": {
+      "after": {
+        "far": [
+          {
+            "fill": {
+              "code": "game:rock-granite",
+              "from": [
+                13,
+                5,
+                5
+              ],
+              "to": [
+                13,
+                5,
+                5
+              ]
+            }
+          },
+          {
+            "fill": {
+              "code": "game:rock-granite",
+              "from": [
+                16,
+                1,
+                5
+              ],
+              "to": [
+                16,
+                1,
+                5
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "xastand",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                13,
+                6,
+                5
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "xbstand",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                16,
+                2,
+                5
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "xa",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                13,
+                6,
+                4
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "xb",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                16,
+                2,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "seconds": 10,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "xa"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "xb"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "xa"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "xb"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "xa"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "code": "iiex:belt",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "size2": {
+      "seconds": 45,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -3.917,
+                "max": -3.817
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 3.817,
+                "max": 3.917
+              }
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:platebar",
+                  "temperature": 20
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 32,
+          "steps": [
+            {
+              "wait": {
+                "until": [
+                  {
+                    "at": {
+                      "of": "drive"
+                    },
+                    "network": "mpshaft",
+                    "member": "CarriedNm()",
+                    "min": 300
+                  }
+                ],
+                "max": 10
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    -0.98
+                  ]
+                },
+                "max": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    -1.02
+                  ]
+                }
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley._slipping",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 43,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley._slipping",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Wear",
+                "min": 0,
+                "max": 0.0035
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "halved": {
+      "seconds": 55,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -3.9361,
+                "max": -3.8361
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 1.9031,
+                "max": 1.9831
+              }
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:platebar",
+                  "temperature": 20
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 32,
+          "steps": [
+            {
+              "wait": {
+                "until": [
+                  {
+                    "at": {
+                      "of": "drive"
+                    },
+                    "network": "mpshaft",
+                    "member": "CarriedNm()",
+                    "min": 200
+                  }
+                ],
+                "max": 18
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    -0.49
+                  ]
+                },
+                "max": {
+                  "product": [
+                    {
+                      "at": {
+                        "of": "drive"
+                      },
+                      "network": "mpshaft",
+                      "member": "Speed"
+                    },
+                    -0.51
+                  ]
+                }
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley._slipping",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 52,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley._slipping",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Wear",
+                "min": 0,
+                "max": 0.0035
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "halved-slips": {
+      "seconds": 60,
+      "config": {
+        "iiex": {
+          "ShearColdMultiplier": 4.5
+        }
+      },
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:pulley-1-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:pulley-2-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "use": {
+                "at": {
+                  "of": "drive"
+                },
+                "with": {
+                  "stack": "iiex:belt"
+                },
+                "seconds": 0,
+                "keep": true
+              }
+            },
+            {
+              "use": {
+                "at": {
+                  "of": "far"
+                },
+                "seconds": 0,
+                "keep": false
+              }
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley.Belted",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -3.9361,
+                "max": -3.8361
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 1.9031,
+                "max": 1.9831
+              }
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "iiex:platebar",
+                  "temperature": 20
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 58,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "Speed",
+                "network": "mpshaft",
+                "min": -4.2319,
+                "max": -3.5319
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "Speed",
+                "min": 0,
+                "max": 0.01
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorPulley._slipping",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorMpBelt.Wear",
+                "min": 0.007,
+                "max": 0.9
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

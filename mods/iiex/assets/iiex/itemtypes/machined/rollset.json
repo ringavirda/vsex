@@ -1,0 +1,116 @@
+{
+  "code": "rollset",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "exlibStorageExempt": "longer than 24 voxels, stays in inventories"
+  },
+  "shape": {
+    "base": "game:item/ingot"
+  },
+  "textures": {
+    "all": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "flat",
+        "flatwide",
+        "grooved"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5,
+      "z": 0.5
+    },
+    "scale": 0.55
+  },
+  "shapebytype": {
+    "*-flat": {
+      "base": "iiex:item/rollers-flat"
+    },
+    "*-flatwide": {
+      "base": "iiex:item/rollers-flatwide"
+    },
+    "*-grooved": {
+      "base": "iiex:item/rollers-grooved"
+    }
+  },
+  "attributesByType": {
+    "*-flat": {
+      "materialUnits": 5602,
+      "rollset": {
+        "schema": 1,
+        "family": "flat",
+        "accepts": [
+          "castbillet",
+          "bloom"
+        ],
+        "barrelWidth": 2.0,
+        "rollRadius": 3.7,
+        "minTorque": 0.2
+      }
+    },
+    "*-flatwide": {
+      "materialUnits": 5112,
+      "rollset": {
+        "schema": 1,
+        "family": "flatwide",
+        "accepts": [
+          "castbloom",
+          "castslab",
+          "bloom",
+          "pile4"
+        ],
+        "barrelWidth": 24.0,
+        "rollRadius": 3.0,
+        "minTorque": 0.5
+      }
+    },
+    "*-grooved": {
+      "materialUnits": 5215,
+      "rollset": {
+        "schema": 1,
+        "family": "grooved",
+        "accepts": [
+          "castbillet",
+          "bloom",
+          "pile2",
+          "pile4",
+          "rodpile",
+          "squarebar",
+          "smallsquare"
+        ],
+        "barrelWidth": 24.0,
+        "rollRadius": 3.7,
+        "minTorque": 0.3
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  }
+}

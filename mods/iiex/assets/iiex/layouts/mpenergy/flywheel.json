@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "controls": [{
+      "id": "gauge",
+      "kind": "instrument",
+      "stage": "spokes-odd",
+      "elements": ["Mass"]
+    }],
+  "stages": [
+    {"name": "supports", "elements": ["Supports", "SolePlates"]},
+    {
+      "name": "axle",
+      "elements": [
+        "AxleShaft/Shaft/Cross",
+        "AxleShaft/Shaft/ChamferNW",
+        "AxleShaft/Shaft/ChamferSW",
+        "AxleShaft/Shaft/ChamferNE",
+        "AxleShaft/Shaft/ChamferSE",
+        "AxleShaft/Shaft/EndNLipN",
+        "AxleShaft/Shaft/EndNJoint",
+        "AxleShaft/Shaft/EndSLipS",
+        "AxleShaft/Shaft/EndSJoint",
+        "AxleShaft/Boss",
+        "AxleShaft/Key",
+        "ShaftHousing"
+      ]
+    },
+    {
+      "name": "spokes-odd",
+      "elements": ["Mass/Spoke1", "Mass/Spoke3", "Mass/Spoke5", "Mass/Spoke7"]
+    },
+    {
+      "name": "spokes-even",
+      "elements": ["Mass/Spoke2", "Mass/Spoke4", "Mass/Spoke6", "Mass/Spoke8"]
+    }
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 2, 0],
+      "collision": [{"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}
+        }
+      ]
+    },
+    {
+      "at": [0, 2, 0],
+      "collision": [{"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}
+        }
+      ]
+    },
+    {
+      "at": [1, 2, 0],
+      "collision": [{"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 1, 0],
+      "collision": [{"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}
+        }
+      ]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [
+        {"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"},
+        {"box": [3, 0, 0, 13, 12, 16]}
+      ],
+      "selection": [{"box": [3, 0, 0, 13, 12, 16]}],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}
+        }
+      ]
+    },
+    {
+      "at": [1, 1, 0],
+      "collision": [{"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, 5, 16, 16, 11], "stage": "spokes-odd"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    }
+  ]
+}

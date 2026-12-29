@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:lathe/bore-blower-rod-bored",
+  "machine": "iiex:lathe",
+  "inputs": [{ "type": "item", "code": "bbm:cast-blower-rod" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-rod-bored" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 1 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "faceplate" },
+  "work": { "step": "bore", "material": "castiron", "wear": 1 }
+}

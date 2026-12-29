@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castsoleplatefull",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 960 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castsoleplate-full", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castsoleplatefull", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-soleplatefull" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.58
+  }
+}

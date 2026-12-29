@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castlongflaskdragside",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 358 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-longflask-dragside", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castlongflaskdragside",
+    "temperature": 1300
+  },
+  "show": { "filling": "iiex:casting/pitflask-filling-castlongflaskdragside" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 964,
+    "exposure": 5.0031
+  }
+}

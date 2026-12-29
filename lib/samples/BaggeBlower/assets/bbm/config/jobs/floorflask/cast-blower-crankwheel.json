@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "bbm:floorflask/cast-blower-crankwheel",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1680 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "bbm:cast-blower-crankwheel",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-crankwheel",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/floorflask-filling-cast-blower-crankwheel"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "mould": "open",
+    "exposure": 1.7553
+  }
+}

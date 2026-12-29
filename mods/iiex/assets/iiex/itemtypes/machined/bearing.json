@@ -1,0 +1,48 @@
+{
+  "code": "bearing",
+  "shape": {
+    "base": "iiex:item/bearing-plain"
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "plain"
+      ]
+    }
+  ],
+  "maxstacksize": 4,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnits": 1159,
+    "itemViews": {
+      "kind": "bulk"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.375,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

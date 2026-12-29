@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "controls": [{
+      "id": "gauge",
+      "kind": "instrument",
+      "stage": "rim-even",
+      "elements": ["Mass"]
+    }],
+  "stages": [
+    {
+      "name": "supports",
+      "elements": [
+        "Supports/EndFrameW",
+        "Supports/EndFrameE",
+        "Supports/PedestalN",
+        "Supports/PedestalS",
+        "Supports/BearerNW",
+        "Supports/BearerNE",
+        "Supports/BearerSW",
+        "Supports/BearerSE"
+      ]
+    },
+    {
+      "name": "axle",
+      "elements": [
+        "AxleShaft/Shaft1/Cross",
+        "AxleShaft/Shaft1/ChamferNW",
+        "AxleShaft/Shaft1/ChamferSW",
+        "AxleShaft/Shaft1/ChamferNE",
+        "AxleShaft/Shaft1/ChamferSE",
+        "AxleShaft/Shaft1/EndSLipS",
+        "AxleShaft/Shaft1/EndSJoint",
+        "AxleShaft/Shaft2/Cross",
+        "AxleShaft/Shaft2/ChamferNW",
+        "AxleShaft/Shaft2/ChamferSW",
+        "AxleShaft/Shaft2/ChamferNE",
+        "AxleShaft/Shaft2/ChamferSE",
+        "AxleShaft/Shaft2/EndNLipN",
+        "AxleShaft/Shaft2/EndNJoint",
+        "AxleShaft/Boss",
+        "AxleShaft/Key",
+        "ShaftHousing"
+      ]
+    },
+    {
+      "name": "arms",
+      "elements": [
+        "Mass/Arm1",
+        "Mass/Arm2",
+        "Mass/Arm3",
+        "Mass/Arm4",
+        "Mass/Arm5",
+        "Mass/Arm6",
+        "Mass/Arm7",
+        "Mass/Arm8"
+      ]
+    },
+    {
+      "name": "rim-odd",
+      "elements": ["Mass/Rim1", "Mass/Rim3", "Mass/Rim5", "Mass/Rim7"]
+    },
+    {
+      "name": "rim-even",
+      "elements": ["Mass/Rim2", "Mass/Rim4", "Mass/Rim6", "Mass/Rim8"]
+    }
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 4, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {"at": [-1, 4, 0], "collision": [], "selection": []},
+    {"at": [0, 4, 0], "collision": [], "selection": []},
+    {"at": [1, 4, 0], "collision": [], "selection": []},
+    {"at": [2, 4, 0], "collision": [], "selection": []},
+    {"at": [-2, 3, 0], "collision": [], "selection": []},
+    {"at": [-1, 3, 0], "collision": [], "selection": []},
+    {"at": [0, 3, 0], "collision": [], "selection": []},
+    {"at": [1, 3, 0], "collision": [], "selection": []},
+    {"at": [2, 3, 0], "collision": [], "selection": []},
+    {"at": [-2, 2, 0], "collision": [], "selection": []},
+    {"at": [-1, 2, 0], "collision": [], "selection": []},
+    {
+      "at": [0, 2, 0],
+      "collision": [{"box": [3, 0, 0, 13, 12, 10]}],
+      "selection": [{"box": [3, 0, 0, 13, 12, 10]}]
+    },
+    {"at": [1, 2, 0], "collision": [], "selection": []},
+    {"at": [2, 2, 0], "collision": [], "selection": []},
+    {
+      "at": [-2, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [2, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [2, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 4, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 4, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [0, 4, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [1, 4, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [2, 4, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [-2, 3, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 3, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [0, 3, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [1, 3, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [2, 3, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [-2, 2, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 2, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [0, 2, 1],
+      "collision": [
+        {"box": [3, 0, 6, 13, 12, 16]},
+        {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+      ],
+      "selection": [{"box": [3, 0, 6, 13, 12, 16]}],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [1, 2, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 7], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 7], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [2, 2, 1],
+      "collision": [{"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "gauge",
+          "box": {"box": [0, 0, -6, 16, 16, 6], "stage": "rim-even"}
+        }
+      ]
+    },
+    {
+      "at": [-2, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [2, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-2, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [2, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    }
+  ]
+}

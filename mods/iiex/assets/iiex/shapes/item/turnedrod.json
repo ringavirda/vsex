@@ -1,0 +1,464 @@
+{
+ "editor": {
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textureSizes": {},
+ "textures": {
+  "metal": "game:block/metal/plate/iron"
+ },
+ "elements": [
+  {
+   "name": "Rod",
+   "from": [
+    3.25,
+    0.475,
+    7.05
+   ],
+   "to": [
+    12.75,
+    1.425,
+    8.95
+   ],
+   "rotationOrigin": [
+    3.25,
+    0.475,
+    7.05
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      2.5,
+      14.0,
+      12.0,
+      14.95
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      3.0,
+      7.5,
+      4.9,
+      8.45
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      2.5,
+      2.5,
+      12.0,
+      3.45
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      11.0,
+      6.0,
+      12.9,
+      6.95
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      1.5,
+      7.0,
+      11.0,
+      8.9
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      2.5,
+      3.0,
+      12.0,
+      4.9
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "RodTall",
+     "from": [
+      0.01,
+      -0.475,
+      0.475
+     ],
+     "to": [
+      9.49,
+      1.425,
+      1.425
+     ],
+     "rotationOrigin": [
+      0.01,
+      -0.475,
+      0.475
+     ],
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        3.5,
+        8.5,
+        12.98,
+        10.4
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        4.0,
+        9.0,
+        4.95,
+        10.9
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        6.0,
+        7.5,
+        15.48,
+        9.4
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        14.0,
+        4.0,
+        14.95,
+        5.9
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        2.0,
+        11.48,
+        2.95
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        4.5,
+        14.0,
+        13.98,
+        14.95
+       ]
+      }
+     }
+    },
+    {
+     "name": "ChamferUpS",
+     "from": [
+      0.02,
+      0.95,
+      1.425
+     ],
+     "to": [
+      9.48,
+      1.6218,
+      1.9
+     ],
+     "rotationOrigin": [
+      4.75,
+      0.95,
+      1.9
+     ],
+     "rotationX": -45,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        2.5,
+        13.5,
+        11.96,
+        14.1718
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        2.5,
+        13.5,
+        2.975,
+        14.1718
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        3.0,
+        3.5,
+        12.46,
+        4.1718
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        7.0,
+        4.5,
+        7.475,
+        5.1718
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        6.5,
+        11.5,
+        15.96,
+        11.975
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        6.5,
+        8.5,
+        15.96,
+        8.975
+       ]
+      }
+     }
+    },
+    {
+     "name": "ChamferDownS",
+     "from": [
+      0.02,
+      -0.475,
+      1.425
+     ],
+     "to": [
+      9.48,
+      0.0,
+      2.0968
+     ],
+     "rotationOrigin": [
+      4.75,
+      -0.475,
+      1.425
+     ],
+     "rotationX": -45,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        5.0,
+        15.0,
+        14.46,
+        15.475
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        1.5,
+        3.0,
+        2.1718,
+        3.475
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        5.0,
+        4.0,
+        14.46,
+        4.475
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        13.5,
+        12.5,
+        14.1718,
+        12.975
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        0.5,
+        8.5,
+        9.96,
+        9.1718
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        0.0,
+        3.5,
+        9.46,
+        4.1718
+       ]
+      }
+     }
+    },
+    {
+     "name": "ChamferDownN",
+     "from": [
+      0.02,
+      -0.6718,
+      0.0
+     ],
+     "to": [
+      9.48,
+      0.0,
+      0.475
+     ],
+     "rotationOrigin": [
+      4.75,
+      0.0,
+      0.0
+     ],
+     "rotationX": -45,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        6.5,
+        5.0,
+        15.96,
+        5.6718
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        4.0,
+        12.5,
+        4.475,
+        13.1718
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        3.0,
+        11.5,
+        12.46,
+        12.1718
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        1.0,
+        6.0,
+        1.475,
+        6.6718
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        5.5,
+        9.0,
+        14.96,
+        9.475
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        1.0,
+        9.0,
+        10.46,
+        9.475
+       ]
+      }
+     }
+    },
+    {
+     "name": "ChamferUpN",
+     "from": [
+      0.02,
+      0.95,
+      -0.1968
+     ],
+     "to": [
+      9.48,
+      1.425,
+      0.475
+     ],
+     "rotationOrigin": [
+      4.75,
+      1.425,
+      0.475
+     ],
+     "rotationX": -45,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        13.0,
+        11.46,
+        13.475
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        6.5,
+        10.0,
+        7.1718,
+        10.475
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        6.5,
+        11.0,
+        15.96,
+        11.475
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        14.0,
+        13.0,
+        14.6718,
+        13.475
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        3.5,
+        8.0,
+        12.96,
+        8.6718
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        14.0,
+        11.46,
+        14.6718
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

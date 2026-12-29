@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/planed-cast-anvil",
+  "name": "Planed Cast Anvil (on the Top)",
+  "aliases": ["iiex:planed cast anvil (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:castanvil-rough" }],
+  "outputs": [{ "type": "block", "code": "iiex:castanvil-bare" }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 12,
+        "cuts": true,
+        "help": "iiex:craftstep-castanvilplaned-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "hits": 8,
+        "cuts": true,
+        "help": "iiex:craftstep-castanvilplaned-2"
+      }
+    ],
+    "chips": "iiex:metalbit-castiron"
+  }
+}

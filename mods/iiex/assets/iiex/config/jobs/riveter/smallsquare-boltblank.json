@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "iiex:riveter/smallsquare-boltblank",
+  "machine": "iiex:riveter",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:smallsquare"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:boltblank"
+    }
+  ],
+  "needs": {
+    "tool": "iiex:die-bolt"
+  },
+  "show": {
+    "help": "iiex:bench-toward-bolts"
+  },
+  "work": {
+    "strokes": 4,
+    "cut": {
+      "kind": "upset",
+      "volumeVx3": 1.8,
+      "depthVx": 1,
+      "travelVx": 3,
+      "ratio": 2
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/bellyhelve-standard",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-bellyhelve-standard"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bellyhelve-standard"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "joints",
+    "clip": "feed-joints",
+    "stroke": "cyclearbor"
+  },
+  "work": {
+    "step": "plane",
+    "material": "castiron",
+    "removed": 1.0,
+    "wear": 1
+  }
+}

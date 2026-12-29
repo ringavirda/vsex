@@ -1,0 +1,50 @@
+{
+  "code": "band-thin",
+  "class": "iiex.ItemBand",
+  "shape": {
+    "base": "iiex:item/band-thin"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "plate",
+      "guiRotation": [
+        165.0,
+        -30.0,
+        90.0
+      ]
+    }
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/plate/iron"
+    }
+  },
+  "maxstacksize": 64,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Halves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.078125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

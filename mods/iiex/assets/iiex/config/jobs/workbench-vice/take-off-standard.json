@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/take-off-standard",
+  "name": "Take-off Standard (on the Top)",
+  "aliases": ["iiex:take-off standard (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-takeoff-standard" }],
+  "outputs": [{ "type": "item", "code": "iiex:takeoff-standard" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-takeoffstandard-1"
+      }
+    ]
+  }
+}

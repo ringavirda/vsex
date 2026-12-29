@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/caststanchions",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 360 }],
+  "outputs": [{ "type": "item", "code": "iiex:caststanchion", "quantity": 3 }],
+  "needs": { "tool": "iiex:pattern-caststanchions", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-caststanchions" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.37
+  }
+}

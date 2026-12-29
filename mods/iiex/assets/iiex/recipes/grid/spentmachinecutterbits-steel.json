@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Spent Machine Cutter Bits (steel)",
+    "ingredientPattern": "C,I",
+    "width": 1,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "game:metalbit-steel",
+      "quantity": 10
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true
+      },
+      "I": {
+        "type": "item",
+        "code": "iiex:spentmachinecutter-steel",
+        "quantity": 1
+      }
+    }
+  }
+]

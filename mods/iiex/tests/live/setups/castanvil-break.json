@@ -1,0 +1,122 @@
+{
+  "setup": "castanvil-break",
+  "live": "player break",
+  "description": "The cast anvil broken by the player with a face seated and no key: the player takes iiex:anvilface-iron and iiex:castanvil-bare from the drops. The pack takes 1 run of play-castanvil.",
+  "timeout": 600,
+  "plot": [
+    36,
+    24,
+    68
+  ],
+  "ground": 2,
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          4,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          0,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "half",
+        "code": "iiex:castanvil-bare",
+        "at": [
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "half"
+        },
+        "block": "iiex:castanvil-bare"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "half"
+        },
+        "with": {
+          "stack": "iiex:anvilface-iron"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "half"
+        },
+        "info": {
+          "lang": "iiex:castanvil-info-seated"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "half"
+        },
+        "take": true
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:anvilface-iron",
+            "count": 1
+          },
+          {
+            "code": "iiex:castanvil-bare",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "after": {
+      "iiex/setups/play-castanvil": 1
+    },
+    "gathered": {}
+  }
+}

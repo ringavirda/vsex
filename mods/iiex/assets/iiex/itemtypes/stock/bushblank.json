@@ -1,0 +1,53 @@
+{
+  "code": "bushblank",
+  "shape": {
+    "base": "iiex:item/bushblank-brass"
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "brass"
+      ]
+    }
+  ],
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/plate/brass"
+    }
+  },
+  "maxstacksize": 8,
+  "materialDensity": 8500,
+  "attributes": {
+    "materialUnits": 269,
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.26875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

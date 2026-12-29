@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castrollingmillchock",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 330 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-rollingmill-chock", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castrollingmillchock", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-rollingmillchock" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.85
+  }
+}

@@ -1,0 +1,38 @@
+<Project>
+  <!-- Ends the upward search for Directory.Build.props here, so no tool project takes the mods' build
+       logic (test settings, auto-provisioning), and resolves the game install every tool project
+       builds against: the VINTAGE_STORY environment variable, else the nearest .game/<slug>-server or
+       .game/<slug> holding VintagestoryAPI.dll from here upward (-server when both sit in the same
+       .game), else the not-yet-provisioned .game/<slug> beside the nearest exmod.workspace.json above
+       the repository, else the repository's own. The series is the one versions.json names.
+       Read as the $(VINTAGE_STORY) property, not GetEnvironmentVariable, so a caller that passes
+       it as an MSBuild global property (dist.ps1's -p:VINTAGE_STORY=...) resolves the same as one
+       that sets it in the environment; MSBuild imports an unset environment variable as a property
+       of the same name, so both paths land on this one condition. -->
+  <PropertyGroup>
+    <_VersionsJson>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../versions.json'))</_VersionsJson>
+    <GameSlug Condition="'$(GameSlug)' == ''">$([System.Text.RegularExpressions.Regex]::Match($(_VersionsJson), '&quot;series&quot;\s*:\s*\[?\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</GameSlug>
+    <CurrentGameTfm Condition="'$(CurrentGameTfm)' == ''">$([System.Text.RegularExpressions.Regex]::Match($(_VersionsJson), '&quot;dotnet&quot;\s*:\s*\[?\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</CurrentGameTfm>
+    <ExmodToolsVersion>$([System.Text.RegularExpressions.Regex]::Match($(_VersionsJson), '&quot;tools&quot;\s*:\s*\[?\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</ExmodToolsVersion>
+    <ShapesVersion>$([System.Text.RegularExpressions.Regex]::Match($(_VersionsJson), '&quot;shapes&quot;\s*:\s*\[?\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</ShapesVersion>
+    <GamePath Condition="'$(GamePath)' == '' and '$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</GamePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GamePath)' == ''">
+    <_GameServerRoot>$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildThisFileDirectory)', '.game/$(GameSlug)-server/VintagestoryAPI.dll'))</_GameServerRoot>
+    <_GameRoot>$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildThisFileDirectory)', '.game/$(GameSlug)/VintagestoryAPI.dll'))</_GameRoot>
+    <GamePath Condition="'$(_GameServerRoot)' != '' and $(_GameServerRoot.Length) &gt;= $(_GameRoot.Length)">$([System.IO.Path]::GetFullPath('$(_GameServerRoot)/.game/$(GameSlug)-server'))</GamePath>
+    <_GameRoot Condition="'$(GamePath)' == '' and '$(_GameRoot)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildThisFileDirectory)', 'exmod.workspace.json'))</_GameRoot>
+    <_GameRoot Condition="'$(GamePath)' == '' and '$(_GameRoot)' == ''">$(MSBuildThisFileDirectory)..</_GameRoot>
+    <GamePath Condition="'$(GamePath)' == ''">$([System.IO.Path]::GetFullPath('$(_GameRoot)/.game/$(GameSlug)'))</GamePath>
+  </PropertyGroup>
+  <!-- One source builds the same bytes in every checkout and at every commit: the wiki keys its pictures by the
+       shape tool's assemblies. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=/_/tools/</PathMap>
+  </PropertyGroup>
+  <Target Name="_CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GamePath)\VintagestoryAPI.dll')" Text="No Vintage Story install at GamePath='$(GamePath)'. Run 'scripts/exmod.sh provision game -Kind server' or set VINTAGE_STORY." />
+  </Target>
+</Project>

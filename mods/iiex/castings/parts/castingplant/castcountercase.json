@@ -1,0 +1,46 @@
+{
+  "blank": "castcountercase",
+  "size": [
+    2.4,
+    1.0,
+    3.7
+  ],
+  "form": {
+    "shape": "items/counter/castcountercase-proposed.json",
+    "sha": "e7482d5",
+    "groups": [
+      "Case"
+    ]
+  },
+  "stations": [
+    {
+      "station": "small",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:strokecounter"
+  },
+  "type": "castcountercase",
+  "lie": {
+    "x": {
+      "axis": "-y",
+      "offset": 8.5
+    },
+    "y": {
+      "axis": "x",
+      "offset": 4.8
+    },
+    "z": {
+      "axis": "z",
+      "offset": 0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "small": {
+      "filling": "../../../assets/iiex/shapes/casting/smallflask-filling-castcountercase.json"
+    }
+  }
+}

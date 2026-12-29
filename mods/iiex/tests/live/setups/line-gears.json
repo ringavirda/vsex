@@ -1,0 +1,867 @@
+{
+  "setup": "line-gears",
+  "description": "The play-power plant (breast wheel on its rapid stream, coupling, flywheel, cast main) with a second cast main parallel to the drive main, one cell over in the plane across the axis, each line standing on two carrying points (the drive main on the wheel's shaft and the granite block under its fourth shaft, the far main on a granite block under each end shaft). Two L16 line gears are fitted with the hammer, one to each main at the drive's cell and the cell beside it: the far main reads the drive main's speed with the sense reversed. The variants: ratio21 (an L11 fitted to the far main, then an L21 to the drive, as the L21 is refused before its partner: the far main reads twice the speed, reversed), l21first (an L21 fitted beside a bare parallel shaft is refused as iiex-linegear-first and the cell stays a shaft) and takeoff (the L11 taken off the far main leaves a bare shaft that stands while the drive main keeps turning).",
+  "load": [
+    "game:wrench-iron",
+    "game:saw-iron",
+    "game:knife-generic-iron",
+    "game:water-still-7",
+    "game:water-*",
+    "game:crowbar-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          13,
+          1,
+          5
+        ],
+        "to": [
+          13,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s4",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drive",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s6",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          1,
+          3
+        ],
+        "to": [
+          14,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          1,
+          5
+        ],
+        "to": [
+          14,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "f1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          14,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "f3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          14,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "far",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          14,
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "seconds": 45,
+  "during": [
+    {
+      "at": 1,
+      "steps": [
+        {
+          "fit": {
+            "at": {
+              "of": "drive"
+            },
+            "stack": "iiex:linegear-16-main"
+          }
+        },
+        {
+          "fit": {
+            "at": {
+              "of": "far"
+            },
+            "stack": "iiex:linegear-16-main"
+          }
+        }
+      ]
+    },
+    {
+      "at": 2,
+      "steps": [
+        {
+          "repeat": {
+            "times": 4,
+            "steps": [
+              {
+                "interact": {
+                  "at": {
+                    "of": "wheel",
+                    "cell": [
+                      3,
+                      3,
+                      0
+                    ]
+                  },
+                  "control": "sluice",
+                  "returns": true
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "block": "iiex:mpenergy-shaft-linegear16-ns"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far"
+            },
+            "block": "iiex:mpenergy-shaft-linegear16-ns"
+          }
+        }
+      ]
+    },
+    {
+      "at": 40,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "drive"
+            },
+            "network": "mpshaft",
+            "member": "NodeSpeedRadS()",
+            "min": -4.4,
+            "max": -3.4
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "far"
+            },
+            "network": "mpshaft",
+            "member": "NodeSpeedRadS()",
+            "min": 3.3,
+            "max": 4.5
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "drive": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorLineGear.Fitted",
+                  "equals": true
+                },
+                "word": "geared"
+              },
+              "bare"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "far": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorLineGear.Fitted",
+                  "equals": true
+                },
+                "word": "geared"
+              },
+              "bare"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:rod-iron": 5,
+      "game:metalplate-iron": 9,
+      "game:knife-generic-iron": 1,
+      "game:leather-normal-plain": 2,
+      "game:plank-*": 10,
+      "game:rock-granite": 1,
+      "game:crowbar-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:bolt",
+        "count": 22,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:castpulley-1",
+        "count": 4,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:castpulley-2-half",
+        "count": 6,
+        "until": "SH-PULF"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:belt",
+        "count": 1,
+        "until": "M8a"
+      },
+      {
+        "code": "iiex:spurgear",
+        "count": 3,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:platebar",
+        "count": 1,
+        "until": "M7c"
+      },
+      {
+        "code": "iiex:nailplate",
+        "count": 1,
+        "until": "M7c"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 4,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:castcouplingbox",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:turnedrod-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:pinion",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "game:fat-rendered",
+        "count": 3,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:linegear-16-main",
+        "count": 2,
+        "until": "LG1"
+      },
+      {
+        "code": "iiex:linegear-21-main",
+        "count": 1,
+        "until": "LG1"
+      },
+      {
+        "code": "iiex:linegear-11-main",
+        "count": 1,
+        "until": "LG1"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 12,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 18,
+        "until": "SH1"
+      }
+    ]
+  },
+  "timeout": 6000,
+  "variants": {
+    "ratio21": {
+      "seconds": 45,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:linegear-11-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:linegear-21-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 40,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "network": "mpshaft",
+                "member": "NodeSpeedRadS()",
+                "min": -4.4,
+                "max": -3.4
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "network": "mpshaft",
+                "member": "NodeSpeedRadS()",
+                "min": 6.8,
+                "max": 8.8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "l21first": {
+      "seconds": 10,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:linegear-21-main",
+                "fails": "iiex-linegear-first"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "block": "iiex:mpenergy-shaft-main-ns"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "member": "BEBehaviorLineGear.Fitted",
+                "equals": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "takeoff": {
+      "seconds": 55,
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "fit": {
+                "at": {
+                  "of": "far"
+                },
+                "stack": "iiex:linegear-11-main"
+              }
+            },
+            {
+              "fit": {
+                "at": {
+                  "of": "drive"
+                },
+                "stack": "iiex:linegear-21-main"
+              }
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "steps": [
+            {
+              "repeat": {
+                "times": 4,
+                "steps": [
+                  {
+                    "interact": {
+                      "at": {
+                        "of": "wheel",
+                        "cell": [
+                          3,
+                          3,
+                          0
+                        ]
+                      },
+                      "control": "sluice",
+                      "returns": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 40,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "network": "mpshaft",
+                "member": "NodeSpeedRadS()",
+                "min": 6.8,
+                "max": 8.8
+              }
+            }
+          ]
+        },
+        {
+          "at": 41,
+          "steps": [
+            {
+              "takeoff": {
+                "at": {
+                  "of": "far"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 50,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "block": "iiex:mpenergy-shaft-main-ns"
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "far"
+                },
+                "network": "mpshaft",
+                "member": "NodeSpeedRadS()",
+                "min": -0.01,
+                "max": 0.01
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "drive"
+                },
+                "network": "mpshaft",
+                "member": "NodeSpeedRadS()",
+                "min": -4.4,
+                "max": -3.4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

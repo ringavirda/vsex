@@ -1,0 +1,705 @@
+{
+  "setup": "structural-walkway",
+  "description": "Cast floors, a grating and stairs with their railings and newel posts, placed by hand. On a floor a straight railing goes to the north edge; the west edge is refused until a newel post stands at the corner they share, and the wrench then cannot take that post out from between them. On the next floor two railings stand on opposite edges with no post, and a sneaking wrench click gives one back. On the grating a post stands alone and takes a railing on the east edge. Two cast stairs climbing north carry a raking railing on the left; a post at the back of the lower one is refused while the stair above is railed, one stands at its foot and one at the head of the flight. A grating stair takes a railing and a post on the right.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          13,
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "floor1",
+        "code": "iiex:castiron-floor-fire",
+        "at": [
+          2,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "floor2",
+        "code": "iiex:castiron-floor-fire",
+        "at": [
+          4,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "grating",
+        "code": "iiex:castiron-grating",
+        "at": [
+          6,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          2,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castiron-railing-straight"
+        },
+        "hit": [
+          8,
+          16,
+          1
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "member": "Cell.Newels",
+        "equals": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          2,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castiron-railing-straight"
+        },
+        "hit": [
+          1,
+          16,
+          8
+        ],
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:castiron-railing-straight",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          2,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castnewel"
+        },
+        "hit": [
+          2,
+          16,
+          2
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          2,
+          1,
+          3
+        ],
+        "hit": [
+          1,
+          16,
+          8
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 9
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "member": "Cell.Newels",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "refusal": {
+          "lang": "game:ingameerror-iiex-railingneedsnewel"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 9
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "member": "Cell.Newels",
+        "equals": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castiron-railing-straight"
+        },
+        "hit": [
+          8,
+          16,
+          1
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castiron-railing-straight"
+        },
+        "hit": [
+          8,
+          16,
+          15
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          2,
+          3
+        ],
+        "member": "Cell.Newels",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:castiron-railing-straight",
+        "count": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castnewel"
+        },
+        "hit": [
+          14,
+          16,
+          14
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          6,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          6,
+          2,
+          3
+        ],
+        "member": "Cell.Newels",
+        "equals": 4
+      }
+    },
+    {
+      "use": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:castiron-railing-straight"
+        },
+        "hit": [
+          15,
+          16,
+          8
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          6,
+          2,
+          3
+        ],
+        "member": "Cell.Straight",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          6,
+          2,
+          3
+        ],
+        "member": "Cell.Newels",
+        "equals": 4
+      }
+    },
+    {
+      "place": {
+        "id": "foot",
+        "code": "iiex:castiron-stairs-fire-up-north-free",
+        "at": [
+          9,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "head",
+        "code": "iiex:castiron-stairs-fire-up-north-free",
+        "at": [
+          9,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "open",
+        "code": "iiex:castiron-gratestairs-north",
+        "at": [
+          11,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "with": {
+          "stack": "iiex:castrailing-raking"
+        },
+        "hit": [
+          2,
+          8,
+          8
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          9,
+          2,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castrailing-raking"
+        },
+        "hit": [
+          2,
+          8,
+          8
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "member": "Held.Rails",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          2,
+          5
+        ],
+        "member": "Held.Rails",
+        "equals": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "with": {
+          "stack": "iiex:castnewel"
+        },
+        "hit": [
+          2,
+          8,
+          2
+        ],
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "member": "Held.Back",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:castnewel",
+        "count": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "hit": [
+          2,
+          8,
+          14
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "member": "Held.Front",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "member": "Held.Back",
+        "equals": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          9,
+          2,
+          5
+        ],
+        "with": {
+          "stack": "iiex:castnewel"
+        },
+        "hit": [
+          2,
+          8,
+          2
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          2,
+          5
+        ],
+        "member": "Held.Back",
+        "equals": 1
+      }
+    },
+    {
+      "use": {
+        "at": [
+          11,
+          1,
+          6
+        ],
+        "with": {
+          "stack": "iiex:castrailing-raking"
+        },
+        "hit": [
+          14,
+          8,
+          8
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          11,
+          1,
+          6
+        ],
+        "with": {
+          "stack": "iiex:castnewel"
+        },
+        "hit": [
+          14,
+          8,
+          14
+        ],
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          11,
+          1,
+          6
+        ],
+        "member": "Held.Rails",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          11,
+          1,
+          6
+        ],
+        "member": "Held.Front",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          11,
+          1,
+          6
+        ],
+        "member": "Held.Back",
+        "equals": 0
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:wrench-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:castiron-railing-straight",
+        "count": 6,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castnewel",
+        "count": 6,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castrailing-raking",
+        "count": 3,
+        "until": "POUR-MACH"
+      }
+    ]
+  }
+}

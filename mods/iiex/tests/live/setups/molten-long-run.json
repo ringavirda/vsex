@@ -1,0 +1,4089 @@
+{
+  "setup": "molten-long-run",
+  "description": "Four metal runs on one yard: a copper run of twenty straights, a cross, a tee and a bend that ends in a tap and ladle with three more taps casting large molds; two iron runs of 2 and 8 canals into a tap and ladle each; and an iron run whose joint to its tap holds a canal plate, poured 100 u at a time so its start (220 u) and three canals (110 u each) brim. The yard runs at the game's cooling: once the pour stops the 8-canal iron run holds 80 u, the 10 u skin of its start and first seven canals, and the 2-canal run holds 20 u, the skin of its start and first canal; the cell beside each tap drains.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "a": {
+        "id": "short-start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "b": {
+        "id": "long-start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "d": {
+        "id": "brim-start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "s": {
+        "id": "branch-start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "h": {
+        "run": "short",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-xjunction-fire-*"
+        ]
+      },
+      "l": {
+        "run": "long",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-xjunction-fire-*"
+        ]
+      },
+      "q": {
+        "run": "brim",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-xjunction-fire-*"
+        ]
+      },
+      "r": {
+        "run": "branch",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-xjunction-fire-*"
+        ]
+      },
+      "t": {
+        "id": "short-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "u": {
+        "id": "long-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "w": {
+        "id": "brim-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "v": {
+        "id": "branch-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "N": {
+        "id": "north-tap",
+        "code": "iiex:molten-canal-tap-fire-s"
+      },
+      "O": {
+        "id": "south-tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "P": {
+        "id": "arm-tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "ahht",
+        "",
+        "bllllllllu",
+        "",
+        "dqqqw",
+        "",
+        "..............rrrrrv",
+        "..............r",
+        ".......N......r",
+        "srrrrrrrrrrrrrr",
+        ".......O......r",
+        "..............r",
+        "..............P"
+      ],
+      "0": [
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg",
+        "gggggggggggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "stand": {
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "short-tap"
+        },
+        "with": {
+          "stack": "iiex:molten-shankladle-riveted-dried-n"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "short-tap"
+        },
+        "member": "IsLadle",
+        "equals": true
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          9,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-tap"
+        },
+        "with": {
+          "stack": "iiex:molten-shankladle-riveted-dried-n"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-tap"
+        },
+        "member": "IsLadle",
+        "equals": true
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          19,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "branch-tap"
+        },
+        "with": {
+          "stack": "iiex:molten-shankladle-riveted-dried-n"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "branch-tap"
+        },
+        "member": "IsLadle",
+        "equals": true
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "brim-tap"
+        },
+        "with": {
+          "stack": "iiex:molten-shankladle-riveted-dried-n"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "brim-tap"
+        },
+        "member": "IsLadle",
+        "equals": true
+      }
+    },
+    {
+      "fit": {
+        "at": [
+          3,
+          1,
+          4
+        ],
+        "hit": [
+          16,
+          8,
+          8
+        ],
+        "stack": "iiex:canalplate"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          1,
+          4
+        ],
+        "member": "HasPlate",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "north-tap"
+        },
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "north-tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "south-tap"
+        },
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "south-tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "arm-tap"
+        },
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "arm-tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 300,
+  "steady": [
+    292,
+    299
+  ],
+  "record": {
+    "runs": {
+      "short": {
+        "entered": {
+          "at": {
+            "of": "short-start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "long": {
+        "entered": {
+          "at": {
+            "of": "long-start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "brim": {
+        "entered": {
+          "at": {
+            "of": "brim-start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "branch": {
+        "entered": {
+          "at": {
+            "of": "branch-start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "branch-start": {
+        "series": {
+          "p01": {
+            "at": [
+              0,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p02": {
+            "at": [
+              1,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p03": {
+            "at": [
+              2,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p04": {
+            "at": [
+              3,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p05": {
+            "at": [
+              4,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p06": {
+            "at": [
+              5,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p07": {
+            "at": [
+              6,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p08": {
+            "at": [
+              7,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p09": {
+            "at": [
+              8,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p10": {
+            "at": [
+              9,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p11": {
+            "at": [
+              10,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p12": {
+            "at": [
+              11,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p13": {
+            "at": [
+              12,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p14": {
+            "at": [
+              13,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p15": {
+            "at": [
+              14,
+              1,
+              9
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p16": {
+            "at": [
+              14,
+              1,
+              8
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p17": {
+            "at": [
+              14,
+              1,
+              7
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p18": {
+            "at": [
+              14,
+              1,
+              6
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p19": {
+            "at": [
+              15,
+              1,
+              6
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p20": {
+            "at": [
+              16,
+              1,
+              6
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p21": {
+            "at": [
+              17,
+              1,
+              6
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p22": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p23": {
+            "at": [
+              19,
+              1,
+              6
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p24": {
+            "at": [
+              14,
+              1,
+              10
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "p25": {
+            "at": [
+              14,
+              1,
+              11
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "holding"
+              },
+              "empty"
+            ]
+          },
+          "reach": {
+            "sum": [
+              {
+                "when": {
+                  "at": [
+                    0,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    1,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    2,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    3,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    4,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    5,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    6,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    7,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    8,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    9,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    10,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    11,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    12,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    13,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    9
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    8
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    7
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    6
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    15,
+                    1,
+                    6
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    16,
+                    1,
+                    6
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    17,
+                    1,
+                    6
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    18,
+                    1,
+                    6
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    19,
+                    1,
+                    6
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "then": 1
+              }
+            ],
+            "unit": "cells"
+          },
+          "gaps": {
+            "sum": [
+              {
+                "when": [
+                  {
+                    "at": [
+                      1,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      0,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      2,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      1,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      3,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      2,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      4,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      3,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      5,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      4,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      6,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      5,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      7,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      6,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      8,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      7,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      9,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      8,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      10,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      9,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      11,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      10,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      12,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      11,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      13,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      12,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      14,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      13,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      14,
+                      1,
+                      8
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      14,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      14,
+                      1,
+                      7
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      14,
+                      1,
+                      8
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      14,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      14,
+                      1,
+                      7
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      15,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      14,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      16,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      15,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      17,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      16,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      18,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      17,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      19,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      18,
+                      1,
+                      6
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      14,
+                      1,
+                      10
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      14,
+                      1,
+                      9
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              },
+              {
+                "when": [
+                  {
+                    "at": [
+                      14,
+                      1,
+                      11
+                    ],
+                    "member": "CellAmount",
+                    "min": 1
+                  },
+                  {
+                    "at": [
+                      14,
+                      1,
+                      10
+                    ],
+                    "member": "CellAmount",
+                    "max": 0
+                  }
+                ],
+                "then": 1
+              }
+            ],
+            "unit": "cells"
+          },
+          "frozen": {
+            "sum": [
+              {
+                "when": {
+                  "at": [
+                    0,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    1,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    2,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    3,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    4,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    5,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    6,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    7,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    8,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    9,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    10,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    11,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    12,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    13,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    9
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    8
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    7
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    6
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    15,
+                    1,
+                    6
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    16,
+                    1,
+                    6
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    17,
+                    1,
+                    6
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    18,
+                    1,
+                    6
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    19,
+                    1,
+                    6
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    10
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    14,
+                    1,
+                    11
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              }
+            ],
+            "unit": "cells"
+          }
+        }
+      },
+      "short-tap": {
+        "series": {
+          "ladle": {
+            "member": "LadleCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsLadle",
+                  "equals": true
+                },
+                "word": "ladled"
+              },
+              "bare"
+            ]
+          }
+        }
+      },
+      "long-tap": {
+        "series": {
+          "ladle": {
+            "member": "LadleCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsLadle",
+                  "equals": true
+                },
+                "word": "ladled"
+              },
+              "bare"
+            ]
+          }
+        }
+      },
+      "brim-tap": {
+        "series": {
+          "ladle": {
+            "member": "LadleCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsLadle",
+                  "equals": true
+                },
+                "word": "ladled"
+              },
+              "bare"
+            ]
+          }
+        }
+      },
+      "branch-tap": {
+        "series": {
+          "ladle": {
+            "member": "LadleCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsLadle",
+                  "equals": true
+                },
+                "word": "ladled"
+              },
+              "bare"
+            ]
+          }
+        }
+      },
+      "north-tap": {
+        "series": {
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": {
+                    "member": "MoldMaxUnits"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "south-tap": {
+        "series": {
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": {
+                    "member": "MoldMaxUnits"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "arm-tap": {
+        "series": {
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": {
+                    "member": "MoldMaxUnits"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "brim-start": {
+        "series": {
+          "held": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "canal": {
+            "at": [
+              1,
+              1,
+              4
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": {
+                    "member": "MaxUnitCapacity"
+                  }
+                },
+                "word": "brim"
+              },
+              "filling"
+            ]
+          }
+        }
+      },
+      "long-start": {
+        "series": {
+          "frozen": {
+            "sum": [
+              {
+                "when": {
+                  "at": [
+                    1,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    2,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    3,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    4,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    5,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    6,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    7,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    8,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              }
+            ],
+            "unit": "cells"
+          },
+          "held": {
+            "at": [
+              8,
+              1,
+              2
+            ],
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    8,
+                    1,
+                    2
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "frozen"
+              },
+              {
+                "when": {
+                  "at": [
+                    8,
+                    1,
+                    2
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "short-start": {
+        "series": {
+          "frozen": {
+            "sum": [
+              {
+                "when": {
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              },
+              {
+                "when": {
+                  "at": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "then": 1
+              }
+            ],
+            "unit": "cells"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "frozen"
+              },
+              {
+                "when": {
+                  "at": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "p",
+      "says": "the 8-canal iron run keeps the 10 u skin in its start and first seven canals and the eighth, next to the tap, drains to the ladle: 80 u of a 400 u pour",
+      "window": "steady",
+      "always": {
+        "series": "long.volume",
+        "equals": 80
+      }
+    },
+    {
+      "id": "q",
+      "says": "2 canals leave 20 u of a 400 u pour in the run, the 10 u skin of the start and the first canal",
+      "window": "steady",
+      "always": {
+        "series": "short.volume",
+        "equals": 20
+      }
+    },
+    {
+      "id": "c",
+      "says": "nothing is lost: the short run's ladle and its run hold the 400 u poured",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "short-tap.ladle",
+            "min": {
+              "sum": [
+                {
+                  "value": 400
+                },
+                {
+                  "product": [
+                    {
+                      "value": -1
+                    },
+                    {
+                      "series": "short.volume"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "series": "short-tap.ladle",
+            "max": {
+              "sum": [
+                {
+                  "value": 400
+                },
+                {
+                  "product": [
+                    {
+                      "value": -1
+                    },
+                    {
+                      "series": "short.volume"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "says": "the same for the long run",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "long-tap.ladle",
+            "min": {
+              "sum": [
+                {
+                  "value": 400
+                },
+                {
+                  "product": [
+                    {
+                      "value": -1
+                    },
+                    {
+                      "series": "long.volume"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "series": "long-tap.ladle",
+            "max": {
+              "sum": [
+                {
+                  "value": 400
+                },
+                {
+                  "product": [
+                    {
+                      "value": -1
+                    },
+                    {
+                      "series": "long.volume"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e",
+      "says": "the pours of ten seconds carry the front of the branching run through the cross, the tee and the bend to its far end: metal stands in at least 22 of its cells",
+      "window": "steady",
+      "always": {
+        "series": "branch-start.reach",
+        "min": 22
+      }
+    },
+    {
+      "id": "r",
+      "says": "a pour crosses the branching run as a pulse a cell a second, leaving a hole behind it: no more than two cells stand empty behind metal",
+      "always": {
+        "series": "branch-start.gaps",
+        "max": 2
+      }
+    },
+    {
+      "id": "g",
+      "says": "both arms of the tee fill: the south arm casts its mold full",
+      "window": "steady",
+      "always": {
+        "series": "arm-tap.state",
+        "equals": "full"
+      }
+    },
+    {
+      "id": "h",
+      "says": "both arms of the cross fill their molds",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "north-tap.state",
+            "equals": "full"
+          },
+          {
+            "series": "south-tap.state",
+            "equals": "full"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i",
+      "says": "a plated joint backs the run up until the start is brim full",
+      "window": "steady",
+      "always": {
+        "series": "brim-start.held",
+        "min": {
+          "at": {
+            "of": "brim-start"
+          },
+          "member": "MaxUnitCapacity"
+        }
+      }
+    },
+    {
+      "id": "j",
+      "says": "a brim-full start refuses the pour: nothing enters the run while it pours on",
+      "window": "steady",
+      "mean": {
+        "series": "brim.flow",
+        "equals": 0.0,
+        "within": 0.01
+      }
+    },
+    {
+      "id": "l",
+      "says": "the canal beside a brim-full start holds the canal cap, 110 u",
+      "window": "steady",
+      "always": {
+        "series": "brim-start.canal",
+        "min": 110
+      }
+    },
+    {
+      "id": "k",
+      "says": "the plated joint passes nothing to the tap's ladle",
+      "always": {
+        "series": "brim-tap.ladle",
+        "equals": 0
+      }
+    },
+    {
+      "id": "m",
+      "says": "the 8-canal iron run latches 7 of its canals Solidified, the eighth drained empty into the tap; the first latches near 145 s and the seventh by 152 s",
+      "window": "steady",
+      "always": {
+        "series": "long-start.frozen",
+        "equals": 7
+      }
+    },
+    {
+      "id": "n",
+      "says": "the 2-canal iron run latches one canal Solidified",
+      "window": "steady",
+      "always": {
+        "series": "short-start.frozen",
+        "equals": 1
+      }
+    },
+    {
+      "id": "o",
+      "says": "the copper branch ends with a canal latched Solidified: the last canal of the south arm, which the pour stops feeding once its mold is full",
+      "window": "steady",
+      "always": {
+        "series": "branch-start.frozen",
+        "min": 1
+      }
+    },
+    {
+      "id": "f",
+      "says": "the branching run carries copper through the cross, the tee and the bend to the ladle at its far tap",
+      "window": "steady",
+      "always": {
+        "series": "branch-tap.ladle",
+        "min": 1
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 1,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 11,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 21,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 31,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 41,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 51,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 61,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 71,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 81,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 91,
+      "steps": [
+        {
+          "call": {
+            "at": {
+              "of": "short-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "long-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "brim-start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              100,
+              1577
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "every": 10,
+      "from": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "branch-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 293,
+      "step": {
+        "call": {
+          "at": {
+            "of": "brim-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            100,
+            1577
+          ]
+        }
+      }
+    }
+  ],
+  "variants": {
+    "canal-cap-40": {
+      "config": {
+        "iiex": {
+          "CanalDefaultUnitCapacity": 40
+        },
+        "exlib.industry": {
+          "MoltenCoolingConstant": 2.675
+        }
+      },
+      "fails": "l"
+    },
+    "south-arm-plated": {
+      "after": {
+        "arm-tap": [
+          {
+            "fit": {
+              "at": [
+                14,
+                1,
+                11
+              ],
+              "hit": [
+                8,
+                8,
+                16
+              ],
+              "stack": "iiex:canalplate"
+            }
+          }
+        ]
+      },
+      "fails": "g"
+    },
+    "brim-joint-open": {
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "interact": {
+                "at": [
+                  3,
+                  1,
+                  4
+                ],
+                "control": "plate-e",
+                "with": {
+                  "stack": "game:tongs"
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": [
+                  3,
+                  1,
+                  4
+                ],
+                "member": "HasPlate",
+                "equals": false
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 21,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 41,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 51,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 61,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 71,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 81,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 91,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "every": 10,
+          "from": 1,
+          "step": {
+            "call": {
+              "at": {
+                "of": "branch-start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 293,
+          "step": {
+            "call": {
+              "at": {
+                "of": "brim-start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-iron"
+                },
+                100,
+                1577
+              ]
+            }
+          }
+        }
+      ],
+      "fails": "i"
+    },
+    "starved-start": {
+      "during": [
+        {
+          "at": 1,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 11,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 21,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 41,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 51,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 61,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 71,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 81,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 91,
+          "steps": [
+            {
+              "call": {
+                "at": {
+                  "of": "short-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "long-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  40,
+                  1577
+                ]
+              }
+            },
+            {
+              "call": {
+                "at": {
+                  "of": "brim-start"
+                },
+                "method": "ReceiveLiquidMetal",
+                "args": [
+                  {
+                    "stack": "game:ingot-iron"
+                  },
+                  100,
+                  1577
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "at": 1,
+          "step": {
+            "call": {
+              "at": {
+                "of": "branch-start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 293,
+          "step": {
+            "call": {
+              "at": {
+                "of": "brim-start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-iron"
+                },
+                100,
+                1577
+              ]
+            }
+          }
+        }
+      ],
+      "fails": "e"
+    }
+  }
+}

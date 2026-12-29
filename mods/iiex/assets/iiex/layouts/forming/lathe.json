@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "headstock",
+      "kind": "part",
+      "elements": [
+        "Base/Head",
+        "Base/Cube93",
+        "GearGroup",
+        "SpindleGroup/Bush1",
+        "SpindleGroup/Bush2",
+        "SpindleGroup/Shaft4/HubPinion4",
+        "TurretGroup/SwingPlate",
+        "TurretGroup/ScrewBracketE"
+      ]
+    },
+    {
+      "id": "bed",
+      "kind": "control",
+      "elements": ["Base/Bed", "Base/Soles", "Base/BedBolts"]
+    },
+    {
+      "id": "turret",
+      "kind": "control",
+      "elements": [
+        "TurretGroup/Turret",
+        "-TurretGroup/Turret/SaddleGuideW/TurretTop/ToolBox",
+        "-TurretGroup/Turret/SaddleGuideW/TurretTop/CutterRod",
+        "-TurretGroup/Turret/SaddleBridge"
+      ]
+    },
+    {
+      "id": "tailstock",
+      "kind": "control",
+      "elements": [
+        "SpindleGroup/StaticSpindle",
+        "-SpindleGroup/StaticSpindle/PoppetClampPlate"
+      ]
+    },
+    {
+      "id": "chuck",
+      "kind": "control",
+      "elements": ["SpindleGroup/Shaft4/SpindleHead", "SpindleGroup/Shaft4/LiveCentre"]
+    },
+    {
+      "id": "cutter",
+      "kind": "control",
+      "elements": [
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/ToolBox",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/CutterRod"
+      ]
+    }
+  ],
+  "stages": [
+    {"name": "frame", "elements": ["Base"]},
+    {"name": "spindle", "elements": ["SpindleGroup"]},
+    {"name": "gears", "elements": ["GearGroup"]},
+    {
+      "name": "turret",
+      "elements": [
+        "TurretGroup/Rail",
+        "TurretGroup/Turret/TurretSlab",
+        "TurretGroup/Turret/SaddleCross",
+        "TurretGroup/Turret/SaddleBridge",
+        "TurretGroup/Turret/SaddleLipF",
+        "TurretGroup/Turret/SaddleGuideW/SaddleGuideWSlab",
+        "TurretGroup/Turret/SaddleGuideW/SaddleCheekW",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/TurretTopSlab",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/SlideTable",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/TopScrewBoss/TopScrewBossSlab",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/TopScrewBoss/HandleTop/TopScrew",
+        "TurretGroup/Turret/SaddleGuideE",
+        "TurretGroup/Turret/SaddleFeedNut",
+        "TurretGroup/Turret/Apron/ApronSlab",
+        "TurretGroup/Turret/Apron/ApronNutT",
+        "TurretGroup/Turret/Apron/ApronNutB",
+        "TurretGroup/SwingPlate",
+        "TurretGroup/ScrewBracketW",
+        "TurretGroup/ScrewBracketE"
+      ]
+    },
+    {
+      "name": "fittings",
+      "elements": [
+        "TurretGroup/Rack",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/ToolBox",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/CutterRod",
+        "TurretGroup/Turret/SaddleGuideW/TurretTop/TopScrewBoss/HandleTop/TopCrank",
+        "TurretGroup/Turret/Apron/NutLever",
+        "TurretGroup/Turret/Apron/Handle/CrankShaft",
+        "TurretGroup/Turret/Apron/Handle/HandleStub",
+        "TurretGroup/Turret/Apron/Handle/HandleCrank"
+      ]
+    }
+  ],
+  "moving": {
+    "turret": {
+      "element": "TurretGroup/Turret/SaddleGuideW/TurretTop",
+      "source": "clip",
+      "control": "turret",
+      "boxes": { "selection": [[10, 0.5, -13.25, 16.75, 15.5, 1.5]] },
+      "sweeps": true
+    },
+    "tailstock": {
+      "element": "SpindleGroup/StaticSpindle",
+      "source": "clip",
+      "control": "tailstock",
+      "boxes": { "selection": [[-17, 7, 4, -2, 23, 12]] },
+      "sweeps": true
+    },
+    "cutter": {
+      "element": "TurretGroup/Turret/SaddleGuideW/TurretTop",
+      "source": "clip",
+      "control": "cutter",
+      "boxes": { "selection": [[7.25, 15.5, -6, 18.5, 20.25, 3.75]] },
+      "sweeps": true
+    }
+  },
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "selection": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "controls": [{"id": "bed", "box": {"box": [0, 0, -4, 16, 9, 16]}}]
+    },
+    {
+      "at": [-4, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [9, 0, 8, 16, 8, 14]}],
+      "selection": []
+    },
+    {
+      "at": [-3, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 8, 16, 8, 14]}],
+      "selection": []
+    },
+    {
+      "at": [-2, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 8, 16, 8, 14]}],
+      "selection": []
+    },
+    {
+      "at": [-1, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 8, 16, 8, 14]}],
+      "selection": []
+    },
+    {
+      "at": [0, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 8, 16, 8, 14]}],
+      "selection": []
+    },
+    {"at": [1, 0, -1], "pinned": true, "emptied": true},
+    {
+      "at": [-4, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [8, 0, -4, 16, 9, 16]}],
+      "selection": [{"box": [8, 0, -4, 16, 9, 16]}],
+      "controls": [{"id": "bed", "box": {"box": [8, 0, -4, 16, 9, 16]}}]
+    },
+    {
+      "at": [-3, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "selection": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "controls": [{"id": "bed", "box": {"box": [0, 0, -4, 16, 9, 16]}}]
+    },
+    {
+      "at": [-2, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "selection": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "controls": [{"id": "bed", "box": {"box": [0, 0, -4, 16, 9, 16]}}]
+    },
+    {
+      "at": [-1, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "selection": [{"box": [0, 0, -4, 16, 9, 16]}],
+      "controls": [{"id": "bed", "box": {"box": [0, 0, -4, 16, 9, 16]}}]
+    },
+    {
+      "at": [1, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, -6, 16, 24, 16]}],
+      "selection": [{"box": [0, 0, -6, 16, 24, 16]}],
+      "controls": [{"id": "headstock", "box": {"box": [0, 0, -6, 16, 24, 16]}}]
+    },
+    {
+      "at": [-2, 1, -1],
+      "pinned": true,
+      "collision": [{"box": [0, -8, 8, 16, 5, 16]}],
+      "selection": []
+    },
+    {
+      "at": [-1, 1, -1],
+      "pinned": true,
+      "collision": [{"box": [0, -8, 8, 16, 5, 16]}],
+      "selection": []
+    },
+    {
+      "at": [0, 1, -1],
+      "pinned": true,
+      "collision": [{"box": [0, -8, 8, 16, 5, 16]}],
+      "selection": []
+    },
+    {"at": [1, 1, -1], "pinned": true, "emptied": true},
+    {
+      "at": [-3, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [0, -8, 2, 16, 7, 14]}],
+      "selection": []
+    },
+    {
+      "at": [-2, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [0, -8, 2, 16, 7, 14]}],
+      "selection": []
+    },
+    {
+      "at": [-1, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [0, -8, 2, 16, 7, 14]}],
+      "selection": []
+    },
+    {
+      "at": [0, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [10, -4, 2, 16, 9, 14]}, {"box": [0, -8, 2, 16, 7, 14]}],
+      "selection": [{"box": [10, -4, 2, 16, 9, 14]}],
+      "controls": [{"id": "chuck", "box": {"box": [10, -4, 2, 16, 9, 14]}}]
+    },
+    {"at": [1, 1, 0], "pinned": true, "emptied": true}
+  ]
+}

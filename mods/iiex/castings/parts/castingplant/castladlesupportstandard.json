@@ -1,0 +1,47 @@
+{
+  "blank": "castladlesupportstandard",
+  "size": [
+    5.0,
+    46.5,
+    14.0
+  ],
+  "form": {
+    "shape": "items/cast-ladlesupport-standard-proposed.json",
+    "sha": "b7082da",
+    "groups": [
+      "Trestle"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:molten-ladlesupport-n"
+  },
+  "type": "castladlesupportstandard",
+  "lie": {
+    "x": {
+      "axis": "-z",
+      "offset": 24
+    },
+    "y": {
+      "axis": "x",
+      "offset": -15.1
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 9.5
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castladlesupportstandard.json",
+      "cope": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castladlesupportstandard.json"
+    }
+  }
+}

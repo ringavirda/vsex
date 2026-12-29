@@ -1,0 +1,205 @@
+{
+  "code": "mpenergy",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-powerline",
+      "groupBy": [
+        "mpenergy-flywheel-normal-*"
+      ]
+    },
+    "placed": {
+      "front": "north",
+      "worked": false
+    },
+    "layout": "iiex:mpenergy/flywheel",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorFlywheelHub",
+            "face": "north",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockFlywheel",
+  "entityClass": "iiex.BlockEntityFlywheel",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "AxisFlat"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "supports"
+          },
+          {
+            "name": "axle",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-flywheelaxle"
+              },
+              {
+                "type": "item",
+                "code": "iiex:flywheel-boss",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-flywheelboss"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-flywheelbush"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          },
+          {
+            "name": "spokes-odd",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-flywheel-spoke",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-flywheelspoke"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "spokes-even",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-flywheel-spoke",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-flywheelspoke"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "flywheel"
+      ]
+    },
+    {
+      "code": "size",
+      "states": [
+        "normal"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:mpenergy/flywheel",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Supports/*",
+        "SolePlates/*"
+      ]
+    },
+    "*-we": {
+      "base": "iiex:mpenergy/flywheel",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Supports/*",
+        "SolePlates/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Supports/*",
+      "SolePlates/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-ns"
+    ],
+    "iiex": [
+      "*-ns"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

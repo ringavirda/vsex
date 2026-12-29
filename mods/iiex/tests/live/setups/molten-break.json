@@ -1,0 +1,244 @@
+{
+  "setup": "molten-break",
+  "live": "player break",
+  "description": "A copper run of a start and five canals broken twice with metal in it. The canal over the iron floor breaks into a puddle of its copper and its neighbours keep theirs; the canal over an open cell breaks and its copper is lost, leaving no puddle. Live only: the harness has no player to break with.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "yard",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "F": {
+        "code": "iiex:castiron-floor-fire"
+      }
+    },
+    "layers": {
+      "1": [
+        "S====="
+      ],
+      "0": [
+        "ggFg.g"
+      ]
+    }
+  },
+  "steps": [],
+  "seconds": 16,
+  "steady": [
+    13,
+    15
+  ],
+  "record": {
+    "runs": {
+      "yard": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    }
+  },
+  "checks": [],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 10,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "member": "CellMetalType",
+            "equals": "game:ingot-copper"
+          }
+        },
+        {
+          "break": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              1,
+              0
+            ],
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              1,
+              0
+            ],
+            "member": "CellAmount",
+            "min": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              4,
+              1,
+              0
+            ],
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "break": {
+            "at": [
+              4,
+              1,
+              0
+            ],
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              4,
+              1,
+              0
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              1,
+              0
+            ],
+            "member": "CellAmount",
+            "min": 1
+          }
+        }
+      ]
+    }
+  ]
+}

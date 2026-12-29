@@ -1,0 +1,41 @@
+{
+  "code": "orderbook",
+  "class": "iiex.ItemOrderBook",
+  "shape": {
+    "base": "iiex:item/orderbook"
+  },
+  "maxstacksize": 1,
+  "attributes": {
+    "itemViews": {
+      "kind": "plate"
+    }
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "WallHalves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "wallOffY": 1,
+        "ctrlKey": true,
+        "selectionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1,
+          "z2": 1.0
+        },
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 0.0,
+          "y2": 0.0,
+          "z2": 0.0
+        }
+      }
+    }
+  ]
+}

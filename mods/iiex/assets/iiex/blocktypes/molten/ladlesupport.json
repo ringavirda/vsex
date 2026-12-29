@@ -1,0 +1,123 @@
+{
+  "code": "molten-ladlesupport",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-moltencanals"
+    },
+    "infoLines": [
+      "iiex:ladle-launder-set",
+      "iiex:ladle-waits-canal-launder",
+      "iiex:ladle-waits-launder-metal",
+      "iiex:ladle-waits-launder-set",
+      "iiex:ladle-waits-launder-full"
+    ],
+    "placed": {
+      "turned": false
+    },
+    "layout": "iiex:molten/ladlesupport"
+  },
+  "class": "iiex.BlockLadleSupport",
+  "entityClass": "iiex.BlockEntityLadleSupport",
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorMoltenCell"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "trestle"
+          },
+          {
+            "name": "launder",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-ladlesupport-launder",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-ladlelaunder"
+              }
+            ]
+          },
+          {
+            "name": "lining",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:clay-fire",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-fireclay"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "drops": [],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:molten/ladlesupport",
+    "rotateYByType": {
+      "*-n": 90,
+      "*-e": 0,
+      "*-s": 270,
+      "*-w": 180
+    },
+    "selectiveElements": [
+      "Trestle/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "resistance": 4.0,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

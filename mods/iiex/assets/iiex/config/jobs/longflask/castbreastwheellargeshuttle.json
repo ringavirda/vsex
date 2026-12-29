@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castbreastwheellargeshuttle",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 694 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-breastwheellarge-shuttle",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheellargeshuttle",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castbreastwheellargeshuttle"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 7.1376,
+    "right": { "exposure": 7.1258 }
+  }
+}

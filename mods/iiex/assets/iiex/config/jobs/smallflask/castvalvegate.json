@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castvalvegate",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 42 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-valve-gate", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castvalvegate", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-castvalvegate" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 5.0529
+  }
+}

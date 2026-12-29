@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:castanvil-horn/shank-ladle-bowl",
+  "name": "Shank Ladle Bowl (at the Horn)",
+  "aliases": ["iiex:shank ladle bowl (at the horn)"],
+  "machine": "iiex:castanvil-horn",
+  "inputs": [
+    { "type": "item", "code": "game:metalplate-*", "name": "metal", "allowedVariants": ["iron"] }
+  ],
+  "outputs": [{ "type": "item", "code": "iiex:shankladle-bowl" }],
+  "work": {
+    "steps": [
+      { "tool": "game:hammer-*", "hits": 5, "help": "iiex:craftstep-hornbowl-1" },
+      { "tool": "game:hammer-*", "hits": 3, "help": "iiex:craftstep-hornbowl-2" },
+      { "tool": "game:hammer-*", "hits": 2, "help": "iiex:craftstep-hornbowl-3" }
+    ]
+  }
+}

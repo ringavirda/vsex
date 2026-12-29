@@ -1,0 +1,117 @@
+{
+  "code": "castiron-beam",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/iron*",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "storageFlags": 257,
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "castiron-beam-*"
+      ]
+    },
+    "materialUnits": 1691,
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 1
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:castiron/beam",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    }
+  },
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "collisionbox": {
+    "x1": 0.1875,
+    "y1": 0,
+    "z1": 0,
+    "x2": 0.8125,
+    "y2": 1,
+    "z2": 1,
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 90,
+      "*-s": 0,
+      "*-w": 90
+    }
+  },
+  "selectionbox": {
+    "x1": 0.1875,
+    "y1": 0,
+    "z1": 0,
+    "x2": 0.8125,
+    "y2": 1,
+    "z2": 1,
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 90,
+      "*-s": 0,
+      "*-w": 90
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "emitSideAo": {
+    "all": false
+  },
+  "entityClass": "Assembled",
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

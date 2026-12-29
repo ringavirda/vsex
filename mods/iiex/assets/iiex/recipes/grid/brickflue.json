@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Brick Flue (Common Brick)",
+    "ingredientPattern": "B_B,_M_,B_B",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-straight-{brick}-ud",
+      "quantity": 4
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "fire",
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan",
+          "clinker"
+        ],
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Brick Flue (Refractory Brick)",
+    "ingredientPattern": "B_B,_M_,B_B",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-straight-{brick}-ud",
+      "quantity": 4
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "brick",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  }
+]

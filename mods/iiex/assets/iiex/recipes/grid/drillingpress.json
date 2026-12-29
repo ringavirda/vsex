@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Drilling Machine (from diagram)",
+    "ingredientPattern": "ST_",
+    "width": 3,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-drillingpress",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-drillingpress-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "S": {
+        "type": "item",
+        "code": "iiex:castsoleplate-full",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

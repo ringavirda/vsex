@@ -1,0 +1,294 @@
+{
+  "code": "forming",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-machinetools",
+      "groupBy": [
+        "forming-drillingpress-*"
+      ]
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "layout": "iiex:forming/drillingpress",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "north",
+            "properties": {
+              "networkType": "mpshaft"
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockDrillingPress",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "drillingpress"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "shape": {
+    "base": "iiex:forming/drillingpress",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Base/Cube2/Cube54/Cube54Body/*"
+    ]
+  },
+  "drops": [],
+  "entityClass": "iiex.BlockEntityDrillingPress",
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "column",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:drillpress-column",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillcolumn"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "brackets",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:drillpress-brackets",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillbrackets"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "table",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:drillpress-table",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drilltable"
+              },
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-metalplate"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "ties",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bearing-plain",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillbearing"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-drillpress-tie",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drilltie"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "drive",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drilldriveshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:drillpress-basecone",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillbasecone"
+              }
+            ]
+          },
+          {
+            "name": "head",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:drillpress-head",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillhead"
+              },
+              {
+                "type": "item",
+                "code": "iiex:drillpress-headfittings",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillheadfittings"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "head-shaft",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:turnedrod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillheadshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:drillpress-headcone",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillheadcone"
+              }
+            ]
+          },
+          {
+            "name": "spindle",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:assembly-drillspindle",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillspindleset"
+              },
+              {
+                "type": "item",
+                "code": "iiex:drillpress-sleeve",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillsleeve"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillpinion"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "belt",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:belt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-drillbelt"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

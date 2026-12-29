@@ -1,0 +1,40 @@
+{
+  "code": "bellyhelve-camring",
+  "shape": {
+    "base": "iiex:item/bellyhelve-camring"
+  },
+  "maxstacksize": 2,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnits": 583,
+    "itemViews": {
+      "kind": "plate"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.21875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

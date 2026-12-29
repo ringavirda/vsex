@@ -1,0 +1,46 @@
+{
+  "blank": "castladlestandard",
+  "size": [
+    14.0,
+    34.5,
+    4.25
+  ],
+  "form": {
+    "shape": "items/cast-ladle-standard-proposed.json",
+    "sha": "b7082da",
+    "groups": [
+      "Standard"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "count": 2,
+    "for": "iiex:molten-ladle-n"
+  },
+  "type": "castladlestandard",
+  "lie": {
+    "x": {
+      "axis": "-x",
+      "offset": 24
+    },
+    "y": {
+      "axis": "-z",
+      "offset": -1.0
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 10.25
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castladlestandard.json"
+    }
+  }
+}

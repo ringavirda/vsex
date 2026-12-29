@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/roll-flat-top",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castrollerblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:roll-flat-top"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 41
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "rolls",
+    "carrier": "iiex:lathe/carrier-l",
+    "clip": "feed-l1-flat-top"
+  },
+  "work": {
+    "step": "turn",
+    "material": "castiron",
+    "length": 43.6,
+    "across": 8.0,
+    "cuts": [
+      [6.97, 0.19, 2.0],
+      [0.19, -3.23, 3.15],
+      [-3.23, -4.18, 3.6],
+      [-4.18, -7.63, 3.15],
+      [-7.63, -9.58, 3.6],
+      [-9.58, -13.02, 3.15],
+      [-13.02, -14.98, 3.6],
+      [-14.98, -18.4, 3.15],
+      [-18.4, -20.4, 2.75],
+      [-20.4, -23.8, 3.15],
+      [-23.8, -32.93, 2.0]
+    ],
+    "diagram": "iiex:diagram-item-rollersflat-top",
+    "wear": 1
+  }
+}

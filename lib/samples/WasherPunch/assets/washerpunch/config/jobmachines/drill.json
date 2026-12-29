@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "machine": "washerpunch:drill",
+  "name": "washerpunch:jobmachine-drill",
+  "action": "washerpunch:jobmachine-drill-action",
+  "blocks": ["washerpunch:machine-drill-*"],
+  "work": "machining",
+  "seats": {
+    "table": { "origin": [8, 11, 7.5], "rotation": [0, 0, 0] }
+  },
+  "data": {
+    "ratedSpeed": 10.7,
+    "steps": {
+      "drill": { "motion": "rotary", "power": 360, "tooling": "bit", "envelope": { "across": 10, "length": 10 } }
+    }
+  }
+}

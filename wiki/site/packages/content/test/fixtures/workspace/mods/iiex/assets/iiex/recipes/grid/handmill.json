@@ -1,0 +1,28 @@
+[
+  {
+    name: "Hand mill",
+    ingredientPattern: "HB,PG",
+    ingredients: {
+      P: {
+        type: "item",
+        code: "game:metalplate-*",
+        name: "metal",
+        allowedVariants: ["iron", "steel"],
+        quantity: 2,
+      },
+      G: { type: "item", code: "iiex:gear-iron", quantity: 1 },
+      H: { type: "item", code: "game:hammer-*", isTool: true },
+      // Every variant the family has: the cell reads "any", not a list of
+      // three.
+      B: {
+        type: "block",
+        code: "game:refractorybricks-good-*",
+        allowedVariants: ["tier1", "tier2", "tier3"],
+        quantity: 1,
+      },
+    },
+    width: 2,
+    height: 2,
+    output: { type: "block", code: "iiex:handmill-stone", quantity: 1 },
+  },
+]

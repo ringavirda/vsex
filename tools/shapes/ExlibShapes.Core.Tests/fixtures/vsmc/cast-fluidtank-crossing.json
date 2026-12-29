@@ -1,0 +1,102 @@
+{
+	"editor": {
+		"collapsedPaths": "",
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {
+		"cast-iron1": "materials/cast-iron1",
+		"iron5": "block/metal/sheet-plain/iron5"
+	},
+	"elements": [
+		{
+			"name": "Cast",
+			"from": [ 0.0, 0.0, 0.0 ],
+			"to": [ 0.0, 0.0, 0.0 ],
+			"rotationOrigin": [ 0.0, 0.0, 0.0 ],
+			"faces": {
+				"north": { "texture": "#cast-iron1", "uv": [ 15.5, 6.0, 15.5, 6.0 ] },
+				"east": { "texture": "#cast-iron1", "uv": [ 13.5, 13.0, 13.5, 13.0 ] },
+				"south": { "texture": "#cast-iron1", "uv": [ 15.5, 15.5, 15.5, 15.5 ] },
+				"west": { "texture": "#cast-iron1", "uv": [ 8.5, 6.0, 8.5, 6.0 ] },
+				"up": { "texture": "#cast-iron1", "uv": [ 14.5, 10.0, 14.5, 10.0 ] },
+				"down": { "texture": "#cast-iron1", "uv": [ 1.0, 5.5, 1.0, 5.5 ] }
+			},
+			"children": [
+				{
+					"name": "CrossingWeb",
+					"from": [ 6, 1, 6 ],
+					"to": [ 10, 2, 10 ],
+					"rotationOrigin": [ 6, 1, 6 ],
+					"faces": {
+						"north": { "texture": "#cast-iron1", "uv": [ 2.0, 15.0, 6.0, 16.0 ] },
+						"east": { "texture": "#cast-iron1", "uv": [ 6.5, 8.0, 10.5, 9.0 ] },
+						"south": { "texture": "#cast-iron1", "uv": [ 11.0, 9.0, 15.0, 10.0 ] },
+						"west": { "texture": "#cast-iron1", "uv": [ 3.5, 4.0, 7.5, 5.0 ] },
+						"up": { "texture": "#cast-iron1", "uv": [ 0.5, 4.5, 4.5, 8.5 ] },
+						"down": { "texture": "#cast-iron1", "uv": [ 9.5, 7.0, 13.5, 11.0 ] }
+					}
+				},
+				{
+					"name": "CrossingRimN",
+					"from": [ 6, 0, 6 ],
+					"to": [ 10, 1, 7 ],
+					"rotationOrigin": [ 6, 0, 6 ],
+					"faces": {
+						"north": { "texture": "#cast-iron1", "uv": [ 3.5, 12.0, 7.5, 13.0 ] },
+						"east": { "texture": "#cast-iron1", "uv": [ 3.0, 14.5, 4.0, 15.5 ] },
+						"south": { "texture": "#cast-iron1", "uv": [ 3.0, 11.0, 7.0, 12.0 ] },
+						"west": { "texture": "#cast-iron1", "uv": [ 7.5, 14.5, 8.5, 15.5 ] },
+						"up": { "texture": "#cast-iron1", "uv": [ 2.0, 0.5, 6.0, 1.5 ] },
+						"down": { "texture": "#cast-iron1", "uv": [ 10.5, 1.5, 14.5, 2.5 ] }
+					}
+				},
+				{
+					"name": "CrossingRimS",
+					"from": [ 6, 0, 9 ],
+					"to": [ 10, 1, 10 ],
+					"rotationOrigin": [ 6, 0, 9 ],
+					"faces": {
+						"north": { "texture": "#cast-iron1", "uv": [ 1.0, 7.0, 5.0, 8.0 ] },
+						"east": { "texture": "#cast-iron1", "uv": [ 1.0, 10.0, 2.0, 11.0 ] },
+						"south": { "texture": "#cast-iron1", "uv": [ 4.0, 14.0, 8.0, 15.0 ] },
+						"west": { "texture": "#cast-iron1", "uv": [ 4.0, 12.0, 5.0, 13.0 ] },
+						"up": { "texture": "#cast-iron1", "uv": [ 6.0, 8.5, 10.0, 9.5 ] },
+						"down": { "texture": "#cast-iron1", "uv": [ 9.5, 11.5, 13.5, 12.5 ] }
+					}
+				},
+				{
+					"name": "CrossingRimW",
+					"from": [ 6, 0, 7 ],
+					"to": [ 7, 1, 9 ],
+					"rotationOrigin": [ 6, 0, 7 ],
+					"faces": {
+						"north": { "texture": "#cast-iron1", "uv": [ 11.5, 4.5, 12.5, 5.5 ] },
+						"east": { "texture": "#cast-iron1", "uv": [ 8.0, 2.0, 10.0, 3.0 ] },
+						"south": { "texture": "#cast-iron1", "uv": [ 10.0, 2.0, 11.0, 3.0 ] },
+						"west": { "texture": "#cast-iron1", "uv": [ 3.0, 8.0, 5.0, 9.0 ] },
+						"up": { "texture": "#cast-iron1", "uv": [ 13.0, 4.5, 14.0, 6.5 ] },
+						"down": { "texture": "#cast-iron1", "uv": [ 14.0, 0.5, 15.0, 2.5 ] }
+					}
+				},
+				{
+					"name": "CrossingRimE",
+					"from": [ 9, 0, 7 ],
+					"to": [ 10, 1, 9 ],
+					"rotationOrigin": [ 9, 0, 7 ],
+					"faces": {
+						"north": { "texture": "#cast-iron1", "uv": [ 14.0, 1.0, 15.0, 2.0 ] },
+						"east": { "texture": "#cast-iron1", "uv": [ 7.5, 11.0, 9.5, 12.0 ] },
+						"south": { "texture": "#cast-iron1", "uv": [ 10.5, 1.5, 11.5, 2.5 ] },
+						"west": { "texture": "#cast-iron1", "uv": [ 12.0, 12.5, 14.0, 13.5 ] },
+						"up": { "texture": "#cast-iron1", "uv": [ 15.0, 5.0, 16.0, 7.0 ] },
+						"down": { "texture": "#cast-iron1", "uv": [ 7.0, 8.0, 8.0, 10.0 ] }
+					}
+				}
+			]
+		}
+	]
+}

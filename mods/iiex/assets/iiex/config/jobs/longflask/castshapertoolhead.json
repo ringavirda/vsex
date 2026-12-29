@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castshapertoolhead",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 374 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-shaper-toolhead", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castshapertoolhead", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castshapertoolhead" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 124,
+    "exposure": 2.921
+  }
+}

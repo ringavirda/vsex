@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castflywheelstandardsole",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 3465 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-flywheel-standardsole",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castflywheelstandardsole",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castflywheelstandardsole"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 190,
+    "exposure": 1.917,
+    "right": { "exposure": 1.9194 }
+  }
+}

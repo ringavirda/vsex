@@ -1,0 +1,1162 @@
+{
+  "setup": "ladle-pour",
+  "description": "The held pour of the casting plant. A canal start fed cast iron at 1585 C by its receive call (the cupola's tap temperature) runs down a canal to a canal tap. The player crafts a riveted shank ladle at the bench, dries it in a vanilla firepit lit over charcoal, parks it by right click on the tap, lets the tap fill it to its 600 u, takes it off with sneak+RMB, and pours it by holding RMB at the cup of a small flask rammed with green sand and pressed with the gear blank pattern: 391 u fill the cavity and stop the pour. The 209 u left are poured at the basin of the casting bed, dug into a 4 by 6 pit walled with granite and carved with its main channel, and run down the channel, which holds a charge of up to 555 u. Both set and are shaken out by hand: one cast gear blank from the flask, 41 cast iron bits from the channel. Stand-ins: the canal start's metal is fed by call in place of the cupola; the charcoal and the wet ladle in the firepit are laid by the window's put from nothing (the crafted wet ladle stays in the hotbar); the bed is completed by the world and its pit walled in the layout; the diagrams' charcoal and parchment, the sand and the clay are free; the bench's bill lays the shank ladle's bowl free, standing for the horn's work (castanvil-horn). A second case, filled at the cupola tap: a cupola built beside the plant as the player builds it (granite floor, brick shell, two tuyeres, the iron tap, the slag tap, the tunnel door), charged through the door with one charging box filled with 12 coke from the off hand, lit with a torch at the open iron tap and plugged with fire clay. The ladle, which has taken the 180 u the canal still held, is taken off the canal tap and parked by a plain right click on the iron tap, the player standing west of it so the shank points toward the player; the pool is granted by command at 420 u, the plug is broken with the rabble and the tap runs the pool into the ladle at its 100 u/s, which fills it to 600 u of cast iron over 1 300 C. The ladle is taken off with sneak+RMB and held at the basin of the casting bed, cleared and carved again: 555 u stand in the main channel and the other 45 in the basin cell. Stand-ins: no blast is blown, so the hearth's heat, 1 450 C, and the pool are granted by command; the player's position is set by `stand` since the harness player stands at the origin.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:firepit-*",
+    "game:hammer-iron",
+    "game:knife-generic-iron",
+    "game:clay-fire",
+    "game:torch-basic-lit-up",
+    "game:ingot-slag",
+    "game:workitem-iron"
+  ],
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-s"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "T": {
+        "id": "tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "B": {
+        "id": "bed",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "b": {
+        "cells": "bed"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        ".S.......gggg.",
+        ".=......gbbbbg",
+        ".=......gbbbbg",
+        ".T......gbbbbg",
+        "........gbbbbg",
+        "........gbbbbg",
+        "........gBbbbg",
+        ".........gggg."
+      ],
+      "0": [
+        "gggggggggggggg",
+        "gggggggggggggg",
+        "gggggggggggggg",
+        "gggggggggggggg",
+        "gggggggggggggg",
+        "gggggggggggggg",
+        "gggggggggggggg",
+        "gggggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "complete": {
+        "of": "bed"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          2,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          4,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-shankladle",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          6,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:molten-shankladle-riveted-wet-n"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-smallflask",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:casting-smallflask-n"
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-smallflask-n",
+        "at": [
+          5,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-item-gearblank",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castgearblankpinion"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "returns": true,
+        "with": {
+          "stack": "iiex:greensand"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "returns": true,
+        "with": {
+          "stack": "iiex:pattern-castgearblankpinion"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "place": {
+        "id": "fire",
+        "code": "game:firepit-extinct",
+        "at": [
+          7,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "fire"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "fire"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:charcoal",
+          "count": 8
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "fuelSlot.Empty",
+        "equals": false
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "fire"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "iiex:molten-shankladle-riveted-wet-n",
+          "count": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "inputSlot.Empty",
+        "equals": false
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "fire"
+        },
+        "close": true
+      }
+    },
+    {
+      "ignite": {
+        "at": {
+          "of": "fire"
+        }
+      }
+    },
+    {
+      "wait": 90
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "outputSlot.Itemstack.Collectible.Code",
+        "equals": "iiex:molten-shankladle-riveted-dried-n"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "fire"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "fire"
+        },
+        "take": {
+          "slot": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "fire"
+        },
+        "close": true
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:molten-shankladle-riveted-dried-n"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          1,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsLadle",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "tap"
+          },
+          "member": "LadleCurrentUnits",
+          "equals": 600
+        },
+        "max": 30,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            }
+          },
+          {
+            "wait": 4
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "LadleCurrentUnits",
+        "equals": 600
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsLadle",
+        "equals": false
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "use": {
+        "at": {
+          "of": "flask"
+        },
+        "hit": [
+          10.0,
+          13.5,
+          11.0
+        ],
+        "face": "u",
+        "seconds": 12,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "BEBehaviorMoltenCell.CellAmount",
+        "equals": 391
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "face": "u",
+        "seconds": 7,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "LadleCurrentUnits",
+        "equals": 0
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": [
+            9,
+            1,
+            5
+          ],
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 209
+        },
+        "max": 20,
+        "steps": [
+          {
+            "wait": 2
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "flask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 30,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:castgearblankpinion",
+        "count": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": [
+            9,
+            1,
+            5
+          ],
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 30,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          5
+        ],
+        "member": "BEBehaviorMoltenCell.CellAmount",
+        "equals": 209
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          9,
+          1,
+          5
+        ],
+        "keep": true,
+        "returns": true,
+        "control": "basin"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:metalbit-castiron",
+        "count": 41
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          5
+        ],
+        "member": "BEBehaviorMoltenCell.CellAmount",
+        "equals": 0
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          0,
+          14
+        ],
+        "to": [
+          26,
+          0,
+          26
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cupola",
+        "code": "iiex:furnace-cupolahearth-n",
+        "at": [
+          20,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "door",
+        "code": "iiex:furnace-cupolatop-n",
+        "at": [
+          21,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "cupola"
+      }
+    },
+    {
+      "complete": {
+        "of": "door"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          1,
+          0,
+          6
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:chargingbox"
+        },
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "w",
+        "control": "irontap"
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": {
+          "_internalTemp": 1450
+        }
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "with": {
+          "stack": "game:torch-basic-lit-up"
+        },
+        "seconds": 4.2,
+        "keys": [
+          "sneak"
+        ],
+        "face": "w"
+      }
+    },
+    {
+      "wait": 5
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "with": {
+          "stack": "game:clay-fire",
+          "count": 4
+        },
+        "returns": true,
+        "face": "w",
+        "control": "irontap"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "IronHole.IsPlugged",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "LadleCurrentUnits",
+        "equals": 180
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsLadle",
+        "equals": false
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          14,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "returns": true,
+        "face": "w",
+        "control": "irontap"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          18,
+          1,
+          20
+        ],
+        "block": "iiex:molten-shankladle-riveted-dried-e"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          17,
+          1,
+          20
+        ],
+        "block": "exlib:structurefiller"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "cupola"
+        },
+        "method": "PoolIntoHearth",
+        "args": [
+          420,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "Pool.LiquidIronUnits",
+        "equals": 420
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          19,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        },
+        "face": "w",
+        "control": "irontap"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "IronHole.IsPlugged",
+        "equals": false
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": [
+            18,
+            1,
+            20
+          ],
+          "member": "CurrentUnitAmount",
+          "equals": 600
+        },
+        "max": 30
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          18,
+          1,
+          20
+        ],
+        "member": "CurrentUnitAmount",
+        "equals": 600
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "Pool.LiquidIronUnits",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          18,
+          1,
+          20
+        ],
+        "member": "MetalContent.Collectible.Code",
+        "equals": "iiex:ingot-castiron"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          18,
+          1,
+          20
+        ],
+        "member": "Temperature",
+        "min": 1300
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          1,
+          20
+        ],
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          18,
+          1,
+          20
+        ],
+        "block": "air"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          11,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "face": "u",
+        "seconds": 16,
+        "keep": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": [
+            9,
+            1,
+            5
+          ],
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 555
+        },
+        "max": 30,
+        "steps": [
+          {
+            "wait": 2
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          5
+        ],
+        "member": "BEBehaviorMoltenCell.CellAmount",
+        "equals": 555
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "member": "BEBehaviorMoltenCell.CellAmount",
+        "equals": 45
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          1,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "LadleCurrentUnits",
+        "equals": 0
+      }
+    }
+  ],
+  "seconds": 30,
+  "timeout": 600,
+  "record": {}
+}

@@ -1,0 +1,391 @@
+{
+  "code": "molten-shankladle",
+  "class": "iiex.BlockShankLadle",
+  "entityClass": "iiex.BlockEntityShankLadle",
+  "variantgroups": [
+    {
+      "code": "construction",
+      "states": [
+        "riveted",
+        "cast"
+      ]
+    },
+    {
+      "code": "daub",
+      "states": [
+        "wet",
+        "dried"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "attributes": {
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "handbook": {
+      "groupBy": [
+        "molten-shankladle-*"
+      ]
+    },
+    "maxUnits": 600,
+    "itemViews": {
+      "grips": {
+        "right": [
+          8.0,
+          6.75,
+          24.0
+        ],
+        "left": [
+          5.5,
+          6.75,
+          29.25
+        ]
+      }
+    },
+    "principalCell": {
+      "collisionBox": {
+        "x1": 0.203125,
+        "y1": 0.0,
+        "z1": 0.140625,
+        "x2": 0.875,
+        "y2": 0.546875,
+        "z2": 0.859375
+      }
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "collisionBox": {
+          "x1": 0.25,
+          "y1": 0.375,
+          "z1": 0.0,
+          "x2": 0.75,
+          "y2": 0.46875,
+          "z2": 0.875
+        }
+      }
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "maxstacksize": 1,
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "heldRightTpIdleAnimation": "iiex-ladlehold",
+  "heldTpHitAnimation": "iiex-ladlehold",
+  "heldTpUseAnimation": "iiex-ladlepour",
+  "texturesByType": {
+    "*-dried-*": {
+      "daub": {
+        "base": "game:block/clay/hardened/fire1"
+      }
+    }
+  },
+  "textures": {
+    "charcoal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "coke": {
+      "base": "game:block/coal/coke"
+    },
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.5,
+      "y": -0.4219,
+      "z": -1.5
+    },
+    "rotation": {
+      "x": -53.67,
+      "y": -154.7,
+      "z": 114.99
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.4219,
+      "z": 1.5
+    },
+    "scale": 1
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "shapebytype": {
+    "*-riveted-*-n": {
+      "base": "iiex:molten/shankladle-riveted",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/FootRing/*",
+        "Ladle/Bowl/Band/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Shank/*",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-riveted-*-e": {
+      "base": "iiex:molten/shankladle-riveted",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/FootRing/*",
+        "Ladle/Bowl/Band/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Shank/*",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-riveted-*-s": {
+      "base": "iiex:molten/shankladle-riveted",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/FootRing/*",
+        "Ladle/Bowl/Band/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Shank/*",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-riveted-*-w": {
+      "base": "iiex:molten/shankladle-riveted",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/FootRing/*",
+        "Ladle/Bowl/Band/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Shank/*",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-cast-*-n": {
+      "base": "iiex:molten/shankladle-cast",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Bowl/Lugs/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Shank/*",
+        "Ladle/ShankGrip",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-cast-*-e": {
+      "base": "iiex:molten/shankladle-cast",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Bowl/Lugs/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Shank/*",
+        "Ladle/ShankGrip",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-cast-*-s": {
+      "base": "iiex:molten/shankladle-cast",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Bowl/Lugs/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Shank/*",
+        "Ladle/ShankGrip",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-cast-*-w": {
+      "base": "iiex:molten/shankladle-cast",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Bowl/Lugs/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Shank/*",
+        "Ladle/ShankGrip",
+        "Ladle/Handle/*"
+      ]
+    }
+  },
+  "shapeInventoryByType": {
+    "*-riveted-*": {
+      "base": "iiex:molten/shankladle-riveted",
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/FootRing/*",
+        "Ladle/Bowl/Band/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Shank/*",
+        "Ladle/Handle/*"
+      ]
+    },
+    "*-cast-*": {
+      "base": "iiex:molten/shankladle-cast",
+      "selectiveElements": [
+        "Ladle/Bowl/BowlBottom/*",
+        "Ladle/Bowl/Shell/*",
+        "Ladle/Bowl/Lip/*",
+        "Ladle/Bowl/Lugs/*",
+        "Ladle/Bowl/Socket/*",
+        "Ladle/Bowl/Daub/*",
+        "Ladle/Shank/*",
+        "Ladle/ShankGrip",
+        "Ladle/Handle/*"
+      ]
+    }
+  },
+  "combustiblePropsByType": {
+    "*-riveted-wet-n": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-riveted-dried-n"
+      },
+      "requiresContainer": false
+    },
+    "*-riveted-wet-e": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-riveted-dried-e"
+      },
+      "requiresContainer": false
+    },
+    "*-riveted-wet-s": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-riveted-dried-s"
+      },
+      "requiresContainer": false
+    },
+    "*-riveted-wet-w": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-riveted-dried-w"
+      },
+      "requiresContainer": false
+    },
+    "*-cast-wet-n": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-cast-dried-n"
+      },
+      "requiresContainer": false
+    },
+    "*-cast-wet-e": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-cast-dried-e"
+      },
+      "requiresContainer": false
+    },
+    "*-cast-wet-s": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-cast-dried-s"
+      },
+      "requiresContainer": false
+    },
+    "*-cast-wet-w": {
+      "meltingPoint": 600,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "smeltedStack": {
+        "type": "block",
+        "code": "iiex:molten-shankladle-cast-dried-w"
+      },
+      "requiresContainer": false
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

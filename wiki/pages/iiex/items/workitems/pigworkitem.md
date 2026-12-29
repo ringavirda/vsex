@@ -1,0 +1,1 @@
+Pig Iron Bloom is the transient shape a pig takes on an anvil while the helve hammer breaks it: not a craftable item, and never held or stacked. It is workable cold, unlike ordinary iron work, because breaking a pig is shattering rather than forging; that is also why the helve sheds every voxel outside the recipe shape rather than leaving a part behind.

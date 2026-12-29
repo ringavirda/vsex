@@ -1,0 +1,111 @@
+[
+  {
+    "name": "Floor-Plate Stairs (Coloured Brick)",
+    "ingredientPattern": "HBT,P__",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-stairs-{brick}-up-north-free",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:brickstairs-four-*-up-north-free",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:castplate-chequer",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Floor-Plate Stairs (Fire Brick)",
+    "ingredientPattern": "HBT,P__",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-stairs-fire-up-north-free",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:brickstairs-fire-up-north-free",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:castplate-chequer",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Floor-Plate Stairs (Slag Brick)",
+    "ingredientPattern": "HBT,P__",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-stairs-slag-up-north-free",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "iiex:slag-brickstairs-up-north-free",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:castplate-chequer",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

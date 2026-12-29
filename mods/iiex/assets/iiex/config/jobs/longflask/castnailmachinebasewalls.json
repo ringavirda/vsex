@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castnailmachinebasewalls",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2660 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-nailmachine-basewalls",
+      "quantity": 1
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castnailmachinebasewalls",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castnailmachinebasewalls"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.939
+  }
+}

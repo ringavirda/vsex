@@ -1,0 +1,1748 @@
+{
+  "setup": "mill-line",
+  "description": "The play-power plant (breast wheel on its rapid stream, coupling, flywheel, cast main) with a rolling mill on the main, fitted with the wide roll set by insert. A bloom at 1100 C is fed at the input deck, the north one because the plant's main turns the rolls forward and DriveReversed reads false (cell -1,0,-1 of the mill's own frame, a cell both runners turn onto the deck) at the 2.0 gap and the pass is held open by setting its length. The bloom cools under the rolls by the shipped RollingCoolRate, nothing holds its heat: the line reads its hot figure while the bloom is still at or above 900 C, the draw line on the HUD, and, once the bloom has cooled below rolling heat, the cold load, which the drive cannot carry, so the run reads 0. The variants: cold-completion feeds a finite bloom at 950 C that cools below 900 C in the pass and completes on the flywheel's store; round-600 feeds a finite bloom at 600 C; cold-merchant feeds a finite bloom at 20 C and it rolls; pile-stall feeds a 4-bar plate pile at 1100 C held open, which draws more than the drive's plateau and stalls the run, and stays stalled when its temperature is set back to 1100 C; stall-resume holds a bloom open until it has cooled and stalled the run, and the run resumes when its temperature is set back to 1100 C; cold-pile feeds a pile at 600 C, refused as unwelded, then a pile at 1100 C, taken. The variant shear-nails puts a crop shear and a nail cutter on the main past the mill; the shear takes a plate bar and the cutter, built through its stages, takes a nail plate fed by a held click and gives its nails from the bin, both granted, the nail plate because the shear drops its cuttings as an item entity the harness cannot pick up. A workbench with the vice stands first. The shear's frame comes from play-power's second one and its stages are paid from the pack: the plain bearings, pinion, rendered fat, turned crank rod and the further cast main shafts are granted, with the nail machine's wheel casting, brass bushes and rendered fat for its stages, as are the vice, file and calipers for the vice work and the trowel, wrench and chisel the wheel's stages ask for live. The shear runs on its shipped strength; the plate bar it takes is cold, a 20 kJ cut, which the line's flywheel carries.",
+  "load": [
+    "game:wrench-iron",
+    "game:water-still-7"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:legvice"
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "mill",
+        "code": "iiex:forming-rollingmill-w",
+        "at": [
+          13,
+          2,
+          3
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "mill"
+        },
+        "stack": "iiex:rollset-flatwide",
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ],
+        "id": "water"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    }
+  ],
+  "seconds": 110,
+  "during": [
+    {
+      "at": 7,
+      "step": {
+        "expect": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "DriveReversed",
+          "equals": false
+        }
+      }
+    },
+    {
+      "at": 8,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "mill",
+              "cell": [
+                -1,
+                0,
+                -1
+              ]
+            },
+            "control": "decknorth",
+            "with": {
+              "stack": "iiex:stock-bloom",
+              "temperature": 1100
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mill"
+            },
+            "member": "IsRolling",
+            "equals": true
+          }
+        },
+        {
+          "set": {
+            "at": {
+              "of": "mill"
+            },
+            "member": {
+              "_remaining": 100000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 24,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "mill"
+            },
+            "network": "mpshaft",
+            "member": "Speed",
+            "min": -3.3,
+            "max": -3.1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mill"
+            },
+            "member": "_tempC",
+            "min": 900
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mill"
+            },
+            "member": "StandTorque",
+            "min": 1300,
+            "max": 1700
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "mill"
+            },
+            "info": {
+              "lang": "iiex:rollingmill-info-load"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 105,
+      "step": {
+        "expect": {
+          "at": {
+            "of": "mill"
+          },
+          "network": "mpshaft",
+          "member": "Speed",
+          "min": -0.01,
+          "max": 0
+        }
+      }
+    }
+  ],
+  "record": {
+    "machines": {
+      "mill": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsRolling",
+                  "equals": true
+                },
+                "word": "rolling"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          },
+          "temp": {
+            "member": "_tempC",
+            "unit": "C"
+          },
+          "load": {
+            "member": "StandTorque",
+            "unit": "N*m"
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "shear-nails": {
+      "record": "mill-line-shear-nails",
+      "after": {
+        "mill": [
+          {
+            "craft": {
+              "output": "iiex:shearblade-steel"
+            }
+          },
+          {
+            "craft": {
+              "output": "iiex:nailcutters"
+            }
+          },
+          {
+            "place": {
+              "id": "shear",
+              "code": "iiex:forming-shear-n",
+              "at": [
+                13,
+                2,
+                -1
+              ]
+            }
+          },
+          {
+            "complete": {
+              "of": "shear"
+            }
+          },
+          {
+            "place": {
+              "id": "s8",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                13,
+                2,
+                0
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "cutter",
+              "code": "iiex:forming-nailcutter-e",
+              "at": [
+                14,
+                1,
+                -4
+              ],
+              "complete": "all"
+            }
+          },
+          {
+            "place": {
+              "id": "s10",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                13,
+                2,
+                -2
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "s9",
+              "code": "iiex:mpenergy-shaft-main-ns",
+              "at": [
+                13,
+                2,
+                -3
+              ]
+            }
+          },
+          {
+            "insert": {
+              "at": {
+                "of": "shear"
+              },
+              "stack": "iiex:shearblade-steel",
+              "slot": 0
+            }
+          },
+          {
+            "insert": {
+              "at": {
+                "of": "cutter"
+              },
+              "stack": "iiex:nailcutters",
+              "slot": 0
+            }
+          }
+        ]
+      },
+      "during": [
+        {
+          "at": 40,
+          "step": {
+            "expect": {
+              "at": {
+                "of": "shear"
+              },
+              "member": "Speed",
+              "min": 0.1
+            }
+          }
+        },
+        {
+          "at": 41,
+          "step": {
+            "expect": {
+              "at": {
+                "of": "cutter"
+              },
+              "member": "Speed",
+              "min": 0.1
+            }
+          }
+        },
+        {
+          "at": 45,
+          "step": {
+            "interact": {
+              "at": {
+                "of": "shear",
+                "cell": [
+                  -1,
+                  0,
+                  0
+                ]
+              },
+              "with": {
+                "stack": "iiex:platebar"
+              },
+              "returns": true
+            }
+          }
+        },
+        {
+          "at": 45,
+          "step": {
+            "expect": {
+              "at": {
+                "of": "shear"
+              },
+              "member": "IsStroking",
+              "equals": true
+            }
+          }
+        },
+        {
+          "at": 49,
+          "step": {
+            "expect": {
+              "at": {
+                "of": "shear"
+              },
+              "member": "Speed",
+              "min": 0.1
+            }
+          }
+        },
+        {
+          "at": 50,
+          "step": {
+            "interact": {
+              "at": {
+                "of": "cutter",
+                "cell": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "with": {
+                "stack": "iiex:nailplate"
+              },
+              "returns": true,
+              "seconds": 8
+            }
+          }
+        },
+        {
+          "at": 60,
+          "step": {
+            "expect": {
+              "at": {
+                "of": "cutter"
+              },
+              "member": "IsStroking",
+              "equals": false
+            }
+          }
+        },
+        {
+          "at": 61,
+          "step": {
+            "expect": {
+              "at": {
+                "of": "cutter"
+              },
+              "member": "Bin.StackSize",
+              "equals": 1
+            }
+          }
+        },
+        {
+          "at": 62,
+          "step": {
+            "interact": {
+              "at": {
+                "of": "cutter"
+              },
+              "control": "bin",
+              "returns": true,
+              "keep": true
+            }
+          }
+        },
+        {
+          "at": 63,
+          "step": {
+            "expect": {
+              "code": "game:metalnailsandstrips-iron",
+              "count": 1
+            }
+          }
+        }
+      ],
+      "seconds": 66
+    },
+    "cold-completion": {
+      "record": "mill-line-cold-completion",
+      "seconds": 60,
+      "during": [
+        {
+          "at": 8,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-bloom",
+                  "temperature": 950
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "set": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": {
+                  "_remaining": 250
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "_tempC",
+                "max": 899
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "StandTorque",
+                "min": 2500
+              }
+            }
+          ]
+        },
+        {
+          "at": 45,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "_tempC",
+                "max": 899
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "round-600": {
+      "record": "mill-line-round-600",
+      "seconds": 30,
+      "during": [
+        {
+          "at": 8,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-bloom",
+                  "temperature": 600
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "StandTorque",
+                "min": 6100,
+                "max": 6300
+              }
+            }
+          ]
+        },
+        {
+          "at": 14,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cold-merchant": {
+      "record": "mill-line-cold-merchant",
+      "seconds": 30,
+      "during": [
+        {
+          "at": 8,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-bloom",
+                  "temperature": 20
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "StandTorque",
+                "min": 14900,
+                "max": 15100
+              }
+            }
+          ]
+        },
+        {
+          "at": 14,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pile-stall": {
+      "record": "mill-line-pile-stall",
+      "seconds": 40,
+      "during": [
+        {
+          "at": 8,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-pile4",
+                  "temperature": 1100
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "set": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": {
+                  "_remaining": 100000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 14,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsStalled",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "StandTorque",
+                "min": 14900,
+                "max": 15100
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": -0.01,
+                "max": 0
+              }
+            }
+          ]
+        },
+        {
+          "at": 15,
+          "steps": [
+            {
+              "set": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": {
+                  "_tempC": 1100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 30,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsStalled",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": -0.01,
+                "max": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stall-resume": {
+      "record": "mill-line-stall-resume",
+      "seconds": 110,
+      "during": [
+        {
+          "at": 8,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-bloom",
+                  "temperature": 1100
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            },
+            {
+              "set": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": {
+                  "_remaining": 100000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 80,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsStalled",
+                "equals": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": -0.01,
+                "max": 0
+              }
+            }
+          ]
+        },
+        {
+          "at": 81,
+          "steps": [
+            {
+              "set": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": {
+                  "_tempC": 1100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 95,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsStalled",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "max": -1.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cold-pile": {
+      "seconds": 20,
+      "during": [
+        {
+          "at": 8,
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-pile4",
+                  "temperature": 600
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "mill",
+                  "cell": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "control": "decknorth",
+                "with": {
+                  "stack": "iiex:stock-pile4",
+                  "temperature": 1100
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pile-passes": {
+      "record": "mill-line-pile-passes",
+      "seconds": 60,
+      "after": {
+        "water": [
+          {
+            "wait": {
+              "seconds": 60
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "RollGap",
+              "equals": 1.5
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "face": "u",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true,
+              "with": {
+                "stack": "iiex:stock-pile4",
+                "temperature": 1100
+              }
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "network": "mpshaft",
+              "member": "Speed",
+              "max": -3.3
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "wait": {
+              "seconds": 3
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "RollGap",
+              "equals": 1.5
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "face": "u",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "network": "mpshaft",
+              "member": "Speed",
+              "max": -2.95
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  -2,
+                  1,
+                  0
+                ]
+              },
+              "control": "screwwest",
+              "returns": true
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "wait": {
+              "seconds": 3
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "RollGap",
+              "equals": 1.0
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "face": "u",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "network": "mpshaft",
+              "member": "Speed",
+              "max": -2.7
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "wait": {
+              "seconds": 3
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "RollGap",
+              "equals": 1.0
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              "control": "decknorth",
+              "face": "u",
+              "offHand": {
+                "stack": "game:tongs"
+              },
+              "keep": true,
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "member": "IsRolling",
+              "equals": true
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "mill"
+                },
+                "member": "IsRolling",
+                "equals": false
+              },
+              "max": 90
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "mill"
+              },
+              "network": "mpshaft",
+              "member": "Speed",
+              "max": -2.3
+            }
+          },
+          {
+            "pickup": {
+              "at": {
+                "of": "mill",
+                "cell": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "offHand": {
+                "stack": "game:tongs"
+              }
+            }
+          },
+          {
+            "expect": {
+              "slot": 0,
+              "code": "game:metalplate-iron"
+            }
+          }
+        ]
+      },
+      "during": [
+        {
+          "at": 50,
+          "steps": [
+            {
+              "expect": {
+                "at": {
+                  "of": "mill"
+                },
+                "network": "mpshaft",
+                "member": "Speed",
+                "min": -4.2,
+                "max": -3.8
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1,
+      "iiex/setups/nail-machine": 1,
+      "iiex/setups/rolling-mill-build": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:chisel-iron": 1,
+      "game:hammer-iron": 1,
+      "game:rod-iron": 4,
+      "game:metalplate-iron": 4,
+      "game:metalplate-steel": 3,
+      "game:tongs": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:spurgear",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:platebar",
+        "count": 1,
+        "until": "M7c"
+      },
+      {
+        "code": "iiex:nailplate",
+        "count": 1,
+        "until": "M7c"
+      },
+      {
+        "code": "iiex:rollset-flatwide",
+        "count": 1,
+        "until": "M10a"
+      },
+      {
+        "code": "iiex:stock-bloom",
+        "count": 1,
+        "until": "BH-C3"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 7,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 8,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 4,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:turnedrod-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:pinion",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "game:fat-rendered",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-nailmachine-wheel",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-nailmachine-cutter",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-nailmachine-ramlever",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-nailmachine-headingram",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:lever",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:link",
+        "count": 4,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bush-brass",
+        "count": 2,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:stock-pile4",
+        "count": 2,
+        "until": "HF5"
+      },
+      {
+        "code": "iiex:merchantbar",
+        "count": 1,
+        "until": "HF5"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 3,
+        "until": "CL1"
+      }
+    ]
+  },
+  "timeout": 6000
+}

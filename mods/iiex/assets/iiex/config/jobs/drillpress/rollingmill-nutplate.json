@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/rollingmill-nutplate",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-nutplateblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-nutplate"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "blank",
+    "clip": "drilldown"
+  },
+  "work": {
+    "step": "drill",
+    "material": "wroughtiron",
+    "removed": 3.813,
+    "wear": 1
+  }
+}

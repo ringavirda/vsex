@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castgearblankpinion",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 391 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castgearblankpinion", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castgearblankpinion", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-castgearblankpinion" },
+  "work": {
+    "metals": ["iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.2928
+  }
+}

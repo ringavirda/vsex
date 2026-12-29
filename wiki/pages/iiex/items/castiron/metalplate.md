@@ -1,0 +1,1 @@
+Cast iron comes out of a [[Cupola]]. Poured into an ingot mold it sets as a Cast Iron Ingot. A chisel on iron that has set in a canal, or breaking a filled mold before its iron has set, gives Cast Iron Bits.

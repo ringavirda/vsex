@@ -1,0 +1,40 @@
+{
+  "code": "helveface",
+  "shape": {
+    "base": "iiex:item/helveface"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump"
+    },
+    "materialUnits": 200
+  },
+  "maxstacksize": 8,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.15625,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castshaperram",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1515 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-shaper-ram", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castshaperram", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castshaperram" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 0,
+    "exposure": 2.095,
+    "core": "iiex:drysandcore-castshaperram"
+  }
+}

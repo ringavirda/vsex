@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "iiex:shear/stock-squarebar-50-smallsquare",
+  "machine": "iiex:shear",
+  "inputs": [{ "type": "item", "code": "iiex:stock-squarebar" }],
+  "outputs": [
+    { "type": "item", "code": "iiex:smallsquare", "quantity": 4 }
+  ],
+  "needs": { "torque": 0.2 },
+  "work": { "stage": 0.5, "family": "grooved" }
+}

@@ -1,0 +1,82 @@
+{
+  "blank": "casttakeoffstandard",
+  "size": [
+    32.0,
+    25.95,
+    3.0
+  ],
+  "form": {
+    "shape": "items/cast-takeoff-standard-proposed.json",
+    "sha": "6d66dcb",
+    "groups": [
+      "Foot",
+      "Foot2",
+      "Web",
+      "Web2",
+      "Web3",
+      "Web4",
+      "WebTop",
+      "WebShoulderMain",
+      "WebShoulderSlow",
+      "BossMain",
+      "BossSlow"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "open"
+    },
+    {
+      "station": "pit",
+      "mould": "open",
+      "lie": {
+        "x": {
+          "axis": "-y",
+          "offset": 28.975
+        },
+        "y": {
+          "axis": "x",
+          "offset": -19.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": -1.5
+        }
+      }
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:takeoff-standard"
+  },
+  "type": "casttakeoffstandard",
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 2.5
+    },
+    "y": {
+      "axis": "-z",
+      "offset": 0.5
+    },
+    "z": {
+      "axis": "-x",
+      "offset": 16.0
+    }
+  },
+  "feeds": "auto",
+  "draw": {
+    "waived": "one-piece pattern by the game's liberty"
+  },
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-casttakeoffstandard.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-casttakeoffstandard-right.json"
+    },
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-casttakeoffstandard.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-casttakeoffstandard-right.json"
+    }
+  }
+}

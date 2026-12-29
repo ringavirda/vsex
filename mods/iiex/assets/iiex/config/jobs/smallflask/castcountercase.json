@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castcountercase",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 8 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castcountercase", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castcountercase", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-castcountercase" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 10.0311
+  }
+}

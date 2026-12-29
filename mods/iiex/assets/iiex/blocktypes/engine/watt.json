@@ -1,0 +1,111 @@
+{
+  "code": "enginewatt",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "structureTurn": 180,
+    "gearHousingOffset": {
+      "x": 0,
+      "y": 3,
+      "z": 1
+    },
+    "layout": "iiex:engine/watt",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "portFace": "n",
+        "portNetwork": "pipe"
+      }
+    ]
+  },
+  "class": "iiex.BlockEngineWatt",
+  "entityClass": "iiex.BlockEntityEngineWatt",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "requiredMiningTier": 3,
+  "resistance": 45.0,
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "Animatable"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "column"
+          }
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "iiex:engine/watt",
+    "rotateYByType": {
+      "*-n": 180,
+      "*-e": 90,
+      "*-s": 0,
+      "*-w": 270
+    },
+    "selectiveElements": [
+      "Cylinder/*",
+      "BeamSupport/*",
+      "Beam/*",
+      "Piston/*",
+      "ControlPiston/*",
+      "Rod/*",
+      "FeedPump/*",
+      "FeedPumpRod/*",
+      "Barometer/*"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

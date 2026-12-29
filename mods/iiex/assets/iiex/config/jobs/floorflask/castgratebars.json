@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castgratebars",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 620 }],
+  "outputs": [{ "type": "item", "code": "iiex:castgratebar", "quantity": 4 }],
+  "needs": { "tool": "iiex:pattern-castgratebars", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castgratebars" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.4839
+  }
+}

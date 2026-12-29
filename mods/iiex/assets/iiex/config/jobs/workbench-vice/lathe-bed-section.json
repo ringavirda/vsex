@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/lathe-bed-section",
+  "name": "Lathe Bed Section (on the Top)",
+  "aliases": ["iiex:lathe bed section (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:castbedsection" }],
+  "outputs": [{ "type": "item", "code": "iiex:lathe-bedsection" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:scraper-*",
+        "hits": 6,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-bedsection-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "hits": 6,
+        "cuts": true,
+        "shape": "iiex:item/lathe-bedsection",
+        "help": "iiex:craftstep-lathe-bedsection-2"
+      }
+    ]
+  }
+}

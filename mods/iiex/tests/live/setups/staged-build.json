@@ -1,0 +1,623 @@
+{
+  "setup": "staged-build",
+  "description": "Four twin-tub blowers, each placed as a frame and paid its first stages from the player's hotbar with the hammer in hand. The first is paid in order, the first stage (a plank, which stores the wood, and an iron rod) and the second (two planks of that wood and two wooden axles), each advancing the stage. The second is offered the plank without the rod: the stage stands and the plank stays in its slot, and a rod in another slot completes it. The third is offered the bills of both stages: the first click pays the first stage alone and the second stage's two planks and axles stay, then a second click pays them. The fourth is paid its first stage in oak, then offered two birch planks for the second stage, which takes oak: it stands with the birch kept, and two oak planks pay it. The materials are gathered.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "order",
+        "code": "iiex:furnace-twintubblower-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "order"
+        },
+        "tree": "currentStage",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "order"
+        },
+        "with": {
+          "stack": "game:plank-oak",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "order"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "order"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "order"
+        },
+        "tree": "currentStage",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "order"
+        },
+        "with": {
+          "stack": "game:plank-oak",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "order"
+        },
+        "with": {
+          "stack": "game:woodenaxle-ud",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "order"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "order"
+        },
+        "tree": "currentStage",
+        "equals": 2
+      }
+    },
+    {
+      "place": {
+        "id": "short",
+        "code": "iiex:furnace-twintubblower-n",
+        "at": [
+          10,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "short"
+        },
+        "tree": "currentStage",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "short"
+        },
+        "with": {
+          "stack": "game:plank-oak",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "short"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "short"
+        },
+        "tree": "currentStage",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "game:plank-oak",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "short"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "short"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "short"
+        },
+        "tree": "currentStage",
+        "equals": 1
+      }
+    },
+    {
+      "place": {
+        "id": "early",
+        "code": "iiex:furnace-twintubblower-n",
+        "at": [
+          20,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "early"
+        },
+        "tree": "currentStage",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "early"
+        },
+        "with": {
+          "stack": "game:plank-oak",
+          "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "early"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "early"
+        },
+        "with": {
+          "stack": "game:woodenaxle-ud",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "early"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "early"
+        },
+        "tree": "currentStage",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "game:plank-oak",
+        "count": 2
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": "game:woodenaxle-ud",
+        "count": 2
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "early"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "early"
+        },
+        "tree": "currentStage",
+        "equals": 2
+      }
+    },
+    {
+      "place": {
+        "id": "second",
+        "code": "iiex:furnace-twintubblower-n",
+        "at": [
+          30,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "second"
+        },
+        "tree": "currentStage",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:plank-oak",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "second"
+        },
+        "tree": "currentStage",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:plank-birch",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:woodenaxle-ud",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "second"
+        },
+        "tree": "currentStage",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "game:plank-birch",
+        "count": 2
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:plank-oak",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "second"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "second"
+        },
+        "tree": "currentStage",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "game:plank-birch",
+        "count": 2
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:hammer-iron": 1,
+      "game:plank-oak": 10,
+      "game:plank-birch": 2,
+      "game:rod-iron": 4,
+      "game:woodenaxle-ud": 6
+    }
+  }
+}

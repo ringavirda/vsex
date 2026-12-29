@@ -1,0 +1,94 @@
+{
+  "files": [
+    "cupolahearth-plan-y0.svg",
+    "cupolahearth-iso.png",
+    "cupolahearth-iso-a180.png",
+    "cupolahearth-iso-y5.png"
+  ],
+  "plans": [],
+  "front": "south",
+  "legend": [
+    {
+      "number": 1,
+      "display": 1,
+      "selector": "iiex:furnace-cupolahearth-n",
+      "representative": "iiex:furnace-cupolahearth-n",
+      "color": "#4C72B0",
+      "optional": false
+    },
+    {
+      "number": 2,
+      "display": 2,
+      "selector": "*:@(hoopedbrick-face-tier1-n|hoopedbrick-(face|corner|plain)-tier[123]-(n|e|s|w)|bandedbrick-(face|corner)-tier[123]-(n|e|s|w)|bandedbrick-plain-tier[123]|(hoopedbrick|bandedbrick)-linedface-[a-z0-9]+-(n|e|s|w))",
+      "representative": "iiex:hoopedbrick-face-tier1-n",
+      "color": "#DD8452",
+      "optional": false,
+      "finished": {
+        "iiex:hoopedbrick-face-tier1-e": 2,
+        "iiex:hoopedbrick-face-tier1-n": 2,
+        "iiex:hoopedbrick-face-tier1-s": 2,
+        "iiex:hoopedbrick-face-tier1-w": 2
+      }
+    },
+    {
+      "number": 3,
+      "display": 3,
+      "selector": "*:@(hoopedbrick-face-tier1-n|hoopedbrick-(face|corner|plain)-[a-z0-9]+-(n|e|s|w)|bandedbrick-(face|corner)-[a-z0-9]+-(n|e|s|w)|bandedbrick-plain-[a-z0-9]+)",
+      "representative": "iiex:hoopedbrick-face-tier1-n",
+      "color": "#55A868",
+      "optional": false,
+      "finished": {
+        "iiex:hoopedbrick-corner-tier1-e": 2,
+        "iiex:hoopedbrick-corner-tier1-n": 2,
+        "iiex:hoopedbrick-corner-tier1-s": 2,
+        "iiex:hoopedbrick-corner-tier1-w": 2
+      }
+    },
+    {
+      "number": 4,
+      "display": 4,
+      "selector": "iiex:furnace-cupolatop-n",
+      "representative": "iiex:furnace-cupolatop-n",
+      "color": "#C44E52",
+      "optional": false
+    },
+    {
+      "number": 5,
+      "display": 5,
+      "selector": "exlib:structurefiller",
+      "representative": "exlib:structurefiller",
+      "color": "#8172B2",
+      "optional": false
+    },
+    {
+      "number": 6,
+      "display": 6,
+      "selector": "*:@(air|coalpile|furnace-chargepile)",
+      "representative": null,
+      "color": "#937860",
+      "optional": true
+    },
+    {
+      "number": 7,
+      "display": 7,
+      "selector": "*:@(air|coalpile|furnace-chargepile|hearthmetal-.*)",
+      "representative": null,
+      "color": "#DA8BC3",
+      "optional": true
+    },
+    {
+      "number": 8,
+      "display": 8,
+      "selector": "game:air",
+      "representative": null,
+      "color": "#8C8C8C",
+      "optional": true
+    }
+  ],
+  "unpaintedFaces": [],
+  "warnings": [],
+  "asBuilt": {
+    "source": "cupolahearth.json",
+    "cells": 16
+  }
+}

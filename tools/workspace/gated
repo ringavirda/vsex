@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Cached gate for the code phase: gated NAME -- CMD [ARG...]
+
+Hashes the HEAD tree id, `git diff HEAD` and the bytes of the untracked files of
+the current repository into one sha256 digest, then runs `vsshape gate NAME-<digest[:12]> --key <digest> -- CMD...` with the cache in
+the current repo's common git dir (gatecache/), shared by every worktree of the repo. One name per tree state keeps
+parallel worktrees from evicting each other's entries. Entries older than 7 days are pruned on each run.
+
+VSSHAPE overrides the vsshape path (default tools/vsshape/.venv/bin/vsshape of the repository's main
+checkout). Exit codes and
+GATE_FRESH pass through from vsshape gate; on a failure the log path is printed after its output.
+"""
+import hashlib
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+MAX_AGE_SECONDS = 7 * 24 * 3600
+USAGE = "usage: gated NAME -- CMD [ARG...]"
+
+
+def git(repo, *args):
+    p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    if p.returncode != 0:
+        sys.exit(f"gated: git {' '.join(args)} failed in {repo}: {p.stderr.decode(errors='replace').strip()}")
+    return p.stdout
+
+
+def repo_digest(h, repo):
+    h.update(git(repo, "rev-parse", "HEAD^{tree}"))
+    h.update(b"\0")
+    h.update(git(repo, "diff", "HEAD"))
+    h.update(b"\0")
+    top = Path(git(repo, "rev-parse", "--show-toplevel").decode().strip())
+    for name in git(top, "ls-files", "-o", "--exclude-standard", "-z").split(b"\0"):
+        if not name:
+            continue
+        h.update(name + b"\0")
+        path = top / name.decode(errors="surrogateescape")
+        if path.is_file():
+            h.update(path.read_bytes())
+        h.update(b"\0")
+
+
+def prune(cache_dir):
+    cutoff = time.time() - MAX_AGE_SECONDS
+    for p in cache_dir.iterdir():
+        try:
+            if p.stat().st_mtime < cutoff:
+                p.unlink()
+        except OSError:
+            pass
+
+
+def main(argv):
+    if "--" not in argv:
+        sys.exit(USAGE)
+    head, cmd = argv[:argv.index("--")], argv[argv.index("--") + 1:]
+    if len(head) != 1 or head[0].startswith("--") or not cmd:
+        sys.exit(USAGE)
+    name, = head
+
+    h = hashlib.sha256()
+    repo_digest(h, ".")
+    digest = h.hexdigest()
+
+    common = Path(git(".", "rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip())
+    cache_dir = common / "gatecache"
+    cache_dir.mkdir(exist_ok=True)
+    prune(cache_dir)
+
+    full = f"{name}-{digest[:12]}"
+    vsshape = os.environ.get("VSSHAPE") or str(common.parent / "tools/vsshape/.venv/bin/vsshape")
+    sys.stdout.flush()
+    code = subprocess.run([vsshape, "gate", "--dir", str(cache_dir), "--key", digest, full, "--", *cmd]).returncode
+    if code != 0:
+        stem = full.replace("/", "_").replace(" ", "_")
+        print(f"log: {cache_dir / (stem + '.log')}")
+    return code
+
+
+sys.exit(main(sys.argv[1:]))

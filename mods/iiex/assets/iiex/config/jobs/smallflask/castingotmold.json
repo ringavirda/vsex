@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castingotmold",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 550 }],
+  "outputs": [
+    { "type": "block", "code": "iiex:casting-mold-ingot", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castingotmold", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-ingotmold" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.4
+  }
+}

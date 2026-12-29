@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castslab",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 5400 }],
+  "outputs": [{ "type": "item", "code": "iiex:caststock-slab", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castslab", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castslab" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 0.7111
+  }
+}

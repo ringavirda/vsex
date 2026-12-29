@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "iiex:shear/stock-pile4-125-stock-pile2",
+  "machine": "iiex:shear",
+  "inputs": [{ "type": "item", "code": "iiex:stock-pile4" }],
+  "outputs": [
+    { "type": "item", "code": "iiex:stock-pile2", "quantity": 2 }
+  ],
+  "needs": { "torque": 0.2 },
+  "work": { "stage": 1.25, "family": "grooved", "strokes": 2 }
+}

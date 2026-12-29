@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Crop Shear (from diagram)",
+    "ingredientPattern": "WB_,TRP",
+    "width": 3,
+    "height": 2,
+    "attributes": {
+      "diagram": "iiex:diagram-shear",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-shear-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "W": {
+        "type": "item",
+        "code": "iiex:cast-shear-soleplates",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:cast-shear-bladestandard",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 3
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 12
+      },
+      "P": {
+        "type": "item",
+        "code": "iiex:turnedrod-iron",
+        "quantity": 1
+      }
+    }
+  }
+]

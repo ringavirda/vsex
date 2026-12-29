@@ -1,0 +1,129 @@
+/* Shared blocks of the page kinds. A kind's own rules live in styles/kinds/. */
+
+:root {
+  --pic: #f0f0ec;
+}
+
+/* A picture sits on a pale tile, the ground colour the renders are drawn on, so dark castings stay visible
+   on the dark theme. The tile is sized by its container's height. */
+.pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pic);
+  border-radius: 3px;
+  overflow: hidden;
+  flex: none;
+}
+
+.pic img {
+  display: block;
+  max-width: 88%;
+  max-height: min(88%, 80vh);
+  object-fit: contain;
+}
+
+/* A game window: the page's width, with no tile round it. */
+.pic.window {
+  margin: 1rem 0 1.25rem;
+}
+
+.pic.window img {
+  max-width: 100%;
+  max-height: none;
+}
+
+/* A message the game prints, quoted as it appears. */
+.msg {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps > li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: start;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps > li::before {
+  content: counter(step);
+  color: var(--accent-2);
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+
+.steps > li > * {
+  grid-column: 2;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.4rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.86em;
+}
+
+.facts div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.wiki-body .guideline {
+  margin: 0 0 0.8rem;
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+.jump {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.3rem 1.2rem;
+  overflow-x: auto;
+  padding: 0.6rem 0;
+  margin: 1rem 0 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.94em;
+}
+
+.jump a {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+@media (max-width: 799px) {
+  .jump {
+    position: static;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+.closing {
+  margin: 2rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}

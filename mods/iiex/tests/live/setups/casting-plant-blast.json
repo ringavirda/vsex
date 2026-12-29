@@ -1,0 +1,7840 @@
+{
+  "setup": "casting-plant-blast",
+  "live": "playthrough",
+  "description": "The blast half of the casting plant, started from the table and bench play-stations leaves standing: the player crafts the wheel, axles and gears in the hand grid, lays the race and the fall and raises the vanilla 3 m waterwheel (its `set` of the last construction stage, with the bill of the stages it skips drawn, stands in for the stage interacts), raises the twin-tub blower and lays the riveted main piece by piece by hand assembly with the wrench, each joint fixed with two bolts (80 granted, two for each of its 40 joints), crafts the cold blast hearth and the cold blast top, walls two riveted straights in fire brick under the fittings diagram into two riveted passthroughs, places the furnace with them where the blast enters the stack, lays the furnace's masonry as placed fire brick and refractory brick, straps each course of the banded stack with a band in hand so the faces that show take the banded kinds, pays the hearth's first three stages, pushes a cast tuyere into each side, and raises the furnace by `complete`; walls each of the two sand beds into a 4 by 6 pit of granite, lays the iron and slag canals to them, places each bed by aiming its diagram, with sand in the off hand, at the pit's floor, rams the rest of its sand by hand and carves each with its main channel and first two sows, raises the bedding floor, lays it, lays crushed iron and crushed limestone in each of four beds and digs the burden out of them (the repeated `TryDig` calls stand in for the player's spade work), charges the shaft with a bed of nine boxes of coke and seven rounds of one box of coke and five of burden, the last a box of burden short, fills the hearth pool by command to about 20000 u (12800 u iron, 7200 u slag) as a stand-in for a long blast so the slag stands over the notch, lights at the iron tap with a torch, taps, plugs both taps at the end of the run and leaves the beds to cool, and harvests the pigs and the slag brick. The riveted main stands straight with no branch. The 14 bands the straps and the top's stages hold are grants, a player smiths each at the cast iron anvil's horn from a hot iron rod in 7 blows (castanvil-horn proves the route, or the smithing plan `band` at any anvil). The two cast tuyeres are grants. The bolts' blanks and the vice parts they are worked with are grants, as in blast-furnace.",
+  "timeout": 2400,
+  "plot": [
+    32,
+    24,
+    40
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:rapidwater-*",
+    "game:water-*",
+    "game:waterwheel-*",
+    "game:woodenaxle-*",
+    "game:angledgears-*",
+    "game:torch-basic-lit-up",
+    "game:log-placed-aged-ud",
+    "game:hub-light4way-iron",
+    "game:fat-rendered",
+    "game:resin",
+    "game:stick",
+    "game:plank-aged",
+    "game:hammer-iron",
+    "game:chisel-iron",
+    "game:saw-iron",
+    "game:leather-normal-plain",
+    "game:claybricks-good-fire",
+    "game:refractorybricks-good-tier1",
+    "game:sand-granite",
+    "game:clay-blue",
+    "game:workitem-iron",
+    "game:wrench-iron"
+  ],
+  "steps": [
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 42
+        },
+        "seconds": 84.5
+      },
+      "gives": {
+        "iiex:bolt": 42
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:legvice"
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-pipe-riveted",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-molten-canal",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-furnace-blast",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-furnace-blast",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-furnace-twintubblower",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-ore-beddingfloor",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-molten-sandbed",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          6,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:rivet"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:pullhook"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:lever"
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pipe-riveted-straight-ns",
+        "at": {
+          "of": "bench"
+        },
+        "times": 10
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pipe-riveted-bend-nw",
+        "at": {
+          "of": "bench"
+        },
+        "times": 3
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pipe-riveted-tjunction-uns",
+        "at": {
+          "of": "bench"
+        },
+        "times": 1
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:furnace-coldblasthearth-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:furnace-coldblasttop-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:furnace-twintubblower-n",
+        "at": {
+          "of": "bench"
+        },
+        "times": 1
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-start-fire-s",
+        "at": {
+          "of": "bench"
+        },
+        "times": 2
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-straight-fire-ns",
+        "at": {
+          "of": "bench"
+        },
+        "times": 5
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:molten-canal-bend-fire-nw",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:ore-beddingfloor-red-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "times": 5,
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "game:woodenaxle-ud",
+        "times": 5,
+        "with": {
+          "S": "game:log-placed-aged-ud"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "game:waterwheel-3m-north"
+      }
+    },
+    {
+      "craft": {
+        "output": "game:angledgears-s",
+        "times": 2,
+        "with": {
+          "S": "game:log-placed-aged-ud"
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          31,
+          0,
+          34
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          0,
+          35
+        ],
+        "to": [
+          15,
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          1,
+          36
+        ],
+        "to": [
+          7,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          35
+        ],
+        "to": [
+          14,
+          1,
+          35
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          37
+        ],
+        "to": [
+          14,
+          1,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          1,
+          36
+        ],
+        "to": [
+          15,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          36
+        ],
+        "to": [
+          8,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          3,
+          35
+        ],
+        "to": [
+          8,
+          3,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          4,
+          36
+        ],
+        "to": [
+          5,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          4,
+          35
+        ],
+        "to": [
+          9,
+          4,
+          35
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          4,
+          37
+        ],
+        "to": [
+          9,
+          4,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          2,
+          35
+        ],
+        "to": [
+          9,
+          3,
+          35
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          2,
+          37
+        ],
+        "to": [
+          9,
+          3,
+          37
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          10,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      },
+      "draws": {
+        "game:supportbeam-oak": 32,
+        "game:plank-aged": 96,
+        "game:resin": 12,
+        "game:metalnailsandstrips-iron": 8
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          6,
+          4,
+          36
+        ],
+        "to": [
+          6,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          7,
+          4,
+          36
+        ],
+        "to": [
+          7,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          8,
+          4,
+          36
+        ],
+        "to": [
+          8,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          9,
+          4,
+          36
+        ],
+        "to": [
+          9,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          3,
+          36
+        ],
+        "to": [
+          9,
+          3,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          2,
+          36
+        ],
+        "to": [
+          9,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          1,
+          36
+        ],
+        "to": [
+          9,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          10,
+          1,
+          36
+        ],
+        "to": [
+          10,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          11,
+          1,
+          36
+        ],
+        "to": [
+          11,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          12,
+          1,
+          36
+        ],
+        "to": [
+          12,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          13,
+          1,
+          36
+        ],
+        "to": [
+          13,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          14,
+          1,
+          36
+        ],
+        "to": [
+          14,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "BEBehaviorMPWaterWheel.suitablePowerSourceBlockCount",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "BEBehaviorMPWaterWheel.flowRate",
+        "min": 14
+      }
+    },
+    {
+      "place": {
+        "id": "axle-1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          2,
+          35
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          2,
+          34
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "turn",
+        "code": "game:angledgears-su",
+        "at": [
+          10,
+          2,
+          33
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "rise",
+        "code": "game:woodenaxle-ud",
+        "at": [
+          10,
+          3,
+          33
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "rise-turn",
+        "code": "game:angledgears-nd",
+        "at": [
+          10,
+          4,
+          33
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-4",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          4,
+          32
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blower-a",
+        "code": "iiex:furnace-twintubblower-w",
+        "at": [
+          10,
+          3,
+          30
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower-a"
+      }
+    },
+    {
+      "place": {
+        "id": "blast-7-3-30",
+        "code": "iiex:pipe-riveted-bend-un",
+        "arms": "nu",
+        "at": [
+          7,
+          3,
+          30
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blast-7-4-30",
+        "code": "iiex:pipe-riveted-bend-de",
+        "arms": "ed",
+        "at": [
+          7,
+          4,
+          30
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blast-7-3-24",
+        "code": "iiex:pipe-riveted-bend-se",
+        "arms": "es",
+        "at": [
+          7,
+          3,
+          24
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blast-15-3-24",
+        "code": "iiex:pipe-riveted-tjunction-wne",
+        "arms": "new",
+        "at": [
+          15,
+          3,
+          24
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blast-20-3-24",
+        "code": "iiex:pipe-riveted-bend-nw",
+        "arms": "nw",
+        "at": [
+          20,
+          3,
+          24
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "blast",
+        "code": "iiex:pipe-riveted-straight-ns",
+        "from": [
+          7,
+          3,
+          29
+        ],
+        "to": [
+          7,
+          3,
+          25
+        ],
+        "family": [
+          "iiex:pipe-riveted-straight-*",
+          "iiex:pipe-riveted-bend-*",
+          "iiex:pipe-riveted-tjunction-*"
+        ],
+        "open": [
+          {
+            "at": [
+              7,
+              3,
+              25
+            ],
+            "face": "n"
+          },
+          {
+            "at": [
+              7,
+              3,
+              29
+            ],
+            "face": "s"
+          }
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "blast-2",
+        "code": "iiex:pipe-riveted-straight-we",
+        "from": [
+          8,
+          3,
+          24
+        ],
+        "to": [
+          14,
+          3,
+          24
+        ],
+        "family": [
+          "iiex:pipe-riveted-straight-*",
+          "iiex:pipe-riveted-bend-*",
+          "iiex:pipe-riveted-tjunction-*"
+        ],
+        "open": [
+          {
+            "at": [
+              8,
+              3,
+              24
+            ],
+            "face": "w"
+          },
+          {
+            "at": [
+              14,
+              3,
+              24
+            ],
+            "face": "e"
+          }
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "blast-3",
+        "code": "iiex:pipe-riveted-straight-we",
+        "from": [
+          16,
+          3,
+          24
+        ],
+        "to": [
+          19,
+          3,
+          24
+        ],
+        "family": [
+          "iiex:pipe-riveted-straight-*",
+          "iiex:pipe-riveted-bend-*",
+          "iiex:pipe-riveted-tjunction-*"
+        ],
+        "open": [
+          {
+            "at": [
+              16,
+              3,
+              24
+            ],
+            "face": "w"
+          },
+          {
+            "at": [
+              19,
+              3,
+              24
+            ],
+            "face": "e"
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blast-loop-15-3-15",
+        "code": "iiex:pipe-riveted-bend-se",
+        "arms": "es",
+        "at": [
+          15,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blast-loop-20-3-15",
+        "code": "iiex:pipe-riveted-bend-ws",
+        "arms": "sw",
+        "at": [
+          20,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "blast-loop",
+        "code": "iiex:pipe-riveted-straight-ns",
+        "from": [
+          15,
+          3,
+          23
+        ],
+        "to": [
+          15,
+          3,
+          16
+        ],
+        "family": [
+          "iiex:pipe-riveted-straight-*",
+          "iiex:pipe-riveted-bend-*",
+          "iiex:pipe-riveted-tjunction-*"
+        ],
+        "open": [
+          {
+            "at": [
+              15,
+              3,
+              16
+            ],
+            "face": "n"
+          },
+          {
+            "at": [
+              15,
+              3,
+              23
+            ],
+            "face": "s"
+          }
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "blast-loop-1",
+        "code": "iiex:pipe-riveted-straight-we",
+        "from": [
+          16,
+          3,
+          15
+        ],
+        "to": [
+          19,
+          3,
+          15
+        ],
+        "family": [
+          "iiex:pipe-riveted-straight-*",
+          "iiex:pipe-riveted-bend-*",
+          "iiex:pipe-riveted-tjunction-*"
+        ],
+        "open": [
+          {
+            "at": [
+              16,
+              3,
+              15
+            ],
+            "face": "w"
+          },
+          {
+            "at": [
+              19,
+              3,
+              15
+            ],
+            "face": "e"
+          }
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "blast-loop-2",
+        "code": "iiex:pipe-riveted-straight-ns",
+        "from": [
+          20,
+          3,
+          16
+        ],
+        "to": [
+          20,
+          3,
+          16
+        ],
+        "family": [
+          "iiex:pipe-riveted-straight-*",
+          "iiex:pipe-riveted-bend-*",
+          "iiex:pipe-riveted-tjunction-*"
+        ],
+        "open": [
+          {
+            "at": [
+              20,
+              3,
+              16
+            ],
+            "face": "n"
+          },
+          {
+            "at": [
+              20,
+              3,
+              16
+            ],
+            "face": "s"
+          }
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-pipe-fittings",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:pipe-riveted-passthrough-fire-ns",
+        "at": {
+          "of": "bench"
+        },
+        "times": 2,
+        "with": {
+          "B": "game:burnedbrick-fire"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "furnace",
+        "code": "iiex:furnace-coldblasthearth-n",
+        "at": [
+          20,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "pass-n",
+        "code": "iiex:pipe-riveted-passthrough-fire-ns",
+        "at": [
+          20,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "pass-s",
+        "code": "iiex:pipe-riveted-passthrough-fire-ns",
+        "at": [
+          20,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "door",
+        "code": "iiex:furnace-coldblasttop-n",
+        "at": [
+          19,
+          11,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-4-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-4-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          4,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-4-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          4,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-4-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          4,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-1-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-1-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-1-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-1-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-1-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-1-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-1-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-1-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-1-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-1-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-1-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-1-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-1-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-1-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-2-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-2-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-2-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-2-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-2-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-2-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-2-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-2-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-2-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-2-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-2-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-2-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-2-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-2-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-3-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-3-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-3-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-3-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-3-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-3-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-3-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-3-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-3-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-3-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-3-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-3-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-4-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-4-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-4-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-4-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-4-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-4-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-4-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          4,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-4-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          4,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-4-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          4,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-4-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          4,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-4-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          4,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-4-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          4,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-4-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          4,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-4-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          4,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-4-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          4,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-4-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          4,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-4-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          4,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-4-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          4,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-4-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          4,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-4-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          4,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-4-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          4,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-4-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          4,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-4-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          4,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-4-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-4-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-4-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-4-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-4-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-4-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-4-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-4-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          4,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-4-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          4,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-4-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          4,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-4-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          4,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-4-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          4,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-4-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          4,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-5-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-5-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-5-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-5-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-5-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-5-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-5-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          5,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-5-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          5,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-5-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          5,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-5-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          5,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-5-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          5,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-5-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          5,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-5-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          5,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-5-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          5,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-5-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          5,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-5-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          5,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-5-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          5,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-5-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          5,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-5-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          5,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-5-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          5,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-5-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          5,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-5-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          5,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-5-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          5,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-5-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          5,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-5-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          5,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-5-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          5,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-5-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          5,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-5-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          5,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-5-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          5,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-5-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          5,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-5-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          5,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-5-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          5,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-5-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          5,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-5-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          5,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-5-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          5,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-5-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          5,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-5-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          5,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-5-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          5,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-5-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          5,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-5-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          5,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-6-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          6,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-6-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          6,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-6-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          6,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-6-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          6,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-6-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          6,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-6-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          6,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-6-17",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          6,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-6-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-6-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-6-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-6-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-6-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-6-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-6-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-6-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          6,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-6-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          6,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-6-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          6,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-6-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          6,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-6-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-6-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-6-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-6-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-6-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          6,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-6-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          6,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-6-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          6,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-6-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          6,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-6-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          6,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-6-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          6,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-6-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          6,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-6-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          6,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-6-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          6,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-6-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          6,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-6-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          6,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-17-6-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          17,
+          6,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-6-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          6,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-6-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          6,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-6-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          6,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-6-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          6,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-6-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          6,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-23-6-23",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          23,
+          6,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-7-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          7,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-7-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          7,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-7-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          7,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-7-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          7,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-7-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          7,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-7-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          7,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-7-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          7,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-7-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          7,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-7-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          7,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-7-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          7,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-7-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          7,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-7-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          7,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-7-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          7,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-7-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          7,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-7-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          7,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-7-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          7,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-7-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          7,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-7-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          7,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-7-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          7,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-7-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          7,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-8-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-8-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-8-18",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-8-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-8-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          8,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-8-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          8,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-8-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          8,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-8-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          8,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-8-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          8,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-8-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          18,
+          8,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-8-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          22,
+          8,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-8-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          8,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-8-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          8,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-8-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          8,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-8-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          8,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-8-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          8,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-8-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          8,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-8-22",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          8,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-8-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          8,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-8-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          8,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-9-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          9,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-9-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          9,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-9-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          9,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-9-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          9,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-9-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          9,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-9-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          9,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-9-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          9,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-9-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          9,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-9-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          9,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-9-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          9,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-9-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          9,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-9-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          9,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-9-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          9,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-9-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          9,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-9-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          9,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-9-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          9,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-9-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          9,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-9-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          9,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-9-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          9,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-9-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          9,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-9-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          9,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-9-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          9,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-9-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          9,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-9-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          9,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-10-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          10,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-10-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          10,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-10-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          10,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-10-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          10,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-10-18",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          10,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-10-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          10,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-10-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          10,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-10-19",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          10,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-10-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          10,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-10-19",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          10,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-10-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-10-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          19,
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-10-20",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          21,
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-10-20",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-10-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          10,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-10-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          10,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-10-21",
+        "code": "game:refractorybricks-good-tier1",
+        "at": [
+          20,
+          10,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-10-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          10,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-10-21",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          10,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-18-10-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          18,
+          10,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-19-10-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          19,
+          10,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-20-10-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          20,
+          10,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-21-10-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          21,
+          10,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "brick-22-10-22",
+        "code": "game:claybricks-good-fire",
+        "at": [
+          22,
+          10,
+          22
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          17,
+          1,
+          17
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          17,
+          2,
+          17
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          17,
+          3,
+          17
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          21,
+          3,
+          17
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          17,
+          4,
+          17
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          17,
+          5,
+          17
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          17,
+          6,
+          17
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          7,
+          18
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          8,
+          18
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          9,
+          18
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          18,
+          10,
+          18
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          17,
+          1,
+          17
+        ],
+        "block": "iiex:bandedbrick-corner-fire-w"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          7,
+          18
+        ],
+        "block": "iiex:bandedbrick-face-tier1-n"
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:burnedbrick-cream",
+          "count": 44
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 24
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 9
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:burnedbrick-cream",
+          "count": 45
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 23
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 9
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:cast-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:cast-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "complete": {
+        "of": "furnace"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": true
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          25,
+          1,
+          11
+        ],
+        "to": [
+          30,
+          1,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          25,
+          1,
+          12
+        ],
+        "to": [
+          25,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          30,
+          1,
+          12
+        ],
+        "to": [
+          30,
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          27,
+          1,
+          18
+        ],
+        "to": [
+          29,
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          12,
+          1,
+          11
+        ],
+        "to": [
+          17,
+          1,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          12,
+          1,
+          12
+        ],
+        "to": [
+          12,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          17,
+          1,
+          12
+        ],
+        "to": [
+          17,
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          1,
+          18
+        ],
+        "to": [
+          16,
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "iron-start",
+        "code": "iiex:molten-canal-start-fire-e",
+        "at": [
+          23,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "iron-end",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "at": [
+          26,
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          26,
+          1,
+          22
+        ]
+      }
+    },
+    {
+      "use": {
+        "id": "iron-bed",
+        "at": [
+          26,
+          0,
+          17
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-sandbed"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 24
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "place": {
+        "id": "iron-run-26-1-20",
+        "code": "iiex:molten-canal-bend-fire-nw",
+        "at": [
+          26,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "iron-run",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "from": [
+          24,
+          1,
+          20
+        ],
+        "to": [
+          25,
+          1,
+          20
+        ],
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "open": [
+          {
+            "at": [
+              24,
+              1,
+              20
+            ],
+            "face": "w"
+          },
+          {
+            "at": [
+              25,
+              1,
+              20
+            ],
+            "face": "e"
+          }
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "iron-run-1",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "from": [
+          26,
+          1,
+          19
+        ],
+        "to": [
+          26,
+          1,
+          19
+        ],
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "open": [
+          {
+            "at": [
+              26,
+              1,
+              19
+            ],
+            "face": "n"
+          },
+          {
+            "at": [
+              26,
+              1,
+              19
+            ],
+            "face": "s"
+          }
+        ]
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          17,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "slag-start",
+        "code": "iiex:molten-canal-start-fire-w",
+        "at": [
+          17,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          13,
+          1,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "slag-end",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "at": [
+          13,
+          1,
+          18
+        ]
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          13,
+          1,
+          22
+        ]
+      }
+    },
+    {
+      "use": {
+        "id": "slag-bed",
+        "at": [
+          13,
+          0,
+          17
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-sandbed"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 24
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "place": {
+        "id": "slag-run-13-1-20",
+        "code": "iiex:molten-canal-bend-fire-en",
+        "at": [
+          13,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "slag-run",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "from": [
+          16,
+          1,
+          20
+        ],
+        "to": [
+          14,
+          1,
+          20
+        ],
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "open": [
+          {
+            "at": [
+              14,
+              1,
+              20
+            ],
+            "face": "w"
+          },
+          {
+            "at": [
+              16,
+              1,
+              20
+            ],
+            "face": "e"
+          }
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "slag-run-1",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "from": [
+          13,
+          1,
+          19
+        ],
+        "to": [
+          13,
+          1,
+          19
+        ],
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "open": [
+          {
+            "at": [
+              13,
+              1,
+              19
+            ],
+            "face": "n"
+          },
+          {
+            "at": [
+              13,
+              1,
+              19
+            ],
+            "face": "s"
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          26,
+          1,
+          17
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          17
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          16
+        ],
+        "control": "row2",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          13,
+          1,
+          17
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          15,
+          1,
+          17
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          15,
+          1,
+          16
+        ],
+        "control": "row2",
+        "returns": true
+      }
+    },
+    {
+      "place": {
+        "id": "floor",
+        "code": "iiex:ore-beddingfloor-red-n",
+        "at": [
+          8,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "floor"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "floor"
+              },
+              "control": "bed",
+              "with": {
+                "stack": "game:crushed-iron",
+                "count": 1003
+              },
+              "keys": [
+                "ctrl",
+                "sneak"
+              ],
+              "returns": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "floor"
+              },
+              "control": "bed",
+              "with": {
+                "stack": "iiex:crushed-limestone",
+                "count": 53
+              },
+              "keys": [
+                "ctrl",
+                "sneak"
+              ],
+              "returns": true
+            }
+          },
+          {
+            "expect": {
+              "at": {
+                "of": "floor"
+              },
+              "member": "DigGradeKey",
+              "equals": "iiex:burden-profile-standard"
+            }
+          },
+          {
+            "repeat": {
+              "times": 11,
+              "steps": [
+                {
+                  "call": {
+                    "at": {
+                      "of": "floor"
+                    },
+                    "method": "TryDig",
+                    "args": [
+                      {
+                        "X": 8.5,
+                        "Y": 2.0,
+                        "Z": 3.5
+                      }
+                    ],
+                    "returns": true
+                  },
+                  "gives": {
+                    "iiex:burden": 16
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        }
+      }
+    },
+    {
+      "use": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "with": {
+          "stack": "game:torch-basic-lit-up"
+        },
+        "seconds": 4.2,
+        "keys": [
+          "sneak"
+        ],
+        "face": "e",
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "refusal": {
+          "lang": "game:ingameerror-iiex-tapnoblast"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "furnace"
+        },
+        "member": "BlownIn",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "furnace"
+        },
+        "info": "(ingameerror-iiex-tapnoblast|start the blower first)$"
+      }
+    },
+    {
+      "expect": {
+        "code": "game:torch-basic-lit-up"
+      }
+    },
+    {
+      "place": {
+        "id": "axle-3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          4,
+          31
+        ]
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "BlastPassing",
+          "equals": true
+        },
+        "max": 60
+      }
+    },
+    {
+      "use": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "seconds": 4.2,
+        "keys": [
+          "sneak"
+        ],
+        "face": "e"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "furnace"
+        },
+        "member": "BlownIn",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                13,
+                0,
+                22
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                13,
+                0,
+                22
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                13,
+                0,
+                22
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                13,
+                0,
+                22
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                13,
+                0,
+                22
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "wait": {
+        "seconds": 90
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "use": {
+        "at": [
+          13,
+          0,
+          22
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 1200
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": false
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "furnace"
+        },
+        "method": "PoolIntoHearth",
+        "args": [
+          12800,
+          7200
+        ]
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 600,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              22,
+              2,
+              20
+            ],
+            "returns": true,
+            "with": {
+              "stack": "game:clay-fire",
+              "count": 4
+            }
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              18,
+              2,
+              20
+            ],
+            "returns": true,
+            "with": {
+              "stack": "game:clay-fire",
+              "count": 4
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "furnace"
+            },
+            "member": "IronHole.IsPlugged",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "furnace"
+            },
+            "member": "SlagHole.IsPlugged",
+            "equals": true
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": [
+                28,
+                1,
+                17
+              ],
+              "member": "BEBehaviorMoltenCell.CellTemperature",
+              "max": 100
+            },
+            "max": 40,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": [
+                28,
+                1,
+                16
+              ],
+              "member": "BEBehaviorMoltenCell.CellTemperature",
+              "max": 100
+            },
+            "max": 40,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": [
+                15,
+                1,
+                17
+              ],
+              "member": "BEBehaviorMoltenCell.CellTemperature",
+              "max": 100
+            },
+            "max": 40,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": [
+                15,
+                1,
+                16
+              ],
+              "member": "BEBehaviorMoltenCell.CellTemperature",
+              "max": 100
+            },
+            "max": 40,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              28,
+              1,
+              17
+            ],
+            "control": "row1",
+            "keep": true,
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              28,
+              1,
+              16
+            ],
+            "control": "row2",
+            "keep": true,
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              15,
+              1,
+              17
+            ],
+            "control": "row1",
+            "keep": true,
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              15,
+              1,
+              16
+            ],
+            "control": "row2",
+            "keep": true,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:pig",
+            "count": 36
+          },
+          "gives": {
+            "iiex:pig": 36
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:slagbrick"
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "a",
+      "says": "the blower turns on the vanilla wheel's own speed",
+      "window": "all",
+      "always": {
+        "series": "blower-a.state",
+        "equals": "turning"
+      }
+    },
+    {
+      "id": "b",
+      "says": "the blower's air flows through the main while the furnace melts: over 10 L/s",
+      "window": "all",
+      "never": {
+        "all": [
+          {
+            "series": "furnace.state",
+            "equals": "melting"
+          },
+          {
+            "series": "blast.flow",
+            "max": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "says": "the furnace melts its charge through the steady window",
+      "window": "steady",
+      "always": {
+        "series": "furnace.state",
+        "equals": "melting"
+      },
+      "orders": "drawn"
+    },
+    {
+      "id": "f",
+      "says": "the furnace stays lit through the steady window: never choked, never unlit",
+      "window": "steady",
+      "never": {
+        "any": [
+          {
+            "series": "furnace.state",
+            "equals": "choked"
+          },
+          {
+            "series": "furnace.state",
+            "equals": "unlit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "says": "the iron tap runs pig iron down its canal: over 1000 u lies in each of the two carved sows of the iron bed by the window",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "iron-bed.row1",
+            "min": 1000
+          },
+          {
+            "series": "iron-bed.row2",
+            "min": 1000
+          }
+        ]
+      }
+    },
+    {
+      "id": "e",
+      "says": "the slag tap runs slag down its own canal: over 1000 u lies in the slag bed's row2 sow by the window (the slag over the notch is about 2300 u, which fills the main channel and part of row2 and leaves row1 empty)",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "slag-bed.row2",
+            "min": 1000
+          }
+        ]
+      }
+    }
+  ],
+  "steady": [
+    500,
+    590
+  ],
+  "variants": {
+    "blower-axle-breaks": {
+      "during": [
+        {
+          "at": 10,
+          "steps": [
+            {
+              "break": {
+                "at": {
+                  "of": "axle-3"
+                },
+                "by": "world"
+              }
+            }
+          ]
+        }
+      ],
+      "seconds": 120,
+      "steady": [
+        100,
+        119
+      ],
+      "fails": "a"
+    }
+  },
+  "seconds": 610,
+  "record": {
+    "runs": {
+      "blast": {},
+      "iron-run": {
+        "entered": {
+          "at": {
+            "of": "iron-start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "slag-run": {
+        "entered": {
+          "at": {
+            "of": "slag-start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "wheel": {
+        "series": {
+          "state": {
+            "words": [
+              "x"
+            ]
+          },
+          "flow": {
+            "member": "BEBehaviorMPWaterWheel.flowRate",
+            "unit": "u"
+          }
+        }
+      },
+      "iron-start": {
+        "series": {
+          "tally": {
+            "member": "_pourTally",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              "x"
+            ]
+          }
+        }
+      },
+      "slag-start": {
+        "series": {
+          "tally": {
+            "member": "_pourTally",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              "x"
+            ]
+          }
+        }
+      },
+      "iron-bed": {
+        "code": "iiex:casting-sandbed-n",
+        "series": {
+          "state": {
+            "words": [
+              "x"
+            ]
+          },
+          "basin": {
+            "at": [
+              26,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              26,
+              1,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              28,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row2": {
+            "at": [
+              28,
+              1,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          }
+        }
+      },
+      "slag-bed": {
+        "code": "iiex:casting-sandbed-n",
+        "series": {
+          "state": {
+            "words": [
+              "x"
+            ]
+          },
+          "basin": {
+            "at": [
+              13,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              13,
+              1,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              15,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row2": {
+            "at": [
+              15,
+              1,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          }
+        }
+      },
+      "blower-a": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "PortSpeed()",
+                  "min": 0.01
+                },
+                "word": "turning"
+              },
+              "still"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "Port().Resistance",
+            "unit": "u"
+          }
+        }
+      },
+      "furnace": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsChoked",
+                  "equals": true
+                },
+                "word": "choked"
+              },
+              {
+                "when": {
+                  "member": "BlownIn",
+                  "equals": false
+                },
+                "word": "unlit"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Melting"
+                },
+                "word": "melting"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Firing"
+                },
+                "word": "firing"
+              },
+              "idle"
+            ]
+          },
+          "charge": {
+            "member": "ShaftChargeUnits",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "InternalTemperature",
+            "unit": "C"
+          },
+          "iron-tap-plugged": {
+            "when": {
+              "member": "IronHole.IsPlugged",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "iron-tap-sink": {
+            "when": {
+              "member": "IronHole.HasSinkBelow()",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "iron-tap-pouring": {
+            "when": {
+              "member": "IronHole.IsPouring",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "slag-tap-plugged": {
+            "when": {
+              "member": "SlagHole.IsPlugged",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "slag-tap-pouring": {
+            "when": {
+              "member": "SlagHole.IsPouring",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      }
+    }
+  },
+  "figure": {
+    "caption": "Blast half of the casting plant",
+    "pace": {
+      "l/s": 0.3,
+      "u/s": 0.25,
+      "rad/s": 20
+    },
+    "frame": 60,
+    "scale": 20,
+    "cells": [
+      {
+        "id": "wheel",
+        "at": [
+          6,
+          40
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Waterwheel",
+        "line": []
+      },
+      {
+        "id": "blower-a",
+        "at": [
+          6,
+          33
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Blower A",
+        "line": [
+          "state",
+          "speed"
+        ]
+      },
+      {
+        "id": "furnace",
+        "at": [
+          16,
+          8
+        ],
+        "size": [
+          10,
+          16
+        ],
+        "page": "machines/coldblastfurnace",
+        "line": [
+          "state",
+          "temp"
+        ],
+        "ports": [
+          {
+            "id": "tuyere-tier1-s",
+            "at": "w12",
+            "inset": 0.252,
+            "label": "Tuyere S",
+            "run": "blast",
+            "series": "pressure"
+          },
+          {
+            "id": "tuyere-tier1-n",
+            "at": "e12",
+            "label": "Tuyere N, far side",
+            "run": "blast",
+            "series": "pressure"
+          },
+          {
+            "id": "slag-tap",
+            "at": "w13",
+            "under": true,
+            "label": "Slag tap, far side",
+            "machine": "furnace",
+            "line": [
+              "state"
+            ],
+            "run": "slag-run"
+          },
+          {
+            "id": "iron-tap",
+            "at": "e13",
+            "inset": 0.255,
+            "under": true,
+            "label": "Iron tap",
+            "machine": "furnace",
+            "line": [
+              "state"
+            ],
+            "run": "iron-run"
+          }
+        ]
+      },
+      {
+        "id": "iron-bed",
+        "at": [
+          30,
+          0
+        ],
+        "size": [
+          8,
+          4
+        ],
+        "label": "Iron bed",
+        "line": [
+          "row1"
+        ]
+      },
+      {
+        "id": "slag-bed",
+        "at": [
+          4,
+          0
+        ],
+        "size": [
+          8,
+          4
+        ],
+        "label": "Slag bed",
+        "line": [
+          "row1"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "run": "blast",
+        "medium": "air",
+        "routes": [
+          {
+            "from": "blower-a.w",
+            "to": "furnace.tuyere-tier1-s",
+            "via": [
+              [
+                2,
+                25
+              ],
+              [
+                10,
+                25
+              ],
+              [
+                10,
+                20
+              ]
+            ]
+          },
+          {
+            "from": [
+              10,
+              25
+            ],
+            "to": "furnace.tuyere-tier1-n",
+            "via": [
+              [
+                31,
+                25
+              ],
+              [
+                31,
+                20
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "run": "iron-run",
+        "medium": "molten-pigiron",
+        "routes": [
+          {
+            "from": "furnace.iron-tap",
+            "to": "iron-bed.s",
+            "via": [
+              [
+                34,
+                21
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "run": "slag-run",
+        "medium": "molten-slag",
+        "routes": [
+          {
+            "from": "furnace.slag-tap",
+            "to": "slag-bed.s",
+            "via": [
+              [
+                8,
+                21
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "machine": "blower-a",
+        "series": "speed",
+        "medium": "mechanical",
+        "routes": [
+          {
+            "from": "wheel.n",
+            "to": "blower-a.s"
+          }
+        ]
+      }
+    ]
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-stations": 1
+    },
+    "gathered": {
+      "game:coke": 280,
+      "game:burnedbrick-*": 320,
+      "game:claybricks-good-fire": 260,
+      "game:refractorybricks-good-tier1": 96,
+      "game:refractorybrick-fired-*": 175,
+      "game:metalplate-iron": 84,
+      "game:metalnailsandstrips-iron": 39,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:saw-iron": 1,
+      "game:charcoal": 8,
+      "game:paper-parchment": 8,
+      "game:rod-iron": 80,
+      "game:clay-fire": 120,
+      "game:mortar": 80,
+      "game:plank-*": 200,
+      "game:candle": 3,
+      "game:stick": 120,
+      "game:resin": 40,
+      "game:fat-rendered": 20,
+      "game:log-placed-aged-ud": 12,
+      "game:supportbeam-*": 32,
+      "game:hub-light4way-iron": 2,
+      "game:crushed-iron": 4012,
+      "iiex:crushed-limestone": 212,
+      "game:torch-basic-lit-up": 1,
+      "game:leather-normal-plain": 8,
+      "game:sand-granite": 88,
+      "game:clay-blue": 5,
+      "game:ingot-brass": 1,
+      "game:stone-*": 2,
+      "game:anvil-iron": 1,
+      "game:ingot-iron": 15,
+      "game:wrench-iron": 1,
+      "game:burnedbrick-fire": 94
+    },
+    "grants": [
+      {
+        "code": "iiex:band",
+        "count": 14,
+        "until": "BANDHORN"
+      },
+      {
+        "code": "iiex:boltblank",
+        "count": 42,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 80,
+        "until": "CC4b"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:viceleg-fixed",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:viceleg-hinged",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicejaw",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicescrew",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:vicespring",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:chain-iron",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 2,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:chargingbox",
+        "count": 1,
+        "until": "CBR"
+      },
+      {
+        "code": "iiex:tool-rabble",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:cast-tuyere",
+        "count": 2,
+        "until": "CL3"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "iiex:pig": 36
+      },
+      "standing": [
+        "game:waterwheel-3m-south",
+        "game:woodenaxle-ns",
+        "game:woodenaxle-ns",
+        "game:woodenaxle-ns",
+        "game:woodenaxle-ns",
+        "game:angledgears-su",
+        "game:woodenaxle-ud",
+        "game:angledgears-nd",
+        "iiex:furnace-twintubblower-w",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-ns",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "iiex:pipe-riveted-straight-we",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:claybricks-good-fire",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "game:refractorybricks-good-tier1",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-e",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-n",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-s",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-corner-fire-w",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-e",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-n",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-s",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-fire-w",
+        "iiex:bandedbrick-face-tier1-e",
+        "iiex:bandedbrick-face-tier1-e",
+        "iiex:bandedbrick-face-tier1-n",
+        "iiex:bandedbrick-face-tier1-n",
+        "iiex:bandedbrick-face-tier1-s",
+        "iiex:bandedbrick-face-tier1-s",
+        "iiex:bandedbrick-face-tier1-w",
+        "iiex:bandedbrick-face-tier1-w",
+        "iiex:pipe-riveted-bend-un",
+        "iiex:pipe-riveted-bend-de",
+        "iiex:pipe-riveted-bend-nw",
+        "iiex:pipe-riveted-bend-se",
+        "iiex:pipe-riveted-bend-se",
+        "iiex:pipe-riveted-bend-ws",
+        "iiex:pipe-riveted-tjunction-wne",
+        "iiex:furnace-coldblasthearth-n",
+        "iiex:furnace-coldblasttop-n"
+      ]
+    }
+  }
+}

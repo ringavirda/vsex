@@ -1,0 +1,2591 @@
+{
+  "setup": "shaper-drill-build",
+  "description": "The shaper and the drilling machine built from their castings. Two long flasks each take a canal run at their south face, the first pressed with the shaper ram's pattern and the second with the drill column's, a dried core seated in each before its cope is shut, rammed and wedged; iron is poured at each canal start until the flask holds its units, and the two castings are shaken out. They are dressed on the workbench with the other parts, the two frames are laid from their diagrams, and each machine is paid stage by stage by hand. Each is then put on a shaft line: the shaper's cutter is fitted and planes a cast shaft, and the drilling machine's bit is fitted and drills that shaft into a main shaft under the held lever; the lever raises the bit and the main shaft is taken, which the file hands on. Stand-ins: a harness source turns each line; the cupola's iron is poured at the canal start by the start's own receive call, drawn from the metal the cupola setup ends on; the patterns, core boxes, every other casting, the cast shaft, the cutter, the bit and the fittings no casting makes are granted.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:knife-generic-iron",
+    "game:hammer-iron",
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "ground": 1,
+  "layout": {
+    "origin": [
+      0,
+      -1
+    ],
+    "legend": {
+      "S": {
+        "id": "ramstart",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "E": {
+        "id": "ramend",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "=": {
+        "run": "ramfeed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "T": {
+        "id": "colstart",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "F": {
+        "id": "colend",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "+": {
+        "run": "colfeed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "0": [
+        "gggggggggg",
+        "g..ggg..gg",
+        "g..ggg..gg",
+        "g..ggg..gg",
+        "g..ggg..gg",
+        "g..ggg..gg",
+        "gEggggFggg",
+        "g=gggg+ggg",
+        "g=gggg+ggg",
+        "gSggggTggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          12,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          15,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:legvice"
+        },
+        "returns": true
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-molten-smallflask",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-shaper",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-drillingpress",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "use": {
+        "id": "ramflask",
+        "at": [
+          1,
+          -1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-smallflask"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 1
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "complete": {
+        "of": "ramflask"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "use": {
+        "id": "colflask",
+        "at": [
+          6,
+          -1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:diagram-molten-smallflask"
+        },
+        "offHand": {
+          "stack": "game:sand-granite",
+          "count": 1
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "complete": {
+        "of": "colflask"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castshaperram"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensandcore-castdrillpresscolumn"
+      }
+    },
+    {
+      "advance": {
+        "hours": 25
+      },
+      "draws": {
+        "iiex:greensandcore-castshaperram": 1,
+        "iiex:greensandcore-castdrillpresscolumn": 1
+      },
+      "gives": {
+        "iiex:drysandcore-castshaperram": 1,
+        "iiex:drysandcore-castdrillpresscolumn": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "control": "sand",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:pattern-castshaperram"
+        },
+        "control": "sand",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "Pressed",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "Cores",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:drysandcore-castshaperram"
+        },
+        "control": "sand",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "Cores",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            -2,
+            1,
+            3
+          ]
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "CopeOpen",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            -1,
+            2
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "CopeSand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            0,
+            3
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            0,
+            0
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp2",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "Wedged",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "control": "sand",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:pattern-castdrillpresscolumn"
+        },
+        "control": "sand",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "Pressed",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "Cores",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:drysandcore-castdrillpresscolumn"
+        },
+        "control": "sand",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "Cores",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            -2,
+            1,
+            3
+          ]
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "CopeOpen",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            -1,
+            2
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "CopeSand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            0,
+            3
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            0,
+            0
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp2",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "Wedged",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "ramflask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 1515
+        },
+        "max": 25,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "ramstart"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            },
+            "draws": {
+              "metal:castiron": 100
+            }
+          },
+          {
+            "wait": {
+              "seconds": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "colflask"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "equals": 2283
+        },
+        "max": 32,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "colstart"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "iiex:ingot-castiron"
+                },
+                100,
+                1585
+              ]
+            },
+            "draws": {
+              "metal:castiron": 100
+            }
+          },
+          {
+            "wait": {
+              "seconds": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "ramflask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 40,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            0,
+            3
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            0,
+            0
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp2",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "Wedged",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            -1,
+            2
+          ]
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "CopeOpen",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ramflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "control": "sand",
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:cast-shaper-ram": 1
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:cast-shaper-ram",
+        "count": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ramflask"
+        },
+        "member": "BEBehaviorMoltenCell.CellAmount",
+        "equals": 0
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "colflask"
+          },
+          "member": "BEBehaviorMoltenCell.IsHardened",
+          "equals": true
+        },
+        "max": 40,
+        "steps": [
+          {
+            "advance": {
+              "hours": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            0,
+            3
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            0,
+            0
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp2",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "Wedged",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            -1,
+            2
+          ]
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "CopeOpen",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "colflask",
+          "cell": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "control": "sand",
+        "keep": true,
+        "returns": true
+      },
+      "gives": {
+        "iiex:cast-drillpress-column": 1
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:cast-drillpress-column",
+        "count": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "colflask"
+        },
+        "member": "BEBehaviorMoltenCell.CellAmount",
+        "equals": 0
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:shaper-ways",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:shaper-saddle",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:shaper-ram",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:shaper-toolhead",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-column",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-brackets",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-table",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-basecone",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-head",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-headfittings",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-headcone",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:drillpress-sleeve",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:forming-shaper-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "shaper",
+        "code": "iiex:forming-shaper-n",
+        "at": [
+          19,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaper"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:shaper-saddle",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:cast-shaper-table",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:feedscrew",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaper"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:mpenergy-shaft-main-ns",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:pinion",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:spurgear",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:assembly-shapercrank",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:cast-shaper-rocker",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:metalplate-iron",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaper"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 2
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:shaper-ram",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:shaper-toolhead",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:feedscrew",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 8
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:metalplate-iron",
+          "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaper"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaper"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:forming-drillingpress-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "drill",
+        "code": "iiex:forming-drillingpress-n",
+        "at": [
+          25,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-column",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-brackets",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 2
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-table",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:metalplate-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 3
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:bearing-plain",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:cast-drillpress-tie",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 4
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:mpenergy-shaft-main-ns",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-basecone",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 5
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-head",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-headfittings",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 2
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:turnedrod-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-headcone",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:assembly-drillspindle",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:drillpress-sleeve",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:pinion",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 8
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill"
+        },
+        "with": {
+          "stack": "iiex:belt",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 9
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "place": {
+        "id": "shaperline0",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          20,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "shaperline1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          21,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "shaperline1"
+        },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "with": {
+          "stack": "iiex:machinecutter-steel"
+        },
+        "control": "cutter",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "with": {
+          "stack": "iiex:castshaft"
+        },
+        "control": "window",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaper"
+        },
+        "member": "_piece",
+        "equals": "iiex:castshaft"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 17
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shaper"
+        },
+        "member": "_piece",
+        "equals": "iiex:castshaft-faced"
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "shaper"
+        },
+        "control": "window",
+        "returns": true
+      }
+    },
+    {
+      "place": {
+        "id": "drillline0",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          25,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drillline1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          25,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "drillline1"
+        },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill",
+          "cell": [
+            0,
+            1,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:machinedrill-steel"
+        },
+        "control": "bit",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:castshaft-faced"
+        },
+        "control": "bed",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "_piece",
+        "equals": "iiex:castshaft-faced"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill",
+          "cell": [
+            0,
+            1,
+            1
+          ]
+        },
+        "control": "hold",
+        "seconds": 3,
+        "returns": true
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drill"
+        },
+        "member": "_piece",
+        "equals": "iiex:mpenergy-shaft-main-ns"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill",
+          "cell": [
+            0,
+            1,
+            1
+          ]
+        },
+        "control": "hold",
+        "returns": true
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "drill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "control": "bed",
+        "returns": true
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {
+    "machines": {
+      "shaper": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsConstructed",
+                  "equals": true
+                },
+                "word": "built"
+              },
+              "building"
+            ]
+          },
+          "stage": {
+            "member": "ExRightClickConstructable.CurrentCompletedStage",
+            "unit": "n"
+          },
+          "progress": {
+            "member": "Progress",
+            "unit": "x"
+          }
+        }
+      },
+      "drill": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsConstructed",
+                  "equals": true
+                },
+                "word": "built"
+              },
+              "building"
+            ]
+          },
+          "stage": {
+            "member": "ExRightClickConstructable.CurrentCompletedStage",
+            "unit": "n"
+          },
+          "progress": {
+            "member": "Progress",
+            "unit": "x"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "after": {
+      "iiex/setups/cupola": 20
+    },
+    "gathered": {
+      "game:charcoal": 3,
+      "game:paper-parchment": 3,
+      "game:sand-granite": 10,
+      "game:clay-blue": 1,
+      "game:hammer-iron": 1,
+      "game:wrench-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:rod-iron": 15,
+      "game:metalplate-iron": 6
+    },
+    "ends": {
+      "stacks": {
+        "iiex:mpenergy-shaft-main-ns": 1
+      },
+      "standing": []
+    },
+    "grants": [
+      {
+        "code": "iiex:pattern-castshaperram",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:pattern-castdrillpresscolumn",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:corebox-castshaperram",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:corebox-castdrillpresscolumn",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-shaper-frame",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-shaper-standard",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-shaper-ways",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castslide",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-shaper-table",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-shaper-rocker",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-shaper-toolhead",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:castsoleplate-full",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-brackets",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-table",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-tie",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-basecone",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-head",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-headfittings",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-headcone",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:cast-drillpress-sleeve",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:scraper-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:calipers-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 9,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:feedscrew",
+        "count": 3,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:pinion",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:spurgear",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:assembly-shapercrank",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:machinecutter-steel",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:machinedrill-steel",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:castshaft",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:turnedrod-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:assembly-drillspindle",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:belt",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  },
+  "timeout": 6000
+}

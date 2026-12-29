@@ -1,0 +1,386 @@
+{
+  "sets": {
+    "*": {
+      "cells": [
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.25,
+              "z2": 1.0,
+              "stage": 2
+            },
+            {
+              "x1": 0.0625,
+              "y1": 0.25,
+              "z1": 0.0,
+              "x2": 0.9375,
+              "y2": 0.5625,
+              "z2": 0.25
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.25,
+              "z1": 0.8125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.125,
+              "y1": 0.25,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 0.5,
+              "z2": 0.8125
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0625,
+              "y1": 0.25,
+              "z1": 0.0,
+              "x2": 0.9375,
+              "y2": 0.5625,
+              "z2": 0.25
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.25,
+              "z1": 0.8125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.125,
+              "y1": 0.25,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 0.5,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 0.25,
+              "z2": 1.0,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "bed",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 1.0,
+                "y2": 0.25,
+                "z2": 1.0,
+                "stage": 2
+              }
+            },
+            {
+              "id": "bin",
+              "box": {
+                "x1": 0.0625,
+                "y1": 0.25,
+                "z1": 0.0,
+                "x2": 0.9375,
+                "y2": 0.5625,
+                "z2": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.8125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.125,
+              "y1": -0.5,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 0.875,
+              "z2": 0.75,
+              "stage": 2
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.8125,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.125,
+              "y1": -0.5,
+              "z1": 0.25,
+              "x2": 1.0,
+              "y2": 0.875,
+              "z2": 0.75,
+              "stage": 2
+            }
+          ],
+          "controls": [
+            {
+              "id": "operator",
+              "box": {
+                "x1": 0.125,
+                "y1": -0.5,
+                "z1": 0.25,
+                "x2": 1.0,
+                "y2": 0.875,
+                "z2": 0.75,
+                "stage": 2
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "behaviors": [
+            {
+              "code": "iiex.BEBehaviorBenchPort",
+              "face": "north",
+              "properties": {
+                "networkType": "mpshaft",
+                "passThrough": true
+              }
+            }
+          ],
+          "allowAttach": true,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "frame",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "frame",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ],
+          "controls": [
+            {
+              "id": "frame",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.0,
+                "z1": 0.0,
+                "x2": 1.0,
+                "y2": 1.0,
+                "z2": 1.0
+              }
+            }
+          ]
+        }
+      ],
+      "principal": {
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        "selectionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "operator",
+          "kind": "control",
+          "alsoIds": [
+            "rod",
+            "handle"
+          ],
+          "stage": 2
+        },
+        {
+          "id": "bed",
+          "kind": "control",
+          "alsoIds": [
+            "botdie",
+            "topdie"
+          ],
+          "stage": 2
+        },
+        {
+          "id": "bin",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 0
+        },
+        {
+          "id": "frame",
+          "kind": "part",
+          "alsoIds": [],
+          "stage": 0
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "adds": [
+        "Base",
+        "Tray/Back",
+        "Tray/Front",
+        "Tray/SideW",
+        "Tray/SideE",
+        "Tray/Floor"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "ShaftGroup/Shaft1/Cube32",
+        "ShaftGroup/Shaft1/Cube33",
+        "ShaftGroup/Shaft1/Cube34",
+        "ShaftGroup/Shaft1/Cube35",
+        "ShaftGroup/Shaft1/Cube36",
+        "ShaftGroup/Shaft1/PinionHub1",
+        "ShaftGroup/Shaft1/CouplingNStub/Shaft2",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer1",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer2",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer3",
+        "ShaftGroup/Shaft1/CouplingNStub/Chamfer4",
+        "ShaftGroup/Shaft1/CouplingNStub/CouplingNLipN",
+        "ShaftGroup/Shaft1/CouplingNStub/CouplingNLipS",
+        "ShaftGroup/Shaft1/CouplingNStub/CouplingNJoint",
+        "ShaftGroup/Shaft1/CouplingSStub/Shaft2",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer1",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer2",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer3",
+        "ShaftGroup/Shaft1/CouplingSStub/Chamfer4",
+        "ShaftGroup/Shaft1/CouplingSStub/CouplingSLipN",
+        "ShaftGroup/Shaft1/CouplingSStub/CouplingSLipS",
+        "ShaftGroup/Shaft1/CouplingSStub/CouplingSJoint",
+        "ShaftGroup/Shaft3",
+        "FrameBearings"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "RiviterBottom",
+        "RiviterTop",
+        "Levers"
+      ],
+      "removes": []
+    }
+  ]
+}

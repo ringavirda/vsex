@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "machine": "iiex:lathe",
+  "name": "iiex:jobmachine-lathe",
+  "action": "iiex:jobmachine-lathe-action",
+  "blocks": ["iiex:forming-lathe-*", "iiex:forming-lathemirror-*"],
+  "department": "machineshop",
+  "work": "machining",
+  "seats": {
+    "centres": { "origin": [2.0, 18.5, 8.0], "rotation": [0, 0, 90], "centres": true },
+    "rolls": { "origin": [-11.8, 18.5, 8.0], "rotation": [0, 0, 90], "centres": true },
+    "rod": { "origin": [5.0, 25.5, 8.0], "rotation": [0, 0, 0], "centres": true },
+    "faceplate": { "origin": [3.0, 18.5, 8.0], "rotation": [0, 0, 90] },
+    "chock": { "origin": [9.5, 23.5, 8.0], "rotation": [0, 0, 0] },
+    "valvebody": { "origin": [-1.0, 18.5, 8.0], "rotation": [0, 0, 90] }
+  },
+  "data": {
+    "ratedSpeed": 5.0,
+    "standing": 30,
+    "feed": "held",
+    "pieceControl": "chuck",
+    "spindle": { "axis": "x", "through": [0, 18.5, 8], "degPerSecond": 180 },
+    "steps": {
+      "turn": { "motion": "rotary", "power": 822, "tooling": "cutter", "envelope": { "across": 19.5, "length": 45 } },
+      "bore": { "motion": "rotary", "power": 822, "tooling": "cutter", "envelope": { "across": 19.5, "length": 45 } }
+    }
+  }
+}

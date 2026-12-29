@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/ring-shroud",
+  "name": "Ring Shroud (on the Top)",
+  "aliases": ["iiex:ring shroud (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-breastwheel-ringshroud" }],
+  "outputs": [{ "type": "item", "code": "iiex:breastwheel-ringshroud" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 13,
+        "cuts": true,
+        "help": "iiex:craftstep-ringshroud-1"
+      },
+      { "tool": "iiex:file-*", "hits": 4, "cuts": true, "help": "iiex:craftstep-ringshroud-2" },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-ringshroud-3" }
+    ]
+  }
+}

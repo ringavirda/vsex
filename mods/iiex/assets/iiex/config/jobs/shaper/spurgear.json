@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/spurgear",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblankspur-drilled"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:spurgear"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 11
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "gearlarge",
+    "outputTurn": [270, 0, 0],
+    "clip": "feed-arbor-spur",
+    "stroke": "cyclearbor"
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "strokes": 24,
+    "teeth": 24,
+    "wear": 1
+  }
+}

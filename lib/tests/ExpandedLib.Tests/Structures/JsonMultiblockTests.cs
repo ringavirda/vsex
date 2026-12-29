@@ -1,0 +1,238 @@
+using System;
+using System.Collections.Generic;
+using ExpandedLib.Definitions;
+using ExpandedLib.Registries;
+using ExpandedLib.Structures;
+using ExpandedLib.Testing;
+using Newtonsoft.Json.Linq;
+using NSubstitute;
+using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
+using Xunit;
+
+namespace ExpandedLib.Tests;
+
+/// <summary>
+/// A modder with no C# gets a megablock from a blocktype JSON alone: <see cref="BlockFilledMegastructure"/>
+/// as <c>ExFilledMegastructure</c>, <see cref="BlockEntityMultiblock"/> as <c>ExMultiblock</c>, and an
+/// <c>attributes.multiblockLayout</c> ASCII grid resolved by <see cref="JsonMultiblockLayout"/>.
+/// </summary>
+public class JsonMultiblockTests {
+  [Fact]
+  public void A_json_only_layout_gets_fillers_and_completion_with_no_C_sharp() {
+    TestWorld world = new();
+
+    // A 2x1x1 layout: the placed block at (0,0,0) plus one brick cell at (1,0,0).
+    var anchor = TestBlocks.Configure(
+      new BlockFilledMegastructure(),
+      "exlib:testmega-n",
+      1
+    );
+    anchor.Attributes = new JsonObject(
+      JToken.Parse(
+        """
+        {
+          "multiblockLayout": {
+            "legend": { "C": "exlib:testmega-n", "B": "exlib:testbrick*" },
+            "layers": [["CB"]]
+          }
+        }
+        """
+      )
+    );
+    anchor.OnLoaded(world.Api);
+
+    var be = new BlockEntityMultiblock();
+    var pos = new BlockPos(0, 10, 0);
+    world.Place(pos, anchor, be);
+    world.Initialize(be);
+
+    world.AdvanceBlockEntityTime(3000);
+    Assert.False(be.StructureComplete);
+
+    var brick = TestBlocks.Configure(new Block(), "exlib:testbrick", 2);
+    world.Place(pos.AddCopy(1, 0, 0), brick);
+
+    world.AdvanceBlockEntityTime(3000);
+    Assert.True(be.StructureComplete);
+  }
+
+  [Fact]
+  public void GetIncompleteMessage_falls_back_to_the_exlib_key_when_the_domain_declares_none() {
+    // TestLang echoes every key back as true; restub the one domain key to force "not declared".
+    string domainKey = "exlib:multiblock-testmega-n-incomplete";
+    TestLang.Service.HasTranslation(domainKey, Arg.Any<bool>()).Returns(false);
+    TestLang
+      .Service.HasTranslation(domainKey, Arg.Any<bool>(), Arg.Any<bool>())
+      .Returns(false);
+
+    var be = new BlockEntityMultiblock {
+      Block = TestBlocks.Configure(new Block(), "exlib:testmega-n", 1),
+    };
+
+    string message = be.IncompleteMessageForTest(2);
+    Assert.Equal("exlib:multiblock-incomplete", message);
+  }
+
+  [Fact]
+  public void A_malformed_layout_logs_one_error_and_never_completes() {
+    TestWorld world = new();
+    world.Log.Expect(EnumLogType.Error, "malformed multiblockLayout");
+
+    var anchor = TestBlocks.Configure(
+      new BlockFilledMegastructure(),
+      "exlib:badmega-n",
+      3
+    );
+    // 'Q' is drawn but never given a Legend entry: MultiblockLayoutBuilder.Build() throws.
+    anchor.Attributes = new JsonObject(
+      JToken.Parse(
+        """{ "multiblockLayout": { "legend": { "C": "exlib:badmega-n" }, "layers": [["Q"]] } }"""
+      )
+    );
+
+    anchor.OnLoaded(world.Api);
+    Assert.Single(world.Log.Errors);
+    Assert.False(anchor.Attributes["multiblockStructure"].Exists);
+
+    var be = new BlockEntityMultiblock();
+    var pos = new BlockPos(2, 10, 0);
+    world.Place(pos, anchor, be);
+    world.Initialize(be);
+
+    world.AdvanceBlockEntityTime(3000);
+    Assert.False(be.StructureComplete);
+
+    // Loading it again (a second block entity of the same singleton) does not re-log the failure.
+    anchor.OnLoaded(world.Api);
+    Assert.Single(world.Log.Errors);
+  }
+
+  [Fact]
+  public void FillerOffsets_derived_from_the_layout_matches_the_C_sharp_derivation() {
+    TestWorld world = new();
+
+    var block = TestBlocks.Configure(
+      new BlockFilledMegastructure(),
+      "exlib:ringmega-n",
+      4
+    );
+    block.Attributes = new JsonObject(
+      JToken.Parse(
+        """
+        {
+          "multiblockLayout": {
+            "origin": [-1, -1],
+            "legend": { "C": "exlib:ringmega-n", "B": "exlib:testbrick*" },
+            "layers": [["BBB", "BCB", "BBB"]],
+            "core": "C"
+          }
+        }
+        """
+      )
+    );
+    block.OnLoaded(world.Api);
+
+    JObject structure = new MultiblockLayoutBuilder()
+      .Origin(-1, -1)
+      .Legend('C', "exlib:ringmega-n")
+      .Legend('B', "exlib:testbrick*")
+      .Core('C')
+      .Layer(0, "BBB\nBCB\nBBB")
+      .Build();
+
+    var expectedCells = new List<FillerCellSpec>();
+    foreach (JToken offset in (JArray)structure["offsets"]!) {
+      int x = (int)offset["x"]!;
+      int y = (int)offset["y"]!;
+      int z = (int)offset["z"]!;
+      if (x == 0 && y == 0 && z == 0)
+        continue;
+      expectedCells.Add(new FillerCellSpec(x, y, z));
+    }
+    JArray expected = ExBlockDef.SerializeFillerCells(expectedCells);
+
+    Assert.True(
+      JToken.DeepEquals(expected, block.Attributes["fillerOffsets"].Token)
+    );
+  }
+
+  [Fact]
+  public void A_declared_empty_fillerOffsets_is_not_replaced_by_the_derived_footprint() {
+    TestWorld world = new();
+
+    var block = BlockWithLayout(
+      world,
+      "exlib:quernmega-n",
+      6,
+      """
+      {
+        "multiblockLayout": {
+          "legend": { "C": "exlib:quernmega-n", "Q": "game:quern-*" },
+          "layers": [["C"], ["Q"]]
+        },
+        "fillerOffsets": []
+      }
+      """
+    );
+
+    Assert.True(block.Attributes?["multiblockStructure"].Exists);
+    Assert.Empty(
+      StructureFillers.ReadOffsets(block.Attributes?["fillerOffsets"])
+    );
+  }
+
+  // Builds a BlockFilledMegastructure with the given code, id and JSON attributes, resolved through OnLoaded.
+  private static Block BlockWithLayout(
+    TestWorld world,
+    string code,
+    int id,
+    string attributesJson
+  ) {
+    var block = TestBlocks.Configure(new BlockFilledMegastructure(), code, id);
+    block.Attributes = new JsonObject(JToken.Parse(attributesJson));
+    block.OnLoaded(world.Api);
+    return block;
+  }
+
+  [Fact]
+  public void A_resolved_block_is_collectable_once_nothing_else_holds_it() {
+    // JsonMultiblockLayout's resolve-once record holds its key weakly.
+    WeakReference weak = Resolve();
+    GC.Collect();
+    GC.WaitForPendingFinalizers();
+    GC.Collect();
+
+    Assert.False(weak.IsAlive);
+
+    // Not inlined: a local variable holding the block is itself a GC root.
+    static WeakReference Resolve() {
+      TestWorld world = new();
+      var block = TestBlocks.Configure(
+        new BlockFilledMegastructure(),
+        "exlib:collectmega-n",
+        5
+      );
+      block.Attributes = new JsonObject(
+        JToken.Parse(
+          """{ "multiblockLayout": { "legend": { "C": "exlib:collectmega-n" }, "layers": [["C"]] } }"""
+        )
+      );
+      block.OnLoaded(world.Api);
+      return new WeakReference(block);
+    }
+  }
+
+  [Fact]
+  public void The_two_JSON_only_classes_register_under_their_bare_names() {
+    Assert.Equal(
+      "ExFilledMegastructure",
+      EntityRegistry.KeyFor("exlib", typeof(BlockFilledMegastructure))
+    );
+    Assert.Equal(
+      "ExMultiblock",
+      EntityRegistry.KeyFor("exlib", typeof(BlockEntityMultiblock))
+    );
+  }
+}

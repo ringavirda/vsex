@@ -1,0 +1,77 @@
+{
+  "code": "castiron-grating",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/grating*",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 2,
+  "storageFlags": 257,
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "castiron-grating"
+      ]
+    },
+    "itemViews": {
+      "kind": "partial",
+      "guiRotation": [
+        -50.0,
+        45.0,
+        0.0
+      ]
+    },
+    "materialUnits": 780,
+    "canChisel": true,
+    "chiselShapeFromCollisionBox": true
+  },
+  "shape": {
+    "base": "iiex:castiron/grating"
+  },
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "collisionbox": {
+    "x1": 0,
+    "y1": 0.875,
+    "z1": 0,
+    "x2": 1,
+    "y2": 1,
+    "z2": 1
+  },
+  "selectionbox": {
+    "x1": 0,
+    "y1": 0.875,
+    "z1": 0,
+    "x2": 1,
+    "y2": 1,
+    "z2": 1
+  },
+  "sidesolid": {
+    "all": false,
+    "up": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "emitSideAo": {
+    "all": false
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

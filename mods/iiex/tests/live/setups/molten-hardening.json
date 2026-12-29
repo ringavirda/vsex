@@ -1,0 +1,343 @@
+{
+  "setup": "molten-hardening",
+  "description": "The pour of molten-moulds left in place while the calendar runs on: the east tap's large mold, half cast, hardens, and by then the large mold at the other tap, filled first, has hardened too.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "yard",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "P": {
+        "id": "east-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "T": {
+        "id": "tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "S=====P",
+        "...=",
+        "...T"
+      ],
+      "0": [
+        "ggggggg",
+        "ggggggg",
+        "ggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "interact": {
+        "at": {
+          "of": "east-tap"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "east-tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 106,
+  "steady": [
+    97,
+    99
+  ],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 41,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 51,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 61,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 71,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 81,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 95,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "east-tap"
+              },
+              "member": "IsMoldHardened",
+              "equals": true
+            },
+            "max": 20,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 0.1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "IsMoldHardened",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "runs": {
+      "yard": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "east-tap": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsMold",
+                  "equals": false
+                },
+                "word": "bare"
+              },
+              {
+                "when": {
+                  "member": "IsMoldHardened",
+                  "equals": true
+                },
+                "word": "hardened"
+              },
+              "casting"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "the east tap's mold stands hardened once the calendar has run on past the other tap's",
+      "window": "steady",
+      "always": {
+        "series": "east-tap.state",
+        "equals": "hardened"
+      }
+    }
+  ]
+}

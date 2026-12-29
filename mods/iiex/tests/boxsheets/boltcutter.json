@@ -1,0 +1,72 @@
+{"code": "boltcutter", "golden": "mods/iiex/assets/iiex/blocktypes/forming/boltcutter.json", "finishedStage": 3, "frame": "iiex:forming-boltcutter-s", "type": null, "readOnly": null,
+"refits": [
+ {"slot":"die","choices":[{"name":"threaddie","elements":["ThreadDie/*","ThreadTap/*"]}]}
+],
+"drawn": [
+ ["Cabinet/*","Head/*","RearStandard/*","Bed/*","Oil/*","Legs/*","Tray/Back/*","Tray/Front/*","Tray/SideW/*","Tray/SideE/*","Tray/Floor/*"],
+ ["Cabinet/*","Head/*","RearStandard/*","Bed/*","Oil/*","Legs/*","Tray/Back/*","Tray/Front/*","Tray/SideW/*","Tray/SideE/*","Tray/Floor/*","PortShaft/PortShaftX/*","PortShaft/PortShaftChamfer1/*","PortShaft/PortShaftChamfer2/*","PortShaft/PortShaftChamfer3/*","PortShaft/PortShaftChamfer4/*","PortShaft/PinionHub1/*","PortShaft/CouplingSLipN/*","PortShaft/CouplingSLipS/*","PortShaft/CouplingSJoint/*","FrameBushes/*","DieSpindle/*","TapSpindle/*"],
+ ["Cabinet/*","Head/*","RearStandard/*","Bed/*","Oil/*","Legs/*","Tray/Back/*","Tray/Front/*","Tray/SideW/*","Tray/SideE/*","Tray/Floor/*","PortShaft/PortShaftX/*","PortShaft/PortShaftChamfer1/*","PortShaft/PortShaftChamfer2/*","PortShaft/PortShaftChamfer3/*","PortShaft/PortShaftChamfer4/*","PortShaft/PinionHub1/*","PortShaft/CouplingSLipN/*","PortShaft/CouplingSLipS/*","PortShaft/CouplingSJoint/*","FrameBushes/*","DieSpindle/*","TapSpindle/*","DieCarriage/*","DieJawW/*","DieJawE/*","TapCarriage/*","TapJawW/*","TapJawE/*","Racks/*"],
+ ["Cabinet/*","Head/*","RearStandard/*","Bed/*","Oil/*","Legs/*","Tray/Back/*","Tray/Front/*","Tray/SideW/*","Tray/SideE/*","Tray/Floor/*","PortShaft/PortShaftX/*","PortShaft/PortShaftChamfer1/*","PortShaft/PortShaftChamfer2/*","PortShaft/PortShaftChamfer3/*","PortShaft/PortShaftChamfer4/*","PortShaft/PinionHub1/*","PortShaft/CouplingSLipN/*","PortShaft/CouplingSLipS/*","PortShaft/CouplingSJoint/*","FrameBushes/*","DieSpindle/*","TapSpindle/*","DieCarriage/*","DieJawW/*","DieJawE/*","TapCarriage/*","TapJawW/*","TapJawE/*","Racks/*","Trip/*","CrossShaft/*"]
+],
+"samples": [
+ {"stage": 0, "open": [], "cells": [
+  {"at":[0,0,0],"collision":[[0.0,0.0,-0.125,1.0,1.25,1.0]],"selection":[{"box":[0.0,0.0,-0.125,1.0,1.25,1.0],"id":null}]},
+  {"at":[0,0,-2],"collision":[[0.0625,0.0,0.5,0.9375,0.625,1.0]],"selection":[{"box":[0.0625,0.0,0.5,0.9375,0.625,1.0],"id":"bin"}]},
+  {"at":[-1,0,-1],"collision":[],"selection":[]},
+  {"at":[0,0,-1],"collision":[[-0.125,0.0,0.0,1.125,0.625,0.875]],"selection":[{"box":[-0.125,0.0,0.0,1.125,0.625,0.875],"id":"bed"}]},
+  {"at":[1,0,-1],"collision":[],"selection":[]},
+  {"at":[-1,0,0],"collision":[],"selection":[]},
+  {"at":[1,0,0],"collision":[],"selection":[]},
+  {"at":[-1,1,-1],"collision":[],"selection":[]},
+  {"at":[0,1,-1],"collision":[],"selection":[]},
+  {"at":[1,1,-1],"collision":[],"selection":[]},
+  {"at":[-1,1,0],"collision":[],"selection":[]},
+  {"at":[0,1,0],"collision":[[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125]],"selection":[{"box":[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],"id":null},{"box":[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125],"id":null}]},
+  {"at":[1,1,0],"collision":[],"selection":[]}
+ ]},
+ {"stage": 1, "open": [], "cells": [
+  {"at":[0,0,0],"collision":[[0.0,0.0,-0.125,1.0,1.25,1.0]],"selection":[{"box":[0.0,0.0,-0.125,1.0,1.25,1.0],"id":null}]},
+  {"at":[0,0,-2],"collision":[[0.0625,0.0,0.5,0.9375,0.625,1.0]],"selection":[{"box":[0.0625,0.0,0.5,0.9375,0.625,1.0],"id":"bin"}]},
+  {"at":[-1,0,-1],"collision":[],"selection":[]},
+  {"at":[0,0,-1],"collision":[[-0.125,0.0,0.0,1.125,0.625,0.875]],"selection":[{"box":[-0.125,0.0,0.0,1.125,0.625,0.875],"id":"bed"}]},
+  {"at":[1,0,-1],"collision":[],"selection":[]},
+  {"at":[-1,0,0],"collision":[],"selection":[]},
+  {"at":[1,0,0],"collision":[],"selection":[]},
+  {"at":[-1,1,-1],"collision":[],"selection":[]},
+  {"at":[0,1,-1],"collision":[],"selection":[]},
+  {"at":[1,1,-1],"collision":[],"selection":[]},
+  {"at":[-1,1,0],"collision":[],"selection":[]},
+  {"at":[0,1,0],"collision":[[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125]],"selection":[{"box":[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],"id":null},{"box":[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125],"id":null}]},
+  {"at":[1,1,0],"collision":[],"selection":[]}
+ ]},
+ {"stage": 2, "open": [], "cells": [
+  {"at":[0,0,0],"collision":[[0.0,0.0,-0.125,1.0,1.25,1.0]],"selection":[{"box":[0.0,0.0,-0.125,1.0,1.25,1.0],"id":null}]},
+  {"at":[0,0,-2],"collision":[[0.0625,0.0,0.5,0.9375,0.625,1.0]],"selection":[{"box":[0.0625,0.0,0.5,0.9375,0.625,1.0],"id":"bin"}]},
+  {"at":[-1,0,-1],"collision":[],"selection":[]},
+  {"at":[0,0,-1],"collision":[[-0.125,0.0,0.0,1.125,0.625,0.875]],"selection":[{"box":[-0.125,0.0,0.0,1.125,0.625,0.875],"id":"bed"}]},
+  {"at":[1,0,-1],"collision":[],"selection":[]},
+  {"at":[-1,0,0],"collision":[],"selection":[]},
+  {"at":[1,0,0],"collision":[],"selection":[]},
+  {"at":[-1,1,-1],"collision":[],"selection":[]},
+  {"at":[0,1,-1],"collision":[[-0.0625,-0.375,0.0,1.0625,0.25,0.875]],"selection":[{"box":[-0.0625,-0.375,0.0,1.0625,0.25,0.875],"id":"operator"}]},
+  {"at":[1,1,-1],"collision":[],"selection":[]},
+  {"at":[-1,1,0],"collision":[],"selection":[]},
+  {"at":[0,1,0],"collision":[[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125]],"selection":[{"box":[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],"id":null},{"box":[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125],"id":null}]},
+  {"at":[1,1,0],"collision":[],"selection":[]}
+ ]},
+ {"stage": 3, "open": [], "cells": [
+  {"at":[0,0,0],"collision":[[0.0,0.0,-0.125,1.0,1.25,1.0]],"selection":[{"box":[0.0,0.0,-0.125,1.0,1.25,1.0],"id":null}]},
+  {"at":[0,0,-2],"collision":[[0.0625,0.0,0.5,0.9375,0.625,1.0]],"selection":[{"box":[0.0625,0.0,0.5,0.9375,0.625,1.0],"id":"bin"}]},
+  {"at":[-1,0,-1],"collision":[],"selection":[]},
+  {"at":[0,0,-1],"collision":[[-0.125,0.0,0.0,1.125,0.625,0.875]],"selection":[{"box":[-0.125,0.0,0.0,1.125,0.625,0.875],"id":"bed"}]},
+  {"at":[1,0,-1],"collision":[],"selection":[]},
+  {"at":[-1,0,0],"collision":[],"selection":[]},
+  {"at":[1,0,0],"collision":[],"selection":[]},
+  {"at":[-1,1,-1],"collision":[],"selection":[]},
+  {"at":[0,1,-1],"collision":[[-0.0625,-0.375,0.0,1.0625,0.25,0.875]],"selection":[{"box":[-0.0625,-0.375,0.0,1.0625,0.25,0.875],"id":"operator"}]},
+  {"at":[1,1,-1],"collision":[],"selection":[]},
+  {"at":[-1,1,0],"collision":[],"selection":[]},
+  {"at":[0,1,0],"collision":[[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125]],"selection":[{"box":[0.375,-0.4375,0.3125,1.1875,0.4375,0.5625],"id":null},{"box":[-0.1875,-0.4375,0.5625,0.625,0.4375,0.8125],"id":null}]},
+  {"at":[1,1,0],"collision":[],"selection":[]}
+ ]}
+]}

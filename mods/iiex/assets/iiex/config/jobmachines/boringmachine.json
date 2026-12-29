@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "machine": "iiex:boringmachine",
+  "name": "iiex:jobmachine-boringmachine",
+  "action": "iiex:jobmachine-boringmachine-action",
+  "blocks": ["iiex:forming-horizontalboring-*"],
+  "department": "machineshop",
+  "work": "machining",
+  "data": {
+    "ratedSpeed": 5.0,
+    "steps": {
+      "bore": { "motion": "rotary", "power": 1620, "tooling": "cutter", "envelope": { "across": 20, "length": 24 } }
+    }
+  }
+}

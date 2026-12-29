@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castbreastwheellargemiddlering",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 396 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-breastwheellarge-middlering",
+      "quantity": 2
+    }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheellargemiddlering",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castbreastwheellargemiddlering"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 4.9168,
+    "right": { "exposure": 4.8965 }
+  }
+}

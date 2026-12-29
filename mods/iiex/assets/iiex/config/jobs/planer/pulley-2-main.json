@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "iiex:planer/pulley-2-main",
+  "machine": "iiex:planer",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:bored-pulley-2"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:pulley-2-main"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "removed": 0.3955078125,
+    "wear": 1
+  }
+}

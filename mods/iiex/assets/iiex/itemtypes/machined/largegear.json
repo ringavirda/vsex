@@ -1,0 +1,104 @@
+{
+  "code": "largegear",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron"
+      ]
+    }
+  ],
+  "materialDensity": 7870,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "game:block/metal/mechanics/gear24"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/{metal}"
+    }
+  },
+  "maxstacksize": 16,
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 145,
+      "y": 13,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.47,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 2.5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.4,
+      "y": 0.2,
+      "z": -0.39
+    },
+    "rotation": {
+      "x": 4,
+      "y": 103,
+      "z": 73
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.0625,
+      "z": 0.5
+    },
+    "scale": 1
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.39,
+      "y": 0,
+      "z": 0.47
+    },
+    "scale": 5
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.20625,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

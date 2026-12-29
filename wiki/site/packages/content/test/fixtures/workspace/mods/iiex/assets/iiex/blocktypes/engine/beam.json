@@ -1,0 +1,50 @@
+{
+  // A megablock: it claims the cells above itself and declares no structure
+  // of its own. The side group's states are the game's, so the codes carry a
+  // wildcard and the render asks for the north-facing variant.
+  code: "beamengine",
+  variantgroups: [
+    { code: "side", loadFromProperties: "abstract/horizontalorientation" },
+  ],
+  maxstacksize: 1,
+  blockmaterial: "Metal",
+  attributes: {
+    fillerOffsets: [{ x: 0, y: 1, z: 0 }, { x: 0, y: 2, z: 0 }],
+    // The cell the engine keeps for the sub-machine it drives.
+    submachineOffset: { x: 0, y: 0, z: 1 },
+  },
+  // Raised in place: the first stage rises with the block and takes nothing,
+  // and the third names the metal the first one stored.
+  entityBehaviors: [
+    { name: "Animatable" },
+    {
+      name: "ExRightClickConstructable",
+      properties: {
+        stages: [
+          { addElements: ["Root/Bed"] },
+          {
+            requireStacks: [
+              {
+                type: "item",
+                code: "game:metalplate-*",
+                allowedVariants: ["iron", "steel"],
+                storeWildCard: "metal",
+                quantity: 4,
+              },
+              { type: "item", code: "iiex:gear-iron", quantity: 2 },
+            ],
+            tool: "game:wrench-*",
+            addElements: ["Root/Beam"],
+          },
+          {
+            requireStacks: [
+              { type: "item", code: "game:metalplate-{metal}", quantity: 6 },
+            ],
+            addElements: ["Root/Rod"],
+            optional: true,
+          },
+        ],
+      },
+    },
+  ],
+}

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "setupstart:press/stamp",
+  "machine": "setupstart:press",
+  "inputs": [{ "type": "item", "code": "setupstart:blank" }],
+  "outputs": [{ "type": "item", "code": "setupstart:bolt" }],
+  "work": { "steps": [{ "tool": "setupstart:hammer", "hits": 1 }] }
+}

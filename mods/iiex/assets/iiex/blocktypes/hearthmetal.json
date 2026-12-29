@@ -1,0 +1,98 @@
+{
+  "code": "hearthmetal",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "pigiron",
+        "castiron"
+      ]
+    }
+  ],
+  "class": "iiex.BlockHearthMetal",
+  "entityClass": "iiex.BlockEntityHearthMetal",
+  "blockmaterial": "Metal",
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "texturesByType": {
+    "*-pigiron": {
+      "all": {
+        "base": "game:block/metal/sheet-plain/iron5"
+      },
+      "setiron": {
+        "base": "game:block/metal/sheet-plain/iron5"
+      },
+      "liquidiron": {
+        "base": "game:block/metal/tarnished/iron"
+      },
+      "mainmaterial": {
+        "base": "game:block/metal/sheet-plain/iron5"
+      }
+    },
+    "*-castiron": {
+      "all": {
+        "base": "game:block/metal/tarnished/iron"
+      },
+      "setiron": {
+        "base": "game:block/metal/tarnished/iron"
+      },
+      "liquidiron": {
+        "base": "iiex:block/metal/castiron"
+      },
+      "mainmaterial": {
+        "base": "game:block/metal/tarnished/iron"
+      }
+    }
+  },
+  "textures": {
+    "sand": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "liquidslag": {
+      "base": "iiex:block/slag/slag"
+    },
+    "setslag": {
+      "base": "iiex:block/slag/slag"
+    },
+    "coke": {
+      "base": "game:block/coal/coke"
+    },
+    "charcoal": {
+      "base": "game:block/coal/charcoal"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "resistance": 20.0,
+  "maxstacksize": 8,
+  "requiredMiningTier": 5,
+  "collisionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0,
+    "z2": 1.0
+  },
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0,
+    "z2": 1.0
+  },
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

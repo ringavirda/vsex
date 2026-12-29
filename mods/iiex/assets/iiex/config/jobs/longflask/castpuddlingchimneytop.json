@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castpuddlingchimneytop",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 681 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-puddlingchimneytop", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castpuddlingchimneytop",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castpuddlingchimneytop"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 250,
+    "exposure": 4.37
+  }
+}

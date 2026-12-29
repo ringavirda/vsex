@@ -1,0 +1,41 @@
+{
+  "blank": "castshearsolenest",
+  "size": [
+    16.25,
+    4.0,
+    15.4
+  ],
+  "form": {
+    "shape": "items/cast-shear-solenest-proposed.json",
+    "sha": "bde6768",
+    "groups": [
+      "SoleNest"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:forming-shear-ns"
+  },
+  "type": "castshearsolenest",
+  "lie": {
+    "x": {
+      "axis": "-z",
+      "offset": 24.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": 10.0
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto"
+}

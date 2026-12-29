@@ -1,0 +1,50 @@
+{
+  "blank": "castlinegearblank11",
+  "size": [
+    12.1266,
+    6.0,
+    12.1266
+  ],
+  "form": {
+    "shape": "items/castlinegearblank-11-proposed.json",
+    "sha": "6d66dcb",
+    "groups": [
+      "Disc"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "drillpress: iiex:linegearblank-11-drilled"
+  },
+  "type": "castlinegearblank11",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 2.0633
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "-z",
+      "offset": 8.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castlinegearblank11.json"
+    },
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-castlinegearblank11.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-castlinegearblank11-right.json"
+    }
+  }
+}

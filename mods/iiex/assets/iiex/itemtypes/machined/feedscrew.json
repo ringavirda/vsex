@@ -1,0 +1,48 @@
+{
+  "code": "feedscrew",
+  "shape": {
+    "base": "iiex:item/feedscrew"
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 75,
+    "itemViews": {
+      "kind": "bar"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/feedscrew",
+        "stackingTextures": {
+          "metal": "iiex:block/metal/castiron"
+        },
+        "stackingCapacity": 64,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 0.125,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

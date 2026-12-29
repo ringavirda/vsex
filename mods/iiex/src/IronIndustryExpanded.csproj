@@ -1,0 +1,99 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath Condition="'$(OutputPath)' == ''"
+      >bin\$(Configuration)\Mods\mod</OutputPath>
+    <Nullable>enable</Nullable>
+    <!-- Stated rather than left to derive from the folder name, which otherwise silently controls
+         both: the dll the game loads, and the namespace ExLangKeyGenerator emits {Domain}Lang into. -->
+    <AssemblyName>iiex</AssemblyName>
+    <RootNamespace>IronIndustryExpanded</RootNamespace>
+    <!-- This mod's asset domain; the shared globs in lib/build/ExpandedLib.targets pull in
+         ../assets/ (Content + the en.json ExLangKeyGenerator feed). -->
+    <AssetDomain>iiex</AssetDomain>
+    <!-- The build writes the C# definitions into ../assets/ beside the compact ones of ../defs/. -->
+    <ExpandProviderDefinitions>true</ExpandProviderDefinitions>
+    <!-- iiex (and ONLY iiex) ships the game-domain lang override that renames vanilla iron ->
+         "wrought iron" and steel -> "shear steel" in display names (materials.md: wrought iron =
+         game:iron, shear steel = game:steel). It packs because assets/game/ lives inside this
+         mod's own asset tree, alongside assets/iiex/; siex must NOT carry a game/ tree, or the
+         override would ship duplicated. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GamePath)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VGameContent">
+      <HintPath>$(GamePath)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VGameContent">
+      <HintPath>$(GamePath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="cairo-sharp">
+      <HintPath>$(GamePath)/Lib/cairo-sharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GamePath)/Lib/0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>$(GamePath)/Lib/protobuf-net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GamePath)/Lib/Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="modinfo.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="worldconfig.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource
+      Include="..\assets\iiex\config\stockforms\iiex.json"
+      LogicalName="iiex.stockforms.json"
+    />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="modicon.png" Condition="Exists('modicon.png')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!--
+    iiex builds only on the shared framework in exlib (structure fillers, RCC, registration, single
+    BlockNetworkModSystem identity). It owns the base pipe block and the "pipe"/"molten"/"mpenergy"
+    networks, and since the merge it also owns everything iiex used to reference them for, so it has
+    no mod dependency of its own. Private=false because the player installs exlib as its own mod, so
+    its dll is not bundled into iiex's output.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\lib\src\ExpandedLib\ExpandedLib.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\lib\src\ExpandedLib.Industry\ExpandedLib.Industry.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <!-- Attribute/config source generators (compile-time only, ship nothing). -->
+    <ProjectReference
+      Include="..\..\..\lib\src\ExpandedLib.Generators\ExpandedLib.Generators.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
+  </ItemGroup>
+</Project>

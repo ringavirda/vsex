@@ -1,0 +1,1000 @@
+{
+  "setup": "hollow-fire-plate",
+  "description": "A breast wheel on a granite-walled race drives a flywheel and three shafts to the rolling mill with the wide roll set inserted and its top roller screwed down one click to the 1.5 gap, and the hollow fire stands beside it with a vanilla bellows at its seat. Both leaves are lifted by their levers, four coke are laid at the mouth and lit by the held flame, and a pile of four bars (stock-pile4, 20 long) at 700 C is laid at the mouth over a long place. The leaves are shut and the bellows worked every two seconds until the fire reads the piece ready to roll, then four strokes more; the leaves are lifted and the pile is taken with tongs and an empty hand. It is fed at the mill's north deck, the input deck, and rolling runs to its end, leaving the piece on the output deck. Two blooms are laid over the west and east back places and a merchant bar at the mouth, which lies in the back long place on the floor the blooms leave free. The piece is picked up from the output deck with tongs and reads thickness 1.75, and clicked at the mouth it is refused: the plate place stays empty and the piece stays in hand, because the plate is laid only on an empty hearth. Drawn from earlier stages: the stages play-power, nail-machine, rolling-mill-build, hollow-fire and lathe-rollset, whose parts the pack's stage list stands for. Gathered: four coke, a vanilla bellows, tongs, a wrench, a chisel, a hammer, three iron rods and seven iron plates. Granted: the trowel (IG32t), two spur gears, three coupling boxes, the pinion and the nail machine wheel (POUR-MACH), six main shafts (SH1), four plain bearings and two brass bushes (I4a), the turned rod and two rendered fat (CL1), the wide roll set (M10a), the pile of four bars (RT3a), two blooms (BH-C3) and a merchant bar (PLR). No stand-in: the held flame is the harness and live `ignite` step, which runs the fire's own IIgnitable; the pile's 700 C is the pack stack's own temperature.",
+  "load": [
+    "game:wrench-iron",
+    "game:water-still-7"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          11
+        ],
+        "to": [
+          23,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          11
+        ],
+        "to": [
+          22,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          13
+        ],
+        "to": [
+          22,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "coupling",
+        "code": "iiex:mpenergy-disengagingcoupling-s-drawn",
+        "at": [
+          13,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-ns",
+        "at": [
+          13,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          13,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "mill",
+        "code": "iiex:forming-rollingmill-w",
+        "at": [
+          13,
+          2,
+          3
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "insert": {
+        "at": {
+          "of": "mill"
+        },
+        "stack": "iiex:rollset-flatwide",
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            -2,
+            1,
+            0
+          ]
+        },
+        "control": "screwwest",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "RollGap",
+        "equals": 1.5
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          12
+        ],
+        "to": [
+          16,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          12
+        ],
+        "to": [
+          17,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          12
+        ],
+        "to": [
+          18,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          12
+        ],
+        "to": [
+          19,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          12
+        ],
+        "to": [
+          20,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          12
+        ],
+        "to": [
+          21,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          12
+        ],
+        "to": [
+          22,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "place": {
+        "id": "bellows",
+        "code": "game:bellows-small-west",
+        "at": [
+          7,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "fire",
+        "code": "iiex:furnace-hollowfire-n",
+        "at": [
+          5,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "fire"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "control": "leverW"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "leverE"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": [
+                5,
+                1,
+                3
+              ],
+              "control": "fuel",
+              "with": {
+                "stack": "game:coke",
+                "count": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Coke",
+        "equals": 4
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          5,
+          1,
+          3
+        ],
+        "control": "fuel"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "bellows"
+              },
+              "face": "u",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "mouth",
+        "with": {
+          "stack": "iiex:stock-pile4",
+          "count": 1,
+          "temperature": 700
+        },
+        "hit": [
+          0.25,
+          0.25,
+          -0.25
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "info": {
+          "lang": "iiex:hollowfire-piece"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "control": "leverW"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "leverE"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "EastLifted",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "WestLifted",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 16,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "bellows"
+              },
+              "face": "u",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "info": {
+          "lang": "iiex:hollowfire-piece"
+        }
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "bellows"
+              },
+              "face": "u",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "control": "leverW"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "leverE"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "EastLifted",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "WestLifted",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "mouth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "hit": [
+          0.25,
+          0.25,
+          -0.25
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:stock-pile4",
+        "count": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "control": "decknorth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "mill"
+        },
+        "member": "IsRolling",
+        "equals": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "mill"
+          },
+          "member": "IsRolling",
+          "equals": false
+        },
+        "max": 60
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "mouth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "count": 1
+        },
+        "hit": [
+          0.25,
+          0.25,
+          -0.25
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "control": "mouth",
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "count": 1
+        },
+        "hit": [
+          0.75,
+          0.25,
+          -0.25
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "mouth",
+        "with": {
+          "stack": "iiex:stock-merchantbar",
+          "count": 1
+        },
+        "hit": [
+          0.25,
+          0.25,
+          -0.25
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "tree": "stock.p2.s0",
+        "or": "",
+        "matches": "Code iiex:stock-bloom"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "tree": "stock.p0.s0",
+        "or": "",
+        "matches": "Code iiex:stock-bloom"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "tree": "stock.p4.s0",
+        "or": "",
+        "matches": "Code iiex:stock-merchantbar"
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "mill",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-pile4"
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "attribute": {
+          "key": "stockThickness",
+          "equals": 1.75
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "control": "mouth",
+        "offHand": {
+          "stack": "game:tongs"
+        },
+        "keep": true,
+        "hit": [
+          0.25,
+          0.25,
+          -0.25
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "tree": "stock.p6.n",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:stock-pile4"
+      }
+    }
+  ],
+  "seconds": 300,
+  "timeout": 600,
+  "record": {
+    "machines": {
+      "fire": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Lit",
+                  "equals": true
+                },
+                "word": "lit"
+              },
+              "unlit"
+            ]
+          },
+          "coke": {
+            "member": "Coke",
+            "unit": "u"
+          }
+        }
+      },
+      "mill": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsStalled",
+                  "equals": true
+                },
+                "word": "stalled"
+              },
+              {
+                "when": {
+                  "member": "IsRolling",
+                  "equals": true
+                },
+                "word": "rolling"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "network": "mpshaft",
+            "member": "Speed",
+            "unit": "rad/s"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-power": 1,
+      "iiex/setups/nail-machine": 1,
+      "iiex/setups/rolling-mill-build": 1,
+      "iiex/setups/hollow-fire": 1,
+      "iiex/setups/lathe-rollset": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:chisel-iron": 1,
+      "game:hammer-iron": 1,
+      "game:rod-iron": 3,
+      "game:metalplate-iron": 7,
+      "game:coke": 4,
+      "game:bellows-small-west": 1,
+      "game:tongs": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:spurgear",
+        "count": 2,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:rollset-flatwide",
+        "count": 1,
+        "until": "M10a"
+      },
+      {
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 6,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:shaftkey",
+        "count": 3,
+        "until": "SH1"
+      },
+      {
+        "code": "iiex:bearing-plain",
+        "count": 4,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:castcouplingbox",
+        "count": 3,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:turnedrod-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:pinion",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "game:fat-rendered",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-nailmachine-wheel",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:bush-brass",
+        "count": 2,
+        "until": "I4a"
+      },
+      {
+        "code": "iiex:stock-pile4",
+        "count": 1,
+        "until": "RT3a"
+      },
+      {
+        "code": "iiex:stock-bloom",
+        "count": 2,
+        "until": "BH-C3"
+      },
+      {
+        "code": "iiex:stock-merchantbar",
+        "count": 1,
+        "until": "PLR"
+      }
+    ]
+  }
+}

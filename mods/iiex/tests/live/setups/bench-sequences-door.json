@@ -1,0 +1,320 @@
+{
+  "setup": "bench-sequences-door",
+  "description": "The workbench's laid bill for the coke oven door: the bill is laid by hand; the chisel alone, without the hammer in the off hand, works no step; with it the first step is done, then the hammer and then bare hands finish the door at the outputs.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:metalplate-iron",
+          "count": 3
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:rod-iron",
+          "count": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 2,
+          "stack": "iiex:chain-iron",
+          "count": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 5,
+          "stack": "game:refractorybrick-fired-tier3",
+          "count": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 6,
+          "stack": "game:metalnailsandstrips-iron",
+          "count": 8
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 7,
+          "stack": "game:refractorybrick-fired-tier3",
+          "count": 2
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 19
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.5,
+        "with": {
+          "stack": "game:chisel-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 19
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.5,
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 19
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.5,
+        "with": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 19
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "seconds": 2.5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "take": {
+          "slot": 25
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 0
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:metalplate-iron": 3,
+      "game:rod-iron": 2,
+      "game:refractorybrick-fired-tier3": 4,
+      "game:metalnailsandstrips-iron": 8,
+      "game:plank-*": 5
+    },
+    "grants": [
+      {
+        "code": "iiex:crafting-workbench-n",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:chain-iron",
+        "count": 2,
+        "until": "CL1"
+      }
+    ]
+  }
+}

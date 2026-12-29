@@ -1,0 +1,117 @@
+{
+  "code": "diagram",
+  "attributes": {
+    "scrollrackable": true,
+    "onscrollrackTransform": {
+      "translation": {
+        "x": -0.4997,
+        "y": -0.0625,
+        "z": 0.4969
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.0,
+        "z": 0.5
+      },
+      "scale": 1.0
+    },
+    "itemViews": {
+      "kind": "plate",
+      "guiRotation": [
+        -120.0,
+        0.0,
+        -135.0
+      ]
+    },
+    "exlibStorageExempt": "scroll rack",
+    "designByType": {
+      "*-blower": {
+        "trade": "bbm:blowing",
+        "kind": "megablock",
+        "systems": [
+          "mpenergy",
+          "air"
+        ]
+      },
+      "*": {
+        "trade": "bbm:blowing",
+        "kind": "item"
+      }
+    }
+  },
+  "behaviors": [
+    {
+      "name": "exlib.ExRolledSheet",
+      "properties": {
+        "rolledShape": "game:item/lore/scroll-unbound"
+      }
+    }
+  ],
+  "class": "iiex.ItemDiagram",
+  "shape": {
+    "base": "exlib:item/diag-base"
+  },
+  "textures": {
+    "paper": {
+      "base": "exlib:item/diagram/paper",
+      "overlays": [
+        "bbm:item/diagram/diag-{type}"
+      ]
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "blower",
+        "soleplate",
+        "crosssole",
+        "framehalf",
+        "throw",
+        "crankwheel",
+        "guide",
+        "toprail",
+        "deck",
+        "rod",
+        "crosshead",
+        "piston",
+        "barrel",
+        "cover"
+      ]
+    }
+  ],
+  "maxstacksize": 64,
+  "storageFlags": 257,
+  "materialDensity": 100,
+  "tpHandTransform": {
+    "translation": {
+      "x": -1.7903,
+      "y": 0.2173,
+      "z": -0.0887
+    },
+    "rotation": {
+      "x": -90.0,
+      "y": -75.0,
+      "z": -60.0
+    },
+    "origin": {
+      "x": 0.4407,
+      "y": 0.0,
+      "z": 0.0666
+    },
+    "scale": 0.45
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "bbm": [
+      "*"
+    ]
+  }
+}

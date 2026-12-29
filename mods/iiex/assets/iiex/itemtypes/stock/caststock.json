@@ -1,0 +1,103 @@
+{
+  "code": "caststock",
+  "class": "iiex.ItemStockPiece",
+  "shape": {
+    "base": "iiex:item/castbillet"
+  },
+  "shapeByType": {
+    "*-billet": {
+      "base": "iiex:item/castbillet"
+    },
+    "*-bloom": {
+      "base": "iiex:item/castbloom"
+    },
+    "*-slab": {
+      "base": "iiex:item/castslab"
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "form",
+      "states": [
+        "billet",
+        "bloom",
+        "slab"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributesByType": {
+    "*-billet": {
+      "materialUnits": 600,
+      "stockForm": "castbillet",
+      "forgable": true,
+      "inForgeTransform": {
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "origin": {
+          "x": 0.5,
+          "y": 0,
+          "z": 0.5
+        },
+        "scale": 0.75
+      }
+    },
+    "*-bloom": {
+      "materialUnits": 1000,
+      "stockForm": "castbloom",
+      "forgable": true,
+      "inForgeTransform": {
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "origin": {
+          "x": 0.5,
+          "y": 0,
+          "z": 0.5
+        },
+        "scale": 0.75
+      }
+    },
+    "*-slab": {
+      "materialUnits": 5400,
+      "stockForm": "castslab",
+      "forgable": true,
+      "inForgeTransform": {
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "origin": {
+          "x": 0.5,
+          "y": 0,
+          "z": 0.5
+        },
+        "scale": 0.75
+      },
+      "itemViews": {
+        "held": "hidden"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "attributes": {
+    "exlibStorageExempt": "longer than one block: the stock rack holds it"
+  }
+}

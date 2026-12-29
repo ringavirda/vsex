@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castbreastwheelbeam",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 174 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-breastwheel-beam", "quantity": 3 }
+  ],
+  "needs": { "tool": "iiex:pattern-castbreastwheelbeam", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castbreastwheelbeam" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 268,
+    "exposure": 3.4624
+  }
+}

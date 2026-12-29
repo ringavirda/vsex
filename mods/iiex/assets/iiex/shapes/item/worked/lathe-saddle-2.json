@@ -1,0 +1,905 @@
+{
+ "textures": {
+  "cast-iron-turned1": "iiex:block/metal/castiron-turned",
+  "cast-iron1": "iiex:block/metal/castiron"
+ },
+ "elements": [
+  {
+   "name": "Turret",
+   "from": [
+    10,
+    8.5,
+    -4.5
+   ],
+   "to": [
+    16,
+    11,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4.5,
+      3,
+      10.5,
+      5.5
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      2.5,
+      5,
+      7,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.5,
+      7.5,
+      6.5,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4.5,
+      5,
+      9,
+      7.5
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0,
+      7.5,
+      6,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      3.5,
+      11,
+      9.5,
+      15.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleBridge",
+   "from": [
+    10.125,
+    8.5,
+    0
+   ],
+   "to": [
+    12.875,
+    9.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12,
+      14.5,
+      14.75,
+      15.5
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0,
+      10,
+      16,
+      11
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      10,
+      10,
+      12.75,
+      11
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0,
+      12,
+      16,
+      13
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4,
+      0,
+      6.75,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      11,
+      0,
+      13.75,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleLipB",
+   "from": [
+    10,
+    6.5,
+    7
+   ],
+   "to": [
+    13,
+    8.5,
+    7.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      5,
+      10,
+      8,
+      12
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      2,
+      2.5,
+      2.75,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      11,
+      1,
+      14,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      3.5,
+      2,
+      4.25,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      5.5,
+      7,
+      8.5,
+      7.75
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      9,
+      2.5,
+      12,
+      3.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleLipF",
+   "from": [
+    10,
+    7.75,
+    -1
+   ],
+   "to": [
+    13,
+    8.5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      11,
+      3.5,
+      14,
+      4.25
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      11.5,
+      14,
+      12.5,
+      14.75
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      6.5,
+      12.5,
+      9.5,
+      13.25
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4,
+      6.5,
+      5,
+      7.25
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4.5,
+      5.5,
+      7.5,
+      6.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.5,
+      0.5,
+      15.5,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleCross",
+   "from": [
+    10,
+    9.5,
+    0
+   ],
+   "to": [
+    16,
+    11,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7.5,
+      11.5,
+      13.5,
+      13
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      8,
+      5,
+      9.5,
+      6.5
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      8.5,
+      6,
+      14.5,
+      7.5
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      1,
+      8.5,
+      2.5,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      1,
+      10,
+      7,
+      11.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6,
+      0.5,
+      12,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleFeedNut",
+   "from": [
+    6.75,
+    11.25,
+    -1.125
+   ],
+   "to": [
+    10,
+    12.75,
+    0.125
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      8.5,
+      14.5,
+      11.75,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      8,
+      6,
+      9.25,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      5.5,
+      5,
+      8.75,
+      6.5
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0,
+      14.5,
+      1.25,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      2.5,
+      3,
+      5.75,
+      4.25
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.5,
+      13.5,
+      15.75,
+      14.75
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleGuideW",
+   "from": [
+    10,
+    11,
+    -4.5
+   ],
+   "to": [
+    13,
+    12.5,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      10.5,
+      0.5,
+      13.5,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.5,
+      6.5,
+      6.5,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      9,
+      5.5,
+      12,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7.5,
+      8.5,
+      13.5,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0,
+      6.5,
+      3,
+      12.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4,
+      8,
+      7,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleGuideE",
+   "from": [
+    13,
+    11,
+    -4.5
+   ],
+   "to": [
+    16,
+    12.5,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.5,
+      9,
+      15.5,
+      10.5
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4.5,
+      11.5,
+      10.5,
+      13
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      3.5,
+      5,
+      6.5,
+      6.5
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6,
+      10.5,
+      12,
+      12
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6.5,
+      10,
+      9.5,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7.5,
+      7.5,
+      10.5,
+      13.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleWay",
+   "from": [
+    11,
+    12.5,
+    -4.375
+   ],
+   "to": [
+    15,
+    14.24,
+    1.375
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      2.5,
+      1,
+      6.5,
+      2.74
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6,
+      1.5,
+      11.75,
+      3.24
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7,
+      1,
+      11,
+      2.74
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7,
+      7,
+      12.75,
+      8.74
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6,
+      1,
+      10,
+      6.75
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      3.5,
+      3,
+      7.5,
+      8.75
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaddleWayTop",
+   "from": [
+    10,
+    14.24,
+    -4.5
+   ],
+   "to": [
+    16,
+    15,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      3,
+      2.5,
+      9,
+      3.26
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      2,
+      4.5,
+      8,
+      5.26
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      10,
+      13,
+      16,
+      13.76
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      6.5,
+      8,
+      12.5,
+      8.76
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      8.5,
+      4.5,
+      14.5,
+      10.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      9.5,
+      9.5,
+      15.5,
+      15.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Apron",
+   "from": [
+    8.8,
+    0.5,
+    -16.5
+   ],
+   "to": [
+    14.675,
+    8.5,
+    -15.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      8.5,
+      5,
+      14.375,
+      13
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      2,
+      3.5,
+      3,
+      11.5
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron-turned1",
+     "uv": [
+      5,
+      3,
+      10.875,
+      11
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      8,
+      0.5,
+      9,
+      8.5
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      10,
+      13,
+      15.875,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.5,
+      6.5,
+      6.375,
+      7.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "ApronNutT",
+   "from": [
+    12.8,
+    4.375,
+    -15.5
+   ],
+   "to": [
+    14.8,
+    5.5,
+    -13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7,
+      8.5,
+      9,
+      9.625
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      10.5,
+      14,
+      13,
+      15.125
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4,
+      11,
+      6,
+      12.125
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      3.5,
+      6.5,
+      6,
+      7.625
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0,
+      0.5,
+      2,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4,
+      10.5,
+      6,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "name": "ApronNutB",
+   "from": [
+    12.8,
+    1.5,
+    -15.5
+   ],
+   "to": [
+    14.8,
+    2.625,
+    -13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      10.5,
+      9.5,
+      12.5,
+      10.625
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      7,
+      8.5,
+      9.5,
+      9.625
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.5,
+      9.5,
+      14.5,
+      10.625
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4,
+      3,
+      6.5,
+      4.125
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      4,
+      9,
+      6,
+      11.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      12.5,
+      13,
+      14.5,
+      15.5
+     ]
+    }
+   }
+  }
+ ]
+}

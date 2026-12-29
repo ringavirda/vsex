@@ -1,0 +1,130 @@
+<Project>
+  <!-- The definition build step: before a mod's assets are collected, the compact definitions of
+       its defs/ folder (beside assets/) are expanded into assets/<domain>/{blocktypes,itemtypes,
+       recipes}, which the repository tracks. Not in the package: ExpandedLib.targets imports this
+       file only when it exists, which is a build against an exlib checkout. A mod without a defs/
+       folder is unaffected.
+       A mod that sets ExpandProviderDefinitions also has its C# definition providers written there,
+       once the mod is compiled, and the files of withheld releases kept out of its output and
+       package. A file the shipped release loads otherwise (withheld variants or recipe entries,
+       textures spread over a shape's keys) goes to them in that form. Its assembly is marked, so
+       the game reads the files and injects none of them. -->
+  <PropertyGroup>
+    <ModDefsRoot Condition="'$(ModDefsRoot)' == ''">$(ModAssetsRoot)\..\defs</ModDefsRoot>
+    <_ExpandsDefinitions
+      Condition="'$(AssetDomain)' != '' and Exists('$(ModDefsRoot)')"
+      >true</_ExpandsDefinitions>
+    <_ExpandedLibBuildProject>$(MSBuildThisFileDirectory)..\src\ExpandedLib.Build\ExpandedLib.Build.csproj</_ExpandedLibBuildProject>
+    <!-- UsingTask takes no item, so the project's output path is spelled out. -->
+    <_ExpandedLibBuildAssembly>$(MSBuildThisFileDirectory)..\src\ExpandedLib.Build\bin\$(Configuration)\net10.0\ExpandedLib.Build.dll</_ExpandedLibBuildAssembly>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_ExpandsDefinitions)' == 'true'">
+    <ProjectReference
+      Include="$(_ExpandedLibBuildProject)"
+      ReferenceOutputAssembly="false"
+      Private="false"
+    />
+  </ItemGroup>
+
+  <UsingTask
+    TaskName="ExpandedLib.Build.ExpandDefinitions"
+    AssemblyFile="$(_ExpandedLibBuildAssembly)"
+  />
+
+  <!-- The Content glob is evaluated before any target runs, so a file created here is added to it. -->
+  <Target
+    Name="ExpandModDefinitions"
+    BeforeTargets="AssignTargetPaths"
+    DependsOnTargets="ResolveProjectReferences"
+    Condition="'$(_ExpandsDefinitions)' == 'true' and '$(DesignTimeBuild)' != 'true'"
+  >
+    <ExpandDefinitions
+      Domain="$(AssetDomain)"
+      DefsRoot="$(ModDefsRoot)"
+      AssetsRoot="$(ModAssetsRoot)"
+      SchemaFile="$(MSBuildThisFileDirectory)schemas\def.1.json"
+    >
+      <Output TaskParameter="Created" ItemName="_CreatedDefinition" />
+    </ExpandDefinitions>
+    <PropertyGroup>
+      <_ModAssetsFull>$([System.IO.Path]::GetFullPath('$(ModAssetsRoot)'))</_ModAssetsFull>
+    </PropertyGroup>
+    <ItemGroup>
+      <Content Include="@(_CreatedDefinition)">
+        <Link>assets$([System.String]::Copy('%(FullPath)').Substring($(_ModAssetsFull.Length)))</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+    </ItemGroup>
+  </Target>
+  <PropertyGroup Condition="'$(ExpandProviderDefinitions)' == 'true' and '$(AssetDomain)' != ''">
+    <_ProviderDefinitionLists>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(Configuration)\definitions</_ProviderDefinitionLists>
+    <_ExpandedLibHostProject>$(MSBuildThisFileDirectory)..\src\ExpandedLib.Build.Host\ExpandedLib.Build.Host.csproj</_ExpandedLibHostProject>
+    <_ExpandedLibHostAssembly>$(MSBuildThisFileDirectory)..\src\ExpandedLib.Build.Host\bin\$(Configuration)\ExpandedLib.Build.Host.dll</_ExpandedLibHostAssembly>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_ProviderDefinitionLists)' != ''">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ExpandedLib.BuiltDefinitions</_Parameter1>
+      <_Parameter2>$(AssetDomain)</_Parameter2>
+    </AssemblyAttribute>
+    <ProjectReference
+      Include="$(_ExpandedLibHostProject)"
+      ReferenceOutputAssembly="false"
+      Private="false"
+    />
+  </ItemGroup>
+
+  <Target
+    Name="ExpandProviderDefinitionFiles"
+    AfterTargets="CoreCompile"
+    Condition="'$(_ProviderDefinitionLists)' != '' and '$(DesignTimeBuild)' != 'true'"
+  >
+    <Exec
+      Command="dotnet &quot;$(_ExpandedLibHostAssembly)&quot; &quot;@(IntermediateAssembly->'%(FullPath)')&quot; $(AssetDomain) &quot;$(ModAssetsRoot)&quot; &quot;$(_ProviderDefinitionLists)&quot;"
+      StandardOutputImportance="High"
+    />
+  </Target>
+
+  <!-- The Content glob ran before the files above were written, so a new one is added here. -->
+  <Target
+    Name="SelectProviderDefinitionContent"
+    BeforeTargets="GetCopyToOutputDirectoryItems;GetCopyToPublishDirectoryItems"
+    Condition="'$(_ProviderDefinitionLists)' != '' and Exists('$(_ProviderDefinitionLists)\withheld.txt')"
+  >
+    <ReadLinesFromFile File="$(_ProviderDefinitionLists)\created.txt">
+      <Output TaskParameter="Lines" ItemName="_CreatedProviderLine" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(_ProviderDefinitionLists)\withheld.txt">
+      <Output TaskParameter="Lines" ItemName="_WithheldDefinition" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(_ProviderDefinitionLists)\shipped.txt">
+      <Output TaskParameter="Lines" ItemName="_ShippedLine" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(_ProviderDefinitionLists)\restored.txt">
+      <Output TaskParameter="Lines" ItemName="_RestoredDefinition" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <!-- A transform keeps the metadata of the line, which is the path below the assets root. -->
+      <_CreatedProviderDefinition Include="@(_CreatedProviderLine)">
+        <Source>$(ModAssetsRoot)\%(Identity)</Source>
+        <TargetPath>assets\%(Identity)</TargetPath>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </_CreatedProviderDefinition>
+      <!-- Always: the output may hold the tracked file, which is the newer of the two. -->
+      <_ShippedDefinition Include="@(_ShippedLine)">
+        <Source>$(_ProviderDefinitionLists)\shipped\%(Identity)</Source>
+        <TargetPath>assets\%(Identity)</TargetPath>
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </_ShippedDefinition>
+      <ContentWithTargetPath Include="@(_CreatedProviderDefinition->'%(Source)')" />
+      <_ReplacedContent Include="@(_WithheldDefinition->'$(ModAssetsRoot)\%(Identity)')" />
+      <_ReplacedContent Include="@(_ShippedDefinition->'$(ModAssetsRoot)\%(Identity)')" />
+      <ContentWithTargetPath Remove="@(_ReplacedContent)" />
+      <ContentWithTargetPath Include="@(_ShippedDefinition->'%(Source)')" />
+    </ItemGroup>
+    <!-- Copies of an earlier build, made while the file still shipped as it stood or as it did not. -->
+    <Delete Files="@(_WithheldDefinition->'$(OutDir)assets\%(Identity)')" />
+    <Delete Files="@(_RestoredDefinition->'$(OutDir)assets\%(Identity)')" />
+  </Target>
+</Project>

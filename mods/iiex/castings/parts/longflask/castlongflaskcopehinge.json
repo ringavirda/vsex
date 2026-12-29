@@ -1,0 +1,54 @@
+{
+  "blank": "castlongflaskcopehinge",
+  "size": [
+    1.8,
+    2.0,
+    4.0
+  ],
+  "form": {
+    "shape": "items/cast-longflask-copehinge-proposed.json",
+    "sha": "e7482d5",
+    "groups": [
+      "Leaf",
+      "NeckA",
+      "NeckAJ",
+      "NeckB",
+      "NeckBJ",
+      "KnuckleA",
+      "KnuckleB",
+      "Stop"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 2,
+    "for": "casting-longflask#7"
+  },
+  "type": "castlongflaskcopehinge",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": -2.65
+    },
+    "y": {
+      "axis": "z",
+      "offset": 4.0
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 1.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castlongflaskcopehinge.json",
+      "right": "../../../assets/iiex/shapes/casting/floorflask-filling-castlongflaskcopehinge-right.json"
+    }
+  }
+}

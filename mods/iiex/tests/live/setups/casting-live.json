@@ -1,0 +1,2284 @@
+{
+  "setup": "casting-live",
+  "live": "player break",
+  "description": "A floor flask rammed and pressed twice with the casing plate pattern, a long flask rammed and pressed with one beam, and a sand casting bed carved to its first sow, each of them twice, poured full of pig iron down its own canal and then broken sneaking with the metal still liquid. One floor flask stands on an iron floor and one on rock; both are poured full, 640 u, broken, and puddle 100 u cells on the floor under them. One long flask and one bed have an iron floor under them and one of each is over an open cell. The long flask spills from its pit course: over the iron floor under the pit its metal puddles as 100 u cells across the pit, 1000 u of the 1366 u held, and over an open cell it is lost. The bed over the iron floor puddles 100 u at its basin and at its first sow's cell and over an open cell loses its metal. Live only: the harness has no player to break with.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:knife-generic-iron"
+  ],
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "1": {
+        "id": "start0",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "p": {
+        "run": "feed0",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "a": {
+        "id": "end0",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "2": {
+        "id": "start1",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "q": {
+        "run": "feed1",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "b": {
+        "id": "end1",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "3": {
+        "id": "start2",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "r": {
+        "run": "feed2",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "c": {
+        "id": "end2",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "4": {
+        "id": "start3",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "s": {
+        "run": "feed3",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "d": {
+        "id": "end3",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "S": {
+        "id": "start-a",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "=": {
+        "run": "feed-a",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end-a",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "B": {
+        "id": "bed-a",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "h": {
+        "cells": "bed-a"
+      },
+      "T": {
+        "id": "start-b",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "+": {
+        "run": "feed-b",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "e": {
+        "id": "end-b",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "C": {
+        "id": "bed-b",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "k": {
+        "cells": "bed-b"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "F": {
+        "code": "iiex:castiron-floor-fire"
+      }
+    },
+    "layers": {
+      "2": [
+        "................",
+        "................",
+        ".gg..gg.........",
+        "g..gg..g........",
+        "g..gg..g........",
+        ".ag..bg.........",
+        ".p...q..........",
+        ".p...q..........",
+        ".1...2..........",
+        "................",
+        "gggggg..gggggg..",
+        "ghhhhg..gkkkkg..",
+        "ghhhhg..gkkkkg..",
+        "ghhhhg..gkkkkg..",
+        "ghhhhg..gkkkkg..",
+        "ghhhhg..gkkkkg..",
+        "gBhhhg..gCkkkg..",
+        "gEgggg..gegggg..",
+        ".=.......+......",
+        ".S.......T......"
+      ],
+      "1": [
+        "gggggggggg..gg..",
+        "gggggggggg..gg..",
+        "FFFggggggg..gg..",
+        "FFFggggggg..gg..",
+        "FFFggggggg..gg..",
+        "ggggggggggcgggdg",
+        "ggggggggggrgggsg",
+        "ggggggggggrgggsg",
+        "gggggggggg3ggg4g",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gFFFFgggg....ggg",
+        "gFFFFgggg....ggg",
+        "gFFFFgggg....ggg",
+        "gFFFFgggg....ggg",
+        "gFFFFgggg....ggg",
+        "gFFFFgggg....ggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg"
+      ],
+      "0": [
+        "ggggggggggFFgg..",
+        "ggggggggggFFgg..",
+        "ggggggggggFFgg..",
+        "ggggggggggFFgg..",
+        "ggggggggggFFgg..",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg",
+        "gggggggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 2
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 16
+        },
+        "seconds": 32.5
+      },
+      "gives": {
+        "iiex:bolt": 16
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          3,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          6,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "place": {
+        "id": "flask-a",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask-a"
+      }
+    },
+    {
+      "place": {
+        "id": "flask-b",
+        "code": "iiex:casting-floorflask-floor-n",
+        "at": [
+          5,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask-b"
+      }
+    },
+    {
+      "place": {
+        "id": "long-a",
+        "code": "iiex:casting-longflask-fire-n",
+        "at": [
+          10,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "long-a",
+        "to": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 5
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "place": {
+        "id": "long-b",
+        "code": "iiex:casting-longflask-fire-n",
+        "at": [
+          14,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "long-b",
+        "to": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 5
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-item-plate",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castcasingplates"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-item-structural",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castbeam"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask-a"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:pattern-castcasingplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          2,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:pattern-castcasingplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask-a"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask-b"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:pattern-castcasingplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:pattern-castcasingplates"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask-b"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesideeast",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copewest",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesidemiddle",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendnorth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendsouth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copebar",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copehinge",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeanchor",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "wait": 0
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 8
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "CopeFitted",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a",
+          "cell": [
+            0,
+            -1,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a",
+          "cell": [
+            0,
+            -1,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:pattern-castbeam"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "Pressed",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a",
+          "cell": [
+            0,
+            -1,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a",
+          "cell": [
+            -2,
+            1,
+            3
+          ]
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "CopeOpen",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a",
+          "cell": [
+            0,
+            -1,
+            2
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "CopeSand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a",
+          "cell": [
+            0,
+            0,
+            3
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-a",
+          "cell": [
+            0,
+            0,
+            0
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp2",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-a"
+        },
+        "member": "Wedged",
+        "equals": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesideeast",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copewest",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copesidemiddle",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendnorth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeendsouth",
+          "count": 1
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copebar",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copehinge",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:cast-longflask-copeanchor",
+          "count": 2
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "wait": 0
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 8
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b"
+        },
+        "with": {
+          "stack": "game:rod-iron",
+          "count": 4
+        },
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "CopeFitted",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b",
+          "cell": [
+            0,
+            -1,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b",
+          "cell": [
+            0,
+            -1,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:pattern-castbeam"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "Pressed",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b",
+          "cell": [
+            0,
+            -1,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b",
+          "cell": [
+            -2,
+            1,
+            3
+          ]
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "CopeOpen",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b",
+          "cell": [
+            0,
+            -1,
+            2
+          ]
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "control": "cope",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "CopeSand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b",
+          "cell": [
+            0,
+            0,
+            3
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "long-b",
+          "cell": [
+            0,
+            0,
+            0
+          ]
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "control": "cramp2",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "long-b"
+        },
+        "member": "Wedged",
+        "equals": true
+      }
+    },
+    {
+      "complete": {
+        "of": "bed-a"
+      }
+    },
+    {
+      "complete": {
+        "of": "bed-b"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          2,
+          16
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          2,
+          16
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          9,
+          2,
+          16
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          2,
+          16
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    }
+  ],
+  "seconds": 90,
+  "record": {},
+  "during": [
+    {
+      "every": 3,
+      "from": 26,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start0"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1500
+          ]
+        }
+      },
+      "when": [
+        {
+          "at": {
+            "of": "flask-a"
+          },
+          "block": "iiex:casting-floorflask-floor-n"
+        },
+        {
+          "at": {
+            "of": "flask-a"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "max": 639
+        }
+      ]
+    },
+    {
+      "every": 3,
+      "from": 26,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1500
+          ]
+        }
+      },
+      "when": [
+        {
+          "at": {
+            "of": "flask-b"
+          },
+          "block": "iiex:casting-floorflask-floor-n"
+        },
+        {
+          "at": {
+            "of": "flask-b"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "max": 639
+        }
+      ]
+    },
+    {
+      "every": 3,
+      "from": 10,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1500
+          ]
+        }
+      },
+      "when": [
+        {
+          "at": {
+            "of": "long-a"
+          },
+          "block": "iiex:casting-longflask-fire-n"
+        },
+        {
+          "at": {
+            "of": "long-a"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "max": 1365
+        }
+      ]
+    },
+    {
+      "every": 3,
+      "from": 10,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1500
+          ]
+        }
+      },
+      "when": [
+        {
+          "at": {
+            "of": "long-b"
+          },
+          "block": "iiex:casting-longflask-fire-n"
+        },
+        {
+          "at": {
+            "of": "long-b"
+          },
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "max": 1365
+        }
+      ]
+    },
+    {
+      "every": 3,
+      "from": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start-a"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1500
+          ]
+        }
+      },
+      "when": [
+        {
+          "at": {
+            "of": "bed-a"
+          },
+          "block": "iiex:casting-sandbed-n"
+        },
+        {
+          "at": [
+            3,
+            2,
+            16
+          ],
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "max": 1619
+        }
+      ]
+    },
+    {
+      "every": 3,
+      "from": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start-b"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1500
+          ]
+        }
+      },
+      "when": [
+        {
+          "at": {
+            "of": "bed-b"
+          },
+          "block": "iiex:casting-sandbed-n"
+        },
+        {
+          "at": [
+            11,
+            2,
+            16
+          ],
+          "member": "BEBehaviorMoltenCell.CellAmount",
+          "max": 1619
+        }
+      ]
+    },
+    {
+      "at": 41,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "flask-a"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 640
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "flask-b"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 640
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "long-a"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 1366
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "long-b"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 1366
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              2,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 1620
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              2,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 1620
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "bed-a"
+            },
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              16
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              2,
+              16
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              2,
+              16
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "bed-b"
+            },
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              9,
+              2,
+              16
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              2,
+              16
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              2,
+              16
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "flask-a"
+            },
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              4
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              2,
+              4
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              3
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              2,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              0,
+              2,
+              2
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "flask-b"
+            },
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              2,
+              4
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              6,
+              2,
+              4
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              6,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              6,
+              2,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              2,
+              3
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              2,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              2,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              4,
+              2,
+              2
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "long-a"
+            },
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              2,
+              4
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              4
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              4
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              3
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              2
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              2
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              2
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              1
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              1
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              1
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              3
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              3
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              2
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              2
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              2
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              1
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              1
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              1
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              0
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              0
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              10,
+              1,
+              0
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              0
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              0
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 100
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              11,
+              1,
+              0
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:ingot-pigiron"
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "long-b"
+            },
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              14,
+              2,
+              4
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              14,
+              1,
+              4
+            ],
+            "block": "game:air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              1,
+              4
+            ],
+            "block": "game:air"
+          }
+        }
+      ]
+    }
+  ],
+  "pack": {
+    "scope": "stacks",
+    "ends": {
+      "standing": []
+    },
+    "gathered": {
+      "game:charcoal": 8,
+      "game:paper-parchment": 8,
+      "game:burnedbrick-fire": 274,
+      "game:clay-fire": 100,
+      "game:metalnailsandstrips-iron": 10,
+      "game:mortar": 40,
+      "game:plank-oak": 64,
+      "game:resin": 6,
+      "game:hammer-iron": 2,
+      "game:chisel-iron": 2,
+      "game:knife-generic-iron": 2,
+      "game:sand-granite": 26,
+      "game:clay-blue": 2,
+      "game:rod-iron": 8
+    },
+    "grants": [
+      {
+        "code": "iiex:boltblank",
+        "count": 16,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:screwplate-iron",
+        "count": 2,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 12,
+        "until": "CL1"
+      }
+    ],
+    "after": {
+      "iiex/setups/casting-plant-foundry": 2
+    }
+  }
+}

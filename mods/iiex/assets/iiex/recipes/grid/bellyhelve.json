@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Belly Helve (from diagram)",
+    "ingredientPattern": "SP",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-bellyhelve",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-bellyhelve-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "S": {
+        "type": "item",
+        "code": "iiex:cast-bellyhelve-stock",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-oak",
+        "quantity": 3
+      }
+    }
+  }
+]

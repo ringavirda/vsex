@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/bushblankbrass",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "brass", "quantity": 269 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:bushblank-brass", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-bushblankbrass", "temperature": 960 },
+  "show": { "filling": "iiex:casting/smallflask-filling-bushblankbrass" },
+  "work": { "metals": ["game:ingot-brass"], "fill": "chain", "exposure": 1.35 }
+}

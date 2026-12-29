@@ -1,0 +1,92 @@
+{
+  "code": "pipe",
+  "class": "iiex.BlockFluidIntake",
+  "entityClass": "iiex.BlockEntityFluidIntake",
+  "attributes": {
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 2
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "fluidintake"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "s",
+        "w",
+        "e"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-fluidintake-s"
+    ],
+    "iiex": [
+      "*-fluidintake-s"
+    ]
+  },
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:pipe/fluidintake",
+      "rotateY": 180
+    },
+    "*-e": {
+      "base": "iiex:pipe/fluidintake",
+      "rotateY": 90
+    },
+    "*-s": {
+      "base": "iiex:pipe/fluidintake",
+      "rotateY": 0
+    },
+    "*-w": {
+      "base": "iiex:pipe/fluidintake",
+      "rotateY": 270
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/chute",
+    "break": "game:block/chute",
+    "hit": "game:block/chute",
+    "walk": "game:walk/stone"
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

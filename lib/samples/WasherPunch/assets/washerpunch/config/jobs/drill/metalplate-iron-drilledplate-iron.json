@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "washerpunch:drill/metalplate-iron-drilledplate-iron",
+  "machine": "washerpunch:drill",
+  "inputs": [{ "type": "item", "code": "game:metalplate-iron" }],
+  "outputs": [{ "type": "item", "code": "washerpunch:drilledplate-iron" }],
+  "show": { "seat": "table" },
+  "work": { "step": "drill", "material": "wroughtiron", "removed": 1.5 }
+}

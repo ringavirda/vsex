@@ -1,0 +1,84 @@
+{
+  "code": "manualfluidpump",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    ]
+  },
+  "class": "iiex.BlockManualFluidPump",
+  "entityClass": "iiex.BlockEntityManualFluidPump",
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "Animatable"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:manualfluidpump",
+      "rotateY": 0
+    },
+    "*-e": {
+      "base": "iiex:manualfluidpump",
+      "rotateY": 270
+    },
+    "*-s": {
+      "base": "iiex:manualfluidpump",
+      "rotateY": 180
+    },
+    "*-w": {
+      "base": "iiex:manualfluidpump",
+      "rotateY": 90
+    }
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/chute",
+    "break": "game:block/chute",
+    "hit": "game:block/chute",
+    "walk": "game:walk/stone"
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/metal/corroded/normal4"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

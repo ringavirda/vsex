@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Bagge Blowing Machine (from diagram)",
+    "ingredientPattern": "BM",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "bbm:diagram-blower",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "bbm:blower-{brick}-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "quantity": 6
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
+      }
+    }
+  }
+]

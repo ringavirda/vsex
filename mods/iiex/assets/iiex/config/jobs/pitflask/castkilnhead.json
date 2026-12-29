@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castkilnhead",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 4150 }],
+  "outputs": [{ "type": "item", "code": "iiex:cast-kiln-head", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castkilnhead", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castkilnhead" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.16
+  }
+}

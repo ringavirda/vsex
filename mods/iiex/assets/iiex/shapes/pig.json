@@ -1,0 +1,312 @@
+{
+ "editor": {
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textureSizes": {},
+ "textures": {
+  "iron": "game:block/metal/tarnished/iron"
+ },
+ "elements": [
+  {
+   "name": "Pig",
+   "from": [
+    0.25,
+    0,
+    7
+   ],
+   "to": [
+    15.5,
+    1,
+    8
+   ],
+   "rotationOrigin": [
+    0.25,
+    0,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron",
+     "uv": [
+      0.5,
+      1.0,
+      15.75,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#iron",
+     "uv": [
+      11.0,
+      13.5,
+      12.0,
+      14.5
+     ]
+    },
+    "south": {
+     "texture": "#iron",
+     "uv": [
+      0.0,
+      11.0,
+      15.25,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "#iron",
+     "uv": [
+      4.0,
+      10.5,
+      5.0,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "#iron",
+     "uv": [
+      0.0,
+      13.0,
+      15.25,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "#iron",
+     "uv": [
+      0.0,
+      7.5,
+      15.25,
+      8.5
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "PigSide",
+     "from": [
+      0.0,
+      0,
+      1
+     ],
+     "to": [
+      13.25,
+      1,
+      2
+     ],
+     "rotationOrigin": [
+      0.0,
+      0,
+      1
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron",
+       "uv": [
+        1.5,
+        11.5,
+        14.75,
+        12.5
+       ]
+      },
+      "east": {
+       "texture": "#iron",
+       "uv": [
+        9.5,
+        4.0,
+        10.5,
+        5.0
+       ]
+      },
+      "south": {
+       "texture": "#iron",
+       "uv": [
+        2.0,
+        14.0,
+        15.25,
+        15.0
+       ]
+      },
+      "west": {
+       "texture": "#iron",
+       "uv": [
+        8.0,
+        10.0,
+        9.0,
+        11.0
+       ]
+      },
+      "up": {
+       "texture": "#iron",
+       "uv": [
+        2.5,
+        8.0,
+        15.75,
+        9.0
+       ]
+      },
+      "down": {
+       "texture": "#iron",
+       "uv": [
+        0.0,
+        14.0,
+        13.25,
+        15.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "PigStubBack",
+     "from": [
+      13.25,
+      0,
+      1
+     ],
+     "to": [
+      13.95,
+      1,
+      2
+     ],
+     "rotationOrigin": [
+      13.25,
+      0,
+      1
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron",
+       "uv": [
+        15.0,
+        11.5,
+        15.7,
+        12.5
+       ]
+      },
+      "east": {
+       "texture": "#iron",
+       "uv": [
+        1.0,
+        11.5,
+        2.0,
+        12.5
+       ]
+      },
+      "south": {
+       "texture": "#iron",
+       "uv": [
+        12.0,
+        1.5,
+        12.7,
+        2.5
+       ]
+      },
+      "west": {
+       "texture": "#iron",
+       "uv": [
+        9.0,
+        8.5,
+        10.0,
+        9.5
+       ]
+      },
+      "up": {
+       "texture": "#iron",
+       "uv": [
+        4.5,
+        6.0,
+        5.2,
+        7.0
+       ]
+      },
+      "down": {
+       "texture": "#iron",
+       "uv": [
+        2.5,
+        7.5,
+        3.2,
+        8.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "PigStubChip",
+     "from": [
+      13.95,
+      0,
+      1
+     ],
+     "to": [
+      14.95,
+      0.8,
+      2
+     ],
+     "rotationOrigin": [
+      13.95,
+      0,
+      1
+     ],
+     "faces": {
+      "north": {
+       "texture": "#iron",
+       "uv": [
+        12.0,
+        4.5,
+        13.0,
+        5.3
+       ]
+      },
+      "east": {
+       "texture": "#iron",
+       "uv": [
+        5.5,
+        5.5,
+        6.5,
+        6.3
+       ]
+      },
+      "south": {
+       "texture": "#iron",
+       "uv": [
+        6.5,
+        13.0,
+        7.5,
+        13.8
+       ]
+      },
+      "west": {
+       "texture": "#iron",
+       "uv": [
+        1.5,
+        5.0,
+        2.5,
+        5.8
+       ]
+      },
+      "up": {
+       "texture": "#iron",
+       "uv": [
+        3.0,
+        14.0,
+        4.0,
+        15.0
+       ]
+      },
+      "down": {
+       "texture": "#iron",
+       "uv": [
+        3.5,
+        5.5,
+        4.5,
+        6.5
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

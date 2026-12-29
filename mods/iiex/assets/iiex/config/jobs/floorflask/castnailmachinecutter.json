@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castnailmachinecutter",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 140 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-nailmachine-cutter", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castnailmachinecutter",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castnailmachinecutter"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.38
+  }
+}

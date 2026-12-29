@@ -1,0 +1,144 @@
+{
+  "shape": "floorflask-filling-castlongflaskcopehinge-right-proposed.json",
+  "pour": {
+    "station": "floor",
+    "mould": "open",
+    "cast": "castlongflaskcopehinge",
+    "pattern": "pattern-castlongflaskcopehinge",
+    "pieces": [
+      {
+        "at": [
+          -1,
+          0,
+          0,
+          28.65,
+          0,
+          0,
+          1,
+          4,
+          0,
+          1,
+          0,
+          -7.499999999999999,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          -1,
+          0,
+          0,
+          28.65,
+          0,
+          0,
+          1,
+          4,
+          0,
+          1,
+          0,
+          5.500000000000001,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            -7.5,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.5,
+            13.5,
+            -7.5,
+            23,
+            14,
+            -6.5
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.5,
+            13.5,
+            5.5,
+            23,
+            14,
+            6.5
+          ]
+        ],
+        "into": 2
+      }
+    ],
+    "fill": "chain",
+    "order": "columns",
+    "units": {
+      "perPiece": 12,
+      "share": 0
+    },
+    "cavity": [
+      [
+        20.2,
+        10,
+        -7.499999999999999,
+        22,
+        14,
+        -5.499999999999999
+      ],
+      [
+        20.2,
+        10,
+        5.500000000000001,
+        22,
+        14,
+        7.500000000000001
+      ]
+    ],
+    "exposure": 5.9615,
+    "job": {
+      "count": 2,
+      "for": "casting-longflask#7"
+    },
+    "fit": 21,
+    "class": "frame",
+    "side": "right"
+  }
+}

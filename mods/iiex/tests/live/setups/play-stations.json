@@ -1,0 +1,684 @@
+{
+  "setup": "play-stations",
+  "live": "playthrough",
+  "description": "The first stage of the playthrough, run from a pack of gathered materials: an iron anvil set down and iron ingots, each heated to 1100 C and put on it by hand, smithed in turn into a bundle of bolt blanks, the screw plate and the vice's leg, hinged leg, two jaws, screw blank and spring, two bolts and the vice screw threaded from their blanks by a held right click with the screw plate and the blanks in the off hand, the office table crafted, placed and topped, a plank in hand and nails in the hotbar making it the drawing table, its candles paid from the pack, the workbench frame crafted and placed, the leg vice crafted from the smithed vice set and the bench completed, its top and vice paid from the pack, the molten canal diagram drafted at the table and a straight canal piece worked at the bench: the hammer held for its step on the bill laid in the grid, the diagram in the bench's diagram slot. Stand-in: no piece is struck voxel by voxel; the call of Smith sets the anvil's voxels to the recipe's and runs CheckIfFinished. The canal's north and south ends are left open on purpose. A vanilla ore bomb is set in the middle of a 13 x 13 ironstone seam laid 3 thick between shale, as the generator lays one, and lit as a lit torch lights it: the bomb breaks seam only and the blocks it drops land in the pack. Stand-in: the seam and the shale are laid by fill and the bomb is lit by the ignite step; the harness's drops are the blocks themselves, not the seam block's lumps.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "plot": [
+    36,
+    16,
+    16
+  ],
+  "load": [
+    "game:workitem-iron"
+  ],
+  "steps": [
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          8,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:boltblank"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:screwplate-iron"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:viceleg-fixed"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:viceleg-hinged"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:vicejaw"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:vicejaw"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:vicescrewblank"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:vicespring"
+        ]
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:boltblank",
+          "count": 2
+        },
+        "seconds": 4.5
+      },
+      "gives": {
+        "iiex:bolt": 2
+      }
+    },
+    {
+      "use": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "iiex:screwplate-iron"
+        },
+        "offHand": {
+          "stack": "iiex:vicescrewblank"
+        },
+        "seconds": 4.5
+      },
+      "gives": {
+        "iiex:vicescrew": 1
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:crafting-officetable-n",
+        "with": {
+          "P": "game:plank-oak"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-officetable-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table",
+        "to": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "game:metalnailsandstrips-iron"
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "stack": "game:plank-oak"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "block": "iiex:crafting-designtable-n"
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "IsConstructed",
+        "matches": "true"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:crafting-workbench-n",
+        "with": {
+          "P": "game:plank-oak"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:legvice"
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "IsConstructed",
+        "matches": "true"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-canal",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "SelectedType",
+        "matches": "molten-canal"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:molten-canal-straight-fire-ns",
+        "recipe": "iiex:molten canal (straight, fire brick)"
+      }
+    },
+    {
+      "place": {
+        "id": "canal",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "at": [
+          5,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-shale",
+        "from": [
+          24,
+          0,
+          2
+        ],
+        "to": [
+          36,
+          2,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-shale",
+        "from": [
+          24,
+          6,
+          2
+        ],
+        "to": [
+          36,
+          8,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "iiex:seamore-ironstone",
+        "from": [
+          24,
+          3,
+          2
+        ],
+        "to": [
+          36,
+          3,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "iiex:seamore-ironstone",
+        "from": [
+          24,
+          5,
+          2
+        ],
+        "to": [
+          36,
+          5,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "iiex:seamore-ironstone",
+        "from": [
+          24,
+          4,
+          2
+        ],
+        "to": [
+          29,
+          4,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "iiex:seamore-ironstone",
+        "from": [
+          31,
+          4,
+          2
+        ],
+        "to": [
+          36,
+          4,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "iiex:seamore-ironstone",
+        "from": [
+          30,
+          4,
+          2
+        ],
+        "to": [
+          30,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "iiex:seamore-ironstone",
+        "from": [
+          30,
+          4,
+          9
+        ],
+        "to": [
+          30,
+          4,
+          14
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bomb",
+        "code": "game:bomb-ore",
+        "at": [
+          30,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "ignite": {
+        "at": {
+          "of": "bomb"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bomb"
+        },
+        "member": "IsLit",
+        "equals": true
+      }
+    },
+    {
+      "wait": 6
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bomb"
+        },
+        "block": "game:bomb-*",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          30,
+          6,
+          8
+        ],
+        "block": "game:rock-shale",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          30,
+          0,
+          8
+        ],
+        "block": "game:rock-shale"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          36,
+          8,
+          14
+        ],
+        "block": "game:rock-shale"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          24,
+          2,
+          2
+        ],
+        "block": "game:rock-shale"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          36,
+          6,
+          8
+        ],
+        "block": "game:rock-shale"
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:plank-*": 18,
+      "game:metalnailsandstrips-iron": 5,
+      "game:candle": 3,
+      "game:rod-iron": 1,
+      "game:charcoal": 1,
+      "game:paper-parchment": 1,
+      "game:clay-fire": 8,
+      "game:burnedbrick-fire": 6,
+      "game:mortar": 1,
+      "game:hammer-iron": 1,
+      "game:ingot-iron": 8,
+      "game:anvil-iron": 1,
+      "game:bomb-ore": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "iiex:diagram-molten-canal": 1
+      },
+      "standing": [
+        "iiex:crafting-designtable-*",
+        "iiex:crafting-workbench-*",
+        "iiex:molten-canal-straight-*"
+      ]
+    }
+  }
+}

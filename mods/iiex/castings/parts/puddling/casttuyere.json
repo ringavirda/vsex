@@ -1,0 +1,50 @@
+{
+  "blank": "casttuyere",
+  "size": [
+    8.0,
+    8.0,
+    14.0
+  ],
+  "form": {
+    "shape": "items/cast-tuyere-proposed.json",
+    "sha": "80709a1",
+    "groups": [
+      "Tuyere"
+    ]
+  },
+  "stations": [
+    {
+      "station": "pit",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "furnace#10"
+  },
+  "type": "casttuyere",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 0.0
+    },
+    "y": {
+      "axis": "z",
+      "offset": -2.0
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 10.0
+    }
+  },
+  "cores": [
+    {
+      "feature": "Bore",
+      "print": {
+        "length": 2,
+        "run": "z"
+      }
+    }
+  ],
+  "feeds": "auto"
+}

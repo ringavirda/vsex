@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "iiex:planer/bellyhelve-camring",
+  "machine": "iiex:planer",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:bored-bellyhelve-camring"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bellyhelve-camring"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "removed": 1.0,
+    "wear": 1
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "irontap",
+      "kind": "control",
+      "stage": "sand",
+      "elements": ["Stage3/IronTapBrick", "BareIronTap", "Stage3/IronTapCanal"]
+    }
+  ],
+  "stages": [
+    {"name": "plates", "elements": ["PlateSquare"]},
+    {"name": "first-course", "elements": ["Stage1", "SquareY0"]},
+    {
+      "name": "second-course",
+      "elements": ["Stage2", "Stage4", "SquareY1", "BareCourse1"]
+    },
+    {
+      "name": "iron-tap",
+      "elements": [
+        "Stage3/IronTapBrick",
+        "BareIronTap",
+        "Stage3/IronTapCanal",
+        "Stage3/IronBreast",
+        "Stage3/IronTapPlate/BoltE",
+        "Stage3/IronTapPlate/BoltW"
+      ]
+    },
+    {
+      "name": "iron-tap-plate",
+      "elements": [
+        "Stage3/IronTapPlate/PlateE",
+        "Stage3/IronTapPlate/PlateW",
+        "Stage3/IronTapPlate/PlateTop",
+        "Stage3/IronTapPlate/PlateUnder",
+        "Stage3/IronTrough"
+      ]
+    },
+    {"name": "third-course", "elements": ["Stage5", "SquareY2", "BareCourse2"]},
+    {
+      "name": "tuyere-bricks",
+      "elements": ["Stage6/TuyereBrickW", "Stage6/TuyereBrickE", "BareTuyeres"]
+    },
+    {"name": "north-tuyere", "elements": []},
+    {"name": "south-tuyere", "elements": []},
+    {"name": "sand", "elements": ["Stage7"]}
+  ],
+  "cells": [
+    {"at": [0, 0, 0]},
+    {
+      "at": [-1, 0, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 0, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 0, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 1, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 1, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, 0],
+      "collision": [
+        {"box": [-7, 0, 3, 1, 12, 13], "stage": "sand"},
+        {"box": [0, 0, 0, 16, 16, 16]}
+      ],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "controls": [
+        {
+          "id": "irontap",
+          "box": {"box": [-7, 0, 3, 1, 12, 13], "stage": "sand"}
+        }
+      ]
+    },
+    {
+      "at": [1, 1, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 1, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 2, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 2, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 2, -1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 2, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 2, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 2, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 2, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 2, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    }
+  ]
+}

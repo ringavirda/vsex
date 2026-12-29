@@ -1,0 +1,42 @@
+{
+  "code": "castiron-railing",
+  "class": "iiex.BlockCastIronRailing",
+  "entityClass": "iiex.BlockEntityCastIronRailing",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/iron*",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 64,
+  "shape": {
+    "base": "iiex:castiron/railing-straight"
+  },
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "attributes": {
+    "ignoreServerReplaceableTest": true,
+    "layout": "iiex:structural/railing"
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "emitSideAo": {
+    "all": false
+  },
+  "particlesTextureCode": "mainmaterial"
+}

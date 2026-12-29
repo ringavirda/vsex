@@ -1,0 +1,733 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron"
+ },
+ "elements": [
+  {
+   "name": "West",
+   "from": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "rotationOrigin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "Side",
+     "from": [
+      7.5,
+      0.0,
+      -7.0
+     ],
+     "to": [
+      8.5,
+      8.0,
+      9.0
+     ],
+     "rotationOrigin": [
+      7.5,
+      0.0,
+      -7.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        14.75,
+        6.5,
+        15.75,
+        14.5
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        1.0,
+        16.0,
+        9.0
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.75,
+        1.5,
+        7.75,
+        9.5
+       ],
+       "enabled": false
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        0.25,
+        16.0,
+        8.25
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        14.75,
+        0.0,
+        15.75,
+        16.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.25,
+        0.0,
+        12.25,
+        16.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "Lug",
+       "from": [
+        -1.0,
+        6.0,
+        13.0
+       ],
+       "to": [
+        0.0,
+        8.0,
+        15.0
+       ],
+       "rotationOrigin": [
+        -1.0,
+        6.0,
+        13.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          2.0,
+          14.0,
+          3.0,
+          16.0
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          9.25,
+          12.0,
+          11.25,
+          14.0
+         ],
+         "enabled": false
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.0,
+          11.75,
+          11.0,
+          13.75
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.75,
+          4.75,
+          3.75,
+          6.75
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          4.0,
+          12.25,
+          5.0,
+          14.25
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          5.5,
+          6.75,
+          6.5,
+          8.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Side2",
+     "from": [
+      7.5,
+      0.0,
+      9.0
+     ],
+     "to": [
+      8.5,
+      8.0,
+      23.0
+     ],
+     "rotationOrigin": [
+      7.5,
+      0.0,
+      9.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.0,
+        4.5,
+        9.0,
+        12.5
+       ],
+       "enabled": false
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        2.0,
+        4.75,
+        16.0,
+        12.75
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.0,
+        2.0,
+        10.0,
+        10.0
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        1.5,
+        14.5,
+        9.5
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.0,
+        0.25,
+        5.0,
+        14.25
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        12.5,
+        1.5,
+        13.5,
+        15.5
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Staple",
+   "from": [
+    -2.5,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -2.5,
+    0.0,
+    0.0
+   ],
+   "rotationOrigin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "Staple_Side",
+     "from": [
+      7.5,
+      0.0,
+      -7.0
+     ],
+     "to": [
+      8.5,
+      8.0,
+      7.0
+     ],
+     "rotationOrigin": [
+      7.5,
+      0.0,
+      -7.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.0,
+        1.5,
+        4.0,
+        9.5
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.25,
+        6.5,
+        14.25,
+        14.5
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.75,
+        2.75,
+        8.75,
+        10.75
+       ],
+       "enabled": false
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        3.0,
+        14.5,
+        11.0
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.5,
+        1.25,
+        7.5,
+        15.25
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.25,
+        0.0,
+        8.25,
+        14.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "Staple_StapleLegN",
+       "from": [
+        -1.0,
+        7.0,
+        0.0
+       ],
+       "to": [
+        0.0,
+        7.5,
+        0.5
+       ],
+       "rotationOrigin": [
+        -1.0,
+        7.0,
+        0.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          11.25,
+          10.5,
+          12.25,
+          11.0
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.5,
+          7.25,
+          1.0,
+          7.75
+         ],
+         "enabled": false
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.5,
+          3.75,
+          1.5,
+          4.25
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.75,
+          1.0,
+          8.25,
+          1.5
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          11.75,
+          7.75,
+          12.75,
+          8.25
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          0.5,
+          6.5,
+          1.5,
+          7.0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Staple_StapleLegS",
+       "from": [
+        -1.0,
+        7.0,
+        1.5
+       ],
+       "to": [
+        0.0,
+        7.5,
+        2.0
+       ],
+       "rotationOrigin": [
+        -1.0,
+        7.0,
+        1.5
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          7.75,
+          10.75,
+          8.75,
+          11.25
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.75,
+          13.75,
+          9.25,
+          14.25
+         ],
+         "enabled": false
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          14.5,
+          6.0,
+          15.5,
+          6.5
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.25,
+          8.75,
+          1.75,
+          9.25
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          14.75,
+          12.25,
+          15.75,
+          12.75
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.5,
+          14.0,
+          2.5,
+          14.5
+         ]
+        }
+       }
+      },
+      {
+       "name": "Staple_StapleBow",
+       "from": [
+        -1.0,
+        7.0,
+        0.5
+       ],
+       "to": [
+        -0.5,
+        7.5,
+        1.5
+       ],
+       "rotationOrigin": [
+        -1.0,
+        7.0,
+        0.5
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          6.25,
+          10.0,
+          6.75,
+          10.5
+         ],
+         "enabled": false
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          11.0,
+          15.0,
+          12.0,
+          15.5
+         ]
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          5.75,
+          12.25,
+          6.25,
+          12.75
+         ],
+         "enabled": false
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          1.0,
+          3.25,
+          2.0,
+          3.75
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          10.25,
+          9.25,
+          10.75,
+          10.25
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          5.25,
+          12.75,
+          5.75,
+          13.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Staple_Side2",
+     "from": [
+      7.5,
+      0.0,
+      7.0
+     ],
+     "to": [
+      8.5,
+      8.0,
+      23.0
+     ],
+     "rotationOrigin": [
+      7.5,
+      0.0,
+      7.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        6.75,
+        9.5,
+        14.75
+       ],
+       "enabled": false
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        0.25,
+        16.0,
+        8.25
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        3.75,
+        9.5,
+        11.75
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        2.0,
+        16.0,
+        10.0
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        0.0,
+        10.5,
+        16.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        12.5,
+        0.0,
+        13.5,
+        16.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "Staple_Lug",
+       "from": [
+        -1.0,
+        6.0,
+        1.0
+       ],
+       "to": [
+        0.0,
+        8.0,
+        3.0
+       ],
+       "rotationOrigin": [
+        -1.0,
+        6.0,
+        1.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#cast-iron1",
+         "uv": [
+          3.75,
+          13.25,
+          4.75,
+          15.25
+         ]
+        },
+        "east": {
+         "texture": "#cast-iron1",
+         "uv": [
+          4.0,
+          12.5,
+          6.0,
+          14.5
+         ],
+         "enabled": false
+        },
+        "south": {
+         "texture": "#cast-iron1",
+         "uv": [
+          14.0,
+          3.5,
+          15.0,
+          5.5
+         ]
+        },
+        "west": {
+         "texture": "#cast-iron1",
+         "uv": [
+          13.5,
+          1.25,
+          15.5,
+          3.25
+         ]
+        },
+        "up": {
+         "texture": "#cast-iron1",
+         "uv": [
+          11.0,
+          4.75,
+          12.0,
+          6.75
+         ]
+        },
+        "down": {
+         "texture": "#cast-iron1",
+         "uv": [
+          8.75,
+          12.0,
+          9.75,
+          14.0
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

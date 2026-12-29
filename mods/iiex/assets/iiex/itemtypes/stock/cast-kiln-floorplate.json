@@ -1,0 +1,51 @@
+{
+  "code": "cast-kiln-floorplate",
+  "shape": {
+    "base": "iiex:item/cast-kiln-floorplate"
+  },
+  "maxstacksize": 4,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributes": {
+    "materialUnits": 505,
+    "itemViews": {
+      "kind": "plate"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/cast-kiln-floorplate",
+        "stackingTextures": {
+          "metal": "iiex:block/metal/castiron"
+        },
+        "stackingCapacity": 20,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 1.0,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.05,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

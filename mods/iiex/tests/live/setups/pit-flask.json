@@ -1,0 +1,540 @@
+{
+  "setup": "pit-flask",
+  "live": "player break",
+  "description": "The pit flask as a player gets it: the sand cell diagram drafted at the design table, a pit dug three courses deep into the ground with a copper pickaxe, 2 by 2, with a canal run to the west launder face of the top course, the flask in it (placed by the world with its sand courses free, standing for the aim of the diagram with sand in the off hand, which flask-pit-aim proves), the stock diagram drafted and the roller blanks pattern carved at the bench, the flask rammed full with green sand and the pattern pressed twice, once for each blank, then cast iron poured down the canal at a cupola tap's 100 u a second until the two blank cavities hold 7360 u, left to set and shaken out empty-handed as 2 roller blanks.",
+  "mods": [
+    "iiex"
+  ],
+  "load": ["game:knife-generic-iron"],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      -1
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "3": [
+        "ggggggggggg",
+        "ggggggggggg",
+        "S===Egggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "2": [
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "1": [
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ],
+      "0": [
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg",
+        "ggggggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:patternboard",
+        "times": 1
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          3,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          7,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-molten-smallflask",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          5,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          5,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          6,
+          3,
+          1
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          5,
+          2,
+          0
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          5,
+          2,
+          1
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          6,
+          2,
+          0
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          6,
+          2,
+          1
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          5,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          5,
+          1,
+          1
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          6,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "break": {
+        "at": [
+          6,
+          1,
+          1
+        ],
+        "with": {
+          "stack": "game:pickaxe-copper"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "flask",
+        "code": "iiex:casting-floorflask-pit-n",
+        "at": [
+          5,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flask"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "table"
+        },
+        "output": "iiex:diagram-item-stock",
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:pattern-castrollerblanks"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:greensand",
+        "with": {
+          "S": "game:sand-granite",
+          "C": "game:clay-blue"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "flask"
+        },
+        "with": {
+          "stack": "iiex:greensand"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "Sand",
+        "equals": "Full"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castrollerblanks"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          3,
+          0
+        ],
+        "with": {
+          "stack": "iiex:pattern-castrollerblanks"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flask"
+        },
+        "member": "HasImpression",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 122,
+  "steady": [
+    118,
+    120
+  ],
+  "checks": [
+    {
+      "id": "a",
+      "says": "the two blank cavities never take more than their 7360 u",
+      "always": {
+        "series": "flask.metal",
+        "max": 7360
+      }
+    },
+    {
+      "id": "b",
+      "says": "the shaken-out flask is bare sand again with its impression gone",
+      "window": "steady",
+      "always": {
+        "series": "flask.state",
+        "equals": "bare"
+      }
+    }
+  ],
+  "record": {
+    "runs": {
+      "feed": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "flask": {
+        "series": {
+          "metal": {
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": {
+                    "member": "BEBehaviorMoltenCell.MaxUnitCapacity"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              {
+                "when": {
+                  "member": "HasImpression",
+                  "equals": true
+                },
+                "word": "pressed"
+              },
+              "bare"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "during": [
+    {
+      "every": 1,
+      "from": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-castiron"
+            },
+            100,
+            1500
+          ]
+        }
+      }
+    },
+    {
+      "at": 110,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "flask"
+            },
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 7360
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "flask"
+              },
+              "member": "BEBehaviorMoltenCell.IsHardened",
+              "equals": true
+            },
+            "max": 60,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "flask"
+            },
+            "keep": true,
+            "returns": true
+          },
+          "gives": {
+            "iiex:castrollerblank": 2
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "iiex:castrollerblank",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ],
+  "pack": {
+    "scope": "stacks",
+    "ends": {
+      "stacks": {
+        "iiex:castrollerblank": 2
+      }
+    },
+    "gathered": {
+      "game:charcoal": 2,
+      "game:paper-parchment": 2,
+      "game:plank-oak": 4,
+      "game:resin": 1,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:knife-generic-iron": 1,
+      "game:sand-granite": 8,
+      "game:clay-blue": 1,
+      "game:pickaxe-copper": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

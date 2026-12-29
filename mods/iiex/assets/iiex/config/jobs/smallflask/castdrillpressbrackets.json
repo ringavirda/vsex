@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castdrillpressbrackets",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 101 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-drillpress-brackets", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castdrillpressbrackets",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/smallflask-filling-castdrillpressbrackets"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.139
+  }
+}

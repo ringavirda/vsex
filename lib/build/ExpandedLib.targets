@@ -1,0 +1,257 @@
+<Project>
+  <!--
+    ============================================================================================
+    DERIVED VERSION FACTS. Shipped in the nupkg (build/ExpandedLib.targets) and imported
+    into every consuming project's targets stage, after its project body - so, unlike
+    ExpandedLib.props, everything here sees $(TargetFramework) and $(AssetDomain).
+
+    Compile constants GAME_GE_1_20, GAME_GE_1_21 and GAME_GE_1_22, for a consumer's own source to
+    guard on; a build of the current series defines all three.
+    ============================================================================================
+  -->
+  <PropertyGroup Condition="'$(GameVer)' != ''">
+    <DefineConstants>$(DefineConstants);GAME_GE_1_20;GAME_GE_1_21</DefineConstants>
+    <DefineConstants
+      Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(GameVer)', '1.22'))"
+      >$(DefineConstants);GAME_GE_1_22</DefineConstants>
+  </PropertyGroup>
+
+  <!-- $(ExmodRepoRoot) - where a fresh clone's .game/ lives. The first directory above the project
+       that carries: exmod.json (the manifest names the repo outright); failing that, a .git
+       directory (checked via .git/HEAD - GetDirectoryNameOfFileAbove only tests files, not
+       directories); failing that, a .sln (no exact name to search for, so walked by hand - bounded
+       to six levels, generous for any project depth). Overridable, so a workspace
+       holding several checkouts can point every one of them at one shared .game/; a project
+       with none of the three above it (a lone file dropped somewhere) falls back to its own folder. -->
+  <PropertyGroup Condition="'$(ExmodRepoRoot)' == ''">
+    <_ExmodRootByManifest>$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), 'exmod.json'))</_ExmodRootByManifest>
+    <_ExmodRootByGit Condition="'$(_ExmodRootByManifest)' == ''"
+      >$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), '.git/HEAD'))</_ExmodRootByGit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ExmodRepoRoot)' == '' and '$(_ExmodRootByManifest)' == '' and '$(_ExmodRootByGit)' == ''">
+    <_ExmodSlnDir0>$(MSBuildProjectDirectory)</_ExmodSlnDir0>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_ExmodSlnDir0)' != '' and '$(_ExmodRootBySln)' == ''">
+    <_ExmodRootBySln
+      Condition="$([System.IO.Directory]::GetFiles('$(_ExmodSlnDir0)', '*.sln').Length) != 0"
+      >$(_ExmodSlnDir0)</_ExmodRootBySln>
+    <_ExmodSlnDir1 Condition="'$(_ExmodRootBySln)' == ''"
+      >$([System.IO.Path]::GetDirectoryName('$(_ExmodSlnDir0)'))</_ExmodSlnDir1>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_ExmodSlnDir1)' != '' and '$(_ExmodRootBySln)' == ''">
+    <_ExmodRootBySln
+      Condition="$([System.IO.Directory]::GetFiles('$(_ExmodSlnDir1)', '*.sln').Length) != 0"
+      >$(_ExmodSlnDir1)</_ExmodRootBySln>
+    <_ExmodSlnDir2 Condition="'$(_ExmodRootBySln)' == ''"
+      >$([System.IO.Path]::GetDirectoryName('$(_ExmodSlnDir1)'))</_ExmodSlnDir2>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_ExmodSlnDir2)' != '' and '$(_ExmodRootBySln)' == ''">
+    <_ExmodRootBySln
+      Condition="$([System.IO.Directory]::GetFiles('$(_ExmodSlnDir2)', '*.sln').Length) != 0"
+      >$(_ExmodSlnDir2)</_ExmodRootBySln>
+    <_ExmodSlnDir3 Condition="'$(_ExmodRootBySln)' == ''"
+      >$([System.IO.Path]::GetDirectoryName('$(_ExmodSlnDir2)'))</_ExmodSlnDir3>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_ExmodSlnDir3)' != '' and '$(_ExmodRootBySln)' == ''">
+    <_ExmodRootBySln
+      Condition="$([System.IO.Directory]::GetFiles('$(_ExmodSlnDir3)', '*.sln').Length) != 0"
+      >$(_ExmodSlnDir3)</_ExmodRootBySln>
+    <_ExmodSlnDir4 Condition="'$(_ExmodRootBySln)' == ''"
+      >$([System.IO.Path]::GetDirectoryName('$(_ExmodSlnDir3)'))</_ExmodSlnDir4>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_ExmodSlnDir4)' != '' and '$(_ExmodRootBySln)' == ''">
+    <_ExmodRootBySln
+      Condition="$([System.IO.Directory]::GetFiles('$(_ExmodSlnDir4)', '*.sln').Length) != 0"
+      >$(_ExmodSlnDir4)</_ExmodRootBySln>
+    <_ExmodSlnDir5 Condition="'$(_ExmodRootBySln)' == ''"
+      >$([System.IO.Path]::GetDirectoryName('$(_ExmodSlnDir4)'))</_ExmodSlnDir5>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_ExmodSlnDir5)' != '' and '$(_ExmodRootBySln)' == ''">
+    <_ExmodRootBySln
+      Condition="$([System.IO.Directory]::GetFiles('$(_ExmodSlnDir5)', '*.sln').Length) != 0"
+      >$(_ExmodSlnDir5)</_ExmodRootBySln>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ExmodRepoRoot)' == ''">
+    <ExmodRepoRoot Condition="'$(_ExmodRootByManifest)' != ''"
+      >$(_ExmodRootByManifest)</ExmodRepoRoot>
+    <ExmodRepoRoot
+      Condition="'$(ExmodRepoRoot)' == '' and '$(_ExmodRootByGit)' != ''"
+      >$(_ExmodRootByGit)</ExmodRepoRoot>
+    <ExmodRepoRoot
+      Condition="'$(ExmodRepoRoot)' == '' and '$(_ExmodRootBySln)' != ''"
+      >$(_ExmodRootBySln)</ExmodRepoRoot>
+    <ExmodRepoRoot Condition="'$(ExmodRepoRoot)' == ''"
+      >$(MSBuildProjectDirectory)</ExmodRepoRoot>
+  </PropertyGroup>
+
+  <!-- $(GamePath) = the game install the build uses. Priority:
+         1. An explicit env-var override (its name is in $(GameInstallEnv)) - used by CI and by anyone
+            pointing the build at an external install.
+         2. Otherwise the nearest .game/<slug> holding VintagestoryAPI.dll, searched from
+            $(ExmodRepoRoot) upward.
+         3. Otherwise nothing is installed yet and $(GamePath) names where a provision will put it:
+            .game/<slug> beside the nearest exmod.workspace.json above $(ExmodRepoRoot) (a marker in
+            $(ExmodRepoRoot) itself does not count), else under $(ExmodRepoRoot).
+       Both the env-var name and the slug come from ExpandedLib.props, so there are
+       no per-version branches and no machine-specific .env file to maintain. -->
+  <PropertyGroup Condition="'$(GameInstallEnv)' != ''">
+    <!-- The raw env-var value (empty when there's no override): lets the auto-provision target tell an
+         external install (leave alone) from the looked-up .game/<slug> (safe to populate). -->
+    <_GamePathEnv>$([System.Environment]::GetEnvironmentVariable('$(GameInstallEnv)'))</_GamePathEnv>
+    <GamePath Condition="'$(GamePath)' == ''">$(_GamePathEnv)</GamePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GameInstallEnv)' != '' and '$(GamePath)' == '' and '$(GameSlug)' != ''">
+    <_GameInstallRoot
+      >$([MSBuild]::GetDirectoryNameOfFileAbove('$(ExmodRepoRoot)', '.game/$(GameSlug)/VintagestoryAPI.dll'))</_GameInstallRoot>
+    <_GameInstallRoot Condition="'$(_GameInstallRoot)' == ''"
+      >$([MSBuild]::GetDirectoryNameOfFileAbove($([System.IO.Path]::GetFullPath('$(ExmodRepoRoot)/..')), 'exmod.workspace.json'))</_GameInstallRoot>
+    <_GameInstallRoot Condition="'$(_GameInstallRoot)' == ''">$(ExmodRepoRoot)</_GameInstallRoot>
+    <GamePath>$([System.IO.Path]::GetFullPath('$(_GameInstallRoot)/.game/$(GameSlug)'))</GamePath>
+  </PropertyGroup>
+
+  <!-- Version to auto-provision: the major.minor series, so provision-game resolves the latest
+       patch. -->
+  <PropertyGroup>
+    <_ProvisionVersion Condition="'$(IsCurrentGame)' == 'true'"
+      >$(GameSlug)</_ProvisionVersion>
+  </PropertyGroup>
+
+  <!-- Expose the install env-var name and the .game/<slug> folder to runtime code (the test harness
+       assembly resolver) so it loads the same version's assemblies without its own #if
+       ladder - resolving the same way the build does (env override first, else the nearest
+       .game/<slug> above the test output). -->
+  <ItemGroup Condition="'$(GameInstallEnv)' != ''">
+    <AssemblyMetadata Include="GameInstallEnv" Value="$(GameInstallEnv)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GameSlug)' != ''">
+    <AssemblyMetadata Include="GameSlug" Value="$(GameSlug)" />
+  </ItemGroup>
+
+  <!-- $(ExmodWrapper) - the launcher the auto-provision target calls: scripts/exmod.ps1 on Windows
+       (the one real implementation), scripts/exmod.sh elsewhere (the POSIX launcher, which also
+       bootstraps pwsh when the machine has none). Found by walking up from the project to the first
+       directory that carries it; overridable, for a workspace whose wrapper doesn't sit above the
+       project the usual way. Left empty (not defaulted to the in-repo relative path) when nothing is
+       found, so _AutoProvisionGame has nothing to call and _CheckGamePath below reports the missing
+       install instead of a failed Exec. -->
+  <PropertyGroup Condition="'$(ExmodWrapper)' == ''">
+    <_ExmodWrapperName Condition="$([MSBuild]::IsOSPlatform('Windows'))"
+      >scripts/exmod.ps1</_ExmodWrapperName>
+    <_ExmodWrapperName Condition="!$([MSBuild]::IsOSPlatform('Windows'))"
+      >scripts/exmod.sh</_ExmodWrapperName>
+    <_ExmodWrapperDir>$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), '$(_ExmodWrapperName)'))</_ExmodWrapperDir>
+    <ExmodWrapper Condition="'$(_ExmodWrapperDir)' != ''"
+      >$(_ExmodWrapperDir)\$(_ExmodWrapperName)</ExmodWrapper>
+  </PropertyGroup>
+
+  <!-- Auto-provision the SERVER binaries into $(GamePath) when they're missing and no env override is
+       set, so a fresh `dotnet build` / `dotnet test` works seamlessly with no manual step. The playable
+       client is never fetched here - only the launch tasks pull it (provision-game ... -Kind client).
+       An IDE's design-time build (DesignTimeBuild=true) never provisions: it only reports the
+       missing install through _CheckGamePath. -->
+  <Target
+    Name="_AutoProvisionGame"
+    Condition="'$(GameSlug)' != '' and '$(_GamePathEnv)' == '' and '$(ExmodWrapper)' != '' and !Exists('$(GamePath)\VintagestoryAPI.dll') and '$(DesignTimeBuild)' != 'true'"
+  >
+    <Message
+      Importance="high"
+      Text="Vintage Story $(_ProvisionVersion) not found - provisioning server binaries into $(GamePath) ..."
+    />
+    <Exec
+      Condition="$([MSBuild]::IsOSPlatform('Windows'))"
+      Command="pwsh -NoProfile -ExecutionPolicy Bypass -File &quot;$(ExmodWrapper)&quot; provision game -Version $(_ProvisionVersion) -Kind server -Dest &quot;$(GamePath)&quot;"
+    />
+    <Exec
+      Condition="!$([MSBuild]::IsOSPlatform('Windows'))"
+      Command="bash &quot;$(ExmodWrapper)&quot; provision game -Version $(_ProvisionVersion) -Kind server -Dest &quot;$(GamePath)&quot;"
+    />
+  </Target>
+
+  <!-- Fail clearly (instead of a cryptic CS1705 assembly-version mismatch) if, after the auto-provision
+       attempt, the binaries still aren't there (e.g. offline, no wrapper found, or an env override
+       pointing nowhere). A found install is named at normal verbosity (-v:n). -->
+  <Target
+    Name="_CheckGamePath"
+    BeforeTargets="ResolveAssemblyReferences"
+    DependsOnTargets="_AutoProvisionGame"
+    Condition="'$(GamePath)' != ''"
+  >
+    <Error
+      Condition="!Exists('$(GamePath)\VintagestoryAPI.dll')"
+      Text="Can't find the Vintage Story $(GameVer) install (GamePath='$(GamePath)'). Provision it with 'scripts/exmod.sh provision game -Version $(_ProvisionVersion) -Kind server', or set the $(GameInstallEnv) environment variable to an existing install."
+    />
+    <Message Importance="normal" Text="Vintage Story $(GameVer) install: $(GamePath)" />
+  </Target>
+
+  <!--
+    ============================================================================================
+    SHARED MOD ASSET GLOBS. Each mod's asset tree lives beside its src/ (mods/<mod>/assets/), the
+    packaged layout verbatim - a mod's assets/ folder is exactly what its zip carries, so non-code
+    contributors (translators, shape/texture artists) work inside one mod folder and never touch
+    src/. $(ModAssetsRoot) resolves both shapes this family uses: a mod project under
+    mods/<mod>/src/ has its assets/ one level up (the default); a flat project (a sample, or a
+    third party with no src/ split) has it beside the csproj itself.
+
+    The whole tree is packed unconditionally - not one glob per domain - because a mod's assets/
+    folder can hold more than its own domain (iiex's assets/game/ overlay sits beside assets/iiex/,
+    the shared lang override that renames vanilla keys). Guarded on $(AssetDomain) so this is inert
+    for the non-mod projects that also see this file: ExpandedLib.Generators and every test project.
+
+    Link is derived from each file's own path via %(RecursiveDir), not from the domain, so the glob
+    stays one line regardless of how many domain folders a mod's assets/ tree holds. Without it
+    MSBuild flattens these out-of-cone files to the output root instead of assets/<domain>/....
+
+    $(AssetDomain) is also the mod's PRIMARY domain: its lang feed, and the one its own codes use. A
+    mod's assets/ folder can hold more than this one domain, but only the primary domain feeds
+    ExLangKeyGenerator - a second tree in the same folder is either an override of someone else's
+    keys or an absorbed mod's own, and neither should emit typed constants into this mod's
+    {Domain}Lang class.
+    ============================================================================================
+  -->
+  <PropertyGroup>
+    <ModAssetsRoot
+      Condition="'$(ModAssetsRoot)' == '' and Exists('$(MSBuildProjectDirectory)\..\assets')"
+      >$(MSBuildProjectDirectory)\..\assets</ModAssetsRoot>
+    <ModAssetsRoot Condition="'$(ModAssetsRoot)' == ''"
+      >$(MSBuildProjectDirectory)\assets</ModAssetsRoot>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(AssetDomain)' != ''">
+    <Content Include="$(ModAssetsRoot)\**\*">
+      <Link>assets\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <AdditionalFiles Include="$(ModAssetsRoot)\$(AssetDomain)\lang\en.json" />
+    <AdditionalFiles Include="$(ModAssetsRoot)\$(AssetDomain)\layouts\**\*.json" />
+    <!-- Without this, ExLangKeyGenerator's build_property.AssetDomain read is always empty and
+         EXLIB0003 never fires; no test project sets $(AssetDomain), so every EXLIB0003 test fakes
+         AnalyzerConfigOptionsProvider and would stay green if this line moved or were deleted. The
+         wiring is checked by inspecting a mod project's own
+         obj\Debug\ExpandedLib.GeneratedMSBuildEditorConfig.editorconfig for build_property.AssetDomain,
+         not by the suite. -->
+    <CompilerVisibleProperty Include="AssetDomain" />
+  </ItemGroup>
+
+  <!-- The file format schemas, copied to .exmod/schemas of the repository for an editor's json.schemas to
+       name. A checkout of exlib holds them in lib/build/schemas and gets no copy. -->
+  <Target
+    Name="CopyExlibSchemas"
+    BeforeTargets="BeforeBuild"
+    Condition="'$(DesignTimeBuild)' != 'true' and !Exists('$(ExmodRepoRoot)/lib/build/schemas')"
+  >
+    <ItemGroup>
+      <_ExlibSchema Include="$(MSBuildThisFileDirectory)schemas/*.json" />
+    </ItemGroup>
+    <Copy
+      SourceFiles="@(_ExlibSchema)"
+      DestinationFolder="$(ExmodRepoRoot)/.exmod/schemas"
+      SkipUnchangedFiles="true"
+    />
+  </Target>
+
+  <!-- Compact definitions expanded into the asset tree; the file exists in a checkout only. -->
+  <Import
+    Project="$(MSBuildThisFileDirectory)ExpandedLib.Defs.targets"
+    Condition="Exists('$(MSBuildThisFileDirectory)ExpandedLib.Defs.targets')"
+  />
+</Project>

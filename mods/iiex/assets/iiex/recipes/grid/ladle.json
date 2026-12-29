@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Ladle",
+    "ingredientPattern": "SB",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-molten-ladle",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:molten-ladle-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "S": {
+        "type": "item",
+        "code": "iiex:cast-ladle-standard",
+        "quantity": 2
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

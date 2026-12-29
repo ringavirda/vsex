@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castlongflaskcopebar",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 492 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-longflask-copebar", "quantity": 4 }
+  ],
+  "needs": { "tool": "iiex:pattern-castlongflaskcopebar", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castlongflaskcopebar" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.0816
+  }
+}

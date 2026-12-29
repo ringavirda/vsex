@@ -1,0 +1,447 @@
+{
+  "code": "forming",
+  "class": "iiex.BlockRollingMill",
+  "entityClass": "iiex.BlockEntityRollingMill",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "attributes": {
+    "handbook": {
+      "page": "iiex-formingshop",
+      "groupBy": [
+        "forming-rollingmill-*"
+      ]
+    },
+    "layout": "iiex:forming/rollingmill",
+    "infoLines": [
+      "iiex:rollingmill-info-rolling",
+      "iiex:rollingmill-info-welding",
+      "iiex:rollingmill-info-stalled",
+      "iiex:rollingmill-info-stalled-nodrive",
+      "iiex:rollingmill-info-load",
+      "iiex:rollingmill-info-set",
+      "iiex:rollingmill-info-noset",
+      "iiex:rollingmill-info-gap",
+      "iiex:rollingmill-info-raised",
+      "iiex:rollingmill-info-side",
+      "iiex:rollingmill-info-next",
+      "iiex:rollingmill-info-nextweld",
+      "iiex:rollingmill-info-needs",
+      "iiex:rollingmill-info-finished",
+      "iiex:rollingmill-notice-finished",
+      "iiex:rollingmill-notice-passes",
+      "iiex:rollingmill-notice-passesshear",
+      "iiex:rollingmill-notice-shear"
+    ],
+    "fillerOffsets": [
+      {
+        "x": -2,
+        "y": 0,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          },
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "west",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          },
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "west",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          },
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "west",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          },
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "west",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "rollingmill"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:forming/rollingmill",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Supports/Bed/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:forming/rollingmill",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Supports/Bed/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:forming/rollingmill",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Supports/Bed/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:forming/rollingmill",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Supports/Bed/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Supports/Bed/*"
+    ]
+  },
+  "shapeInventory": {
+    "base": "iiex:forming/rollingmill-held"
+  },
+  "entityBehaviors": [
+    {
+      "name": "Animatable"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "bed"
+          },
+          {
+            "name": "standard-west",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-standard",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millstandard"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-screwbox",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millscrewbox"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "standard-east",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-standard",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millstandard"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-screwbox",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millscrewbox"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "chocks",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-chock",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millchock"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millbush"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "pinion-stand",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-pinionstand",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millpinionstand"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bearing-plain",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millbearing"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "lower-shafts",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millpinion"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "top-shaft",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-milltopshaft"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "hangers",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-safetycap",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millsafetycap"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millbush"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "screws",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-screw",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millscrew"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-nutplate",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millnutplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rollingmill-screwkey",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-millscrewkey"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "apron-north",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-rollingmill-apron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millapron"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "apron-south",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-rollingmill-apron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-millapronback"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -3.7555,
+      "y": -0.3017,
+      "z": -1.0781
+    },
+    "rotation": {
+      "x": 100.0,
+      "y": 172.0,
+      "z": 76.0
+    },
+    "origin": {
+      "x": 1.4375,
+      "y": 0.0859,
+      "z": 0.5
+    },
+    "scale": 0.4174
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

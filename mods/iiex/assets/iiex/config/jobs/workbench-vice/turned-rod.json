@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/turned-rod",
+  "name": "Turned Rod (at the Vice)",
+  "aliases": ["iiex:turned rod (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "game:rod-iron" }],
+  "outputs": [{ "type": "item", "code": "iiex:turnedrod-iron" }],
+  "byproducts": [
+    { "type": "item", "code": "game:metalbit-iron", "quantity": 1 },
+    { "type": "item", "code": "iiex:millscale", "quantity": 1 }
+  ],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 24.5, 16.5], "rotation": [0, 0, 0] } },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "hits": 4,
+        "cuts": true,
+        "help": "iiex:craftstep-turnedrod-1"
+      },
+      { "tool": "iiex:file-*", "hits": 4, "cuts": true, "help": "iiex:craftstep-turnedrod-2" },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-turnedrod-3" }
+    ]
+  }
+}

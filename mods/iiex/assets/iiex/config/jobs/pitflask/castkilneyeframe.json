@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castkilneyeframe",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2765 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-kilneye-frame", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castkilneyeframe", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castkilneyeframe" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.76
+  }
+}

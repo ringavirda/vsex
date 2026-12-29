@@ -1,0 +1,5 @@
+---
+title: Roll Set
+---
+
+A Roll Set is the tooling the Rolling Mill is fitted with by right-clicking it in hand; every set is a barrel 24 voxels long; fitting one hands back whatever was seated before, and the mill refuses to swap sets mid-pass. The flat set takes Shingled Bloom and Cast Billet at a torque floor of 0.2 N.m and rolls the bloom to merchant bar; the grooved set takes the same, rolling the bloom to a No. 1 square bar, and the piles including the Rod Pile, Square Bar and Small Square at 0.3 N.m; the wide-flat set wants more, 0.5 N.m, for the wider stock it takes: Shingled Bloom (rolled to plate bar), the Four-Bar Pile (rolled to a vanilla plate), Cast Bloom and Cast Slab. A piece wider than a set's barrel is refused: 2 voxels on the flat set, 24 on the others. Each roll is turned on the Lathe from a Cast Roller Blank, and a set is paired at the workbench from a top and a bottom roll (two wide rolls for the wide-flat set) by the Craft button or the hand grid, with no steps - see [[Rolling and the forming shop]].

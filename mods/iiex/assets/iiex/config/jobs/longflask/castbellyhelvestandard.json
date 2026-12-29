@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castbellyhelvestandard",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1506 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-bellyhelve-standard", "quantity": 3 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbellyhelvestandard",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castbellyhelvestandard"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 213,
+    "exposure": 2.4261,
+    "right": { "share": 214, "exposure": 2.4261 }
+  }
+}

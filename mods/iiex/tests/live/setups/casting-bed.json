@@ -1,0 +1,416 @@
+{
+  "setup": "casting-bed",
+  "description": "A canal start fed from a crucible pours down a two-cell canal into the pour basin of the sand casting bed, dug into a 4 by 6 pit walled with granite; the finished bed is carved with the empty hand, the main channel and the first two sow rows with their 18 furrows each, and the basin runs the metal down the main channel and into both sows until they are full and the cast pigs come out at shake-out. The third sow is left uncarved.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "=": {
+        "run": "feed",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "B": {
+        "id": "bed",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "b": {
+        "cells": "bed"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "E": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      }
+    },
+    "layers": {
+      "1": [
+        "gggggg",
+        "gbbbbg",
+        "gbbbbg",
+        "gbbbbg",
+        "gbbbbg",
+        "gbbbbg",
+        "gBbbbg",
+        "gEgggg",
+        ".=....",
+        ".S...."
+      ],
+      "0": [
+        "gggggg",
+        "gggggg",
+        "gggggg",
+        "gggggg",
+        "gggggg",
+        "gggggg",
+        "gggggg",
+        "gggggg",
+        "gggggg",
+        "gggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "complete": {
+        "of": "bed"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          1,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          1,
+          6
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          1,
+          5
+        ],
+        "control": "row2",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "end"
+        },
+        "member": "OpenConnectorFaces",
+        "equals": ""
+      }
+    }
+  ],
+  "seconds": 206,
+  "record": {
+    "runs": {
+      "feed": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "bed": {
+        "series": {
+          "basin": {
+            "at": [
+              1,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              1,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              3,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row2": {
+            "at": [
+              3,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row3": {
+            "at": [
+              3,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    3,
+                    1,
+                    5
+                  ],
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "filling"
+              },
+              "dry"
+            ]
+          }
+        }
+      },
+      "end": {
+        "series": {
+          "cell": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "solid"
+              },
+              "molten"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "during": [
+    {
+      "every": 1,
+      "from": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 192,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              1,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.MaxUnitCapacity",
+            "equals": 200
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.MaxUnitCapacity",
+            "equals": 555
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.MaxUnitCapacity",
+            "equals": 1620
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.MaxUnitCapacity",
+            "equals": 1620
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 555
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 1620
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              3,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 1620
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": [
+                3,
+                1,
+                5
+              ],
+              "member": "BEBehaviorMoltenCell.CellTemperature",
+              "max": 100
+            },
+            "max": 30,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              3,
+              1,
+              5
+            ],
+            "control": "row2",
+            "keep": true,
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:pig",
+            "count": 18
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:metalchunk-pigiron",
+            "count": 10
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "a",
+      "says": "the carved basin holds well past 50 u once the sows are full",
+      "window": "steady",
+      "always": {
+        "series": "bed.basin",
+        "min": 150
+      }
+    },
+    {
+      "id": "b",
+      "says": "the first sow holds a charge over the steady window",
+      "window": "steady",
+      "always": {
+        "series": "bed.row1",
+        "min": 1
+      }
+    },
+    {
+      "id": "c",
+      "says": "the second sow holds a charge over the steady window",
+      "window": "steady",
+      "always": {
+        "series": "bed.row2",
+        "min": 1
+      }
+    },
+    {
+      "id": "e",
+      "says": "an uncarved sow takes no metal",
+      "always": {
+        "series": "bed.row3",
+        "equals": 0
+      }
+    }
+  ],
+  "steady": [
+    188,
+    191
+  ],
+  "pack": {
+    "scope": "stacks",
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

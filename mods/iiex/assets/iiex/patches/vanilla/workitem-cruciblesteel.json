@@ -1,0 +1,36 @@
+[
+  {
+    "comment": "Crucible steel can be placed on an anvil: ItemIngot and ItemMetalPlate look up game:workitem-<metal>, which vanilla lists for blistersteel and not for this metal. The work item is worked on the same anvil tier as vanilla steel and reads its ingot from iiex. Its texture is assets/game/textures/block/metal/ingot/cruciblesteel.png.",
+    "file": "game:itemtypes/resource/workitem.json",
+    "op": "addmerge",
+    "side": "Server",
+    "path": "/variantgroups/0/states",
+    "value": ["cruciblesteel"]
+  },
+  {
+    "file": "game:itemtypes/resource/workitem.json",
+    "op": "addmerge",
+    "side": "Server",
+    "path": "/attributesByType",
+    "value": {
+      "workitem-cruciblesteel": {
+        "baseMaterialDomain": "iiex",
+        "requiresAnvilTier": 3
+      }
+    }
+  },
+  {
+    "file": "game:itemtypes/resource/workitem.json",
+    "op": "addmerge",
+    "side": "Server",
+    "path": "/combustiblePropsByType",
+    "value": {
+      "workitem-cruciblesteel": {
+        "meltingPoint": 1600,
+        "meltingDuration": 30,
+        "smeltedRatio": 1,
+        "smeltedStack": { "type": "item", "code": "iiex:ingot-cruciblesteel" }
+      }
+    }
+  }
+]

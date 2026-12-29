@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id": "mouth", "kind": "control"},
+    {
+      "id": "fuel",
+      "kind": "control",
+      "elements": ["Coke/Full/Base1", "Coke/Full/Base2"]
+    },
+    {
+      "id": "doorW",
+      "kind": "door",
+      "elements": ["Door/West/DoorW", "Door/West/ChainW"]
+    },
+    {
+      "id": "doorE",
+      "kind": "door",
+      "elements": ["Door/East/DoorE", "Door/East/ChainE"]
+    },
+    {
+      "id": "leverW",
+      "kind": "control",
+      "stage": "doors",
+      "elements": ["Door/West/LeverW", "Door/West/LeverPostW", "Door/West/HandChainW"]
+    },
+    {
+      "id": "leverE",
+      "kind": "control",
+      "stage": "doors",
+      "elements": ["Door/East/LeverE", "Door/East/LeverPostE", "Door/East/HandChainE"]
+    },
+    {
+      "id": "cock",
+      "kind": "control",
+      "stage": "air-fittings",
+      "elements": ["Cock/CockPlug", "Cock/Boss"]
+    }
+  ],
+  "stages": [
+    {"name": "platform", "elements": ["Masonry/Plinth", "Masonry/Platform"]},
+    {"name": "air-fittings", "elements": ["Tuyere", "Cock"]},
+    {
+      "name": "fire-floor",
+      "elements": [
+        "Hearth/Plate11",
+        "Hearth/Plate12",
+        "Hearth/Plate21",
+        "Hearth/Plate22",
+        "Frame/RecessLintel",
+        "Frame/CleanLintel"
+      ]
+    },
+    {
+      "name": "lower-masonry",
+      "elements": [
+        "Hearth/FloorBrick11",
+        "Hearth/FloorBrick12",
+        "Hearth/FloorBrick21",
+        "Hearth/FloorBrick22",
+        "Hearth/BearerW1",
+        "Hearth/BearerW2",
+        "Hearth/BearerC1",
+        "Hearth/BearerC2",
+        "Hearth/BearerE1",
+        "Hearth/BearerE2",
+        "Masonry/LowerW",
+        "Masonry/LowerE",
+        "Masonry/Fire",
+        "Masonry/Stopping"
+      ]
+    },
+    {
+      "name": "framework",
+      "elements": [
+        "Frame/UprightWF",
+        "Frame/UprightWB",
+        "Frame/UprightEF",
+        "Frame/UprightEB",
+        "Frame/Lintel",
+        "Frame/ForePlate",
+        "Frame/Bracket1",
+        "Frame/Bracket2",
+        "Frame/Ties",
+        "Frame/Heads/Head1",
+        "Frame/Heads/Head2",
+        "Frame/Heads/Head4",
+        "Frame/Heads/Head5",
+        "Frame/Heads/Head7",
+        "Frame/Heads/Head8",
+        "Frame/Heads/Head9",
+        "Frame/Heads/Head10",
+        "Frame/Heads/Head11",
+        "Frame/Heads/Head12",
+        "Frame/Heads/Head13",
+        "Frame/Heads/Head14",
+        "Frame/Heads/Head15",
+        "Frame/Heads/Head16",
+        "Frame/Heads/Head17",
+        "Frame/Heads/Head18",
+        "Frame/Heads/Head19",
+        "Frame/Heads/Head20"
+      ]
+    },
+    {
+      "name": "walls-and-roof",
+      "elements": ["Masonry/West", "Masonry/East", "Masonry/Back", "Frame/Roof"]
+    },
+    {"name": "top-course", "elements": ["Masonry/Top"]},
+    {
+      "name": "front-plate",
+      "elements": [
+        "Frame/FrontPlate",
+        "Door/Guide",
+        "Door/West/LeverPostW",
+        "Door/East/LeverPostE",
+        "Frame/Heads/Head3",
+        "Frame/Heads/Head6",
+        "Frame/Heads/Head21",
+        "Frame/Heads/Head22"
+      ]
+    },
+    {
+      "name": "doors",
+      "elements": [
+        "Door/West/LeverW",
+        "Door/West/ChainW",
+        "Door/West/HandChainW",
+        "Door/West/DoorW",
+        "Door/East/LeverE",
+        "Door/East/ChainE",
+        "Door/East/HandChainE",
+        "Door/East/DoorE"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [
+        {"box": [3, 4, 0, 13, 12, 7]},
+        {"box": [3, 12, 0, 13, 19, 7], "stage": "air-fittings"}
+      ],
+      "selection": [{"box": [3, 4, 0, 13, 12, 7]}],
+      "controls": [
+        {
+          "id": "cock",
+          "box": {"box": [3, 12, 0, 13, 19, 7], "stage": "air-fittings"}
+        }
+      ]
+    },
+    {
+      "at": [-1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 19, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 19, 16, 16]}]
+    },
+    {
+      "at": [1, 0, 0],
+      "collision": [{"box": [-3, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [-3, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [1, 0, 1],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, 0],
+      "collision": [{"box": [0, 0, 0, 19, 16, 8]}, {"box": [0, 0, 8, 4, 16, 16]}],
+      "selection": [{"box": [0, 0, 0, 19, 16, 8]}, {"box": [0, 0, 8, 4, 16, 16]}]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [{"box": [3, 6, 0, 13, 16, 8]}, {"box": [3, -4, 5, 13, 6, 8]}],
+      "selection": [{"box": [3, 6, 0, 13, 16, 8]}, {"box": [3, -4, 5, 13, 6, 8]}]
+    },
+    {
+      "at": [1, 1, 0],
+      "collision": [{"box": [-3, 0, 0, 16, 16, 8]}, {"box": [12, 0, 8, 16, 16, 16]}],
+      "selection": [{"box": [-3, 0, 0, 16, 16, 8]}, {"box": [12, 0, 8, 16, 16, 16]}]
+    },
+    {
+      "at": [-1, 1, 1],
+      "collision": [
+        {"box": [0, 0, 0, 4, 16, 16]},
+        {"box": [4, 0, 12, 24, 4, 16]},
+        {"box": [4, 2, -8, 19, 5, 13]},
+        {"box": [-2, 0, 14, 1, 24, 19], "stage": "doors"}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 4, 16, 16]},
+        {"box": [4, 0, 12, 24, 4, 16]},
+        {"box": [4, 2, -8, 19, 5, 13]}
+      ],
+      "controls": [
+        {"id": "mouth", "box": {"box": [4, 2, -8, 19, 5, 13]}},
+        {
+          "id": "leverW",
+          "box": {"box": [-2, 0, 14, 1, 24, 19], "stage": "doors"}
+        }
+      ],
+      "doors": [
+        {
+          "control": "doorW",
+          "shut": [[1, 3, 16, 24, 14, 18]],
+          "open": [[1, 13, 16, 24, 24, 18]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [0, 1, 1],
+      "collision": [{"box": [3, 0, -8, 13, 4, 12]}],
+      "selection": [{"box": [3, 0, -8, 13, 4, 12]}],
+      "controls": [{"id": "fuel", "box": {"box": [3, 0, -8, 13, 4, 12]}}]
+    },
+    {
+      "at": [1, 1, 1],
+      "collision": [
+        {"box": [12, 0, 0, 16, 16, 16]},
+        {"box": [-8, 0, 12, 12, 4, 16]},
+        {"box": [-3, 2, -8, 12, 5, 13]},
+        {"box": [15, 0, 14, 18, 24, 19], "stage": "doors"}
+      ],
+      "selection": [
+        {"box": [12, 0, 0, 16, 16, 16]},
+        {"box": [-8, 0, 12, 12, 4, 16]},
+        {"box": [-3, 2, -8, 12, 5, 13]}
+      ],
+      "controls": [
+        {"id": "mouth", "box": {"box": [-3, 2, -8, 12, 5, 13]}},
+        {
+          "id": "leverE",
+          "box": {"box": [15, 0, 14, 18, 24, 19], "stage": "doors"}
+        }
+      ],
+      "doors": [
+        {
+          "control": "doorE",
+          "shut": [[-8, 3, 16, 15, 14, 18]],
+          "open": [[-8, 13, 16, 15, 24, 18]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [-1, 2, 0],
+      "collision": [],
+      "selection": []
+    },
+    {
+      "at": [0, 2, 0],
+      "collision": [],
+      "selection": []
+    },
+    {
+      "at": [1, 2, 0],
+      "collision": [],
+      "selection": []
+    },
+    {
+      "at": [-1, 2, 1],
+      "collision": [
+        {"box": [-2, 8, 14, 16, 20, 19], "stage": "doors"}
+      ],
+      "selection": [],
+      "controls": [
+        {
+          "id": "leverW",
+          "box": {"box": [-2, 8, 14, 16, 20, 19], "stage": "doors"}
+        }
+      ]
+    },
+    {
+      "at": [0, 2, 1],
+      "collision": [],
+      "selection": []
+    },
+    {
+      "at": [1, 2, 1],
+      "collision": [
+        {"box": [0, 8, 14, 18, 20, 19], "stage": "doors"}
+      ],
+      "selection": [],
+      "controls": [
+        {
+          "id": "leverE",
+          "box": {"box": [0, 8, 14, 18, 20, 19], "stage": "doors"}
+        }
+      ]
+    }
+  ]
+}

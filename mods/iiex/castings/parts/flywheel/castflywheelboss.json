@@ -1,0 +1,66 @@
+{
+  "blank": "castflywheelboss",
+  "size": [
+    12.0,
+    5.0,
+    12.0
+  ],
+  "form": {
+    "shape": "items/cast-flywheel-boss-proposed.json",
+    "sha": "e7482d5",
+    "groups": [
+      "Boss"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    },
+    {
+      "station": "long",
+      "mould": "open",
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 2.0
+        },
+        "y": {
+          "axis": "y",
+          "offset": -7.0
+        },
+        "z": {
+          "axis": "z",
+          "offset": -8.0
+        }
+      }
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castflywheelboss",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 2.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": 9.0
+    },
+    "z": {
+      "axis": "z",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castflywheelboss.json"
+    },
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castflywheelboss.json"
+    }
+  }
+}

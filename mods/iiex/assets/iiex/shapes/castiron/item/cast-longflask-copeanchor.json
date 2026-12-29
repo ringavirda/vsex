@@ -1,0 +1,91 @@
+{
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron"
+ },
+ "elements": [
+  {
+   "name": "PlateGroup",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "children": [
+    {
+     "name": "Plate",
+     "from": [
+      7.125,
+      0.0,
+      6.0
+     ],
+     "to": [
+      8.875,
+      0.25,
+      10.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        13.75,
+        10.0,
+        15.5,
+        10.25
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.75,
+        13.75,
+        8.75,
+        14.0
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        10.0,
+        1.75,
+        10.25
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        0.5,
+        13.5,
+        0.75
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        2.0,
+        5.75,
+        3.75,
+        9.75
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        2.25,
+        10.25,
+        6.25
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/rollingmill-screw",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screw"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:millscale"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "centres",
+    "carrier": "iiex:lathe/carrier-s",
+    "clip": "feed-l17"
+  },
+  "work": {
+    "step": "turn",
+    "material": "wroughtiron",
+    "length": 10.0,
+    "across": 3.0,
+    "cuts": [
+      [7.77, 1.0, 0.875]
+    ],
+    "wear": 1
+  }
+}

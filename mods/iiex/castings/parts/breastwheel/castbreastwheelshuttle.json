@@ -1,0 +1,73 @@
+{
+  "blank": "castbreastwheelshuttle",
+  "size": [
+    4.2265,
+    21.7833,
+    15.98
+  ],
+  "form": {
+    "shape": "items/cast-breastwheel-shuttle-proposed.json",
+    "sha": "838b734",
+    "groups": [
+      "Shuttle",
+      "RackN",
+      "RackS"
+    ]
+  },
+  "stations": [
+    {
+      "station": "pit",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:breastwheel-shuttle"
+  },
+  "type": "castbreastwheelshuttle",
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 0
+    },
+    "y": {
+      "axis": "z",
+      "offset": -1.99
+    },
+    "z": {
+      "axis": "x",
+      "offset": 0
+    }
+  },
+  "lies": {
+    "RackN": {
+      "x": {
+        "axis": "y",
+        "offset": -6.64
+      },
+      "y": {
+        "axis": "z",
+        "offset": 12.4
+      },
+      "z": {
+        "axis": "x",
+        "offset": 4
+      }
+    },
+    "RackS": {
+      "x": {
+        "axis": "y",
+        "offset": -6.64
+      },
+      "y": {
+        "axis": "z",
+        "offset": -1.6
+      },
+      "z": {
+        "axis": "x",
+        "offset": 10.25
+      }
+    }
+  },
+  "feeds": "auto"
+}

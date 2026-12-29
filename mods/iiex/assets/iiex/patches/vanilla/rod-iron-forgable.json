@@ -1,0 +1,19 @@
+[
+  {
+    "comment": "Vanilla's forge heats only ingots, plates, work items and items whose attributes set forgable (BlockEntityForge.OnPlayerInteract), and draws one with inForgeTransform. The iron rod is heated on the forge before it is laid on the cast anvil, as the blank of the horn's routes or to be smithed on the face as an ingot is. By type, so no other metal's rod is forgable.",
+    "file": "game:itemtypes/part/rod.json",
+    "op": "add",
+    "side": "Server",
+    "path": "/attributesByType",
+    "value": {
+      "rod-iron": {
+        "forgable": true,
+        "inForgeTransform": {
+          "translation": { "x": 0, "y": 0, "z": 0 },
+          "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+          "scale": 0.75
+        }
+      }
+    }
+  }
+]

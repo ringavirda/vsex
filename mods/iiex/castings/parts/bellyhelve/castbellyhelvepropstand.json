@@ -1,0 +1,58 @@
+{
+  "blank": "castbellyhelvepropstand",
+  "size": [
+    7.0,
+    10.6,
+    4.25
+  ],
+  "form": {
+    "shape": "items/cast-bellyhelve-propstand-proposed.json",
+    "sha": "e7482d5",
+    "groups": [
+      "Sole",
+      "CheekW",
+      "CheekE",
+      "BossW",
+      "BossE"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    },
+    {
+      "station": "long",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castbellyhelvepropstand",
+  "lie": {
+    "x": {
+      "axis": "-x",
+      "offset": 16.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "z",
+      "offset": -2.75
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castbellyhelvepropstand.json",
+      "right": "../../../assets/iiex/shapes/casting/floorflask-filling-castbellyhelvepropstand-right.json"
+    },
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castbellyhelvepropstand.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castbellyhelvepropstand-right.json"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castnailmachinebasedeck",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1925 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-nailmachine-basedeck", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castnailmachinebasedeck",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castnailmachinebasedeck"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.5141
+  }
+}

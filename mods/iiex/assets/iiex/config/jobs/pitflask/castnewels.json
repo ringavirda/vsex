@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castnewels",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2802 }],
+  "outputs": [{ "type": "item", "code": "iiex:castnewel", "quantity": 6 }],
+  "needs": { "tool": "iiex:pattern-castnewels", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castnewels" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 71,
+    "exposure": 1.8772
+  }
+}

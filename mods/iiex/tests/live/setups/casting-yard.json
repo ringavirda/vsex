@@ -1,0 +1,416 @@
+{
+  "setup": "casting-yard",
+  "description": "A canal start fed from a crucible pours down a canal that forks to two canal taps; the east one casts a large clay tool mold, the other fills a parked ladle, and the caster hands the full mold back for an empty one.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "yard",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "P": {
+        "id": "east-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "T": {
+        "id": "tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "S=====P",
+        "...=",
+        "...T"
+      ],
+      "0": [
+        "ggggggg",
+        "ggggggg",
+        "ggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "interact": {
+        "at": {
+          "of": "east-tap"
+        },
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "east-tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "with": {
+          "stack": "iiex:molten-shankladle-riveted-dried-n"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsLadle",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 200,
+  "steady": [
+    140,
+    200
+  ],
+  "record": {
+    "runs": {
+      "yard": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "east-tap": {
+        "series": {
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsMold",
+                  "equals": false
+                },
+                "word": "bare"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": {
+                    "member": "MoldMaxUnits"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "tap": {
+        "series": {
+          "ladle": {
+            "member": "LadleCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Pouring",
+                  "equals": true
+                },
+                "word": "pouring"
+              },
+              "idle"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "the east tap never takes more than its mold holds",
+      "never": {
+        "series": "east-tap.mold",
+        "min": {
+          "sum": [
+            {
+              "at": {
+                "of": "east-tap"
+              },
+              "member": "MoldMaxUnits"
+            },
+            {
+              "value": 0.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b",
+      "says": "the run over the steady window carries molten copper",
+      "window": "steady",
+      "always": {
+        "series": "yard.medium",
+        "equals": "molten-copper"
+      }
+    },
+    {
+      "id": "c",
+      "says": "every 40 u pour is accepted by the start, 4 u/s over the steady window",
+      "window": "steady",
+      "mean": {
+        "series": "yard.flow",
+        "equals": 4.0,
+        "within": 0.01
+      }
+    },
+    {
+      "id": "d",
+      "says": "the tap fills the parked ladle past 90 u",
+      "window": "steady",
+      "always": {
+        "series": "tap.ladle",
+        "min": 90
+      }
+    },
+    {
+      "id": "e",
+      "says": "a full mold is handed back at once for an empty one: the east tap never stands bare over the steady window",
+      "window": "steady",
+      "never": {
+        "series": "east-tap.state",
+        "equals": "bare"
+      }
+    },
+    {
+      "id": "f",
+      "says": "the full mold is handed back: its fill averages well under full over the steady window",
+      "window": "steady",
+      "mean": {
+        "series": "east-tap.mold",
+        "equals": 95,
+        "within": 15
+      }
+    }
+  ],
+  "during": [
+    {
+      "every": 10,
+      "from": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "when": {
+        "at": {
+          "of": "east-tap"
+        },
+        "member": "MoldCurrentUnits",
+        "min": {
+          "at": {
+            "of": "east-tap"
+          },
+          "member": "MoldMaxUnits"
+        }
+      },
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "east-tap"
+            },
+            "keys": [
+              "sneak"
+            ],
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "east-tap"
+            },
+            "with": {
+              "stack": "game:toolmold-red-fired-helvehammer"
+            },
+            "returns": true
+          }
+        }
+      ]
+    }
+  ],
+  "variants": {
+    "no-new-mold": {
+      "during": [
+        {
+          "every": 10,
+          "from": 1,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "when": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "MoldCurrentUnits",
+            "min": {
+              "at": {
+                "of": "east-tap"
+              },
+              "member": "MoldMaxUnits"
+            }
+          },
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "keys": [
+                  "sneak"
+                ],
+                "returns": true
+              }
+            }
+          ]
+        }
+      ],
+      "fails": "e"
+    },
+    "cold-pour": {
+      "during": [
+        {
+          "every": 10,
+          "from": 1,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1090
+              ]
+            }
+          }
+        },
+        {
+          "when": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "MoldCurrentUnits",
+            "min": {
+              "at": {
+                "of": "east-tap"
+              },
+              "member": "MoldMaxUnits"
+            }
+          },
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "keys": [
+                  "sneak"
+                ],
+                "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "with": {
+                  "stack": "game:toolmold-red-fired-helvehammer"
+                },
+                "returns": true
+              }
+            }
+          ]
+        }
+      ],
+      "fails": "c"
+    }
+  },
+  "tickOrders": [
+    "start",
+    "east-tap",
+    "tap"
+  ]
+}

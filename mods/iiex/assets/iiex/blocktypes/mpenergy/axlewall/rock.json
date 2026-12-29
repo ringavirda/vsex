@@ -1,0 +1,141 @@
+{
+  "code": "woodenaxlewall",
+  "class": "iiex.BlockAxleWall",
+  "entityClass": "iiex.BlockEntityAxleWall",
+  "entityBehaviors": [
+    {
+      "name": "iiex.BEBehaviorMPAxleWall",
+      "properties": {
+        "withStands": false
+      }
+    }
+  ],
+  "blockmaterial": "Stone",
+  "sounds": {
+    "place": "game:block/loosestone",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 16,
+  "attributes": {
+    "axleStandLocWest": "game:block/wood/mechanics/axle-stand-west",
+    "axleStandLocEast": "game:block/wood/mechanics/axle-stand-east",
+    "handbook": {
+      "groupBy": [
+        "woodenaxlewall-*"
+      ]
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "rock",
+      "states": [
+        "andesite",
+        "chalk",
+        "chert",
+        "conglomerate",
+        "limestone",
+        "claystone",
+        "granite",
+        "sandstone",
+        "shale",
+        "basalt",
+        "peridotite",
+        "phyllite",
+        "slate",
+        "obsidian",
+        "kimberlite",
+        "bauxite",
+        "suevite",
+        "whitemarble",
+        "redmarble",
+        "greenmarble"
+      ]
+    },
+    {
+      "code": "rotation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:mpenergy/axlewall",
+      "rotateY": 0
+    },
+    "*-we": {
+      "base": "iiex:mpenergy/axlewall",
+      "rotateY": 90
+    },
+    "*-ud": {
+      "base": "iiex:mpenergy/axlewall-ud"
+    }
+  },
+  "textures": {
+    "wall": {
+      "base": "game:block/stone/cobblestone/{rock}1"
+    },
+    "plank": {
+      "base": "game:block/wood/planks/generic"
+    },
+    "wood": {
+      "base": "game:block/wood/planks/generic"
+    },
+    "mainmaterial": {
+      "base": "game:block/stone/cobblestone/{rock}1"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-ud"
+    ],
+    "iiex": [
+      "*-ud"
+    ]
+  },
+  "collisionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaqueByType": {
+    "*-ns": {
+      "north": false,
+      "south": false
+    },
+    "*-we": {
+      "west": false,
+      "east": false
+    },
+    "*-ud": {
+      "up": false,
+      "down": false
+    }
+  },
+  "lightAbsorption": 99,
+  "drops": [
+    {
+      "type": "block",
+      "code": "iiex:woodenaxlewall-{rock}-ud"
+    }
+  ],
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,37 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Bolt blanks",
+  "pattern": [
+    [
+      "#__#__#",
+      "#######",
+      "#__#__#",
+      "___#___",
+      "#__#__#",
+      "#######",
+      "#__#__#"
+    ],
+    [
+      "#_____#",
+      "#_____#",
+      "#_____#",
+      "_______",
+      "#_____#",
+      "#_____#",
+      "#_____#"
+    ]
+  ],
+  "code": "boltblank-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:boltblank",
+    "stacksize": 8
+  }
+}

@@ -1,0 +1,9 @@
+{
+  // A second key of the run: the fixture furnace fills a cell with this one,
+  // and the row must link into this key's own pages.
+  code: "pipeoutlet",
+  variantgroups: [
+    { code: "brick", states: ["fire", "refractory"] },
+  ],
+  maxstacksize: 8,
+}

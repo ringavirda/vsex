@@ -1,0 +1,61 @@
+{
+  "code": "scraperbit",
+  "shape": {
+    "base": "iiex:item/scraperbit"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump"
+    },
+    "materialUnits": 8
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "steel"
+      ]
+    }
+  ],
+  "maxstacksize": 128,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "texturesByType": {
+    "*-iron": {
+      "metal": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-steel": {
+      "metal": {
+        "base": "game:block/metal/ingot/steel"
+      }
+    }
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Halves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.03125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

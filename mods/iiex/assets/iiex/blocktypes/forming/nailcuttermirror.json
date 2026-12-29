@@ -1,0 +1,400 @@
+{
+  "code": "forming",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-fastenerbenches",
+      "groupBy": [
+        "forming-nailcutter-*"
+      ]
+    },
+    "structureTurn": 180,
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "layout": "iiex:forming/nailcuttermirror",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": -1,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorBenchPort",
+            "face": "east",
+            "properties": {
+              "networkType": "mpshaft"
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockFastenerBench",
+  "entityClass": "iiex.BlockEntityFastenerBench",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "nailcuttermirror"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    },
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "nailcutter",
+        "mirror": "nailcuttermirror",
+        "face": "west"
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExMegablock"
+    }
+  ],
+  "shapebytype": {
+    "*-s": {
+      "base": "iiex:forming/nailcuttermirror",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Base/*",
+        "MachineCasing/Cube29/FrontRail/*",
+        "MachineCasing/Cube29/CheekEFront/*",
+        "MachineCasing/Cube29/CheekWFront/*",
+        "MachineCasing/Cube29/CheekE/*",
+        "MachineCasing/Cube29/CheekW/*",
+        "MachineCasing/Cube29/HousingFoot/*",
+        "MachineCasing/Cube29/Cube48/*",
+        "MachineCasing/Cube29/Cube51/*",
+        "MachineCasing/Cube29/Cube52/*",
+        "MachineCasing/Cube29/Cube61/*",
+        "MachineCasing/Cube29/Cube87/*",
+        "MachineCasing/Cube29/Bolt1/*",
+        "MachineCasing/Cube29/Bolt2/*",
+        "MachineCasing/Cube29/Bolt3/*",
+        "MachineCasing/Cube29/Bolt4/*",
+        "MachineCasing/Cube29/CheekWLegN/*",
+        "MachineCasing/Cube29/CheekWLegS/*",
+        "MachineCasing/Cube29/CheekWHaunchN/*",
+        "MachineCasing/Cube29/CheekWHaunchS/*",
+        "MachineCasing/Cube29/CheekELegN/*",
+        "MachineCasing/Cube29/CheekELegS/*",
+        "MachineCasing/Cube29/CheekEHaunchN/*",
+        "MachineCasing/Cube29/CheekEHaunchS/*",
+        "MachineCasing/Cube29/FootLipN/*",
+        "MachineCasing/Cube29/Cube78/Cube555/*",
+        "MachineCasing/Cube29/Cube78/Cube556/*",
+        "MachineCasing/Cube29/Cube78/Cube557/*",
+        "MachineCasing/Cube29/Cube78/Cube558/*",
+        "MachineCasing/Cube29/Cube78/FixedDie/*",
+        "MachineCasing/Cube29East/*",
+        "MachineCasing/Cube29Lintel/*",
+        "MachineCasing/Cube29Sill/*",
+        "NailTray/Box/SideW/*",
+        "NailTray/Box/SideE/*",
+        "NailTray/Box/EndN/*",
+        "NailTray/Box/EndS/*",
+        "NailTray/Box/Handle/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:forming/nailcuttermirror",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Base/*",
+        "MachineCasing/Cube29/FrontRail/*",
+        "MachineCasing/Cube29/CheekEFront/*",
+        "MachineCasing/Cube29/CheekWFront/*",
+        "MachineCasing/Cube29/CheekE/*",
+        "MachineCasing/Cube29/CheekW/*",
+        "MachineCasing/Cube29/HousingFoot/*",
+        "MachineCasing/Cube29/Cube48/*",
+        "MachineCasing/Cube29/Cube51/*",
+        "MachineCasing/Cube29/Cube52/*",
+        "MachineCasing/Cube29/Cube61/*",
+        "MachineCasing/Cube29/Cube87/*",
+        "MachineCasing/Cube29/Bolt1/*",
+        "MachineCasing/Cube29/Bolt2/*",
+        "MachineCasing/Cube29/Bolt3/*",
+        "MachineCasing/Cube29/Bolt4/*",
+        "MachineCasing/Cube29/CheekWLegN/*",
+        "MachineCasing/Cube29/CheekWLegS/*",
+        "MachineCasing/Cube29/CheekWHaunchN/*",
+        "MachineCasing/Cube29/CheekWHaunchS/*",
+        "MachineCasing/Cube29/CheekELegN/*",
+        "MachineCasing/Cube29/CheekELegS/*",
+        "MachineCasing/Cube29/CheekEHaunchN/*",
+        "MachineCasing/Cube29/CheekEHaunchS/*",
+        "MachineCasing/Cube29/FootLipN/*",
+        "MachineCasing/Cube29/Cube78/Cube555/*",
+        "MachineCasing/Cube29/Cube78/Cube556/*",
+        "MachineCasing/Cube29/Cube78/Cube557/*",
+        "MachineCasing/Cube29/Cube78/Cube558/*",
+        "MachineCasing/Cube29/Cube78/FixedDie/*",
+        "MachineCasing/Cube29East/*",
+        "MachineCasing/Cube29Lintel/*",
+        "MachineCasing/Cube29Sill/*",
+        "NailTray/Box/SideW/*",
+        "NailTray/Box/SideE/*",
+        "NailTray/Box/EndN/*",
+        "NailTray/Box/EndS/*",
+        "NailTray/Box/Handle/*"
+      ]
+    },
+    "*-n": {
+      "base": "iiex:forming/nailcuttermirror",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Base/*",
+        "MachineCasing/Cube29/FrontRail/*",
+        "MachineCasing/Cube29/CheekEFront/*",
+        "MachineCasing/Cube29/CheekWFront/*",
+        "MachineCasing/Cube29/CheekE/*",
+        "MachineCasing/Cube29/CheekW/*",
+        "MachineCasing/Cube29/HousingFoot/*",
+        "MachineCasing/Cube29/Cube48/*",
+        "MachineCasing/Cube29/Cube51/*",
+        "MachineCasing/Cube29/Cube52/*",
+        "MachineCasing/Cube29/Cube61/*",
+        "MachineCasing/Cube29/Cube87/*",
+        "MachineCasing/Cube29/Bolt1/*",
+        "MachineCasing/Cube29/Bolt2/*",
+        "MachineCasing/Cube29/Bolt3/*",
+        "MachineCasing/Cube29/Bolt4/*",
+        "MachineCasing/Cube29/CheekWLegN/*",
+        "MachineCasing/Cube29/CheekWLegS/*",
+        "MachineCasing/Cube29/CheekWHaunchN/*",
+        "MachineCasing/Cube29/CheekWHaunchS/*",
+        "MachineCasing/Cube29/CheekELegN/*",
+        "MachineCasing/Cube29/CheekELegS/*",
+        "MachineCasing/Cube29/CheekEHaunchN/*",
+        "MachineCasing/Cube29/CheekEHaunchS/*",
+        "MachineCasing/Cube29/FootLipN/*",
+        "MachineCasing/Cube29/Cube78/Cube555/*",
+        "MachineCasing/Cube29/Cube78/Cube556/*",
+        "MachineCasing/Cube29/Cube78/Cube557/*",
+        "MachineCasing/Cube29/Cube78/Cube558/*",
+        "MachineCasing/Cube29/Cube78/FixedDie/*",
+        "MachineCasing/Cube29East/*",
+        "MachineCasing/Cube29Lintel/*",
+        "MachineCasing/Cube29Sill/*",
+        "NailTray/Box/SideW/*",
+        "NailTray/Box/SideE/*",
+        "NailTray/Box/EndN/*",
+        "NailTray/Box/EndS/*",
+        "NailTray/Box/Handle/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:forming/nailcuttermirror",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Base/*",
+        "MachineCasing/Cube29/FrontRail/*",
+        "MachineCasing/Cube29/CheekEFront/*",
+        "MachineCasing/Cube29/CheekWFront/*",
+        "MachineCasing/Cube29/CheekE/*",
+        "MachineCasing/Cube29/CheekW/*",
+        "MachineCasing/Cube29/HousingFoot/*",
+        "MachineCasing/Cube29/Cube48/*",
+        "MachineCasing/Cube29/Cube51/*",
+        "MachineCasing/Cube29/Cube52/*",
+        "MachineCasing/Cube29/Cube61/*",
+        "MachineCasing/Cube29/Cube87/*",
+        "MachineCasing/Cube29/Bolt1/*",
+        "MachineCasing/Cube29/Bolt2/*",
+        "MachineCasing/Cube29/Bolt3/*",
+        "MachineCasing/Cube29/Bolt4/*",
+        "MachineCasing/Cube29/CheekWLegN/*",
+        "MachineCasing/Cube29/CheekWLegS/*",
+        "MachineCasing/Cube29/CheekWHaunchN/*",
+        "MachineCasing/Cube29/CheekWHaunchS/*",
+        "MachineCasing/Cube29/CheekELegN/*",
+        "MachineCasing/Cube29/CheekELegS/*",
+        "MachineCasing/Cube29/CheekEHaunchN/*",
+        "MachineCasing/Cube29/CheekEHaunchS/*",
+        "MachineCasing/Cube29/FootLipN/*",
+        "MachineCasing/Cube29/Cube78/Cube555/*",
+        "MachineCasing/Cube29/Cube78/Cube556/*",
+        "MachineCasing/Cube29/Cube78/Cube557/*",
+        "MachineCasing/Cube29/Cube78/Cube558/*",
+        "MachineCasing/Cube29/Cube78/FixedDie/*",
+        "MachineCasing/Cube29East/*",
+        "MachineCasing/Cube29Lintel/*",
+        "MachineCasing/Cube29Sill/*",
+        "NailTray/Box/SideW/*",
+        "NailTray/Box/SideE/*",
+        "NailTray/Box/EndN/*",
+        "NailTray/Box/EndS/*",
+        "NailTray/Box/Handle/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Base/*",
+      "MachineCasing/Cube29/FrontRail/*",
+      "MachineCasing/Cube29/CheekEFront/*",
+      "MachineCasing/Cube29/CheekWFront/*",
+      "MachineCasing/Cube29/CheekE/*",
+      "MachineCasing/Cube29/CheekW/*",
+      "MachineCasing/Cube29/HousingFoot/*",
+      "MachineCasing/Cube29/Cube48/*",
+      "MachineCasing/Cube29/Cube51/*",
+      "MachineCasing/Cube29/Cube52/*",
+      "MachineCasing/Cube29/Cube61/*",
+      "MachineCasing/Cube29/Cube87/*",
+      "MachineCasing/Cube29/Bolt1/*",
+      "MachineCasing/Cube29/Bolt2/*",
+      "MachineCasing/Cube29/Bolt3/*",
+      "MachineCasing/Cube29/Bolt4/*",
+      "MachineCasing/Cube29/CheekWLegN/*",
+      "MachineCasing/Cube29/CheekWLegS/*",
+      "MachineCasing/Cube29/CheekWHaunchN/*",
+      "MachineCasing/Cube29/CheekWHaunchS/*",
+      "MachineCasing/Cube29/CheekELegN/*",
+      "MachineCasing/Cube29/CheekELegS/*",
+      "MachineCasing/Cube29/CheekEHaunchN/*",
+      "MachineCasing/Cube29/CheekEHaunchS/*",
+      "MachineCasing/Cube29/FootLipN/*",
+      "MachineCasing/Cube29/Cube78/Cube555/*",
+      "MachineCasing/Cube29/Cube78/Cube556/*",
+      "MachineCasing/Cube29/Cube78/Cube557/*",
+      "MachineCasing/Cube29/Cube78/Cube558/*",
+      "MachineCasing/Cube29/Cube78/FixedDie/*",
+      "MachineCasing/Cube29East/*",
+      "MachineCasing/Cube29Lintel/*",
+      "MachineCasing/Cube29Sill/*",
+      "NailTray/Box/SideW/*",
+      "NailTray/Box/SideE/*",
+      "NailTray/Box/EndN/*",
+      "NailTray/Box/EndS/*",
+      "NailTray/Box/Handle/*"
+    ]
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "shaft",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-nailshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-nailbush"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-nailmachine-wheel",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-nailwheel"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          },
+          {
+            "name": "cutter",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-nailmachine-cutter",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-nailcutter"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-nailmachine-ramlever",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-nailramlever"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-nailmachine-headingram",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-nailheadingram"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lever",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-lever"
+              },
+              {
+                "type": "item",
+                "code": "iiex:link",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-link"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

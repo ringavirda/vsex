@@ -1,0 +1,155 @@
+{
+  "code": "pipe",
+  "class": "iiex.BlockIndicator",
+  "entityClass": "iiex.BlockEntityIndicator",
+  "attributes": {
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 2,
+      "cap": "iiex:pipecap-cast"
+    },
+    "handbook": {
+      "groupBy": [
+        "pipe-cast-indicator-*"
+      ]
+    },
+    "layout": "iiex:pipe/indicator"
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "Lockable"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Axis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    },
+    {
+      "name": "Animatable"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 8,
+  "creativeinventory": {
+    "general": [
+      "*-cast-indicator-ns-u"
+    ],
+    "iiex": [
+      "*-cast-indicator-ns-u"
+    ]
+  },
+  "renderpass": "OpaqueNoCull",
+  "faceCullMode": "NeverCull",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "variantgroups": [
+    {
+      "code": "tier",
+      "states": [
+        "cast"
+      ]
+    },
+    {
+      "code": "type",
+      "states": [
+        "indicator"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    },
+    {
+      "code": "turn",
+      "states": [
+        "u",
+        "d",
+        "n",
+        "s",
+        "e",
+        "w"
+      ]
+    }
+  ],
+  "skipVariants": [
+    "*-ns-n",
+    "*-ns-s",
+    "*-ns-e",
+    "*-ns-w",
+    "*-we-n",
+    "*-we-s",
+    "*-we-e",
+    "*-we-w",
+    "*-ud-u",
+    "*-ud-d"
+  ],
+  "shapebytype": {
+    "*-cast-indicator-ns-u": {
+      "base": "iiex:pipe/cast/indicator"
+    },
+    "*-cast-indicator-ns-d": {
+      "base": "iiex:pipe/cast/indicator",
+      "rotateZ": 180
+    },
+    "*-cast-indicator-we-u": {
+      "base": "iiex:pipe/cast/indicator",
+      "rotateY": 90
+    },
+    "*-cast-indicator-we-d": {
+      "base": "iiex:pipe/cast/indicator",
+      "rotateY": 90,
+      "rotateZ": 180
+    },
+    "*-cast-indicator-ud-n": {
+      "base": "iiex:pipe/cast/indicator",
+      "rotateX": 90,
+      "rotateZ": 180
+    },
+    "*-cast-indicator-ud-s": {
+      "base": "iiex:pipe/cast/indicator",
+      "rotateX": 90
+    },
+    "*-cast-indicator-ud-e": {
+      "base": "iiex:pipe/cast/indicator",
+      "rotateX": 90,
+      "rotateZ": 270
+    },
+    "*-cast-indicator-ud-w": {
+      "base": "iiex:pipe/cast/indicator",
+      "rotateX": 90,
+      "rotateZ": 90
+    }
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

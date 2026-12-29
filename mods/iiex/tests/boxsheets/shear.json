@@ -1,0 +1,35 @@
+{"code": "shear", "golden": "mods/iiex/assets/iiex/blocktypes/forming/shear.json", "finishedStage": 2, "frame": "iiex:forming-shear-n", "type": null, "readOnly": null,
+"drawn": [
+ ["Base/*"],
+ ["Base/*","ShaftGroup/Shaft2/*","ShaftGroup/Shaft/Cube3/*","ShaftGroup/Shaft/Cube4/*","ShaftGroup/Shaft/Cube5/*","ShaftGroup/Shaft/Cube6/*","ShaftGroup/Shaft/Cube7/*","ShaftGroup/Shaft/PinionHub3/*","ShaftGroup/Shaft/CouplingNLipN/*","ShaftGroup/Shaft/CouplingNLipS/*","ShaftGroup/Shaft/CouplingNJoint/*","ShaftGroup/Shaft/CouplingSLipN/*","ShaftGroup/Shaft/CouplingSLipS/*","ShaftGroup/Shaft/CouplingSJoint/*","ShaftGroup/DriveBearingN/*","ShaftGroup/DriveBearingS/*","ShaftGroup/CrankBearingN/*","ShaftGroup/CrankBearingS/*"],
+ ["Base/*","ShaftGroup/Shaft2/*","ShaftGroup/Shaft/Cube3/*","ShaftGroup/Shaft/Cube4/*","ShaftGroup/Shaft/Cube5/*","ShaftGroup/Shaft/Cube6/*","ShaftGroup/Shaft/Cube7/*","ShaftGroup/Shaft/PinionHub3/*","ShaftGroup/Shaft/CouplingNLipN/*","ShaftGroup/Shaft/CouplingNLipS/*","ShaftGroup/Shaft/CouplingNJoint/*","ShaftGroup/Shaft/CouplingSLipN/*","ShaftGroup/Shaft/CouplingSLipS/*","ShaftGroup/Shaft/CouplingSJoint/*","ShaftGroup/DriveBearingN/*","ShaftGroup/DriveBearingS/*","ShaftGroup/CrankBearingN/*","ShaftGroup/CrankBearingS/*","CutterGroup/*"]
+],
+"samples": [
+ {"stage": 0, "open": [], "cells": [
+  {"at":[0,0,0],"collision":[[-0.0625,0.0,0.1875,1.0,0.8125,1.0],[0.25,0.0,0.0,0.75,0.75,0.1875]],"selection":[{"box":[0.0,0.0,0.1875,1.0,0.8125,1.0],"id":null},{"box":[0.25,0.0,0.0,0.75,0.75,0.1875],"id":null},{"box":[0.75,0.0,0.0,1.0,1.0,0.1875],"id":null}]},
+  {"at":[-2,0,0],"collision":[[0.375,0.0625,0.0,1.0,0.5625,0.5],[0.1875,0.0,0.0625,1.0,0.3125,1.0]],"selection":[{"box":[0.375,0.0625,0.0,1.0,0.5625,0.5],"id":"nest"},{"box":[0.1875,0.0,0.0625,1.0,0.3125,1.0],"id":null}]},
+  {"at":[-1,0,0],"collision":[[0.0,0.0625,0.0,0.9375,0.5625,0.5],[0.0,0.0,0.0625,0.9375,0.3125,1.0]],"selection":[{"box":[0.0,0.0625,0.0,0.9375,0.5625,0.5],"id":"nest"},{"box":[0.0,0.0,0.0625,0.9375,0.3125,1.0],"id":null},{"box":[0.9375,0.0,0.1875,1.0,0.8125,1.0],"id":null}]},
+  {"at":[1,0,0],"collision":[[0.0,0.0,0.1875,0.625,0.8125,1.0],[-0.25,0.0,0.0,0.6875,1.0,0.1875],[0.625,0.0,0.1875,1.0,0.1875,1.0]],"selection":[{"box":[0.0,0.0,0.1875,0.625,0.8125,1.0],"id":null},{"box":[0.0,0.0,0.0,0.6875,1.0,0.1875],"id":null},{"box":[0.625,0.0,0.1875,1.0,0.1875,1.0],"id":null}]},
+  {"at":[-2,1,0],"collision":[[0.3125,-0.1875,0.3125,1.0,0.5,0.8125]],"selection":[]},
+  {"at":[-1,1,0],"collision":[[0.0,-0.1875,0.3125,1.0,0.5,0.8125]],"selection":[]},
+  {"at":[0,1,0],"collision":[[0.0,-0.1875,0.3125,1.0,0.375,0.8125]],"selection":[]}
+ ]},
+ {"stage": 1, "open": [], "cells": [
+  {"at":[0,0,0],"collision":[[-0.0625,0.0,0.1875,1.0,0.8125,1.0],[0.25,0.0,0.0,0.75,0.75,0.1875]],"selection":[{"box":[0.0,0.0,0.1875,1.0,0.8125,1.0],"id":null},{"box":[0.25,0.0,0.0,0.75,0.75,0.1875],"id":null},{"box":[0.75,0.0,0.0,1.0,1.0,0.1875],"id":null}]},
+  {"at":[-2,0,0],"collision":[[0.375,0.0625,0.0,1.0,0.5625,0.5],[0.1875,0.0,0.0625,1.0,0.3125,1.0]],"selection":[{"box":[0.375,0.0625,0.0,1.0,0.5625,0.5],"id":"nest"},{"box":[0.1875,0.0,0.0625,1.0,0.3125,1.0],"id":null}]},
+  {"at":[-1,0,0],"collision":[[0.0,0.0625,0.0,0.9375,0.5625,0.5],[0.0,0.0,0.0625,0.9375,0.3125,1.0]],"selection":[{"box":[0.0,0.0625,0.0,0.9375,0.5625,0.5],"id":"nest"},{"box":[0.0,0.0,0.0625,0.9375,0.3125,1.0],"id":null},{"box":[0.9375,0.0,0.1875,1.0,0.8125,1.0],"id":null}]},
+  {"at":[1,0,0],"collision":[[0.0,0.0,0.1875,0.625,0.8125,1.0],[-0.25,0.0,0.0,0.6875,1.0,0.1875],[0.625,0.0,0.1875,1.0,0.1875,1.0]],"selection":[{"box":[0.0,0.0,0.1875,0.625,0.8125,1.0],"id":null},{"box":[0.0,0.0,0.0,0.6875,1.0,0.1875],"id":null},{"box":[0.625,0.0,0.1875,1.0,0.1875,1.0],"id":null}]},
+  {"at":[-2,1,0],"collision":[[0.3125,-0.1875,0.3125,1.0,0.5,0.8125]],"selection":[]},
+  {"at":[-1,1,0],"collision":[[0.0,-0.1875,0.3125,1.0,0.5,0.8125]],"selection":[]},
+  {"at":[0,1,0],"collision":[[0.0,-0.1875,0.3125,1.0,0.375,0.8125]],"selection":[]}
+ ]},
+ {"stage": 2, "open": [], "cells": [
+  {"at":[0,0,0],"collision":[[-0.0625,0.0,0.1875,1.0,0.8125,1.0],[0.25,0.0,0.0,0.75,0.75,0.1875]],"selection":[{"box":[0.0,0.0,0.1875,1.0,0.8125,1.0],"id":null},{"box":[0.25,0.0,0.0,0.75,0.75,0.1875],"id":null},{"box":[0.75,0.0,0.0,1.0,1.0,0.1875],"id":null}]},
+  {"at":[-2,0,0],"collision":[[0.375,0.0625,0.0,1.0,0.5625,0.5],[0.375,0.3125,0.5,1.0,0.625,0.6875],[0.1875,0.0,0.0625,1.0,0.3125,1.0]],"selection":[{"box":[0.375,0.0625,0.0,1.0,0.5625,0.5],"id":"nest"},{"box":[0.375,0.3125,0.5,1.0,0.625,0.6875],"id":"blades"},{"box":[0.1875,0.0,0.0625,1.0,0.3125,1.0],"id":null}]},
+  {"at":[-1,0,0],"collision":[[0.0,0.0625,0.0,0.9375,0.5625,0.5],[0.0,0.3125,0.5,0.9375,0.625,0.6875],[0.0,0.0,0.0625,0.9375,0.3125,1.0]],"selection":[{"box":[0.0,0.0625,0.0,0.9375,0.5625,0.5],"id":"nest"},{"box":[0.0,0.3125,0.5,0.9375,0.625,0.6875],"id":"blades"},{"box":[0.0,0.0,0.0625,0.9375,0.3125,1.0],"id":null},{"box":[0.9375,0.0,0.1875,1.0,0.8125,1.0],"id":null}]},
+  {"at":[1,0,0],"collision":[[0.0,0.0,0.1875,0.625,0.8125,1.0],[-0.25,0.0,0.0,0.6875,1.0,0.1875],[0.625,0.0,0.1875,1.0,0.1875,1.0]],"selection":[{"box":[0.0,0.0,0.1875,0.625,0.8125,1.0],"id":null},{"box":[0.0,0.0,0.0,0.6875,1.0,0.1875],"id":null},{"box":[0.625,0.0,0.1875,1.0,0.1875,1.0],"id":null}]},
+  {"at":[-2,1,0],"collision":[[0.3125,-0.1875,0.3125,1.0,0.5,0.8125]],"selection":[]},
+  {"at":[-1,1,0],"collision":[[0.0,-0.1875,0.3125,1.0,0.5,0.8125]],"selection":[]},
+  {"at":[0,1,0],"collision":[[0.0,-0.1875,0.3125,1.0,0.375,0.8125]],"selection":[]}
+ ]}
+]}

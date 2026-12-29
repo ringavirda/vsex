@@ -1,0 +1,4460 @@
+{
+  "setup": "plant-air",
+  "description": "One vanilla 3 m waterwheel on a head race and a fall turns a plain wooden axle line, no step-up and no helve, that drives two twin-tub blowers at once, the blast furnace's on its north side through an angled gear's turn up and back, the cupola's on its south side straight on; each blower blows its own main, the blast furnace's into its two tuyeres and the cupola's into its two. Both furnaces are charged and lit as their own setups do and both melt through the steady window, the blast furnace's taps running into its beds and the cupola's iron tap into its canal. Each blower records its speed and the load it puts on the axle from its main's back-pressure. The cupola draws on two tub sets: the one on the shared wheel and a second on a wheel of its own, laid like the first with a clutch in its axle line and its connector piped into the cupola's main through a tee.",
+  "timeout": 3300,
+  "plot": [
+    36,
+    24,
+    48
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:wrench-iron",
+    "game:rapidwater-*",
+    "game:water-*",
+    "game:waterwheel-*",
+    "game:woodenaxle-*",
+    "game:angledgears-*",
+    "game:torch-basic-lit-up",
+    "game:clay-fire",
+    "game:ingot-castiron",
+    "game:ingot-slag",
+    "game:transmission-*",
+    "game:clutch-*",
+    "game:claybricks-good-fire"
+  ],
+  "layout": {
+    "origin": [
+      1,
+      12
+    ],
+    "legend": {
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "r": {
+        "run": "blast-bf",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "o": {
+        "open": true
+      },
+      "S": {
+        "id": "iron-start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "iron-run",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "E": {
+        "id": "iron-end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "B": {
+        "id": "iron-bed",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "b": {
+        "cells": "iron-bed"
+      },
+      "s": {
+        "id": "slag-start",
+        "code": "iiex:molten-canal-start-fire-w"
+      },
+      "-": {
+        "run": "slag-run",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-bend-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "e": {
+        "id": "slag-end",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "D": {
+        "id": "slag-bed",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "d": {
+        "cells": "slag-bed"
+      },
+      "A": {
+        "id": "blower-a",
+        "code": "iiex:furnace-twintubblower-w"
+      },
+      "a": {
+        "cells": "blower-a"
+      },
+      "p": {
+        "port": "blower-a"
+      },
+      "Z": {
+        "id": "iron-start-cu",
+        "code": "iiex:molten-canal-start-fire-w"
+      },
+      "+": {
+        "run": "iron-run-cu",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "z": {
+        "id": "slag-start-cu",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "~": {
+        "run": "slag-run-cu",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "C": {
+        "id": "blower-cu",
+        "code": "iiex:furnace-twintubblower-e"
+      },
+      "c": {
+        "cells": "blower-cu"
+      },
+      "Q": {
+        "port": "blower-cu"
+      },
+      "R": {
+        "run": "blast-cu",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "F": {
+        "id": "iron-end-cu",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "f": {
+        "id": "slag-end-cu",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "W": {
+        "id": "blower-cu2",
+        "code": "iiex:furnace-twintubblower-e"
+      },
+      "w": {
+        "cells": "blower-cu2"
+      },
+      "X": {
+        "port": "blower-cu2"
+      }
+    },
+    "layers": {
+      "8": [
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "........aa........................",
+        "........aa........................"
+      ],
+      "7": [
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        ".......aaa........................",
+        ".......aaa........................"
+      ],
+      "6": [
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        ".......aaaa.......................",
+        ".......aaaa.......................",
+        "..................................",
+        ".................ww...............",
+        ".................ww...............",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        ".........cc.......................",
+        ".........cc......................."
+      ],
+      "5": [
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        ".......aaaa.......................",
+        ".......aaaa.......................",
+        "..................................",
+        ".................www..............",
+        ".................www..............",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        ".........ccc......................",
+        ".........ccc......................"
+      ],
+      "4": [
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        ".......aaaa.......................",
+        "......rpaaa.......................",
+        "..................................",
+        "................wwww..............",
+        "................wwww..............",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "........cccc......................",
+        "........cccc......................"
+      ],
+      "3": [
+        "..................................",
+        "..................................",
+        "..................................",
+        "..............rrrrrr..............",
+        "..............r....r..............",
+        "..............r....o..............",
+        "..............r...................",
+        "..............r...................",
+        "..............r...................",
+        "..............r...................",
+        "..............r...................",
+        "..............r....o..............",
+        "......rrrrrrrrrrrrrr..............",
+        "......r...........................",
+        "......r...........................",
+        "......r...........................",
+        "......r...........................",
+        "......raaaa.......................",
+        "......raaAa.......................",
+        "..................................",
+        "................wwwwR.............",
+        "................wwwwR.............",
+        "....................R.............",
+        "....................R.............",
+        "....................R.............",
+        "....................R.............",
+        "....................R.RRR.........",
+        "....................R.R.o.........",
+        "........ccccRRRRRRRRRRR...........",
+        "........cccc..........R.o.........",
+        "......................RRR........."
+      ],
+      "2": [
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "......ggggg.......................",
+        "......ggggg.......................",
+        "......ggggg.......................",
+        "......ggggg.......................",
+        "......ggggg.......................",
+        "......ggggg.......................",
+        "......ggggg.gg....................",
+        "............gg..wwwXR.............",
+        "............gg..wwww..............",
+        "............gg....................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "........cccQR.....................",
+        "........cccc......................"
+      ],
+      "1": [
+        "...........gggg..........gggg.....",
+        "..........gddddg........gbbbbg....",
+        "..........gddddg........gbbbbg....",
+        "..........gddddg........gbbbbg....",
+        "..........gddddg........gbbbbg....",
+        "..........gddddg........gbbbbg....",
+        "..........gDdddg........gBbbbg....",
+        "...........eggg..........Eggg.....",
+        "...........-----s.....S===........",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "................wWww..............",
+        "................wwww..............",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "..................................",
+        "........cCcc......F+++Z...z~~~f...",
+        "........cccc......................"
+      ],
+      "0": [
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg....",
+        "gggggggggggggggggggggggggggggg...."
+      ]
+    }
+  },
+  "steps": [
+    {
+      "complete": {
+        "of": "iron-bed"
+      }
+    },
+    {
+      "complete": {
+        "of": "slag-bed"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          26,
+          1,
+          18
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          18
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          17
+        ],
+        "control": "row2",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          12,
+          1,
+          18
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          14,
+          1,
+          18
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          14,
+          1,
+          17
+        ],
+        "control": "row2",
+        "returns": true
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          0,
+          35
+        ],
+        "to": [
+          15,
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          1,
+          36
+        ],
+        "to": [
+          7,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          35
+        ],
+        "to": [
+          14,
+          1,
+          35
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          37
+        ],
+        "to": [
+          14,
+          1,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          1,
+          36
+        ],
+        "to": [
+          15,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          8,
+          1,
+          36
+        ],
+        "to": [
+          8,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          3,
+          35
+        ],
+        "to": [
+          8,
+          3,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          4,
+          36
+        ],
+        "to": [
+          5,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          4,
+          35
+        ],
+        "to": [
+          9,
+          4,
+          35
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          6,
+          4,
+          37
+        ],
+        "to": [
+          9,
+          4,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          2,
+          35
+        ],
+        "to": [
+          9,
+          3,
+          35
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          2,
+          37
+        ],
+        "to": [
+          9,
+          3,
+          37
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          10,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          6,
+          4,
+          36
+        ],
+        "to": [
+          6,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          7,
+          4,
+          36
+        ],
+        "to": [
+          7,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          8,
+          4,
+          36
+        ],
+        "to": [
+          8,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          9,
+          4,
+          36
+        ],
+        "to": [
+          9,
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          3,
+          36
+        ],
+        "to": [
+          9,
+          3,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          2,
+          36
+        ],
+        "to": [
+          9,
+          2,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          9,
+          1,
+          36
+        ],
+        "to": [
+          9,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          10,
+          1,
+          36
+        ],
+        "to": [
+          10,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          11,
+          1,
+          36
+        ],
+        "to": [
+          11,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          12,
+          1,
+          36
+        ],
+        "to": [
+          12,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          13,
+          1,
+          36
+        ],
+        "to": [
+          13,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          14,
+          1,
+          36
+        ],
+        "to": [
+          14,
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "BEBehaviorMPWaterWheel.suitablePowerSourceBlockCount",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel"
+        },
+        "member": "BEBehaviorMPWaterWheel.flowRate",
+        "min": 14
+      }
+    },
+    {
+      "place": {
+        "id": "axle-1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          2,
+          35
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          2,
+          34
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "turn",
+        "code": "game:angledgears-su",
+        "at": [
+          10,
+          2,
+          33
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "rise",
+        "code": "game:woodenaxle-ud",
+        "at": [
+          10,
+          3,
+          33
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "rise-turn",
+        "code": "game:angledgears-nd",
+        "at": [
+          10,
+          4,
+          33
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-4",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          4,
+          32
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          4,
+          31
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower-a"
+      }
+    },
+    {
+      "place": {
+        "id": "furnace",
+        "code": "iiex:furnace-coldblasthearth-n",
+        "at": [
+          20,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "pass-n",
+        "code": "iiex:pipe-cast-passthrough-fire-ns",
+        "at": [
+          20,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "pass-s",
+        "code": "iiex:pipe-cast-passthrough-fire-ns",
+        "at": [
+          20,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "door",
+        "code": "iiex:furnace-coldblasttop-n",
+        "at": [
+          19,
+          11,
+          20
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:burnedbrick-cream",
+          "count": 44
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 24
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 9
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:burnedbrick-cream",
+          "count": 45
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 23
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 9
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:cast-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:cast-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          1,
+          17
+        ],
+        "to": [
+          23,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          2,
+          17
+        ],
+        "to": [
+          23,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          3,
+          17
+        ],
+        "to": [
+          19,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          21,
+          3,
+          17
+        ],
+        "to": [
+          23,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          1,
+          23
+        ],
+        "to": [
+          23,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          2,
+          23
+        ],
+        "to": [
+          23,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          3,
+          23
+        ],
+        "to": [
+          19,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          21,
+          3,
+          23
+        ],
+        "to": [
+          23,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          1,
+          21
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "returns": true,
+        "face": "e"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          2,
+          21
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "returns": true,
+        "face": "e"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          23,
+          3,
+          21
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "returns": true,
+        "face": "e"
+      }
+    },
+    {
+      "complete": {
+        "of": "furnace"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blower-a"
+        },
+        "member": "PortSpeed()",
+        "min": 0.01
+      }
+    },
+    {
+      "use": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "with": {
+          "stack": "game:torch-basic-lit-up"
+        },
+        "seconds": 4.2,
+        "keys": [
+          "sneak"
+        ],
+        "face": "e"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "furnace"
+        },
+        "member": "BlownIn",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                19,
+                -1,
+                8
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                19,
+                -1,
+                8
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                19,
+                -1,
+                8
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                19,
+                -1,
+                8
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                19,
+                -1,
+                8
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "use": {
+              "at": [
+                19,
+                -1,
+                8
+              ],
+              "face": "u",
+              "offHand": {
+                "stack": "iiex:burden",
+                "count": 12
+              },
+              "seconds": 0,
+              "keep": true
+            }
+          },
+          {
+            "interact": {
+              "at": {
+                "of": "door"
+              },
+              "keep": true,
+              "returns": true,
+              "control": "tunneldoor"
+            }
+          },
+          {
+            "wait": {
+              "until": {
+                "at": {
+                  "of": "door"
+                },
+                "member": "TankCount",
+                "equals": 0
+              },
+              "max": 300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": false
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "furnace"
+        },
+        "method": "PoolIntoHearth",
+        "args": [
+          12800,
+          7200
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-cu-1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          2,
+          37
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-cu-2",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          2,
+          38
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-cu-3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          10,
+          2,
+          39
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          7,
+          0,
+          38
+        ],
+        "to": [
+          34,
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower-cu"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          0,
+          27
+        ],
+        "to": [
+          23,
+          0,
+          29
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          1,
+          28
+        ],
+        "to": [
+          15,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          1,
+          27
+        ],
+        "to": [
+          22,
+          1,
+          27
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          1,
+          29
+        ],
+        "to": [
+          22,
+          1,
+          29
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          23,
+          1,
+          28
+        ],
+        "to": [
+          23,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          1,
+          28
+        ],
+        "to": [
+          16,
+          2,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          13,
+          3,
+          27
+        ],
+        "to": [
+          16,
+          3,
+          29
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          13,
+          4,
+          28
+        ],
+        "to": [
+          13,
+          4,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          4,
+          27
+        ],
+        "to": [
+          17,
+          4,
+          27
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          4,
+          29
+        ],
+        "to": [
+          17,
+          4,
+          29
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          17,
+          2,
+          27
+        ],
+        "to": [
+          17,
+          3,
+          27
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          17,
+          2,
+          29
+        ],
+        "to": [
+          17,
+          3,
+          29
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel-2",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          18,
+          2,
+          28
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "wheel-2"
+        },
+        "tree": {
+          "currentStage": 6
+        }
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-7",
+        "from": [
+          14,
+          4,
+          28
+        ],
+        "to": [
+          14,
+          4,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-6",
+        "from": [
+          15,
+          4,
+          28
+        ],
+        "to": [
+          15,
+          4,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          16,
+          4,
+          28
+        ],
+        "to": [
+          16,
+          4,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          17,
+          4,
+          28
+        ],
+        "to": [
+          17,
+          4,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          17,
+          3,
+          28
+        ],
+        "to": [
+          17,
+          3,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          17,
+          2,
+          28
+        ],
+        "to": [
+          17,
+          2,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-d-6",
+        "from": [
+          17,
+          1,
+          28
+        ],
+        "to": [
+          17,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-5",
+        "from": [
+          18,
+          1,
+          28
+        ],
+        "to": [
+          18,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-4",
+        "from": [
+          19,
+          1,
+          28
+        ],
+        "to": [
+          19,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-3",
+        "from": [
+          20,
+          1,
+          28
+        ],
+        "to": [
+          20,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-2",
+        "from": [
+          21,
+          1,
+          28
+        ],
+        "to": [
+          21,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-e-1",
+        "from": [
+          22,
+          1,
+          28
+        ],
+        "to": [
+          22,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel-2"
+        },
+        "member": "BEBehaviorMPWaterWheel.suitablePowerSourceBlockCount",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "wheel-2"
+        },
+        "member": "BEBehaviorMPWaterWheel.flowRate",
+        "min": 14
+      }
+    },
+    {
+      "place": {
+        "id": "axle-cu2-1",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          18,
+          2,
+          29
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "transmission-cu2",
+        "code": "game:transmission-ns",
+        "at": [
+          18,
+          2,
+          30
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "clutch-cu2",
+        "code": "game:clutch-west",
+        "at": [
+          19,
+          2,
+          30
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "axle-cu2-3",
+        "code": "game:woodenaxle-ns",
+        "at": [
+          18,
+          2,
+          31
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower-cu2"
+      }
+    },
+    {
+      "place": {
+        "id": "cupola",
+        "code": "iiex:furnace-cupolahearth-n",
+        "at": [
+          25,
+          1,
+          40
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "door-cu",
+        "code": "iiex:furnace-cupolatop-n",
+        "at": [
+          26,
+          6,
+          40
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "cupola"
+      }
+    },
+    {
+      "complete": {
+        "of": "door-cu"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "IsOpen",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          26,
+          -1,
+          50
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:chargingbox"
+        },
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door-cu"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          26,
+          -1,
+          50
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door-cu"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          26,
+          -1,
+          50
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door-cu"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          26,
+          -1,
+          50
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door-cu"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          26,
+          -1,
+          50
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:coke",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door-cu"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          26,
+          -1,
+          50
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:metalchunk-pigiron",
+          "count": 30
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "keep": false,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door-cu"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 120
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door-cu"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door-cu"
+        },
+        "member": "IsOpen",
+        "equals": false
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 0,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              24,
+              2,
+              40
+            ],
+            "returns": true,
+            "with": {
+              "stack": "iiex:tool-rabble"
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        },
+        {
+          "use": {
+            "at": [
+              24,
+              2,
+              40
+            ],
+            "with": {
+              "stack": "game:torch-basic-lit-up"
+            },
+            "seconds": 4.2,
+            "keys": [
+              "sneak"
+            ],
+            "face": "w"
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              24,
+              2,
+              40
+            ],
+            "returns": true,
+            "with": {
+              "stack": "game:clay-fire",
+              "count": 4
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        }
+      ]
+    },
+    {
+      "at": 230,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              24,
+              2,
+              40
+            ],
+            "returns": true,
+            "with": {
+              "stack": "iiex:tool-rabble"
+            },
+            "face": "w",
+            "control": "irontap"
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "air-bf",
+      "says": "the blast furnace's main carries air while the furnace melts: over 10 L/s through the steady window",
+      "window": "steady",
+      "always": {
+        "series": "blast-bf.flow",
+        "min": 10
+      }
+    },
+    {
+      "id": "air-cu",
+      "says": "the cupola's main carries air while the cupola melts: over 10 L/s through the steady window",
+      "window": "steady",
+      "always": {
+        "series": "blast-cu.flow",
+        "min": 10
+      }
+    },
+    {
+      "id": "both-turn",
+      "says": "both blowers turn on the one wheel's axle through the steady window",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "blower-a.state",
+            "equals": "turning"
+          },
+          {
+            "series": "blower-cu.state",
+            "equals": "turning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cu2-turn",
+      "says": "the cupola's second blower turns on a wheel of its own through the steady window",
+      "window": "steady",
+      "always": {
+        "series": "blower-cu2.state",
+        "equals": "turning"
+      }
+    },
+    {
+      "id": "both-melt",
+      "says": "the furnace melts and the cupola draws its charge down through the steady window",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "furnace.state",
+            "equals": "melting"
+          },
+          {
+            "series": "cupola.fall",
+            "max": -1
+          }
+        ]
+      },
+      "orders": "drawn"
+    },
+    {
+      "id": "load",
+      "says": "each blower loads its axle over 0 and at most 0.565, the 5.2 kPa ceiling (0.5648) as recorded",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "all": [
+              {
+                "series": "blower-a.load",
+                "min": 0.01
+              },
+              {
+                "series": "blower-a.load",
+                "max": 0.565
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "series": "blower-cu.load",
+                "min": 0.01
+              },
+              {
+                "series": "blower-cu.load",
+                "max": 0.565
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "series": "blower-cu2.load",
+                "min": 0.01
+              },
+              {
+                "series": "blower-cu2.load",
+                "max": 0.565
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "steady": [
+    250,
+    300
+  ],
+  "variants": {
+    "cupola-unpowered": {
+      "drop": [
+        "axle-cu-3",
+        "axle-cu2-3"
+      ],
+      "fails": "air-cu",
+      "during": [
+        {
+          "at": 0,
+          "steps": [
+            {
+              "interact": {
+                "at": [
+                  24,
+                  2,
+                  40
+                ],
+                "returns": true,
+                "with": {
+                  "stack": "iiex:tool-rabble"
+                },
+                "face": "w",
+                "control": "irontap"
+              }
+            },
+            {
+              "use": {
+                "at": [
+                  24,
+                  2,
+                  40
+                ],
+                "with": {
+                  "stack": "game:torch-basic-lit-up"
+                },
+                "seconds": 4.2,
+                "keys": [
+                  "sneak"
+                ],
+                "face": "w",
+                "keep": true
+              }
+            },
+            {
+              "expect": {
+                "refusal": {
+                  "lang": "game:ingameerror-iiex-tapnoblast"
+                }
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "cupola"
+                },
+                "member": "BlownIn",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "cupola"
+                },
+                "info": "(ingameerror-iiex-tapnoblast|start the blower first)$"
+              }
+            },
+            {
+              "expect": {
+                "code": "game:torch-basic-lit-up"
+              }
+            },
+            {
+              "interact": {
+                "at": [
+                  24,
+                  2,
+                  40
+                ],
+                "returns": true,
+                "with": {
+                  "stack": "game:clay-fire",
+                  "count": 4
+                },
+                "face": "w",
+                "control": "irontap"
+              }
+            }
+          ]
+        },
+        {
+          "at": 230,
+          "steps": [
+            {
+              "interact": {
+                "at": [
+                  24,
+                  2,
+                  40
+                ],
+                "returns": true,
+                "with": {
+                  "stack": "iiex:tool-rabble"
+                },
+                "face": "w",
+                "control": "irontap"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cupola-shut": {
+      "layers": {
+        "3": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "                      ...",
+          "                      . .",
+          "                      o",
+          "                      . .",
+          "                      ..."
+        ]
+      },
+      "after": {
+        "axle-cu-1": [
+          {
+            "cap": {
+              "at": [
+                22,
+                3,
+                40
+              ],
+              "face": "e"
+            }
+          }
+        ]
+      },
+      "fails": "air-cu"
+    },
+    "cupola-second-unpowered": {
+      "drop": [
+        "axle-cu2-3"
+      ],
+      "fails": "cu2-turn"
+    }
+  },
+  "seconds": 310,
+  "record": {
+    "runs": {
+      "blast-bf": {},
+      "iron-run": {
+        "entered": {
+          "at": {
+            "of": "iron-start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "slag-run": {
+        "entered": {
+          "at": {
+            "of": "slag-start"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "blast-cu": {},
+      "iron-run-cu": {
+        "entered": {
+          "at": {
+            "of": "iron-start-cu"
+          },
+          "member": "_pourTally"
+        }
+      },
+      "slag-run-cu": {
+        "entered": {
+          "at": {
+            "of": "slag-start-cu"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "wheel": {
+        "series": {
+          "state": {
+            "words": [
+              "x"
+            ]
+          },
+          "flow": {
+            "member": "BEBehaviorMPWaterWheel.flowRate",
+            "unit": "u"
+          }
+        }
+      },
+      "iron-start": {
+        "series": {
+          "tally": {
+            "member": "_pourTally",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              "x"
+            ]
+          }
+        }
+      },
+      "slag-start": {
+        "series": {
+          "tally": {
+            "member": "_pourTally",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              "x"
+            ]
+          }
+        }
+      },
+      "iron-bed": {
+        "series": {
+          "state": {
+            "words": [
+              "x"
+            ]
+          },
+          "basin": {
+            "at": [
+              26,
+              1,
+              18
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              26,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              28,
+              1,
+              18
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row2": {
+            "at": [
+              28,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          }
+        }
+      },
+      "slag-bed": {
+        "series": {
+          "state": {
+            "words": [
+              "x"
+            ]
+          },
+          "basin": {
+            "at": [
+              12,
+              1,
+              18
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              12,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              14,
+              1,
+              18
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row2": {
+            "at": [
+              14,
+              1,
+              17
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          }
+        }
+      },
+      "blower-a": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "PortSpeed()",
+                  "min": 0.01
+                },
+                "word": "turning"
+              },
+              "still"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "Port().Resistance",
+            "unit": "u"
+          }
+        }
+      },
+      "furnace": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsChoked",
+                  "equals": true
+                },
+                "word": "choked"
+              },
+              {
+                "when": {
+                  "member": "BlownIn",
+                  "equals": false
+                },
+                "word": "unlit"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Melting"
+                },
+                "word": "melting"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Firing"
+                },
+                "word": "firing"
+              },
+              "idle"
+            ]
+          },
+          "charge": {
+            "member": "ShaftChargeUnits",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "InternalTemperature",
+            "unit": "C"
+          },
+          "iron-tap-plugged": {
+            "when": {
+              "member": "IronHole.IsPlugged",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "iron-tap-sink": {
+            "when": {
+              "member": "IronHole.HasSinkBelow()",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "iron-tap-pouring": {
+            "when": {
+              "member": "IronHole.IsPouring",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      },
+      "blower-cu": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "PortSpeed()",
+                  "min": 0.01
+                },
+                "word": "turning"
+              },
+              "still"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "Port().Resistance",
+            "unit": "u"
+          }
+        }
+      },
+      "cupola": {
+        "series": {
+          "charge": {
+            "member": "ShaftChargeUnits",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "InternalTemperature",
+            "unit": "C"
+          },
+          "tank": {
+            "at": {
+              "of": "door-cu"
+            },
+            "member": "TankCount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Idle"
+                },
+                "word": "idle"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Melting"
+                },
+                "word": "melting"
+              },
+              "lit"
+            ]
+          },
+          "pool": {
+            "when": {
+              "at": [
+                25,
+                2,
+                40
+              ],
+              "block": "iiex:hearthmetal-*"
+            },
+            "then": {
+              "at": [
+                25,
+                2,
+                40
+              ],
+              "member": "Furnace.Pool.LiquidIronUnits"
+            },
+            "else": {
+              "value": -1
+            },
+            "unit": "u"
+          },
+          "pouring": {
+            "when": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "IronHole.IsPouring",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "canal": {
+            "when": {
+              "at": {
+                "of": "cupola"
+              },
+              "member": "IronHole.HasSinkBelow()",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          },
+          "fall": {
+            "delta": {
+              "member": "ShaftChargeUnits"
+            },
+            "unit": "u"
+          }
+        }
+      },
+      "blower-cu2": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "PortSpeed()",
+                  "min": 0.01
+                },
+                "word": "turning"
+              },
+              "still"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "Port().Resistance",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "figure": {
+    "caption": "The stage 3 blast at once on one wheel",
+    "pace": {
+      "l/s": 0.3,
+      "u/s": 0.25,
+      "rad/s": 20
+    },
+    "frame": 280,
+    "scale": 20,
+    "cells": [
+      {
+        "id": "wheel",
+        "at": [
+          6,
+          40
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Waterwheel",
+        "line": []
+      },
+      {
+        "id": "blower-a",
+        "at": [
+          6,
+          33
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Blower A",
+        "line": [
+          "state",
+          "speed"
+        ]
+      },
+      {
+        "id": "furnace",
+        "at": [
+          16,
+          8
+        ],
+        "size": [
+          10,
+          16
+        ],
+        "page": "machines/coldblastfurnace",
+        "line": [
+          "state",
+          "temp"
+        ],
+        "ports": [
+          {
+            "id": "tuyere-tier1-s",
+            "at": "w12",
+            "inset": 0.252,
+            "label": "Tuyere S",
+            "run": "blast-bf",
+            "series": "pressure"
+          },
+          {
+            "id": "tuyere-tier1-n",
+            "at": "e12",
+            "label": "Tuyere N, far side",
+            "run": "blast-bf",
+            "series": "pressure"
+          },
+          {
+            "id": "iron-tap",
+            "at": "e13",
+            "inset": 0.255,
+            "under": true,
+            "label": "Iron tap",
+            "machine": "furnace",
+            "line": [
+              "state"
+            ],
+            "run": "iron-run"
+          }
+        ]
+      },
+      {
+        "id": "iron-bed",
+        "at": [
+          30,
+          0
+        ],
+        "size": [
+          8,
+          4
+        ],
+        "label": "Iron bed",
+        "line": [
+          "row1"
+        ]
+      },
+      {
+        "id": "slag-bed",
+        "at": [
+          4,
+          0
+        ],
+        "size": [
+          8,
+          4
+        ],
+        "label": "Slag bed",
+        "line": [
+          "row1"
+        ]
+      },
+      {
+        "id": "blower-cu",
+        "at": [
+          6,
+          47
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Blower, cupola",
+        "line": [
+          "state",
+          "speed"
+        ]
+      },
+      {
+        "id": "cupola",
+        "at": [
+          16,
+          40
+        ],
+        "size": [
+          10,
+          12
+        ],
+        "label": "Cupola",
+        "page": "machines/cupola",
+        "structure": "cupolacore",
+        "line": [
+          "state",
+          "temp"
+        ],
+        "ports": [
+          {
+            "id": "tuyere-tier1-s",
+            "at": "w6",
+            "label": "Tuyere S",
+            "run": "blast-cu",
+            "series": "pressure"
+          },
+          {
+            "id": "tuyere-tier1-n",
+            "at": "w10",
+            "label": "Tuyere N, far side",
+            "run": "blast-cu",
+            "series": "pressure"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "run": "blast-bf",
+        "medium": "air",
+        "routes": [
+          {
+            "from": "blower-a.w",
+            "to": "furnace.tuyere-tier1-s",
+            "via": [
+              [
+                2,
+                25
+              ],
+              [
+                10,
+                25
+              ],
+              [
+                10,
+                20
+              ]
+            ]
+          },
+          {
+            "from": [
+              10,
+              25
+            ],
+            "to": "furnace.tuyere-tier1-n",
+            "via": [
+              [
+                31,
+                25
+              ],
+              [
+                31,
+                20
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "run": "iron-run",
+        "medium": "molten-pigiron",
+        "routes": [
+          {
+            "from": "furnace.iron-tap",
+            "to": "iron-bed.s",
+            "via": [
+              [
+                34,
+                21
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "machine": "blower-a",
+        "series": "speed",
+        "medium": "mechanical",
+        "routes": [
+          {
+            "from": "wheel.n",
+            "to": "blower-a.s"
+          }
+        ]
+      },
+      {
+        "run": "blast-cu",
+        "medium": "air",
+        "routes": [
+          {
+            "from": "blower-cu.e",
+            "to": "cupola.tuyere-s",
+            "via": [
+              [
+                13,
+                49
+              ],
+              [
+                13,
+                46
+              ]
+            ]
+          },
+          {
+            "from": [
+              13,
+              49
+            ],
+            "to": "cupola.tuyere-n",
+            "via": [
+              [
+                13,
+                50
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "machine": "blower-cu",
+        "series": "speed",
+        "medium": "mechanical",
+        "routes": [
+          {
+            "from": "wheel.s",
+            "to": "blower-cu.n"
+          }
+        ]
+      }
+    ]
+  },
+  "pack": {
+    "scope": "stacks",
+    "after": {
+      "iiex/setups/pig-breaking": 3,
+      "iiex/setups/play-castpipes": 1
+    },
+    "gathered": {
+      "game:refractorybrick-fired-tier1": 47,
+      "game:mortar": 18,
+      "game:hammer-iron": 1,
+      "game:coke": 1036,
+      "game:torch-basic-lit-up": 2,
+      "game:clay-fire": 8,
+      "game:wrench-iron": 1,
+      "game:burnedbrick-cream": 89
+    },
+    "grants": [
+      {
+        "code": "iiex:cast-tuyere",
+        "count": 2,
+        "until": "CL3"
+      },
+      {
+        "code": "iiex:burden",
+        "count": 1800,
+        "until": "K7a"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:chargingbox",
+        "count": 1,
+        "until": "CBR"
+      },
+      {
+        "code": "iiex:tool-rabble",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:band",
+        "count": 3,
+        "until": "IG32t"
+      }
+    ],
+    "ends": {
+      "stacks": {
+        "metal:castiron": 200
+      }
+    }
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "setup": "office-table",
+  "description": "One office table through both of its finishes: crafted, placed and topped, candles fitted and lit on the bare table, a book making it the order ledger, an order entered, a take-off refused while the slots are filled, then taken off as an order book, the board refused by a block over the left half, the drawing table built and taken apart, the order book put back, the next order numbered 2 and the ledger broken. No step reads what the client draws, nor what the break drops.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:book-normal-brickred"
+  ],
+  "game": "1.22",
+  "ground": 1,
+  "steps": [
+    {
+      "craft": {
+        "output": "iiex:crafting-officetable-n",
+        "with": {
+          "P": "game:plank-oak",
+          "N": "game:metalnailsandstrips-iron"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-officetable-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table",
+        "to": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "stack": "game:candle",
+          "count": 3
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "CandlesFitted",
+        "equals": true
+      }
+    },
+    {
+      "ignite": {
+        "at": {
+          "of": "table",
+          "cell": [
+            1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "stack": "game:book-normal-brickred"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-ledger-n"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "iiex:diagram-bearing-plain",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:charcoal",
+          "count": 2
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "OpenCount",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "tree": "lg_book.orders.0.number",
+        "equals": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "refusal": {
+          "lang": "ingameerror-iiex-officetable-clear"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-ledger-n"
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "take": {
+          "slot": 0
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "take": {
+          "slot": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "close": true
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-officetable-n"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:orderbook",
+        "count": 1
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          1,
+          0
+        ],
+        "to": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "stack": "game:plank-oak"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "refusal": {
+          "lang": "ingameerror-iiex-officetable-blocked"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-officetable-n"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "by": "world"
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          0,
+          -1,
+          0
+        ],
+        "with": {
+          "stack": "game:metalnailsandstrips-iron"
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "stack": "game:plank-oak"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-designtable-n"
+      }
+    },
+    {
+      "select": {
+        "slot": 9
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true,
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-officetable-n"
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:orderbook"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "table"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "iiex:crafting-ledger-n"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "iiex:diagram-bearing-plain",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:charcoal",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            26,
+            18,
+            105,
+            105,
+            101,
+            120,
+            58,
+            98,
+            101,
+            97,
+            114,
+            105,
+            110,
+            103,
+            45,
+            112,
+            108,
+            97,
+            105,
+            110,
+            32,
+            1,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "press": {
+          "id": 1002,
+          "data": [
+            8,
+            5,
+            26,
+            0,
+            42,
+            0,
+            50,
+            0
+          ],
+          "clicks": [
+            "enter"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "member": "OpenCount",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "table"
+        },
+        "tree": "lg_book.orders.1.number",
+        "equals": 2
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "table"
+        },
+        "close": true
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "table"
+        },
+        "by": "world"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "game:air"
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {}
+}

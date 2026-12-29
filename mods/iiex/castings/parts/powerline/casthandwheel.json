@@ -1,0 +1,46 @@
+{
+  "blank": "casthandwheel-cast",
+  "size": [
+    8.0,
+    1.0,
+    8.0
+  ],
+  "form": {
+    "shape": "items/casthandwheel-proposed.json",
+    "sha": "2284e50",
+    "groups": [
+      "Handwheel"
+    ]
+  },
+  "stations": [
+    {
+      "station": "small",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:handwheel"
+  },
+  "type": "casthandwheel",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 0.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "-z",
+      "offset": 16.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "small": {
+      "filling": "../../../assets/iiex/shapes/casting/smallflask-filling-casthandwheel.json"
+    }
+  }
+}

@@ -1,0 +1,400 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"cast-iron1": "iiex:block/metal/castiron",
+		"common": "game:block/clay/brick/four/running/red1"
+	},
+	"elements": [
+		{
+			"name": "Brick",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotationOrigin": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"north": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#common",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Buckstay",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"faces": {},
+			"children": [
+				{
+					"name": "Shaft1",
+					"from": [
+						0.75,
+						0.01,
+						-0.225
+					],
+					"to": [
+						4.25,
+						15.99,
+						1.225
+					],
+					"rotationOrigin": [
+						2.5,
+						0.01,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cast-iron1",
+							"uv": [
+								12.0,
+								0.0,
+								15.5,
+								15.98
+							]
+						},
+						"east": {
+							"texture": "#cast-iron1",
+							"uv": [
+								2.5,
+								0.0,
+								3.95,
+								15.98
+							]
+						},
+						"south": {
+							"texture": "#cast-iron1",
+							"uv": [
+								8.5,
+								0.0,
+								12.0,
+								15.98
+							]
+						},
+						"west": {
+							"texture": "#cast-iron1",
+							"uv": [
+								8.5,
+								0.0,
+								9.95,
+								15.98
+							]
+						},
+						"up": {
+							"texture": "#cast-iron1",
+							"uv": [
+								6.0,
+								11.5,
+								9.5,
+								12.95
+							]
+						},
+						"down": {
+							"texture": "#cast-iron1",
+							"uv": [
+								2.5,
+								0.0,
+								6.0,
+								1.45
+							]
+						}
+					}
+				},
+				{
+					"name": "Shaft2",
+					"from": [
+						0.75,
+						0.02,
+						-0.225
+					],
+					"to": [
+						4.25,
+						15.98,
+						1.225
+					],
+					"rotationY": -45,
+					"rotationOrigin": [
+						2.5,
+						0.02,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cast-iron1",
+							"uv": [
+								10.0,
+								0.0,
+								13.5,
+								15.96
+							]
+						},
+						"east": {
+							"texture": "#cast-iron1",
+							"uv": [
+								1.5,
+								0.0,
+								2.95,
+								15.96
+							]
+						},
+						"south": {
+							"texture": "#cast-iron1",
+							"uv": [
+								10.0,
+								0.0,
+								13.5,
+								15.96
+							]
+						},
+						"west": {
+							"texture": "#cast-iron1",
+							"uv": [
+								11.5,
+								0.0,
+								12.95,
+								15.96
+							]
+						},
+						"up": {
+							"texture": "#cast-iron1",
+							"uv": [
+								10.5,
+								12.5,
+								14.0,
+								13.95
+							]
+						},
+						"down": {
+							"texture": "#cast-iron1",
+							"uv": [
+								0.5,
+								4.5,
+								4.0,
+								5.95
+							]
+						}
+					}
+				},
+				{
+					"name": "Shaft3",
+					"from": [
+						0.75,
+						0.03,
+						-0.225
+					],
+					"to": [
+						4.25,
+						15.97,
+						1.225
+					],
+					"rotationY": -90,
+					"rotationOrigin": [
+						2.5,
+						0.03,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cast-iron1",
+							"uv": [
+								5.0,
+								0.0,
+								8.5,
+								15.94
+							]
+						},
+						"east": {
+							"texture": "#cast-iron1",
+							"uv": [
+								10.5,
+								0.0,
+								11.95,
+								15.94
+							]
+						},
+						"south": {
+							"texture": "#cast-iron1",
+							"uv": [
+								0.5,
+								0.0,
+								4.0,
+								15.94
+							]
+						},
+						"west": {
+							"texture": "#cast-iron1",
+							"uv": [
+								12.0,
+								0.0,
+								13.45,
+								15.94
+							]
+						},
+						"up": {
+							"texture": "#cast-iron1",
+							"uv": [
+								0.5,
+								7.5,
+								4.0,
+								8.95
+							]
+						},
+						"down": {
+							"texture": "#cast-iron1",
+							"uv": [
+								12.0,
+								9.0,
+								15.5,
+								10.45
+							]
+						}
+					}
+				},
+				{
+					"name": "Shaft4",
+					"from": [
+						0.75,
+						0.04,
+						-0.225
+					],
+					"to": [
+						4.25,
+						15.96,
+						1.225
+					],
+					"rotationY": -135,
+					"rotationOrigin": [
+						2.5,
+						0.04,
+						0.5
+					],
+					"faces": {
+						"north": {
+							"texture": "#cast-iron1",
+							"uv": [
+								3.5,
+								0.0,
+								7.0,
+								15.92
+							]
+						},
+						"east": {
+							"texture": "#cast-iron1",
+							"uv": [
+								13.0,
+								0.0,
+								14.45,
+								15.92
+							]
+						},
+						"south": {
+							"texture": "#cast-iron1",
+							"uv": [
+								9.0,
+								0.0,
+								12.5,
+								15.92
+							]
+						},
+						"west": {
+							"texture": "#cast-iron1",
+							"uv": [
+								11.5,
+								0.0,
+								12.95,
+								15.92
+							]
+						},
+						"up": {
+							"texture": "#cast-iron1",
+							"uv": [
+								12.5,
+								6.5,
+								16.0,
+								7.95
+							]
+						},
+						"down": {
+							"texture": "#cast-iron1",
+							"uv": [
+								6.0,
+								8.0,
+								9.5,
+								9.45
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"animations": []
+}

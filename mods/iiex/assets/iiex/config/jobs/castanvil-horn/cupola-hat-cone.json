@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:castanvil-horn/cupola-hat-cone",
+  "name": "Cupola Hat Cone (at the Horn)",
+  "aliases": ["iiex:cupola hat cone (at the horn)"],
+  "machine": "iiex:castanvil-horn",
+  "inputs": [
+    { "type": "item", "code": "game:metalplate-*", "name": "metal", "allowedVariants": ["iron"], "quantity": 2 }
+  ],
+  "outputs": [{ "type": "item", "code": "iiex:cupolahat-cone" }],
+  "work": {
+    "steps": [
+      { "tool": "game:hammer-*", "hits": 7, "help": "iiex:craftstep-horncone-1" }
+    ]
+  }
+}

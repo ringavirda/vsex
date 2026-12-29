@@ -1,0 +1,2322 @@
+{
+  "setup": "breastwheel-water",
+  "description": "The normal breast wheel's water at its pentrough, seven wheels on their own lanes, each built complete and its sluice shut. plain-standing: a walled still pool at the intake reads Standing, lets nothing on with the sluice open and lays no tail water. plain-running: plain water led down a head race so the intake cell flows reads Plain at a tenth of a stream, lets on nothing while shut and a tenth of a stream when opened. branches: one rapid spring led to the back cell and to the open top by two branches is one stream. sharea and shareb: one spring between two wheels' intakes gives each half a stream and each reads one other wheel on it. sluice: a rapid spring six cells up the head race, the sluice shut draws the pool and lets nothing on with no tail source at the mouth; the handwheel clicked four times opens it quarter by quarter (five positions from shut to full) and the tail source stands at the mouth, a fifth click holds, the sneak click closes it back and the source goes. blocked: granite laid over the tail race's mouth reads blocked, takes no stream, and opening the sluice lets on no water. Stand-ins and grants: the wheels are completed by the setup, the water is placed by fill.",
+  "load": [
+    "game:wrench-iron",
+    "game:water-still-7"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "plain-standing",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "plain-standing"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-still-7",
+        "from": [
+          16,
+          3,
+          6
+        ],
+        "to": [
+          16,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          5
+        ],
+        "to": [
+          17,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          5
+        ],
+        "to": [
+          17,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          7
+        ],
+        "to": [
+          17,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          17,
+          3,
+          6
+        ],
+        "to": [
+          17,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "branches",
+        "code": "iiex:mpenergy-breastwheel-large-cream-n",
+        "at": [
+          12,
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "branches"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          19,
+          5,
+          14
+        ],
+        "to": [
+          19,
+          5,
+          14
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          19,
+          5,
+          13
+        ],
+        "to": [
+          19,
+          5,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          18,
+          5,
+          13
+        ],
+        "to": [
+          18,
+          5,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          17,
+          5,
+          13
+        ],
+        "to": [
+          17,
+          5,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          19,
+          5,
+          15
+        ],
+        "to": [
+          19,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          18,
+          5,
+          15
+        ],
+        "to": [
+          18,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          17,
+          5,
+          15
+        ],
+        "to": [
+          17,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "sharea",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          22
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "sharea"
+      }
+    },
+    {
+      "place": {
+        "id": "shareb",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          30
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "shareb"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          22
+        ],
+        "to": [
+          17,
+          2,
+          30
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          17,
+          3,
+          22
+        ],
+        "to": [
+          17,
+          3,
+          30
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          15,
+          3,
+          24
+        ],
+        "to": [
+          15,
+          3,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          16,
+          3,
+          26
+        ],
+        "to": [
+          16,
+          3,
+          26
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-6",
+        "from": [
+          16,
+          3,
+          25
+        ],
+        "to": [
+          16,
+          3,
+          25
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-5",
+        "from": [
+          16,
+          3,
+          24
+        ],
+        "to": [
+          16,
+          3,
+          24
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-4",
+        "from": [
+          16,
+          3,
+          23
+        ],
+        "to": [
+          16,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-n-3",
+        "from": [
+          16,
+          3,
+          22
+        ],
+        "to": [
+          16,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-s-6",
+        "from": [
+          16,
+          3,
+          27
+        ],
+        "to": [
+          16,
+          3,
+          27
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-s-5",
+        "from": [
+          16,
+          3,
+          28
+        ],
+        "to": [
+          16,
+          3,
+          28
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-s-4",
+        "from": [
+          16,
+          3,
+          29
+        ],
+        "to": [
+          16,
+          3,
+          29
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-s-3",
+        "from": [
+          16,
+          3,
+          30
+        ],
+        "to": [
+          16,
+          3,
+          30
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          37
+        ],
+        "to": [
+          23,
+          2,
+          39
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          37
+        ],
+        "to": [
+          22,
+          3,
+          37
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          39
+        ],
+        "to": [
+          22,
+          3,
+          39
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "sluice",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          38
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "sluice"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          38
+        ],
+        "to": [
+          16,
+          3,
+          38
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          38
+        ],
+        "to": [
+          17,
+          3,
+          38
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          38
+        ],
+        "to": [
+          18,
+          3,
+          38
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          38
+        ],
+        "to": [
+          19,
+          3,
+          38
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          38
+        ],
+        "to": [
+          20,
+          3,
+          38
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          38
+        ],
+        "to": [
+          21,
+          3,
+          38
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          38
+        ],
+        "to": [
+          22,
+          3,
+          38
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          45
+        ],
+        "to": [
+          23,
+          2,
+          47
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          45
+        ],
+        "to": [
+          22,
+          3,
+          45
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          47
+        ],
+        "to": [
+          22,
+          3,
+          47
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blocked",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blocked"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          16,
+          3,
+          46
+        ],
+        "to": [
+          16,
+          3,
+          46
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          17,
+          3,
+          46
+        ],
+        "to": [
+          17,
+          3,
+          46
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          18,
+          3,
+          46
+        ],
+        "to": [
+          18,
+          3,
+          46
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          19,
+          3,
+          46
+        ],
+        "to": [
+          19,
+          3,
+          46
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          20,
+          3,
+          46
+        ],
+        "to": [
+          20,
+          3,
+          46
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          21,
+          3,
+          46
+        ],
+        "to": [
+          21,
+          3,
+          46
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          22,
+          3,
+          46
+        ],
+        "to": [
+          22,
+          3,
+          46
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "plain-running",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          12,
+          0,
+          54
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "plain-running"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          2,
+          53
+        ],
+        "to": [
+          23,
+          2,
+          55
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          53
+        ],
+        "to": [
+          22,
+          3,
+          53
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          16,
+          3,
+          55
+        ],
+        "to": [
+          22,
+          3,
+          55
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-w-2",
+        "from": [
+          16,
+          3,
+          54
+        ],
+        "to": [
+          16,
+          3,
+          54
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-w-3",
+        "from": [
+          17,
+          3,
+          54
+        ],
+        "to": [
+          17,
+          3,
+          54
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-w-4",
+        "from": [
+          18,
+          3,
+          54
+        ],
+        "to": [
+          18,
+          3,
+          54
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-w-5",
+        "from": [
+          19,
+          3,
+          54
+        ],
+        "to": [
+          19,
+          3,
+          54
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-w-6",
+        "from": [
+          20,
+          3,
+          54
+        ],
+        "to": [
+          20,
+          3,
+          54
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-w-7",
+        "from": [
+          21,
+          3,
+          54
+        ],
+        "to": [
+          21,
+          3,
+          54
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:water-still-7",
+        "from": [
+          22,
+          3,
+          54
+        ],
+        "to": [
+          22,
+          3,
+          54
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-standing"
+        },
+        "member": "Streams",
+        "max": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-standing"
+        },
+        "member": "TailRaceBlocked",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-standing"
+        },
+        "member": "Intake",
+        "equals": "Standing"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-standing"
+        },
+        "member": "WaterLetOn",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-standing",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-standing",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-standing",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-standing",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-standing"
+        },
+        "member": "Notch",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-standing"
+        },
+        "member": "WaterLetOn",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-standing"
+        },
+        "member": "Flow",
+        "max": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          6
+        ],
+        "block": "game:water-*-7",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "Intake",
+        "equals": "Plain"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "Streams",
+        "min": 0.099,
+        "max": 0.101
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "Notch",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "WaterLetOn",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "Flow",
+        "max": 0
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          54
+        ],
+        "block": "game:water-*-7",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-running",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-running",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-running",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "plain-running",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "Notch",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "WaterLetOn",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "plain-running"
+        },
+        "member": "Flow",
+        "min": 0.048,
+        "max": 0.05
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          54
+        ],
+        "block": "game:water-*-7"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "branches"
+        },
+        "member": "Streams",
+        "min": 0.99,
+        "max": 1.01
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sharea"
+        },
+        "member": "Streams",
+        "min": 0.49,
+        "max": 0.51
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shareb"
+        },
+        "member": "Streams",
+        "min": 0.49,
+        "max": 0.51
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sharea"
+        },
+        "member": "SharedWith",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "shareb"
+        },
+        "member": "SharedWith",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Streams",
+        "min": 0.99,
+        "max": 1.01
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "max": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Intake",
+        "equals": "Rapid"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "WaterLetOn",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "IntakeSurface",
+        "min": 0.1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          38
+        ],
+        "block": "game:water-*-7",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.1205,
+        "max": 0.1245
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.243,
+        "max": 0.247
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.3655,
+        "max": 0.3695
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.488,
+        "max": 0.492
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.488,
+        "max": 0.492
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "WaterLetOn",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          38
+        ],
+        "block": "game:water-*-7"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.3655,
+        "max": 0.3695
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.243,
+        "max": 0.247
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": 0.1205,
+        "max": 0.1245
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Flow",
+        "min": -0.001,
+        "max": 0.001
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "WaterLetOn",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          38
+        ],
+        "block": "game:water-*-7",
+        "equals": false
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true,
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "sluice",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "sluice"
+        },
+        "member": "Notch",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          38
+        ],
+        "block": "game:water-*-7"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "Streams",
+        "min": 0.99,
+        "max": 1.01
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "TailRaceBlocked",
+        "equals": false
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          9,
+          0,
+          46
+        ],
+        "to": [
+          9,
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "TailRaceBlocked",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "Streams",
+        "max": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "Intake",
+        "equals": "None"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "IntakeSurface",
+        "min": 0.1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "blocked",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "blocked",
+          "cell": [
+            3,
+            3,
+            0
+          ]
+        },
+        "control": "sluice",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "Notch",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "blocked"
+        },
+        "member": "Flow",
+        "max": 0
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {
+    "machines": {
+      "plain-standing": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "TailRaceBlocked",
+                  "equals": true
+                },
+                "word": "blocked"
+              },
+              {
+                "when": {
+                  "member": "Flow",
+                  "min": 0.01
+                },
+                "word": "running"
+              },
+              {
+                "when": {
+                  "member": "Streams",
+                  "min": 0.1
+                },
+                "word": "held"
+              },
+              "dry"
+            ]
+          },
+          "streams": {
+            "member": "Streams",
+            "unit": "streams"
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          },
+          "blocked": {
+            "when": {
+              "member": "TailRaceBlocked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      },
+      "plain-running": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "TailRaceBlocked",
+                  "equals": true
+                },
+                "word": "blocked"
+              },
+              {
+                "when": {
+                  "member": "Flow",
+                  "min": 0.01
+                },
+                "word": "running"
+              },
+              {
+                "when": {
+                  "member": "Streams",
+                  "min": 0.1
+                },
+                "word": "held"
+              },
+              "dry"
+            ]
+          },
+          "streams": {
+            "member": "Streams",
+            "unit": "streams"
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          },
+          "blocked": {
+            "when": {
+              "member": "TailRaceBlocked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      },
+      "branches": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "TailRaceBlocked",
+                  "equals": true
+                },
+                "word": "blocked"
+              },
+              {
+                "when": {
+                  "member": "Flow",
+                  "min": 0.01
+                },
+                "word": "running"
+              },
+              {
+                "when": {
+                  "member": "Streams",
+                  "min": 0.1
+                },
+                "word": "held"
+              },
+              "dry"
+            ]
+          },
+          "streams": {
+            "member": "Streams",
+            "unit": "streams"
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          },
+          "blocked": {
+            "when": {
+              "member": "TailRaceBlocked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      },
+      "sharea": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "TailRaceBlocked",
+                  "equals": true
+                },
+                "word": "blocked"
+              },
+              {
+                "when": {
+                  "member": "Flow",
+                  "min": 0.01
+                },
+                "word": "running"
+              },
+              {
+                "when": {
+                  "member": "Streams",
+                  "min": 0.1
+                },
+                "word": "held"
+              },
+              "dry"
+            ]
+          },
+          "streams": {
+            "member": "Streams",
+            "unit": "streams"
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          },
+          "blocked": {
+            "when": {
+              "member": "TailRaceBlocked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      },
+      "shareb": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "TailRaceBlocked",
+                  "equals": true
+                },
+                "word": "blocked"
+              },
+              {
+                "when": {
+                  "member": "Flow",
+                  "min": 0.01
+                },
+                "word": "running"
+              },
+              {
+                "when": {
+                  "member": "Streams",
+                  "min": 0.1
+                },
+                "word": "held"
+              },
+              "dry"
+            ]
+          },
+          "streams": {
+            "member": "Streams",
+            "unit": "streams"
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          },
+          "blocked": {
+            "when": {
+              "member": "TailRaceBlocked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      },
+      "sluice": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "TailRaceBlocked",
+                  "equals": true
+                },
+                "word": "blocked"
+              },
+              {
+                "when": {
+                  "member": "Flow",
+                  "min": 0.01
+                },
+                "word": "running"
+              },
+              {
+                "when": {
+                  "member": "Streams",
+                  "min": 0.1
+                },
+                "word": "held"
+              },
+              "dry"
+            ]
+          },
+          "streams": {
+            "member": "Streams",
+            "unit": "streams"
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          },
+          "blocked": {
+            "when": {
+              "member": "TailRaceBlocked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      },
+      "blocked": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "TailRaceBlocked",
+                  "equals": true
+                },
+                "word": "blocked"
+              },
+              {
+                "when": {
+                  "member": "Flow",
+                  "min": 0.01
+                },
+                "word": "running"
+              },
+              {
+                "when": {
+                  "member": "Streams",
+                  "min": 0.1
+                },
+                "word": "held"
+              },
+              "dry"
+            ]
+          },
+          "streams": {
+            "member": "Streams",
+            "unit": "streams"
+          },
+          "notch": {
+            "member": "Notch",
+            "unit": "notches"
+          },
+          "flow": {
+            "member": "Flow",
+            "unit": "m3/s"
+          },
+          "blocked": {
+            "when": {
+              "member": "TailRaceBlocked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "else": {
+              "value": 0
+            },
+            "unit": "flag"
+          }
+        }
+      }
+    }
+  },
+  "timeout": 6000,
+  "plot": [
+    32,
+    12,
+    56
+  ]
+}

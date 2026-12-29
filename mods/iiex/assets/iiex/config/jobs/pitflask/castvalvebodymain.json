@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castvalvebodymain",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1280 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castvalvebody-main", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castvalvebodymain", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castvalvebodymain" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 198,
+    "core": "iiex:drysandcore-castvalvebodymain",
+    "exposure": 2.96
+  }
+}

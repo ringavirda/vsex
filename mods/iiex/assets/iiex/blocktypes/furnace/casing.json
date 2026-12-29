@@ -1,0 +1,1504 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockStackFoot",
+  "blockmaterial": "Ceramic",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 64,
+  "resistance": 2.5,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 99,
+  "textures": {
+    "buff1": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "stackfoot",
+        "stackfootframe",
+        "stackfootcolumnbasee",
+        "stackfootcolumnbasew",
+        "stackfootcolumne",
+        "stackfootcolumnw",
+        "stackfootcolumntope",
+        "stackfootcolumntopw",
+        "stackfootcolumntopcornere",
+        "stackfootcolumntopcornerw",
+        "stackfootlined",
+        "stackfootframelined",
+        "stackfootcolumnelined",
+        "stackfootcolumnwlined"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    },
+    {
+      "code": "fit",
+      "states": [
+        "plates",
+        "stay",
+        "rod"
+      ]
+    },
+    {
+      "code": "brick",
+      "states": [
+        "tier1",
+        "tier2",
+        "tier3",
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "clinker"
+      ]
+    }
+  ],
+  "skipVariants": [
+    "*-stackfoot-*-stay-*",
+    "*-stackfoot-*-rod-*",
+    "*-stackfootframe-*-stay-*",
+    "*-stackfootframe-*-rod-*",
+    "*-stackfootcolumnbasee-*-plates-*",
+    "*-stackfootcolumnbasee-*-rod-*",
+    "*-stackfootcolumnbasew-*-plates-*",
+    "*-stackfootcolumnbasew-*-rod-*",
+    "*-stackfootcolumne-*-plates-*",
+    "*-stackfootcolumne-*-rod-*",
+    "*-stackfootcolumnw-*-plates-*",
+    "*-stackfootcolumnw-*-rod-*",
+    "*-stackfootcolumntope-*-rod-*",
+    "*-stackfootcolumntopw-*-rod-*",
+    "*-stackfootcolumntopcornere-*-rod-*",
+    "*-stackfootcolumntopcornerw-*-rod-*",
+    "*-stackfootlined-*-stay-*",
+    "*-stackfootlined-*-rod-*",
+    "*-stackfootframelined-*-stay-*",
+    "*-stackfootframelined-*-rod-*",
+    "*-stackfootcolumnelined-*-plates-*",
+    "*-stackfootcolumnelined-*-rod-*",
+    "*-stackfootcolumnwlined-*-plates-*",
+    "*-stackfootcolumnwlined-*-rod-*",
+    "*-stackfoot-*-black",
+    "*-stackfoot-*-brown",
+    "*-stackfoot-*-cream",
+    "*-stackfoot-*-gray",
+    "*-stackfoot-*-orange",
+    "*-stackfoot-*-red",
+    "*-stackfoot-*-tan",
+    "*-stackfoot-*-clinker",
+    "*-stackfootlined-*-tier1",
+    "*-stackfootlined-*-tier2",
+    "*-stackfootlined-*-tier3",
+    "*-stackfootlined-*-black",
+    "*-stackfootlined-*-brown",
+    "*-stackfootlined-*-cream",
+    "*-stackfootlined-*-gray",
+    "*-stackfootlined-*-orange",
+    "*-stackfootlined-*-red",
+    "*-stackfootlined-*-tan",
+    "*-stackfootlined-*-clinker",
+    "*-stackfootframelined-*-tier1",
+    "*-stackfootframelined-*-tier2",
+    "*-stackfootframelined-*-tier3",
+    "*-stackfootcolumnelined-*-tier1",
+    "*-stackfootcolumnelined-*-tier2",
+    "*-stackfootcolumnelined-*-tier3",
+    "*-stackfootcolumnwlined-*-tier1",
+    "*-stackfootcolumnwlined-*-tier2",
+    "*-stackfootcolumnwlined-*-tier3"
+  ],
+  "texturesByType": {
+    "*-tier1": {
+      "common": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      }
+    },
+    "*-tier2": {
+      "common": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      }
+    },
+    "*-tier3": {
+      "common": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      }
+    },
+    "*-fire": {
+      "common": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      }
+    },
+    "*-black": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      }
+    },
+    "*-brown": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      }
+    },
+    "*-cream": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      }
+    },
+    "*-gray": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      }
+    },
+    "*-orange": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      }
+    },
+    "*-red": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      }
+    },
+    "*-tan": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      }
+    },
+    "*-clinker": {
+      "common": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      }
+    }
+  },
+  "shapebytype": {
+    "*-stackfoot-n-plates-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 0
+    },
+    "*-stackfoot-n-stay-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfoot-n-rod-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfoot-w-plates-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 90
+    },
+    "*-stackfoot-w-stay-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfoot-w-rod-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfoot-s-plates-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 180
+    },
+    "*-stackfoot-s-stay-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfoot-s-rod-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfoot-e-plates-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 270
+    },
+    "*-stackfoot-e-stay-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfoot-e-rod-*": {
+      "base": "iiex:furnace/stackfoot",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootframe-n-plates-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 0
+    },
+    "*-stackfootframe-n-stay-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootframe-n-rod-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootframe-w-plates-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 90
+    },
+    "*-stackfootframe-w-stay-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootframe-w-rod-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootframe-s-plates-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 180
+    },
+    "*-stackfootframe-s-stay-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootframe-s-rod-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootframe-e-plates-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 270
+    },
+    "*-stackfootframe-e-stay-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootframe-e-rod-*": {
+      "base": "iiex:furnace/stackfootframe",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 0
+    },
+    "*-stackfootcolumnbasee-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 90
+    },
+    "*-stackfootcolumnbasee-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 180
+    },
+    "*-stackfootcolumnbasee-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasee-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 270
+    },
+    "*-stackfootcolumnbasee-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasee",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 0
+    },
+    "*-stackfootcolumnbasew-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 90
+    },
+    "*-stackfootcolumnbasew-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 180
+    },
+    "*-stackfootcolumnbasew-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnbasew-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 270
+    },
+    "*-stackfootcolumnbasew-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnbasew",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumne-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumne-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 0
+    },
+    "*-stackfootcolumne-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumne-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumne-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 90
+    },
+    "*-stackfootcolumne-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumne-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumne-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 180
+    },
+    "*-stackfootcolumne-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumne-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumne-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 270
+    },
+    "*-stackfootcolumne-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumne",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnw-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnw-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 0
+    },
+    "*-stackfootcolumnw-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnw-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnw-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 90
+    },
+    "*-stackfootcolumnw-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnw-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnw-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 180
+    },
+    "*-stackfootcolumnw-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumnw-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*"
+      ]
+    },
+    "*-stackfootcolumnw-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 270
+    },
+    "*-stackfootcolumnw-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnw",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*"
+      ]
+    },
+    "*-stackfootcolumntope-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntope-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 0
+    },
+    "*-stackfootcolumntope-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntope-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntope-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 90
+    },
+    "*-stackfootcolumntope-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntope-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntope-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 180
+    },
+    "*-stackfootcolumntope-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntope-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntope-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 270
+    },
+    "*-stackfootcolumntope-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntope",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 0
+    },
+    "*-stackfootcolumntopw-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 90
+    },
+    "*-stackfootcolumntopw-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 180
+    },
+    "*-stackfootcolumntopw-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopw-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 270
+    },
+    "*-stackfootcolumntopw-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopw",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 0
+    },
+    "*-stackfootcolumntopcornere-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 90
+    },
+    "*-stackfootcolumntopcornere-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 180
+    },
+    "*-stackfootcolumntopcornere-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornere-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 270
+    },
+    "*-stackfootcolumntopcornere-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornere",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 0
+    },
+    "*-stackfootcolumntopcornerw-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 90
+    },
+    "*-stackfootcolumntopcornerw-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 180
+    },
+    "*-stackfootcolumntopcornerw-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootcolumntopcornerw-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 270
+    },
+    "*-stackfootcolumntopcornerw-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumntopcornerw",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "SidePlateUpper/*",
+        "SideBolts/*",
+        "CornerAngle/*"
+      ]
+    },
+    "*-stackfootlined-n-plates-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 0
+    },
+    "*-stackfootlined-n-stay-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootlined-n-rod-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootlined-w-plates-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 90
+    },
+    "*-stackfootlined-w-stay-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootlined-w-rod-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootlined-s-plates-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 180
+    },
+    "*-stackfootlined-s-stay-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootlined-s-rod-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootlined-e-plates-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 270
+    },
+    "*-stackfootlined-e-stay-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootlined-e-rod-*": {
+      "base": "iiex:furnace/stackfootlined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-n-plates-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 0
+    },
+    "*-stackfootframelined-n-stay-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-n-rod-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-w-plates-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 90
+    },
+    "*-stackfootframelined-w-stay-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-w-rod-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-s-plates-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 180
+    },
+    "*-stackfootframelined-s-stay-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-s-rod-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-e-plates-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 270
+    },
+    "*-stackfootframelined-e-stay-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootframelined-e-rod-*": {
+      "base": "iiex:furnace/stackfootframelined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "PlateUpper/*",
+        "Bolts/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 0
+    },
+    "*-stackfootcolumnelined-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 90
+    },
+    "*-stackfootcolumnelined-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 180
+    },
+    "*-stackfootcolumnelined-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnelined-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 270
+    },
+    "*-stackfootcolumnelined-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnelined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-n-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-n-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 0
+    },
+    "*-stackfootcolumnwlined-n-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-w-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-w-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 90
+    },
+    "*-stackfootcolumnwlined-w-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-s-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-s-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 180
+    },
+    "*-stackfootcolumnwlined-s-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-e-plates-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Lining/*"
+      ]
+    },
+    "*-stackfootcolumnwlined-e-stay-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 270
+    },
+    "*-stackfootcolumnwlined-e-rod-*": {
+      "base": "iiex:furnace/stackfootcolumnwlined",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Brick/*",
+        "Buckstay/*",
+        "Lining/*"
+      ]
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

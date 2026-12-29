@@ -1,0 +1,43 @@
+{
+  "blank": "cast-blower-barrel",
+  "size": [
+    20.0,
+    18.25,
+    20.0
+  ],
+  "form": {
+    "shape": "barrelblank.json",
+    "sha": "9e3085e68",
+    "groups": [
+      "Barrel",
+      "FlangeFoot",
+      "FlangeRim",
+      "Bore"
+    ]
+  },
+  "station": "pit",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 8
+    },
+    "y": {
+      "axis": "y",
+      "offset": -6.25
+    },
+    "z": {
+      "axis": "z",
+      "offset": -11
+    }
+  },
+  "cores": [
+    {
+      "feature": "Bore",
+      "print": {
+        "length": 2.0,
+        "run": "y"
+      }
+    }
+  ],
+  "allowance": 0.125
+}

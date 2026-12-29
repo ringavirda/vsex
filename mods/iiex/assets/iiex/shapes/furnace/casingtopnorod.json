@@ -1,0 +1,874 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "cast-iron1": "iiex:block/metal/castiron",
+  "front1": "game:block/clay/refractory/tier3/front1",
+  "iron5": "game:block/metal/sheet-plain/iron5"
+ },
+ "elements": [
+  {
+   "name": "Brick",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "rotationOrigin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#front1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#front1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#front1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#front1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#front1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "PlateLower",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "to": [
+    16,
+    8,
+    0
+   ],
+   "rotationOrigin": [
+    0,
+    0,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      4.0,
+      16.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      5.5,
+      1.0,
+      6.5,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      1.0,
+      16.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      2.5,
+      1.0,
+      10.5
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      5.5,
+      16.0,
+      6.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      2.5,
+      16.0,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "PlateUpper",
+   "from": [
+    0,
+    8,
+    -1
+   ],
+   "to": [
+    16,
+    16,
+    0
+   ],
+   "rotationOrigin": [
+    0,
+    8,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      5.5,
+      16.0,
+      13.5
+     ]
+    },
+    "east": {
+     "texture": "#cast-iron1",
+     "uv": [
+      6.0,
+      5.5,
+      7.0,
+      13.5
+     ]
+    },
+    "south": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      1.5,
+      16.0,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "#cast-iron1",
+     "uv": [
+      3.5,
+      6.5,
+      4.5,
+      14.5
+     ]
+    },
+    "up": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      7.5,
+      16.0,
+      8.5
+     ]
+    },
+    "down": {
+     "texture": "#cast-iron1",
+     "uv": [
+      0.0,
+      5.0,
+      16.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "HeadAngle",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "HeadAngleW",
+     "from": [
+      0,
+      16,
+      -1.5
+     ],
+     "to": [
+      7.48,
+      16.5,
+      1.5
+     ],
+     "rotationOrigin": [
+      0,
+      16,
+      -1.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.0,
+        15.0,
+        15.48,
+        15.5
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.0,
+        15.0,
+        9.0,
+        15.5
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.0,
+        3.5,
+        14.48,
+        4.0
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        15.5,
+        13.5,
+        16.0
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.5,
+        12.5,
+        12.98,
+        15.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.0,
+        6.0,
+        8.48,
+        9.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "HeadAngleE",
+     "from": [
+      8.52,
+      16,
+      -1.5
+     ],
+     "to": [
+      16,
+      16.5,
+      1.5
+     ],
+     "rotationOrigin": [
+      8.52,
+      16,
+      -1.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.5,
+        14.5,
+        8.98,
+        15.0
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.0,
+        9.5,
+        8.0,
+        10.0
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.5,
+        5.5,
+        8.98,
+        6.0
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.5,
+        6.0,
+        7.5,
+        6.5
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.0,
+        0.0,
+        11.48,
+        3.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.0,
+        5.5,
+        13.48,
+        8.5
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "HeadAngleLeg",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "LegW",
+     "from": [
+      0,
+      14.6,
+      -1.5
+     ],
+     "to": [
+      7.48,
+      16,
+      -1
+     ],
+     "rotationOrigin": [
+      0,
+      14.6,
+      -1.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.5,
+        12.5,
+        14.98,
+        13.9
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        5.0,
+        10.0,
+        6.4
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        7.5,
+        7.48,
+        8.9
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.0,
+        6.5,
+        4.5,
+        7.9
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        4.0,
+        15.98,
+        4.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.0,
+        15.0,
+        15.48,
+        15.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "LegE",
+     "from": [
+      8.52,
+      14.6,
+      -1.5
+     ],
+     "to": [
+      16,
+      16,
+      -1
+     ],
+     "rotationOrigin": [
+      8.52,
+      14.6,
+      -1.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.5,
+        13.0,
+        10.98,
+        14.4
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        15.5,
+        1.5,
+        16.0,
+        2.9
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.5,
+        1.0,
+        12.98,
+        2.4
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        12.0,
+        4.5,
+        12.5,
+        5.9
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.5,
+        8.0,
+        10.98,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.0,
+        1.0,
+        7.48,
+        1.5
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Buckstay",
+   "from": [
+    6.75,
+    0,
+    -1
+   ],
+   "to": [
+    6.75,
+    0,
+    -1
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "Flange",
+     "from": [
+      0.0,
+      0,
+      -1.5
+     ],
+     "to": [
+      2.5,
+      8.25,
+      -0.5
+     ],
+     "rotationOrigin": [
+      0.0,
+      0,
+      -1.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        3.5,
+        12.0,
+        11.75
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        2.5,
+        7.0,
+        3.5,
+        15.25
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        1.5,
+        12.0,
+        9.75
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.5,
+        7.5,
+        8.5,
+        15.75
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        14.5,
+        12.0,
+        15.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.0,
+        12.5,
+        13.5,
+        13.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "FlangeTop",
+     "from": [
+      0.0,
+      8.25,
+      -1.5
+     ],
+     "to": [
+      2.5,
+      16.5,
+      -0.5
+     ],
+     "rotationOrigin": [
+      0.0,
+      8.25,
+      -1.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        4.5,
+        13.0,
+        12.75
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        10.5,
+        4.5,
+        11.5,
+        12.75
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        0.5,
+        4.0,
+        3.0,
+        12.25
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        7.5,
+        1.0,
+        8.5,
+        9.25
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        12.0,
+        0.5,
+        14.5,
+        1.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        4.5,
+        11.0,
+        7.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "Web",
+     "from": [
+      0.75,
+      0,
+      -0.5
+     ],
+     "to": [
+      1.75,
+      8.25,
+      0
+     ],
+     "rotationOrigin": [
+      0.75,
+      0,
+      -0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        0.5,
+        9.5,
+        8.75
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        6.0,
+        0.5,
+        6.5,
+        8.75
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        9.5,
+        3.0,
+        10.5,
+        11.25
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        1.0,
+        0.5,
+        1.5,
+        8.75
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.0,
+        12.0,
+        4.0,
+        12.5
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        12.5,
+        7.0,
+        13.5,
+        7.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "WebTop",
+     "from": [
+      0.75,
+      8.25,
+      -0.5
+     ],
+     "to": [
+      1.75,
+      16.5,
+      0
+     ],
+     "rotationOrigin": [
+      0.75,
+      8.25,
+      -0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#cast-iron1",
+       "uv": [
+        3.0,
+        2.5,
+        4.0,
+        10.75
+       ]
+      },
+      "east": {
+       "texture": "#cast-iron1",
+       "uv": [
+        5.0,
+        4.5,
+        5.5,
+        12.75
+       ]
+      },
+      "south": {
+       "texture": "#cast-iron1",
+       "uv": [
+        14.0,
+        4.5,
+        15.0,
+        12.75
+       ]
+      },
+      "west": {
+       "texture": "#cast-iron1",
+       "uv": [
+        8.5,
+        2.5,
+        9.0,
+        10.75
+       ]
+      },
+      "up": {
+       "texture": "#cast-iron1",
+       "uv": [
+        11.0,
+        2.5,
+        12.0,
+        3.0
+       ]
+      },
+      "down": {
+       "texture": "#cast-iron1",
+       "uv": [
+        12.0,
+        3.5,
+        13.0,
+        4.0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "animations": []
+}

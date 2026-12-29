@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castlatheheadstock",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1415 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-lathe-headstock", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castlatheheadstock", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castlatheheadstock" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.639,
+    "right": { "exposure": 2.6384 }
+  }
+}

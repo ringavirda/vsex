@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "iiex:lathe/castvalvebody-main",
+  "machine": "iiex:lathe",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castvalvebody-main"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:castvalvebody-main-turned"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "valvebody",
+    "carrier": "iiex:lathe/carrier-valvebody",
+    "clip": "feed-l16",
+    "tooling": [
+      { "from": 0, "tool": "BoringBarLong" },
+      { "from": 114, "tool": "CutterRod" }
+    ],
+    "hide": ["Bonnet"]
+  },
+  "work": {
+    "step": "bore",
+    "material": "castiron",
+    "length": 1.0,
+    "across": 5.0,
+    "wear": 1
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "code": "mpenergy",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-powerline",
+      "groupBy": [
+        "mpenergy-flywheel-large-*"
+      ]
+    },
+    "placed": {
+      "front": "north",
+      "worked": false
+    },
+    "layout": "iiex:mpenergy/flywheellarge",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorFlywheelHub",
+            "face": "north",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": 1,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorFlywheelHub",
+            "face": "north",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockFlywheelLarge",
+  "entityClass": "iiex.BlockEntityFlywheelLarge",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "AxisFlat"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "Animatable"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "supports"
+          },
+          {
+            "name": "axle",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-flywheelaxle"
+              },
+              {
+                "type": "item",
+                "code": "iiex:flywheellarge-boss",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-flywheelboss"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-flywheelbush"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          },
+          {
+            "name": "arms",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-flywheellarge-arm",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-flywheellargearm"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "rim-odd",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-flywheellarge-rim",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-flywheellargerim"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "rim-even",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-flywheellarge-rim",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-flywheellargerim"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "flywheel"
+      ]
+    },
+    {
+      "code": "size",
+      "states": [
+        "large"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:mpenergy/flywheel-large",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Supports/EndFrameW/*",
+        "Supports/EndFrameE/*",
+        "Supports/PedestalN/*",
+        "Supports/PedestalS/*",
+        "Supports/BearerNW/*",
+        "Supports/BearerNE/*",
+        "Supports/BearerSW/*",
+        "Supports/BearerSE/*"
+      ]
+    },
+    "*-we": {
+      "base": "iiex:mpenergy/flywheel-large",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Supports/EndFrameW/*",
+        "Supports/EndFrameE/*",
+        "Supports/PedestalN/*",
+        "Supports/PedestalS/*",
+        "Supports/BearerNW/*",
+        "Supports/BearerNE/*",
+        "Supports/BearerSW/*",
+        "Supports/BearerSE/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Supports/EndFrameW/*",
+      "Supports/EndFrameE/*",
+      "Supports/PedestalN/*",
+      "Supports/PedestalS/*",
+      "Supports/BearerNW/*",
+      "Supports/BearerNE/*",
+      "Supports/BearerSW/*",
+      "Supports/BearerSE/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-ns"
+    ],
+    "iiex": [
+      "*-ns"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

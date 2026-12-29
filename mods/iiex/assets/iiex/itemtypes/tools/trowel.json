@@ -1,0 +1,113 @@
+{
+  "code": "trowel",
+  "shape": {
+    "base": "iiex:item/trowel"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump",
+      "tip": "+x",
+      "guiRotation": [
+        -133.0,
+        16.0,
+        61.0
+      ],
+      "grip": [
+        1.8,
+        2.26,
+        8.0
+      ]
+    },
+    "rackable": true,
+    "toolrackTransform": {
+      "translation": {
+        "x": 0,
+        "y": 0.61,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.0281,
+        "z": 0.5
+      },
+      "rotation": {
+        "x": 185,
+        "y": 180,
+        "z": -1
+      },
+      "scale": 1.0
+    },
+    "groundStorageTransform": {
+      "translation": {
+        "x": 0,
+        "y": -0.06,
+        "z": 0.025
+      },
+      "rotation": {
+        "x": 26,
+        "y": 88,
+        "z": -87
+      },
+      "scale": 0.64
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "storageFlags": 257,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "texturesByType": {
+    "*-iron": {
+      "metal": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "wood": {
+        "base": "game:item/tool/handle"
+      }
+    }
+  },
+  "durabilityByType": {
+    "*-iron": 200
+  },
+  "class": "iiex.ItemTrowel",
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "WallHalves",
+        "wallOffY": 1,
+        "ctrlKey": true,
+        "selectionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1,
+          "y2": 0.1,
+          "z2": 1
+        },
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 0,
+          "y2": 0,
+          "z2": 0
+        }
+      }
+    }
+  ]
+}

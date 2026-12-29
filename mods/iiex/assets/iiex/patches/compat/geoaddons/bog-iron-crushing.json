@@ -1,0 +1,39 @@
+[
+  {
+    "comment": "Geology Additions' bog iron, a limonite, crushes to the crushed ore the installed mods take for limonite: Expanded Matter's crushed limonite; with Industrial Story its nugget, which that mod roasts before it crushes. A later entry overrides an earlier one.",
+    "file": "game:itemtypes/resource/stone.json",
+    "op": "addmerge",
+    "path": "/crushingPropsByType/stone-bogiron",
+    "value": {
+      "crushedStack": { "type": "item", "code": "game:crushed-iron" },
+      "quantity": { "avg": 2.5 },
+      "hardnessTier": 3
+    },
+    "side": "Server",
+    "dependsOn": [{ "modid": "geoaddons" }]
+  },
+  {
+    "file": "game:itemtypes/resource/stone.json",
+    "op": "addmerge",
+    "path": "/crushingPropsByType/stone-bogiron",
+    "value": {
+      "crushedStack": { "type": "item", "code": "em:crushed-ore-limonite" },
+      "quantity": { "avg": 2.5 },
+      "hardnessTier": 3
+    },
+    "side": "Server",
+    "dependsOn": [{ "modid": "geoaddons" }, { "modid": "em" }]
+  },
+  {
+    "file": "game:itemtypes/resource/stone.json",
+    "op": "addmerge",
+    "path": "/crushingPropsByType/stone-bogiron",
+    "value": {
+      "crushedStack": { "type": "item", "code": "game:nugget-limonite" },
+      "quantity": { "avg": 2.5 },
+      "hardnessTier": 3
+    },
+    "side": "Server",
+    "dependsOn": [{ "modid": "geoaddons" }, { "modid": "industrialstory" }]
+  }
+]

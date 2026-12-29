@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castbedsection",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2650 }],
+  "outputs": [{ "type": "item", "code": "iiex:castbedsection", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castbedsection", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castbedsection" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 182,
+    "exposure": 1.2808
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castblooms",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 6000 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:caststock-bloom", "quantity": 6 }
+  ],
+  "needs": { "tool": "iiex:pattern-castblooms", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castblooms" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.0833
+  }
+}

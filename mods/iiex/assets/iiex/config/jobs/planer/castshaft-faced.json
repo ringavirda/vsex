@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "iiex:planer/castshaft-faced",
+  "machine": "iiex:planer",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castshaft"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:castshaft-faced"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 4
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "plane",
+    "material": "castiron",
+    "wear": 1
+  }
+}

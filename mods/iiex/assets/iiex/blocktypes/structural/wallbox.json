@@ -1,0 +1,142 @@
+{
+  "code": "castiron-wallbox",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 64,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "castiron-wallbox-*"
+      ]
+    },
+    "itemViewsByType": {
+      "*-n": {
+        "guiRotation": [
+          -22.6,
+          134.7,
+          0.0
+        ]
+      },
+      "*-w": {
+        "guiRotation": [
+          -22.6,
+          134.7,
+          0.0
+        ]
+      }
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "slag"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:castiron/wallbox",
+    "rotateYByType": {
+      "*-n": 180,
+      "*-e": 90,
+      "*-s": 0,
+      "*-w": 270
+    }
+  },
+  "texturesByType": {
+    "*-slag-*": {
+      "fire1": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      },
+      "mainmaterial": {
+        "base": "iiex:block/slag/slag",
+        "overlays": [
+          "iiex:block/slag/slagbrick"
+        ]
+      }
+    },
+    "*": {
+      "fire1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/{brick}1"
+        ]
+      }
+    }
+  },
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "lightAbsorption": 99,
+  "sideopaqueByType": {
+    "*-n": {
+      "all": true,
+      "south": false
+    },
+    "*-e": {
+      "all": true,
+      "west": false
+    },
+    "*-s": {
+      "all": true,
+      "north": false
+    },
+    "*-w": {
+      "all": true,
+      "east": false
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

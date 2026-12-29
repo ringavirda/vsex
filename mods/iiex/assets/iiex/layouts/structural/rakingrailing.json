@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id": "frontnewelleft", "kind": "part"},
+    {"id": "frontnewelright", "kind": "part"},
+    {"id": "backnewelleft", "kind": "part"},
+    {"id": "backnewelright", "kind": "part"},
+    {"id": "railleft", "kind": "part"},
+    {"id": "railright", "kind": "part"}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [],
+      "controls": [
+        {"id": "frontnewelleft", "box": {"box": [0.5, 0, 11.5, 4.5, 13.5, 15.5]}},
+        {"id": "frontnewelright", "box": {"box": [11.5, 0, 11.5, 15.5, 13.5, 15.5]}},
+        {"id": "backnewelleft", "box": {"box": [0.5, 0, 0.5, 4.5, 21.5, 4.5]}},
+        {"id": "backnewelright", "box": {"box": [11.5, 0, 0.5, 15.5, 21.5, 4.5]}},
+        {"id": "railleft", "box": {"box": [2, 0, 0, 3, 24, 8]}},
+        {"id": "railleft", "box": {"box": [2, 0, 8, 3, 16, 16]}},
+        {"id": "railright", "box": {"box": [13, 0, 0, 14, 24, 8]}},
+        {"id": "railright", "box": {"box": [13, 0, 8, 14, 16, 16]}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "code": "stock-merchantbar",
+  "class": "iiex.ItemStockPiece",
+  "behaviors": [
+    {
+      "name": "iiex.CollectibleBehaviorStockFits"
+    }
+  ],
+  "attributes": {
+    "exlibStorageExempt": "longer than one block: the stock rack holds it",
+    "materialUnits": 50.0,
+    "stockForm": "merchantbar",
+    "forgable": true,
+    "inForgeTransform": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.75
+    }
+  },
+  "shape": {
+    "base": "iiex:forming/bloom",
+    "selectiveElements": [
+      "MerchantBar/*"
+    ]
+  },
+  "maxstacksize": 128,
+  "materialDensity": 7800,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  }
+}

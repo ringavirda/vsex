@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castbuckstay",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 720 }],
+  "outputs": [{ "type": "item", "code": "iiex:castbuckstay", "quantity": 6 }],
+  "needs": { "tool": "iiex:pattern-castbuckstay", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castbuckstay" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.7917
+  }
+}

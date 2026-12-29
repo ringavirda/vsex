@@ -1,0 +1,278 @@
+{
+  "code": "forming",
+  "class": "iiex.BlockFastenerBench",
+  "entityClass": "iiex.BlockEntityFastenerBench",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "boltcutter"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "shapebytype": {
+    "*-s": {
+      "base": "iiex:forming/boltcutter",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Cabinet/*",
+        "Head/*",
+        "RearStandard/*",
+        "Bed/*",
+        "Oil/*",
+        "Legs/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:forming/boltcutter",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Cabinet/*",
+        "Head/*",
+        "RearStandard/*",
+        "Bed/*",
+        "Oil/*",
+        "Legs/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    },
+    "*-n": {
+      "base": "iiex:forming/boltcutter",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Cabinet/*",
+        "Head/*",
+        "RearStandard/*",
+        "Bed/*",
+        "Oil/*",
+        "Legs/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:forming/boltcutter",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Cabinet/*",
+        "Head/*",
+        "RearStandard/*",
+        "Bed/*",
+        "Oil/*",
+        "Legs/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "page": "iiex-fastenerbenches"
+    },
+    "layout": "iiex:forming/boltcutter"
+  },
+  "shape": {
+    "selectiveElements": [
+      "Cabinet/*",
+      "Head/*",
+      "RearStandard/*",
+      "Bed/*",
+      "Oil/*",
+      "Legs/*",
+      "Tray/Back/*",
+      "Tray/Front/*",
+      "Tray/SideW/*",
+      "Tray/SideE/*",
+      "Tray/Floor/*"
+    ]
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "spindles",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:spurgear",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-boltcutterwheels"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-boltcutterpinion"
+              },
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-boltcuttershaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 7,
+                "name": "iiex:rcc-ingredient-boltcutterbushes"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          },
+          {
+            "name": "carriages",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-boltcutterrackpinions"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-boltcutter-diecarriage",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-boltcutterdiecarriage"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-boltcutter-tapcarriage",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-boltcuttertapcarriage"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-boltcutterbearings"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              },
+              {
+                "type": "item",
+                "code": "iiex:rackbar",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-rackbar"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "trip",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lever",
+                "quantity": 6,
+                "name": "iiex:rcc-ingredient-lever"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-boltcuttercrossbearings"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Animatable"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-s"
+    ],
+    "iiex": [
+      "*-s"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

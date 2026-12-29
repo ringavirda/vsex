@@ -1,0 +1,231 @@
+{
+  "code": "castiron-column",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "iiex:walk/iron*",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 64,
+  "storageFlags": 257,
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "castiron-column-*"
+      ]
+    },
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 1
+    },
+    "materialUnitsByType": {
+      "*-round-base": 820,
+      "*-round-shaft": 527,
+      "*-round-head": 916,
+      "*-square-base": 909,
+      "*-square-shaft": 665,
+      "*-square-head": 1079
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "section",
+      "states": [
+        "round",
+        "square"
+      ]
+    },
+    {
+      "code": "part",
+      "states": [
+        "base",
+        "shaft",
+        "head"
+      ]
+    }
+  ],
+  "textures": {
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "lightAbsorption": 0,
+  "emitSideAo": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    }
+  ],
+  "entityClass": "Assembled",
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "shapebytype": {
+    "*-round-base": {
+      "base": "iiex:castiron/column-round-base"
+    },
+    "*-round-shaft": {
+      "base": "iiex:castiron/column-round-shaft"
+    },
+    "*-round-head": {
+      "base": "iiex:castiron/column-round-head"
+    },
+    "*-square-base": {
+      "base": "iiex:castiron/column-square-base"
+    },
+    "*-square-shaft": {
+      "base": "iiex:castiron/column-square-shaft"
+    },
+    "*-square-head": {
+      "base": "iiex:castiron/column-square-head"
+    }
+  },
+  "sidesolidByType": {
+    "*-round-base": {
+      "all": false,
+      "down": true
+    },
+    "*-round-shaft": {
+      "all": false
+    },
+    "*-round-head": {
+      "all": false,
+      "up": true
+    },
+    "*-square-base": {
+      "all": false,
+      "down": true
+    },
+    "*-square-shaft": {
+      "all": false
+    },
+    "*-square-head": {
+      "all": false,
+      "up": true
+    }
+  },
+  "collisionboxByType": {
+    "*-round-base": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    },
+    "*-round-shaft": {
+      "x1": 0.21875,
+      "y1": 0,
+      "z1": 0.21875,
+      "x2": 0.78125,
+      "y2": 1,
+      "z2": 0.78125
+    },
+    "*-round-head": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    },
+    "*-square-base": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    },
+    "*-square-shaft": {
+      "x1": 0.21875,
+      "y1": 0,
+      "z1": 0.21875,
+      "x2": 0.78125,
+      "y2": 1,
+      "z2": 0.78125
+    },
+    "*-square-head": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    }
+  },
+  "selectionboxByType": {
+    "*-round-base": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    },
+    "*-round-shaft": {
+      "x1": 0.21875,
+      "y1": 0,
+      "z1": 0.21875,
+      "x2": 0.78125,
+      "y2": 1,
+      "z2": 0.78125
+    },
+    "*-round-head": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    },
+    "*-square-base": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    },
+    "*-square-shaft": {
+      "x1": 0.21875,
+      "y1": 0,
+      "z1": 0.21875,
+      "x2": 0.78125,
+      "y2": 1,
+      "z2": 0.78125
+    },
+    "*-square-head": {
+      "x1": 0.1875,
+      "y1": 0,
+      "z1": 0.1875,
+      "x2": 0.8125,
+      "y2": 1,
+      "z2": 0.8125
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

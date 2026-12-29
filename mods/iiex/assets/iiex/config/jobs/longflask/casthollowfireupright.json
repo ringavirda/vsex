@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/casthollowfireupright",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 740 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-hollowfire-upright", "quantity": 4 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-casthollowfireupright",
+    "temperature": 1300
+  },
+  "show": { "filling": "iiex:casting/longflask-filling-casthollowfireupright" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "setup": "hollow-fire-bellows",
+  "description": "The hollow fire built by the hollow-fire stage stands in the plot with no air main at its back, its east leaf lifted by the east lever, four coke laid at the mouth and lit by the held flame, and a vanilla bellows stands at the fire's seat. The bellows is worked every two seconds for ten seconds: the fire reads a stroke and a blast, and the main's blast stays 0. With no further stroke the blast falls over three seconds. Drawn from earlier stages: the fire (hollow-fire, standing). Gathered: four coke and a bellows, plus a wrench and a hammer. Granted: the trowel (IG32t). No stand-in: the held flame is the harness and live `ignite` step, which runs the fire's own IIgnitable.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "bellows",
+        "code": "game:bellows-small-west",
+        "at": [
+          12,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "fire",
+        "code": "iiex:furnace-hollowfire-n",
+        "at": [
+          10,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "fire"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          3
+        ],
+        "control": "leverE"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": [
+                10,
+                1,
+                3
+              ],
+              "control": "fuel",
+              "with": {
+                "stack": "game:coke",
+                "count": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Coke",
+        "equals": 4
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          10,
+          1,
+          3
+        ],
+        "control": "fuel"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Lit",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "times": 5,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "bellows"
+              },
+              "face": "u",
+              "returns": true
+            }
+          },
+          {
+            "wait": {
+              "seconds": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Stroke",
+        "min": 0.1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "MainBlast",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Blast",
+        "min": 0.1
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "fire"
+        },
+        "member": "Blast",
+        "max": 0.15
+      }
+    }
+  ],
+  "seconds": 30,
+  "record": {
+    "machines": {
+      "fire": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Lit",
+                  "equals": true
+                },
+                "word": "lit"
+              },
+              "unlit"
+            ]
+          },
+          "coke": {
+            "member": "Coke",
+            "unit": "u"
+          },
+          "stroke": {
+            "member": "Stroke",
+            "unit": "fraction"
+          },
+          "blast": {
+            "member": "Blast",
+            "unit": "fraction"
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/hollow-fire": 1
+    },
+    "gathered": {
+      "game:coke": 4,
+      "game:bellows-small-west": 1,
+      "game:wrench-iron": 1,
+      "game:hammer-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  },
+  "timeout": 6000
+}

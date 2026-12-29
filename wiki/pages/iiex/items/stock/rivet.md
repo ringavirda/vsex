@@ -1,0 +1,1 @@
+The heading machine turns a [[Heading Rod]] into 4 Rivets in 4 strokes, at 0.3 N.m of drive. A pile of 4 rivets holds an eighth of the metal of a nail bundle, so the same iron makes eight times as many piles. Rivets can also be forged by hand: an iron ingot at the anvil makes 64 rivets, which are 16 bundles of 4, so riveted pipe needs no machine.

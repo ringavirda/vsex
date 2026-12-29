@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/linegear-11-main",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:linegearblank-11-drilled"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:linegear-11-main"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 11
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "gearlarge",
+    "outputTurn": [270, 0, 0],
+    "clip": "feed-arbor-l11",
+    "stroke": "cyclearbor"
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "strokes": 16,
+    "teeth": 16,
+    "wear": 1
+  }
+}

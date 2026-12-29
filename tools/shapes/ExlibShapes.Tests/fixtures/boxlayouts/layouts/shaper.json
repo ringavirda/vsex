@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id": "westcover", "kind": "door"},
+    {"id": "window", "kind": "control", "alsoIds": ["arbor"]},
+    {"id": "cutter", "kind": "control"},
+    {"id": "foot", "kind": "control"}
+  ],
+  "stages": [
+    {
+      "name": "base",
+      "elements": [
+        "Base/Bed",
+        "Base/Ways",
+        "Base/Standard/Cube76",
+        "Base/Standard/FootN",
+        "Base/Standard/FootW",
+        "Base/Standard/FootE",
+        "Base/Standard/FootSW",
+        "Base/Standard/FootSE",
+        "Base/Standard/Cube4/Cube4Plate",
+        "Base/Standard/Cube4/Cube133",
+        "Base/Standard/Cube4/Cube132",
+        "Base/Standard/Cube4/Cube131",
+        "Base/Standard/Cube4/Cube130",
+        "Base/Standard/Cube4/Cube129",
+        "Base/Standard/Cube4/Cube128",
+        "Base/Standard/Cube4/Cube127",
+        "Base/Standard/Cube4/Cube5",
+        "Base/Standard/Cube4/Cube18",
+        "Base/Standard/Cube4/FulcrumBoss",
+        "Base/Standard/Cube4/RaiseBracket",
+        "Base/Standard/Cube4/WestCover",
+        "Base/Standard/Cube4/CoverStuds"
+      ]
+    },
+    {
+      "name": "table",
+      "elements": [
+        "ItemBed",
+        "TableAside",
+        "Base/Standard/Cube4/S3",
+        "Base/Standard/Cube4/RaiseScrew"
+      ]
+    },
+    {
+      "name": "drive",
+      "elements": [
+        "Base/Standard/Cube4/Shaft2",
+        "Base/Standard/Cube4/BullWheel",
+        "Base/Standard/Cube4/CrankBoss",
+        "Base/Standard/Cube4/CrankBracket",
+        "Base/Standard/Cube4/FulcrumPin",
+        "Base/Standard/Cube4/Rocker"
+      ]
+    },
+    {"name": "ram", "elements": ["WorkPart"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [
+        {"box": [2, 0, 3, 14, 2, 12]},
+        {"box": [3, 5, 3, 13, 17, 14]},
+        {"box": [5, 10, 14, 11, 16, 22]}
+      ],
+      "selection": [
+        {"box": [2, 0, 3, 14, 2, 12]},
+        {"box": [3, 5, 3, 13, 17, 14]},
+        {"box": [5, 10, 14, 11, 16, 22]}
+      ],
+      "particle": [
+        {"box": [2, 0, 3, 14, 2, 12]},
+        {"box": [3, 5, 3, 13, 17, 14]},
+        {"box": [5, 10, 14, 11, 16, 22]},
+        {"box": [-2, -1, 1, 0, 13, 15]}
+      ],
+      "controls": [
+        {"id": "foot", "box": {"box": [2, 0, 3, 14, 2, 12]}},
+        {"id": "window", "box": {"box": [3, 5, 3, 13, 17, 14]}},
+        {"id": "window", "box": {"box": [5, 10, 14, 11, 16, 22]}}
+      ],
+      "doors": [
+        {
+          "control": "westcover",
+          "shut": [],
+          "open": [[-2, -1, 1, 0, 13, 15]],
+          "opening": []
+        }
+      ]
+    },
+    {
+      "at": [0, 0, -1],
+      "collision": [{"box": [3, 0, 0, 13, 16, 19]}, {"box": [13, 4, 4, 16, 19, 14]}],
+      "selection": [{"box": [3, 0, 0, 13, 16, 19]}, {"box": [13, 4, 4, 16, 19, 14]}],
+      "doors": [
+        {
+          "control": "westcover",
+          "shut": [[2, 9, 3, 3, 22, 17]],
+          "open": [],
+          "opening": []
+        }
+      ]
+    },
+    {"at": [0, 1, -2], "collision": [], "selection": []},
+    {
+      "at": [0, 1, -1],
+      "collision": [{"box": [4, 6, -7, 12, 16, 22]}, {"box": [3, 0, 0, 13, 10, 19]}],
+      "selection": [{"box": [4, 6, -7, 12, 16, 22]}, {"box": [3, 0, 0, 13, 10, 19]}]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [{"box": [5, 7, 6, 11, 15, 10]}],
+      "selection": [{"box": [5, 7, 6, 11, 15, 10]}],
+      "controls": [{"id": "cutter", "box": {"box": [5, 7, 6, 11, 15, 10]}}]
+    },
+    {"at": [0, 1, 1], "collision": [], "selection": []},
+    {"at": [0, 2, -1], "collision": [], "selection": []},
+    {"at": [0, 2, 0], "collision": [], "selection": []}
+  ]
+}

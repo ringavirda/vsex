@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castladlestandard",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2078 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-ladle-standard", "quantity": 2 }
+  ],
+  "needs": { "tool": "iiex:pattern-castladlestandard", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castladlestandard" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 312,
+    "exposure": 1.9147
+  }
+}

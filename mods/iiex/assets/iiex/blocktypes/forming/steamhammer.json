@@ -1,0 +1,146 @@
+{
+  "code": "forming",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "groupBy": [
+        "forming-steamhammer-*"
+      ]
+    },
+    "placed": {
+      "front": "north",
+      "worked": true
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "portFace": "w",
+        "portNetwork": "pipe"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": 0,
+        "collisionBox": {
+          "x1": 0.5,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 0.5,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      }
+    ]
+  },
+  "class": "iiex.BlockSteamHammer",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "steamhammer"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:forming/steamhammer",
+      "rotateY": 0
+    },
+    "*-e": {
+      "base": "iiex:forming/steamhammer",
+      "rotateY": 270
+    },
+    "*-s": {
+      "base": "iiex:forming/steamhammer",
+      "rotateY": 180
+    },
+    "*-w": {
+      "base": "iiex:forming/steamhammer",
+      "rotateY": 90
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

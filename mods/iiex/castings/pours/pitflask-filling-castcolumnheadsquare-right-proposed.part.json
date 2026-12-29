@@ -1,0 +1,232 @@
+{
+  "shape": "pitflask-filling-castcolumnheadsquare-right-proposed.json",
+  "pour": {
+    "station": "pit",
+    "mould": "open",
+    "cast": "castcolumnheadsquare",
+    "pattern": "pattern-castcolumnheadsquare",
+    "pieces": [
+      {
+        "at": [
+          0,
+          0,
+          -1,
+          31,
+          0,
+          1,
+          0,
+          -3.5,
+          1,
+          0,
+          0,
+          -7,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          0,
+          0,
+          -1,
+          17,
+          0,
+          1,
+          0,
+          -3.5,
+          1,
+          0,
+          0,
+          -7,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [
+      {
+        "item": "drysandcore-castcolumnheadsquare",
+        "at": [
+          0,
+          0,
+          -1,
+          31,
+          0,
+          1,
+          0,
+          -3.5,
+          1,
+          0,
+          0,
+          -7,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "item": "drysandcore-castcolumnheadsquare",
+        "at": [
+          0,
+          0,
+          -1,
+          17,
+          0,
+          1,
+          0,
+          -3.5,
+          1,
+          0,
+          0,
+          -7,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Tap2",
+        "kind": "tap",
+        "boxes": [
+          [
+            2,
+            12,
+            7,
+            4,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            7,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            22.5,
+            13,
+            5.9375,
+            23.5,
+            14,
+            7
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            8.5,
+            13,
+            5.9375,
+            9.5,
+            14,
+            7
+          ]
+        ],
+        "into": 2
+      },
+      {
+        "name": "Lead2",
+        "kind": "runner",
+        "boxes": [
+          [
+            4,
+            13,
+            7,
+            23,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Head1",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 1
+      },
+      {
+        "name": "Head2",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 2
+      }
+    ],
+    "fill": "chain",
+    "order": "ranks",
+    "units": {
+      "perPiece": 1083,
+      "share": 755
+    },
+    "cavity": [
+      [
+        18,
+        -3.5,
+        -4,
+        28,
+        12.5,
+        6
+      ],
+      [
+        4,
+        -3.5,
+        -4,
+        14,
+        12.5,
+        6
+      ]
+    ],
+    "exposure": 2.3966,
+    "job": {
+      "stock": true
+    },
+    "fit": 2,
+    "class": "standing",
+    "side": "right"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/linegear-16-main",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:linegearblank-16-drilled"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:linegear-16-main"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 16
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "gearlarge",
+    "outputTurn": [270, 0, 0],
+    "clip": "feed-arbor-l16",
+    "stroke": "cyclearbor-l16"
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "strokes": 24,
+    "teeth": 24,
+    "wear": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castrollingmillstandard",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 2580 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-rollingmill-standard", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castrollingmillstandard",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/pitflask-filling-castrollingmillstandard"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 753,
+    "exposure": 1.1836
+  }
+}

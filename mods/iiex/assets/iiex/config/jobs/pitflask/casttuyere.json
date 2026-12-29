@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/casttuyere",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 557 }],
+  "outputs": [{ "type": "item", "code": "iiex:cast-tuyere", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-casttuyere", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-casttuyere" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 203,
+    "core": "iiex:drysandcore-casttuyere",
+    "exposure": 2.7258
+  }
+}

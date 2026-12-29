@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Checks that the accepted setups of a tree can still be played, without playing them all.
+start-check [<tree>] [--dry-run] runs, side by side on the built tests of <tree> (default the git worktree of the
+          current folder), the start check of every setup file (SetupStartTests: each name, recipe, control and count
+          is resolved, nothing is placed) and the short setups of SETUPS against their recordings, which it never
+          writes. One `dotnet vstest` host each at HEAP_GB of GC heap; hosts run at once while their heaps plus 1 GiB
+          each fit START_CHECK_MEMORY_GB (default the free memory less RESERVE_GB). The parked list is not read.
+          LANE_DOTNET names another dotnet, LANE_GAME another folder of <tree>'s .game.
+          Prints a line as each host starts and ends, then per failed test `red <host>: <test>` and its message. Exits 0
+          when every host ran at least one test and none failed, 1 otherwise, 2 on a bad argument, 3 when <tree> has
+          no built tests. Logs and trx files go to LANE_LOGS/start-check/<time>.
+"""
+import datetime
+import importlib.machinery
+import importlib.util
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import time
+
+from lanes import LOGS, game_dir
+
+HEAP_GB = 4
+RESERVE_GB = 4
+CHECK = 'start-check'
+SETUPS = {
+    'lathe-rollset': 'DisplayName~row: lathe-rollset\\)',
+    **{s: None for s in ('molten-long-run', 'play-power', 'blast-furnace-blowin', 'rolling-mill-build', 'bench-sequences')},
+}
+MESSAGE = re.compile(r'^\s*Error Message:\s*$')
+STACK = re.compile(r'^\s*Stack Trace:\s*$')
+
+
+def free_gb():
+    named = os.environ.get('START_CHECK_MEMORY_GB')
+    if named:
+        return int(named)
+    free = re.search(r'^MemAvailable:\s+(\d+) kB', pathlib.Path('/proc/meminfo').read_text(), re.M)
+    return max(1, int(free.group(1)) // 1048576 - RESERVE_GB)
+
+
+def failures(out):
+    """The (test, message lines) of each failed test in the output of a vstest host."""
+    found, reading = [], False
+    for line in out.splitlines():
+        m = FAILED.match(line)
+        if m:
+            found.append((m.group(1), []))
+        elif MESSAGE.match(line):
+            reading = True
+            continue
+        elif reading and found and not STACK.match(line):
+            found[-1][1].append(line.strip())
+            continue
+        reading = False
+    return found
+
+
+def main(args):
+    dry = '--dry-run' in args
+    args = [a for a in args if a != '--dry-run']
+    if len(args) > 1 or any(a.startswith('-') for a in args):
+        print(__doc__, file=sys.stderr)
+        return 2
+    if args:
+        tree = pathlib.Path(args[0]).resolve()
+    else:
+        top = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
+        tree = pathlib.Path(top or '.').resolve()
+    dll = tree / gate.ROW_DLL
+    if not dll.is_file():
+        print(f'start-check: {tree} has no built tests ({gate.ROW_DLL}); run scripts/exmod.sh build -Tests', file=sys.stderr)
+        return 3
+    filters = {CHECK: 'FullyQualifiedName~.SetupStartTests.', **{s: f or gate.row_terms([s]) for s, f in SETUPS.items()}}
+    if dry:
+        for name, terms in filters.items():
+            print(f'would run a {HEAP_GB} GiB host: {name}: {terms}')
+        return 0
+    env = {**os.environ, 'EXMOD_HEAVY': '1', 'EXMOD_PARKED': os.devnull, 'EX_GATE_RECORDINGS': '1',
+           'VINTAGE_STORY': str(game_dir(tree))}
+    env.pop('EX_WRITE_SETUPS', None)
+    logdir = LOGS / CHECK / datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+    started = time.monotonic()
+    results = gate.run_rows(dll, env, dict.fromkeys(filters, HEAP_GB), logdir, filters, free_gb())
+    red = False
+    for name in filters:
+        code, out, log = results[name]
+        failed = failures(out)
+        for test, message in failed:
+            print(f'red {name}: {test}')
+            for line in message:
+                print(f'  {line}')
+        if code and not failed:
+            print(f'red {name}: exit {code}, log {log}')
+        if not code and gate.NO_TEST in out:
+            print(f'red {name}: no test, log {log}')
+        red = red or bool(code) or gate.NO_TEST in out
+    print(f'start-check: {"red" if red else "green"}, {len(filters)} hosts in {time.monotonic() - started:.0f} s, logs {logdir}')
+    return int(red)
+
+
+loader = importlib.machinery.SourceFileLoader('lane_gate', str(pathlib.Path(__file__).resolve().with_name('lane-gate')))
+gate = importlib.util.module_from_spec(importlib.util.spec_from_loader('lane_gate', loader))
+loader.exec_module(gate)
+FAILED = gate.FAILED_ROW
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

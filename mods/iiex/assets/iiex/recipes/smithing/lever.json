@@ -1,0 +1,29 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Lever",
+  "pattern": [
+    [
+      "###_____###",
+      "#########_#",
+      "###_____###"
+    ],
+    [
+      "###________",
+      "########___",
+      "###________"
+    ]
+  ],
+  "code": "lever-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:lever",
+    "stacksize": 1
+  }
+}

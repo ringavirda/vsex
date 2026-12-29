@@ -1,0 +1,545 @@
+{
+  "machine": "lathe",
+  "source": {
+    "shape": "machine-tools/lathe/machine-mp-megablock-lathe-proposed.json",
+    "sha": "60a4749"
+  },
+  "allowance": 0.125,
+  "users": [
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Bed"
+      ],
+      "window": [
+        -54,
+        -1,
+        -1,
+        -38,
+        10,
+        17
+      ],
+      "at": {
+        "offset": [
+          64,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "lathe-bedsection-1",
+        "from": "castbedsection",
+        "steps": [
+          "plane"
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Bed"
+      ],
+      "window": [
+        -38,
+        -1,
+        -1,
+        -22,
+        10,
+        17
+      ],
+      "at": {
+        "offset": [
+          48,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "lathe-bedsection-2",
+        "from": "castbedsection",
+        "steps": [
+          "plane"
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Bed"
+      ],
+      "window": [
+        -22,
+        -1,
+        -1,
+        -6,
+        10,
+        17
+      ],
+      "at": {
+        "offset": [
+          32,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "lathe-bedsection-3",
+        "from": "castbedsection",
+        "steps": [
+          "plane"
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Bed"
+      ],
+      "window": [
+        -6,
+        -1,
+        -1,
+        10,
+        10,
+        17
+      ],
+      "at": {
+        "offset": [
+          16,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "lathe-bedsection-4",
+        "from": "castbedsection",
+        "steps": [
+          "plane"
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Bed"
+      ],
+      "window": [
+        10,
+        -1,
+        -1,
+        26,
+        10,
+        17
+      ],
+      "at": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "worked": {
+        "item": "lathe-bedsection-5",
+        "from": "castbedsection",
+        "steps": [
+          "plane"
+        ]
+      }
+    },
+    {
+      "blank": "castbearingbracketsmall",
+      "groups": [
+        "Root/TurretGroup/ScrewBracketW"
+      ],
+      "count": 2,
+      "worked": {
+        "item": "lathe-screwbracket",
+        "from": "castbearingbracketsmall",
+        "steps": [
+          {
+            "step": "bore",
+            "cuts": [
+              "ScrewEyeW"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbearingbracketlarge",
+      "groups": [
+        "Root/Base/Cube93"
+      ],
+      "worked": {
+        "item": "lathe-bracket",
+        "from": "castbearingbracketlarge",
+        "steps": [
+          {
+            "step": "bore",
+            "cuts": [
+              "Cube97"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castslide",
+      "groups": [
+        "Root/TurretGroup/Turret/SaddleGuideW/TurretTop"
+      ],
+      "at": {
+        "rotate": [
+          0,
+          90,
+          90
+        ],
+        "offset": [
+          12.0,
+          0.0,
+          -11.5
+        ]
+      },
+      "worked": {
+        "item": "lathe-crossslide",
+        "from": "castslide",
+        "steps": [
+          {
+            "step": "plane",
+            "features": [
+              "TurretTop"
+            ]
+          },
+          {
+            "step": "bore",
+            "features": [
+              "TopScrewBoss"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "castings": [
+    {
+      "item": "cast-lathe-saddle",
+      "station": "long",
+      "groups": [
+        {
+          "groups": [
+            "Root/TurretGroup/Turret/SaddleBridge",
+            "Root/TurretGroup/Turret/SaddleLipF",
+            "Root/TurretGroup/Turret/SaddleCross",
+            "Root/TurretGroup/Turret/SaddleFeedNut",
+            "Root/TurretGroup/Turret/SaddleGuideW",
+            "Root/TurretGroup/Turret/SaddleGuideE"
+          ],
+          "lie": {
+            "x": {
+              "axis": "-y",
+              "offset": 26
+            },
+            "y": {
+              "axis": "x",
+              "offset": -4.6
+            },
+            "z": {
+              "axis": "z",
+              "offset": -14.5
+            }
+          }
+        },
+        {
+          "groups": [
+            {
+              "element": "Root/TurretGroup/Turret/Apron"
+            },
+            {
+              "element": "Root/TurretGroup/Turret/Apron/ApronNutT"
+            },
+            {
+              "element": "Root/TurretGroup/Turret/Apron/ApronNutB"
+            }
+          ],
+          "lie": {
+            "x": {
+              "axis": "-y",
+              "offset": 26
+            },
+            "y": {
+              "axis": "x",
+              "offset": -4.95
+            },
+            "z": {
+              "axis": "z",
+              "offset": -26.5
+            }
+          }
+        }
+      ],
+      "worked": [
+        {
+          "item": "lathe-saddle",
+          "steps": [
+            {
+              "step": "plane",
+              "cuts": [
+                "SaddleBridge",
+                "Turret"
+              ]
+            },
+            {
+              "step": "thread",
+              "cuts": [
+                "SaddleFeedNut",
+                "ApronNut"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-lathe-headbase",
+      "source": {
+        "groups": [
+          "Root/Base/Head/HeadBase"
+        ]
+      },
+      "station": "long",
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 0
+        },
+        "y": {
+          "axis": "y",
+          "offset": -1.375
+        },
+        "z": {
+          "axis": "z",
+          "offset": -6
+        }
+      }
+    },
+    {
+      "item": "cast-lathe-headstandard-front",
+      "source": {
+        "groups": [
+          "Root/Base/Head/HeadPedF"
+        ]
+      },
+      "station": "long",
+      "lie": {
+        "x": {
+          "axis": "y",
+          "offset": 1
+        },
+        "y": {
+          "axis": "x",
+          "offset": -10
+        },
+        "z": {
+          "axis": "-z",
+          "offset": -8
+        }
+      },
+      "worked": [
+        {
+          "item": "lathe-headstandard-front",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "HeadPedF"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-lathe-headstandard-rear",
+      "source": {
+        "groups": [
+          "Root/Base/Head/HeadPedR"
+        ]
+      },
+      "station": "long",
+      "lie": {
+        "x": {
+          "axis": "y",
+          "offset": 1
+        },
+        "y": {
+          "axis": "x",
+          "offset": -16.5
+        },
+        "z": {
+          "axis": "-z",
+          "offset": -8
+        }
+      },
+      "worked": [
+        {
+          "item": "lathe-headstandard-rear",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "HeadPedR"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-lathe-poppet",
+      "station": "long",
+      "groups": [
+        {
+          "groups": [
+            "Root/SpindleGroup/StaticSpindle/PoppetBase"
+          ],
+          "lie": {
+            "x": {
+              "axis": "z",
+              "offset": 8
+            },
+            "y": {
+              "axis": "x",
+              "offset": 19.5
+            },
+            "z": {
+              "axis": "y",
+              "offset": -33
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/SpindleGroup/StaticSpindle/PoppetClampPlate"
+          ],
+          "lie": {
+            "x": {
+              "axis": "z",
+              "offset": 8
+            },
+            "y": {
+              "axis": "x",
+              "offset": 19.5
+            },
+            "z": {
+              "axis": "y",
+              "offset": -37
+            }
+          }
+        }
+      ],
+      "worked": [
+        {
+          "item": "lathe-poppet",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "StaticSpindle"
+              ]
+            },
+            {
+              "step": "plane",
+              "cuts": [
+                "PoppetBase"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-lathe-faceplate",
+      "source": {
+        "groups": [
+          "Root/SpindleGroup/Shaft4/SpindleHead/FacePlateC",
+          "Root/SpindleGroup/Shaft4/SpindleHead/FaceplateBoss"
+        ]
+      },
+      "station": "long",
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 0
+        },
+        "y": {
+          "axis": "x",
+          "offset": -3.5
+        },
+        "z": {
+          "axis": "y",
+          "offset": -30
+        }
+      },
+      "worked": [
+        {
+          "item": "lathe-faceplate",
+          "steps": [
+            {
+              "step": "bore",
+              "cuts": [
+                "SpindleHead"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-lathe-swingplate",
+      "station": "small",
+      "source": {
+        "groups": [
+          {
+            "element": "Root/TurretGroup/SwingPlate"
+          },
+          "Root/TurretGroup/SwingPlate/StudEye"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 9.5
+        },
+        "y": {
+          "axis": "x",
+          "offset": -12.5
+        },
+        "z": {
+          "axis": "y",
+          "offset": 0.0
+        }
+      }
+    }
+  ],
+  "joined": [
+    {
+      "item": "lathe-bed",
+      "from": [
+        "lathe-bedsection-1",
+        "lathe-bedsection-2",
+        "lathe-bedsection-3",
+        "lathe-bedsection-4",
+        "lathe-bedsection-5"
+      ],
+      "steps": [
+        "plane"
+      ]
+    }
+  ],
+  "standard": [
+    {
+      "item": "castsoleplate-half",
+      "count": 6
+    }
+  ]
+}

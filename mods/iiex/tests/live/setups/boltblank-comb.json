@@ -1,0 +1,94 @@
+{
+  "setup": "boltblank-comb",
+  "description": "One hot iron ingot is put on an iron anvil and forged into the bolt blank comb plan: four T blanks on a common bar, each standing for two bundles. The blanks are picked up and the anvil is left empty; the pack holds 8 iiex:boltblank. Stand-in: no piece is struck voxel by voxel; the call of Smith sets the anvil's voxels to the recipe's and runs CheckIfFinished.",
+  "plot": [
+    8,
+    4,
+    8
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "recipes": true,
+  "load": [
+    "game:anvil-iron",
+    "game:ingot-iron",
+    "game:tongs",
+    "game:workitem-iron"
+  ],
+  "steps": [
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          2,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:boltblank"
+        ]
+      }
+    },
+    {
+      "pickup": {
+        "at": {
+          "of": "anvil"
+        },
+        "code": "iiex:boltblank",
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "anvil"
+        },
+        "member": "IsHot",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:boltblank",
+        "count": 8
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:ingot-iron": 1,
+      "game:tongs": 1
+    }
+  }
+}

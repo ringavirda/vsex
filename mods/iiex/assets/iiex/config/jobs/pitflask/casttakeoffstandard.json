@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/casttakeoffstandard",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1665 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-takeoff-standard", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-casttakeoffstandard", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-casttakeoffstandard" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 12,
+    "exposure": 2.2651
+  }
+}

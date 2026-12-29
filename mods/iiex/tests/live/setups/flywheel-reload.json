@@ -1,0 +1,585 @@
+{
+  "setup": "flywheel-reload",
+  "live": "reload",
+  "description": "A normal breast wheel on a rapid stream drives a shaft line through two L16 line gears to a second line, which turns at a pair of bevel gears into a normal flywheel. The flywheel's hub has a shaft on its west side only, and a chunk border runs through the line west of the hub. The line spins up, the plot's chunk columns unload and load back, and the hub stays on the shaft's run and turns. Stand-ins: the wheel and the flywheel are completed by the setup, the water is placed by fill.",
+  "load": [
+    "game:wrench-iron",
+    "game:saw-iron",
+    "game:knife-generic-iron",
+    "game:water-still-7",
+    "game:water-*",
+    "game:crowbar-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          -2,
+          1,
+          5
+        ],
+        "to": [
+          -2,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          1,
+          2,
+          11
+        ],
+        "to": [
+          8,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          1,
+          3,
+          11
+        ],
+        "to": [
+          7,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          1,
+          3,
+          13
+        ],
+        "to": [
+          7,
+          3,
+          13
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          -2,
+          1,
+          8
+        ],
+        "to": [
+          -2,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "wheel",
+        "code": "iiex:mpenergy-breastwheel-normal-cream-n",
+        "at": [
+          -3,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "wheel"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1b",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          9
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s1c",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s2",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s4",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "drive",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "s6",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-2",
+        "from": [
+          1,
+          3,
+          12
+        ],
+        "to": [
+          1,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-3",
+        "from": [
+          2,
+          3,
+          12
+        ],
+        "to": [
+          2,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-4",
+        "from": [
+          3,
+          3,
+          12
+        ],
+        "to": [
+          3,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-5",
+        "from": [
+          4,
+          3,
+          12
+        ],
+        "to": [
+          4,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-6",
+        "from": [
+          5,
+          3,
+          12
+        ],
+        "to": [
+          5,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-w-7",
+        "from": [
+          6,
+          3,
+          12
+        ],
+        "to": [
+          6,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rapidwater-still-7",
+        "from": [
+          7,
+          3,
+          12
+        ],
+        "to": [
+          7,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          -1,
+          1,
+          3
+        ],
+        "to": [
+          -1,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          -1,
+          1,
+          5
+        ],
+        "to": [
+          -1,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "f1",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "f3",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -1,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "far",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          -1,
+          1,
+          1
+        ],
+        "to": [
+          -1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          1,
+          1
+        ],
+        "to": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "o1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          0,
+          2,
+          1
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "f0",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "corner",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "at": [
+          -1,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "corner"
+        },
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "corner"
+        },
+        "hit": [
+          15,
+          8,
+          8
+        ],
+        "stack": "iiex:bevelgear"
+      }
+    },
+    {
+      "place": {
+        "id": "flywheel",
+        "code": "iiex:mpenergy-flywheel-normal-we",
+        "at": [
+          2,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "flywheel"
+      }
+    },
+    {
+      "place": {
+        "id": "o2",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          1,
+          2,
+          1
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "drive"
+        },
+        "stack": "iiex:linegear-16-main"
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "far"
+        },
+        "stack": "iiex:linegear-16-main"
+      }
+    },
+    {
+      "repeat": {
+        "times": 4,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "wheel",
+                "cell": [
+                  3,
+                  3,
+                  0
+                ]
+              },
+              "control": "sluice",
+              "returns": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "wait": {
+        "seconds": 30
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flywheel",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "network": "mpshaft",
+        "member": "NodeSpeedRadS()",
+        "min": 3.3,
+        "max": 4.5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "o2"
+        },
+        "network": "mpshaft",
+        "member": "NodeSpeedRadS()",
+        "min": 3.3,
+        "max": 4.5
+      }
+    },
+    {
+      "reload": {}
+    },
+    {
+      "wait": {
+        "seconds": 10
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "flywheel",
+          "cell": [
+            0,
+            1,
+            0
+          ]
+        },
+        "network": "mpshaft",
+        "member": "NodeSpeedRadS()",
+        "min": 3.3,
+        "max": 4.5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "o2"
+        },
+        "network": "mpshaft",
+        "member": "NodeSpeedRadS()",
+        "min": 3.3,
+        "max": 4.5
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {}
+}

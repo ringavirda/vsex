@@ -1,0 +1,103 @@
+{
+  "code": "machinecutter",
+  "shape": {
+    "base": "iiex:item/machinecutter"
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "steel"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "attributesByType": {
+    "*-iron": {
+      "wear": {
+        "spent": "iiex:spentmachinecutter-iron",
+        "count": 1
+      },
+      "machinetool": {
+        "schema": 2,
+        "tier": 1,
+        "kind": "cutter"
+      },
+      "handbook": {
+        "exclude": true
+      }
+    },
+    "*-steel": {
+      "wear": {
+        "spent": "iiex:spentmachinecutter-steel",
+        "count": 1
+      },
+      "machinetool": {
+        "schema": 2,
+        "tier": 2,
+        "kind": "cutter"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-steel"
+    ],
+    "iiex": [
+      "*-steel"
+    ]
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump",
+      "tip": "+x"
+    },
+    "materialUnits": 100
+  },
+  "materialDensity": 7850,
+  "texturesByType": {
+    "*-iron": {
+      "metal": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-steel": {
+      "metal": {
+        "base": "game:block/metal/ingot/steel"
+      }
+    }
+  },
+  "durabilityByType": {
+    "*-iron": 240,
+    "*-steel": 600
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "WallHalves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "wallOffY": 1,
+        "ctrlKey": true,
+        "selectionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1,
+          "z2": 1.0
+        },
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 0.0,
+          "y2": 0.0,
+          "z2": 0.0
+        }
+      }
+    }
+  ]
+}

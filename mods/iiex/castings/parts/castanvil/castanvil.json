@@ -1,0 +1,50 @@
+{
+  "blank": "castanvil",
+  "size": [
+    30.0,
+    11.0,
+    11.0
+  ],
+  "form": {
+    "shape": "crafting/castanvil/castanvil-rough-proposed.json",
+    "sha": "d53164b",
+    "groups": [
+      "Base",
+      "Waist",
+      "Head",
+      "Horn"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:castanvil-bare"
+  },
+  "type": "castanvil",
+  "lie": {
+    "x": {
+      "axis": "z",
+      "offset": 3.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": -2.0
+    },
+    "z": {
+      "axis": "x",
+      "offset": -14.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castanvil.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castanvil-right.json"
+    }
+  }
+}

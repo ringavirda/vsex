@@ -1,0 +1,143 @@
+{
+  "shape": "floorflask-filling-castwallboxmain-right-proposed.json",
+  "pour": {
+    "station": "floor",
+    "mould": "open",
+    "cast": "castwallboxmain",
+    "pattern": "pattern-castwallboxmain",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          8,
+          0,
+          0,
+          -1,
+          18,
+          0,
+          1,
+          0,
+          -13,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          1,
+          0,
+          0,
+          8,
+          0,
+          0,
+          -1,
+          18,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            -7.5,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.9375,
+            13.5,
+            -7.5,
+            23,
+            14,
+            -6.5
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.9375,
+            13.5,
+            6.5,
+            23,
+            14,
+            7.5
+          ]
+        ],
+        "into": 2
+      }
+    ],
+    "fill": "chain",
+    "order": "columns",
+    "units": {
+      "perPiece": 880,
+      "share": 0
+    },
+    "cavity": [
+      [
+        10,
+        6,
+        -13,
+        22,
+        14,
+        -1
+      ],
+      [
+        10,
+        6,
+        1,
+        22,
+        14,
+        13
+      ]
+    ],
+    "exposure": 2.25,
+    "job": {
+      "stock": true
+    },
+    "fit": 2,
+    "class": "frame",
+    "side": "right"
+  }
+}

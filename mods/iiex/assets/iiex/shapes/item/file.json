@@ -1,0 +1,535 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "metal": "game:block/metal/ingot/iron",
+  "wood": "game:item/tool/handle",
+  "brass": "game:block/metal/ingot/brass"
+ },
+ "elements": [
+  {
+   "name": "Handle",
+   "from": [
+    1.5,
+    0,
+    7.4
+   ],
+   "to": [
+    4.7,
+    1.2,
+    8.6
+   ],
+   "rotationOrigin": [
+    1.5,
+    0,
+    7.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "Butt",
+     "from": [
+      -0.5,
+      0.1,
+      0.1
+     ],
+     "to": [
+      0.0,
+      1.1,
+      1.1
+     ],
+     "rotationOrigin": [
+      -0.5,
+      0.1,
+      0.1
+     ],
+     "faces": {
+      "north": {
+       "texture": "#wood",
+       "uv": [
+        0,
+        0,
+        0.5,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#wood",
+       "uv": [
+        0,
+        0,
+        1.0,
+        1.0
+       ]
+      },
+      "south": {
+       "texture": "#wood",
+       "uv": [
+        0,
+        0,
+        0.5,
+        1.0
+       ]
+      },
+      "west": {
+       "texture": "#wood",
+       "uv": [
+        0,
+        0,
+        1.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#wood",
+       "uv": [
+        0,
+        0,
+        0.5,
+        1.0
+       ]
+      },
+      "down": {
+       "texture": "#wood",
+       "uv": [
+        0,
+        0,
+        0.5,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "Ferrule",
+     "from": [
+      3.2,
+      0.05,
+      0.05
+     ],
+     "to": [
+      3.8,
+      1.15,
+      1.15
+     ],
+     "rotationOrigin": [
+      3.2,
+      0.05,
+      0.05
+     ],
+     "faces": {
+      "north": {
+       "texture": "#brass",
+       "uv": [
+        2.5,
+        14.0,
+        3.1,
+        15.1
+       ]
+      },
+      "east": {
+       "texture": "#brass",
+       "uv": [
+        11.0,
+        13.5,
+        12.1,
+        14.6
+       ]
+      },
+      "south": {
+       "texture": "#brass",
+       "uv": [
+        12.0,
+        11.5,
+        12.6,
+        12.6
+       ]
+      },
+      "west": {
+       "texture": "#brass",
+       "uv": [
+        6.5,
+        2.5,
+        7.6,
+        3.6
+       ]
+      },
+      "up": {
+       "texture": "#brass",
+       "uv": [
+        10.0,
+        11.0,
+        10.6,
+        12.1
+       ]
+      },
+      "down": {
+       "texture": "#brass",
+       "uv": [
+        2.5,
+        8.0,
+        3.1,
+        9.1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Blade",
+   "from": [
+    5.7,
+    0.4,
+    7.72
+   ],
+   "to": [
+    15.0,
+    0.8,
+    8.28
+   ],
+   "rotationOrigin": [
+    5.7,
+    0.4,
+    7.72
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      5.0,
+      9.5,
+      14.3,
+      9.9
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      7.0,
+      4.5,
+      7.56,
+      4.9
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      5.5,
+      15.0,
+      14.8,
+      15.4
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      2.0,
+      1.5,
+      2.56,
+      1.9
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      2.5,
+      4.0,
+      11.8,
+      4.56
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      1.5,
+      12.5,
+      10.8,
+      13.06
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "Tang",
+     "from": [
+      -2.5,
+      0.05,
+      0.08
+     ],
+     "to": [
+      0.05,
+      0.35,
+      0.48
+     ],
+     "rotationOrigin": [
+      -2.5,
+      0.05,
+      0.08
+     ],
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        0.5,
+        14.5,
+        3.05,
+        14.8
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        12.0,
+        6.0,
+        12.4,
+        6.3
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        11.5,
+        8.5,
+        14.05,
+        8.8
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        13.5,
+        11.0,
+        13.9,
+        11.3
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        8.5,
+        10.5,
+        11.05,
+        10.9
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        6.0,
+        4.0,
+        8.55,
+        4.4
+       ]
+      }
+     }
+    },
+    {
+     "name": "EdgeN",
+     "from": [
+      0.0,
+      0.01,
+      -0.42
+     ],
+     "to": [
+      9.3086,
+      0.39,
+      0.08
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.01,
+      -0.42
+     ],
+     "rotationY": -2.4628,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        2.5,
+        6.0,
+        11.8086,
+        6.38
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        14.0,
+        8.0,
+        14.5,
+        8.38
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        3.5,
+        0.5,
+        12.8086,
+        0.88
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        14.5,
+        7.5,
+        15.0,
+        7.88
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        5.5,
+        9.0,
+        14.8086,
+        9.5
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        4.5,
+        14.5,
+        13.8086,
+        15.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "EdgeS",
+     "from": [
+      0.0,
+      0.01,
+      0.48
+     ],
+     "to": [
+      9.3086,
+      0.39,
+      0.98
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.01,
+      0.98
+     ],
+     "rotationY": 2.4628,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        5.5,
+        9.5,
+        14.8086,
+        9.88
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        8.0,
+        2.5,
+        8.38
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        0.0,
+        8.5,
+        9.3086,
+        8.88
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        1.5,
+        1.0,
+        2.0,
+        1.38
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        2.5,
+        4.5,
+        11.8086,
+        5.0
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        1.0,
+        13.0,
+        10.3086,
+        13.5
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

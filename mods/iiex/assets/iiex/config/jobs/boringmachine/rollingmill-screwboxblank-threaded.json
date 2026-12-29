@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "iiex:boringmachine/rollingmill-screwboxblank-threaded",
+  "machine": "iiex:boringmachine",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwboxblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rollingmill-screwboxblank-threaded"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "bore",
+    "material": "wroughtiron",
+    "length": 3.25,
+    "across": 4.28,
+    "wear": 1
+  }
+}

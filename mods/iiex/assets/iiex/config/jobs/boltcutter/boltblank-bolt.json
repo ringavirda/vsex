@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:boltcutter/boltblank-bolt",
+  "machine": "iiex:boltcutter",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:boltblank"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bolt"
+    }
+  ],
+  "needs": {
+    "tool": "iiex:threaddie-*"
+  },
+  "show": {
+    "help": "iiex:bench-toward-bolts"
+  },
+  "work": {
+    "strokes": 4,
+    "cut": {
+      "kind": "thread",
+      "volumeVx3": 1.14
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "lint": "expanded-period",
+  "textures": {
+    "cast-iron1": {
+      "editable": "iiex:block/metal/castiron",
+      "runtime": "iiex:block/metal/castiron", "class": "plain",
+    },
+    "cast-iron-turned1": {
+      "editable": "iiex:block/metal/castiron-turned",
+      "runtime": "iiex:block/metal/castiron-turned", "class": "plain",
+    },
+    "iron": { "editable": "block/metal/plate/iron", "runtime": "game:block/metal/tarnished/iron", "class": "plain" },
+    "iron3": { "editable": "block/metal/riveted/iron3", "runtime": "game:block/metal/riveted/iron3", "class": "plain" },
+    "iron5": { "editable": "block/metal/sheet-plain/iron5", "runtime": "game:block/metal/sheet-plain/iron5", "class": "plain" },
+    "brass": { "editable": "block/metal/plate/brass", "runtime": "game:block/metal/plate/brass", "class": "plain" },
+    "steel": { "editable": "block/metal/ingot/steel", "runtime": "game:block/metal/plate/steel", "class": "plain" },
+    "fire1": { "editable": "block/clay/brick/four/running/fire1", "runtime": "game:block/clay/brick/four/running/fire1", "class": "position" },
+    "burned": { "editable": "block/clay/vessel/sides/burned", "runtime": "game:block/clay/vessel/sides/burned", "class": "patterned" },
+    "andesite": { "editable": "block/stone/sand/andesite", "runtime": "game:block/stone/sand/andesite", "class": "patterned" },
+    "sand": { "editable": "block/stone/sand/andesite", "runtime": "game:block/stone/sand/andesite", "class": "plain" },
+    "water": { "editable": "block/liquid/waterportion", "runtime": "game:block/liquid/waterportion", "class": "plain" },
+    "wood": { "editable": "iiex:block/wood/patternpine", "runtime": "iiex:block/wood/patternpine", "class": "patterned" },
+  },
+  "roles": {
+    "cast": "cast-iron1",
+    "finished.turn": "cast-iron-turned1",
+    "finished.bore": "cast-iron-turned1",
+    "finished.plane": "cast-iron-turned1",
+    "finished.drill": "cast-iron-turned1",
+    "finished.slot": "cast-iron-turned1",
+    "finished.thread": "cast-iron-turned1",
+    "fastener": "iron5",
+    "pattern": "wood",
+    "corebox": "wood",
+    "core": "sand",
+    "sand": "andesite",
+    "runner": "burned",
+  },
+  "steps": {
+    "drill": { "machines": ["drillpress"], "hand": "handdrill" },
+    "plane": { "machines": ["planer", "shaper"], "hand": "chipfile" },
+    "slot": { "machines": ["shaper", "planer"], "hand": "chiselfile" },
+    "bore": { "machines": ["boringmachine", "lathe"], "hand": "boringbar" },
+    "turn": { "machines": ["lathe"] },
+    "thread": { "machines": ["vice"], "hand": "chipfile" },
+  },
+  "stations": {
+    "small": {
+      "sandFrom": [2, 2, 2], "sandTo": [14, 14, 14], "floor": 2, "margin": 1.0, "runnerDepth": 0.5, "gateAcross": 1,
+      "gateDepth": 0.5, "tap": [7, 11, 9, 12], "tapDepth": 1, "ladleUnits": 2.5, "risers": {},
+    },
+    "floor": {
+      "sandFrom": [2, 2, -14], "sandTo": [30, 14, 14], "floor": 2, "margin": 1.0, "footprint": 0.5,
+      "runnerDepth": 1, "gateAcross": 1, "gateDepth": 0.5, "tap": [7, 12, 9, 14], "tapDepth": 2,
+      "ladleUnits": 2.5, "risers": {},
+    },
+    "pit": {
+      "sandFrom": [2, -30, -14], "sandTo": [30, 14, 14], "floor": -30, "margin": 1.0, "footprint": 0.5,
+      "runnerDepth": 1, "gateAcross": 1, "gateDepth": 0.5, "headHeight": 1.5, "tap": [7, 12, 9, 14], "tap2": [2, 7, 4, 9],
+      "tapDepth": 2,
+      "ladleUnits": 2.5, "risers": {},
+    },
+    "long": {
+      "sandFrom": [2, -14, -63.6], "sandTo": [30, -2, 15.6], "pieceZ": [-62, 14], "floor": -14, "parting": -8, "margin": 1.0,
+      "runnerX": [15, 17], "runnerDepth": 1, "gateAcross": 1, "gateDepth": 0.5,
+      "sprue": [7, 10, 9, 12], "closedTap": [7, 14, 9, 15.6], "closedTapDepth": 0.9,
+      "tap": [7, 13.6, 9, 15.6], "tap2": [7, -63.6, 9, -61.6], "tapDepth": 2,
+      "copeBars": [
+        [3.5, -62, 4.5, 14], [29, -62, 30, 14], [4.5, -62, 29, -61], [4.5, 13, 29, 14],
+        [4.5, -48.5, 29, -47.5], [4.5, -32.5, 29, -31.5], [4.5, -16.5, 29, -15.5], [4.5, -0.5, 29, 0.5]
+      ],
+      "ladleUnits": 2.5,
+      "risers": { "bed": [2, 2], "faceplate": [1.5, 1.5] },
+    },
+  },
+}

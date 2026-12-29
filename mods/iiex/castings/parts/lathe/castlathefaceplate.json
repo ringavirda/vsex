@@ -1,0 +1,48 @@
+{
+  "blank": "castlathefaceplate",
+  "size": [
+    4.5,
+    7.0,
+    7.8
+  ],
+  "form": {
+    "shape": "items/cast-lathe-faceplate-proposed.json",
+    "sha": "43be86d",
+    "groups": [
+      "FacePlateCGroup"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:lathe-faceplate"
+  },
+  "type": "castlathefaceplate",
+  "lie": {
+    "x": {
+      "axis": "-y",
+      "offset": 34.5
+    },
+    "y": {
+      "axis": "x",
+      "offset": -20.2735
+    },
+    "z": {
+      "axis": "z",
+      "offset": -32.0
+    }
+  },
+  "feeds": "auto",
+  "parting": -8,
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castlathefaceplate.json",
+      "cope": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castlathefaceplate.json"
+    }
+  }
+}

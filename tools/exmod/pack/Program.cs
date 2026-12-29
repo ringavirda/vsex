@@ -1,0 +1,500 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using Cake.Common;
+using Cake.Common.IO;
+using Cake.Common.Tools.DotNet;
+using Cake.Common.Tools.DotNet.Build;
+using Cake.Common.Tools.DotNet.MSBuild;
+using Cake.Common.Tools.DotNet.Publish;
+using Cake.Core;
+using Cake.Core.Diagnostics;
+using ProcessArgumentBuilder = Cake.Core.IO.ProcessArgumentBuilder;
+using ProcessSettings = Cake.Core.IO.ProcessSettings;
+using Cake.Frosting;
+using Cake.Json;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Vintagestory.API.Common;
+
+namespace CakeBuild;
+
+public static class Program {
+  public static int Main(string[] args) {
+    return new CakeHost().UseContext<BuildContext>().Run(args);
+  }
+}
+
+/// <summary>One buildable mod project, read from the repo's <c>exmod.json</c>. <paramref
+/// name="Id"/> is the manifest's own key for it (exlib/iiex); <paramref name="ModFolder"/> is
+/// its own path relative to the repo root; <paramref name="ProjectDir"/> is the directory holding
+/// its csproj, relative to the repo root - the single <c>.csproj</c> under
+/// <c>&lt;ModFolder&gt;/src</c> when that folder holds one, or under <c>&lt;ModFolder&gt;</c>
+/// itself otherwise (including a <c>src/</c> that holds only sources), the same convention
+/// <c>scripts/exmod.ps1</c> resolves a mod's project by. <paramref
+/// name="Folder"/> is that csproj's file name without extension.</summary>
+public record ModProject(
+  string Id,
+  string ModFolder,
+  string ProjectDir,
+  string Folder,
+  string ModId,
+  string Version
+);
+
+/// <summary>A game version to publish for: its TFM and the game version of the packaged modinfo.</summary>
+public record GameTarget(string Tfm, string GameVersion);
+
+public class BuildContext : FrostingContext {
+  public static readonly GameTarget Target = new(Embedded("GameTfm"), Embedded("GameVersion"));
+
+  // An AssemblyMetadata value CakeBuild.csproj takes from versions.json.
+  public static string Embedded(string key) =>
+    typeof(BuildContext).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().First(a => a.Key == key).Value!;
+
+  public string BuildConfiguration { get; }
+  public bool SkipJsonValidation { get; }
+  public string RepoRoot { get; }
+  // Build order matters: exlib first (the shared lib every mod references), then iiex (the iron
+  // tier, which owns the base pipe block, the networks and the steam plant) - the order exmod.json's
+  // `mods` names them in.
+  public List<ModProject> Projects { get; } = [];
+  /// <summary>The <c>--output</c> folder, absolute; null for <c>dist/Releases</c>.</summary>
+  public string? Output { get; }
+  public string Releases => Output ?? Repo("dist/Releases");
+  /// <summary>exlib's project folder, relative to the repo root; null when the manifest's mods hold no
+  /// exlib.</summary>
+  public string? ExlibFolder { get; }
+
+  public BuildContext(ICakeContext context)
+    : base(context) {
+    BuildConfiguration = context.Argument("configuration", "Release");
+    SkipJsonValidation = context.Argument("skipJsonValidation", false);
+    RepoRoot = ResolveRepoRoot(context);
+
+    Output = context.Argument<string>("output", null);
+
+    var manifest = JObject.Parse(File.ReadAllText(Path.Combine(RepoRoot, "exmod.json")));
+    ExlibFolder = ((string?)manifest["mods"]?["exlib"]?["path"])?.Replace('\\', '/');
+
+    // --sample packs that one sample of the manifest and no mod.
+    string? sample = context.Argument<string>("sample", null);
+    if (sample != null) {
+      AddProject(
+        context,
+        sample,
+        (string?)manifest["samples"]?[sample]?["path"]
+          ?? throw new InvalidOperationException(
+            $"exmod.json: no sample {sample}."
+          )
+      );
+      return;
+    }
+    foreach (var prop in ((JObject)manifest["mods"]!).Properties())
+      AddProject(context, prop.Name, (string)prop.Value["path"]!);
+    // The playtester bundle also holds the live mod.
+    if (context.HasArgument("playtest"))
+      AddProject(context, "live", (string)manifest["live"]!["path"]!);
+  }
+
+  private void AddProject(ICakeContext context, string id, string path) {
+    string modFolder = path.Replace('\\', '/');
+    string modFolderAbs = Repo(modFolder);
+    string srcDir = Path.Combine(modFolderAbs, "src");
+    string projectDirAbs =
+      Directory.Exists(srcDir) && Directory.GetFiles(srcDir, "*.csproj").Length == 1
+        ? srcDir
+        : modFolderAbs;
+
+    string[] csprojFiles = Directory.GetFiles(projectDirAbs, "*.csproj");
+    if (csprojFiles.Length != 1)
+      throw new InvalidOperationException(
+        $"exmod.json: {id} resolves to {projectDirAbs}, which holds "
+          + $"{csprojFiles.Length} .csproj file(s) (want exactly one)."
+      );
+    string folder = Path.GetFileNameWithoutExtension(csprojFiles[0]);
+    string projectDir = Path.GetRelativePath(RepoRoot, projectDirAbs).Replace('\\', '/');
+
+    var modInfo = context.DeserializeJsonFromFile<ModInfo>(
+      Path.Combine(projectDirAbs, "modinfo.json")
+    );
+    Projects.Add(
+      new ModProject(id, modFolder, projectDir, folder, modInfo.ModID, modInfo.Version)
+    );
+  }
+
+  /// <summary>The nearest directory above the current one that holds <c>exmod.json</c> - the same
+  /// search <c>scripts/exmod.ps1</c> does - or the <c>--repo</c> argument when one is given.</summary>
+  private static string ResolveRepoRoot(ICakeContext context) {
+    string given = context.Argument<string>("repo", null);
+    if (!string.IsNullOrWhiteSpace(given))
+      return Path.GetFullPath(given);
+
+    for (
+      var dir = new DirectoryInfo(Directory.GetCurrentDirectory());
+      dir != null;
+      dir = dir.Parent
+    ) {
+      if (File.Exists(Path.Combine(dir.FullName, "exmod.json")))
+        return dir.FullName;
+    }
+    throw new InvalidOperationException(
+      "No exmod.json found above the current directory; pass --repo."
+    );
+  }
+
+  /// <summary>Resolves a repo-root-relative path (forward slashes) to an absolute one.</summary>
+  public string Repo(string relativePath) =>
+    Path.Combine(RepoRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
+
+  /// <summary>The path beside <paramref name="modFolder"/> named <paramref name="name"/> -
+  /// ExpandedLib.Industry, ExpandedLib.Testing and ExpandedLib.Generators sit under src/ as
+  /// siblings of exlib's own project folder (src/ExpandedLib), not beneath it. Throws if
+  /// <paramref name="modFolder"/> has no parent segment (e.g. a manifest path of "."), which
+  /// would otherwise resolve to a path rooted outside the repo - this tooling requires a manifest
+  /// where a mod's path is nested under a parent folder, as exlib's own has been since it moved
+  /// to src/ExpandedLib.</summary>
+  public static string Sibling(string modFolder, string name) {
+    string? parent = Path.GetDirectoryName(modFolder);
+    if (string.IsNullOrEmpty(parent))
+      throw new InvalidOperationException(
+        $"Cannot resolve a sibling of \"{modFolder}\": it has no parent directory. "
+          + "The manifest must give this mod a path nested under a parent folder."
+      );
+    return $"{parent.Replace('\\', '/')}/{name}";
+  }
+
+  /// <summary>The publish output of a project (see the mod csproj OutputPath).</summary>
+  public string PublishDir(ModProject project) =>
+    Repo($"{project.ProjectDir}/bin/{BuildConfiguration}/Mods/mod/publish");
+}
+
+[TaskName("ValidateJson")]
+public sealed class ValidateJsonTask : FrostingTask<BuildContext> {
+  public override void Run(BuildContext context) {
+    if (context.SkipJsonValidation)
+      return;
+
+    foreach (var project in context.Projects) {
+      var jsonFiles = context.GetFiles(
+        context.Repo($"{project.ModFolder}/assets/**/*.json")
+      );
+      foreach (var file in jsonFiles) {
+        try {
+          JToken.Parse(File.ReadAllText(file.FullPath));
+        } catch (JsonException ex) {
+          throw new Exception(
+            $"Validation failed for JSON file: {file.FullPath}{Environment.NewLine}{ex.Message}",
+            ex
+          );
+        }
+      }
+    }
+  }
+}
+
+[TaskName("Build")]
+[IsDependentOn(typeof(ValidateJsonTask))]
+public sealed class BuildTask : FrostingTask<BuildContext> {
+  public override void Run(BuildContext context) {
+    foreach (var project in context.Projects) {
+      string csproj = context.Repo($"{project.ProjectDir}/{project.Folder}.csproj");
+      // Wipe the whole bin so stale outputs can't leak into a package.
+      string binDir = context.Repo($"{project.ProjectDir}/bin/{context.BuildConfiguration}");
+      context.EnsureDirectoryExists(binDir);
+      context.CleanDirectory(binDir);
+
+      context.DotNetPublish(
+        csproj,
+        new DotNetPublishSettings {
+          Configuration = context.BuildConfiguration,
+          Framework = BuildContext.Target.Tfm,
+        }
+      );
+
+      // ExpandedLib.Industry is not its own ModProject - it is a second assembly inside exlib's
+      // zip rather than a mod of its own - so it has no entry in Projects and nothing above
+      // builds it. (It does ship as its own NuGet package; that is dotnet pack's business.) Its
+      // OutputPath mirrors ExpandedLib.csproj's exactly (same mod-output/publish folder), so
+      // publishing it here lands exlib.industry.dll right beside exlib.dll with no extra copy
+      // step.
+      if (project.Id == "exlib") {
+        context.DotNetPublish(
+          context.Repo(
+            $"{BuildContext.Sibling(project.ModFolder, "ExpandedLib.Industry")}/ExpandedLib.Industry.csproj"
+          ),
+          new DotNetPublishSettings {
+            Configuration = context.BuildConfiguration,
+            Framework = BuildContext.Target.Tfm,
+          }
+        );
+      }
+    }
+  }
+}
+
+[TaskName("Package")]
+[IsDependentOn(typeof(BuildTask))]
+public sealed class PackageTask : FrostingTask<BuildContext> {
+  public override void Run(BuildContext context) {
+    // One archive per mod: <releases>/<gameVersion>/<modid>_<modVersion>.zip. Of a folder the caller
+    // named, only the game version's own subfolder is emptied.
+    string gameVersion = BuildContext.Target.GameVersion;
+    string emptied =
+      context.Output == null ? context.Releases : $"{context.Releases}/{gameVersion}";
+    context.EnsureDirectoryExists(emptied);
+    context.CleanDirectory(emptied);
+
+    foreach (var project in context.Projects) {
+      string stageDir = $"{context.Releases}/{gameVersion}/{project.ModId}";
+      context.EnsureDirectoryExists(stageDir);
+
+      context.CopyFiles($"{context.PublishDir(project)}/*", stageDir);
+      // Copy assets from the PUBLISH output, NOT from raw source: the csproj may filter them with
+      // `Content Remove`, and only the publish output reflects it.
+      if (context.DirectoryExists($"{context.PublishDir(project)}/assets"))
+        context.CopyDirectory(
+          $"{context.PublishDir(project)}/assets",
+          $"{stageDir}/assets"
+        );
+      string modIcon = context.Repo($"{project.ProjectDir}/modicon.png");
+      if (context.FileExists(modIcon))
+        context.CopyFile(modIcon, $"{stageDir}/modicon.png");
+      // The licence travels inside the zip. A download from ModDB carries no repository context of
+      // its own, so this is the only copy the person holding the file has.
+      context.CopyFile(context.Repo("LICENSE"), $"{stageDir}/LICENSE.txt");
+      context.CopyFile(context.Repo("NOTICE"), $"{stageDir}/NOTICE.txt");
+
+      // Authoritative modinfo: the source one, which must declare the game version packed for.
+      string source = File.ReadAllText(context.Repo($"{project.ProjectDir}/modinfo.json"));
+      string declared = $"\"game\": \"{gameVersion}\"";
+      if (!source.Contains(declared))
+        throw new InvalidOperationException(
+          $"{project.ProjectDir}/modinfo.json must declare {declared}. Found: "
+            + $"{GameDependencyOf(source)}."
+        );
+      File.WriteAllText($"{stageDir}/modinfo.json", source);
+
+      LeaveOutLaterReleases(context, project, stageDir);
+
+      context.Zip(
+        stageDir,
+        $"{context.Releases}/{gameVersion}/{project.ModId}_{project.Version}.zip"
+      );
+    }
+  }
+
+  // Only a mod that declares releases, in a repository with exlib's sources, builds and runs the
+  // trim tool.
+  private static void LeaveOutLaterReleases(
+    BuildContext context,
+    ModProject project,
+    string stageDir
+  ) {
+    string source = context.Repo($"{project.ModFolder}/src");
+    if (!Directory.Exists(source))
+      source = context.Repo(project.ProjectDir);
+    if (!DeclaresReleases(source))
+      return;
+    // The trim tool builds against exlib's sources, which a package consumer does not have.
+    if (context.ExlibFolder == null) {
+      context.Log.Information(
+        "later releases: not trimmed, this repository builds without exlib's sources"
+      );
+      return;
+    }
+    var args = new ProcessArgumentBuilder()
+      .Append("run")
+      .Append("--project")
+      .AppendQuoted(BuildContext.Embedded("TrimProject"))
+      .Append("-c")
+      .Append(context.BuildConfiguration)
+      .Append("--")
+      .AppendQuoted(context.RepoRoot)
+      .AppendQuoted(Path.GetFullPath(stageDir))
+      .AppendQuoted(Path.GetFullPath($"{stageDir}/{project.ModId}.dll"))
+      .AppendQuoted(source);
+    // The library's sources name its own files by string too.
+    if (project.Id != "exlib")
+      args.AppendQuoted(
+        context.Repo(BuildContext.Sibling(context.ExlibFolder, ""))
+      );
+    if (context.HasArgument("list-left-out"))
+      args.Append("--list");
+    int code = context.StartProcess("dotnet", new ProcessSettings { Arguments = args });
+    if (code != 0)
+      throw new InvalidOperationException(
+        $"{project.Id}: leaving out later releases failed (exit {code})."
+      );
+  }
+
+  private static bool DeclaresReleases(string source) =>
+    Directory
+      .EnumerateFiles(source, "*.cs", SearchOption.AllDirectories)
+      .Any(f => Regex.IsMatch(File.ReadAllText(f), @"(?m)^\s*\[assembly:\s*ExShips\("));
+
+  /// <summary>The <c>game</c> dependency a modinfo declares, for the mismatch message.</summary>
+  private static string GameDependencyOf(string modinfo) {
+    Match m = Regex.Match(modinfo, "\"game\"\\s*:\\s*\"([^\"]*)\"");
+    return m.Success ? m.Groups[1].Value : "(none)";
+  }
+}
+
+[TaskName("PackageTesting")]
+[IsDependentOn(typeof(PackageTask))]
+public sealed class PackageTestingTask : FrostingTask<BuildContext> {
+  // The headless test harness (mods/exlib/testing) is a DEVELOPER library, not a game mod, so it is
+  // not a mod zip. It ships as the ExpandedLib.Testing NuGet package and, for anyone not consuming
+  // packages, as a dev bundle attached to the GitHub release: ExpandedLib.Testing.dll plus the
+  // ExpandedLib.Setups.dll, exlib.dll and exlib.industry.dll it compiles against (exlib's AssemblyName is
+  // "exlib"), which a downstream test project references directly (the game assemblies and NSubstitute the consumer supplies - see the wiki
+  // "Consuming outside this repo").
+  //
+  // Not part of the Default chain - built on demand with `dotnet run -- --target=PackageTesting`
+  // when a release actually attaches the dev bundle.
+  //
+  static readonly string BundleReadme =
+    "ExpandedLib dev bundle - headless test harness + source generators\n"
+    + "\n"
+    + $"Built for the current game version ({BuildContext.Target.GameVersion} / {BuildContext.Target.Tfm}).\n"
+    + "\n"
+    + "TEST HARNESS. Add ExpandedLib.Testing.dll, ExpandedLib.Setups.dll, exlib.dll and\n"
+    + "exlib.industry.dll to your test project with <Private>false</Private>, reference VintagestoryAPI/VSSurvivalMod/VSEssentials from your own\n"
+    + "game install, add NSubstitute + xUnit from NuGet, and call VsAssemblyResolver.Register() +\n"
+    + "TestLang.Init() from a [ModuleInitializer].\n"
+    + "\n"
+    + "  Helpers that read the source tree (goldens, the block-code table, handbook sync) resolve a\n"
+    + "  repo root by looking upward for a .sln, .slnx or .git. If your layout has none, set the\n"
+    + "  EXLIB_REPO_ROOT environment variable or DefinitionGoldens.RepoRootOverride.\n"
+    + "\n"
+    + "SOURCE GENERATORS. analyzers/ExpandedLib.Generators.dll emits the typed config accessor for a\n"
+    + "POCO marked [ExConfigRegister] ({Mod}Values) and the typed lang keys ({Domain}Lang). Without it\n"
+    + "those names do not exist and you get CS0103. Reference it as an analyzer, not a library:\n"
+    + "\n"
+    + "  <ItemGroup>\n"
+    + "    <Analyzer Include=\"path\\to\\analyzers\\ExpandedLib.Generators.dll\" />\n"
+    + "    <AdditionalFiles Include=\"assets\\<yourdomain>\\lang\\en.json\" />\n"
+    + "  </ItemGroup>\n"
+    + "\n"
+    + "  The AdditionalFiles line is what feeds {Domain}Lang; omit it and only the config accessor is\n"
+    + "  generated.\n"
+    + "\n"
+    + "XML docs (exlib.xml, exlib.industry.xml, ExpandedLib.Testing.xml) sit beside their DLLs - keep them there for\n"
+    + "IntelliSense over the public surface.\n"
+    + "\n"
+    + "See the wiki: https://exwiki.felled-stars.org/modders/0.9/Testing-Harness/\n";
+
+  public override void Run(BuildContext context) {
+    var exlib = context.Projects.Find(p => p.Id == "exlib")!;
+
+    // Build the harness (single-TFM => flat bin/<config> output).
+    context.DotNetBuild(
+      context.Repo(
+        $"{BuildContext.Sibling(exlib.ModFolder, "ExpandedLib.Testing")}/ExpandedLib.Testing.csproj"
+      ),
+      new DotNetBuildSettings {
+        Configuration = context.BuildConfiguration,
+        Framework = BuildContext.Target.Tfm,
+      }
+    );
+
+    // Hyphen, not a dot, in the basename: GitHub's release-asset uploader sniffs content type from
+    // the filename and rejects a dotted name segment (exlib.testing_x.zip) with "we can't process
+    // this file". exlib-testing_<version>.zip keeps the _<version> convention and uploads cleanly.
+    string stageDir = $"{context.Releases}/{BuildContext.Target.GameVersion}/exlib-testing";
+    context.EnsureDirectoryExists(stageDir);
+
+    context.CopyFile(
+      context.Repo(
+        $"{BuildContext.Sibling(exlib.ModFolder, "ExpandedLib.Testing")}/bin/{context.BuildConfiguration}/ExpandedLib.Testing.dll"
+      ),
+      $"{stageDir}/ExpandedLib.Testing.dll"
+    );
+    context.CopyFile(
+      context.Repo(
+        $"{BuildContext.Sibling(exlib.ModFolder, "ExpandedLib.Testing")}/bin/{context.BuildConfiguration}/ExpandedLib.Setups.dll"
+      ),
+      $"{stageDir}/ExpandedLib.Setups.dll"
+    );
+    // exlib.dll and exlib.industry.dll come from exlib's own publish output (the harness references them
+    // Private=false, so they aren't copied into the harness bin).
+    context.CopyFile(
+      $"{context.PublishDir(exlib)}/exlib.dll",
+      $"{stageDir}/exlib.dll"
+    );
+    context.CopyFile(
+      $"{context.PublishDir(exlib)}/exlib.industry.dll",
+      $"{stageDir}/exlib.industry.dll"
+    );
+    // The XML docs beside each dll are what give a consumer IntelliSense over the public surface;
+    // without them a referenced assembly shows bare signatures. The mod zips get theirs for free
+    // (they copy the whole publish directory), but this bundle names its files, so they are named
+    // here too. Copied best-effort: an older build tree may predate GenerateDocumentationFile.
+    CopyDocsIfPresent(
+      context,
+      context.Repo(
+        $"{BuildContext.Sibling(exlib.ModFolder, "ExpandedLib.Testing")}/bin/{context.BuildConfiguration}/ExpandedLib.Testing.xml"
+      ),
+      $"{stageDir}/ExpandedLib.Testing.xml"
+    );
+    CopyDocsIfPresent(
+      context,
+      $"{context.PublishDir(exlib)}/exlib.xml",
+      $"{stageDir}/exlib.xml"
+    );
+    CopyDocsIfPresent(
+      context,
+      $"{context.PublishDir(exlib)}/exlib.industry.xml",
+      $"{stageDir}/exlib.industry.xml"
+    );
+    // The source generators, under analyzers/. Without them the wiki's canonical config recipe -
+    // [ExConfigRegister] on a POCO, then {Mod}Values.Load(api) - does not compile outside this repo:
+    // the generated accessor never appears and the only signal is CS0103 on a name the reader was told
+    // would exist. IncludeBuildOutput=false keeps the generator out of the mods' own packages, so it is
+    // named here rather than picked up from a publish directory.
+    context.DotNetBuild(
+      context.Repo(
+        $"{BuildContext.Sibling(exlib.ModFolder, "ExpandedLib.Generators")}/ExpandedLib.Generators.csproj"
+      ),
+      new DotNetBuildSettings { Configuration = context.BuildConfiguration }
+    );
+    context.EnsureDirectoryExists($"{stageDir}/analyzers");
+    context.CopyFile(
+      context.Repo(
+        $"{BuildContext.Sibling(exlib.ModFolder, "ExpandedLib.Generators")}/bin/{context.BuildConfiguration}/netstandard2.0/ExpandedLib.Generators.dll"
+      ),
+      $"{stageDir}/analyzers/ExpandedLib.Generators.dll"
+    );
+
+    File.WriteAllText($"{stageDir}/README.txt", BundleReadme);
+    context.CopyFile(context.Repo("LICENSE"), $"{stageDir}/LICENSE.txt");
+    context.CopyFile(context.Repo("NOTICE"), $"{stageDir}/NOTICE.txt");
+
+    context.Zip(
+      stageDir,
+      $"{context.Releases}/{BuildContext.Target.GameVersion}/exlib-testing_{exlib.Version}.zip"
+    );
+  }
+
+  /// <summary>Copies an XML documentation file when the build produced one, warning rather than
+  /// failing when it did not - the bundle is still usable without docs, just poorer.</summary>
+  private static void CopyDocsIfPresent(
+    BuildContext context,
+    string from,
+    string to
+  ) {
+    if (File.Exists(from))
+      context.CopyFile(from, to);
+    else
+      context.Log.Warning(
+        $"No XML documentation at {from}; bundling without it."
+      );
+  }
+}
+
+[TaskName("Default")]
+[IsDependentOn(typeof(PackageTask))]
+public class DefaultTask : FrostingTask { }

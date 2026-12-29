@@ -1,0 +1,100 @@
+{
+  "code": "cuttings",
+  "shape": {
+    "base": "iiex:item/cuttings"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump"
+    },
+    "materialUnits": 25
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "castiron",
+        "iron",
+        "brass"
+      ]
+    }
+  ],
+  "maxstacksize": 64,
+  "storageFlags": 257,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "texturesByType": {
+    "*-castiron": {
+      "metal": {
+        "base": "iiex:block/metal/castiron"
+      }
+    },
+    "*-iron": {
+      "metal": {
+        "base": "game:block/metal/plate/iron"
+      }
+    },
+    "*-brass": {
+      "metal": {
+        "base": "game:block/metal/plate/brass"
+      }
+    }
+  },
+  "materialDensityByType": {
+    "*-castiron": 7200,
+    "*-iron": 7850,
+    "*-brass": 8500
+  },
+  "combustiblePropsByType": {
+    "*-castiron": {
+      "meltingPoint": 1150
+    },
+    "*-iron": {
+      "meltingPoint": 1500
+    },
+    "*-brass": {
+      "meltingPoint": 920,
+      "meltingDuration": 30,
+      "smeltedRatio": 4,
+      "smeltingType": "smelt",
+      "smeltedStack": {
+        "type": "item",
+        "code": "game:ingot-brass"
+      }
+    }
+  },
+  "sizeByType": {
+    "*-brass": {
+      "width": 0.0625,
+      "height": 0.0625,
+      "length": 0.0625
+    }
+  },
+  "storageFlagsByType": {
+    "*-brass": 261
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Messy12",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

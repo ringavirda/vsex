@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "sashweights:pitbox/eyeweight",
+  "machine": "sashweights:pitbox",
+  "inputs": [{ "type": "metal", "code": "iron", "quantity": 120 }],
+  "outputs": [
+    { "type": "item", "code": "sashweights:sashweight", "quantity": 8 }
+  ],
+  "needs": { "tool": "sashweights:pattern-eyeweight" },
+  "show": { "filling": "sashweights:block/pitbox/impression-sashweight" },
+  "work": {
+    "metals": ["game:ingot-iron"],
+    "fill": "rows",
+    "mould": "open",
+    "core": "sashweights:core-sashweight"
+  }
+}

@@ -1,0 +1,1672 @@
+{
+  "setup": "molten-moulds",
+  "description": "One copper pour down a canal that forks to two taps, each with a large mold: both cast in turn, a canal plate holding the east arm back until the canal has backed up behind it, the east tap's liquid mold is handed back only to an empty hand and spills when the hand moves to another slot, and the other tap's mold, left to set, is taken and kept and holds its metal when the hand moves.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "yard",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "P": {
+        "id": "east-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "T": {
+        "id": "tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "B": {
+        "id": "ladle",
+        "code": "iiex:molten-shankladle-riveted-dried-n"
+      },
+      "b": {
+        "cells": "ladle"
+      }
+    },
+    "layers": {
+      "1": [
+        "S=====P",
+        "...=",
+        "...T..B",
+        "......b"
+      ],
+      "0": [
+        "ggggggg",
+        "ggggggg",
+        "ggggggg",
+        "ggggggg"
+      ]
+    }
+  },
+  "config": {
+    "iiex": {
+      "EnhanceVanillaMolds": true
+    }
+  },
+  "steps": [
+    {
+      "interact": {
+        "at": {
+          "of": "east-tap"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "east-tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "ladle"
+        },
+        "method": "CanReceive",
+        "args": [
+          {
+            "stack": "game:ingot-copper"
+          }
+        ],
+        "returns": true
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "ladle"
+        },
+        "member": {
+          "CurrentUnitAmount": 599
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "ladle"
+        },
+        "method": "CanReceive",
+        "args": [
+          {
+            "stack": "game:ingot-copper"
+          }
+        ],
+        "returns": true
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "ladle"
+        },
+        "member": {
+          "CurrentUnitAmount": 600
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "ladle"
+        },
+        "method": "CanReceive",
+        "args": [
+          {
+            "stack": "game:ingot-copper"
+          }
+        ],
+        "returns": false
+      }
+    }
+  ],
+  "seconds": 200,
+  "record": {
+    "runs": {
+      "yard": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "east-tap": {
+        "series": {
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsMold",
+                  "equals": false
+                },
+                "word": "bare"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": {
+                    "member": "MoldMaxUnits"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              "empty"
+            ]
+          },
+          "step": {
+            "delta": {
+              "member": "MoldCurrentUnits"
+            },
+            "unit": "u"
+          }
+        },
+        "constants": {
+          "capacity": {
+            "member": "MoldMaxUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "tap": {
+        "series": {
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsMold",
+                  "equals": false
+                },
+                "word": "bare"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": {
+                    "member": "MoldMaxUnits"
+                  }
+                },
+                "word": "full"
+              },
+              {
+                "when": {
+                  "member": "MoldCurrentUnits",
+                  "min": 1
+                },
+                "word": "casting"
+              },
+              "empty"
+            ]
+          }
+        },
+        "constants": {
+          "capacity": {
+            "member": "MoldMaxUnits",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "the mold nearest the pour casts first: the mold at the tap below the tee is full before the east tap's mold is",
+      "never": {
+        "all": [
+          {
+            "series": "east-tap.state",
+            "equals": "full"
+          },
+          {
+            "not": {
+              "series": "tap.state",
+              "equals": "full"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "says": "the mold at the tap below the tee casts full, 200 u",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "tap.state",
+            "equals": "full"
+          },
+          {
+            "series": "tap.mold",
+            "equals": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "says": "the east tap's cell, kept full by the canal that backed up behind the plate, drains 20 u a second through the middle of the cast",
+      "never": {
+        "all": [
+          {
+            "series": "east-tap.mold",
+            "min": 40,
+            "max": 170
+          },
+          {
+            "series": "east-tap.step",
+            "max": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "says": "the east tap takes at most 20 u a second though its cell holds more",
+      "always": {
+        "series": "east-tap.step",
+        "max": 20
+      }
+    },
+    {
+      "id": "e",
+      "says": "the east tap's mold left the tap for an empty hand",
+      "window": "steady",
+      "always": {
+        "series": "east-tap.state",
+        "equals": "bare"
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 41,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 51,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 57,
+      "steps": [
+        {
+          "fit": {
+            "at": [
+              5,
+              1,
+              0
+            ],
+            "hit": [
+              16,
+              8,
+              8
+            ],
+            "stack": "iiex:canalplate"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              1,
+              0
+            ],
+            "member": "HasPlate",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 61,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 71,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 81,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 82,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 83,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 84,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 85,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 86,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 87,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 88,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              5,
+              1,
+              0
+            ],
+            "control": "plate-e",
+            "with": {
+              "stack": "game:tongs"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              5,
+              1,
+              0
+            ],
+            "member": "HasPlate",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "at": {
+          "of": "east-tap"
+        },
+        "member": "MoldCurrentUnits",
+        "min": {
+          "at": {
+            "of": "east-tap"
+          },
+          "member": "MoldMaxUnits"
+        }
+      },
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "east-tap"
+            },
+            "with": {
+              "stack": "game:ingot-copper"
+            },
+            "keys": [
+              "sneak"
+            ],
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "IsMold",
+            "equals": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "east-tap"
+            },
+            "keys": [
+              "sneak"
+            ],
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "IsMold",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "game:toolmold-red-fired-helvehammer"
+          }
+        },
+        {
+          "select": {
+            "slot": 1
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "game:toolmold-red-fired-helvehammer"
+          }
+        },
+        {
+          "select": {
+            "slot": 0
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "east-tap"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "MoldCurrentUnits",
+            "equals": 0
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "east-tap"
+            },
+            "keys": [
+              "sneak"
+            ],
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "IsMold",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 175,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "IsMoldHardened",
+            "equals": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "tap"
+            },
+            "keys": [
+              "sneak"
+            ],
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "IsMold",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "game:toolmold-red-fired-helvehammer"
+          }
+        },
+        {
+          "select": {
+            "slot": 1
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": "game:toolmold-red-fired-helvehammer"
+          }
+        },
+        {
+          "select": {
+            "slot": 0
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "tap"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "MoldCurrentUnits",
+            "equals": 200
+          }
+        }
+      ]
+    }
+  ],
+  "steady": [
+    195,
+    199
+  ],
+  "variants": {
+    "tap-plated": {
+      "after": {
+        "tap": [
+          {
+            "fit": {
+              "at": [
+                3,
+                1,
+                1
+              ],
+              "hit": [
+                8,
+                8,
+                16
+              ],
+              "stack": "iiex:canalplate"
+            }
+          }
+        ]
+      },
+      "seconds": 120,
+      "steady": [
+        115,
+        119
+      ],
+      "during": [
+        {
+          "at": 1,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 11,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 21,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 31,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 41,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 51,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 61,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 71,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 81,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 82,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 83,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 84,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 85,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 86,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 87,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "when": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "MoldCurrentUnits",
+            "min": {
+              "at": {
+                "of": "east-tap"
+              },
+              "member": "MoldMaxUnits"
+            }
+          },
+          "steps": [
+            {
+              "interact": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "with": {
+                  "stack": "game:ingot-copper"
+                },
+                "keys": [
+                  "sneak"
+                ],
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "member": "IsMold",
+                "equals": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "keys": [
+                  "sneak"
+                ],
+                "returns": true,
+                "keep": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "member": "IsMold",
+                "equals": false
+              }
+            },
+            {
+              "expect": {
+                "slot": 0,
+                "code": "game:toolmold-red-fired-helvehammer"
+              }
+            },
+            {
+              "select": {
+                "slot": 1
+              }
+            },
+            {
+              "expect": {
+                "slot": 0,
+                "code": "game:toolmold-red-fired-helvehammer"
+              }
+            },
+            {
+              "select": {
+                "slot": 0
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "member": "MoldCurrentUnits",
+                "equals": 0
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "keys": [
+                  "sneak"
+                ],
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": {
+                  "of": "east-tap"
+                },
+                "member": "IsMold",
+                "equals": false
+              }
+            }
+          ]
+        }
+      ],
+      "fails": "a"
+    },
+    "short-pour": {
+      "during": [
+        {
+          "at": 1,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 11,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        }
+      ],
+      "fails": "b"
+    },
+    "no-hand-back": {
+      "during": [
+        {
+          "at": 1,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 11,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 21,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 31,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 41,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 51,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 57,
+          "steps": [
+            {
+              "fit": {
+                "at": [
+                  5,
+                  1,
+                  0
+                ],
+                "hit": [
+                  16,
+                  8,
+                  8
+                ],
+                "stack": "iiex:canalplate"
+              }
+            },
+            {
+              "expect": {
+                "at": [
+                  5,
+                  1,
+                  0
+                ],
+                "member": "HasPlate",
+                "equals": true
+              }
+            }
+          ]
+        },
+        {
+          "at": 61,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 71,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 81,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 82,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 83,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 84,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 85,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 86,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 87,
+          "step": {
+            "call": {
+              "at": {
+                "of": "start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-copper"
+                },
+                40,
+                1130
+              ]
+            }
+          }
+        },
+        {
+          "at": 88,
+          "steps": [
+            {
+              "interact": {
+                "at": [
+                  5,
+                  1,
+                  0
+                ],
+                "control": "plate-e",
+                "with": {
+                  "stack": "game:tongs"
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
+                "at": [
+                  5,
+                  1,
+                  0
+                ],
+                "member": "HasPlate",
+                "equals": false
+              }
+            }
+          ]
+        }
+      ],
+      "fails": "e"
+    }
+  }
+}

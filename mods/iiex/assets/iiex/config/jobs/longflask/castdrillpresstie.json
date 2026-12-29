@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castdrillpresstie",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 109 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-drillpress-tie", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castdrillpresstie", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castdrillpresstie" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 120,
+    "exposure": 2.1919
+  }
+}

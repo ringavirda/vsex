@@ -1,0 +1,23 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "iron"
+    ]
+  },
+  "name": "Scraper bit",
+  "pattern": [
+    [
+      "_____####",
+      "#########",
+      "_____####"
+    ]
+  ],
+  "code": "scraperbit-{metal}",
+  "output": {
+    "type": "item",
+    "code": "iiex:scraperbit-{metal}"
+  }
+}

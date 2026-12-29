@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "iiex:bellyhelve/blister",
+  "machine": "iiex:bellyhelve",
+  "inputs": [{ "type": "item", "code": "game:ingot-blistersteel" }],
+  "outputs": [{ "type": "item", "code": "iiex:blisterchunk", "quantity": 3 }],
+  "byproducts": [
+    { "type": "item", "code": "game:metalbit-blistersteel", "quantity": 5 }
+  ],
+  "work": {
+    "lay": [[5, 0, 6, 10, 2, 10]],
+    "break": 10,
+    "recipe": "iiexblistercrush"
+  }
+}

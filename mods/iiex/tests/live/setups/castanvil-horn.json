@@ -1,0 +1,844 @@
+{
+  "setup": "castanvil-horn",
+  "description": "The cast iron anvil's horn. A cold iron rod is seated by sneak and right click at the horn, the hoop is picked as the picker's pick packet does (call SeatPicked), and five hammer blows (call Blow, in place of the client's swing and its HornBlow packet) ring and count nothing: the empty hand takes the unworked rod off. A rod at 900 C is seated and picked the same way, and five blows count four hits and make the hoop at the fifth, which an empty hand takes off. The thin hoop (5 blows) and the band (7) from rods, the cone from two plates (7) and the bowl from one plate, seated by the click alone and blown in three steps (5, 3 and 2), are made the same way at 900 C, each taken off by an empty hand. The click leaves the horn as the player's look, which the seat packet and the blow read. Stand-ins: the picker and the blow's packet are called on the entity for the player, the pick and the blow they carry; the hammer, the rods, the plates and the anvil are granted.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:hammer-iron",
+    "game:rod-iron",
+    "game:metalplate-iron"
+  ],
+  "steps": [
+    {
+      "place": {
+        "id": "anvil",
+        "code": "iiex:castanvil-iron",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "with": {
+          "stack": "game:rod-iron",
+          "temperature": 20
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "SeatPicked",
+        "args": [
+          "player",
+          "iiex:castanvil-horn/hoop"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn",
+        "keep": true,
+        "with": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Rang"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Rang"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Rang"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Rang"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Rang"
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "code": "game:rod-iron",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "with": {
+          "stack": "game:rod-iron",
+          "temperature": 900
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "SeatPicked",
+        "args": [
+          "player",
+          "iiex:castanvil-horn/hoop"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Crafted"
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:hoop",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "with": {
+          "stack": "game:rod-iron",
+          "temperature": 900
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "SeatPicked",
+        "args": [
+          "player",
+          "iiex:castanvil-horn/thin-hoop"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Crafted"
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:hoop-thin",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "with": {
+          "stack": "game:rod-iron",
+          "temperature": 900
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "SeatPicked",
+        "args": [
+          "player",
+          "iiex:castanvil-horn/band"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Crafted"
+      }
+    },
+    {
+      "select": {
+        "slot": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:band",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "with": {
+          "stack": "game:metalplate-iron",
+          "temperature": 900,
+          "count": 2
+        }
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "SeatPicked",
+        "args": [
+          "player",
+          "iiex:castanvil-horn/cupola-hat-cone"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Crafted"
+      }
+    },
+    {
+      "select": {
+        "slot": 7
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:cupolahat-cone",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn",
+        "keys": [
+          "sneak"
+        ],
+        "keep": true,
+        "with": {
+          "stack": "game:metalplate-iron",
+          "temperature": 900
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "StepDone"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "StepDone"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Counted"
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil"
+        },
+        "method": "Blow",
+        "args": [
+          "player"
+        ],
+        "returns": "Crafted"
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil"
+        },
+        "control": "horn"
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:shankladle-bowl",
+        "count": 1
+      }
+    }
+  ],
+  "seconds": 30,
+  "record": {}
+}

@@ -1,0 +1,83 @@
+{
+  "code": "pulley",
+  "variantgroups": [
+    {
+      "code": "size",
+      "states": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "code": "bore",
+      "states": [
+        "main"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-1-*": {
+      "base": "iiex:item/pulley-1-main"
+    },
+    "*-2-*": {
+      "base": "iiex:item/pulley-2-main"
+    }
+  },
+  "maxstacksize": 2,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnitsByType": {
+      "*-1-*": 691,
+      "*-2-*": 1029
+    },
+    "itemViews": {
+      "kind": "plate"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviorsByType": {
+    "*-1-*": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "SingleCenter",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": false,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.3125,
+            "z2": 1.0
+          }
+        }
+      }
+    ],
+    "*-2-*": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "SingleCenter",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": false,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.34375,
+            "z2": 1.0
+          }
+        }
+      }
+    ]
+  }
+}

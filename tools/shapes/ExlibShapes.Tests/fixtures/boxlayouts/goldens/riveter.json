@@ -1,0 +1,241 @@
+{
+  "code": "forming",
+  "class": "iiex.BlockFastenerBench",
+  "entityClass": "iiex.BlockEntityFastenerBench",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "riveter"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "shapebytype": {
+    "*-w": {
+      "base": "iiex:forming/riveter",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Base/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:forming/riveter",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Base/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:forming/riveter",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Base/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    },
+    "*-n": {
+      "base": "iiex:forming/riveter",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Base/*",
+        "Tray/Back/*",
+        "Tray/Front/*",
+        "Tray/SideW/*",
+        "Tray/SideE/*",
+        "Tray/Floor/*"
+      ]
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "page": "iiex-fastenerbenches"
+    },
+    "layout": "iiex:forming/riveter",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorBenchPort",
+            "face": "north",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "shape": {
+    "selectiveElements": [
+      "Base/*",
+      "Tray/Back/*",
+      "Tray/Front/*",
+      "Tray/SideW/*",
+      "Tray/SideE/*",
+      "Tray/Floor/*"
+    ]
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "shaft",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-riveterdriveshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:turnedrod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rivetercamshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-riveterbearing"
+              },
+              {
+                "type": "item",
+                "code": "iiex:spurgear",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-transmissiongears"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-transmissionpinion"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          },
+          {
+            "name": "press",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-rivetmachine-rivetblock",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-riveterblock"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-rivetmachine-headgear",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-riveterheadgear"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lever",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-lever"
+              },
+              {
+                "type": "item",
+                "code": "iiex:link",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-link"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Animatable"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-w"
+    ],
+    "iiex": [
+      "*-w"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

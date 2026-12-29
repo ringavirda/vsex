@@ -1,0 +1,46 @@
+{
+  "blank": "castnailmachinewheel",
+  "size": [
+    13.0,
+    2.0,
+    13.0
+  ],
+  "form": {
+    "shape": "items/cast-nailmachine-wheel-proposed.json",
+    "sha": "65f6dce",
+    "groups": [
+      "Wheel"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castnailmachinewheel",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 8
+    },
+    "y": {
+      "axis": "z",
+      "offset": 12
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 7
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castnailmachinewheel.json",
+      "right": "../../../assets/iiex/shapes/casting/floorflask-filling-castnailmachinewheel-right.json"
+    }
+  }
+}

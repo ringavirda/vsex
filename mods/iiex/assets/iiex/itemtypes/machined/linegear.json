@@ -1,0 +1,132 @@
+{
+  "code": "linegear",
+  "variantgroups": [
+    {
+      "code": "wheel",
+      "states": [
+        "16",
+        "21",
+        "11"
+      ]
+    },
+    {
+      "code": "bore",
+      "states": [
+        "main"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-16-*": {
+      "base": "iiex:item/linegear-16-main"
+    },
+    "*-21-*": {
+      "base": "iiex:item/linegear-21-main"
+    },
+    "*-11-*": {
+      "base": "iiex:item/linegear-11-main"
+    }
+  },
+  "attributes": {
+    "itemViewsByType": {
+      "*-16-*": {
+        "held": "hidden"
+      },
+      "*-21-*": {
+        "held": "hidden"
+      }
+    },
+    "materialUnitsByType": {
+      "*-16-*": 1776,
+      "*-21-*": 2450,
+      "*-11-*": 1103
+    },
+    "itemViews": {
+      "kind": "plate"
+    }
+  },
+  "behaviors": [
+    {
+      "name": "iiex.CollectibleBehaviorGearStrain"
+    }
+  ],
+  "materialDensity": 7200,
+  "maxstacksizeByType": {
+    "*-16-*": 1,
+    "*-21-*": 1,
+    "*-11-*": 2
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviorsByType": {
+    "*-16-*": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "SingleCenter",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": false,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.75,
+            "z2": 1.0
+          }
+        }
+      },
+      {
+        "name": "iiex.CollectibleBehaviorGearStrain"
+      }
+    ],
+    "*-21-*": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "SingleCenter",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": false,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.75,
+            "z2": 1.0
+          }
+        }
+      },
+      {
+        "name": "iiex.CollectibleBehaviorGearStrain"
+      }
+    ],
+    "*-11-*": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "SingleCenter",
+          "placeRemoveSound": "game:sounds/player/build",
+          "upSolid": false,
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 0.6875,
+            "z2": 1.0
+          }
+        }
+      },
+      {
+        "name": "iiex.CollectibleBehaviorGearStrain"
+      }
+    ]
+  }
+}

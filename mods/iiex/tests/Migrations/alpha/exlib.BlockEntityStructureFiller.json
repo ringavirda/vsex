@@ -1,0 +1,250 @@
+[
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "2 -1 -1": "iiex:mpenergy-breastwheel-normal-black-n"
+    },
+    "tree": {
+      "posx:int": 1300,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "cx:int": 1302,
+      "cy:int": 60,
+      "cz:int": 949,
+      "ox:int": 2,
+      "oy:int": -1,
+      "oz:int": -1,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ],
+      "attachFaces:string": "n"
+    }
+  },
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "0 -1 0": "iiex:mpenergy-takeoff-s"
+    },
+    "tree": {
+      "posx:int": 1330,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "networkid:long": 4,
+      "turnDirFromFacing:int": 2,
+      "g:float": 1.0,
+      "ironSpeed:float": 1.5,
+      "given:float": 0.25,
+      "cx:int": 1330,
+      "cy:int": 60,
+      "cz:int": 950,
+      "ox:int": 0,
+      "oy:int": -1,
+      "oz:int": 0,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ],
+      "hostedBehaviors": {
+        "n:int": 1,
+        "c0:string": "iiex.BEBehaviorTakeoffPort",
+        "f0:string": "south",
+        "p0:bytearray": "{\n  \"ratio\": 2.0,\n  \"ratedNm\": 1500.0\n}"
+      }
+    }
+  },
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "0 0 2": "iiex:casting-longflask-fire-w"
+    },
+    "tree": {
+      "posx:int": 1360,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "mc_amount:int": 120,
+      "mc_type:string": "iiex:ingot-castiron",
+      "mc_temp:float": 600.0,
+      "mc_solid:bool": true,
+      "cx:int": 1360,
+      "cy:int": 61,
+      "cz:int": 952,
+      "ox:int": 0,
+      "oy:int": 0,
+      "oz:int": 2,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ],
+      "hostedBehaviors": {
+        "n:int": 1,
+        "c0:string": "exlib.BEBehaviorMoltenCell",
+        "f0:string": "",
+        "p0:bytearray": "{\n  \"capacity\": 400,\n  \"exposure\": 2.5,\n  \"contact\": \"sand\"\n}"
+      }
+    }
+  },
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "0 0 -2": "iiex:mpenergy-breastwheel-normal-black-n"
+    },
+    "tree": {
+      "posx:int": 1390,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "cx:int": 1390,
+      "cy:int": 61,
+      "cz:int": 948,
+      "ox:int": 0,
+      "oy:int": 0,
+      "oz:int": -2,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ],
+      "hostedBehaviors": {
+        "n:int": 2,
+        "c0:string": "exlib.BEBehaviorNetworkMember",
+        "f0:string": "north",
+        "p0:bytearray": "{\n  \"networkType\": \"mpshaft\",\n  \"passThrough\": true\n}",
+        "c1:string": "exlib.BEBehaviorNetworkMember",
+        "f1:string": "south",
+        "p1:bytearray": "{\n  \"networkType\": \"mpshaft\",\n  \"passThrough\": true\n}"
+      }
+    }
+  },
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "2 -1 -1": "iiex:mpenergy-breastwheel-normal-black-n"
+    },
+    "tree": {
+      "posx:int": 1420,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "attachFaces:string": "n",
+      "cx:int": 1422,
+      "cy:int": 60,
+      "cz:int": 949,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ]
+    }
+  },
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "0 -1 0": "iiex:mpenergy-takeoff-s"
+    },
+    "tree": {
+      "posx:int": 1450,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "g:float": 1.0,
+      "ironSpeed:float": 1.5,
+      "given:float": 0.25,
+      "cx:int": 1450,
+      "cy:int": 60,
+      "cz:int": 950,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ],
+      "hostedBehaviors": {
+        "n:int": 1,
+        "c0:string": "iiex.BEBehaviorTakeoffPort",
+        "f0:string": "south",
+        "p0:bytearray": "{\n  \"ratio\": 2.0,\n  \"ratedNm\": 1500.0\n}"
+      }
+    }
+  },
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "0 1 0": "iiex:mpenergy-breastwheel-normal-black-n"
+    },
+    "tree": {
+      "posx:int": 1480,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "cx:int": 1480,
+      "cy:int": 62,
+      "cz:int": 950,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ]
+    }
+  },
+  {
+    "block": "exlib:structurefiller",
+    "beside": {
+      "0 1 0": "iiex:mpenergy-breastwheel-normal-black-n"
+    },
+    "tree": {
+      "posx:int": 1510,
+      "posy:int": 61,
+      "posz:int": 950,
+      "blockCode:string": "exlib:structurefiller",
+      "cx:int": 1510,
+      "cy:int": 62,
+      "cz:int": 950,
+      "ox:int": 0,
+      "oy:int": 1,
+      "oz:int": 0,
+      "allowAttach:bool": true,
+      "cboxes:floatarray": [
+        0.25,
+        0.0,
+        0.0,
+        0.75,
+        0.5,
+        1.0
+      ]
+    }
+  }
+]

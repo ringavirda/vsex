@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castbellyhelveanvil",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 3008 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-bellyhelve-anvil", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castbellyhelveanvil", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castbellyhelveanvil" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 0.7587
+  }
+}

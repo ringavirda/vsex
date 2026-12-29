@@ -1,0 +1,73 @@
+{
+  "blank": "castcolumnheadsquare",
+  "size": [
+    10.0,
+    16.0,
+    10.0
+  ],
+  "form": {
+    "shape": "structural/items/castcolumn-square-head-proposed.json",
+    "sha": "6e49963",
+    "groups": [
+      "FlangeBottomN",
+      "FlangeBottomS",
+      "FlangeBottomW",
+      "FlangeBottomE",
+      "ShaftN",
+      "ShaftS",
+      "ShaftW",
+      "ShaftE",
+      "NeckingN",
+      "NeckingS",
+      "NeckingW",
+      "NeckingE",
+      "BellLowerN",
+      "BellLowerS",
+      "BellLowerW",
+      "BellLowerE",
+      "BellUpperN",
+      "BellUpperS",
+      "BellUpperW",
+      "BellUpperE",
+      "BellUpperNI",
+      "BellUpperSI",
+      "Cap",
+      "Bore"
+    ]
+  },
+  "stations": [
+    {
+      "station": "pit",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castcolumnheadsquare",
+  "lie": {
+    "x": {
+      "axis": "-z",
+      "offset": 24.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": -3.5
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "cores": [
+    {
+      "feature": "Bore",
+      "print": {
+        "length": 2.0,
+        "run": "y"
+      }
+    }
+  ],
+  "feeds": "auto",
+  "course": 1.0
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castsquareflanges",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 278 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castflange-square", "quantity": 2 }
+  ],
+  "needs": { "tool": "iiex:pattern-castsquareflanges", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castsquareflanges" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 608,
+    "exposure": 3.005
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/lathe-faceplate",
+  "name": "Lathe Faceplate (on the Top)",
+  "aliases": ["iiex:lathe faceplate (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-lathe-faceplate" }],
+  "outputs": [{ "type": "item", "code": "iiex:lathe-faceplate" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-lathe-faceplate-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "shape": "iiex:item/lathe-faceplate",
+        "help": "iiex:craftstep-lathe-faceplate-2"
+      },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-lathe-faceplate-3" }
+    ]
+  }
+}

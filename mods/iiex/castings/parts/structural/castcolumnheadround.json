@@ -1,0 +1,56 @@
+{
+  "blank": "castcolumnheadround",
+  "size": [
+    10.0,
+    16.0,
+    10.0
+  ],
+  "form": {
+    "shape": "structural/items/castcolumn-round-head-proposed.json",
+    "sha": "6e49963",
+    "groups": [
+      "FlangeBottom",
+      "Shaft",
+      "Necking",
+      "BellLower",
+      "BellUpper",
+      "Cap",
+      "Bore"
+    ]
+  },
+  "stations": [
+    {
+      "station": "pit",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castcolumnheadround",
+  "lie": {
+    "x": {
+      "axis": "-z",
+      "offset": 24.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": -3.5
+    },
+    "z": {
+      "axis": "x",
+      "offset": -8.0
+    }
+  },
+  "cores": [
+    {
+      "feature": "Bore",
+      "print": {
+        "length": 2.0,
+        "run": "y"
+      }
+    }
+  ],
+  "feeds": "auto",
+  "course": 1.0
+}

@@ -1,0 +1,259 @@
+{
+  "code": "forming",
+  "class": "iiex.BlockShaper",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "attributes": {
+    "layout": "iiex:forming/shapermirror",
+    "itemViews": {
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "west",
+      "worked": true
+    },
+    "handbook": {
+      "page": "iiex-machinetools",
+      "groupBy": [
+        "forming-shaper-*"
+      ]
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorNetworkMember",
+            "face": "west",
+            "properties": {
+              "networkType": "mpshaft"
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "drops": [],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "shapermirror"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "shaper",
+        "mirror": "shapermirror",
+        "face": "east"
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "shape": {
+    "base": "iiex:forming/shapermirror",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Base/Bed/*",
+      "Base/Ways/*",
+      "Base/Standard/Cube76/*",
+      "Base/Standard/FootN/*",
+      "Base/Standard/FootW/*",
+      "Base/Standard/FootE/*",
+      "Base/Standard/FootSW/*",
+      "Base/Standard/FootSE/*",
+      "Base/Standard/Cube4/Cube4Plate/*",
+      "Base/Standard/Cube4/Cube133/*",
+      "Base/Standard/Cube4/Cube132/*",
+      "Base/Standard/Cube4/Cube131/*",
+      "Base/Standard/Cube4/Cube130/*",
+      "Base/Standard/Cube4/Cube129/*",
+      "Base/Standard/Cube4/Cube128/*",
+      "Base/Standard/Cube4/Cube127/*",
+      "Base/Standard/Cube4/Cube5/*",
+      "Base/Standard/Cube4/Cube18/*",
+      "Base/Standard/Cube4/FulcrumBoss/*",
+      "Base/Standard/Cube4/RaiseBracket/*",
+      "Base/Standard/Cube4/WestCover/*",
+      "Base/Standard/Cube4/CoverStuds/*"
+    ]
+  },
+  "entityClass": "iiex.BlockEntityShaper",
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "base"
+          },
+          {
+            "name": "table",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:shaper-saddle",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shapersaddle"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-shaper-table",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shapertable"
+              },
+              {
+                "type": "item",
+                "code": "iiex:feedscrew",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shaperraisescrew"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "drive",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shaperdriveshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shaperpinion"
+              },
+              {
+                "type": "item",
+                "code": "iiex:spurgear",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shaperspur"
+              },
+              {
+                "type": "item",
+                "code": "iiex:assembly-shapercrank",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shapercrankset"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-shaper-rocker",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shaperrocker"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-metalplate"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "ram",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:shaper-ram",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shaperram"
+              },
+              {
+                "type": "item",
+                "code": "iiex:shaper-toolhead",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-shapertoolhead"
+              },
+              {
+                "type": "item",
+                "code": "iiex:feedscrew",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-shaperfeedscrew"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-metalplate"
+              }
+            ],
+            "tool": "game:hammer-*"
+          }
+        ]
+      }
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

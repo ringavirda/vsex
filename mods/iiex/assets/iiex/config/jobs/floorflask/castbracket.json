@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castbracket",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 857 }],
+  "outputs": [{ "type": "item", "code": "iiex:castbracket", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castbracket", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castbracket" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.1786
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "code": "looseore",
+  "blockmaterial": "Stone",
+  "resistance": 0.15000000596046448,
+  "replaceable": 6500,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "ironstone"
+      ]
+    },
+    {
+      "code": "cover",
+      "states": [
+        "free",
+        "snow"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "UnstableFalling"
+    },
+    {
+      "name": "RightClickPickup",
+      "properties": {
+        "dropsPickupMode": true,
+        "sound": "game:sounds/block/loosestone"
+      }
+    }
+  ],
+  "drops": [
+    {
+      "type": "item",
+      "code": "iiex:ore-ironstone",
+      "quantity": {
+        "avg": 1,
+        "var": 0
+      }
+    }
+  ],
+  "textures": {
+    "rock": {
+      "base": "iiex:block/stone/seam/{type}1"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/stone/seam/{type}1"
+    }
+  },
+  "sounds": {
+    "walk": "game:walk/stone*",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.125,
+    "z2": 1.0
+  },
+  "collisionbox": null,
+  "doNotRenderAtLod2": true,
+  "drawtypeByType": {
+    "*-free": "JSON",
+    "*-snow": "JSONAndSnowLayer"
+  },
+  "rainPermeableByType": {
+    "*-free": true,
+    "*": false
+  },
+  "sideopaqueByType": {
+    "*-snow": {
+      "all": false,
+      "down": true
+    },
+    "*": {
+      "all": false
+    }
+  },
+  "shape": {
+    "base": "game:block/stone/loosestones/{cover}1",
+    "alternates": [
+      {
+        "base": "game:block/stone/loosestones/{cover}1",
+        "rotateY": 90
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}1",
+        "rotateY": 180
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}1",
+        "rotateY": 270
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}2",
+        "rotateY": 0
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}2",
+        "rotateY": 90
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}2",
+        "rotateY": 180
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}2",
+        "rotateY": 270
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}3",
+        "rotateY": 0
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}3",
+        "rotateY": 90
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}3",
+        "rotateY": 180
+      },
+      {
+        "base": "game:block/stone/loosestones/{cover}3",
+        "rotateY": 270
+      }
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-free"
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

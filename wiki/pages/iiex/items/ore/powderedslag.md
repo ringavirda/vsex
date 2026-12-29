@@ -1,0 +1,1 @@
+Powdered Slag is what grinding a piece of Slag makes. Spread on farmland it acts as a phosphate fertilizer, 20 phosphorus and 5 potassium plus a permanent boost of 5 more phosphorus, and it dissolves away in water like any other loose fertilizer.

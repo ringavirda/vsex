@@ -1,0 +1,151 @@
+{
+  "kinds": {
+    "bolt": "Bolt[NSEW]?\\d*$",
+    "bearing": "Bearing(Outer|Inner|[NSEW])\\d*$",
+    "bush": "Bush(Head|Rear)?[NSEW]?\\d*$",
+    "rivet": "^Rivet\\d+$"
+  },
+  "through": ["bolt", "rod", "cast"],
+  "paid": {
+    "bolt": "^iiex:bolt$",
+    "bearing": "^iiex:bearing-plain$",
+    "bush": "^iiex:bush-",
+    "rivet": "^iiex:rivet$",
+    "rod": "^game:rod-iron$",
+    "cast": "^iiex:cast-"
+  },
+  "carries": {
+    "iiex:assembly-lathespindle": { "bush": 2 },
+    "iiex:assembly-shapercrank": { "bush": 2 },
+    "iiex:cast-rivetmachine-headgear": { "cast": 2 },
+    "iiex:cast-boltcutter-tapcarriage": { "cast": 4 }
+  },
+  "placed": ["boiler/cornish", "engine/watt"],
+  "settled": {
+    "furnace/cupolatop": { "2": { "bolt": 3 } },
+    "furnace/coldblasttop": { "2": { "bolt": 1 } },
+    "furnace/twintubblower": { "14": { "bolt": 2, "rivet": 4 } },
+    "furnace/twintubblowermirror": { "14": { "bolt": 2, "rivet": 4 } }
+  },
+  "machines": {
+    "forming/shaper": {
+      "bolt": "^(BedNut[WE][NS]|TableNut\\d|Cube7(2[2468]|3[02468]|4[02468]|5[02]))$"
+    },
+    "forming/shapermirror": {
+      "bolt": "^(BedNut[WE][NS]|TableNut\\d|Cube7(2[2468]|3[02468]|4[02468]|5[02]))$"
+    },
+    "forming/shear": {
+      "bolt": "(Bolt[NSEW]?\\d*|^SoleBolt\\d[WE])$"
+    },
+    "forming/shearmirror": {
+      "bolt": "(Bolt[NSEW]?\\d*|^SoleBolt\\d[WE])$"
+    },
+    "forming/lathe": {
+      "bolt": "^(HoldNut|JointNut|BracketNut|HeadBoltHead|Dog\\dNut|PoppetNut|Screw[WE]Nut|SaddleFeedNut|ApronNut[TB])\\d*$"
+    },
+    "forming/lathemirror": {
+      "bolt": "^(HoldNut|JointNut|BracketNut|HeadBoltHead|Dog\\dNut|PoppetNut|Screw[WE]Nut|SaddleFeedNut|ApronNut[TB])\\d*$"
+    },
+    "forming/drillingpress": {
+      "bolt": "^(Cube5[6-9]|ColumnBolt[1-4]|Cube448|Cube449|Cube454|Cube457|HeadBolt[1-4]|BeamBolt[1-4]|FrameNut[1-4])$",
+      "bearing": "^ShaftSupport2$",
+      "bush": "(?!)"
+    },
+    "forming/nailcutter": {
+      "rod": "^(TransmissionRod|CutterRod)$",
+      "cast": "^(Flywheel|Cutter|RamLever|HeadingRam)$"
+    },
+    "forming/nailcuttermirror": {
+      "rod": "^(TransmissionRod|CutterRod)$",
+      "cast": "^(Flywheel|Cutter|RamLever|HeadingRam)$"
+    },
+    "forming/boltcutter": {
+      "bearing": "(?!)",
+      "bush": "(Bush(Head|Rear)?[NSEW]?\\d*|^(Cross|Die\\w+|Tap\\w+)Bearing(Outer|Inner|[NSEW]))$",
+      "rod": "^(DieQShaft|TapQShaft|DieScrew|TapScrew|RodR|CrossShaft)$",
+      "cast": "^(DieCarriage|TapCarriage|DieJaw[WE]|TapJaw[WE])$"
+    },
+    "forming/riveter": {
+      "bearing": "(?!)",
+      "bush": "(Bush(Head|Rear)?[NSEW]?\\d*|^(Drive|Upper)Bearing[NS])$",
+      "rod": "^(ToggleRod|GripSlide)$",
+      "cast": "^(RivetBlock|HeadGuide|HeaderRam|TopLeverWeight)$"
+    },
+    "casting/longflask": {
+      "bolt": "^Bolt(\\d+|[NSEW]{1,2}\\d*(Lo|Hi)Head)$"
+    },
+    "forming/bellyhelve": {
+      "bolt": "Bolt[NSEW]{0,2}\\d*$",
+      "bearing": "^Plummer[WE]$"
+    },
+    "forming/rollingmill": {
+      "bolt": "^(.*Bolt[NSEW]{0,2}\\d*|Foundation[NS][EW]|Hanger[NS][EW])$",
+      "bearing": "^(Plummer|.*Bearing(Outer|Inner|[NSEW])\\d*)$",
+      "bush": "^(.*Bush(Head|Rear)?[NSEW]?\\d*|Bush(Down|Up)[EW])$"
+    },
+    "furnace/coldblasttop": {
+      "bolt": "(?<!Band)Bolt[NSEW]?\\d*$"
+    },
+    "furnace/cupolatop": {
+      "bolt": "(Bolt[NSEW]?|BoltHead)\\d*$"
+    },
+    "furnace/puddlinghearth": {
+      "bolt": "^(Bolt|HookBolt|TapBolt|BoardBolt)\\d+$|^Cube4[2-5]$"
+    },
+    "furnace/puddlingpull": {
+      "bolt": "^Bolts(Lower|Upper)\\d+$"
+    },
+    "furnace/puddlingtop": {
+      "bolt": "Bolt\\d+$"
+    },
+    "furnace/puddlingfirebox": {
+      "bolt": "(Bolt[NSEW]?\\d*|^BoltMouth\\d+)$"
+    },
+    "furnace/twintubblower": {
+      "rivet": "^(Rivet\\d+|(AirBox|HeadBox)Bolt[A-Z]+\\d+)$"
+    },
+    "furnace/twintubblowermirror": {
+      "rivet": "^(Rivet\\d+|(AirBox|HeadBox)Bolt[A-Z]+\\d+)$"
+    },
+    "mpenergy/breastwheel": {
+      "bearing": "^Plummer[NSP]$",
+      "bush": "^(Bearing[NS]|Bush[NSEW]?\\d*)$"
+    },
+    "mpenergy/breastwheelmirror": {
+      "bearing": "^Plummer[NSP]$",
+      "bush": "^(Bearing[NS]|Bush[NSEW]?\\d*)$"
+    },
+    "mpenergy/breastwheellarge": {
+      "bearing": "^Plummer[NSP]$",
+      "bush": "^(Bearing[NS]|Bush[NSEW]?\\d*)$"
+    },
+    "mpenergy/breastwheellargemirror": {
+      "bearing": "^Plummer[NSP]$",
+      "bush": "^(Bearing[NS]|Bush[NSEW]?\\d*)$"
+    },
+    "mpenergy/flywheel": {
+      "bolt": "(Bolt[NSEW]{0,2}\\d*|^(Foot|Joint|Rail|Cap)Head[NSEWCIO]*\\d*[NS]?|^Head\\d+)$"
+    },
+    "mpenergy/flywheellarge": {
+      "bolt": "(Bolt[NSEW]{0,2}\\d*|^(Foot|Joint|Rail|Cap)Head[NSEWCIO]*\\d*[NS]?|^Head\\d+)$"
+    },
+    "mpenergy/takeoff": {
+      "bolt": "(Bolt[NSEW]?\\d*|^Bolt[AB]\\d)$",
+      "bush": "^(.*Bush(Head|Rear)?[NSEW]?\\d*|Bush(Main|Slow)[AB])$"
+    },
+    "furnace/hollowfire": {
+      "bolt": "(Bolt[NSEW]?\\d*|^Head\\d*|^(Pivot|Tip|Hand)Pin[WE])$"
+    }
+  },
+  "forged": {
+    "wrought": "^#iron(5|-forged)$",
+    "kinds": {
+      "lever": "Lever",
+      "link": "Link",
+      "pullhook": "Hook",
+      "rackbar": "Rack",
+      "crankhandle": "Crank"
+    },
+    "ignore": "^((Hand)?Link\\d+[WE]?|Hook\\d|CounterLever.*|CrankPin|CrankEye|CrankBearing[NS]|CrankShaft|(Ram|Toggle)LeverPin\\d*)$"
+  }
+}

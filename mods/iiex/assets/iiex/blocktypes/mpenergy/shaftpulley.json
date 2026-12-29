@@ -1,0 +1,133 @@
+{
+  "code": "mpenergy",
+  "class": "iiex.BlockCastIronPulleyShaft",
+  "entityClass": "iiex.BlockEntityCastIronShaft",
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    },
+    "handAssembly": {
+      "tool": "game:hammer-*",
+      "fastener": "iiex:shaftkey",
+      "perJoint": 1,
+      "perFit": 1,
+      "takeOff": "game:crowbar-*"
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "shaft"
+      ]
+    },
+    {
+      "code": "fit",
+      "states": [
+        "pulley1",
+        "pulley2"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-pulley1-ns": {
+      "base": "iiex:mpenergy/shaft-pulley1",
+      "rotateY": 0
+    },
+    "*-pulley1-we": {
+      "base": "iiex:mpenergy/shaft-pulley1",
+      "rotateY": 90
+    },
+    "*-pulley1-ud": {
+      "base": "iiex:mpenergy/shaft-pulley1",
+      "rotateX": 90
+    },
+    "*-pulley2-ns": {
+      "base": "iiex:mpenergy/shaft-pulley2",
+      "rotateY": 0
+    },
+    "*-pulley2-we": {
+      "base": "iiex:mpenergy/shaft-pulley2",
+      "rotateY": 90
+    },
+    "*-pulley2-ud": {
+      "base": "iiex:mpenergy/shaft-pulley2",
+      "rotateX": 90
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Axis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    },
+    {
+      "name": "exlib.BEBehaviorTurningParts"
+    },
+    {
+      "name": "iiex.BEBehaviorPulley"
+    },
+    {
+      "name": "exlib.BEBehaviorMpBelt"
+    },
+    {
+      "name": "exlib.BEBehaviorMpMesh"
+    },
+    {
+      "name": "iiex.BEBehaviorLineGear"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 16,
+  "collisionbox": {
+    "x1": 0.375,
+    "y1": 0.375,
+    "z1": 0.0,
+    "x2": 0.625,
+    "y2": 0.625,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "iron-forged": {
+      "base": "iiex:block/metal/iron-forged"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,558 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "iron": "game:block/metal/sheet/iron1",
+    "wood": "game:block/wood/planks/oak1"
+  },
+  "elements": [
+    {
+      "name": "Shell",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        }
+      },
+      "children": [
+        {
+          "name": "Arm",
+          "from": [
+            1,
+            2,
+            1
+          ],
+          "to": [
+            2,
+            3,
+            2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Frame",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        14,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        }
+      },
+      "children": [
+        {
+          "name": "Rod",
+          "from": [
+            0,
+            0,
+            2
+          ],
+          "to": [
+            1,
+            12,
+            3
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#iron",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#iron",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "Arm",
+          "from": [
+            2,
+            3,
+            2
+          ],
+          "to": [
+            4,
+            9,
+            4
+          ],
+          "rotationOrigin": [
+            2,
+            3,
+            2
+          ],
+          "rotationX": 30,
+          "faces": {
+            "north": {
+              "texture": "#iron",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#iron",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#iron",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          },
+          "children": [
+            {
+              "name": "Boss",
+              "from": [
+                0,
+                1,
+                2
+              ],
+              "to": [
+                2,
+                2,
+                3
+              ],
+              "rotationOrigin": [
+                0,
+                1,
+                2
+              ],
+              "rotationZ": 15,
+              "faces": {
+                "north": {
+                  "texture": "#iron",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#iron",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#iron",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              },
+              "children": [
+                {
+                  "name": "Claw",
+                  "from": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "to": [
+                    1,
+                    1,
+                    4
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#wood",
+                      "uv": [
+                        0,
+                        0,
+                        4,
+                        4
+                      ]
+                    },
+                    "up": {
+                      "texture": "#wood",
+                      "uv": [
+                        0,
+                        0,
+                        4,
+                        4
+                      ]
+                    },
+                    "east": {
+                      "texture": "#wood",
+                      "uv": [
+                        0,
+                        0,
+                        4,
+                        4
+                      ]
+                    }
+                  },
+                  "children": [
+                    {
+                      "name": "Tip",
+                      "from": [
+                        0,
+                        0,
+                        3
+                      ],
+                      "to": [
+                        1,
+                        1,
+                        4
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "#iron",
+                          "uv": [
+                            0,
+                            0,
+                            4,
+                            4
+                          ]
+                        },
+                        "up": {
+                          "texture": "#iron",
+                          "uv": [
+                            0,
+                            0,
+                            4,
+                            4
+                          ]
+                        },
+                        "east": {
+                          "texture": "#iron",
+                          "uv": [
+                            0,
+                            0,
+                            4,
+                            4
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dial",
+      "from": [
+        5,
+        14,
+        5
+      ],
+      "to": [
+        11,
+        15,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        }
+      },
+      "children": [
+        {
+          "name": "Needle",
+          "from": [
+            2,
+            1,
+            2
+          ],
+          "to": [
+            3,
+            2,
+            5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#wood",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#wood",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#wood",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "cycle",
+      "code": "cycle",
+      "quantityframes": 30,
+      "onActivityStopped": "Rewind",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "Arm": {
+              "rotationX": 45,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Claw": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lift",
+      "code": "lift",
+      "quantityframes": 11,
+      "onActivityStopped": "Rewind",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "Arm": {
+              "rotationX": 40,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "drop",
+      "code": "drop",
+      "quantityframes": 21,
+      "onActivityStopped": "Rewind",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Arm": {
+              "rotationX": 40,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "Arm": {
+              "rotationX": 30,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 20,
+          "elements": {
+            "Arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

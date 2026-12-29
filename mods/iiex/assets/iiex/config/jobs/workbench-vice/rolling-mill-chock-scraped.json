@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/rolling-mill-chock-scraped",
+  "name": "Rolling Mill Chock, Scraped (at the Vice)",
+  "aliases": ["iiex:rolling mill chock, scraped (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-rollingmill-chock" }],
+  "outputs": [{ "type": "item", "code": "iiex:shaped-rollingmill-chock" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 19.625, 23.5], "rotation": [0, 90, 90], "output": [0, 90, 0] } },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:scraper-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-rollingmill-scrape-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-rollingmill-scrape-2"
+      }
+    ]
+  }
+}

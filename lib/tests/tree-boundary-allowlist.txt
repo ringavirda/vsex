@@ -1,0 +1,16 @@
+# Files outside lib/ that TreeBoundaryLaw excuses, one repo-relative path a line. A listed file that stops
+# offending fails the law: remove its line.
+
+# Writes the build files of a new sample, whose relative paths count from the folder it is written to.
+tools/exmod/exmod/new.ps1
+
+# Sample paths a test feeds in: a WSL mount root, an escape the box server refuses.
+tools/exmod/tools/test_exmod_wsl.py
+tools/shapes/ExlibShapes.Tests/BoxMeshTests.cs
+
+# The wiki build refuses or strips a machine's own paths; these spell the patterns and the tests' samples of them.
+wiki/site/packages/content/src/library.ts
+wiki/site/packages/content/test/design.test.ts
+wiki/site/packages/content/test/library.test.ts
+wiki/site/packages/content/test/sitePaths.test.ts
+wiki/site/scripts/site-paths.mjs

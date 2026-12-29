@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "bbm:floorflask/cast-blower-cover",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 488 }],
+  "outputs": [
+    { "type": "item", "code": "bbm:cast-blower-cover", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-cover",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/floorflask-filling-cast-blower-cover"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "mould": "open",
+    "exposure": 3.1182
+  }
+}

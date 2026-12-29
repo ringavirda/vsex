@@ -1,0 +1,1465 @@
+{
+  "setup": "molten-metals",
+  "description": "Two metals on two plants. Bus: a copper start and an iron start face each other along one canal with a tee and a tap and large mold below it; both pour at once, each metal fills its own half, the junction keeps the iron that reached it first until it is empty, and no cell holds both. Turn: one start, one canal run with a tee, an east tap and a tap below the tee, each with a large mold, a canal plate driven into the drop's joint to the tap. Copper casts the east tap's mold and leaves its residue in the run, which refuses iron while it stands; the calendar runs on until the residue has set and hardened, the start, the canal, the tee and the drop are chiselled out with the hammer in the off hand, the plate is drawn with tongs, and the iron then flows to the mold below the tee.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "P": {
+        "id": "east-tap",
+        "code": "iiex:molten-canal-tap-fire-w"
+      },
+      "T": {
+        "id": "tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "=": {
+        "run": "turn",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "x": {
+        "run": "turn",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "tee"
+      },
+      "y": {
+        "run": "turn",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "drop"
+      },
+      "C": {
+        "id": "copper-start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "I": {
+        "id": "iron-start",
+        "code": "iiex:molten-canal-start-fire-w"
+      },
+      "-": {
+        "run": "bus",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "l": {
+        "run": "bus",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "west"
+      },
+      "j": {
+        "run": "bus",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "junction"
+      },
+      "r": {
+        "run": "bus",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "east"
+      },
+      "k": {
+        "run": "bus",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "down"
+      },
+      "U": {
+        "id": "bus-tap",
+        "code": "iiex:molten-canal-tap-fire-n"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "S=x=P..",
+        "..y....",
+        "..T....",
+        ".......",
+        "C-ljr-I",
+        "...k...",
+        "...U..."
+      ],
+      "0": [
+        "ggggggg",
+        "ggggggg",
+        "ggggggg",
+        "ggggggg",
+        "ggggggg",
+        "ggggggg",
+        "ggggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "interact": {
+        "at": {
+          "of": "east-tap"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bus-tap"
+        },
+        "returns": true,
+        "with": {
+          "stack": "game:toolmold-red-fired-helvehammer"
+        }
+      }
+    },
+    {
+      "fit": {
+        "at": {
+          "of": "drop"
+        },
+        "hit": [
+          8,
+          8,
+          16
+        ],
+        "stack": "iiex:canalplate"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "drop"
+        },
+        "member": "HasPlate",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 80,
+  "steady": [
+    76,
+    78
+  ],
+  "record": {
+    "runs": {
+      "turn": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "start": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "tee": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "drop": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "copper-start": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "iron-start": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "west": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "junction": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "east": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "down": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "east-tap": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          },
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "tap": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          },
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "bus-tap": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-copper"
+                },
+                "word": "copper"
+              },
+              {
+                "when": {
+                  "member": "CellMetalType",
+                  "equals": "game:ingot-iron"
+                },
+                "word": "iron"
+              },
+              "empty"
+            ]
+          },
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          },
+          "mold": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "no cell of the bus holding copper has taken the iron's heat: a copper cell stays at or under 1135 C, the pour's 1130 C",
+      "never": {
+        "any": [
+          {
+            "all": [
+              {
+                "series": "copper-start.state",
+                "equals": "copper"
+              },
+              {
+                "series": "copper-start.temp",
+                "min": 1135
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "series": "west.state",
+                "equals": "copper"
+              },
+              {
+                "series": "west.temp",
+                "min": 1135
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "series": "junction.state",
+                "equals": "copper"
+              },
+              {
+                "series": "junction.temp",
+                "min": 1135
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "series": "east.state",
+                "equals": "copper"
+              },
+              {
+                "series": "east.temp",
+                "min": 1135
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "series": "iron-start.state",
+                "equals": "copper"
+              },
+              {
+                "series": "iron-start.temp",
+                "min": 1135
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "series": "down.state",
+                "equals": "copper"
+              },
+              {
+                "series": "down.temp",
+                "min": 1135
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "says": "the iron casts the mold at the tap below the tee, 100 u and more",
+      "window": "steady",
+      "always": {
+        "series": "tap.mold",
+        "min": 100
+      }
+    },
+    {
+      "id": "d",
+      "says": "the east tap's mold keeps the copper it cast, 200 u",
+      "window": "steady",
+      "always": {
+        "series": "east-tap.mold",
+        "equals": 200
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "copper-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "iron-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "copper-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "iron-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "copper-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "iron-start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "west"
+            },
+            "member": "CellMetalType",
+            "equals": "game:ingot-copper"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "east"
+            },
+            "member": "CellMetalType",
+            "equals": "game:ingot-iron"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "junction"
+            },
+            "member": "CellMetalType",
+            "equals": "game:ingot-iron"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "down"
+            },
+            "member": "CellMetalType",
+            "equals": "game:ingot-iron"
+          }
+        }
+      ]
+    },
+    {
+      "at": 34,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 35,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 36,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 37,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 38,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 39,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 40,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 41,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 50,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellMetalType",
+            "equals": "game:ingot-copper"
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "CanReceive",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              }
+            ],
+            "returns": false
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              },
+              40,
+              1577
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellMetalType",
+            "equals": "game:ingot-copper"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellTemperature",
+            "max": 1135
+          }
+        }
+      ]
+    },
+    {
+      "at": 52,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "start"
+              },
+              "member": "Solidified",
+              "equals": true
+            },
+            "max": 60,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "CanReceive",
+            "args": [
+              {
+                "stack": "game:ingot-iron"
+              }
+            ],
+            "returns": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 54,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": [
+                1,
+                1,
+                0
+              ],
+              "member": "IsHardened",
+              "equals": true
+            },
+            "max": 40,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              1,
+              0
+            ],
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tee"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drop"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "start"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              1,
+              1,
+              0
+            ],
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "tee"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "drop"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              1,
+              1,
+              0
+            ],
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tee"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drop"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "drop"
+            },
+            "control": "plate-s",
+            "with": {
+              "stack": "game:tongs"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "drop"
+            },
+            "member": "HasPlate",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 60,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 61,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 62,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 63,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1577
+          ]
+        }
+      }
+    },
+    {
+      "at": 75,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "MoldCurrentUnits",
+            "min": 100
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "tap"
+            },
+            "member": "MoldMetalContent.Collectible.Code",
+            "matches": "ingot-iron"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "MoldCurrentUnits",
+            "equals": 200
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "east-tap"
+            },
+            "member": "MoldMetalContent.Collectible.Code",
+            "matches": "ingot-copper"
+          }
+        }
+      ]
+    }
+  ]
+}

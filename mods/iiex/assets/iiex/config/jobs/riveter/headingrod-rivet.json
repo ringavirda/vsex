@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "iiex:riveter/headingrod-rivet",
+  "machine": "iiex:riveter",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:headingrod"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:rivet"
+    }
+  ],
+  "needs": {
+    "tool": "iiex:die-rivet"
+  },
+  "show": {
+    "help": "iiex:bench-toward-rivets"
+  },
+  "work": {
+    "strokes": 4,
+    "cut": {
+      "kind": "upset",
+      "volumeVx3": 6,
+      "depthVx": 1,
+      "travelVx": 3,
+      "ratio": 2
+    }
+  }
+}

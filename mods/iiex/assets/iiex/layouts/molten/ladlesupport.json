@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "stages": [
+    {"name": "trestle", "elements": ["Trestle"]},
+    {"name": "launder", "elements": ["Launder"]},
+    {"name": "lining", "elements": ["Lining"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [{"box": [4, 10, 0, 12, 16, 16]}, {"box": [4, 0, 6, 12, 10, 10]}],
+      "selection": [{"box": [4, 10, 0, 12, 16, 16]}, {"box": [4, 0, 6, 12, 10, 10]}]
+    },
+    {
+      "at": [0, -1, 0],
+      "collision": [{"box": [4, 0, 6, 12, 16, 10]}],
+      "selection": [{"box": [4, 0, 6, 12, 16, 10]}]
+    },
+    {
+      "at": [0, -2, 0],
+      "collision": [{"box": [0, 0, 5, 16, 16, 11]}],
+      "selection": [{"box": [0, 0, 5, 16, 16, 11]}]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "setup": "hand-assembly-cast-live",
+  "live": "player break",
+  "description": "Live-only cases of the cast main set on hand-assembly-cast's ground: a junction box fixed and capped on two faces is broken with a pick, and the box and its two caps drop while the bundles spent on its joints and caps do not come back; a plain wrench right-click on a fixed straight leaves its code and orientation unchanged. Granted in place of play: the wrench, the pick, the bolt bundles and the cast caps.",
+  "load": [
+    "game:wrench-iron",
+    "game:pickaxe-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "config": {
+    "iiex": {
+      "FlowPipes": true
+    }
+  },
+  "ground": 1,
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "-": {
+        "run": "main",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "0": [
+        "o---o"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "assemble": {
+        "id": "s1",
+        "code": "iiex:pipe-cast-straight-we",
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "block": "iiex:pipe-cast-straight-we"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "asm": "fixed",
+        "equals": true
+      }
+    },
+    {
+      "assemble": {
+        "id": "box",
+        "code": "iiex:pipe-cast-junction-nsweud",
+        "at": [
+          9,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "face": "n"
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "face": "s"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "with": {
+          "stack": "game:pickaxe-iron"
+        },
+        "take": true
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:pipe-cast-junction-nsweud",
+            "count": 1
+          },
+          {
+            "code": "iiex:pipecap-cast",
+            "count": 2
+          }
+        ],
+        "exact": true
+      }
+    }
+  ],
+  "seconds": 6,
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-castpipes": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:pickaxe-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:pipe-cast-straight-we",
+        "count": 4,
+        "until": "CPPS2"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 10,
+        "until": "CC4b"
+      }
+    ]
+  },
+  "record": {}
+}

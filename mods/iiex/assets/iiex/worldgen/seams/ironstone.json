@@ -1,0 +1,38 @@
+[
+  {
+    "code": "ironstone",
+    "handbookPageCode": "block-iiex:seamore-ironstone",
+    "generator": "exlib-seam",
+    "triesPerChunk": 0.005,
+    "scaleWithWorldheight": false,
+    "withOreMap": true,
+    "oreMapScale": 2,
+    "oreMapContrast": 1,
+    "oreMapSub": -50,
+    "attributes": {
+      "inBlock": { "code": "game:rock-*", "name": "rock",
+                   "allowedVariants": ["claystone", "shale", "sandstone", "conglomerate"] },
+      "footprint": {
+        "run": { "dist": "uniform", "avg": 240, "var": 72 },
+        "strike": { "dist": "uniform", "avg": 480, "var": 144 },
+        "exponent": 4, "taperFull": 0.6, "taperZero": 1.0
+      },
+      "dip": { "dist": "uniform", "avg": 0.3, "var": 0.1 },
+      "roll": { "amplitude": 7, "wavelength": 100 },
+      "swell": { "amplitude": 0.5, "wavelength": 60 },
+      "anchor": "sealevel",
+      "yCropRel": { "dist": "uniform", "avg": 1.115, "var": 0.065 },
+      "minCover": 0,
+      "propickDepth": 48,
+      "layers": [
+        { "block": "iiex:seamore-ironstone", "offset": 0,
+          "thickness": { "dist": "uniform", "avg": 3, "var": 1 },
+          "surfaceBlock": "iiex:looseore-ironstone-free", "surfaceBlockChance": 0.08, "propick": true,
+          "outcrop": { "block": "game:ore-{grade}-limonite-{rock}", "grades": ["poor", "medium"],
+                       "hosts": ["shale"],
+                       "depth": { "dist": "uniform", "avg": 3, "var": 0 } } }
+      ],
+      "worldScale": { "code": "iiexBulkOre", "values": { "off": 0, "sparse": 0.5, "normal": 1, "rich": 2 } }
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/casthollowfirereducer",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 535 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-hollowfire-reducer", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-casthollowfirereducer",
+    "temperature": 1300
+  },
+  "show": { "filling": "iiex:casting/pitflask-filling-casthollowfirereducer" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 190,
+    "core": "iiex:drysandcore-casthollowfirereducer",
+    "exposure": 2.83
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "operator",
+      "kind": "control",
+      "alsoIds": ["handle", "die"],
+      "stage": "carriages"
+    },
+    {"id": "bed", "kind": "control"},
+    {"id": "bin", "kind": "control"}
+  ],
+  "stages": [
+    {
+      "name": "frame",
+      "elements": [
+        "Cabinet",
+        "Head",
+        "RearStandard",
+        "Bed",
+        "Oil",
+        "Legs",
+        "Tray/Back",
+        "Tray/Front",
+        "Tray/SideW",
+        "Tray/SideE",
+        "Tray/Floor"
+      ]
+    },
+    {
+      "name": "spindles",
+      "elements": [
+        "PortShaft/PortShaftX",
+        "PortShaft/PortShaftChamfer1",
+        "PortShaft/PortShaftChamfer2",
+        "PortShaft/PortShaftChamfer3",
+        "PortShaft/PortShaftChamfer4",
+        "PortShaft/PinionHub1",
+        "PortShaft/CouplingSLipN",
+        "PortShaft/CouplingSLipS",
+        "PortShaft/CouplingSJoint",
+        "FrameBushes",
+        "DieSpindle",
+        "TapSpindle"
+      ]
+    },
+    {
+      "name": "carriages",
+      "elements": [
+        "DieCarriage",
+        "DieJawW",
+        "DieJawE",
+        "TapCarriage",
+        "TapJawW",
+        "TapJawE",
+        "Racks"
+      ]
+    },
+    {"name": "trip", "elements": ["Trip", "CrossShaft"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, -2, 16, 20, 16]}],
+      "selection": [{"box": [0, 0, -2, 16, 20, 16]}]
+    },
+    {
+      "at": [0, 0, -2],
+      "pinned": true,
+      "collision": [{"box": [1, 0, 8, 15, 10, 16]}],
+      "selection": [{"box": [1, 0, 8, 15, 10, 16]}],
+      "controls": [{"id": "bin", "box": {"box": [1, 0, 8, 15, 10, 16]}}]
+    },
+    {"at": [-1, 0, -1], "pinned": true, "emptied": true},
+    {
+      "at": [0, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [-2, 0, 0, 18, 10, 14]}],
+      "selection": [{"box": [-2, 0, 0, 18, 10, 14]}],
+      "controls": [{"id": "bed", "box": {"box": [-2, 0, 0, 18, 10, 14]}}]
+    },
+    {"at": [1, 0, -1], "pinned": true, "emptied": true},
+    {"at": [-1, 0, 0], "pinned": true, "emptied": true},
+    {"at": [1, 0, 0], "pinned": true, "emptied": true},
+    {"at": [-1, 1, -1], "pinned": true, "emptied": true},
+    {
+      "at": [0, 1, -1],
+      "pinned": true,
+      "collision": [{"box": [-1, -6, 0, 17, 4, 14], "stage": "carriages"}],
+      "selection": [],
+      "controls": [
+        {
+          "id": "operator",
+          "box": {"box": [-1, -6, 0, 17, 4, 14], "stage": "carriages"}
+        }
+      ]
+    },
+    {"at": [1, 1, -1], "pinned": true, "emptied": true},
+    {"at": [-1, 1, 0], "pinned": true, "emptied": true},
+    {
+      "at": [0, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [6, -7, 5, 19, 7, 9]}, {"box": [-3, -7, 9, 10, 7, 13]}],
+      "selection": [{"box": [6, -7, 5, 19, 7, 9]}, {"box": [-3, -7, 9, 10, 7, 13]}]
+    },
+    {"at": [1, 1, 0], "pinned": true, "emptied": true}
+  ]
+}

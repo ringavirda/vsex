@@ -1,0 +1,86 @@
+{
+  "setup": "hand-assembly-structural",
+  "description": "A cast column base is fixed by hand onto the ground with the wrench and one bolt, and the bolt is read on its joint. A wrench click in the main hand takes it off, the cell is air, and the base and the bolt are back in the pack, so a second fix pays the same bolt and base again: one bundle a placement, and a take-off returns it. Not covered: the other members, which the unit tests prove for their declaration, their survival refusal and the loss of the bundle on a break. Granted in place of play: the wrench, the bolt and the cast base.",
+  "load": [
+    "game:wrench-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "ground": 1,
+  "seconds": 6,
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:wrench-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:bolt",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:castiron-column-round-base",
+        "count": 1,
+        "until": "POUR-MACH"
+      }
+    ]
+  },
+  "record": {},
+  "steps": [
+    {
+      "assemble": {
+        "id": "base",
+        "code": "iiex:castiron-column-round-base",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "asm": "joint",
+        "equals": 1
+      }
+    },
+    {
+      "takeoff": {
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "assemble": {
+        "id": "again",
+        "code": "iiex:castiron-column-round-base",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

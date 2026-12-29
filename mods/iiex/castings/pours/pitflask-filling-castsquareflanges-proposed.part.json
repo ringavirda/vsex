@@ -1,0 +1,189 @@
+{
+  "shape": "pitflask-filling-castsquareflanges-proposed.json",
+  "pour": {
+    "station": "pit",
+    "mould": "open",
+    "cast": "castsquareflanges",
+    "pattern": "pattern-castsquareflanges",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          6.5,
+          0,
+          1,
+          0,
+          13,
+          0,
+          0,
+          1,
+          -14.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          1,
+          0,
+          0,
+          6.5,
+          0,
+          1,
+          0,
+          13,
+          0,
+          0,
+          1,
+          -1.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            7,
+            12,
+            12,
+            9,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Tap2",
+        "kind": "tap",
+        "boxes": [
+          [
+            2,
+            12,
+            7,
+            4,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            7,
+            13,
+            -7,
+            9,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            9,
+            13.5,
+            -7,
+            10.0625,
+            14,
+            -6
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            9,
+            13.5,
+            6,
+            10.0625,
+            14,
+            7
+          ]
+        ],
+        "into": 2
+      },
+      {
+        "name": "Lead2",
+        "kind": "runner",
+        "boxes": [
+          [
+            4,
+            13,
+            7,
+            7,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Head1",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 1
+      },
+      {
+        "name": "Head2",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 2
+      }
+    ],
+    "fill": "chain",
+    "order": "columns",
+    "units": {
+      "perPiece": 139,
+      "share": 608
+    },
+    "cavity": [
+      [
+        10,
+        13,
+        -11,
+        19,
+        14,
+        -2
+      ],
+      [
+        10,
+        13,
+        2,
+        19,
+        14,
+        11
+      ]
+    ],
+    "exposure": 3.005,
+    "job": {
+      "stock": true
+    },
+    "fit": 2,
+    "class": "frame",
+    "side": "left"
+  }
+}

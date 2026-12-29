@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castpulley2half",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1029 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castpulley-2-half", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castpulley2half", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castpulley2half" },
+  "work": {
+    "metals": ["iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 101,
+    "exposure": 2.5571,
+    "right": { "exposure": 2.5612 }
+  }
+}

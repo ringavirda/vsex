@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castbreastwheelcentre",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 439 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-breastwheel-centre", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castbreastwheelcentre",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/smallflask-filling-castbreastwheelcentre"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.2159
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "blank": "castrollingmillbed",
+  "size": [
+    46.0,
+    2.5493,
+    16.0
+  ],
+  "form": {
+    "shape": "items/cast-rollingmill-bed-proposed.json",
+    "sha": "728fe3e",
+    "groups": [
+      "Bed"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:forming-rollingmill-we"
+  },
+  "type": "castrollingmillbed",
+  "lie": {
+    "x": {
+      "axis": "z",
+      "offset": 8.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": -2.0
+    },
+    "z": {
+      "axis": "x",
+      "offset": -28.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castrollingmillbed.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castrollingmillbed-right.json"
+    }
+  }
+}

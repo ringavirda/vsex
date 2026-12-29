@@ -1,0 +1,236 @@
+{
+  "code": "forming",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "groupBy": [
+        "forming-planer-*"
+      ]
+    },
+    "fillerOffsets": [
+      {
+        "x": -1,
+        "y": 0,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.5,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMPFillerPort",
+            "face": "north"
+          },
+          {
+            "code": "exlib.BEBehaviorMPFillerPort",
+            "face": "south"
+          }
+        ],
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.5,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 0.5,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 0.5,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": 1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 0.5
+        }
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 0.5,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "z": -1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.5,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        }
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "z": 0
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "z": 1,
+        "collisionBox": {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 0.5
+        }
+      }
+    ]
+  },
+  "class": "iiex.BlockPlaner",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "planer"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "shape": {
+    "base": "iiex:forming/planer",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

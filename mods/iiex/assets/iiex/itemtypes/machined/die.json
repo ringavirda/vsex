@@ -1,0 +1,47 @@
+{
+  "code": "die",
+  "shape": {
+    "base": "iiex:item/rivetdie"
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "rivet",
+        "bolt"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "shapeByType": {
+    "*-bolt": {
+      "base": "iiex:item/boltdie"
+    }
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

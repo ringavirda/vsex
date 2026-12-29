@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/pit-wheel",
+  "name": "Pit Wheel (on the Top)",
+  "aliases": ["iiex:pit wheel (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-takeoff-pitwheel" }],
+  "outputs": [{ "type": "item", "code": "iiex:takeoff-pitwheel" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:handdrill-*",
+        "hits": 1,
+        "cuts": true,
+        "help": "iiex:craftstep-takeoffpitwheel-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-takeoffpitwheel-2"
+      }
+    ]
+  }
+}

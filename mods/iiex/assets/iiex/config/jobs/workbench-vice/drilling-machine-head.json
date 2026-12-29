@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/drilling-machine-head",
+  "name": "Drilling Machine Head (on the Top)",
+  "aliases": ["iiex:drilling machine head (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-drillpress-head" }],
+  "outputs": [{ "type": "item", "code": "iiex:drillpress-head" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 3,
+        "cuts": true,
+        "help": "iiex:craftstep-drillpress-head-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "help": "iiex:craftstep-drillpress-head-2"
+      },
+      { "tool": "iiex:calipers-*", "seconds": 1, "help": "iiex:craftstep-drillpress-head-3" }
+    ]
+  }
+}

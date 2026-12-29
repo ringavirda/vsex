@@ -1,0 +1,2822 @@
+{
+  "domain": "bbm",
+  "steps": [
+    {
+      "id": "blower-barrel@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-barrel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:cast-blower-barrel",
+          "count": 1
+        },
+        {
+          "code": "game:chisel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:file-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:calipers-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:metalbit-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:chisel-*",
+          "hits": 8
+        },
+        {
+          "tool": "iiex:file-*",
+          "hits": 3
+        },
+        {
+          "tool": "iiex:calipers-*",
+          "seconds": 1.0
+        }
+      ]
+    },
+    {
+      "id": "blower-black-n",
+      "makes": {
+        "code": "bbm:blower-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-black",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-black-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-black",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-brown-n",
+      "makes": {
+        "code": "bbm:blower-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-brown",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-brown-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-brown",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-clinker-n",
+      "makes": {
+        "code": "bbm:blower-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-clinker",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-clinker-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-clinker",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-crankwheel@forming-shaper-n",
+      "makes": {
+        "code": "bbm:blower-crankwheel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:blower-crankwheel-bored",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-shaper-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 20
+        }
+      ],
+      "station": "iiex:forming-shaper-n",
+      "mode": "machine"
+    },
+    {
+      "id": "blower-crankwheel-bored@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-crankwheel-bored",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:cast-blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "iiex:handdrill-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:file-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:metalbit-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "iiex:handdrill-*",
+          "hits": 5
+        },
+        {
+          "tool": "iiex:file-*",
+          "hits": 10
+        }
+      ]
+    },
+    {
+      "id": "blower-cream-n",
+      "makes": {
+        "code": "bbm:blower-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-cream",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-cream-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-cream",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-crosshead@forming-drillingpress-n",
+      "makes": {
+        "code": "bbm:blower-crosshead",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:blower-crosshead-planed",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-drillingpress-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-drillingpress-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.74
+        }
+      ]
+    },
+    {
+      "id": "blower-crosshead-planed@forming-shaper-n",
+      "makes": {
+        "code": "bbm:blower-crosshead-planed",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:cast-blower-crosshead",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-shaper-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-shaper-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.74
+        }
+      ]
+    },
+    {
+      "id": "blower-fire-n",
+      "makes": {
+        "code": "bbm:blower-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-fire",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-fire-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-fire",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-gray-n",
+      "makes": {
+        "code": "bbm:blower-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-gray",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-gray-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-gray",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-guide@forming-shaper-n",
+      "makes": {
+        "code": "bbm:blower-guide",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:cast-blower-guide",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-shaper-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-shaper-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.74
+        }
+      ]
+    },
+    {
+      "id": "blower-orange-n",
+      "makes": {
+        "code": "bbm:blower-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-orange",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-orange-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-orange",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-piston@forming-lathe-n",
+      "makes": {
+        "code": "bbm:blower-piston",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:cast-blower-piston",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-lathe-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 2
+        }
+      ],
+      "station": "iiex:forming-lathe-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.93
+        }
+      ]
+    },
+    {
+      "id": "blower-red-n",
+      "makes": {
+        "code": "bbm:blower-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-red",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-red-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-red",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-rod@forming-shaper-n",
+      "makes": {
+        "code": "bbm:blower-rod",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:blower-rod-bored",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-shaper-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-shaper-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.74
+        }
+      ]
+    },
+    {
+      "id": "blower-rod-bored@forming-lathe-n",
+      "makes": {
+        "code": "bbm:blower-rod-bored",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:cast-blower-rod",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-lathe-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-lathe-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.15
+        }
+      ]
+    },
+    {
+      "id": "blower-tan-n",
+      "makes": {
+        "code": "bbm:blower-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-tan",
+          "count": 11
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:trowel-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        {
+          "code": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        {
+          "code": "iiex:bolt",
+          "count": 62
+        },
+        {
+          "code": "game:wrench-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:bearing-plain",
+          "count": 6
+        },
+        {
+          "code": "iiex:mpenergy-shaft-main-ns",
+          "count": 3
+        },
+        {
+          "code": "iiex:shaftkey",
+          "count": 7
+        },
+        {
+          "code": "bbm:blower-throw",
+          "count": 3
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        {
+          "code": "iiex:pinion",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        {
+          "code": "bbm:blower-guide",
+          "count": 6
+        },
+        {
+          "code": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        {
+          "code": "bbm:blower-rod",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-crosshead",
+          "count": 3
+        },
+        {
+          "code": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        {
+          "code": "iiex:bush-brass",
+          "count": 12
+        },
+        {
+          "code": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        {
+          "code": "bbm:blower-piston",
+          "count": 3
+        },
+        {
+          "code": "game:leather-normal-plain",
+          "count": 9
+        },
+        {
+          "code": "bbm:blower-barrel",
+          "count": 3
+        },
+        {
+          "code": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        {
+          "code": "game:metalplate-iron",
+          "count": 25
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "blower-tan-n@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:blower-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-tan",
+          "count": 6
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-blower",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "blower-throw@forming-shaper-n",
+      "makes": {
+        "code": "bbm:blower-throw",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:blower-throw-turned",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-shaper-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-shaper-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.74
+        }
+      ]
+    },
+    {
+      "id": "blower-throw-turned@forming-lathe-n",
+      "makes": {
+        "code": "bbm:blower-throw-turned",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:cast-blower-throw",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-lathe-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 2
+        }
+      ],
+      "station": "iiex:forming-lathe-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.63
+        }
+      ]
+    },
+    {
+      "id": "cast-blower-barrel@casting-floorflask-pit-n",
+      "makes": {
+        "code": "bbm:cast-blower-barrel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 2912,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:drysandcore-cast-blower-barrel",
+          "count": 1
+        },
+        {
+          "code": "bbm:pattern-cast-blower-barrel",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-floorflask-pit-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-floorflask-pit-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-cover@casting-floorflask-floor-n",
+      "makes": {
+        "code": "bbm:cast-blower-cover",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 488,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-cover",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-floorflask-floor-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-floorflask-floor-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-crankwheel@casting-floorflask-floor-n",
+      "makes": {
+        "code": "bbm:cast-blower-crankwheel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 1680,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-crankwheel",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-floorflask-floor-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-floorflask-floor-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-crosshead@casting-floorflask-floor-n",
+      "makes": {
+        "code": "bbm:cast-blower-crosshead",
+        "count": 3
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 795,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-crosshead",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-floorflask-floor-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-floorflask-floor-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-crosssole@casting-longflask-fire-n",
+      "makes": {
+        "code": "bbm:cast-blower-crosssole",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 1936,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-crosssole",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-deck@casting-floorflask-floor-n",
+      "makes": {
+        "code": "bbm:cast-blower-deck",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 550,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-deck",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-floorflask-floor-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-floorflask-floor-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-framehalf@casting-longflask-fire-n",
+      "makes": {
+        "code": "bbm:cast-blower-framehalf",
+        "count": 2
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 1842,
+          "unit": "u"
+        },
+        {
+          "code": "iiex:greensand",
+          "count": 1
+        },
+        {
+          "code": "bbm:pattern-cast-blower-framehalf",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-guide@casting-longflask-fire-n",
+      "makes": {
+        "code": "bbm:cast-blower-guide",
+        "count": 3
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 930,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-guide",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-piston@casting-floorflask-floor-n",
+      "makes": {
+        "code": "bbm:cast-blower-piston",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 809,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-piston",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-floorflask-floor-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-floorflask-floor-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-rod@casting-longflask-fire-n",
+      "makes": {
+        "code": "bbm:cast-blower-rod",
+        "count": 3
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 729,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-rod",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-soleplate@casting-longflask-fire-n",
+      "makes": {
+        "code": "bbm:cast-blower-soleplate",
+        "count": 2
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 1726,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-soleplate",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-throw@casting-longflask-fire-n",
+      "makes": {
+        "code": "bbm:cast-blower-throw",
+        "count": 3
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 3921,
+          "unit": "u"
+        },
+        {
+          "code": "iiex:greensand",
+          "count": 1
+        },
+        {
+          "code": "bbm:pattern-cast-blower-throw",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-blower-toprail@casting-floorflask-floor-n",
+      "makes": {
+        "code": "bbm:cast-blower-toprail",
+        "count": 3
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 411,
+          "unit": "u"
+        },
+        {
+          "code": "bbm:pattern-cast-blower-toprail",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-floorflask-floor-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-floorflask-floor-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "corebox-cast-blower-barrel",
+      "makes": {
+        "code": "bbm:corebox-cast-blower-barrel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 3
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-barrel",
+      "makes": {
+        "code": "bbm:diagram-barrel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-blower",
+      "makes": {
+        "code": "bbm:diagram-blower",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-cover",
+      "makes": {
+        "code": "bbm:diagram-cover",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-crankwheel",
+      "makes": {
+        "code": "bbm:diagram-crankwheel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-crosshead",
+      "makes": {
+        "code": "bbm:diagram-crosshead",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-crosssole",
+      "makes": {
+        "code": "bbm:diagram-crosssole",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-deck",
+      "makes": {
+        "code": "bbm:diagram-deck",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-framehalf",
+      "makes": {
+        "code": "bbm:diagram-framehalf",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-guide",
+      "makes": {
+        "code": "bbm:diagram-guide",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-piston",
+      "makes": {
+        "code": "bbm:diagram-piston",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-rod",
+      "makes": {
+        "code": "bbm:diagram-rod",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-soleplate",
+      "makes": {
+        "code": "bbm:diagram-soleplate",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-throw",
+      "makes": {
+        "code": "bbm:diagram-throw",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-toprail",
+      "makes": {
+        "code": "bbm:diagram-toprail",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "greensandcore-cast-blower-barrel",
+      "makes": {
+        "code": "bbm:greensandcore-cast-blower-barrel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "bbm:corebox-cast-blower-barrel",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:greensand",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-barrel@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-barrel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-barrel",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-cover@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-cover",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-cover",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-crankwheel@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-crankwheel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-crankwheel",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-crosshead@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-crosshead",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 1
+        },
+        {
+          "code": "bbm:diagram-crosshead",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-crosssole@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-crosssole",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-crosssole",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-deck@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-deck",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-deck",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-framehalf@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-framehalf",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-framehalf",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-guide@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-guide",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 1
+        },
+        {
+          "code": "bbm:diagram-guide",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-piston@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-piston",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-piston",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-rod@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-rod",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 1
+        },
+        {
+          "code": "bbm:diagram-rod",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-soleplate@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-soleplate",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "bbm:diagram-soleplate",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-throw@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-throw",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 3
+        },
+        {
+          "code": "bbm:diagram-throw",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "pattern-cast-blower-toprail@crafting-workbench-x",
+      "makes": {
+        "code": "bbm:pattern-cast-blower-toprail",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 1
+        },
+        {
+          "code": "bbm:diagram-toprail",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "metalplate-iron@anvil-x",
+      "makes": {
+        "code": "game:metalplate-iron",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:stock-bloompile4",
+          "count": 1
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "game:anvil-*",
+      "mode": "hand"
+    }
+  ],
+  "names": {
+    "bbm:blower-barrel": "Blowing engine barrel",
+    "bbm:blower-black-n": "Bagge Blowing Machine",
+    "bbm:blower-brown-n": "Bagge Blowing Machine",
+    "bbm:blower-clinker-n": "Bagge Blowing Machine",
+    "bbm:blower-crankwheel": "Blowing engine crank wheel",
+    "bbm:blower-crankwheel-bored": "Bored blowing engine crank wheel",
+    "bbm:blower-cream-n": "Bagge Blowing Machine",
+    "bbm:blower-crosshead": "Blowing engine crosshead",
+    "bbm:blower-crosshead-planed": "Planed blowing engine crosshead",
+    "bbm:blower-fire-n": "Bagge Blowing Machine",
+    "bbm:blower-gray-n": "Bagge Blowing Machine",
+    "bbm:blower-guide": "Blowing engine guide",
+    "bbm:blower-orange-n": "Bagge Blowing Machine",
+    "bbm:blower-piston": "Blowing engine piston",
+    "bbm:blower-red-n": "Bagge Blowing Machine",
+    "bbm:blower-rod": "Blowing engine connecting rod",
+    "bbm:blower-rod-bored": "Bored blowing engine connecting rod",
+    "bbm:blower-tan-n": "Bagge Blowing Machine",
+    "bbm:blower-throw": "Blowing engine crank throw",
+    "bbm:blower-throw-turned": "Turned blowing engine crank throw",
+    "bbm:cast-blower-barrel": "Blowing engine barrel casting",
+    "bbm:cast-blower-cover": "Blowing engine valve cover casting",
+    "bbm:cast-blower-crankwheel": "Blowing engine crank wheel casting",
+    "bbm:cast-blower-crosshead": "Blowing engine crosshead casting",
+    "bbm:cast-blower-crosssole": "Blowing engine cross sole casting",
+    "bbm:cast-blower-deck": "Blowing engine deck plate casting",
+    "bbm:cast-blower-framehalf": "Blowing engine half frame casting",
+    "bbm:cast-blower-guide": "Blowing engine guide casting",
+    "bbm:cast-blower-piston": "Blowing engine piston casting",
+    "bbm:cast-blower-rod": "Blowing engine connecting rod casting",
+    "bbm:cast-blower-soleplate": "Blowing engine sole plate casting",
+    "bbm:cast-blower-throw": "Blowing engine crank throw casting",
+    "bbm:cast-blower-toprail": "Blowing engine top rail casting",
+    "bbm:corebox-cast-blower-barrel": "Blowing engine barrel core box",
+    "bbm:diagram-barrel": "Blowing engine barrel diagram",
+    "bbm:diagram-blower": "Blowing engine diagram",
+    "bbm:diagram-cover": "Blowing engine valve cover diagram",
+    "bbm:diagram-crankwheel": "Blowing engine crank wheel diagram",
+    "bbm:diagram-crosshead": "Blowing engine crosshead diagram",
+    "bbm:diagram-crosssole": "Blowing engine cross sole diagram",
+    "bbm:diagram-deck": "Blowing engine deck plate diagram",
+    "bbm:diagram-framehalf": "Blowing engine half frame diagram",
+    "bbm:diagram-guide": "Blowing engine guide diagram",
+    "bbm:diagram-piston": "Blowing engine piston diagram",
+    "bbm:diagram-rod": "Blowing engine connecting rod diagram",
+    "bbm:diagram-soleplate": "Blowing engine sole plate diagram",
+    "bbm:diagram-throw": "Blowing engine crank throw diagram",
+    "bbm:diagram-toprail": "Blowing engine top rail diagram",
+    "bbm:drysandcore-cast-blower-barrel": "Dry blowing engine barrel core",
+    "bbm:greensandcore-cast-blower-barrel": "Green blowing engine barrel core",
+    "bbm:pattern-cast-blower-barrel": "Blowing engine barrel pattern",
+    "bbm:pattern-cast-blower-cover": "Blowing engine valve cover pattern",
+    "bbm:pattern-cast-blower-crankwheel": "Blowing engine crank wheel pattern",
+    "bbm:pattern-cast-blower-crosshead": "Blowing engine crosshead pattern",
+    "bbm:pattern-cast-blower-crosssole": "Blowing engine cross sole pattern",
+    "bbm:pattern-cast-blower-deck": "Blowing engine deck plate pattern",
+    "bbm:pattern-cast-blower-framehalf": "Blowing engine half frame pattern",
+    "bbm:pattern-cast-blower-guide": "Blowing engine guide pattern",
+    "bbm:pattern-cast-blower-piston": "Blowing engine piston pattern",
+    "bbm:pattern-cast-blower-rod": "Blowing engine connecting rod pattern",
+    "bbm:pattern-cast-blower-soleplate": "Blowing engine sole plate pattern",
+    "bbm:pattern-cast-blower-throw": "Blowing engine crank throw pattern",
+    "bbm:pattern-cast-blower-toprail": "Blowing engine top rail pattern",
+    "game:burnedbrick-black": "Black brick",
+    "game:burnedbrick-brown": "Brown brick",
+    "game:burnedbrick-clinker": "Clinker brick",
+    "game:burnedbrick-cream": "Cream brick",
+    "game:burnedbrick-fire": "Fireclay brick",
+    "game:burnedbrick-gray": "Gray brick",
+    "game:burnedbrick-orange": "Orange brick",
+    "game:burnedbrick-red": "Red brick",
+    "game:burnedbrick-tan": "Tan brick",
+    "game:charcoal": "Charcoal",
+    "game:leather-normal-plain": "Leather",
+    "game:metalplate-iron": "Iron plate",
+    "game:mortar": "Mortar",
+    "game:paper-parchment": "Parchment",
+    "iiex:bearing-plain": "Plain bearing",
+    "iiex:bolt": "Bolts and nuts",
+    "iiex:bush-brass": "Brass bush",
+    "iiex:casting-floorflask-floor-n": "Floor flask",
+    "iiex:casting-floorflask-pit-n": "Pit flask",
+    "iiex:casting-longflask-fire-n": "Long flask",
+    "iiex:cuttings-castiron": "Cast iron cuttings",
+    "iiex:forming-drillingpress-n": "Drilling machine",
+    "iiex:forming-horizontalboring-n": "Boring machine",
+    "iiex:forming-lathe-n": "Engine lathe",
+    "iiex:forming-shaper-n": "Shaping machine",
+    "iiex:greensand": "Green sand",
+    "iiex:hearthmetal-castiron": "Hearth pool (Cast iron)",
+    "iiex:metalbit-castiron": "Cast iron bits",
+    "iiex:mpenergy-shaft-main-ns": "Cast iron shaft",
+    "iiex:patternboard": "Pattern board",
+    "iiex:pinion": "Pinion",
+    "iiex:shaftkey": "Shaft keys",
+    "iiex:stock-bloompile4": "Iron four-bloom pile",
+    "iiex:turnedrod-iron": "Turned iron rod"
+  }
+}

@@ -1,0 +1,1 @@
+Blister steel bloom is the transient shape a cold blister-steel ingot takes on the anvil while it is being crushed rather than forged: never held, never crafted directly. It is workable at any temperature for exactly this reason - crushing is not smithing - and it exists as its own item so ordinary shear-steel smithing on a vanilla blister ingot is untouched.

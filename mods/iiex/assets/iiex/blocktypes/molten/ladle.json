@@ -1,0 +1,377 @@
+{
+  "code": "molten-ladle",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-moltencanals"
+    },
+    "clipActions": [
+      {
+        "clip": "open",
+        "pose": "play",
+        "state": "stopperOpen",
+        "when": 1.0
+      },
+      {
+        "clip": "shut",
+        "pose": "play",
+        "state": "stopperOpen",
+        "when": 0.0
+      },
+      {
+        "clip": "fill",
+        "pose": "frame",
+        "state": "bathLevel"
+      }
+    ],
+    "placed": {
+      "front": "east",
+      "worked": true
+    },
+    "layout": "iiex:molten/ladle",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": -1,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "z": 1,
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 0,
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 1,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": -1,
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": 0,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "allowAttach": true
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": 1,
+        "allowAttach": true
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockLadle",
+  "entityClass": "iiex.BlockEntityLadle",
+  "entityBehaviors": [
+    {
+      "name": "ClipActions"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "stand"
+          },
+          {
+            "name": "bottom",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-metalplate"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "shell1",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-metalplate"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "shell2",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-metalplate"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "shell3",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "floor",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick5"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "lining1",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick6"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "lining2",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick7"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "nozzle",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:clay-fire",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-fireclay"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "lever",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-rod"
+              },
+              {
+                "type": "item",
+                "code": "iiex:lever",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-lever"
+              },
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "drops": [],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:molten/ladle",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Stand/*"
+    ]
+  },
+  "shapeInventory": {
+    "base": "iiex:molten/ladle-held"
+  },
+  "textures": {
+    "front1": {
+      "base": "game:block/clay/refractory/tier1/front1"
+    },
+    "charcoal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "coke": {
+      "base": "game:block/coal/coke"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "resistance": 4.0,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castflywheellargeboss",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 4879 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-flywheellarge-boss", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castflywheellargeboss",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castflywheellargeboss"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 0.7682
+  }
+}

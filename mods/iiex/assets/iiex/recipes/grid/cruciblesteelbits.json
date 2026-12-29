@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Crucible Steel Bits (from work item)",
+    "ingredientPattern": "C,I",
+    "width": 1,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "iiex:metalbit-cruciblesteel",
+      "quantity": 20
+    },
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true
+      },
+      "I": {
+        "type": "item",
+        "code": "game:workitem-cruciblesteel"
+      }
+    }
+  }
+]

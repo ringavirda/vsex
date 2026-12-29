@@ -1,0 +1,984 @@
+{
+  "setup": "molten-solidify",
+  "description": "A copper run of a start and five canals, left to cool after one pour: the start sets first and cuts the run, refuses a pour, and refuses the chisel while it is hot. After the calendar runs on, every cell under 0.3 of the melting point is chiselled out with the hammer in the off hand, the run is one network again, and a second pour crosses it to the far end.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "a": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n1"
+      },
+      "b": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n2"
+      },
+      "c": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n3"
+      },
+      "d": {
+        "run": "line",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ],
+        "id": "n4"
+      },
+      "P": {
+        "id": "end",
+        "code": "iiex:molten-canal-straight-fire-we"
+      },
+      "g": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "SabcdP"
+      ],
+      "0": [
+        "gggggg"
+      ]
+    }
+  },
+  "steps": [],
+  "seconds": 60,
+  "steady": [
+    55,
+    58
+  ],
+  "record": {
+    "runs": {
+      "line": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    },
+    "machines": {
+      "start": {
+        "series": {
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "step": {
+            "delta": {
+              "member": "CellAmount"
+            },
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "n1": {
+        "series": {
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "step": {
+            "delta": {
+              "member": "CellAmount"
+            },
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "n2": {
+        "series": {
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "step": {
+            "delta": {
+              "member": "CellAmount"
+            },
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "n3": {
+        "series": {
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "step": {
+            "delta": {
+              "member": "CellAmount"
+            },
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "n4": {
+        "series": {
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "step": {
+            "delta": {
+              "member": "CellAmount"
+            },
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      },
+      "end": {
+        "series": {
+          "amount": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "step": {
+            "delta": {
+              "member": "CellAmount"
+            },
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "plug"
+              },
+              {
+                "when": {
+                  "member": "CellAmount",
+                  "min": 1
+                },
+                "word": "liquid"
+              },
+              "empty"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "the start sets before the canal behind it: that canal is never a plug while the start is liquid",
+      "never": {
+        "all": [
+          {
+            "series": "n1.state",
+            "equals": "plug"
+          },
+          {
+            "series": "start.state",
+            "equals": "liquid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "says": "a plug takes no metal while it is set",
+      "never": {
+        "all": [
+          {
+            "series": "start.state",
+            "equals": "plug"
+          },
+          {
+            "series": "start.step",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "says": "the second pour reaches the far end of the run, which the plugs had cut off",
+      "window": "steady",
+      "always": {
+        "series": "end.state",
+        "equals": "liquid"
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 10,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "same": {
+              "of": "end"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 20,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "start"
+              },
+              "member": "Solidified",
+              "equals": true
+            },
+            "max": 60,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "Solidified",
+            "equals": true
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "IsConnectionBroken",
+            "args": [],
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n1"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "CanReceive",
+            "args": [
+              {
+                "stack": "game:ingot-copper"
+              }
+            ],
+            "returns": false
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "ReceiveLiquidMetal",
+            "args": [
+              {
+                "stack": "game:ingot-copper"
+              },
+              40,
+              1130
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "max": 30
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "IsHardened",
+            "equals": false
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "start"
+            },
+            "method": "ClearSolidified",
+            "args": []
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "start"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            },
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "Solidified",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        }
+      ]
+    },
+    {
+      "at": 22,
+      "steps": [
+        {
+          "repeat": {
+            "until": {
+              "at": {
+                "of": "n1"
+              },
+              "member": "IsHardened",
+              "equals": true
+            },
+            "max": 40,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n1"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n2"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n3"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n4"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "end"
+            },
+            "member": "IsHardened",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellTemperature",
+            "max": 325.2
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "start"
+            },
+            "returns": true,
+            "offHand": {
+              "stack": "game:hammer-iron"
+            },
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "attribute": {
+              "key": "durability",
+              "equals": 1998
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "member": "Nodes.Count",
+            "equals": 1
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n1"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "member": "Nodes.Count",
+            "equals": 2
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n2"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "member": "Nodes.Count",
+            "equals": 3
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n3"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "member": "Nodes.Count",
+            "equals": 4
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "n4"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "member": "Nodes.Count",
+            "equals": 5
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "end"
+            },
+            "returns": true,
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "member": "Nodes.Count",
+            "equals": 6
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n1"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n2"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n3"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n4"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "end"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n1"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n2"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n3"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "n4"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "end"
+            },
+            "member": "CellAmount",
+            "equals": 0
+          }
+        }
+      ]
+    },
+    {
+      "at": 30,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "start"
+            },
+            "network": "molten",
+            "same": {
+              "of": "end"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 32,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 33,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 45,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "end"
+            },
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "end"
+            },
+            "member": "Solidified",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

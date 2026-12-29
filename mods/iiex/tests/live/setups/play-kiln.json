@@ -1,0 +1,1794 @@
+{
+  "setup": "play-kiln",
+  "live": "playthrough",
+  "description": "The calcining kiln built and worked from play-kiln-foundry's castings. The design table and the workbench of play-stations are placed at (12, 0, 3) and (15, 0, 3) and an anvil at (12, 0, 8); the kiln, top hopper and bedding floor diagrams are drawn, and the core, eight draw eyes, cone, head, fire-brick top hopper and cream-brick bedding floor are crafted from them, the eyes from the eight frames and eight doors, the cone from its casting and eight floor plates, the head from its casting, four ring segments and the four bolts. Seven bands and two thin hoops are smithed at the anvil from nine iron ingots at 1100 C. The 91 fire bricks of calcining-kiln-build's shell are laid round the core at (5, 0, 5), six bands and both hoops are put on by hand, each with the hammer in the off hand, the cone, head and hopper are placed and the eyes are set in pairs as that file sets them; the kiln stands idle and unformed with 16 cells outlined until the last band goes on at (3, 3, 3), and then reads formed, with no outline, still idle. The wrong-brick variant lays a refractory brick in the fifth course and fails formed. The bedding floor is placed at (20, 0, 3) and built at the player's cost. 36 crushed iron under 2 bituminous coal are bedded, read as a right kiln mix, dug as kiln charge and dropped in the top hopper, which empties the whole load into the column under the eye at (4, 1, 3); its door is opened and a flame held to it, and after 16 hours the pile at (4, 1, 4) is drawn by shovel until the shaft is empty, 36 roasted ironstone. The emptied column goes out. 27 flint under 2 coal, a right flint mix, are charged the same way, the eye lit again, and after 16 hours drawn out as 27 calcined flint. A third charge of 36 crushed iron under 2 coal is laid in and lit, and the stage ends with it roasting. The pack takes one run each of play-kiln-foundry (the castings, four bolts and the trowel) and play-stations; nothing is granted. Live only: the harness has no player to dig with.",
+  "timeout": 6000,
+  "plot": [
+    32,
+    16,
+    16
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "load": [
+    "game:claybricks-good-fire",
+    "game:refractorybricks-good-tier1",
+    "game:burnedbrick-fire",
+    "game:burnedbrick-cream",
+    "game:mortar",
+    "game:metalplate-iron",
+    "game:metalnailsandstrips-iron",
+    "game:charcoal",
+    "game:paper-parchment",
+    "game:hammer-iron",
+    "game:chisel-iron",
+    "game:anvil-*",
+    "game:ingot-iron",
+    "game:workitem-iron",
+    "game:shovel-iron",
+    "game:crushed-iron",
+    "game:flint",
+    "game:ore-bituminouscoal",
+    "game:calcined-flint"
+  ],
+  "steps": [
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          12,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          15,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "place": {
+        "id": "anvil-bench",
+        "code": "game:anvil-iron",
+        "at": [
+          12,
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-furnace-kiln",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-hopper-top",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-ore-beddingfloor",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:furnace-kilncore-fire-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:furnace-kilneye-left-n",
+        "times": 8,
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:furnace-kilncone"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:furnace-kilnhead"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:hopper-top-fire",
+        "at": {
+          "of": "bench"
+        },
+        "recipe": "iiex:top hopper (fire brick)"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:ore-beddingfloor-cream-n",
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:band"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:band"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:band"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:band"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:band"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:band"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:band"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:hoop-thin"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "with": {
+          "stack": "game:ingot-iron",
+          "temperature": 1100
+        },
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "call": {
+        "at": {
+          "of": "anvil-bench"
+        },
+        "method": "Smith",
+        "args": [
+          "iiex:hoop-thin"
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "kiln",
+        "code": "iiex:furnace-kilncore-fire-n",
+        "at": [
+          5,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "StructureComplete",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "State",
+        "matches": "Idle"
+      }
+    },
+    {
+      "use": {
+        "at": [
+          3,
+          0,
+          4
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          3,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          7,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          3,
+          1,
+          6
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          7,
+          1,
+          6
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          3,
+          2,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          3,
+          4,
+          3
+        ],
+        "with": {
+          "stack": "iiex:hoop-thin"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "use": {
+        "at": [
+          3,
+          5,
+          3
+        ],
+        "with": {
+          "stack": "iiex:hoop-thin"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "place": {
+        "id": "cone",
+        "code": "iiex:furnace-kilncone",
+        "at": [
+          5,
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "head",
+        "code": "iiex:furnace-kilnhead",
+        "at": [
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "hopper",
+        "code": "iiex:hopper-top-fire",
+        "at": [
+          5,
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          1,
+          7
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "e",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          1,
+          7
+        ],
+        "block": "iiex:furnace-kilneye-left-s"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          5,
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          1,
+          7
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "e",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          5,
+          1,
+          7
+        ],
+        "block": "iiex:furnace-kilneye-right-s"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          6,
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          7,
+          1,
+          7
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "w",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          6,
+          1,
+          7
+        ],
+        "block": "iiex:furnace-kilneye-right-s"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          6,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          7,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "w",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "block": "iiex:furnace-kilneye-left-n"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          5,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "w",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          5,
+          1,
+          3
+        ],
+        "block": "iiex:furnace-kilneye-right-n"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          5,
+          1,
+          3
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "w",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "block": "iiex:furnace-kilneye-right-n"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          0,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          3,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "s",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          1,
+          5
+        ],
+        "block": "iiex:furnace-kilneye-left-w"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          10,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          7,
+          1,
+          4
+        ],
+        "with": {
+          "stack": "iiex:furnace-kilneye-left-n"
+        },
+        "face": "s",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          7,
+          1,
+          5
+        ],
+        "block": "iiex:furnace-kilneye-right-e"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          3,
+          3,
+          3
+        ],
+        "block": "game:claybricks-good-fire"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          7,
+          3,
+          7
+        ],
+        "block": "game:claybricks-good-fire"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          5,
+          3,
+          5
+        ],
+        "block": "game:claybricks-good-fire"
+      }
+    },
+    {
+      "wait": {
+        "seconds": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "StructureComplete",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "IncompleteOutline().Count",
+        "equals": 16
+      }
+    },
+    {
+      "use": {
+        "at": [
+          3,
+          3,
+          3
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 0
+      }
+    },
+    {
+      "wait": {
+        "seconds": 5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "StructureComplete",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "IncompleteOutline().Count",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "State",
+        "matches": "Idle"
+      }
+    },
+    {
+      "place": {
+        "id": "floor",
+        "code": "iiex:ore-beddingfloor-cream-n",
+        "at": [
+          20,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "floor"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:crushed-iron",
+          "count": 36
+        },
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:ore-bituminouscoal",
+          "count": 2
+        },
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "Bed.KilnGradeKey",
+        "equals": "iiex:beddingfloor-kiln-right"
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "floor",
+          "cell": [
+            1,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:shovel-iron"
+        },
+        "take": true
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:kilncharge",
+            "count": 36
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:kilncharge",
+        "count": 36
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:kilncharge"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "hopper"
+        },
+        "face": "u",
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hopper"
+        },
+        "member": "TankCount",
+        "equals": 36
+      }
+    },
+    {
+      "advance": {
+        "hours": 1
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hopper"
+        },
+        "member": "TankCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 36
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "control": "door"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "member": "MainOpen",
+        "equals": true
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          4,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "LitColumns",
+        "equals": 1
+      }
+    },
+    {
+      "advance": {
+        "hours": 16
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "kiln"
+          },
+          "member": "ShaftChargeUnits",
+          "equals": 0
+        },
+        "max": 20,
+        "steps": [
+          {
+            "break": {
+              "at": [
+                4,
+                1,
+                4
+              ],
+              "with": {
+                "stack": "game:shovel-iron"
+              },
+              "take": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:flint",
+          "count": 27
+        },
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:ore-bituminouscoal",
+          "count": 2
+        },
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "Bed.KilnGradeKey",
+        "equals": "iiex:beddingfloor-kiln-flint-right"
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "floor",
+          "cell": [
+            1,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:shovel-iron"
+        },
+        "take": true
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:kilncharge",
+            "count": 27
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:kilncharge",
+        "count": 27
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:kilncharge"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "hopper"
+        },
+        "face": "u",
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hopper"
+        },
+        "member": "TankCount",
+        "equals": 27
+      }
+    },
+    {
+      "advance": {
+        "hours": 1
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hopper"
+        },
+        "member": "TankCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 27
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "LitColumns",
+        "equals": 0
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "member": "MainOpen",
+        "equals": true
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          4,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "LitColumns",
+        "equals": 1
+      }
+    },
+    {
+      "advance": {
+        "hours": 16
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "select": {
+        "slot": 8
+      }
+    },
+    {
+      "repeat": {
+        "until": {
+          "at": {
+            "of": "kiln"
+          },
+          "member": "ShaftChargeUnits",
+          "equals": 0
+        },
+        "max": 16,
+        "steps": [
+          {
+            "break": {
+              "at": [
+                4,
+                1,
+                4
+              ],
+              "with": {
+                "stack": "game:shovel-iron"
+              },
+              "take": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:crushed-iron",
+          "count": 36
+        },
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:ore-bituminouscoal",
+          "count": 2
+        },
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "Bed.KilnGradeKey",
+        "equals": "iiex:beddingfloor-kiln-right"
+      }
+    },
+    {
+      "break": {
+        "at": {
+          "of": "floor",
+          "cell": [
+            1,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:shovel-iron"
+        },
+        "take": true
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:kilncharge",
+            "count": 36
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "code": "iiex:kilncharge",
+        "count": 36
+      }
+    },
+    {
+      "select": {
+        "code": "iiex:kilncharge"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "hopper"
+        },
+        "face": "u",
+        "keys": [
+          "ctrl"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hopper"
+        },
+        "member": "TankCount",
+        "equals": 36
+      }
+    },
+    {
+      "advance": {
+        "hours": 1
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "hopper"
+        },
+        "member": "TankCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "ShaftChargeUnits",
+        "equals": 36
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "LitColumns",
+        "equals": 0
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          1,
+          3
+        ],
+        "member": "MainOpen",
+        "equals": true
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          4,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "kiln"
+        },
+        "member": "LitColumns",
+        "equals": 1
+      }
+    }
+  ],
+  "seconds": 10,
+  "layout": {
+    "origin": [
+      3,
+      3
+    ],
+    "legend": {
+      "#": {
+        "code": "game:claybricks-good-fire"
+      },
+      "w": {
+        "code": "game:refractorybricks-good-tier1"
+      }
+    },
+    "layers": {
+      "5": [
+        "#####",
+        "#...#",
+        "#...#",
+        "#...#",
+        "#####"
+      ],
+      "4": [
+        "#####",
+        "#...#",
+        "#.#.#",
+        "#...#",
+        "#####"
+      ],
+      "3": [
+        "#####",
+        "#...#",
+        "#.#.#",
+        "#...#",
+        "#####"
+      ],
+      "2": [
+        "#####",
+        "#...#",
+        "#.#.#",
+        "#...#",
+        "#####"
+      ],
+      "1": [
+        "#...#",
+        "#...#",
+        ".....",
+        "#...#",
+        "#...#"
+      ],
+      "0": [
+        "#...#",
+        "#####",
+        ".#.#.",
+        "#####",
+        "#...#"
+      ]
+    }
+  },
+  "record": {
+    "machines": {
+      "kiln": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "member": "State",
+                "lower": true
+              }
+            ]
+          },
+          "outline": {
+            "member": "IncompleteOutline().Count",
+            "unit": "u"
+          },
+          "formed": {
+            "when": {
+              "at": {
+                "of": "kiln"
+              },
+              "member": "StructureComplete",
+              "equals": true
+            },
+            "then": 1,
+            "else": 0,
+            "unit": "u"
+          },
+          "lit": {
+            "member": "LitColumns",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "formed",
+      "says": "the kiln stands formed",
+      "window": "steady",
+      "always": {
+        "series": "kiln.formed",
+        "equals": 1
+      }
+    },
+    {
+      "id": "lit",
+      "says": "the third charge roasts in one lit column",
+      "always": {
+        "series": "kiln.lit",
+        "equals": 1
+      }
+    }
+  ],
+  "variants": {
+    "wrong-brick": {
+      "layers": {
+        "4": [
+          "     ",
+          "     ",
+          "  w  ",
+          "     ",
+          "     "
+        ]
+      },
+      "fails": "formed"
+    }
+  },
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-kiln-foundry": 1,
+      "iiex/setups/play-stations": 1
+    },
+    "gathered": {
+      "game:claybricks-good-fire": 91,
+      "game:burnedbrick-fire": 3,
+      "game:burnedbrick-cream": 7,
+      "game:mortar": 2,
+      "game:metalplate-iron": 2,
+      "game:metalnailsandstrips-iron": 26,
+      "game:charcoal": 3,
+      "game:paper-parchment": 3,
+      "game:hammer-iron": 1,
+      "game:chisel-iron": 1,
+      "game:ingot-iron": 9,
+      "game:anvil-iron": 1,
+      "game:shovel-iron": 1,
+      "game:crushed-iron": 72,
+      "game:flint": 27,
+      "game:ore-bituminouscoal": 6
+    },
+    "ends": {
+      "stacks": {
+        "iiex:roasted-ironstone": 36,
+        "game:calcined-flint": 27
+      },
+      "standing": [
+        "game:claybricks-good-fire",
+        "iiex:bandedbrick-*",
+        "iiex:hoopedbrick-*",
+        "iiex:furnace-kilncone",
+        "iiex:furnace-kilnhead",
+        "iiex:hopper-top-fire",
+        "iiex:furnace-kilncore-fire-*",
+        "iiex:ore-beddingfloor-cream-*"
+      ]
+    }
+  }
+}

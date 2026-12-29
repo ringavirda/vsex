@@ -1,0 +1,39 @@
+{
+  "name": "Blast Furnace Top",
+  "ingredientPattern": "PR,N_",
+  "width": 2,
+  "height": 2,
+  "attributes": {
+    "diagram": "iiex:diagram-furnace-blast",
+    "consumeDiagram": false
+  },
+  "showInCreatedBy": false,
+  "output": {
+    "type": "block",
+    "code": "iiex:furnace-coldblasttop-n"
+  },
+  "ingredients": {
+    "P": {
+      "type": "item",
+      "code": "game:metalplate-*",
+      "name": "metal",
+      "allowedVariants": [
+        "iron"
+      ],
+      "quantity": 3
+    },
+    "R": {
+      "type": "item",
+      "code": "iiex:pullhook"
+    },
+    "N": {
+      "type": "item",
+      "code": "game:metalnailsandstrips-*",
+      "name": "metal",
+      "allowedVariants": [
+        "iron"
+      ],
+      "quantity": 8
+    }
+  }
+}

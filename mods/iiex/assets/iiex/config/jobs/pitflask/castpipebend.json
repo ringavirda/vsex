@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castpipebend",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1300 }],
+  "outputs": [{ "type": "item", "code": "iiex:castpipe-bend", "quantity": 2 }],
+  "needs": { "tool": "iiex:pattern-castpipebend", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castpipebend" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 100,
+    "core": "iiex:drysandcore-castpipebend",
+    "exposure": 2.82
+  }
+}

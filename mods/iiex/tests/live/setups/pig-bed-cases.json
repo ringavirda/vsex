@@ -1,0 +1,6430 @@
+{
+  "setup": "pig-bed-cases",
+  "description": "Six sand casting beds side by side, each dug into its own 4 by 6 pit and fed by a canal start whose pour a call stands in for the tap: one poured with no channel carved, one carved with the main channel and no sow, one holding slag when iron is offered, one hot sow tried with an empty hand, then harvested into pigs, its channels shaken out and its sow re-carved, one filled with iron only just over its melting point, and one carved whole and poured 8 000 u. The slag bed's sow row stands at 1 425 u when the pours end: twenty slag pours of 100 u offer 2 000 u, the main channel keeps 555 and the canal run the 20 u of its skin, and the basin passes the rest on to the sow and stands empty, 19 slag bricks of 75 u.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "A": {
+        "id": "start1",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "k": {
+        "run": "feed1",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "1": {
+        "id": "bed1",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "a": {
+        "cells": "bed1"
+      },
+      "K": {
+        "id": "end1",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "B": {
+        "id": "start2",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "l": {
+        "run": "feed2",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "2": {
+        "id": "bed2",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "b": {
+        "cells": "bed2"
+      },
+      "L": {
+        "id": "end2",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "C": {
+        "id": "start3",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "m": {
+        "run": "feed3",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "3": {
+        "id": "bed3",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "c": {
+        "cells": "bed3"
+      },
+      "M": {
+        "id": "end3",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "D": {
+        "id": "start4",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "n": {
+        "run": "feed4",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "4": {
+        "id": "bed4",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "d": {
+        "cells": "bed4"
+      },
+      "N": {
+        "id": "end4",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "E": {
+        "id": "start5",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "o": {
+        "run": "feed5",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "5": {
+        "id": "bed5",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "e": {
+        "cells": "bed5"
+      },
+      "O": {
+        "id": "end5",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "F": {
+        "id": "start6",
+        "code": "iiex:molten-canal-start-fire-n"
+      },
+      "p": {
+        "run": "feed6",
+        "code": "iiex:molten-canal-straight-fire-ns",
+        "family": [
+          "iiex:molten-canal-straight-fire-*"
+        ]
+      },
+      "6": {
+        "id": "bed6",
+        "code": "iiex:casting-sandbed-n"
+      },
+      "f": {
+        "cells": "bed6"
+      },
+      "P": {
+        "id": "end6",
+        "code": "iiex:molten-canal-straight-fire-ns"
+      },
+      "#": {
+        "code": "game:rock-granite"
+      }
+    },
+    "layers": {
+      "1": [
+        "###############################",
+        "#aaaa#bbbb#cccc#dddd#eeee#ffff#",
+        "#aaaa#bbbb#cccc#dddd#eeee#ffff#",
+        "#aaaa#bbbb#cccc#dddd#eeee#ffff#",
+        "#aaaa#bbbb#cccc#dddd#eeee#ffff#",
+        "#aaaa#bbbb#cccc#dddd#eeee#ffff#",
+        "#1aaa#2bbb#3ccc#4ddd#5eee#6fff#",
+        "#K####L####M####N####O####P####",
+        ".k....l....m....n....o....p....",
+        ".A....B....C....D....E....F...."
+      ],
+      "0": [
+        "###############################",
+        "###############################",
+        "###############################",
+        "###############################",
+        "###############################",
+        "###############################",
+        "###############################",
+        "###############################",
+        "###############################",
+        "###############################"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "complete": {
+        "of": "bed1"
+      }
+    },
+    {
+      "complete": {
+        "of": "bed2"
+      }
+    },
+    {
+      "complete": {
+        "of": "bed3"
+      }
+    },
+    {
+      "complete": {
+        "of": "bed4"
+      }
+    },
+    {
+      "complete": {
+        "of": "bed5"
+      }
+    },
+    {
+      "complete": {
+        "of": "bed6"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          6,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          11,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          13,
+          1,
+          6
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          16,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          1,
+          6
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          21,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          23,
+          1,
+          6
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          26,
+          1,
+          6
+        ],
+        "control": "basin",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          6
+        ],
+        "control": "row1",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          5
+        ],
+        "control": "row2",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          4
+        ],
+        "control": "row3",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          3
+        ],
+        "control": "row4",
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          28,
+          1,
+          2
+        ],
+        "control": "row5",
+        "returns": true
+      }
+    }
+  ],
+  "seconds": 520,
+  "record": {
+    "machines": {
+      "bed1": {
+        "series": {
+          "basin": {
+            "at": [
+              1,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              1,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              3,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1c": {
+            "at": [
+              3,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellTemperature",
+            "unit": "C"
+          },
+          "row3": {
+            "at": [
+              3,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    1,
+                    1,
+                    6
+                  ],
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "filling"
+              },
+              "dry"
+            ]
+          }
+        }
+      },
+      "end1": {
+        "series": {
+          "cell": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "solid"
+              },
+              "molten"
+            ]
+          }
+        }
+      },
+      "bed2": {
+        "series": {
+          "basin": {
+            "at": [
+              6,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              6,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              8,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1c": {
+            "at": [
+              8,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellTemperature",
+            "unit": "C"
+          },
+          "row3": {
+            "at": [
+              8,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    6,
+                    1,
+                    6
+                  ],
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "filling"
+              },
+              "dry"
+            ]
+          }
+        }
+      },
+      "end2": {
+        "series": {
+          "cell": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "solid"
+              },
+              "molten"
+            ]
+          }
+        }
+      },
+      "bed3": {
+        "series": {
+          "basin": {
+            "at": [
+              11,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              11,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              13,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1c": {
+            "at": [
+              13,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellTemperature",
+            "unit": "C"
+          },
+          "row3": {
+            "at": [
+              13,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    11,
+                    1,
+                    6
+                  ],
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "filling"
+              },
+              "dry"
+            ]
+          }
+        }
+      },
+      "end3": {
+        "series": {
+          "cell": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "solid"
+              },
+              "molten"
+            ]
+          }
+        }
+      },
+      "bed4": {
+        "series": {
+          "basin": {
+            "at": [
+              16,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              16,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1c": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellTemperature",
+            "unit": "C"
+          },
+          "row3": {
+            "at": [
+              18,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    16,
+                    1,
+                    6
+                  ],
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "filling"
+              },
+              "dry"
+            ]
+          }
+        }
+      },
+      "end4": {
+        "series": {
+          "cell": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "solid"
+              },
+              "molten"
+            ]
+          }
+        }
+      },
+      "bed5": {
+        "series": {
+          "basin": {
+            "at": [
+              21,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              21,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              23,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1c": {
+            "at": [
+              23,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellTemperature",
+            "unit": "C"
+          },
+          "row3": {
+            "at": [
+              23,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    21,
+                    1,
+                    6
+                  ],
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "filling"
+              },
+              "dry"
+            ]
+          }
+        }
+      },
+      "end5": {
+        "series": {
+          "cell": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "solid"
+              },
+              "molten"
+            ]
+          }
+        }
+      },
+      "bed6": {
+        "series": {
+          "basin": {
+            "at": [
+              26,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "main": {
+            "at": [
+              26,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1": {
+            "at": [
+              28,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "row1c": {
+            "at": [
+              28,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellTemperature",
+            "unit": "C"
+          },
+          "row3": {
+            "at": [
+              28,
+              1,
+              4
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "unit": "u"
+          },
+          "rows": {
+            "sum": [
+              {
+                "at": [
+                  28,
+                  1,
+                  6
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  28,
+                  1,
+                  5
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  28,
+                  1,
+                  4
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  28,
+                  1,
+                  3
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              },
+              {
+                "at": [
+                  28,
+                  1,
+                  2
+                ],
+                "member": "BEBehaviorMoltenCell.CellAmount"
+              }
+            ],
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    26,
+                    1,
+                    6
+                  ],
+                  "member": "BEBehaviorMoltenCell.CellAmount",
+                  "min": 1
+                },
+                "word": "filling"
+              },
+              "dry"
+            ]
+          }
+        }
+      },
+      "end6": {
+        "series": {
+          "cell": {
+            "member": "CellAmount",
+            "unit": "u"
+          },
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "solid"
+              },
+              "molten"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 7,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 15,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 19,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 23,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start1"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 7,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 15,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 19,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 23,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 27,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 29,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 33,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 35,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 37,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 39,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start2"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 7,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 15,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 19,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 23,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 27,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 29,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 33,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 35,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 37,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 39,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:slag"
+            },
+            100,
+            1400
+          ]
+        }
+      }
+    },
+    {
+      "at": 60,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 62,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 64,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 66,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 68,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 70,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start3"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 7,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 15,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 19,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 23,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 27,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 29,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 33,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 35,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 37,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 39,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 41,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 43,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 45,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 47,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 49,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 51,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 53,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 55,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 57,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 59,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 61,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 63,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 4,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 6,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 7,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 8,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 10,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 12,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 14,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 15,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 16,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 18,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 19,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 20,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 22,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 23,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 24,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 26,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 27,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 28,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 29,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 30,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 32,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start5"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            100,
+            1180
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 7,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 15,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 19,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 23,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 27,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 29,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 31,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 33,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 35,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 37,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 39,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 41,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 43,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 45,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 47,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 49,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 51,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 53,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 55,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 57,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 59,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 61,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 63,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 65,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 67,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 69,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 71,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 73,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 75,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 77,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 79,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 81,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 83,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 85,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 87,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 89,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 91,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 93,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 95,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 97,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 99,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 101,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 103,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 105,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 107,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 109,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 111,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 113,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 115,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 117,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 119,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 121,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 123,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 125,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 127,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 129,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 131,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 133,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 135,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 137,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 139,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 141,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 143,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 145,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 147,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 149,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 151,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 153,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 155,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 157,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 159,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 161,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 163,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 165,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 167,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 169,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 171,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 173,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 175,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 177,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 179,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 181,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 183,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 185,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 187,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 189,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 191,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 193,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 195,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 197,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 199,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 201,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 203,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 205,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 207,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 209,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 211,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 213,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 215,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 217,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 219,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 221,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 223,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 225,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 227,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 229,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 231,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 233,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 235,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 237,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 239,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 241,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 243,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 245,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 247,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 249,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 251,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 253,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 255,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 257,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 259,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 261,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 263,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 265,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 267,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 269,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 271,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 273,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 275,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 277,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 279,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 281,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 283,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 285,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 287,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 289,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 291,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 293,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 295,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 297,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 299,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 301,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 303,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 305,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 307,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 309,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 311,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 313,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 315,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 317,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 319,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start6"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            50,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 125,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 1620
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              23,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 1620
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "control": "row1",
+            "returns": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 1620
+          }
+        },
+        {
+          "expect": {
+            "slot": 0,
+            "code": null
+          }
+        }
+      ]
+    },
+    {
+      "at": 325,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              6,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 200
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              6,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 555
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              8,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              13,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 1400,
+            "max": 1450
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              13,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellMetalType",
+            "equals": "iiex:slag"
+          }
+        },
+        {
+          "repeat": {
+            "until": {
+              "at": [
+                18,
+                1,
+                6
+              ],
+              "member": "BEBehaviorMoltenCell.CellTemperature",
+              "max": 100
+            },
+            "max": 30,
+            "steps": [
+              {
+                "advance": {
+                  "hours": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "control": "row1",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:pig",
+            "count": 18
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              23,
+              1,
+              6
+            ],
+            "control": "row1",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:pig",
+            "count": 36
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              6,
+              1,
+              6
+            ],
+            "control": "basin",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:metalbit-pigiron",
+            "count": 159
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              13,
+              1,
+              6
+            ],
+            "control": "row1",
+            "returns": true,
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "iiex:slagbrick",
+            "count": 19
+          }
+        }
+      ]
+    },
+    {
+      "at": 326,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              16,
+              1,
+              6
+            ],
+            "control": "basin",
+            "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              16,
+              1,
+              6
+            ],
+            "control": "basin",
+            "returns": true
+          }
+        },
+        {
+          "call": {
+            "at": {
+              "of": "bed4"
+            },
+            "method": "BeginFill",
+            "args": [
+              {
+                "X": 0.5,
+                "Y": 1,
+                "Z": 0.5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": 328,
+      "step": {
+        "call": {
+          "at": {
+            "of": "bed4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 332,
+      "step": {
+        "call": {
+          "at": {
+            "of": "bed4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 336,
+      "step": {
+        "call": {
+          "at": {
+            "of": "bed4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 340,
+      "step": {
+        "call": {
+          "at": {
+            "of": "bed4"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "iiex:ingot-pigiron"
+            },
+            200,
+            1250
+          ]
+        }
+      }
+    },
+    {
+      "at": 333,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              16,
+              1,
+              5
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "equals": 0
+          }
+        },
+        {
+          "interact": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "control": "row1",
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 360,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              18,
+              1,
+              6
+            ],
+            "member": "BEBehaviorMoltenCell.CellAmount",
+            "min": 100
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "a",
+      "says": "poured with no channel carved, the basin holds its 200 and no uncarved sand takes metal",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "bed1.basin",
+            "equals": 200
+          },
+          {
+            "series": "bed1.main",
+            "equals": 0
+          },
+          {
+            "series": "bed1.row1",
+            "equals": 0
+          },
+          {
+            "series": "bed1.row3",
+            "equals": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "says": "the metal the basin cannot take backs up in the canal",
+      "window": "steady",
+      "always": {
+        "series": "end1.cell",
+        "min": 40
+      }
+    },
+    {
+      "id": "c",
+      "says": "a fully carved bed fills most of its five sows, 8 100 at most, and no more",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "bed6.rows",
+            "min": 5000
+          },
+          {
+            "series": "bed6.rows",
+            "max": 8100
+          }
+        ]
+      }
+    }
+  ],
+  "steady": [
+    505,
+    519
+  ]
+}

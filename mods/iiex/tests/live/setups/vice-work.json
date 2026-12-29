@@ -1,0 +1,346 @@
+{
+  "setup": "vice-work",
+  "description": "The workbench is built (five planks in the hotbar and a bolt in hand pay the top in one click, the leg vice pays the face vice) and its face vice works the cast main shaft. The cast blank is seated by one click on the vice and shuts in the jaws. A chisel with the hammer, the hammer worked with tongs in the off hand, and the hand drill before the file each move no step. The three steps then go in order: file, hand drill, file. The finished shaft waits in the jaws with its bit until an empty hand takes both. The cast blank, the file and the hand drill are granted, standing for the pattern casting and the fitter's kit.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "game:plank-oak",
+          "count": 5
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:bolt"
+        }
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ViceFitted",
+        "matches": "false"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:legvice"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ViceFitted",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          0,
+          0,
+          1
+        ],
+        "control": "vice",
+        "with": {
+          "stack": "iiex:castshaft"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ViceLoaded",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ViceOpen",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "game:chisel-iron"
+        },
+        "seconds": 4,
+        "offHand": {
+          "stack": "game:hammer-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "offHand": {
+          "stack": "game:tongs"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:handdrill-iron"
+        },
+        "seconds": 4.2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:file-iron"
+        },
+        "seconds": 5.2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:handdrill-iron"
+        },
+        "seconds": 4.2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "iiex:file-iron"
+        },
+        "seconds": 2.7
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "PieceInVice",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "SequenceStep",
+        "equals": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          0,
+          0,
+          1
+        ],
+        "control": "vice",
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "PieceInVice",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ViceLoaded",
+        "equals": false
+      }
+    },
+    {
+      "expect": {
+        "slot": 0,
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "count": 1
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "iiex:metalbit-castiron",
+        "count": 1
+      }
+    }
+  ],
+  "seconds": 30,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:chisel-iron": 1,
+      "game:tongs": 1,
+      "game:hammer-iron": 1,
+      "game:plank-oak": 5
+    },
+    "grants": [
+      {
+        "code": "iiex:castshaft",
+        "count": 1,
+        "until": "CL2"
+      },
+      {
+        "code": "iiex:file-iron",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:handdrill-iron",
+        "count": 1,
+        "until": "CL1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "shape": "pitflask-filling-castcasingplates-right-proposed.json",
+  "pour": {
+    "station": "pit",
+    "mould": "open",
+    "cast": "castcasingplates",
+    "pattern": "pattern-castcasingplates",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          6,
+          0,
+          1,
+          0,
+          13,
+          0,
+          0,
+          1,
+          -16.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "at": [
+          1,
+          0,
+          0,
+          6,
+          0,
+          1,
+          0,
+          13,
+          0,
+          0,
+          1,
+          -6.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Tap2",
+        "kind": "tap",
+        "boxes": [
+          [
+            2,
+            12,
+            7,
+            4,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            -10.375,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.9375,
+            13.5,
+            -10.375,
+            23,
+            14,
+            -9.375
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.9375,
+            13.5,
+            -7.6875,
+            23,
+            14,
+            -6.6875
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate3",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.9375,
+            13.5,
+            -0.375,
+            23,
+            14,
+            0.625
+          ]
+        ],
+        "into": 2
+      },
+      {
+        "name": "Gate4",
+        "kind": "gate",
+        "boxes": [
+          [
+            21.9375,
+            13.5,
+            2.3125,
+            23,
+            14,
+            3.3125
+          ]
+        ],
+        "into": 2
+      },
+      {
+        "name": "Lead2",
+        "kind": "runner",
+        "boxes": [
+          [
+            4,
+            13,
+            7,
+            23,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Head1",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 1
+      },
+      {
+        "name": "Head2",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 2
+      }
+    ],
+    "fill": "chain",
+    "order": "columns",
+    "units": {
+      "perPiece": 320,
+      "share": 960
+    },
+    "cavity": [
+      [
+        6,
+        13,
+        -12.5,
+        22,
+        14,
+        -4.5
+      ],
+      [
+        6,
+        13,
+        -2.5,
+        22,
+        14,
+        5.5
+      ]
+    ],
+    "exposure": 2.375,
+    "job": {
+      "stock": true
+    },
+    "fit": 2,
+    "class": "plate",
+    "side": "right"
+  }
+}

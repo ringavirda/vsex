@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/drilled-pinion-blank",
+  "name": "Drilled Pinion Blank (at the Vice)",
+  "aliases": ["iiex:drilled pinion blank (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:castgearblankpinion" }],
+  "outputs": [{ "type": "item", "code": "iiex:gearblanksmall-drilled" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 20.55, 23.5], "rotation": [90, 0, 0] } },
+  "work": {
+    "steps": [
+      { "tool": "iiex:handdrill-*", "hits": 3, "cuts": true, "help": "iiex:craftstep-eye-1" },
+      { "tool": "iiex:file-*", "hits": 5, "cuts": true, "help": "iiex:craftstep-eye-2" }
+    ]
+  }
+}

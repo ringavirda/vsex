@@ -1,0 +1,152 @@
+{
+  "shape": "pitflask-filling-castrollingmillpinionstand-proposed.json",
+  "pour": {
+    "station": "pit",
+    "mould": "open",
+    "cast": "castrollingmillpinionstand",
+    "pattern": "pattern-castrollingmillpinionstand",
+    "pieces": [
+      {
+        "at": [
+          -1,
+          0,
+          0,
+          19.41,
+          0,
+          -1,
+          0,
+          14,
+          0,
+          0,
+          1,
+          -12.5,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            7,
+            12,
+            12,
+            9,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Tap2",
+        "kind": "tap",
+        "boxes": [
+          [
+            2,
+            12,
+            7,
+            4,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            7,
+            13,
+            -1.5,
+            9,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            15.455,
+            13,
+            -2.5625,
+            16.455,
+            14,
+            -1.5
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Branch1",
+        "kind": "runner",
+        "boxes": [
+          [
+            9,
+            13,
+            -1.5,
+            16.455,
+            14,
+            0.5
+          ]
+        ]
+      },
+      {
+        "name": "Lead2",
+        "kind": "runner",
+        "boxes": [
+          [
+            4,
+            13,
+            7,
+            7,
+            14,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "Head1",
+        "kind": "head",
+        "pattern": [
+          "Head",
+          "Head_s*"
+        ],
+        "into": 1
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 944,
+      "share": 261
+    },
+    "cavity": [
+      [
+        12.5,
+        -7.125,
+        -12.5,
+        19.41,
+        14,
+        -2.5
+      ]
+    ],
+    "exposure": 2.7433,
+    "job": {
+      "count": 1,
+      "for": "iiex:rollingmill-pinionstand"
+    },
+    "fit": 4,
+    "class": "standing",
+    "side": "left"
+  }
+}

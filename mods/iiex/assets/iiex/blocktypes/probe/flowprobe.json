@@ -1,0 +1,58 @@
+{
+  "code": "flowprobe",
+  "entityClass": "iiex.BlockEntityFlowProbe",
+  "blockmaterial": "Wood",
+  "shape": {
+    "base": "game:block/basic/slab/slab-down"
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/wood/planks/oak1"
+    },
+    "mainmaterial": {
+      "base": "game:block/wood/planks/oak1"
+    }
+  },
+  "collisionboxes": [
+    {
+      "x1": 0.0,
+      "y1": 0.0,
+      "z1": 0.0,
+      "x2": 1.0,
+      "y2": 0.5,
+      "z2": 1.0
+    }
+  ],
+  "selectionboxes": [
+    {
+      "x1": 0.0,
+      "y1": 0.0,
+      "z1": 0.0,
+      "x2": 1.0,
+      "y2": 0.5,
+      "z2": 1.0
+    }
+  ],
+  "sidesolid": {
+    "all": false,
+    "down": true
+  },
+  "sideopaque": {
+    "all": false,
+    "down": true
+  },
+  "lightAbsorption": 0,
+  "maxstacksize": 1,
+  "creativeinventory": {
+    "iiex": [
+      "*"
+    ]
+  },
+  "sounds": {
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

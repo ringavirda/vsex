@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "bbm:floorflask/cast-blower-piston",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 809 }],
+  "outputs": [
+    { "type": "item", "code": "bbm:cast-blower-piston", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-piston",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/floorflask-filling-cast-blower-piston"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "mould": "open",
+    "exposure": 2.8637
+  }
+}

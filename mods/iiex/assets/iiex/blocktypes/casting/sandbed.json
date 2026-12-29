@@ -1,0 +1,236 @@
+{
+  "code": "casting-sandbed",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "exclude": true,
+      "page": "iiex-sandcasting"
+    },
+    "reinforcable": true,
+    "structureTurn": 180,
+    "pit": {
+      "diagram": "iiex:diagram-molten-sandbed",
+      "sand": 24,
+      "name": "iiex:flaskpit-form-sandbed"
+    },
+    "layout": "iiex:casting/sandbed",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell",
+            "properties": {
+              "capacity": 555,
+              "exposure": 2.6936936378479004,
+              "contact": "sand"
+            }
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 0,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell",
+            "properties": {
+              "capacity": 1620,
+              "exposure": 3.1478395462036133,
+              "contact": "sand",
+              "drainFitting": true
+            }
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell",
+            "properties": {
+              "capacity": 1620,
+              "exposure": 3.1478395462036133,
+              "contact": "sand",
+              "drainFitting": true
+            }
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 2,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell",
+            "properties": {
+              "capacity": 1620,
+              "exposure": 3.1478395462036133,
+              "contact": "sand",
+              "drainFitting": true
+            }
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 3,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell",
+            "properties": {
+              "capacity": 1620,
+              "exposure": 3.1478395462036133,
+              "contact": "sand",
+              "drainFitting": true
+            }
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 4,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell",
+            "properties": {
+              "capacity": 1620,
+              "exposure": 3.1478395462036133,
+              "contact": "sand",
+              "drainFitting": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "class": "iiex.BlockSandCastingBed",
+  "entityClass": "iiex.BlockEntitySandCastingBed",
+  "blockmaterial": "Sand",
+  "requiredMiningTier": 0,
+  "resistance": 3.5,
+  "maxstacksize": 1,
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorMoltenCell",
+      "properties": {
+        "capacity": 200,
+        "exposure": 2.6936936378479004,
+        "contact": "sand",
+        "flowSource": true
+      }
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "bed",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "game:sand-*",
+                "quantity": 24,
+                "name": "iiex:rcc-ingredient-sand",
+                "storeWildCard": "rock"
+              }
+            ]
+          }
+        ],
+        "placedKeys": [
+          "rock"
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:casting/sandcastingbed",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Base/*",
+      "BaseRow1/*",
+      "BaseRow2/*",
+      "BaseRow3/*",
+      "BaseRow4/*",
+      "BaseRow5/*",
+      "BaseRow6/*",
+      "SandRunners/*"
+    ]
+  },
+  "textures": {
+    "burned": {
+      "base": "game:block/clay/vessel/sides/burned"
+    },
+    "andesite": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "mainmaterial": {
+      "base": "game:block/stone/sand/basalt"
+    }
+  },
+  "selectionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "collisionbox": {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/sand",
+    "break": "game:block/sand",
+    "hit": "game:block/sand",
+    "walk": "game:walk/sand"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

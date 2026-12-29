@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:castanvil-horn/band",
+  "name": "Band (at the Horn)",
+  "aliases": ["iiex:band (at the horn)"],
+  "machine": "iiex:castanvil-horn",
+  "inputs": [
+    { "type": "item", "code": "game:rod-*", "name": "metal", "allowedVariants": ["iron"] }
+  ],
+  "outputs": [{ "type": "item", "code": "iiex:band" }],
+  "work": {
+    "steps": [
+      { "tool": "game:hammer-*", "hits": 7, "help": "iiex:craftstep-hornband-1" }
+    ]
+  }
+}

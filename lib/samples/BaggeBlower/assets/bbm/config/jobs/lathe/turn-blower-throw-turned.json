@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "bbm:lathe/turn-blower-throw-turned",
+  "machine": "iiex:lathe",
+  "inputs": [{ "type": "item", "code": "bbm:cast-blower-throw" }],
+  "outputs": [{ "type": "item", "code": "bbm:blower-throw-turned" }],
+  "byproducts": [{ "type": "item", "code": "iiex:cuttings-castiron", "quantity": 2 }],
+  "needs": { "tier": 1 },
+  "show": { "seat": "faceplate" },
+  "work": { "step": "turn", "material": "castiron", "wear": 1 }
+}

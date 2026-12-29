@@ -1,0 +1,428 @@
+{
+  "setup": "hand-assembly-cast",
+  "description": "The cast main set laid by hand on flow-main's ground with iiex's FlowPipes setting on. A straight is fixed onto the end of a laid run, a bend is stepped once, a corner turns the run upward, and a junction box joins two pieces; a cap fits each of the box's unjoined side and top faces, the straight's free end is refused because the solid stone beside it shuts it, and the bottom face of the box is refused because the ground is solid. A plain wrench click leaves the straight unturned, the bend is taken off and its bundles come back, and the box is broken. Each fixed piece is read for its joints. Not covered: an assemble with a hammer in the off hand, which no step can set, and the pack after each step, which only the end of the run reads. Granted in place of play: the wrench, the bolt bundles and the cast caps. The lumped variant sets FlowPipes off and digs the ground under the straight's far side to lay a Cornish boiler there, so the run ends at a boiler's feed port as steam-power lays it, and with no stone beside it the straight's free end takes its cap.",
+  "load": [
+    "game:wrench-iron"
+  ],
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "config": {
+    "iiex": {
+      "FlowPipes": true
+    }
+  },
+  "ground": 1,
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "-": {
+        "run": "main",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "V": {
+        "id": "riser",
+        "code": "iiex:pipe-cast-straight-ud"
+      },
+      "P": {
+        "id": "first",
+        "code": "iiex:pipe-cast-straight-ns"
+      },
+      "Q": {
+        "id": "last",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "1": [
+        "V"
+      ],
+      "0": [
+        "o---o   P",
+        "          Q"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "dig": {
+        "at": [
+          5,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "stone",
+        "code": "game:rock-granite",
+        "at": [
+          5,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "assemble": {
+        "id": "s1",
+        "code": "iiex:pipe-cast-straight-we",
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "asm": "fixed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "asm": "w",
+        "equals": 2
+      }
+    },
+    {
+      "assemble": {
+        "id": "corner",
+        "code": "iiex:pipe-cast-corner-uen",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "steps": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "asm": "fixed",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "asm": "e",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "asm": "u",
+        "equals": 2
+      }
+    },
+    {
+      "cap": {
+        "id": "end-cap",
+        "at": [
+          4,
+          0,
+          0
+        ],
+        "face": "e",
+        "fails": "exlib-handassembly-capclosed"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          9,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "assemble": {
+        "id": "bend",
+        "code": "iiex:pipe-cast-bend-nw",
+        "at": [
+          8,
+          0,
+          1
+        ],
+        "steps": 1
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          8,
+          0,
+          1
+        ],
+        "asm": "fixed",
+        "equals": true
+      }
+    },
+    {
+      "assemble": {
+        "id": "box",
+        "code": "iiex:pipe-cast-junction-nsweud",
+        "at": [
+          9,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "asm": "fixed",
+        "equals": true
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "face": "d",
+        "fails": "exlib-handassembly-capclosed"
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "face": "n"
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "face": "s"
+      }
+    },
+    {
+      "cap": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "face": "u"
+      }
+    },
+    {
+      "takeoff": {
+        "at": [
+          8,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "break": {
+        "at": [
+          9,
+          0,
+          1
+        ],
+        "by": "world"
+      }
+    }
+  ],
+  "seconds": 6,
+  "pack": {
+    "scope": "all",
+    "after": {
+      "iiex/setups/play-castpipes": 1
+    },
+    "gathered": {
+      "game:wrench-iron": 1,
+      "game:metalplate-iron": 22,
+      "game:rod-iron": 8,
+      "game:burnedbrick-fire": 44
+    },
+    "grants": [
+      {
+        "code": "iiex:bolt",
+        "count": 24,
+        "until": "CC4b"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "game:hammer-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:rivet",
+        "count": 32,
+        "until": "CL3d"
+      },
+      {
+        "code": "iiex:pipe-cast-straight-we",
+        "count": 5,
+        "until": "CPPS2"
+      },
+      {
+        "code": "iiex:pipe-cast-straight-ud",
+        "count": 1,
+        "until": "CPPS2"
+      },
+      {
+        "code": "iiex:pipe-cast-straight-ns",
+        "count": 1,
+        "until": "CPPS2"
+      },
+      {
+        "code": "game:rock-granite",
+        "count": 1,
+        "until": "STEAM"
+      },
+      {
+        "code": "iiex:pipe-cast-bend-nw",
+        "count": 1,
+        "until": "CPPS2"
+      },
+      {
+        "code": "iiex:boilercornish-e",
+        "count": 1,
+        "until": "STEAM"
+      }
+    ]
+  },
+  "record": {},
+  "variants": {
+    "lumped": {
+      "record": "hand-assembly-cast-lumped",
+      "config": {
+        "iiex": {
+          "FlowPipes": false
+        }
+      },
+      "replace": {
+        "end-cap": {
+          "cap": {
+            "id": "end-cap",
+            "at": [
+              4,
+              0,
+              0
+            ],
+            "face": "e"
+          }
+        },
+        "stone": {
+          "dig": {
+            "id": "stone",
+            "from": [
+              0,
+              -1,
+              -3
+            ],
+            "to": [
+              10,
+              -1,
+              -1
+            ]
+          }
+        }
+      },
+      "after": {
+        "stone": [
+          {
+            "place": {
+              "id": "boiler",
+              "code": "iiex:boilercornish-e",
+              "complete": "all",
+              "at": [
+                0,
+                0,
+                -2
+              ]
+            }
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "c",
+          "says": "the fixed straight is a node of the pipe network",
+          "window": "steady",
+          "always": {
+            "at": [
+              4,
+              0,
+              0
+            ],
+            "network": "pipe",
+            "equals": true
+          }
+        },
+        {
+          "id": "d",
+          "says": "the boiler's exhaust port meets the network of the straight over the flue end",
+          "window": "steady",
+          "always": {
+            "at": {
+              "of": "boiler"
+            },
+            "member": "ExhaustNetwork().Nodes.Count",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castchequerplates",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 582 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:castplate-chequer", "quantity": 2 }
+  ],
+  "needs": { "tool": "iiex:pattern-castchequerplates", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castchequerplates" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 872,
+    "exposure": 2.3957
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castcanalplate",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 120 }],
+  "outputs": [{ "type": "item", "code": "iiex:canalplate", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castcanalplate", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-castcanalplate" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.9167
+  }
+}

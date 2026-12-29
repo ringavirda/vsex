@@ -1,0 +1,492 @@
+{
+  "code": "mpenergy",
+  "class": "iiex.BlockBreastWheel",
+  "entityClass": "iiex.BlockEntityBreastWheel",
+  "blockmaterial": "Metal",
+  "requiredMiningTier": 0,
+  "resistance": 9.5,
+  "maxstacksize": 1,
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-powerline",
+      "groupBy": [
+        "mpenergy-breastwheelmirror-large-*"
+      ]
+    },
+    "placed": {
+      "front": "south",
+      "worked": false
+    },
+    "layout": "iiex:mpenergy/breastwheellarge-mirror",
+    "fillerOffsets": [
+      {
+        "x": 2,
+        "y": 3,
+        "z": 2,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorBreastWheelPort",
+            "face": "south",
+            "properties": {
+              "networkType": "mpshaft"
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "breastwheel",
+        "mirror": "breastwheelmirror",
+        "face": "north"
+      }
+    },
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "breastwheelmirror"
+      ]
+    },
+    {
+      "code": "size",
+      "states": [
+        "large"
+      ]
+    },
+    {
+      "code": "brick",
+      "states": [
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:mpenergy/breastwheellarge-mirror",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Masonry/TailRace/*"
+    ]
+  },
+  "textures": {
+    "brick": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    }
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "bed",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:burnedbrick-{brick}",
+                "quantity": 21,
+                "name": "iiex:rcc-ingredient-brick"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ]
+          },
+          {
+            "name": "course-1",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:burnedbrick-{brick}",
+                "quantity": 27,
+                "name": "iiex:rcc-ingredient-brick"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 6,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "course-2",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:burnedbrick-{brick}",
+                "quantity": 28,
+                "name": "iiex:rcc-ingredient-brick"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 6,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "course-3",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:burnedbrick-{brick}",
+                "quantity": 24,
+                "name": "iiex:rcc-ingredient-brick"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 6,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "course-4",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:burnedbrick-{brick}",
+                "quantity": 21,
+                "name": "iiex:rcc-ingredient-brick"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "course-5",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:burnedbrick-{brick}",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-brick"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "soles",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castplate-casing",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-breastwheelsole"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "axle",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-flywheelaxle"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bearing-plain",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-breastwheelbearing"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "centre-north",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-breastwheel-centre",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-breastwheelcentre"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 24,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "centre-south",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-breastwheel-centre",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-breastwheelcentre"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 24,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "middle-ring",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-breastwheellarge-middlering",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-breastwheelmiddlering"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "shroud-north",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:breastwheellarge-ringshroud",
+                "quantity": 16,
+                "name": "iiex:rcc-ingredient-breastwheelringshroud"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "shroud-south",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-breastwheellarge-shroud",
+                "quantity": 16,
+                "name": "iiex:rcc-ingredient-breastwheelshroud"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "stays-1",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 10,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-breastwheellarge-stays",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-breastwheelstays"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "stays-2",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 10,
+                "name": "iiex:rcc-ingredient-metalplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-breastwheellarge-stays",
+                "quantity": 8,
+                "name": "iiex:rcc-ingredient-breastwheelstays"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "pinion",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:spurgear",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-breastwheelpinion"
+              },
+              {
+                "type": "block",
+                "code": "iiex:mpenergy-shaft-main-ns",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-breastwheelpinionshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bearing-plain",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-breastwheelbearing"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*",
+            "opensPorts": true
+          },
+          {
+            "name": "pentrough",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castplate-casing",
+                "quantity": 6,
+                "name": "iiex:rcc-ingredient-breastwheelpentroughplate"
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-breastwheellarge-beam",
+                "quantity": 7,
+                "name": "iiex:rcc-ingredient-breastwheelbeam"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "shuttle-sluice",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:breastwheellarge-shuttle",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-breastwheelshuttle"
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-breastwheelsluiceshaft"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-breastwheelbush"
+              },
+              {
+                "type": "item",
+                "code": "iiex:pinion",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-breastwheelrackpinion"
+              },
+              {
+                "type": "item",
+                "code": "iiex:handwheel",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-breastwheelhandwheel"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

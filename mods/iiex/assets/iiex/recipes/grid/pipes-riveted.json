@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Piping (Straight)",
+    "ingredientPattern": "_____,_____,NPPPN,_____,_____",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-riveted",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-straight-ns",
+      "quantity": 4
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "name": "Piping (Bend)",
+    "ingredientPattern": "_____,_____,NPP__,__P__,__N__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-riveted",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-bend-nw",
+      "quantity": 2
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "name": "Piping (TJunction)",
+    "ingredientPattern": "_____,_____,NPPPN,__P__,__N__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-riveted",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-tjunction-uns",
+      "quantity": 3
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 12
+      }
+    }
+  },
+  {
+    "name": "Piping (XJunction)",
+    "ingredientPattern": "__N__,__P__,NPPPN,__P__,__N__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-riveted",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-xjunction-nswe",
+      "quantity": 4
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 16
+      }
+    }
+  },
+  {
+    "name": "Piping (Junction)",
+    "ingredientPattern": "N_N__,_PP__,NPPPN,__PP_,__N_N",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-riveted",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-junction-nsweud",
+      "quantity": 6
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 24
+      }
+    }
+  },
+  {
+    "name": "Piping (Corner)",
+    "ingredientPattern": "N____,_P___,NPP__,__P__,__N__",
+    "width": 5,
+    "height": 5,
+    "attributes": {
+      "diagram": "iiex:diagram-pipe-riveted",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:pipe-riveted-corner-unw",
+      "quantity": 3
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:rivet",
+        "quantity": 12
+      }
+    }
+  }
+]

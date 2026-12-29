@@ -1,0 +1,652 @@
+{
+  "code": "hoopedbrick",
+  "class": "iiex.BlockHoopedBrick",
+  "blockmaterial": "Ceramic",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 64,
+  "resistance": 2.5,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 99,
+  "textures": {
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "kind",
+      "states": [
+        "face",
+        "corner",
+        "thin",
+        "thincorner",
+        "plain",
+        "thinplain"
+      ]
+    },
+    {
+      "code": "brick",
+      "states": [
+        "tier1",
+        "tier2",
+        "tier3",
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "clinker"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "attributes": {
+    "itemViews": {
+      "kind": "multicell",
+      "guiRotation": [
+        -20.0,
+        45.0,
+        0.0
+      ]
+    },
+    "handbook": {
+      "groupBy": [
+        "hoopedbrick-*"
+      ]
+    }
+  },
+  "texturesByType": {
+    "*-tier1-*": {
+      "front1": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      }
+    },
+    "*-tier2-*": {
+      "front1": {
+        "base": "game:block/clay/refractory/tier2/front1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/refractory/tier2/front1"
+      }
+    },
+    "*-tier3-*": {
+      "front1": {
+        "base": "game:block/clay/refractory/tier3/front1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/refractory/tier3/front1"
+      }
+    },
+    "*-fire-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/fire1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/fire1"
+      }
+    },
+    "*-black-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      }
+    },
+    "*-brown-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      }
+    },
+    "*-cream-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      }
+    },
+    "*-gray-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      }
+    },
+    "*-orange-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      }
+    },
+    "*-red-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      }
+    },
+    "*-tan-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      }
+    },
+    "*-clinker-*": {
+      "front1": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      }
+    }
+  },
+  "shapebytype": {
+    "*-face-*-n": {
+      "base": "iiex:furnace/hoopedbrick",
+      "rotateY": 0
+    },
+    "*-face-*-w": {
+      "base": "iiex:furnace/hoopedbrick",
+      "rotateY": 90
+    },
+    "*-face-*-s": {
+      "base": "iiex:furnace/hoopedbrick",
+      "rotateY": 180
+    },
+    "*-face-*-e": {
+      "base": "iiex:furnace/hoopedbrick",
+      "rotateY": 270
+    },
+    "*-corner-*-n": {
+      "base": "iiex:furnace/hoopedbrickcorner",
+      "rotateY": 0
+    },
+    "*-corner-*-w": {
+      "base": "iiex:furnace/hoopedbrickcorner",
+      "rotateY": 90
+    },
+    "*-corner-*-s": {
+      "base": "iiex:furnace/hoopedbrickcorner",
+      "rotateY": 180
+    },
+    "*-corner-*-e": {
+      "base": "iiex:furnace/hoopedbrickcorner",
+      "rotateY": 270
+    },
+    "*-thin-*-n": {
+      "base": "iiex:furnace/hoopedbrickthin",
+      "rotateY": 0
+    },
+    "*-thin-*-w": {
+      "base": "iiex:furnace/hoopedbrickthin",
+      "rotateY": 90
+    },
+    "*-thin-*-s": {
+      "base": "iiex:furnace/hoopedbrickthin",
+      "rotateY": 180
+    },
+    "*-thin-*-e": {
+      "base": "iiex:furnace/hoopedbrickthin",
+      "rotateY": 270
+    },
+    "*-thincorner-*-n": {
+      "base": "iiex:furnace/hoopedbrickcornerthin",
+      "rotateY": 0
+    },
+    "*-thincorner-*-w": {
+      "base": "iiex:furnace/hoopedbrickcornerthin",
+      "rotateY": 90
+    },
+    "*-thincorner-*-s": {
+      "base": "iiex:furnace/hoopedbrickcornerthin",
+      "rotateY": 180
+    },
+    "*-thincorner-*-e": {
+      "base": "iiex:furnace/hoopedbrickcornerthin",
+      "rotateY": 270
+    },
+    "*-plain-*-n": {
+      "base": "iiex:furnace/hoopedbrickplain",
+      "rotateY": 0
+    },
+    "*-plain-*-w": {
+      "base": "iiex:furnace/hoopedbrickplain",
+      "rotateY": 90
+    },
+    "*-plain-*-s": {
+      "base": "iiex:furnace/hoopedbrickplain",
+      "rotateY": 180
+    },
+    "*-plain-*-e": {
+      "base": "iiex:furnace/hoopedbrickplain",
+      "rotateY": 270
+    },
+    "*-thinplain-*-n": {
+      "base": "iiex:furnace/hoopedbrickthinplain",
+      "rotateY": 0
+    },
+    "*-thinplain-*-w": {
+      "base": "iiex:furnace/hoopedbrickthinplain",
+      "rotateY": 90
+    },
+    "*-thinplain-*-s": {
+      "base": "iiex:furnace/hoopedbrickthinplain",
+      "rotateY": 180
+    },
+    "*-thinplain-*-e": {
+      "base": "iiex:furnace/hoopedbrickthinplain",
+      "rotateY": 270
+    }
+  },
+  "collisionboxesByType": {
+    "*-thin-*-n": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      }
+    ],
+    "*-thin-*-w": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      }
+    ],
+    "*-thin-*-s": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      }
+    ],
+    "*-thin-*-e": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      }
+    ],
+    "*-thincorner-*-n": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      }
+    ],
+    "*-thincorner-*-w": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      }
+    ],
+    "*-thincorner-*-s": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      }
+    ],
+    "*-thincorner-*-e": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      }
+    ],
+    "*-thinplain-*-n": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      }
+    ],
+    "*-thinplain-*-w": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      }
+    ],
+    "*-thinplain-*-s": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      }
+    ],
+    "*-thinplain-*-e": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      }
+    ]
+  },
+  "selectionboxesByType": {
+    "*-thin-*-n": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      }
+    ],
+    "*-thin-*-w": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      }
+    ],
+    "*-thin-*-s": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      }
+    ],
+    "*-thin-*-e": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      }
+    ],
+    "*-thincorner-*-n": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      }
+    ],
+    "*-thincorner-*-w": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      }
+    ],
+    "*-thincorner-*-s": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      }
+    ],
+    "*-thincorner-*-e": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.5625,
+        "x2": 0.375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      },
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.625,
+        "x2": 0.4375,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      }
+    ],
+    "*-thinplain-*-n": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 0
+      }
+    ],
+    "*-thinplain-*-w": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 90
+      }
+    ],
+    "*-thinplain-*-s": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 180
+      }
+    ],
+    "*-thinplain-*-e": [
+      {
+        "x1": 0.0,
+        "y1": 0.0,
+        "z1": 0.4375,
+        "x2": 1.0,
+        "y2": 1.0,
+        "z2": 1.0,
+        "rotateY": 270
+      }
+    ]
+  },
+  "particlesTextureCode": "mainmaterial"
+}

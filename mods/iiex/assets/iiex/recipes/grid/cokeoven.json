@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Coke Oven Core",
+    "ingredientPattern": "BBB,BHB,BBB",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-cokeovencore-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 1
+      },
+      "H": {
+        "type": "item",
+        "code": "iiex:trowel-*",
+        "isTool": true
+      }
+    }
+  },
+  {
+    "name": "Coke Oven Core (Refractory Brick)",
+    "ingredientPattern": "BBB,BHB,BBB",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-cokeovencore-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 1
+      },
+      "H": {
+        "type": "item",
+        "code": "iiex:trowel-*",
+        "isTool": true
+      }
+    }
+  },
+  {
+    "name": "Charge Lid",
+    "ingredientPattern": "_P_,BSB,_H_",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:furnace-chargelid-n"
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-tier3",
+        "quantity": 2
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 2
+      },
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      }
+    }
+  }
+]

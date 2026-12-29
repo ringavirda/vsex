@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/bellyhelve-camring",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:bored-bellyhelve-camring"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bellyhelve-camring"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "camring",
+    "clip": "feed-camring",
+    "stroke": "cycle-camring",
+    "tooling": [{ "from": 0, "tool": "KeyBar" }]
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "removed": 1.0,
+    "wear": 1
+  }
+}

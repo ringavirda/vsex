@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The process the build step in build/ExpandedLib.Defs.targets runs to write a mod's C#
+       definitions: it loads the built mod beside the harness, which needs the game. Source mode only,
+       as ExpandedLib.Build. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExpandedLib\ExpandedLib.csproj" />
+    <ProjectReference Include="..\ExpandedLib.Industry\ExpandedLib.Industry.csproj" />
+    <ProjectReference Include="..\ExpandedLib.Testing\ExpandedLib.Testing.csproj" />
+  </ItemGroup>
+</Project>

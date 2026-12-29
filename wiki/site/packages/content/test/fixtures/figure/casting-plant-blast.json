@@ -1,0 +1,362 @@
+{
+  "setup": "casting-plant-blast",
+  "seconds": 470,
+  "steady": [
+    200,
+    250
+  ],
+  "steps": [
+    {
+      "place": {
+        "id": "wheel",
+        "code": "game:waterwheel-3m-south",
+        "at": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blower-a",
+        "code": "iiex:furnace-twintubblower-w",
+        "at": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "blower-b",
+        "code": "iiex:furnace-twintubblower-w",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "furnace",
+        "code": "iiex:furnace-blastcore-tier1-n",
+        "at": [
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "iron-tap",
+        "code": "iiex:furnace-irontap-w",
+        "at": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "during": {
+        "steps": [
+          {
+            "place": {
+              "id": "slag-tap",
+              "code": "iiex:furnace-slagtap-e",
+              "at": [
+                5,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "iron-bed",
+              "code": "iiex:casting-sandbed-n",
+              "at": [
+                6,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "place": {
+              "id": "slag-bed",
+              "code": "iiex:casting-sandbed-n",
+              "at": [
+                7,
+                1,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "record": {
+    "runs": {
+      "blast": {},
+      "iron-run": {},
+      "slag-run": {}
+    },
+    "machines": {
+      "wheel": {},
+      "blower-a": {},
+      "blower-b": {},
+      "furnace": {},
+      "iron-tap": {},
+      "slag-tap": {},
+      "iron-bed": {},
+      "slag-bed": {}
+    }
+  },
+  "figure": {
+    "caption": "Blast half of the casting plant",
+    "pace": {
+      "l/s": 0.3,
+      "u/s": 0.25,
+      "rad/s": 20
+    },
+    "frame": 60,
+    "scale": 20,
+    "cells": [
+      {
+        "id": "wheel",
+        "at": [
+          6,
+          40
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Waterwheel",
+        "line": []
+      },
+      {
+        "id": "blower-a",
+        "at": [
+          6,
+          33
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Blower A",
+        "line": [
+          "state",
+          "speed"
+        ]
+      },
+      {
+        "id": "blower-b",
+        "at": [
+          6,
+          26
+        ],
+        "size": [
+          4,
+          4
+        ],
+        "label": "Blower B",
+        "line": [
+          "state",
+          "speed"
+        ]
+      },
+      {
+        "id": "furnace",
+        "at": [
+          16,
+          8
+        ],
+        "size": [
+          10,
+          16
+        ],
+        "page": "structures/blastcore",
+        "structure": "blastcore",
+        "line": [
+          "state",
+          "temp"
+        ],
+        "ports": [
+          {
+            "id": "tuyere-s",
+            "at": "w12",
+            "inset": 0.252,
+            "label": "Tuyere S",
+            "run": "blast",
+            "series": "pressure"
+          },
+          {
+            "id": "tuyere-n",
+            "at": "e12",
+            "label": "Tuyere N, far side",
+            "run": "blast",
+            "series": "pressure"
+          },
+          {
+            "id": "slag-tap",
+            "at": "w13",
+            "under": true,
+            "label": "Slag tap, far side",
+            "machine": "slag-tap",
+            "line": [
+              "state"
+            ],
+            "run": "slag-run"
+          },
+          {
+            "id": "iron-tap",
+            "at": "e13",
+            "inset": 0.255,
+            "under": true,
+            "label": "Iron tap",
+            "machine": "iron-tap",
+            "line": [
+              "state"
+            ],
+            "run": "iron-run"
+          }
+        ]
+      },
+      {
+        "id": "iron-bed",
+        "at": [
+          30,
+          0
+        ],
+        "size": [
+          8,
+          4
+        ],
+        "label": "Iron bed",
+        "line": [
+          "row1"
+        ]
+      },
+      {
+        "id": "slag-bed",
+        "at": [
+          4,
+          0
+        ],
+        "size": [
+          8,
+          4
+        ],
+        "label": "Slag bed",
+        "line": [
+          "row1"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "run": "blast",
+        "medium": "air",
+        "routes": [
+          {
+            "from": "blower-a.w",
+            "to": "furnace.tuyere-s",
+            "via": [
+              [
+                2,
+                25
+              ],
+              [
+                10,
+                25
+              ],
+              [
+                10,
+                20
+              ]
+            ]
+          },
+          {
+            "from": "blower-b.w",
+            "to": [
+              2,
+              28
+            ]
+          },
+          {
+            "from": [
+              10,
+              25
+            ],
+            "to": "furnace.tuyere-n",
+            "via": [
+              [
+                31,
+                25
+              ],
+              [
+                31,
+                20
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "run": "iron-run",
+        "medium": "molten-pigiron",
+        "routes": [
+          {
+            "from": "furnace.iron-tap",
+            "to": "iron-bed.s",
+            "via": [
+              [
+                34,
+                21
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "run": "slag-run",
+        "medium": "molten-slag",
+        "routes": [
+          {
+            "from": "furnace.slag-tap",
+            "to": "slag-bed.s",
+            "via": [
+              [
+                8,
+                21
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "machine": "blower-a",
+        "series": "speed",
+        "medium": "mechanical",
+        "routes": [
+          {
+            "from": "wheel.n",
+            "to": "blower-a.s"
+          },
+          {
+            "from": "blower-a.n",
+            "to": "blower-b.s"
+          }
+        ]
+      }
+    ]
+  }
+}

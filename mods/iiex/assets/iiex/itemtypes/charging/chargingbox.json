@@ -1,0 +1,83 @@
+{
+  "code": "chargingbox",
+  "class": "iiex.ItemChargingBox",
+  "shape": {
+    "base": "iiex:item/chargingbox"
+  },
+  "textures": {
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "iron3": {
+      "base": "game:block/metal/riveted/iron3"
+    },
+    "load": {
+      "base": "game:block/coal/orecoalmix"
+    }
+  },
+  "maxstacksize": 1,
+  "materialDensity": 900,
+  "attributes": {
+    "itemViews": {
+      "kind": "bulk",
+      "grips": {
+        "right": [
+          12.7,
+          4.85,
+          8.0
+        ],
+        "left": [
+          3.3,
+          4.85,
+          8.0
+        ]
+      }
+    }
+  },
+  "heldTpIdleAnimation": "iiex-boxcarry",
+  "heldRightReadyAnimation": "iiex-boxcarry",
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.4235,
+      "y": -0.2959,
+      "z": -0.1056
+    },
+    "rotation": {
+      "x": -76.14,
+      "y": -159.13,
+      "z": 83.42
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.3031,
+      "z": 0.5
+    },
+    "scale": 1.2754
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.46775,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

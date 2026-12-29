@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castflywheelspoke",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 4170 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-flywheel-spoke", "quantity": 3 }
+  ],
+  "needs": { "tool": "iiex:pattern-castflywheelspoke", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castflywheelspoke" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 1.2037
+  }
+}

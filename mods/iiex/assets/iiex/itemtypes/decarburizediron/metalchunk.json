@@ -1,0 +1,101 @@
+{
+  "code": "metalchunk-decarburizediron",
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1482
+  },
+  "attributes": {
+    "materialUnits": 25
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "iiex:item/metalchunk-set"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    }
+  },
+  "maxstacksize": 64,
+  "storageFlags": 257,
+  "guiTransform": {
+    "translation": {
+      "x": 2.472,
+      "y": 0.94,
+      "z": 0.0
+    },
+    "rotation": {
+      "x": 149,
+      "y": 44,
+      "z": -180
+    },
+    "origin": {
+      "x": 0.528,
+      "y": 0.06,
+      "z": 0.5093
+    },
+    "scale": 5.9194,
+    "rotate": true
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.7831,
+      "y": -0.0087,
+      "z": -0.6902
+    },
+    "rotation": {
+      "x": -162.0985,
+      "y": 171.9092,
+      "z": 5.8323
+    },
+    "origin": {
+      "x": 0.5873,
+      "y": 0.0066,
+      "z": 0.5176
+    },
+    "scale": 0.75
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0.0,
+      "y": 0.0576,
+      "z": 0.0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 10,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.528,
+      "y": 0.06,
+      "z": 0.5093
+    },
+    "scale": 4.8
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Messy12",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

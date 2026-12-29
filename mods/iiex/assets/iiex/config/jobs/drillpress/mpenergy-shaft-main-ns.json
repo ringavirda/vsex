@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/mpenergy-shaft-main-ns",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castshaft-faced"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "block",
+      "code": "iiex:mpenergy-shaft-main-ns"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "shaft",
+    "clip": "drilldown"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 4.096,
+    "wear": 1
+  }
+}

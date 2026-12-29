@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "machine": "iiex:boltcutter",
+  "name": "iiex:jobmachine-boltcutter",
+  "action": "iiex:jobmachine-boltcutter-action",
+  "line": "iiex:jobmachine-boltcutter-line",
+  "blocks": [
+    "iiex:forming-boltcutter-*"
+  ],
+  "department": "mill",
+  "work": "strokes",
+  "seats": {
+    "tool": { "origin": [7.5, 16.07, -5.95] },
+    "piece": { "origin": [8, 16.07, -12.18] }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/gearblanksmall-drilled",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castgearblankpinion"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblanksmall-drilled"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "blank",
+    "clip": "drilldown"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 29.004,
+    "wear": 1
+  }
+}

@@ -1,0 +1,6 @@
+<Project>
+  <!-- GamePath resolution, provisioning, the capability constants and the asset globs ship in the
+       ExpandedLib package (build/ExpandedLib.targets) so a package consumer gets them too; source
+       mode imports the same file. -->
+  <Import Project="$(MSBuildThisFileDirectory)lib/build/ExpandedLib.targets" />
+</Project>

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/casthollowfiretueiron",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 185 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-hollowfire-tueiron", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-casthollowfiretueiron",
+    "temperature": 1300
+  },
+  "show": { "filling": "iiex:casting/pitflask-filling-casthollowfiretueiron" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 5,
+    "core": "iiex:drysandcore-casthollowfiretueiron",
+    "exposure": 4.31
+  }
+}

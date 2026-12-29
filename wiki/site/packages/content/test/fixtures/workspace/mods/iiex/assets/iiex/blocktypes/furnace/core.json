@@ -1,0 +1,57 @@
+{
+  // The fixture structure: two tiers, a layout of thirteen cells.
+  code: "furnacecore",
+  variantgroups: [
+    { code: "tier", states: ["tier1", "tier2"] },
+  ],
+  maxstacksize: 1,
+  blockmaterial: "Ceramic",
+  requiredminingtier: 2,
+  attributes: {
+    fillerOffsets: [{ x: 0, y: 1, z: 0 }],
+    multiblockFacings: { "iiex:furnacecore-*": [1], "smex:pipeoutlet-*": [2] },
+    multiblockConnectors: { n: [{ x: 0, y: 2, z: -2 }] },
+    multiblockStructure: {
+      blockNumbers: {
+        "game:refractorybricks-good-tier*": 1,
+        "iiex:furnacecore-*": 2,
+        "iiex:handmill-*": 3,
+        "game:multiblock-monolithic-0-p1-0": 4,
+        // One branch names a block, one is a pattern nothing resolves.
+        "@(air|coalpile|hearthmetal-.*)": 5,
+        "game:air": 6,
+        "iiex:@(handmill-stone|furnacecore-tier1)": 7,
+        // Named by no family and by no game lang entry: the row takes the
+        // name of the representative the schematic legend resolved.
+        "game:cokebrick-*": 8,
+        // Another key of the run owns this one; the row links into it.
+        "smex:pipeoutlet-*": 9,
+        // No key of the run ships this domain: the row falls back to the code.
+        "ppex:pipe-outlet*": 10,
+        // The framework's filler: empty space, like air.
+        "exlib:structurefiller": 11,
+      },
+      offsets: [
+        { x: 0, y: 0, z: -1, w: 1 },
+        { x: 1, y: 0, z: 0, w: 1 },
+        { x: -1, y: 0, z: 0, w: 1 },
+        { x: 0, y: 0, z: 1, w: 1 },
+        { x: 0, y: 0, z: 0, w: 2 },
+        { x: 0, y: 1, z: 0, w: 3 },
+        { x: 0, y: 1, z: 1, w: 3 },
+        { x: 1, y: 1, z: 0, w: 4 },
+        { x: -1, y: 1, z: 0, w: 7 },
+        { x: 0, y: 2, z: 0, w: 5 },
+        { x: 0, y: 2, z: 1, w: 5 },
+        { x: 1, y: 2, z: 0, w: 6 },
+        { x: 1, y: 2, z: 1, w: 8 },
+        { x: -1, y: 2, z: 0, w: 9 },
+        { x: -1, y: 2, z: 1, w: 10 },
+        { x: -1, y: 2, z: -1, w: 11 },
+      ],
+    },
+  },
+  attributesByType: {
+    "*-tier2": { fillerOffsets: [{ x: 0, y: 1, z: 0 }, { x: 0, y: 2, z: 0 }] },
+  },
+}

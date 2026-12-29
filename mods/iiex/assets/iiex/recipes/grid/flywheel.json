@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Flywheel (from diagram)",
+    "ingredientPattern": "SB",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-mpenergy-flywheel",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:mpenergy-flywheel-normal-ns",
+      "quantity": 1
+    },
+    "ingredients": {
+      "S": {
+        "type": "item",
+        "code": "iiex:cast-flywheel-standardsole",
+        "quantity": 2
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "name": "Flywheel, large (from diagram)",
+    "ingredientPattern": "PEBT",
+    "width": 4,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-mpenergy-flywheel",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:mpenergy-flywheel-large-ns",
+      "quantity": 1
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "iiex:cast-flywheellarge-pedestal",
+        "quantity": 2
+      },
+      "E": {
+        "type": "item",
+        "code": "iiex:cast-flywheellarge-endframe",
+        "quantity": 2
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:cast-flywheellarge-bearer",
+        "quantity": 4
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 5
+      }
+    }
+  }
+]

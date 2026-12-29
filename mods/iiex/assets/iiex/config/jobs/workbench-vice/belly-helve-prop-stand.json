@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/belly-helve-prop-stand",
+  "name": "Belly Helve Prop Stand (at the Vice)",
+  "aliases": ["iiex:belly helve prop stand (at the vice)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-bellyhelve-propstand" }],
+  "outputs": [{ "type": "item", "code": "iiex:bellyhelve-propstand" }],
+  "show": { "seat": "vice", "pose": { "origin": [2.75, 25.1, 17.5], "rotation": [0, 180, 0] } },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:handdrill-*",
+        "hits": 1,
+        "cuts": true,
+        "help": "iiex:craftstep-bellyhelve-propstand-1"
+      },
+      {
+        "tool": "iiex:handdrill-*",
+        "hits": 1,
+        "cuts": true,
+        "help": "iiex:craftstep-bellyhelve-propstand-1"
+      }
+    ],
+    "chips": "iiex:metalbit-castiron"
+  }
+}

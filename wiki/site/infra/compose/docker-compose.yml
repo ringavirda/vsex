@@ -1,0 +1,19 @@
+# The deployment stack. Publishes no host ports: the edge's own nginx is the
+# sole publisher of 80 and 443, and reaches this project through the external
+# `edge` network. The only state is the book PDFs under ../../books, which ship.sh
+# syncs from the folder EXWIKI_BOOKS names and which can be fetched again from archive.org;
+# there is nothing here to back up.
+name: exwiki
+
+services:
+  exwiki:
+    image: exwiki/site:latest
+    restart: always
+    volumes:
+      - ../../books:/usr/share/nginx/html/books:ro
+    networks:
+      - edge
+
+networks:
+  edge:
+    external: true

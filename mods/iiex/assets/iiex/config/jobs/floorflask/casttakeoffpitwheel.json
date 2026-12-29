@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/casttakeoffpitwheel",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 927 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-takeoff-pitwheel", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-casttakeoffpitwheel", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-casttakeoffpitwheel" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.348,
+    "right": { "exposure": 3.3486 }
+  }
+}

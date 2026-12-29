@@ -1,0 +1,112 @@
+{
+  "setup": "beddingfloor",
+  "description": "A brick bedding floor, built stage by stage, takes a full bed by hand: 1069 crushed iron laid first, then 56 crushed limestone on top, which the block info reads as standard burden. Crushed iron and crushed limestone come from the pack, standing for the iron-capped and the copper-capped pulverizer on the wheel.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "floor",
+        "code": "iiex:ore-beddingfloor-cream-n",
+        "at": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "floor"
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "IsConstructed",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "game:crushed-iron",
+          "count": 1069
+        },
+        "keys": [
+          "ctrl",
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "floor"
+        },
+        "control": "bed",
+        "with": {
+          "stack": "iiex:crushed-limestone",
+          "count": 56
+        },
+        "keys": [
+          "ctrl",
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "Bed.Ore",
+        "equals": 1069
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "Bed.Flux",
+        "equals": 56
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "floor"
+        },
+        "member": "DigGradeKey",
+        "equals": "iiex:burden-profile-standard"
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:crushed-iron": 1069,
+      "iiex:crushed-limestone": 56
+    },
+    "grants": [
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

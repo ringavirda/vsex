@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castslide",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 310 }],
+  "outputs": [{ "type": "item", "code": "iiex:castslide", "quantity": 1 }],
+  "needs": { "tool": "iiex:pattern-castslide", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/floorflask-filling-castslide" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.46
+  }
+}

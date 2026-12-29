@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/shaper-ways",
+  "name": "Shaper Ways (on the Top)",
+  "aliases": ["iiex:shaper ways (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-shaper-ways" }],
+  "outputs": [{ "type": "item", "code": "iiex:shaper-ways" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:scraper-*",
+        "seconds": 2,
+        "cuts": true,
+        "shape": "iiex:item/worked/shaper-ways-1",
+        "help": "iiex:craftstep-shaper-ways-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 2,
+        "cuts": true,
+        "shape": "iiex:item/shaper-ways",
+        "help": "iiex:craftstep-shaper-ways-2"
+      }
+    ]
+  }
+}

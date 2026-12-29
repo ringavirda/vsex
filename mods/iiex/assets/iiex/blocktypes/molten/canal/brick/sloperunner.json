@@ -1,0 +1,233 @@
+{
+  "code": "molten-canal",
+  "class": "iiex.BlockMoltenCanalSlopeRunner",
+  "entityClass": "iiex.BlockEntityMoltenCanalSlopeRunner",
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "blockmaterial": "Ceramic",
+  "resistance": 2.0,
+  "sounds": {
+    "place": "game:block/ceramicplace",
+    "walk": "game:walk/stone",
+    "byTool": {
+      "Pickaxe": {
+        "hit": "game:block/rock-hit-pickaxe",
+        "break": "game:block/rock-break-pickaxe"
+      }
+    },
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 8,
+  "creativeinventory": {
+    "general": [
+      "*-slope-*-n"
+    ],
+    "iiex": [
+      "*-slope-*-n"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "molten-canal-slope-*"
+      ]
+    },
+    "itemViews": {
+      "held": "hidden"
+    },
+    "layout": "iiex:molten/canal/sloperunner",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 2,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 3,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 4,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 5,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 6,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 7,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 8,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 9,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMoltenCell"
+          }
+        ]
+      }
+    ],
+    "moltenSpout": {
+      "lip": [
+        8.0,
+        1.83,
+        152.5
+      ],
+      "landing": -1.6,
+      "width": 2.0,
+      "depth": 1.0,
+      "hole": [
+        8.0,
+        1.83,
+        152.0
+      ]
+    },
+    "handAssembly": {
+      "tool": "iiex:trowel-*",
+      "laid": true
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "slope"
+      ]
+    },
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "textures": {
+    "granite1": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    },
+    "cast-iron1": {
+      "base": "iiex:block/metal/castiron"
+    },
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    }
+  },
+  "shape": {
+    "base": "iiex:molten/canal/sloperunner",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    }
+  },
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorMoltenCell"
+    },
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    }
+  ],
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "particlesTextureCode": "mainmaterial"
+}

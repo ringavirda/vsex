@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:floorflask/castnailmachineramlever",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 5 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-nailmachine-ramlever", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castnailmachineramlever",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/floorflask-filling-castnailmachineramlever"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 10.25
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "code": "forming",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-bellyhelve",
+      "groupBy": [
+        "forming-bellyhelve-*"
+      ]
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "layout": "iiex:forming/bellyhelve",
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": -2,
+        "behaviors": [
+          {
+            "code": "iiex.BEBehaviorBellyHelveRing",
+            "face": "west",
+            "properties": {
+              "networkType": "mpshaft",
+              "passThrough": true
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ]
+  },
+  "class": "iiex.BlockBellyHelve",
+  "entityClass": "iiex.BlockEntityBellyHelve",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "maxstacksize": 1,
+  "drops": [],
+  "behaviors": [
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Face"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "stock"
+          },
+          {
+            "name": "standards",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bellyhelve-standard",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bellyhelvestandard"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bush-brass",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bellyhelvebush"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "ring",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bellyhelve-camring",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bellyhelvecamring"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bearing-plain",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bellyhelvebearing"
+              }
+            ],
+            "tool": "game:hammer-*",
+            "opensPorts": true
+          },
+          {
+            "name": "helve",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bellyhelve-helve",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bellyhelvehelve"
+              },
+              {
+                "type": "item",
+                "code": "iiex:helvelifter",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-helvelifter"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "prop",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bellyhelve-propstand",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bellyhelvepropstand"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bolt"
+              },
+              {
+                "type": "item",
+                "code": "iiex:helveprop",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-helveprop"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "anvil",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bellyhelve-anvil",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-bellyhelveanvil"
+              }
+            ],
+            "tool": "game:wrench-*"
+          },
+          {
+            "name": "faces",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:helveface",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-helveface"
+              },
+              {
+                "type": "item",
+                "code": "iiex:helvepad",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-helvepad"
+              }
+            ],
+            "tool": "game:hammer-*"
+          }
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "bellyhelve"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:forming/bellyhelve",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Stock/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:forming/bellyhelve",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Stock/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:forming/bellyhelve",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Stock/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:forming/bellyhelve",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Stock/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Stock/*"
+    ]
+  },
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/wood/debarked/oak"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -1,0 +1,61 @@
+{
+  "code": "cast-valve-gate",
+  "shape": {
+    "base": "iiex:item/cast-valve-gate"
+  },
+  "maxstacksize": 32,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributes": {
+    "materialUnits": 42,
+    "itemViews": {
+      "kind": "plate"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.8433,
+      "y": -0.0517,
+      "z": -0.5761
+    },
+    "rotation": {
+      "x": -172,
+      "y": 60,
+      "z": -20
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.015,
+      "z": 0.5
+    },
+    "scale": 0.75
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.03,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

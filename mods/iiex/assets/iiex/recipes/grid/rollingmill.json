@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Rolling Mill (from diagram)",
+    "ingredientPattern": "BT_",
+    "width": 3,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-rollingmill",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-rollingmill-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "iiex:cast-rollingmill-bed",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      }
+    }
+  }
+]

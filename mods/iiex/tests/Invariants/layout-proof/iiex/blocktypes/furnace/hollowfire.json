@@ -1,0 +1,859 @@
+{
+  "sets": {
+    "*": {
+      "cells": [
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.1875,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.1875,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 1,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.1875,
+              "y2": 1.0,
+              "z2": 0.5
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.5,
+              "x2": 0.25,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.1875,
+              "y2": 1.0,
+              "z2": 0.5
+            },
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.5,
+              "x2": 0.25,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 1,
+          "collisionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.25,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.75,
+              "x2": 1.5,
+              "y2": 0.25,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.125,
+              "z1": -0.5,
+              "x2": 1.1875,
+              "y2": 0.3125,
+              "z2": 0.8125
+            },
+            {
+              "x1": -0.125,
+              "y1": 0.0,
+              "z1": 0.875,
+              "x2": 0.0625,
+              "y2": 1.5,
+              "z2": 1.1875,
+              "stage": 8
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 0.25,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.0,
+              "z1": 0.75,
+              "x2": 1.5,
+              "y2": 0.25,
+              "z2": 1.0
+            },
+            {
+              "x1": 0.25,
+              "y1": 0.125,
+              "z1": -0.5,
+              "x2": 1.1875,
+              "y2": 0.3125,
+              "z2": 0.8125
+            },
+            {
+              "x1": -0.125,
+              "y1": 0.0,
+              "z1": 0.875,
+              "x2": 0.0625,
+              "y2": 1.5,
+              "z2": 1.1875,
+              "stage": 8
+            }
+          ],
+          "controls": [
+            {
+              "id": "mouth",
+              "box": {
+                "x1": 0.25,
+                "y1": 0.125,
+                "z1": -0.5,
+                "x2": 1.1875,
+                "y2": 0.3125,
+                "z2": 0.8125
+              }
+            },
+            {
+              "id": "leverW",
+              "box": {
+                "x1": -0.125,
+                "y1": 0.0,
+                "z1": 0.875,
+                "x2": 0.0625,
+                "y2": 1.5,
+                "z2": 1.1875,
+                "stage": 8
+              }
+            }
+          ],
+          "doors": [
+            {
+              "control": "doorW",
+              "opening": [],
+              "open": [
+                {
+                  "x1": 0.0625,
+                  "y1": 0.8125,
+                  "z1": 1.0,
+                  "x2": 1.5,
+                  "y2": 1.5,
+                  "z2": 1.125
+                }
+              ],
+              "shut": [
+                {
+                  "x1": 0.0625,
+                  "y1": 0.1875,
+                  "z1": 1.0,
+                  "x2": 1.5,
+                  "y2": 0.875,
+                  "z2": 1.125
+                }
+              ],
+              "openCollides": false
+            }
+          ]
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 0,
+          "collisionBoxes": [],
+          "selectionBoxes": []
+        },
+        {
+          "x": -1,
+          "y": 2,
+          "z": 1,
+          "collisionBox": {
+            "x1": -0.125,
+            "y1": 0.5,
+            "z1": 0.875,
+            "x2": 1.0,
+            "y2": 1.25,
+            "z2": 1.1875,
+            "stage": 8
+          },
+          "selectionBoxes": [
+            {
+              "x1": -0.125,
+              "y1": 0.5,
+              "z1": 0.875,
+              "x2": 1.0,
+              "y2": 1.25,
+              "z2": 1.1875,
+              "stage": 8
+            }
+          ],
+          "controls": [
+            {
+              "id": "leverW",
+              "box": {
+                "x1": -0.125,
+                "y1": 0.5,
+                "z1": 0.875,
+                "x2": 1.0,
+                "y2": 1.25,
+                "z2": 1.1875,
+                "stage": 8
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": 0.1875,
+              "y1": 0.375,
+              "z1": 0.0,
+              "x2": 0.8125,
+              "y2": 1.0,
+              "z2": 0.5
+            },
+            {
+              "x1": 0.1875,
+              "y1": -0.25,
+              "z1": 0.3125,
+              "x2": 0.8125,
+              "y2": 0.375,
+              "z2": 0.5
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.1875,
+              "y1": 0.375,
+              "z1": 0.0,
+              "x2": 0.8125,
+              "y2": 1.0,
+              "z2": 0.5
+            },
+            {
+              "x1": 0.1875,
+              "y1": -0.25,
+              "z1": 0.3125,
+              "x2": 0.8125,
+              "y2": 0.375,
+              "z2": 0.5
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 1,
+          "collisionBox": {
+            "x1": 0.1875,
+            "y1": 0.0,
+            "z1": -0.5,
+            "x2": 0.8125,
+            "y2": 0.25,
+            "z2": 0.75
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.1875,
+              "y1": 0.0,
+              "z1": -0.5,
+              "x2": 0.8125,
+              "y2": 0.25,
+              "z2": 0.75
+            }
+          ],
+          "controls": [
+            {
+              "id": "fuel",
+              "box": {
+                "x1": 0.1875,
+                "y1": 0.0,
+                "z1": -0.5,
+                "x2": 0.8125,
+                "y2": 0.25,
+                "z2": 0.75
+              }
+            }
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0,
+          "collisionBoxes": [],
+          "selectionBoxes": []
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "z": 1,
+          "collisionBoxes": [],
+          "selectionBoxes": []
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "collisionBox": {
+            "x1": -0.1875,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": -0.1875,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 1,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "collisionBoxes": [
+            {
+              "x1": -0.1875,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.5
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.5,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": -0.1875,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 0.5
+            },
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.5,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "collisionBoxes": [
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": -0.5,
+              "y1": 0.0,
+              "z1": 0.75,
+              "x2": 0.75,
+              "y2": 0.25,
+              "z2": 1.0
+            },
+            {
+              "x1": -0.1875,
+              "y1": 0.125,
+              "z1": -0.5,
+              "x2": 0.75,
+              "y2": 0.3125,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.9375,
+              "y1": 0.0,
+              "z1": 0.875,
+              "x2": 1.125,
+              "y2": 1.5,
+              "z2": 1.1875,
+              "stage": 8
+            }
+          ],
+          "selectionBoxes": [
+            {
+              "x1": 0.75,
+              "y1": 0.0,
+              "z1": 0.0,
+              "x2": 1.0,
+              "y2": 1.0,
+              "z2": 1.0
+            },
+            {
+              "x1": -0.5,
+              "y1": 0.0,
+              "z1": 0.75,
+              "x2": 0.75,
+              "y2": 0.25,
+              "z2": 1.0
+            },
+            {
+              "x1": -0.1875,
+              "y1": 0.125,
+              "z1": -0.5,
+              "x2": 0.75,
+              "y2": 0.3125,
+              "z2": 0.8125
+            },
+            {
+              "x1": 0.9375,
+              "y1": 0.0,
+              "z1": 0.875,
+              "x2": 1.125,
+              "y2": 1.5,
+              "z2": 1.1875,
+              "stage": 8
+            }
+          ],
+          "controls": [
+            {
+              "id": "mouth",
+              "box": {
+                "x1": -0.1875,
+                "y1": 0.125,
+                "z1": -0.5,
+                "x2": 0.75,
+                "y2": 0.3125,
+                "z2": 0.8125
+              }
+            },
+            {
+              "id": "leverE",
+              "box": {
+                "x1": 0.9375,
+                "y1": 0.0,
+                "z1": 0.875,
+                "x2": 1.125,
+                "y2": 1.5,
+                "z2": 1.1875,
+                "stage": 8
+              }
+            }
+          ],
+          "doors": [
+            {
+              "control": "doorE",
+              "opening": [],
+              "open": [
+                {
+                  "x1": -0.5,
+                  "y1": 0.8125,
+                  "z1": 1.0,
+                  "x2": 0.9375,
+                  "y2": 1.5,
+                  "z2": 1.125
+                }
+              ],
+              "shut": [
+                {
+                  "x1": -0.5,
+                  "y1": 0.1875,
+                  "z1": 1.0,
+                  "x2": 0.9375,
+                  "y2": 0.875,
+                  "z2": 1.125
+                }
+              ],
+              "openCollides": false
+            }
+          ]
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 0,
+          "collisionBoxes": [],
+          "selectionBoxes": []
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "z": 1,
+          "collisionBox": {
+            "x1": 0.0,
+            "y1": 0.5,
+            "z1": 0.875,
+            "x2": 1.125,
+            "y2": 1.25,
+            "z2": 1.1875,
+            "stage": 8
+          },
+          "selectionBoxes": [
+            {
+              "x1": 0.0,
+              "y1": 0.5,
+              "z1": 0.875,
+              "x2": 1.125,
+              "y2": 1.25,
+              "z2": 1.1875,
+              "stage": 8
+            }
+          ],
+          "controls": [
+            {
+              "id": "leverE",
+              "box": {
+                "x1": 0.0,
+                "y1": 0.5,
+                "z1": 0.875,
+                "x2": 1.125,
+                "y2": 1.25,
+                "z2": 1.1875,
+                "stage": 8
+              }
+            }
+          ]
+        }
+      ],
+      "principal": {
+        "collisionBoxes": [
+          {
+            "x1": 0.1875,
+            "y1": 0.25,
+            "z1": 0.0,
+            "x2": 0.8125,
+            "y2": 0.75,
+            "z2": 0.4375
+          },
+          {
+            "x1": 0.1875,
+            "y1": 0.75,
+            "z1": 0.0,
+            "x2": 0.8125,
+            "y2": 1.1875,
+            "z2": 0.4375,
+            "stage": 1
+          }
+        ],
+        "selectionBoxes": [
+          {
+            "x1": 0.1875,
+            "y1": 0.25,
+            "z1": 0.0,
+            "x2": 0.8125,
+            "y2": 0.75,
+            "z2": 0.4375
+          },
+          {
+            "x1": 0.1875,
+            "y1": 0.75,
+            "z1": 0.0,
+            "x2": 0.8125,
+            "y2": 1.1875,
+            "z2": 0.4375,
+            "stage": 1
+          }
+        ],
+        "controls": [
+          {
+            "id": "cock",
+            "box": {
+              "x1": 0.1875,
+              "y1": 0.75,
+              "z1": 0.0,
+              "x2": 0.8125,
+              "y2": 1.1875,
+              "z2": 0.4375,
+              "stage": 1
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "mouth",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 0
+        },
+        {
+          "id": "fuel",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 0
+        },
+        {
+          "id": "doorW",
+          "kind": "door",
+          "alsoIds": [],
+          "stage": 0
+        },
+        {
+          "id": "doorE",
+          "kind": "door",
+          "alsoIds": [],
+          "stage": 0
+        },
+        {
+          "id": "leverW",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 8
+        },
+        {
+          "id": "leverE",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 8
+        },
+        {
+          "id": "cock",
+          "kind": "control",
+          "alsoIds": [],
+          "stage": 1
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "adds": [
+        "Masonry/Plinth",
+        "Masonry/Platform"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Tuyere",
+        "Cock"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Hearth/Plate11",
+        "Hearth/Plate12",
+        "Hearth/Plate21",
+        "Hearth/Plate22",
+        "Frame/RecessLintel",
+        "Frame/CleanLintel"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Hearth/FloorBrick11",
+        "Hearth/FloorBrick12",
+        "Hearth/FloorBrick21",
+        "Hearth/FloorBrick22",
+        "Hearth/BearerW1",
+        "Hearth/BearerW2",
+        "Hearth/BearerC1",
+        "Hearth/BearerC2",
+        "Hearth/BearerE1",
+        "Hearth/BearerE2",
+        "Masonry/LowerW",
+        "Masonry/LowerE",
+        "Masonry/Fire",
+        "Masonry/Stopping"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Frame/UprightWF",
+        "Frame/UprightWB",
+        "Frame/UprightEF",
+        "Frame/UprightEB",
+        "Frame/Lintel",
+        "Frame/ForePlate",
+        "Frame/Bracket1",
+        "Frame/Bracket2",
+        "Frame/Ties",
+        "Frame/Heads/Head1",
+        "Frame/Heads/Head2",
+        "Frame/Heads/Head4",
+        "Frame/Heads/Head5",
+        "Frame/Heads/Head7",
+        "Frame/Heads/Head8",
+        "Frame/Heads/Head9",
+        "Frame/Heads/Head10",
+        "Frame/Heads/Head11",
+        "Frame/Heads/Head12",
+        "Frame/Heads/Head13",
+        "Frame/Heads/Head14",
+        "Frame/Heads/Head15",
+        "Frame/Heads/Head16",
+        "Frame/Heads/Head17",
+        "Frame/Heads/Head18",
+        "Frame/Heads/Head19",
+        "Frame/Heads/Head20"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Masonry/West",
+        "Masonry/East",
+        "Masonry/Back",
+        "Frame/Roof"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Masonry/Top"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Frame/FrontPlate",
+        "Door/Guide",
+        "Door/West/LeverPostW",
+        "Door/East/LeverPostE",
+        "Frame/Heads/Head3",
+        "Frame/Heads/Head6",
+        "Frame/Heads/Head21",
+        "Frame/Heads/Head22"
+      ],
+      "removes": []
+    },
+    {
+      "adds": [
+        "Door/West/LeverW",
+        "Door/West/ChainW",
+        "Door/West/HandChainW",
+        "Door/West/DoorW",
+        "Door/East/LeverE",
+        "Door/East/ChainE",
+        "Door/East/HandChainE",
+        "Door/East/DoorE"
+      ],
+      "removes": []
+    }
+  ]
+}

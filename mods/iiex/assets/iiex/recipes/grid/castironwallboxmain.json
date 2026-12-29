@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Main Through-Wall Box (Coloured Brick)",
+    "ingredientPattern": "HCW,EBS",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallboxmain-{brick}-ns",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "block",
+        "code": "game:brickcourse-four-running-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 1
+      },
+      "E": {
+        "type": "item",
+        "code": "iiex:cast-wallbox-main",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bearing-*",
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Main Through-Wall Box (Fire Brick)",
+    "ingredientPattern": "HCW,EBS",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallboxmain-fire-ns",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "block",
+        "code": "game:claybricks-good-fire"
+      },
+      "E": {
+        "type": "item",
+        "code": "iiex:cast-wallbox-main",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bearing-*",
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Main Through-Wall Box (Slag Brick)",
+    "ingredientPattern": "HCW,EBS",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallboxmain-slag-ns",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "block",
+        "code": "iiex:slag-bricks"
+      },
+      "E": {
+        "type": "item",
+        "code": "iiex:cast-wallbox-main",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bearing-*",
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Main Through-Wall Box (Stone)",
+    "ingredientPattern": "HCW,EBS",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallboxmain-{rock}-ns",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "W": {
+        "type": "block",
+        "code": "game:cobblestone-*",
+        "name": "rock",
+        "allowedVariants": [
+          "andesite",
+          "chalk",
+          "chert",
+          "conglomerate",
+          "limestone",
+          "claystone",
+          "granite",
+          "sandstone",
+          "shale",
+          "basalt",
+          "peridotite",
+          "phyllite",
+          "slate",
+          "obsidian",
+          "kimberlite",
+          "bauxite",
+          "suevite",
+          "whitemarble",
+          "redmarble",
+          "greenmarble"
+        ],
+        "quantity": 1
+      },
+      "E": {
+        "type": "item",
+        "code": "iiex:cast-wallbox-main",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bearing-*",
+        "quantity": 1
+      },
+      "S": {
+        "type": "block",
+        "code": "iiex:mpenergy-shaft-main-ns",
+        "quantity": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "code": "legvice",
+  "shape": {
+    "base": "iiex:item/legvice"
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "lump",
+      "tip": "+y",
+      "guiRotation": [
+        155.0,
+        45.0,
+        0.0
+      ]
+    },
+    "materialUnits": 259
+  },
+  "textures": {
+    "iron5": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "maxstacksize": 1,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.375,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

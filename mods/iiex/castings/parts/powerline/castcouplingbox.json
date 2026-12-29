@@ -1,0 +1,46 @@
+{
+  "blank": "castcouplingbox-cast",
+  "size": [
+    9.6,
+    9.6,
+    4.0
+  ],
+  "form": {
+    "shape": "items/castcouplingbox-proposed.json",
+    "sha": "2284e50",
+    "groups": [
+      "CouplingBox"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true,
+    "perPour": 2
+  },
+  "type": "castcouplingbox",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": -0.0
+    },
+    "y": {
+      "axis": "-y",
+      "offset": 14.0
+    },
+    "z": {
+      "axis": "-z",
+      "offset": 16.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castcouplingbox.json"
+    }
+  }
+}

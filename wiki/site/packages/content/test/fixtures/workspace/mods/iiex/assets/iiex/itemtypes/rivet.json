@@ -1,0 +1,10 @@
+{
+  // The metal group's states come from the game's own properties, so every
+  // code of this family carries a `*` where a recipe names one metal.
+  code: "rivet",
+  variantgroups: [
+    { code: "metal", loadFromProperties: "game:abstract/metal" },
+    { code: "head", states: ["round"] },
+  ],
+  maxstacksize: 64,
+}

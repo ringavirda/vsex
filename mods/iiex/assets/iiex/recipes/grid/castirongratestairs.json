@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Grating Stairs",
+    "ingredientPattern": "HGT,S__",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-gratestairs-north",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "G": {
+        "type": "block",
+        "code": "iiex:castiron-grating",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:castbuckstay",
+        "quantity": 2
+      }
+    }
+  }
+]

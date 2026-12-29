@@ -1,0 +1,115 @@
+{
+  "shape": "floorflask-filling-castnailmachinewheel-right-proposed.json",
+  "pour": {
+    "station": "floor",
+    "mould": "open",
+    "cast": "castnailmachinewheel",
+    "pattern": "pattern-castnailmachinewheel",
+    "pieces": [
+      {
+        "at": [
+          1,
+          0,
+          0,
+          7.499971849241348,
+          0,
+          0,
+          1,
+          12,
+          0,
+          -1,
+          0,
+          7.937528150758652,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "cores": [],
+    "feeds": [
+      {
+        "name": "Tap",
+        "kind": "tap",
+        "boxes": [
+          [
+            23,
+            12,
+            12,
+            25,
+            14,
+            14
+          ]
+        ]
+      },
+      {
+        "name": "Runner1",
+        "kind": "runner",
+        "boxes": [
+          [
+            23,
+            13,
+            -3.8125,
+            25,
+            14,
+            12
+          ]
+        ]
+      },
+      {
+        "name": "Gate1",
+        "kind": "gate",
+        "boxes": [
+          [
+            20.917989754160956,
+            13.5,
+            -3.8125,
+            23,
+            14,
+            -2.8125
+          ]
+        ],
+        "into": 1
+      },
+      {
+        "name": "Gate2",
+        "kind": "gate",
+        "boxes": [
+          [
+            20.888368547555388,
+            13.5,
+            2.6875,
+            23,
+            14,
+            3.6875
+          ]
+        ],
+        "into": 1
+      }
+    ],
+    "fill": "chain",
+    "order": "one",
+    "units": {
+      "perPiece": 358,
+      "share": 0
+    },
+    "cavity": [
+      [
+        8.999943698482696,
+        12,
+        -6.5625,
+        22.000000000000004,
+        14,
+        6.437556301517304
+      ]
+    ],
+    "exposure": 2.9116,
+    "job": {
+      "stock": true
+    },
+    "fit": 1,
+    "class": "round",
+    "side": "right"
+  }
+}

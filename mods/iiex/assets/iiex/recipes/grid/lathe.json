@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Lathe (from diagram)",
+    "ingredientPattern": "SBWT_",
+    "width": 5,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-lathe",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:forming-lathe-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "S": {
+        "type": "item",
+        "code": "iiex:castsoleplate-half",
+        "quantity": 6
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:lathe-bedsection",
+        "quantity": 5
+      },
+      "W": {
+        "type": "item",
+        "code": "iiex:lathe-headstock",
+        "quantity": 1
+      },
+      "T": {
+        "type": "item",
+        "code": "iiex:bolt",
+        "quantity": 3
+      }
+    }
+  }
+]

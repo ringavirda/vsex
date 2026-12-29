@@ -1,0 +1,1 @@
+Puddling Fettle is made four fettlings to a batch, and a heat takes all four: one click lays the whole bed. It is entirely closed-loop once a furnace is running - the Tap Cinder run off a heat's 75 units of cinder grid-crafts back into exactly four fettlings for the next heat, so a running puddling furnace never needs fresh ore for its bed again.

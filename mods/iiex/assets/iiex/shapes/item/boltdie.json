@@ -1,0 +1,1212 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "ironingot": "game:block/metal/ingot/iron"
+ },
+ "elements": [
+  {
+   "name": "BoltDieBottomPile",
+   "from": [
+    4.5,
+    0.0,
+    6.5
+   ],
+   "to": [
+    4.5,
+    0.0,
+    6.5
+   ],
+   "rotationOrigin": [
+    4.5,
+    0.0,
+    6.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "east": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "west": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "down": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "BoltDieBottom",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      2.5,
+      4.0,
+      3.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#ironingot",
+       "uv": [
+        7.0,
+        7.5,
+        9.5,
+        11.5
+       ]
+      },
+      "east": {
+       "texture": "#ironingot",
+       "uv": [
+        10.0,
+        5.5,
+        13.0,
+        9.5
+       ]
+      },
+      "south": {
+       "texture": "#ironingot",
+       "uv": [
+        7.5,
+        6.0,
+        10.0,
+        10.0
+       ]
+      },
+      "west": {
+       "texture": "#ironingot",
+       "uv": [
+        1.0,
+        7.5,
+        4.0,
+        11.5
+       ]
+      },
+      "up": {
+       "texture": "#ironingot",
+       "uv": [
+        8.5,
+        4.5,
+        11.0,
+        7.5
+       ]
+      },
+      "down": {
+       "texture": "#ironingot",
+       "uv": [
+        10.5,
+        6.5,
+        13.0,
+        9.5
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "BoltGrooveN",
+       "from": [
+        2.5,
+        0.0,
+        0.0
+       ],
+       "to": [
+        3.0,
+        4.0,
+        0.8
+       ],
+       "rotationOrigin": [
+        2.5,
+        0.0,
+        0.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          6.0,
+          2.5,
+          6.5,
+          6.5
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          0.5,
+          12.0,
+          1.3,
+          16.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          7.5,
+          2.0,
+          8.0,
+          6.0
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          5.5,
+          3.5,
+          6.3,
+          7.5
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          11.5,
+          0.0,
+          12.0,
+          0.8
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          13.5,
+          14.0,
+          14.0,
+          14.8
+         ]
+        }
+       }
+      },
+      {
+       "name": "BoltGrooveS",
+       "from": [
+        2.5,
+        0.0,
+        2.2
+       ],
+       "to": [
+        3.0,
+        4.0,
+        3.0
+       ],
+       "rotationOrigin": [
+        2.5,
+        0.0,
+        2.2
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          8.5,
+          0.0,
+          9.0,
+          4.0
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          11.0,
+          4.0,
+          11.8,
+          8.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          7.5,
+          7.5,
+          8.0,
+          11.5
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          6.5,
+          10.0,
+          7.3,
+          14.0
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          14.0,
+          12.0,
+          14.5,
+          12.8
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          13.5,
+          10.5,
+          14.0,
+          11.3
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BoltDieGripPile",
+   "from": [
+    7.5,
+    2.5,
+    6.5
+   ],
+   "to": [
+    7.5,
+    2.5,
+    6.5
+   ],
+   "rotationOrigin": [
+    7.5,
+    2.5,
+    6.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "east": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "west": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "down": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "BoltDieGrip",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      2.5,
+      4.0,
+      3.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#ironingot",
+       "uv": [
+        0.5,
+        4.5,
+        3.0,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#ironingot",
+       "uv": [
+        5.0,
+        11.5,
+        8.0,
+        15.5
+       ]
+      },
+      "south": {
+       "texture": "#ironingot",
+       "uv": [
+        8.0,
+        4.5,
+        10.5,
+        8.5
+       ]
+      },
+      "west": {
+       "texture": "#ironingot",
+       "uv": [
+        2.0,
+        4.0,
+        5.0,
+        8.0
+       ]
+      },
+      "up": {
+       "texture": "#ironingot",
+       "uv": [
+        9.5,
+        9.0,
+        12.0,
+        12.0
+       ]
+      },
+      "down": {
+       "texture": "#ironingot",
+       "uv": [
+        11.5,
+        13.0,
+        14.0,
+        16.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "BoltGripGrooveN",
+       "from": [
+        -0.5,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.0,
+        4.0,
+        0.8
+       ],
+       "rotationOrigin": [
+        -0.5,
+        0.0,
+        0.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          13.0,
+          8.5,
+          13.5,
+          12.5
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          6.0,
+          5.0,
+          6.8,
+          9.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          13.5,
+          9.0,
+          14.0,
+          13.0
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          0.0,
+          7.0,
+          0.8,
+          11.0
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          10.5,
+          4.5,
+          11.0,
+          5.3
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          15.5,
+          8.5,
+          16.0,
+          9.3
+         ]
+        }
+       }
+      },
+      {
+       "name": "BoltGripGrooveS",
+       "from": [
+        -0.5,
+        0.0,
+        2.2
+       ],
+       "to": [
+        0.0,
+        4.0,
+        3.0
+       ],
+       "rotationOrigin": [
+        -0.5,
+        0.0,
+        2.2
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          10.0,
+          1.0,
+          10.5,
+          5.0
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          7.5,
+          5.5,
+          8.3,
+          9.5
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          4.5,
+          5.5,
+          5.0,
+          9.5
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          12.0,
+          3.0,
+          12.8,
+          7.0
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          14.5,
+          9.5,
+          15.0,
+          10.3
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          11.0,
+          3.0,
+          11.5,
+          3.8
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "rotationZ": -90
+  },
+  {
+   "name": "BoltTopDiePile",
+   "from": [
+    7.25,
+    5.0,
+    6.5
+   ],
+   "to": [
+    7.25,
+    5.0,
+    6.5
+   ],
+   "rotationOrigin": [
+    7.25,
+    5.0,
+    6.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "east": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "west": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "down": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "BoltTopDie",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      3.0,
+      1.0,
+      3.0
+     ],
+     "rotationOrigin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#ironingot",
+       "uv": [
+        12.0,
+        13.0,
+        15.0,
+        14.0
+       ]
+      },
+      "east": {
+       "texture": "#ironingot",
+       "uv": [
+        1.0,
+        3.0,
+        4.0,
+        4.0
+       ]
+      },
+      "south": {
+       "texture": "#ironingot",
+       "uv": [
+        3.0,
+        10.5,
+        6.0,
+        11.5
+       ]
+      },
+      "west": {
+       "texture": "#ironingot",
+       "uv": [
+        3.0,
+        14.0,
+        6.0,
+        15.0
+       ]
+      },
+      "up": {
+       "texture": "#ironingot",
+       "uv": [
+        7.5,
+        0.5,
+        10.5,
+        3.5
+       ]
+      },
+      "down": {
+       "texture": "#ironingot",
+       "uv": [
+        3.0,
+        5.0,
+        6.0,
+        8.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "BoltTopHex1",
+       "from": [
+        2.45,
+        -1.0,
+        0.78
+       ],
+       "to": [
+        2.75,
+        0.0,
+        2.22
+       ],
+       "rotationOrigin": [
+        1.5,
+        -1.0,
+        1.5
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          10.5,
+          15.0,
+          10.8,
+          16.0
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          10.0,
+          14.0,
+          11.44,
+          15.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          12.0,
+          4.0,
+          12.3,
+          5.0
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          1.0,
+          12.5,
+          2.44,
+          13.5
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          0.5,
+          1.0,
+          0.8,
+          2.44
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          6.0,
+          6.0,
+          6.3,
+          7.44
+         ]
+        }
+       }
+      },
+      {
+       "name": "BoltTopHex2",
+       "from": [
+        2.45,
+        -1.0,
+        0.78
+       ],
+       "to": [
+        2.75,
+        0.0,
+        2.22
+       ],
+       "rotationOrigin": [
+        1.5,
+        -1.0,
+        1.5
+       ],
+       "rotationY": 60.0,
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          10.0,
+          3.0,
+          10.3,
+          4.0
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          2.5,
+          1.0,
+          3.94,
+          2.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          6.5,
+          3.0,
+          6.8,
+          4.0
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          5.5,
+          12.5,
+          6.94,
+          13.5
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          2.5,
+          4.0,
+          2.8,
+          5.44
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          9.5,
+          4.0,
+          9.8,
+          5.44
+         ]
+        }
+       }
+      },
+      {
+       "name": "BoltTopHex3",
+       "from": [
+        2.45,
+        -1.0,
+        0.78
+       ],
+       "to": [
+        2.75,
+        0.0,
+        2.22
+       ],
+       "rotationOrigin": [
+        1.5,
+        -1.0,
+        1.5
+       ],
+       "rotationY": 120.0,
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          4.0,
+          1.0,
+          4.3,
+          2.0
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          9.5,
+          14.0,
+          10.94,
+          15.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          8.5,
+          7.0,
+          8.8,
+          8.0
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          8.5,
+          5.0,
+          9.94,
+          6.0
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          4.0,
+          4.5,
+          4.3,
+          5.94
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          1.0,
+          14.0,
+          1.3,
+          15.44
+         ]
+        }
+       }
+      },
+      {
+       "name": "BoltTopHex4",
+       "from": [
+        2.45,
+        -1.0,
+        0.78
+       ],
+       "to": [
+        2.75,
+        0.0,
+        2.22
+       ],
+       "rotationOrigin": [
+        1.5,
+        -1.0,
+        1.5
+       ],
+       "rotationY": 180.0,
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          11.5,
+          0.5,
+          11.8,
+          1.5
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          8.5,
+          7.0,
+          9.94,
+          8.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          6.0,
+          6.5,
+          6.3,
+          7.5
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          11.0,
+          2.5,
+          12.44,
+          3.5
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          4.5,
+          11.5,
+          4.8,
+          12.94
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          3.0,
+          13.0,
+          3.3,
+          14.44
+         ]
+        }
+       }
+      },
+      {
+       "name": "BoltTopHex5",
+       "from": [
+        2.45,
+        -1.0,
+        0.78
+       ],
+       "to": [
+        2.75,
+        0.0,
+        2.22
+       ],
+       "rotationOrigin": [
+        1.5,
+        -1.0,
+        1.5
+       ],
+       "rotationY": 240.0,
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          13.0,
+          3.5,
+          13.3,
+          4.5
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          1.0,
+          0.0,
+          2.44,
+          1.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          2.0,
+          11.5,
+          2.3,
+          12.5
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          12.0,
+          6.0,
+          13.44,
+          7.0
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          15.0,
+          9.5,
+          15.3,
+          10.94
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          4.5,
+          4.0,
+          4.8,
+          5.44
+         ]
+        }
+       }
+      },
+      {
+       "name": "BoltTopHex6",
+       "from": [
+        2.45,
+        -1.0,
+        0.78
+       ],
+       "to": [
+        2.75,
+        0.0,
+        2.22
+       ],
+       "rotationOrigin": [
+        1.5,
+        -1.0,
+        1.5
+       ],
+       "rotationY": 300.0,
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          6.5,
+          9.5,
+          6.8,
+          10.5
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          7.0,
+          15.0,
+          8.44,
+          16.0
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          10.5,
+          13.0,
+          10.8,
+          14.0
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          10.0,
+          3.0,
+          11.44,
+          4.0
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          2.0,
+          8.0,
+          2.3,
+          9.44
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          9.0,
+          14.0,
+          9.3,
+          15.44
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "rotationZ": 180
+  }
+ ]
+}

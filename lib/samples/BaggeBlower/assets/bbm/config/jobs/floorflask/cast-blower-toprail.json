@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "bbm:floorflask/cast-blower-toprail",
+  "machine": "iiex:floorflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 411 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "bbm:cast-blower-toprail",
+      "quantity": 3
+    }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-toprail",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/floorflask-filling-cast-blower-toprail"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "open",
+    "exposure": 3.4369
+  }
+}

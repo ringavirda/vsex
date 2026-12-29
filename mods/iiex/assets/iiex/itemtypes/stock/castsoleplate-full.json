@@ -1,0 +1,45 @@
+{
+  "code": "castsoleplate-full",
+  "shape": {
+    "base": "iiex:castiron/item/castsoleplate-full"
+  },
+  "maxstacksize": 2,
+  "materialDensity": 7200,
+  "attributes": {
+    "materialUnits": 960
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/castsoleplate-full",
+        "stackingTextures": {
+          "metal": "iiex:block/metal/castiron"
+        },
+        "stackingCapacity": 10,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 1.0,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

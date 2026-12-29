@@ -1,0 +1,132 @@
+{
+  "setup": "flow-main",
+  "description": "Seven cast pipe segments laid with a bend join the physical pipeflow network when iiex's FlowPipes setting is on at placement, and the lumped pipe network when it is off.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "config": {
+    "iiex": {
+      "FlowPipes": true
+    }
+  },
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "-": {
+        "run": "main",
+        "code": "iiex:pipe-cast-straight-we"
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "0": [
+        "o-----",
+        "     -",
+        "     -",
+        "     o"
+      ]
+    }
+  },
+  "steps": [],
+  "seconds": 6,
+  "record": {},
+  "variants": {
+    "lumped": {
+      "config": {
+        "iiex": {
+          "FlowPipes": false
+        }
+      },
+      "checks": [
+        {
+          "id": "c",
+          "says": "the first segment is a node of the pipe network",
+          "window": "all",
+          "always": {
+            "at": [
+              1,
+              0,
+              0
+            ],
+            "network": "pipe",
+            "equals": true
+          }
+        },
+        {
+          "id": "d",
+          "says": "the far end past the bend is a node of the pipe network",
+          "window": "all",
+          "always": {
+            "at": [
+              5,
+              0,
+              2
+            ],
+            "network": "pipe",
+            "equals": true
+          }
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "a",
+      "says": "the first segment is a node of the pipeflow network",
+      "window": "all",
+      "always": {
+        "at": [
+          1,
+          0,
+          0
+        ],
+        "network": "pipeflow",
+        "equals": true
+      }
+    },
+    {
+      "id": "b",
+      "says": "the far end past the bend is a node of the pipeflow network",
+      "window": "all",
+      "always": {
+        "at": [
+          5,
+          0,
+          2
+        ],
+        "network": "pipeflow",
+        "equals": true
+      }
+    },
+    {
+      "id": "e",
+      "says": "the live server built a node for each of the seven segments",
+      "window": "steady",
+      "always": {
+        "at": [
+          1,
+          0,
+          0
+        ],
+        "network": "pipeflow",
+        "member": "Store.NodeCount",
+        "equals": 7
+      }
+    }
+  ],
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:wrench-iron": 1
+    }
+  }
+}

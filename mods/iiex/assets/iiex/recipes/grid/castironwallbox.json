@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Wall Box (Coloured Brick)",
+    "ingredientPattern": "HBM,WC_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallbox-{brick}-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "W": {
+        "type": "item",
+        "code": "iiex:castwallbox",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Wall Box (Fire Brick)",
+    "ingredientPattern": "HBM,WC_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallbox-fire-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "W": {
+        "type": "item",
+        "code": "iiex:castwallbox",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Wall Box (Refractory Brick)",
+    "ingredientPattern": "HBM,WC_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallbox-fire-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "tier",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "W": {
+        "type": "item",
+        "code": "iiex:castwallbox",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Wall Box (Slag Brick)",
+    "ingredientPattern": "HBM,WC_",
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "iiex:castiron-wallbox-slag-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:slagbrick",
+        "quantity": 4
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      },
+      "W": {
+        "type": "item",
+        "code": "iiex:castwallbox",
+        "quantity": 1
+      }
+    }
+  }
+]

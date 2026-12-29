@@ -1,0 +1,120 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ExpandedLib.Testing</RootNamespace>
+    <AssemblyName>ExpandedLib.Testing</AssemblyName>
+    <!-- Not a game mod - never copied into a Mods/mod folder - but packable as a developer library;
+         see the pack metadata below and the exmod tool's PackageTesting task for the older, NuGet-free dev
+         bundle this repo also still ships on a release. -->
+    <IsPackable>true</IsPackable>
+    <!-- ExpandedLib.props only turns this on for a project with its own modinfo.json (a
+         mod); this project has none, so it opts in for itself - the nupkg ships IntelliSense docs.
+         Same NoWarn as a mod project gets from that props file, for the same reason: an undocumented
+         public member or an untagged parameter is a real backlog, not something this pass burns
+         down; CS1574 (a cref resolving to nothing) stays a warning. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS0419</NoWarn>
+  </PropertyGroup>
+
+  <!-- The folder of the exlib mod this harness was built beside, read by TestWorld when a consumer's repository
+       holds no exlib assets of its own. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ExlibSource</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)../ExpandedLib/</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- NuGet pack metadata. PackageId and Description stay here (IsPackable is already set above) -
+       the rest (version, authors, urls, license, readme filename, icon, tags, symbols) is shared
+       across the three packable exlib projects and lives in the root Directory.Build.props. -->
+  <PropertyGroup>
+    <PackageId>ExpandedLib.Testing</PackageId>
+    <Description>Headless xUnit test harness for ExpandedLib (Vintage Story) - loads the real game assemblies and drives network/block-entity logic under plain dotnet test. Not stable yet: a minor release can change or remove a signature.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackSetupsAssembly</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+  <Target Name="PackSetupsAssembly">
+    <ItemGroup>
+      <BuildOutputInPackage Include="$(OutDir)ExpandedLib.Setups.dll" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Views\view-bands.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GamePath)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(GamePath)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(GamePath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- LoadAssets drives the engine's own object loader, which casts every blocktypes/ asset to the
+         concrete Vintagestory.Common.Asset and reads worldproperties through protobuf-net-serialized
+         fields - same reasons exlib's own src project references both (see its ExpandedLib.csproj). -->
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(GamePath)/VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>$(GamePath)/Lib/protobuf-net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="cairo-sharp">
+      <HintPath>$(GamePath)/Lib/cairo-sharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GamePath)/Lib/0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The harness fakes the big VS interfaces (IBlockAccessor, IServerWorldAccessor) by
+         wiring an NSubstitute proxy to a stateful in-memory store. -->
+    <PackageReference Include="NSubstitute" />
+    <!-- StaticStateCollection's guard reads xUnit's [Collection]/[CollectionDefinition] attributes off
+         a test assembly; every consumer of this harness is an xUnit project, so this is not a new
+         runtime dependency for anyone who links it. -->
+    <PackageReference Include="xunit.extensibility.core" />
+    <!-- SetupTheoryDiscoverer skips a setup row below its file's game series. -->
+    <PackageReference Include="xunit.extensibility.execution" />
+    <!-- Flows to every consumer's test bin over the Newtonsoft.Json 13.0.1 the test host brings,
+         which lacks the JToken.WriteTo(JsonWriter) the game's patch loader calls. -->
+    <PackageReference Include="Newtonsoft.Json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExpandedLib\ExpandedLib.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <!-- DefinitionGoldens replays the generated metal family through MetalFamilyEmitter/MetalDef to
+         golden-check it like any other code-first def. -->
+    <ProjectReference Include="..\ExpandedLib.Industry\ExpandedLib.Industry.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <!-- The setup model ships inside this package's lib folder; no ExpandedLib.Setups package exists. -->
+    <ProjectReference
+      Include="..\ExpandedLib.Setups\ExpandedLib.Setups.csproj"
+      PrivateAssets="all"
+    />
+  </ItemGroup>
+</Project>

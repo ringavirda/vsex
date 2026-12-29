@@ -1,0 +1,42 @@
+{
+  "blank": "castflywheelstandard",
+  "size": [
+    48.0,
+    17.0,
+    5.0
+  ],
+  "form": {
+    "shape": "items/cast-flywheel-standard-proposed.json",
+    "sha": "f28ed10",
+    "groups": [
+      "Standard"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "count": 2,
+    "for": "iiex:mpenergy-flywheel-normal-ns"
+  },
+  "type": "castflywheelstandard",
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": -2.5
+    },
+    "y": {
+      "axis": "-z",
+      "offset": -5.5
+    },
+    "z": {
+      "axis": "-x",
+      "offset": -3.0
+    }
+  },
+  "feeds": "auto",
+  "parting": -8
+}

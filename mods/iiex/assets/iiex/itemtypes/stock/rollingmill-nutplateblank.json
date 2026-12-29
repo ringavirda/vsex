@@ -1,0 +1,48 @@
+{
+  "code": "rollingmill-nutplateblank",
+  "shape": {
+    "base": "iiex:item/rollingmill-nutplateblank"
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 100,
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/rollingmill-nutplateblank",
+        "stackingTextures": {
+          "metal": "iiex:block/metal/castiron"
+        },
+        "stackingCapacity": 320,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 0.1,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.03125,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

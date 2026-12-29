@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:pitflask/castrollingmillapron",
+  "machine": "iiex:pitflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 5840 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-rollingmill-apron", "quantity": 4 }
+  ],
+  "needs": { "tool": "iiex:pattern-castrollingmillapron", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/pitflask-filling-castrollingmillapron" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "share": 293,
+    "exposure": 2.5115,
+    "right": { "pieces": 2, "share": 147 }
+  }
+}

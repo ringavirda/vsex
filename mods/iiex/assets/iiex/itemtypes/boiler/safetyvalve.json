@@ -1,0 +1,39 @@
+{
+  "code": "safetyvalve",
+  "shape": {
+    "base": "iiex:item/safetyvalve"
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/metal/plate/iron"
+    }
+  },
+  "maxstacksize": 1,
+  "materialDensity": 7800,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.5,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

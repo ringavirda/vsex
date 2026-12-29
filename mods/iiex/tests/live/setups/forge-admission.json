@@ -1,0 +1,157 @@
+{
+  "setup": "forge-admission",
+  "description": "The vanilla forge as a player meets it with the admission patch on. A forge is laid with a small bellows on its west face, coke is put in by a sneak click and lit. A plate bar, 20 long on a 10 long floor, is refused and the forge stays empty. A cold bloom is laid, an hour passes and the forge's block info reads it hot, then the bellows is pumped once and the forge holds extra oxygen. Not covered: the bloom passing 900 C, which no reading of the setups can state, since a stack's temperature is not a member, tree key or info figure (the info line carries the lang key, not its arguments); and the refusal's in-game error text, which the harness player cannot receive.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "plot": [
+    8,
+    4,
+    8
+  ],
+  "seconds": 10,
+  "steps": [
+    {
+      "place": {
+        "id": "forge",
+        "code": "game:forge",
+        "at": [
+          3,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bellows",
+        "code": "game:bellows-small-east",
+        "at": [
+          2,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "with": {
+          "stack": "game:coke"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "ignite": {
+        "at": {
+          "of": "forge"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "with": {
+          "stack": "iiex:stock-platebar",
+          "temperature": 20
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ],
+        "returns": false
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "member": "WorkItemSlot.Empty",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "member": "IsBurning",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "forge"
+        },
+        "with": {
+          "stack": "iiex:stock-bloom",
+          "temperature": 20
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ],
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "info": {
+          "lang": "forge-contentsandtemp-cold"
+        }
+      }
+    },
+    {
+      "advance": {
+        "hours": 1
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "info": {
+          "lang": "forge-contentsandtemp"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bellows"
+        },
+        "face": "u",
+        "returns": true
+      }
+    },
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "forge"
+        },
+        "member": "extraOxygenRate",
+        "min": 0.1
+      }
+    }
+  ],
+  "record": {}
+}

@@ -1,0 +1,75 @@
+{
+  "blank": "castbellyhelveanvil",
+  "size": [
+    16.0,
+    9.0,
+    14.0
+  ],
+  "form": {
+    "shape": "items/cast-bellyhelve-anvil-proposed.json",
+    "sha": "bf1be6b",
+    "groups": [
+      "Foot",
+      "Shaft",
+      "Head"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    },
+    {
+      "station": "pit",
+      "mould": "open",
+      "ruled": true,
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": 8.0
+        },
+        "y": {
+          "axis": "y",
+          "offset": 3.5
+        },
+        "z": {
+          "axis": "z",
+          "offset": -7.0
+        }
+      }
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:bellyhelve-anvil"
+  },
+  "type": "castbellyhelveanvil",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 8.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": 5.0
+    },
+    "z": {
+      "axis": "z",
+      "offset": -8.0
+    }
+  },
+  "feeds": "auto",
+  "draw": {
+    "waived": "one-piece pattern by the game's liberty"
+  },
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castbellyhelveanvil.json",
+      "right": "../../../assets/iiex/shapes/casting/floorflask-filling-castbellyhelveanvil-right.json"
+    },
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-castbellyhelveanvil.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-castbellyhelveanvil-right.json"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockKilnCone",
+  "blockmaterial": "Metal",
+  "maxstacksize": 4,
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "kilncone"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:furnace/kilncone"
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 4.0,
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

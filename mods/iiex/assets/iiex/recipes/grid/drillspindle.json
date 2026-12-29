@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Drilling Machine Spindle Set",
+    "ingredientPattern": "RB",
+    "width": 2,
+    "height": 1,
+    "attributes": {
+      "diagram": "iiex:diagram-drillingpress",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:assembly-drillspindle",
+      "quantity": 1
+    },
+    "ingredients": {
+      "R": {
+        "type": "item",
+        "code": "iiex:turnedrod-iron",
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bush-brass",
+        "quantity": 2
+      }
+    }
+  }
+]

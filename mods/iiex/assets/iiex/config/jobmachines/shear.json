@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "machine": "iiex:shear",
+  "name": "iiex:jobmachine-shear",
+  "action": "iiex:jobmachine-shear-action",
+  "line": "iiex:jobmachine-shear-line",
+  "blocks": ["iiex:forming-shear-*", "iiex:forming-shearmirror-*"],
+  "department": "mill",
+  "work": "strokes"
+}

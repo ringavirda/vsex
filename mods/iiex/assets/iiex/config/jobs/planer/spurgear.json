@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "iiex:planer/spurgear",
+  "machine": "iiex:planer",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblankspur-drilled"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:spurgear"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 11
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "strokes": 24,
+    "teeth": 24,
+    "wear": 1
+  }
+}

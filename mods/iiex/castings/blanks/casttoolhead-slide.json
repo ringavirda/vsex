@@ -1,0 +1,35 @@
+{
+  "blank": "casttoolhead-slide",
+  "size": [
+    7.1,
+    6.75,
+    2.9
+  ],
+  "form": {
+    "shape": "machine-tools/shaper/machine-mp-megablock-shaper-proposed.json",
+    "sha": "ea26c81",
+    "groups": [
+      "element:Root/WorkPart/Ram/SwivelPlate/ToolSlide",
+      "Root/WorkPart/Ram/SwivelPlate/ToolSlide/SlideTable",
+      "Root/WorkPart/Ram/SwivelPlate/ToolSlide/ClapperEarW",
+      "Root/WorkPart/Ram/SwivelPlate/ToolSlide/ClapperEarE"
+    ]
+  },
+  "cutFaces": "from-record",
+  "station": "long",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 3.2
+    },
+    "y": {
+      "axis": "z",
+      "offset": 3.625
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 30.0
+    }
+  },
+  "feeds": "auto"
+}

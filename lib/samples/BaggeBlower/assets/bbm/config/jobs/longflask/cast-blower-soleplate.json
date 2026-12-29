@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "bbm:longflask/cast-blower-soleplate",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1726 }],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "bbm:cast-blower-soleplate",
+      "quantity": 2
+    }
+  ],
+  "needs": {
+    "tool": "bbm:pattern-cast-blower-soleplate",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "bbm:casting/longflask-filling-cast-blower-soleplate"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "open",
+    "exposure": 2.129
+  }
+}

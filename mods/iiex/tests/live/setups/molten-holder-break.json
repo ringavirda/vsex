@@ -1,0 +1,261 @@
+{
+  "setup": "molten-holder-break",
+  "live": "player break",
+  "description": "A copper run of a start and five canals, and a shank ladle holding set copper. An ordinary break of the canal with liquid copper in it is refused and the copper stays; a sneaking break of it spills the copper into a puddle on the iron floor; the set ladle breaks into its metal bits. Live only: the harness has no player to break with.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "origin": [
+      0,
+      0
+    ],
+    "legend": {
+      "S": {
+        "id": "start",
+        "code": "iiex:molten-canal-start-fire-e"
+      },
+      "=": {
+        "run": "yard",
+        "code": "iiex:molten-canal-straight-fire-we",
+        "family": [
+          "iiex:molten-canal-straight-fire-*",
+          "iiex:molten-canal-tjunction-fire-*"
+        ]
+      },
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "F": {
+        "code": "iiex:castiron-floor-fire"
+      },
+      "B": {
+        "id": "ladle",
+        "code": "iiex:molten-shankladle-riveted-dried-n"
+      },
+      "b": {
+        "cells": "ladle"
+      }
+    },
+    "layers": {
+      "1": [
+        "S=====",
+        "......",
+        "B.....",
+        "b....."
+      ],
+      "0": [
+        "ggFggg",
+        "gggggg",
+        "gggggg",
+        "gggggg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "call": {
+        "at": {
+          "of": "ladle"
+        },
+        "method": "ReceiveLiquidMetal",
+        "args": [
+          {
+            "stack": "game:ingot-copper"
+          },
+          40,
+          300
+        ]
+      }
+    }
+  ],
+  "seconds": 16,
+  "steady": [
+    13,
+    15
+  ],
+  "record": {
+    "runs": {
+      "yard": {
+        "entered": {
+          "at": {
+            "of": "start"
+          },
+          "member": "_pourTally"
+        }
+      }
+    }
+  },
+  "checks": [],
+  "during": [
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-copper"
+            },
+            40,
+            1130
+          ]
+        }
+      }
+    },
+    {
+      "at": 10,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "break": {
+            "at": [
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "block": "iiex:molten-canal-straight-fire-we"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "member": "CellAmount",
+            "min": 1
+          }
+        },
+        {
+          "break": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "sneak": true
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              2,
+              1,
+              0
+            ],
+            "block": "iiex:moltenpuddle"
+          }
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "ladle"
+            },
+            "member": "CurrentUnitAmount",
+            "equals": 40
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "ladle"
+            },
+            "member": "SurfaceLiquid",
+            "equals": false
+          }
+        },
+        {
+          "break": {
+            "at": {
+              "of": "ladle"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "ladle"
+            },
+            "block": "game:air"
+          }
+        },
+        {
+          "expect": {
+            "drops": [
+              {
+                "code": "game:metalbit-copper",
+                "count": 8
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

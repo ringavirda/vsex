@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "iiex:workbench-vice/shaper-toolhead",
+  "name": "Shaper Toolhead (on the Top)",
+  "aliases": ["iiex:shaper toolhead (on the top)"],
+  "machine": "iiex:workbench-vice",
+  "inputs": [{ "type": "item", "code": "iiex:cast-shaper-toolhead" }],
+  "outputs": [{ "type": "item", "code": "iiex:shaper-toolhead" }],
+  "byproducts": [{ "type": "item", "code": "iiex:metalbit-castiron", "quantity": 1 }],
+  "show": { "seat": "top" },
+  "work": {
+    "steps": [
+      {
+        "tool": "iiex:scraper-*",
+        "seconds": 6,
+        "cuts": true,
+        "help": "iiex:craftstep-shaper-toolhead-1"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 6,
+        "cuts": true,
+        "help": "iiex:craftstep-shaper-toolhead-2"
+      },
+      {
+        "tool": "game:chisel-*",
+        "offhand": "game:hammer-*",
+        "seconds": 6,
+        "cuts": true,
+        "help": "iiex:craftstep-shaper-toolhead-3"
+      },
+      {
+        "tool": "iiex:file-*",
+        "seconds": 4,
+        "cuts": true,
+        "shape": "iiex:item/shaper-toolhead",
+        "help": "iiex:craftstep-shaper-toolhead-4"
+      },
+      { "tool": "iiex:calipers-*", "seconds": 2, "help": "iiex:craftstep-shaper-toolhead-5" }
+    ]
+  }
+}

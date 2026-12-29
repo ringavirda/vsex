@@ -1,0 +1,42 @@
+[
+  {
+    "comment": "EM absent: iron-group nugget crushing 1:1 by bumping ONLY quantity.avg (.33 -> 1). The whole entry and crushedStack stay vanilla's: replacing the entry with a crushed code that does not resolve crashes every client, because vanilla CollectibleObject.GetHeldItemInfo computes quantity.avg * CrushedStack.ResolvedItemstack.StackSize with no null-check on Quantity or CrushedStack.ResolvedItemstack, and the world-load search cache builds a tooltip for every item. Gated off when EM is present, whose full /crushingPropsByType replace already yields 1:1.",
+    "file": "game:itemtypes/resource/nugget.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/nugget-limonite/quantity/avg",
+    "value": 1,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/nugget.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/nugget-magnetite/quantity/avg",
+    "value": 1,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  },
+  {
+    "file": "game:itemtypes/resource/nugget.json",
+    "op": "replace",
+    "path": "/crushingPropsByType/nugget-hematite/quantity/avg",
+    "value": 1,
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "em",
+        "invert": true
+      }
+    ]
+  }
+]

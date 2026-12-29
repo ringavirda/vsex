@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castpuddlinghearthsides",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1969 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-puddlinghearth-sides", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castpuddlinghearthsides",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castpuddlinghearthsides"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.2849
+  }
+}

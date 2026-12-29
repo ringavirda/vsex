@@ -1,0 +1,68 @@
+[
+  {
+    "block": "iiex:pipe-cast-pressurevalve-ns-e",
+    "tree": {
+      "posx:int": 1380,
+      "posy:int": 60,
+      "posz:int": 1000,
+      "blockCode:string": "iiex:pipe-cast-pressurevalve-ns-e",
+      "ff_ports:intarray": [
+        1380,
+        60,
+        999,
+        1380,
+        60,
+        1001
+      ],
+      "ff_peers:intarray": [],
+      "ff_cursor:double": 310.5,
+      "lastVentVolume:float": 12.5,
+      "venting:bool": false,
+      "gatePressure:float": 0.0,
+      "temp:float": 0.0,
+      "medium:string": "",
+      "pressure:float": 0.0,
+      "networkType:string": "pipe",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": [
+        "ns",
+        "sn"
+      ]
+    }
+  },
+  {
+    "block": "iiex:pipe-cast-pressurevalve-ns-e",
+    "tree": {
+      "posx:int": 1380,
+      "posy:int": 60,
+      "posz:int": 1000,
+      "blockCode:string": "iiex:pipe-cast-pressurevalve-ns-e",
+      "ff_ports:intarray": [
+        1380,
+        60,
+        999,
+        1380,
+        60,
+        1001
+      ],
+      "ff_peers:intarray": [
+        1381,
+        60,
+        1000
+      ],
+      "ff_cursor:double": 310.5,
+      "lastVentVolume:float": 12.5,
+      "venting:bool": true,
+      "gatePressure:float": 2.5,
+      "temp:float": 2.5,
+      "medium:string": "water",
+      "pressure:float": 2.5,
+      "networkType:string": "pipe",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": [
+        "ns",
+        "sn"
+      ]
+    }
+  }
+]

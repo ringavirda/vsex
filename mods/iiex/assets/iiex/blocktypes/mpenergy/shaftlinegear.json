@@ -1,0 +1,146 @@
+{
+  "code": "mpenergy",
+  "class": "iiex.BlockCastIronLineGearShaft",
+  "entityClass": "iiex.BlockEntityCastIronShaft",
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    },
+    "handAssembly": {
+      "tool": "game:hammer-*",
+      "fastener": "iiex:shaftkey",
+      "perJoint": 1,
+      "perFit": 1,
+      "takeOff": "game:crowbar-*"
+    }
+  },
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "shaft"
+      ]
+    },
+    {
+      "code": "fit",
+      "states": [
+        "linegear16",
+        "linegear21",
+        "linegear11"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "Axis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    },
+    {
+      "name": "exlib.BEBehaviorTurningParts"
+    },
+    {
+      "name": "iiex.BEBehaviorPulley"
+    },
+    {
+      "name": "exlib.BEBehaviorMpBelt"
+    },
+    {
+      "name": "exlib.BEBehaviorMpMesh"
+    },
+    {
+      "name": "iiex.BEBehaviorLineGear"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "maxstacksize": 16,
+  "collisionbox": {
+    "x1": 0.375,
+    "y1": 0.375,
+    "z1": 0.0,
+    "x2": 0.625,
+    "y2": 0.625,
+    "z2": 1.0
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "brass": {
+      "base": "game:block/metal/plate/brass"
+    },
+    "iron-forged": {
+      "base": "iiex:block/metal/iron-forged"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "shapebytype": {
+    "*-linegear16-ns": {
+      "base": "iiex:mpenergy/shaft-linegear16",
+      "rotateY": 0
+    },
+    "*-linegear16-we": {
+      "base": "iiex:mpenergy/shaft-linegear16",
+      "rotateY": 90
+    },
+    "*-linegear16-ud": {
+      "base": "iiex:mpenergy/shaft-linegear16",
+      "rotateX": 90
+    },
+    "*-linegear21-ns": {
+      "base": "iiex:mpenergy/shaft-linegear21",
+      "rotateY": 0
+    },
+    "*-linegear21-we": {
+      "base": "iiex:mpenergy/shaft-linegear21",
+      "rotateY": 90
+    },
+    "*-linegear21-ud": {
+      "base": "iiex:mpenergy/shaft-linegear21",
+      "rotateX": 90
+    },
+    "*-linegear11-ns": {
+      "base": "iiex:mpenergy/shaft-linegear11",
+      "rotateY": 0
+    },
+    "*-linegear11-we": {
+      "base": "iiex:mpenergy/shaft-linegear11",
+      "rotateY": 90
+    },
+    "*-linegear11-ud": {
+      "base": "iiex:mpenergy/shaft-linegear11",
+      "rotateX": 90
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

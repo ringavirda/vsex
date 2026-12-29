@@ -1,0 +1,317 @@
+{
+  "code": "casting-longflask",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "handbook": {
+      "page": "iiex-sandcasting",
+      "exclude": true
+    },
+    "sandStation": {
+      "station": "longflask",
+      "feedSides": true,
+      "launderCourse": -1,
+      "launderFaces": [
+        {
+          "z": 4,
+          "turns": 2
+        }
+      ]
+    },
+    "structureTurn": 180,
+    "pitByType": {
+      "*-longflask-fire-*": {
+        "diagram": "iiex:diagram-molten-smallflask",
+        "sand": 1,
+        "name": "iiex:flaskpit-form-longflask"
+      }
+    },
+    "moltenSpout": {
+      "lip": [
+        8.0,
+        -1.0,
+        14.600000381469727
+      ],
+      "landing": -4.0,
+      "width": 2.0,
+      "depth": 1.0,
+      "hole": [
+        8.0,
+        -2.0,
+        16.0
+      ]
+    },
+    "layout": "iiex:casting/longflask"
+  },
+  "class": "iiex.BlockSandCastingLongFlask",
+  "entityClass": "iiex.BlockEntitySandCastingLongFlask",
+  "blockmaterial": "Ceramic",
+  "requiredMiningTier": 0,
+  "resistance": 3.5,
+  "maxstacksize": 8,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorMoltenCell",
+      "properties": {
+        "capacity": 3400,
+        "drainFitting": true
+      }
+    },
+    {
+      "name": "Motion"
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "bed",
+            "requireStacks": [
+              {
+                "type": "block",
+                "code": "game:sand-*",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-sand",
+                "storeWildCard": "rock"
+              }
+            ]
+          },
+          {
+            "name": "bars",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragbar",
+                "quantity": 4
+              }
+            ]
+          },
+          {
+            "name": "sidew",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragside",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragcornerl",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragcornerr",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "name": "sidee",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragside",
+                "quantity": 3
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragcornerl",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragcornerr",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "name": "endn",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragendnorth",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "name": "ends",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-dragendsouth",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "name": "cope",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copesideeast",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copewest",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copesidemiddle",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copeendnorth",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copeendsouth",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copebar",
+                "quantity": 4
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copehinge",
+                "quantity": 2
+              },
+              {
+                "type": "item",
+                "code": "iiex:cast-longflask-copeanchor",
+                "quantity": 2
+              }
+            ]
+          },
+          {
+            "name": "gear",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 1
+              },
+              {
+                "type": "item",
+                "code": "game:rod-iron",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-rod"
+              }
+            ]
+          }
+        ],
+        "placedKeys": [
+          "rock"
+        ],
+        "gatesProduction": false
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "iiex:casting/sandcastinglongflask",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Bed/*"
+    ]
+  },
+  "textures": {
+    "fire1": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/{brick}1"
+      ]
+    },
+    "burned": {
+      "base": "game:block/clay/vessel/sides/burned"
+    },
+    "andesite": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "sand": {
+      "base": "game:block/stone/sand/basalt"
+    },
+    "mainmaterial": {
+      "base": "game:block/stone/sand/basalt"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/sand",
+    "break": "game:block/sand",
+    "hit": "game:block/sand",
+    "walk": "game:walk/sand"
+  },
+  "particlesTextureCode": "mainmaterial"
+}

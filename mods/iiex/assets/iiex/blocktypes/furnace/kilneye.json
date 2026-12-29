@@ -1,0 +1,146 @@
+{
+  "code": "furnace",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "clipActions": [
+      {
+        "clip": "open",
+        "pose": "play",
+        "state": "mainOpen",
+        "when": 1.0
+      },
+      {
+        "clip": "closed",
+        "pose": "play",
+        "state": "mainOpen",
+        "when": 0.0
+      },
+      {
+        "clip": "registeropen",
+        "pose": "play",
+        "state": "registerOpen",
+        "when": 1.0
+      },
+      {
+        "clip": "registerclosed",
+        "pose": "play",
+        "state": "registerOpen",
+        "when": 0.0
+      }
+    ]
+  },
+  "class": "iiex.BlockChargeDoor",
+  "entityClass": "iiex.BlockEntityKilnEye",
+  "entityBehaviors": [
+    {
+      "name": "ClipActions"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "kilneye"
+      ]
+    },
+    {
+      "code": "hand",
+      "states": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-left-n": {
+      "base": "iiex:furnace/kilneye-left",
+      "rotateY": 0
+    },
+    "*-left-e": {
+      "base": "iiex:furnace/kilneye-left",
+      "rotateY": 270
+    },
+    "*-left-s": {
+      "base": "iiex:furnace/kilneye-left",
+      "rotateY": 180
+    },
+    "*-left-w": {
+      "base": "iiex:furnace/kilneye-left",
+      "rotateY": 90
+    },
+    "*-right-n": {
+      "base": "iiex:furnace/kilneye-right",
+      "rotateY": 0
+    },
+    "*-right-e": {
+      "base": "iiex:furnace/kilneye-right",
+      "rotateY": 270
+    },
+    "*-right-s": {
+      "base": "iiex:furnace/kilneye-right",
+      "rotateY": 180
+    },
+    "*-right-w": {
+      "base": "iiex:furnace/kilneye-right",
+      "rotateY": 90
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-left-n"
+    ],
+    "iiex": [
+      "*-left-n"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 9.5,
+  "lightAbsorption": 3,
+  "sounds": {
+    "place": "game:block/chute",
+    "break": "game:block/chute",
+    "hit": "game:block/chute",
+    "walk": "game:walk/stone"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "attributesByType": {
+    "*-left-*": {
+      "layout": "iiex:furnace/kilneye-left"
+    },
+    "*-right-*": {
+      "layout": "iiex:furnace/kilneye-right"
+    }
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

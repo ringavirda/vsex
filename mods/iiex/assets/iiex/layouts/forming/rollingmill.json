@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "screweast",
+      "kind": "control",
+      "stage": "screws",
+      "elements": ["MainShafts/LiftUp/ScrewE"]
+    },
+    {
+      "id": "screwwest",
+      "kind": "control",
+      "stage": "screws",
+      "elements": ["MainShafts/LiftUp/ScrewW"]
+    },
+    {
+      "id": "rolls",
+      "kind": "control",
+      "stage": "apron-south",
+      "elements": [
+        "RollersFlat",
+        "RollersGrooved",
+        "RollersFlatWide20",
+        "-RollersFlatWide20/ApronWide/ApronWideLegNE",
+        "-RollersFlatWide20/ApronWide/ApronWideLegNW",
+        "-RollersFlatWide20/ApronWide/ApronWideLegSE",
+        "-RollersFlatWide20/ApronWide/ApronWideLegSW",
+        "-RollersFlatWide20/ApronWide",
+        "-RollersFlatWide20/FrictionRoller1",
+        "-RollersFlatWide20/FrictionRoller2",
+        "-RollersGrooved/Guard20",
+        "-RollersGrooved/GuardRound",
+        "-RollersGrooved/GuardBar1",
+        "-RollersGrooved/GuardBar2",
+        "-RollersGrooved/GuardBar3",
+        "-RollersGrooved/GuardBar4",
+        "-RollersGrooved/GuardBar5",
+        "-RollersGrooved/GuardBar6",
+        "-RollersGrooved/GuardBar7",
+        "-RollersGrooved/GuardBar8",
+        "-RollersFlat/FlatDown/15GapDown/Cube294/Cube309",
+        "-RollersFlat/FlatDown/15GapDown/Cube311/Cube326",
+        "-RollersFlat/FlatDown/10GapDown/Cube344/Cube359",
+        "-RollersFlat/FlatDown/10GapDown/Cube361/Cube376",
+        "-RollersFlat/FlatDown/05GapDown/Cube394/Cube409",
+        "-RollersFlat/FlatDown/05GapDown/Cube411/Cube426",
+        "-RollersFlat/FlatDown/025GapDown/Cube444/Cube459",
+        "-RollersFlat/FlatDown/025GapDown/Cube461/Cube476",
+        "-RollersGrooved/GroovedDown/Box20Down/Cube101/Cube654",
+        "-RollersGrooved/GroovedDown/Box20Down/Cube146/Cube670",
+        "-RollersGrooved/GroovedDown/Box15Down/Cube138/Cube702",
+        "-RollersGrooved/GroovedDown/Box15Down/Cube140/Cube718",
+        "-RollersGrooved/GroovedDown/Box10Down/Cube155/Cube750",
+        "-RollersGrooved/GroovedDown/Box10Down/Cube159/Cube766",
+        "-RollersGrooved/GroovedDown/Box05Down/Cube166/Cube798",
+        "-RollersGrooved/GroovedDown/Box05Down/Cube170/Cube814",
+        "-RollersGrooved/GroovedDown/Box025Down/Cube832/Cube847",
+        "-RollersGrooved/GroovedDown/Box025Down/Cube849/Cube864",
+        "-RollersGrooved/GroovedDown/OvalDown/Cube882/Cube897",
+        "-RollersGrooved/GroovedDown/OvalDown/Cube899/Cube914",
+        "-RollersGrooved/GroovedDown/OvalDown/Cube916/Cube931",
+        "-RollersGrooved/GroovedDown/OvalDown/Cube933/Cube948",
+        "-RollersGrooved/GroovedDown/OvalDown/Cube950/Cube965",
+        "-RollersGrooved/GroovedDown/OvalDown/Cube967/Cube982",
+        "-RollersGrooved/GroovedDown/RoundDown/Cube1000/Cube1015",
+        "-RollersGrooved/GroovedDown/RoundDown/Cube1017/Cube1032",
+        "-RollersGrooved/GroovedDown/RoundDown/Cube1034/Cube1049",
+        "-RollersGrooved/GroovedDown/RoundDown/Cube1051/Cube1066"
+      ]
+    },
+    {
+      "id": "decknorth",
+      "kind": "control",
+      "stage": "apron-north",
+      "elements": ["InputTables/ApronN"]
+    },
+    {
+      "id": "decksouth",
+      "kind": "control",
+      "stage": "apron-south",
+      "elements": ["InputTables/ApronS"]
+    }
+  ],
+  "stages": [
+    {"name": "bed", "elements": ["Supports/Bed"]},
+    {
+      "name": "standard-west",
+      "elements": ["Supports/StandardW", "Supports/CapW"]
+    },
+    {
+      "name": "standard-east",
+      "elements": ["Supports/StandardE", "Supports/CapE"]
+    },
+    {
+      "name": "chocks",
+      "elements": ["ShaftHousings/ChockDownE", "ShaftHousings/ChockDownW"]
+    },
+    {"name": "pinion-stand", "elements": ["ShaftHousings/PinionStand"]},
+    {
+      "name": "lower-shafts",
+      "elements": [
+        "MainShafts/ShaftDown/Shaft03",
+        "MainShafts/ShaftDown/Shaft03Seat",
+        "MainShafts/ShaftDown/Shaft14",
+        "MainShafts/ShaftDown/Shaft14Seat",
+        "MainShafts/ShaftDown/Shaft25",
+        "MainShafts/ShaftDown/Shaft25Seat",
+        "MainShafts/ShaftDown/Shaft36",
+        "MainShafts/ShaftDown/Shaft36Seat",
+        "MainShafts/ShaftDown/Shaft47",
+        "MainShafts/ShaftDown/Shaft47Seat",
+        "MainShafts/ShaftDown/Hub1",
+        "MainShafts/ShaftDown/Shaft13",
+        "MainShafts/ShaftDown/CoreDownW",
+        "MainShafts/ShaftDown/Shaft9",
+        "MainShafts/ShaftDown/Shaft9Bare",
+        "MainShafts/ShaftDown/Shaft9Out",
+        "MainShafts/ShaftDown/NeckDown",
+        "MainShafts/ShaftDown/NeckDownBare",
+        "MainShafts/ShaftDown/NeckDownW",
+        "MainShafts/ShaftDown/BoxADown",
+        "MainShafts/ShaftDown/SpindleDown",
+        "MainShafts/ShaftDown/BoxBDown",
+        "MainShafts/ShaftDown/CouplingEStub/Shaft2",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer1",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer2",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer3",
+        "MainShafts/ShaftDown/CouplingEStub/Chamfer4",
+        "MainShafts/ShaftDown/CouplingEStub/CouplingELipN",
+        "MainShafts/ShaftDown/CouplingEStub/CouplingELipS",
+        "MainShafts/ShaftDown/CouplingEStub/CouplingEJoint",
+        "MainShafts/ShaftDown/CouplingWStub/Shaft2",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer1",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer2",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer3",
+        "MainShafts/ShaftDown/CouplingWStub/Chamfer4",
+        "MainShafts/ShaftDown/CouplingWStub/CouplingWLipN",
+        "MainShafts/ShaftDown/CouplingWStub/CouplingWLipS",
+        "MainShafts/ShaftDown/CouplingWStub/CouplingWJoint",
+        "MainShafts/PinionUp"
+      ]
+    },
+    {
+      "name": "top-shaft",
+      "elements": ["MainShafts/LiftUp/ShaftUp", "MainShafts/SpindleUp"]
+    },
+    {
+      "name": "hangers",
+      "elements": [
+        "MainShafts/LiftUp/ChockUpE",
+        "MainShafts/LiftUp/ChockUpW",
+        "MainShafts/LiftUp/HangerNE",
+        "MainShafts/LiftUp/HangerNW",
+        "MainShafts/LiftUp/HangerSE",
+        "MainShafts/LiftUp/HangerSW"
+      ]
+    },
+    {
+      "name": "screws",
+      "elements": [
+        "MainShafts/LiftUp/ScrewE",
+        "MainShafts/LiftUp/ScrewW",
+        "MainShafts/LiftUp/PlateE",
+        "MainShafts/LiftUp/PlateW"
+      ]
+    },
+    {"name": "apron-north", "elements": ["InputTables/ApronN"]},
+    {"name": "apron-south", "elements": ["InputTables/ApronS"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [-8, 4, 4, 16, 20, 12]}, {"box": [4, 0, 0, 20, 3, 16]}],
+      "selection": [
+        {"box": [0, 4, 4, 16, 16, 12]},
+        {"box": [4, 0, 0, 16, 3, 16]},
+        {"box": [0, 0, 0, 16, 11, 4]},
+        {"box": [0, 0, 0, 4, 3, 16]},
+        {"box": [0, 0, 12, 16, 11, 16]}
+      ],
+      "controls": [
+        {"id": "rolls", "box": {"box": [0, 4, 4, 16, 16, 12]}},
+        {"id": "decknorth", "box": {"box": [0, 0, 0, 16, 11, 4]}},
+        {"id": "decksouth", "box": {"box": [0, 0, 12, 16, 11, 16]}}
+      ]
+    },
+    {
+      "at": [-1, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [5, 0, 11, 16, 11, 20]}],
+      "selection": [{"box": [5, 0, 11, 16, 11, 16]}],
+      "controls": [{"id": "decknorth", "box": {"box": [5, 0, 11, 16, 11, 16]}}]
+    },
+    {
+      "at": [0, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 11, 19, 11, 20]}],
+      "selection": [{"box": [0, 0, 11, 16, 11, 16]}],
+      "controls": [{"id": "decknorth", "box": {"box": [0, 0, 11, 16, 11, 16]}}]
+    },
+    {
+      "at": [1, 0, -1],
+      "collision": [],
+      "selection": [{"box": [0, 0, 11, 3, 11, 16]}],
+      "controls": [{"id": "decknorth", "box": {"box": [0, 0, 11, 3, 11, 16]}}]
+    },
+    {
+      "at": [-2, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 5, 5, 17, 11, 11]}],
+      "selection": [{"box": [0, 5, 5, 16, 11, 11]}, {"box": [13, 0, 0, 16, 3, 16]}]
+    },
+    {
+      "at": [-1, 0, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [1, 3, 0, 5, 24, 16]},
+        {"box": [5, 0, 3, 8, 22, 13]},
+        {"box": [-3, 0, 0, 5, 3, 16]},
+        {"box": [5, 0, 0, 20, 3, 16]}
+      ],
+      "selection": [
+        {"box": [1, 3, 0, 5, 16, 16]},
+        {"box": [5, 0, 3, 8, 16, 13]},
+        {"box": [0, 0, 0, 5, 3, 16]},
+        {"box": [5, 0, 0, 16, 3, 16]},
+        {"box": [5, 0, 0, 16, 11, 4]},
+        {"box": [0, 5, 5, 1, 11, 11]},
+        {"box": [8, 4, 4, 16, 16, 12]},
+        {"box": [5, 0, 12, 16, 11, 16]}
+      ],
+      "controls": [
+        {"id": "decknorth", "box": {"box": [5, 0, 0, 16, 11, 4]}},
+        {"id": "rolls", "box": {"box": [8, 4, 4, 16, 16, 12]}},
+        {"id": "decksouth", "box": {"box": [5, 0, 12, 16, 11, 16]}}
+      ]
+    },
+    {
+      "at": [1, 0, 0],
+      "pinned": true,
+      "collision": [
+        {"box": [0, 0, 3, 16, 22, 13]},
+        {"box": [3, 3, 0, 7, 24, 16]},
+        {"box": [4, 0, 0, 12, 3, 16]}
+      ],
+      "selection": [
+        {"box": [0, 0, 3, 16, 16, 13]},
+        {"box": [3, 3, 0, 7, 16, 16]},
+        {"box": [4, 0, 0, 12, 3, 16]},
+        {"box": [0, 0, 0, 3, 11, 4]},
+        {"box": [0, 0, 0, 4, 3, 16]},
+        {"box": [0, 0, 12, 3, 11, 16]}
+      ],
+      "controls": [
+        {"id": "decknorth", "box": {"box": [0, 0, 0, 3, 11, 4]}},
+        {"id": "decksouth", "box": {"box": [0, 0, 12, 3, 11, 16]}}
+      ]
+    },
+    {
+      "at": [2, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 3, 16, 22, 13]}],
+      "selection": [{"box": [0, 0, 3, 16, 16, 13]}]
+    },
+    {
+      "at": [-1, 0, 1],
+      "pinned": true,
+      "collision": [{"box": [5, 0, -4, 16, 11, 6]}],
+      "selection": [{"box": [5, 0, 0, 16, 11, 6]}],
+      "controls": [{"id": "decksouth", "box": {"box": [5, 0, 0, 16, 11, 6]}}]
+    },
+    {
+      "at": [0, 0, 1],
+      "pinned": true,
+      "collision": [{"box": [0, 0, -4, 19, 11, 6]}],
+      "selection": [{"box": [0, 0, 0, 16, 11, 6]}],
+      "controls": [{"id": "decksouth", "box": {"box": [0, 0, 0, 16, 11, 6]}}]
+    },
+    {
+      "at": [1, 0, 1],
+      "collision": [],
+      "selection": [{"box": [0, 0, 0, 3, 11, 6]}],
+      "controls": [{"id": "decksouth", "box": {"box": [0, 0, 0, 3, 11, 6]}}]
+    },
+    {
+      "at": [-2, 1, 0],
+      "collision": [],
+      "selection": [{"box": [13, 10, 2, 16, 13, 14]}],
+      "controls": [{"id": "screwwest", "box": {"box": [13, 10, 2, 16, 13, 14]}}]
+    },
+    {
+      "at": [-1, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [-3, 10, 2, 9, 13, 14]}, {"box": [1, 8, 0, 5, 10, 16]}],
+      "selection": [
+        {"box": [0, 10, 2, 9, 13, 14]},
+        {"box": [1, 8, 0, 5, 10, 16]},
+        {"box": [1, 0, 0, 5, 8, 16]},
+        {"box": [5, 0, 3, 8, 6, 13]},
+        {"box": [8, 0, 4, 16, 4, 12]}
+      ],
+      "controls": [
+        {"id": "screwwest", "box": {"box": [0, 10, 2, 9, 13, 14]}},
+        {"id": "rolls", "box": {"box": [8, 0, 4, 16, 4, 12]}}
+      ]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [],
+      "selection": [{"box": [0, 0, 4, 16, 4, 12]}, {"box": [15, 10, 2, 16, 13, 14]}],
+      "controls": [
+        {"id": "rolls", "box": {"box": [0, 0, 4, 16, 4, 12]}},
+        {"id": "screweast", "box": {"box": [15, 10, 2, 16, 13, 14]}}
+      ]
+    },
+    {
+      "at": [1, 1, 0],
+      "pinned": true,
+      "collision": [{"box": [-1, 10, 2, 11, 13, 14]}, {"box": [3, 8, 0, 7, 10, 16]}],
+      "selection": [
+        {"box": [0, 10, 2, 11, 13, 14]},
+        {"box": [3, 8, 0, 7, 10, 16]},
+        {"box": [0, 0, 3, 16, 6, 13]},
+        {"box": [3, 0, 0, 7, 8, 16]}
+      ],
+      "controls": [{"id": "screweast", "box": {"box": [0, 10, 2, 11, 13, 14]}}]
+    },
+    {
+      "at": [2, 1, 0],
+      "collision": [],
+      "selection": [{"box": [0, 0, 3, 16, 6, 13]}]
+    }
+  ]
+}

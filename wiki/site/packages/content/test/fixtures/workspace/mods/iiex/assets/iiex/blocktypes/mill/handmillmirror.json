@@ -1,0 +1,8 @@
+{
+  "code": "handmill",
+  "behaviors": [{ "name": "ExSideChoice", "properties": { "key": "type", "drawn": "stone", "mirror": "stonemirror", "face": "north" } }],
+  "variantgroups": [
+    { "code": "type", "states": ["stonemirror"] },
+    { "code": "side", "states": ["n", "e", "s", "w"] }
+  ]
+}

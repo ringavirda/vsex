@@ -1,0 +1,124 @@
+{
+  "code": "crafting-ledger",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "handbook": {
+      "page": "iiex-ledger"
+    },
+    "infoLines": [],
+    "layout": "iiex:crafting/ledger"
+  },
+  "class": "iiex.BlockLedger",
+  "entityClass": "iiex.BlockEntityLedger",
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "drops": [
+    {
+      "type": "block",
+      "code": "iiex:crafting-officetable-n"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "iiex": [
+      "*-n"
+    ]
+  },
+  "shape": {
+    "base": "iiex:crafting/ledger",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "Frame/*",
+      "Top/*"
+    ]
+  },
+  "blockmaterial": "Wood",
+  "maxstacksize": 1,
+  "resistance": 2.0,
+  "sounds": {
+    "walk": "game:walk/wood",
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks"
+  },
+  "materialDensity": 600,
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "frame"
+          },
+          {
+            "name": "book",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "@(game:book-normal-.*)",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-book",
+                "storeAs": "book"
+              }
+            ]
+          },
+          {
+            "name": "candles",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:candle",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-candle"
+              }
+            ],
+            "optional": true
+          }
+        ]
+      }
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/wood/planks/generic"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

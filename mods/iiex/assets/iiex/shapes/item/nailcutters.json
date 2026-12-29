@@ -1,0 +1,371 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "ironingot": "game:block/metal/ingot/iron"
+ },
+ "elements": [
+  {
+   "name": "BedKnife",
+   "from": [
+    6,
+    0,
+    7.5
+   ],
+   "to": [
+    10,
+    1,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ironingot",
+     "uv": [
+      4.0,
+      1.0,
+      8.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#ironingot",
+     "uv": [
+      12.5,
+      13.0,
+      13.5,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "#ironingot",
+     "uv": [
+      9.0,
+      8.0,
+      13.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "#ironingot",
+     "uv": [
+      9.0,
+      9.5,
+      10.0,
+      10.5
+     ]
+    },
+    "up": {
+     "texture": "#ironingot",
+     "uv": [
+      0.0,
+      1.0,
+      4.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#ironingot",
+     "uv": [
+      3.0,
+      6.0,
+      7.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "CutterPile",
+   "from": [
+    6,
+    1,
+    8.0
+   ],
+   "to": [
+    6,
+    1,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "east": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "west": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "down": {
+     "texture": "#ironingot",
+     "uv": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "rotationOrigin": [
+    6,
+    1,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "CutterRoll",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      0,
+      0,
+      0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#ironingot",
+       "uv": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "south": {
+       "texture": "#ironingot",
+       "uv": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "east": {
+       "texture": "#ironingot",
+       "uv": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "west": {
+       "texture": "#ironingot",
+       "uv": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "up": {
+       "texture": "#ironingot",
+       "uv": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "down": {
+       "texture": "#ironingot",
+       "uv": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "rotationOrigin": [
+      0,
+      0,
+      0
+     ],
+     "rotationX": -90,
+     "children": [
+      {
+       "name": "Cutter",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        4,
+        5,
+        1
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ironingot",
+         "uv": [
+          12.0,
+          2.0,
+          16.0,
+          7.0
+         ]
+        },
+        "east": {
+         "texture": "#ironingot",
+         "uv": [
+          9.0,
+          0.5,
+          10.0,
+          5.5
+         ]
+        },
+        "south": {
+         "texture": "#ironingot",
+         "uv": [
+          5.0,
+          5.5,
+          9.0,
+          10.5
+         ]
+        },
+        "west": {
+         "texture": "#ironingot",
+         "uv": [
+          4.5,
+          1.0,
+          5.5,
+          6.0
+         ]
+        },
+        "up": {
+         "texture": "#ironingot",
+         "uv": [
+          11.5,
+          10.5,
+          15.5,
+          11.5
+         ]
+        },
+        "down": {
+         "texture": "#ironingot",
+         "uv": [
+          11.5,
+          10.5,
+          15.5,
+          11.5
+         ]
+        }
+       },
+       "children": [
+        {
+         "name": "CutterEdge",
+         "from": [
+          0,
+          5,
+          0.5
+         ],
+         "to": [
+          4,
+          6,
+          1
+         ],
+         "faces": {
+          "north": {
+           "texture": "#ironingot",
+           "uv": [
+            10.0,
+            12.5,
+            14.0,
+            13.5
+           ]
+          },
+          "east": {
+           "texture": "#ironingot",
+           "uv": [
+            5.0,
+            4.5,
+            5.5,
+            5.5
+           ]
+          },
+          "south": {
+           "texture": "#ironingot",
+           "uv": [
+            0.0,
+            10.5,
+            4.0,
+            11.5
+           ]
+          },
+          "west": {
+           "texture": "#ironingot",
+           "uv": [
+            6.5,
+            1.5,
+            7.0,
+            2.5
+           ]
+          },
+          "up": {
+           "texture": "#ironingot",
+           "uv": [
+            11.5,
+            7.5,
+            15.5,
+            8.0
+           ]
+          },
+          "down": {
+           "texture": "#ironingot",
+           "uv": [
+            5.0,
+            12.0,
+            9.0,
+            12.5
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

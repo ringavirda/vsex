@@ -1,0 +1,181 @@
+[
+  {
+    "name": "Banded Brick cornerright (tier1)",
+    "ingredientPattern": "N,B,H",
+    "width": 1,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:bandedbrick-cornerright-tier1-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:refractorybricks-good-tier1",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:band",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Banded Brick cornerright (tier2)",
+    "ingredientPattern": "N,B,H",
+    "width": 1,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:bandedbrick-cornerright-tier2-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:refractorybricks-good-tier2",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:band",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Banded Brick cornerright (tier3)",
+    "ingredientPattern": "N,B,H",
+    "width": 1,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:bandedbrick-cornerright-tier3-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:refractorybricks-good-tier3",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:band",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Banded Brick cornerright (fire)",
+    "ingredientPattern": "N,B,H",
+    "width": 1,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:bandedbrick-cornerright-fire-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:claybricks-good-fire",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:band",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Banded Brick cornerright (clinkerrough)",
+    "ingredientPattern": "N,B,H",
+    "width": 1,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:bandedbrick-cornerright-clinkerrough-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:claybricks-clinkerrough",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:band",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Banded Brick cornerright (Brick Course)",
+    "ingredientPattern": "N,B,H",
+    "width": 1,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:bandedbrick-cornerright-{brick}-n",
+      "quantity": 1
+    },
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "isTool": true
+      },
+      "B": {
+        "type": "block",
+        "code": "game:brickcourse-four-running-*",
+        "name": "brick",
+        "allowedVariants": [
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan",
+          "clinker"
+        ],
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "iiex:band",
+        "quantity": 1
+      }
+    }
+  }
+]

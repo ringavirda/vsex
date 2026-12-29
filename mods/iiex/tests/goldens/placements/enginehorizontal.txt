@@ -1,0 +1,17 @@
+iiex:enginehorizontal-n | clear | lands iiex:enginehorizontal-s at (0,0,0) with 7 fillers | - | from the north *; from above s; from below s
+iiex:enginehorizontal-n | wall | refused notreplaceable | (0,0,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:enginehorizontal-n | player | refused entityintersecting | (0,0,0) (0,0,1) (0,0,2) (0,0,3) (0,1,0) (0,1,1) (0,1,2) (0,1,3) | from the north *; from above s; from below s
+iiex:enginehorizontal-n | animal | refused entityintersecting | (0,0,0) (0,0,1) (0,0,2) (0,0,3) (0,1,0) (0,1,1) (0,1,2) (0,1,3) | from the north *; from above s; from below s
+iiex:enginehorizontal-n | wall | refused notenoughspace | (0,0,1) (0,0,2) (0,0,3) (0,1,0) (0,1,1) (0,1,2) (0,1,3) | from the north *; from above s; from below s
+iiex:enginehorizontal-n | clear | lands iiex:enginehorizontal-w at (0,0,0) with 7 fillers | - | from the east *; from above w; from below w
+iiex:enginehorizontal-n | wall | refused notenoughspace | (-3,0,0) (-2,0,0) (-1,0,0) (-3,1,0) (-2,1,0) (-1,1,0) (0,1,0) | from the east *; from above w; from below w
+iiex:enginehorizontal-n | player | refused entityintersecting | (-3,0,0) (-2,0,0) (-1,0,0) (0,0,0) (-3,1,0) (-2,1,0) (-1,1,0) (0,1,0) | from the east *; from above w; from below w
+iiex:enginehorizontal-n | animal | refused entityintersecting | (-3,0,0) (-2,0,0) (-1,0,0) (0,0,0) (-3,1,0) (-2,1,0) (-1,1,0) (0,1,0) | from the east *; from above w; from below w
+iiex:enginehorizontal-n | clear | lands iiex:enginehorizontal-n at (0,0,0) with 7 fillers | - | from the south *; from above nud; from below nud
+iiex:enginehorizontal-n | wall | refused notenoughspace | (0,0,-3) (0,0,-2) (0,0,-1) (0,1,-3) (0,1,-2) (0,1,-1) (0,1,0) | from the south *; from above nud; from below nud
+iiex:enginehorizontal-n | player | refused entityintersecting | (0,0,-3) (0,0,-2) (0,0,-1) (0,0,0) (0,1,-3) (0,1,-2) (0,1,-1) (0,1,0) | from the south *; from above nud; from below nud
+iiex:enginehorizontal-n | animal | refused entityintersecting | (0,0,-3) (0,0,-2) (0,0,-1) (0,0,0) (0,1,-3) (0,1,-2) (0,1,-1) (0,1,0) | from the south *; from above nud; from below nud
+iiex:enginehorizontal-n | clear | lands iiex:enginehorizontal-e at (0,0,0) with 7 fillers | - | from the west *; from above e; from below e
+iiex:enginehorizontal-n | player | refused entityintersecting | (0,0,0) (1,0,0) (2,0,0) (3,0,0) (0,1,0) (1,1,0) (2,1,0) (3,1,0) | from the west *; from above e; from below e
+iiex:enginehorizontal-n | animal | refused entityintersecting | (0,0,0) (1,0,0) (2,0,0) (3,0,0) (0,1,0) (1,1,0) (2,1,0) (3,1,0) | from the west *; from above e; from below e
+iiex:enginehorizontal-n | wall | refused notenoughspace | (1,0,0) (2,0,0) (3,0,0) (0,1,0) (1,1,0) (2,1,0) (3,1,0) | from the west *; from above e; from below e

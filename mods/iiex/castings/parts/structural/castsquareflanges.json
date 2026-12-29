@@ -1,0 +1,43 @@
+{
+  "blank": "castsquareflanges",
+  "size": [
+    9.0,
+    1.0,
+    9.0
+  ],
+  "form": {
+    "shape": "structural/items/castflange-square.json",
+    "sha": "c56e17d",
+    "groups": [
+      "FlangeBottomN",
+      "FlangeBottomS",
+      "FlangeBottomW",
+      "FlangeBottomE"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castsquareflanges",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 0.5
+    },
+    "y": {
+      "axis": "y",
+      "offset": 13.0
+    },
+    "z": {
+      "axis": "z",
+      "offset": -11.5
+    }
+  },
+  "feeds": "auto"
+}

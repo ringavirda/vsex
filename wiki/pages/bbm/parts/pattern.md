@@ -1,0 +1,1 @@
+A pattern is what a flask casts a part of the [Bagge Blowing Machine](/current/bbm/machines/blower/) from. Cut it at the [vice bench](/current/iiex/stations/workbench/) from pattern boards, with its [diagram](/current/bbm/parts/diagram/). The diagram and the pattern are both kept.

@@ -1,0 +1,71 @@
+# .NET and IDE
+
+*.rsuser
+*.suo
+*.user
+*.sln.docstates
+*.DotSettings.user
+[Dd]ebug/
+[Rr]elease/
+[Rr]eleases/
+[Bb]in/
+[Oo]bj/
+*.log
+*.tlog
+*.tmp
+.vs/
+.idea/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.[Cc]ache
+!?*.[Cc]ache/
+*.lscache
+[Tt]est[Rr]esult*/
+/coverage*.json
+/coverage*.xml
+/coverage*.info
+*.coverage
+*.coveragexml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# Python
+
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Folders of the tree whose names the rules above take
+
+!/lib/release/
+!/mods/*/release/
+!/lib/samples/*/release/
+!/mods/iiex/tests/Releases/
+
+# Setup recording differences a run writes beside the committed files.
+**/Recordings/**/*.received.json
+**/Recordings/**/*.moved.txt
+
+# Game and SDK installs, and vendored game sources for reference. No trailing slash: a worktree links them.
+/.game
+/.dotnet
+/.compat
+
+# The data folder of a game started from the tree, per-checkout exmod state and build locks.
+/.gamedata/
+.exmod/
+.*.lock
+
+# Built packages and release zips.
+/dist/
+
+# draw.io writes a .$-prefixed lock or backup beside the diagram it has open.
+.$*.drawio.bkp
+.turbo/

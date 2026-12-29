@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/bored-bellyhelve-camring",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-bellyhelve-camring"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bored-bellyhelve-camring"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "camring",
+    "clip": "drilldown"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 9.51,
+    "wear": 1
+  }
+}

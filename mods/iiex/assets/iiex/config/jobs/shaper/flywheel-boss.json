@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "iiex:shaper/flywheel-boss",
+  "machine": "iiex:shaper",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:bored-flywheel-boss"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:flywheel-boss"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "boss",
+    "clip": "feed-boss",
+    "stroke": "cycle-boss",
+    "tooling": [{ "from": 0, "tool": "KeyBar" }]
+  },
+  "work": {
+    "step": "slot",
+    "material": "castiron",
+    "removed": 2.63671875,
+    "wear": 1
+  }
+}

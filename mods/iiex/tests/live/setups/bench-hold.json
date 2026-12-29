@@ -1,0 +1,185 @@
+{
+  "setup": "bench-hold",
+  "description": "The twin tub blower frame at the workbench twice. First crafted as the craft step does, the bill laid from the top left and the hammer held for its step. Then laid by hand in the middle of the grid with a full stack of boards and nails, pressed as the window sends it and held with the hammer: the Craft button makes nothing from the sequenced bill and leaves every item in the grid; the hammer makes the blower frame, takes the bill's three boards and one nail and leaves the rest.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "at": {
+          "of": "bench"
+        },
+        "output": "iiex:furnace-twintubblower-n",
+        "recipe": "iiex:twin tub blower frame"
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 26,
+          "stack": "iiex:diagram-furnace-twintubblower",
+          "count": 1
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 12,
+          "stack": "game:plank-oak",
+          "count": 64
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 13,
+          "stack": "game:metalnailsandstrips-iron",
+          "count": 32
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 96
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "press": {
+          "id": 1002
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 96
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "close": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "bench"
+        },
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 2.5
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "ProductCount",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "bench"
+        },
+        "member": "GridCount",
+        "equals": 92
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "all",
+    "gathered": {
+      "game:plank-*": 75,
+      "game:metalnailsandstrips-iron": 33,
+      "game:hammer-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:crafting-workbench-n",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:bolt",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:legvice",
+        "count": 1,
+        "until": "IG10"
+      },
+      {
+        "code": "iiex:diagram-furnace-twintubblower",
+        "count": 1,
+        "until": "IG10"
+      }
+    ]
+  }
+}

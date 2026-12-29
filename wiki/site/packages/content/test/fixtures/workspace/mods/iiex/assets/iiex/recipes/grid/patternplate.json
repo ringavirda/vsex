@@ -1,0 +1,24 @@
+[
+  {
+    name: "Pattern (plate, from diagram)",
+    ingredientPattern: "DG",
+    ingredients: {
+      D: { type: "item", code: "iiex:diagram-plate", quantity: 1, isTool: true },
+      G: { type: "item", code: "iiex:gear-iron", quantity: 1 },
+    },
+    width: 2,
+    height: 1,
+    output: { type: "item", code: "iiex:pattern-plate", quantity: 1 },
+  },
+  {
+    name: "Pattern (rod, from diagram)",
+    ingredientPattern: "DG",
+    ingredients: {
+      D: { type: "item", code: "iiex:diagram-rod", quantity: 1, isTool: true },
+      G: { type: "item", code: "iiex:gear-iron", quantity: 1 },
+    },
+    width: 2,
+    height: 1,
+    output: { type: "item", code: "iiex:pattern-rod", quantity: 1 },
+  },
+]

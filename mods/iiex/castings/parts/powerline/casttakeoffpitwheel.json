@@ -1,0 +1,48 @@
+{
+  "blank": "casttakeoffpitwheel",
+  "size": [
+    21.767,
+    21.767,
+    3.5
+  ],
+  "form": {
+    "shape": "items/cast-takeoff-pitwheel-proposed.json",
+    "sha": "6d66dcb",
+    "groups": [
+      "Hub",
+      "Arms",
+      "Rim"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:takeoff-pitwheel"
+  },
+  "type": "casttakeoffpitwheel",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": -9.1165
+    },
+    "y": {
+      "axis": "z",
+      "offset": 4.5
+    },
+    "z": {
+      "axis": "-y",
+      "offset": 24.0
+    }
+  },
+  "feeds": "auto",
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-casttakeoffpitwheel.json"
+    }
+  }
+}

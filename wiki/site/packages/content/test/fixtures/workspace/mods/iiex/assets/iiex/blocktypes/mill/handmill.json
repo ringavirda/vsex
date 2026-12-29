@@ -1,0 +1,12 @@
+{
+  code: "handmill",
+  variantgroups: [
+    { code: "material", states: ["stone", "wood"] },
+    // No code and no states: the side comes from the game's own properties,
+    // so it adds nothing to the codes this catalogue expands.
+    { loadFromProperties: "game:abstract/horizontalorientation" },
+  ],
+  maxstacksize: 8,
+  blockmaterial: "Stone",
+  requiredminingtier: 1,
+}

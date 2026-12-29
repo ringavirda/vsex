@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/bored-flywheel-boss",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:cast-flywheel-boss"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:bored-flywheel-boss"
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "blank",
+    "clip": "drilldown"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 5.238,
+    "wear": 1
+  }
+}

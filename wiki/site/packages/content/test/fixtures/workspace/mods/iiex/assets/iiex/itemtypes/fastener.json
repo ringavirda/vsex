@@ -1,0 +1,10 @@
+{
+  // One declared code with a fixed first group: the card's id is the code the
+  // variants share, not "iiex:fastener".
+  code: "fastener",
+  variantgroups: [
+    { code: "kind", states: ["bolt"] },
+    { code: "metal", states: ["iron", "steel"] },
+  ],
+  maxstacksize: 128,
+}

@@ -1,0 +1,72 @@
+{
+  "blank": "castbellyhelvestock",
+  "size": [
+    12.0,
+    10.0,
+    12.0
+  ],
+  "form": {
+    "shape": "items/cast-bellyhelve-stock-proposed.json",
+    "sha": "534f174",
+    "groups": [
+      "Casting"
+    ]
+  },
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    },
+    {
+      "station": "pit",
+      "mould": "open",
+      "lie": {
+        "x": {
+          "axis": "y",
+          "offset": 11.0
+        },
+        "y": {
+          "axis": "x",
+          "offset": -1.5
+        },
+        "z": {
+          "axis": "-z",
+          "offset": 6.0
+        }
+      }
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:forming-bellyhelve-n"
+  },
+  "type": "castbellyhelvestock",
+  "lie": {
+    "x": {
+      "axis": "x",
+      "offset": 2.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": 4.0
+    },
+    "z": {
+      "axis": "z",
+      "offset": -7.0
+    }
+  },
+  "feeds": "auto",
+  "draw": {
+    "waived": "one-piece pattern by the game's liberty"
+  },
+  "drawn": {
+    "floor": {
+      "filling": "../../../assets/iiex/shapes/casting/floorflask-filling-castbellyhelvestock.json",
+      "right": "../../../assets/iiex/shapes/casting/floorflask-filling-castbellyhelvestock-right.json"
+    },
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-castbellyhelvestock.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-castbellyhelvestock-right.json"
+    }
+  }
+}

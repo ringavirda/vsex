@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "controls": [{"id": "lid", "kind": "part", "stage": "top"}],
+  "stages": [
+    {"name": "base", "elements": ["Base"]},
+    {"name": "top", "elements": ["Top"], "removes": ["Base/Cap"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 8, 16]}],
+      "selection": [{"box": [0, 0, 0, 16, 8, 16]}]
+    },
+    {
+      "at": [1, 0, 0],
+      "collision": [{"box": [0, 0, 0, 16, 16, 16], "stage": "top"}],
+      "controls": [{"id": "lid", "box": {"box": [0, 8, 0, 16, 16, 16], "stage": "top"}}]
+    }
+  ]
+}

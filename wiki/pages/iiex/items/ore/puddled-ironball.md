@@ -1,0 +1,1 @@
+A Puddler's Paddle draws one Puddled Ball per stroke, 50 units, out of a working Puddling furnace bath, six to a full heat of four pigs. On the anvil one ball is beaten down by the helve into a Shingled Bloom. It only works hot - a ball cooled below half its melting point on the way back to the anvil has to be refired, not hammered cold.

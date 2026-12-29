@@ -1,0 +1,87 @@
+{
+  "setup": "structural-bracket-live",
+  "live": "player break",
+  "description": "A cast-iron bracket standing against a granite wall, its back plate on the wall: the wall is struck out with an iron pickaxe and the bracket breaks with it, its cell reads air and its drop is the bracket. Live only: the harness has no player to break with, and its world runs no neighbour change on a break. The wall is laid first and the bracket is fixed against it by the layout, with one bolt; structural-set proves the pouring, drilling and bolting that make the bracket and its placement against a wall.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "layout": {
+    "legend": {
+      "g": {
+        "code": "game:rock-granite"
+      },
+      "b": {
+        "code": "iiex:castiron-bracket-e"
+      }
+    },
+    "layers": {
+      "1": [
+        "bg"
+      ],
+      "0": [
+        "gg"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "block": "iiex:castiron-bracket-e"
+      }
+    },
+    {
+      "break": {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "with": {
+          "stack": "game:pickaxe-iron"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "block": "game:air"
+      }
+    },
+    {
+      "expect": {
+        "drops": [
+          {
+            "code": "iiex:castiron-bracket-n",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:pickaxe-iron": 1,
+      "game:wrench-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:bolt",
+        "count": 1,
+        "until": "CL1"
+      }
+    ]
+  }
+}

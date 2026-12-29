@@ -1,0 +1,281 @@
+{
+  "setup": "riveted-tuyere",
+  "description": "Four riveted tuyeres riveted at the bench from iron plates and rivets under the cupola diagram, and set by hand in both furnaces that take them. A cupola hearth is raised to its tuyere bricks and a cold blast hearth to its second course; each then takes a north and a south tuyere from the hand, and both read riveted.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:metalplate-iron",
+    "game:charcoal",
+    "game:paper-parchment",
+    "game:hammer-iron",
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          30,
+          0,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "table",
+        "code": "iiex:crafting-designtable-n",
+        "at": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "table"
+      }
+    },
+    {
+      "place": {
+        "id": "bench",
+        "code": "iiex:crafting-workbench-n",
+        "at": [
+          3,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bench"
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:diagram-furnace-cupola",
+        "at": {
+          "of": "table"
+        },
+        "with": {
+          "medium": "game:charcoal",
+          "parchment": "game:paper-parchment"
+        }
+      }
+    },
+    {
+      "craft": {
+        "output": "iiex:riveted-tuyere",
+        "times": 4,
+        "at": {
+          "of": "bench"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "cupola",
+        "code": "iiex:furnace-cupolahearth-n",
+        "at": [
+          8,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "cupola",
+        "to": 6
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cupola"
+        },
+        "with": {
+          "stack": "iiex:riveted-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "TuyereNorth",
+        "equals": "riveted"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "cupola"
+        },
+        "with": {
+          "stack": "iiex:riveted-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 8
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "cupola"
+        },
+        "member": "TuyereSouth",
+        "equals": "riveted"
+      }
+    },
+    {
+      "place": {
+        "id": "coldblast",
+        "code": "iiex:furnace-coldblasthearth-n",
+        "at": [
+          22,
+          1,
+          14
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "coldblast",
+        "to": 2
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "coldblast"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "coldblast"
+        },
+        "with": {
+          "stack": "iiex:riveted-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "coldblast"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "coldblast"
+        },
+        "member": "TuyereNorth",
+        "equals": "riveted"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "coldblast"
+        },
+        "with": {
+          "stack": "iiex:riveted-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "coldblast"
+        },
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "coldblast"
+        },
+        "member": "TuyereSouth",
+        "equals": "riveted"
+      }
+    }
+  ],
+  "seconds": 6,
+  "record": {},
+  "pack": {
+    "scope": "stacks",
+    "gathered": {
+      "game:metalplate-iron": 12,
+      "game:charcoal": 1,
+      "game:paper-parchment": 1,
+      "game:wrench-iron": 1
+    },
+    "grants": [
+      {
+        "code": "iiex:rivet",
+        "count": 48,
+        "until": "CL3d"
+      },
+      {
+        "code": "game:hammer-iron",
+        "count": 1,
+        "until": "IG32t"
+      },
+      {
+        "code": "iiex:trowel-iron",
+        "count": 1,
+        "until": "IG32t"
+      }
+    ]
+  }
+}

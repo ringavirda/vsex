@@ -1,0 +1,108 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GamePath)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(GamePath)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(GamePath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(GamePath)/VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SkiaSharp">
+      <HintPath>$(GamePath)/Lib/SkiaSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- ExHarmonyTests and HarmonyFixtureTests patch a test-only class through HarmonyLib directly. -->
+    <Reference Include="cairo-sharp">
+      <HintPath>$(GamePath)/Lib/cairo-sharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- ReleasedModsUse reads a released mod's references from its binary. -->
+    <Reference Include="Mono.Cecil">
+      <HintPath>$(GamePath)/Lib/Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GamePath)/Lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- TestChannelsTests declares its own [ProtoContract] packet. -->
+    <Reference Include="protobuf-net">
+      <HintPath>$(GamePath)/Lib/protobuf-net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <!-- NoticeGuards skips on an install that ships no game textures. -->
+    <PackageReference Include="Xunit.SkippableFact" />
+    <!-- SetupCasesTests drives SetupTheoryDiscoverer directly. -->
+    <PackageReference Include="xunit.extensibility.execution" />
+    <!-- Mocking framework for faking the game's big API interfaces in BE/unit tests. -->
+    <PackageReference Include="NSubstitute" />
+    <!-- ExConfigGeneratorFailureTests drives ExConfigGenerator directly through a CSharpGeneratorDriver
+         to exercise its #error and diagnostic paths, which cannot be exercised through a fixture
+         compiled into this assembly (a bad fixture would fail the whole assembly's build). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None
+      Include="WorldGen/Fixtures/*.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+    <None
+      Include="Checks/Fixtures/*.json;Config/Fixtures/*.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Copy exlib.dll into the test bin so the runner can load it headlessly (the game is not
+         present to provide it). It is a normal managed assembly; its VS deps are resolved by
+         VsAssemblyResolver from the $(VINTAGE_STORY) install. -->
+    <ProjectReference Include="..\..\src\ExpandedLib\ExpandedLib.csproj" />
+    <ProjectReference Include="..\..\src\ExpandedLib.Industry\ExpandedLib.Industry.csproj" />
+    <ProjectReference Include="..\..\src\ExpandedLib.Setups\ExpandedLib.Setups.csproj" />
+    <ProjectReference Include="..\..\src\ExpandedLib.Testing\ExpandedLib.Testing.csproj" />
+    <ProjectReference Include="..\..\src\ExpandedLib.DevTools\ExpandedLib.DevTools.csproj" />
+    <!-- ExModSystemTests needs a real [ExConfigRegister] config in THIS assembly so its generated
+         accessor carries [ExConfigAccessor] for ExConfig.LoadAll to find. -->
+    <ProjectReference
+      Include="..\..\src\ExpandedLib.Generators\ExpandedLib.Generators.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
+  </ItemGroup>
+
+  <!-- GeneratorLoader loads the generators dll from this bin, so a run reads nothing another build rewrites. -->
+  <Target Name="CopyGeneratorsDll" AfterTargets="Build">
+    <MSBuild
+      Projects="..\..\src\ExpandedLib.Generators\ExpandedLib.Generators.csproj"
+      Targets="GetTargetPath"
+      Properties="TargetFramework=netstandard2.0"
+    >
+      <Output TaskParameter="TargetOutputs" ItemName="GeneratorsDll" />
+    </MSBuild>
+    <Copy SourceFiles="@(GeneratorsDll)" DestinationFolder="$(OutDir)" />
+  </Target>
+</Project>

@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id": "bed", "kind": "control", "elements": ["Bed"]},
+    {
+      "id": "bit",
+      "kind": "control",
+      "elements": ["DrillHousing/Spindle/DrillBit"]
+    },
+    {
+      "id": "hold",
+      "kind": "control",
+      "elements": ["DrillHousing/Cube107/Cube108/Cube114/Cube120/HandleDrill"]
+    },
+    {"id": "foot", "kind": "control", "elements": ["Base/Cube2/Cube54"]}
+  ],
+  "moving": {
+    "bed": {
+      "element": "Bed",
+      "source": "clip",
+      "control": "bed",
+      "boxes": {
+        "selection": [[2, 6, 12, 14, 11, 24]],
+        "collision": [[2, 6, 12, 14, 11, 24]]
+      }
+    }
+  },
+  "stages": [
+    {"name": "frame", "elements": ["Base/Cube2/Cube54/Cube54Body"]},
+    {"name": "column", "elements": ["Base/Cube2/Cube2Body", "Base/Cube35"]},
+    {"name": "brackets", "elements": ["Base/Cube2/Cube54/Cube73"]},
+    {"name": "table", "elements": ["Bed"]},
+    {"name": "ties", "elements": ["Base/ShaftSupport2", "Base/Cube2/Cube40"]},
+    {"name": "drive", "elements": ["Base/Shaft2"]},
+    {
+      "name": "head",
+      "elements": [
+        "DrillHousing/Cube107/Cube107Body",
+        "DrillHousing/Cube107/Cube108/Cube108Body",
+        "DrillHousing/Cube107/Cube108/Cube114/Cube114Body",
+        "DrillHousing/Cube107/Cube108/Cube114/Cube120/Cube120Body"
+      ]
+    },
+    {"name": "head-shaft", "elements": ["DrillHousing/Shaft5"]},
+    {
+      "name": "spindle",
+      "elements": [
+        "DrillHousing/Spindle",
+        "DrillHousing/Sleeve",
+        "DrillHousing/Cube139",
+        "DrillHousing/Cube107/Cube108/Cube114/Cube120/HandleDrill"
+      ]
+    },
+    {"name": "belt", "elements": []}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "pinned": true,
+      "collision": [{"box": [0, 0, 0, 16, 2, 16]}, {"box": [3, 2, 0, 13, 24, 12]}],
+      "selection": [
+        {"box": [0, 0, 0, 16, 2, 16]},
+        {"box": [3, 2, 0, 13, 16, 12]}
+      ],
+      "controls": [
+        {"id": "foot", "box": {"box": [0, 0, 0, 16, 2, 16]}}
+      ]
+    },
+    {
+      "at": [0, 2, -1],
+      "pinned": true,
+      "collision": [{"box": [4, -3, 6, 12, 5, 16]}],
+      "selection": [{"box": [4, 0, 6, 12, 5, 16]}]
+    },
+    {
+      "at": [0, 2, 0],
+      "pinned": true,
+      "collision": [{"box": [4, -8, 0, 12, 5, 14]}],
+      "selection": [
+        {"box": [4, 0, 0, 12, 5, 14]},
+        {"box": [4, 0, 14, 12, 5, 16]},
+        {"box": [5, 5, 8, 11, 11, 16]}
+      ]
+    },
+    {
+      "at": [0, 2, 1],
+      "pinned": true,
+      "collision": [{"box": [5, 5, -8, 11, 11, 6]}],
+      "selection": [
+        {"box": [5, 5, 0, 11, 11, 6]},
+        {"box": [13, 0, 1, 16, 1, 15]},
+        {"box": [4, 0, 0, 12, 5, 6]}
+      ],
+      "controls": [{"id": "hold", "box": {"box": [13, 0, 1, 16, 1, 15]}}]
+    },
+    {
+      "at": [0, 1, -1],
+      "collision": [],
+      "selection": [{"box": [4, 13, 6, 12, 16, 16]}]
+    },
+    {
+      "at": [0, 1, 0],
+      "collision": [],
+      "selection": [
+        {"box": [3, 0, 0, 13, 8, 12]},
+        {"box": [4, 7, 14, 12, 16, 16]},
+        {"box": [4, 8, 0, 12, 16, 14]}
+      ]
+    },
+    {
+      "at": [0, 1, 1],
+      "pinned": true,
+      "collision": [
+        {"box": [7, 0, 1, 9, 7, 3]},
+        {"box": [13, 3, 1, 16, 17, 15]},
+        {"box": [4, 7, -2, 12, 21, 6]},
+        {"box": [4, 7, 6, 12, 13, 11]}
+      ],
+      "selection": [
+        {"box": [7, 0, 1, 9, 7, 3]},
+        {"box": [13, 3, 1, 16, 16, 15]},
+        {"box": [4, 7, 0, 12, 16, 6]},
+        {"box": [4, 7, 6, 12, 13, 11]}
+      ],
+      "controls": [
+        {"id": "bit", "box": {"box": [7, 0, 1, 9, 7, 3]}},
+        {"id": "hold", "box": {"box": [13, 3, 1, 16, 16, 15]}}
+      ]
+    },
+    {
+      "at": [0, 0, -1],
+      "pinned": true,
+      "collision": [{"box": [2, 0, 0, 14, 13, 16]}],
+      "selection": [{"box": [2, 0, 0, 14, 13, 16]}]
+    },
+    {
+      "at": [0, 0, 1],
+      "pinned": true,
+      "collision": [],
+      "selection": []
+    }
+  ]
+}

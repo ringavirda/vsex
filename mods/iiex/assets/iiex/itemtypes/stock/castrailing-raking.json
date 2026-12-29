@@ -1,0 +1,45 @@
+{
+  "code": "castrailing-raking",
+  "attributes": {
+    "itemViews": {
+      "kind": "bulk",
+      "guiRotation": [
+        -22.6,
+        -45.3,
+        180.0
+      ],
+      "held": "hidden"
+    }
+  },
+  "class": "iiex.ItemCastIronRakingRailing",
+  "shape": {
+    "base": "iiex:castiron/item/castrailing-raking"
+  },
+  "maxstacksize": 16,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1875,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "iiex:drillpress/gearblankspur-drilled",
+  "machine": "iiex:drillpress",
+  "inputs": [
+    {
+      "type": "item",
+      "code": "iiex:castgearblankspur"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "item",
+      "code": "iiex:gearblankspur-drilled"
+    }
+  ],
+  "byproducts": [
+    {
+      "type": "item",
+      "code": "iiex:cuttings-castiron",
+      "quantity": 5
+    }
+  ],
+  "needs": {
+    "tier": 1
+  },
+  "show": {
+    "seat": "blank",
+    "clip": "feed-spur"
+  },
+  "work": {
+    "step": "drill",
+    "material": "castiron",
+    "removed": 91.582,
+    "wear": 1
+  }
+}

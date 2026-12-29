@@ -1,0 +1,115 @@
+{
+  "code": "mpenergy",
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    }
+  },
+  "class": "iiex.BlockDisengagingCoupling",
+  "entityClass": "iiex.BlockEntityDisengagingCoupling",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "requiredMiningTier": 0,
+  "resistance": 4.5,
+  "maxstacksize": 1,
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "disengagingcoupling"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    },
+    {
+      "code": "hand",
+      "states": [
+        "drawn",
+        "mirror"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n-drawn"
+    ],
+    "iiex": [
+      "*-n-drawn"
+    ]
+  },
+  "attributesByType": {
+    "*-drawn": {
+      "layout": "iiex:mpenergy/disengagingcoupling"
+    },
+    "*-mirror": {
+      "layout": "iiex:mpenergy/disengagingcoupling-mirror"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "shapebytype": {
+    "*-n-drawn": {
+      "base": "iiex:mpenergy/disengagingcoupling",
+      "rotateY": 0
+    },
+    "*-n-mirror": {
+      "base": "iiex:mpenergy/disengagingcoupling-mirror",
+      "rotateY": 0
+    },
+    "*-e-drawn": {
+      "base": "iiex:mpenergy/disengagingcoupling",
+      "rotateY": 270
+    },
+    "*-e-mirror": {
+      "base": "iiex:mpenergy/disengagingcoupling-mirror",
+      "rotateY": 270
+    },
+    "*-s-drawn": {
+      "base": "iiex:mpenergy/disengagingcoupling",
+      "rotateY": 180
+    },
+    "*-s-mirror": {
+      "base": "iiex:mpenergy/disengagingcoupling-mirror",
+      "rotateY": 180
+    },
+    "*-w-drawn": {
+      "base": "iiex:mpenergy/disengagingcoupling",
+      "rotateY": 90
+    },
+    "*-w-mirror": {
+      "base": "iiex:mpenergy/disengagingcoupling-mirror",
+      "rotateY": 90
+    }
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

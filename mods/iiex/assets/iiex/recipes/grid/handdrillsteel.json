@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Ratchet Brace (Steel)",
+    "ingredientPattern": "_F_,LSN,_B_",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "iiex:handdrill-steel",
+      "quantity": 1
+    },
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "iiex:bracefeedscrew",
+        "quantity": 1
+      },
+      "L": {
+        "type": "item",
+        "code": "iiex:bracelever",
+        "quantity": 1
+      },
+      "S": {
+        "type": "item",
+        "code": "iiex:bracespindle",
+        "quantity": 1
+      },
+      "N": {
+        "type": "item",
+        "code": "game:metalnailsandstrips-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "iiex:bracebit-steel",
+        "quantity": 1
+      }
+    }
+  }
+]

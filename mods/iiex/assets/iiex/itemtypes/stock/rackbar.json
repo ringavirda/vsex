@@ -1,0 +1,53 @@
+{
+  "code": "rackbar",
+  "shape": {
+    "base": "iiex:item/rackbar"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    }
+  },
+  "attributes": {
+    "itemViews": {
+      "kind": "bar"
+    },
+    "materialUnits": 100
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7850,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Stacking",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": true,
+        "stackingModel": "iiex:block/pile/rackbar",
+        "stackingTextures": {
+          "metal": "game:block/metal/ingot/iron"
+        },
+        "stackingCapacity": 60,
+        "transferQuantity": 1,
+        "bulkTransferQuantity": 4,
+        "cbScaleYByLayer": 0.16666666666666666,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.1,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

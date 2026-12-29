@@ -1,0 +1,43 @@
+{
+  "code": "cast-boltcutter-diecarriage",
+  "shape": {
+    "base": "iiex:item/cast-boltcutter-diecarriage"
+  },
+  "maxstacksize": 8,
+  "materialDensity": 7200,
+  "combustibleProps": {
+    "meltingPoint": 1150
+  },
+  "attributes": {
+    "materialUnits": 205,
+    "itemViews": {
+      "kind": "lump"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex-parts": [
+      "*"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Halves",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.344375,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "setup": "shaper-pinion",
+  "description": "The shaper on a shaft line. A cast main along x ends at the shaper's drive cell on its east lip, the shaper stands north-facing, raised through its stages by complete, and a harness source on the main gives 1000 N*m at rest, falling to nothing at 6 rad/s. The cutter is fitted at 2 s. A drilled small gear blank is mounted at 5 s, which starts the cut, and the blank is a pinion by 40 s, a tooth cut at each stroke of the ram. The table is clicked empty-handed and takes the pinion out at 42 s, a cast shaft is mounted at 45 s, and it is a faced cast shaft by 59 s.",
+  "mods": [
+    "iiex"
+  ],
+  "load": [
+    "game:hammer-iron",
+    "game:wrench-iron"
+  ],
+  "game": "1.22",
+  "steps": [
+    {
+      "place": {
+        "id": "shaper",
+        "code": "iiex:forming-shaper-n",
+        "at": [
+          11,
+          2,
+          10
+        ],
+        "complete": "all"
+      }
+    },
+    {
+      "place": {
+        "id": "s1",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          12,
+          2,
+          9
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "place": {
+        "id": "s0",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          13,
+          2,
+          9
+        ],
+        "arms": "ew"
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "s0"
+        },
+        "network": "mpshaft",
+        "speed": 6,
+        "torque": 1000
+      }
+    }
+  ],
+  "seconds": 78,
+  "during": [
+    {
+      "at": 2,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "shaper",
+              "cell": [
+                0,
+                1,
+                0
+              ]
+            },
+            "with": {
+              "stack": "iiex:machinecutter-steel"
+            },
+            "returns": true,
+            "control": "cutter"
+          }
+        }
+      ]
+    },
+    {
+      "at": 5,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "shaper"
+            },
+            "with": {
+              "stack": "iiex:gearblanksmall-drilled"
+            },
+            "returns": true,
+            "control": "window"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shaper"
+            },
+            "member": "_piece",
+            "equals": "iiex:gearblanksmall-drilled"
+          }
+        }
+      ]
+    },
+    {
+      "at": 40,
+      "steps": [
+        {
+          "wait": {
+            "until": {
+              "at": {
+                "of": "shaper"
+              },
+              "member": "_piece",
+              "equals": "iiex:pinion"
+            },
+            "max": 8
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shaper"
+            },
+            "member": "_piece",
+            "equals": "iiex:pinion"
+          }
+        }
+      ]
+    },
+    {
+      "at": 42,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "shaper"
+            },
+            "control": "window",
+            "returns": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 45,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "shaper"
+            },
+            "with": {
+              "stack": "iiex:castshaft"
+            },
+            "returns": true,
+            "control": "window"
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shaper"
+            },
+            "member": "_piece",
+            "equals": "iiex:castshaft"
+          }
+        }
+      ]
+    },
+    {
+      "at": 59,
+      "steps": [
+        {
+          "wait": {
+            "until": {
+              "at": {
+                "of": "shaper"
+              },
+              "member": "_piece",
+              "equals": "iiex:castshaft-faced"
+            },
+            "max": 8
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "shaper"
+            },
+            "member": "_piece",
+            "equals": "iiex:castshaft-faced"
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "machines": {
+      "shaper": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsRunning",
+                  "equals": true
+                },
+                "word": "cutting"
+              },
+              {
+                "member": "Verdict"
+              }
+            ]
+          },
+          "speed": {
+            "member": "ReadDrive().SpeedRadS",
+            "unit": "rad/s"
+          },
+          "torque": {
+            "at": {
+              "of": "shaper",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "network": "mpshaft",
+            "member": "NodeTorqueNm()",
+            "unit": "N*m"
+          },
+          "nodes": {
+            "at": {
+              "of": "shaper",
+              "cell": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "network": "mpshaft",
+            "member": "Store.NodeCount",
+            "unit": "n"
+          },
+          "progress": {
+            "member": "Progress",
+            "unit": "x"
+          }
+        }
+      }
+    }
+  }
+}

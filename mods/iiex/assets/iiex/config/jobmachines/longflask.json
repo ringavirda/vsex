@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "iiex:longflask",
+  "name": "iiex:castingstation-longflask",
+  "action": "iiex:jobmachine-longflask-action",
+  "blocks": ["iiex:casting-longflask-*"],
+  "department": "foundry",
+  "work": "casting",
+  "data": {
+    "moulds": ["open", "closed"],
+    "sand": {
+      "base": "iiex:casting/longflask-filling-base",
+      "half": "iiex:casting/longflask-filling-half",
+      "item": "iiex:greensand"
+    },
+    "surface": "exlib:casting/filling"
+  }
+}

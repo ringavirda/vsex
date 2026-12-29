@@ -1,0 +1,50 @@
+{
+  "blank": "castdrillpresssleeve",
+  "size": [
+    4.0,
+    12.01,
+    4.9825
+  ],
+  "form": {
+    "shape": "items/cast-drillpress-sleeve-proposed.json",
+    "sha": "cd0e319",
+    "groups": [
+      "Sleeve"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "closed"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:drillpress-sleeve"
+  },
+  "type": "castdrillpresssleeve",
+  "lie": {
+    "x": {
+      "axis": "z",
+      "offset": 13.5087
+    },
+    "y": {
+      "axis": "x",
+      "offset": -9.584
+    },
+    "z": {
+      "axis": "y",
+      "offset": -30.005
+    }
+  },
+  "feeds": "auto",
+  "parting": -8,
+  "drawn": {
+    "long": {
+      "filling": "../../../assets/iiex/shapes/casting/longflask-filling-castdrillpresssleeve.json",
+      "right": "../../../assets/iiex/shapes/casting/longflask-filling-castdrillpresssleeve-right.json",
+      "cope": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castdrillpresssleeve.json",
+      "copeRight": "../../../assets/iiex/shapes/casting/longflask-cope-filling-castdrillpresssleeve-right.json"
+    }
+  }
+}

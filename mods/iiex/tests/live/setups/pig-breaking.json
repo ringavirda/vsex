@@ -1,0 +1,99 @@
+{
+  "setup": "pig-breaking",
+  "description": "A cast iron pig is heated, set on an iron anvil and broken a voxel a hit, as the helve hammer breaks it, a blast furnace run's 36 pigs one after another; each pig is paid out as three chunks, which are what the cupola is charged with. Stand-in: the hammer blows are the anvil's own OnHelveHammerHit called once per hit, since the harness ticks no helve hammer block and builds no waterwheel for it; the pigs are the blast furnace's harvest.",
+  "mods": [
+    "iiex"
+  ],
+  "game": "1.22",
+  "recipes": true,
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          6,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "anvil",
+        "code": "game:anvil-iron",
+        "at": [
+          3,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "repeat": {
+        "times": 36,
+        "steps": [
+          {
+            "interact": {
+              "at": {
+                "of": "anvil"
+              },
+              "with": {
+                "stack": "iiex:pig",
+                "temperature": 1100
+              },
+              "keys": [
+                "sneak"
+              ],
+              "returns": true
+            }
+          },
+          {
+            "repeat": {
+              "times": 20,
+              "steps": [
+                {
+                  "call": {
+                    "at": {
+                      "of": "anvil"
+                    },
+                    "method": "OnHelveHammerHit"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "seconds": 10,
+  "record": {
+    "machines": {
+      "anvil": {
+        "series": {
+          "state": {
+            "words": [
+              "x"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "pack": {
+    "scope": "stacks",
+    "after": {
+      "iiex/setups/blast-furnace": 1
+    },
+    "ends": {
+      "stacks": {
+        "iiex:metalchunk-pigiron": 108
+      }
+    }
+  }
+}

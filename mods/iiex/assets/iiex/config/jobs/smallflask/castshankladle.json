@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "iiex:smallflask/castshankladle",
+  "machine": "iiex:smallflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 700 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-shankladle", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castshankladle", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/smallflask-filling-shankladle" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 2.68
+  }
+}

@@ -1,0 +1,637 @@
+{
+  "schema": "layout-recap/1",
+  "code": "furnace-megablock-chargedoor-proposed",
+  "attributes": {
+    "fillerOffsets": [
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "collisionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.125,
+            "z1": 1.0,
+            "x2": 0.25,
+            "y2": 1.0,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.5,
+            "y1": -0.125,
+            "z1": 1.125,
+            "x2": 0.625,
+            "y2": 0.25,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.625,
+            "y1": -0.125,
+            "z1": 1.125,
+            "x2": 1.125,
+            "y2": 1.0,
+            "z2": 1.25
+          },
+          {
+            "x1": 1.0,
+            "y1": 0.625,
+            "z1": 1.0,
+            "x2": 1.125,
+            "y2": 1.0,
+            "z2": 1.25
+          }
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "collisionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 1.0,
+            "x2": 1.0,
+            "y2": 0.875,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.375,
+            "y1": 0.75,
+            "z1": 1.0,
+            "x2": 1.0,
+            "y2": 1.125,
+            "z2": 1.25
+          }
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "collisionBoxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 1.0,
+            "x2": 0.25,
+            "y2": 0.875,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.375,
+            "z1": 1.0,
+            "x2": 0.75,
+            "y2": 1.125,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.375,
+            "y1": 0.5,
+            "z1": 1.0,
+            "x2": 1.125,
+            "y2": 0.875,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.625,
+            "y1": 0.0,
+            "z1": 1.0,
+            "x2": 1.125,
+            "y2": 1.125,
+            "z2": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  "planned": {
+    "machine": "coke-oven-charge-door",
+    "page": "design/mods/machines/coke-oven.md",
+    "copy": {
+      "path": "mods/iiex/assets/iiex/shapes/furnace/cokechargedoor.json",
+      "sha256": "4967cdca7f238eba0a08b3b333145ed5d402b6734563cb2cc6c09bde852a5d2f"
+    },
+    "shipped": {
+      "golden": "mods/iiex/assets/iiex/blocktypes/furnace/chargedoor.json",
+      "attr": "attributes",
+      "runtime": null
+    },
+    "measured": "2026-10-22",
+    "tool": "0119692c9",
+    "frame": {
+      "turn": 0,
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "BlockChargeDoor.cs:84 .ShapeByTypePerOrientation(\"iiex:\" + shape, 0) spins *-n/e/s/w by AngleFromSide(side) + 0 (golden shapebytype n 0, e 270, s 180, w 90); BlockFilledMegastructure.StructureAngle, inherited, is AngleFromSide of the side variant; they differ by 0",
+      "turns": {
+        "0": 2,
+        "90": 2,
+        "180": 2,
+        "270": 2
+      },
+      "copyOverlap": 1.0,
+      "warning": "anchor [0, -1, 0] matches 3 of 4, the stated [0, 0, 0] matches 2; anchor [0, 0, 1] matches 3 of 4, the stated [0, 0, 0] matches 2",
+      "declared": 4
+    },
+    "rules": {
+      "grid": 0.5,
+      "floor": 8.0,
+      "reach": 4.0,
+      "shallow": null,
+      "boxGrid": 2,
+      "maxBoxes": 4,
+      "maxBoxesDoor": 8,
+      "maxBoxesDoorWide": 16,
+      "fill": 0.6,
+      "thin": 2,
+      "pad": 2
+    },
+    "fitted": true,
+    "runs": {
+      "sweep": [
+        "open",
+        "closed"
+      ],
+      "controls": {
+        "drawingdoor": [
+          "rest",
+          "open@29"
+        ]
+      }
+    },
+    "cells": [
+      {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "glyph": "O",
+        "band": "principal",
+        "volume": {
+          "rest": 1152.0,
+          "swept": 1152.0
+        },
+        "reach": 0.0,
+        "sunk": false,
+        "sweptOnly": false,
+        "forced": [],
+        "accepted": null,
+        "parts": [
+          "Bricks"
+        ],
+        "boxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 0.125,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.5,
+            "x2": 0.125,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.5,
+            "x2": 1.0,
+            "y2": 0.25,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.875,
+            "y1": 0.0,
+            "z1": 0.5,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 1.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.25
+          }
+        ],
+        "overflow": false,
+        "maxBoxes": 4,
+        "uncovered": 0,
+        "hosted": false,
+        "reserved": false,
+        "diff": null
+      },
+      {
+        "at": [
+          1,
+          0,
+          0
+        ],
+        "glyph": "_",
+        "band": "solid",
+        "volume": {
+          "rest": 4096.0,
+          "swept": 4096.0
+        },
+        "reach": 0.0,
+        "sunk": false,
+        "sweptOnly": false,
+        "forced": null,
+        "accepted": null,
+        "parts": [
+          "Bricks"
+        ],
+        "boxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.125,
+            "z1": 1.0,
+            "x2": 0.25,
+            "y2": 1.0,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.5,
+            "y1": -0.125,
+            "z1": 1.125,
+            "x2": 0.625,
+            "y2": 0.25,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.625,
+            "y1": -0.125,
+            "z1": 1.125,
+            "x2": 1.125,
+            "y2": 1.0,
+            "z2": 1.25
+          },
+          {
+            "x1": 1.0,
+            "y1": 0.625,
+            "z1": 1.0,
+            "x2": 1.125,
+            "y2": 1.0,
+            "z2": 1.25
+          }
+        ],
+        "overflow": false,
+        "maxBoxes": 4,
+        "uncovered": 0,
+        "hosted": false,
+        "reserved": false,
+        "diff": "added"
+      },
+      {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "glyph": "_",
+        "band": "solid",
+        "volume": {
+          "rest": 4096.0,
+          "swept": 4096.0
+        },
+        "reach": 0.0,
+        "sunk": false,
+        "sweptOnly": false,
+        "forced": null,
+        "accepted": null,
+        "parts": [
+          "Bricks"
+        ],
+        "boxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 1.0,
+            "x2": 1.0,
+            "y2": 0.875,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.375,
+            "y1": 0.75,
+            "z1": 1.0,
+            "x2": 1.0,
+            "y2": 1.125,
+            "z2": 1.25
+          }
+        ],
+        "overflow": false,
+        "maxBoxes": 4,
+        "uncovered": 0,
+        "hosted": false,
+        "reserved": false,
+        "diff": "box"
+      },
+      {
+        "at": [
+          1,
+          1,
+          0
+        ],
+        "glyph": "_",
+        "band": "solid",
+        "volume": {
+          "rest": 4096.0,
+          "swept": 4096.0
+        },
+        "reach": 0.0,
+        "sunk": false,
+        "sweptOnly": false,
+        "forced": null,
+        "accepted": null,
+        "parts": [
+          "Bricks"
+        ],
+        "boxes": [
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 0.0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.0,
+            "z1": 1.0,
+            "x2": 0.25,
+            "y2": 0.875,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.0,
+            "y1": 0.375,
+            "z1": 1.0,
+            "x2": 0.75,
+            "y2": 1.125,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.375,
+            "y1": 0.5,
+            "z1": 1.0,
+            "x2": 1.125,
+            "y2": 0.875,
+            "z2": 1.25
+          },
+          {
+            "x1": 0.625,
+            "y1": 0.0,
+            "z1": 1.0,
+            "x2": 1.125,
+            "y2": 1.125,
+            "z2": 1.25
+          }
+        ],
+        "overflow": false,
+        "maxBoxes": 4,
+        "uncovered": 0,
+        "hosted": false,
+        "reserved": false,
+        "diff": "added"
+      }
+    ],
+    "principal": {
+      "collisionBoxes": [
+        {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.0,
+          "x2": 1.0,
+          "y2": 0.125,
+          "z2": 1.0
+        },
+        {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.5,
+          "x2": 0.125,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 0.5,
+          "x2": 1.0,
+          "y2": 0.25,
+          "z2": 1.0
+        },
+        {
+          "x1": 0.875,
+          "y1": 0.0,
+          "z1": 0.5,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.0
+        },
+        {
+          "x1": 0.0,
+          "y1": 0.0,
+          "z1": 1.0,
+          "x2": 1.0,
+          "y2": 1.0,
+          "z2": 1.25
+        }
+      ]
+    },
+    "controls": [
+      {
+        "id": "drawingdoor",
+        "glyph": "D",
+        "kind": "door",
+        "elements": [
+          "Root/Door"
+        ],
+        "home": [
+          0,
+          0,
+          0
+        ],
+        "verb": "RMB on the drawing door opens and shuts it (coke-oven.md Verbs table; proposed: the lever lifts it on its chain)",
+        "touches": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "decorative": [],
+    "failures": [],
+    "unclaimed": [],
+    "undeclared": [],
+    "diff": {
+      "kept": 0,
+      "box": [
+        {
+          "at": [
+            0,
+            1,
+            0
+          ],
+          "old": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "new": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.875,
+              1.25
+            ],
+            [
+              0.375,
+              0.75,
+              1.0,
+              1.0,
+              1.125,
+              1.25
+            ]
+          ]
+        }
+      ],
+      "added": [
+        {
+          "at": [
+            1,
+            0,
+            0
+          ],
+          "band": "solid",
+          "volume": 4096.0,
+          "reach": 0.0,
+          "parts": [
+            "Bricks"
+          ]
+        },
+        {
+          "at": [
+            1,
+            1,
+            0
+          ],
+          "band": "solid",
+          "volume": 4096.0,
+          "reach": 0.0,
+          "parts": [
+            "Bricks"
+          ]
+        }
+      ],
+      "dropped": [
+        {
+          "at": [
+            0,
+            2,
+            0
+          ],
+          "volume": 0.0
+        },
+        {
+          "at": [
+            1,
+            2,
+            0
+          ],
+          "volume": 0.0
+        }
+      ],
+      "ports": [],
+      "page": []
+    },
+    "unused": [],
+    "grid": {
+      "origin": [
+        0,
+        0
+      ],
+      "layers": {
+        "0": "O _",
+        "1": "_ _"
+      }
+    }
+  }
+}

@@ -1,0 +1,845 @@
+{
+  "machine": "planer",
+  "source": {
+    "shape": "machine-tools/planer/machine-mp-megablock-planer-proposed.json",
+    "sha": "e6ff654"
+  },
+  "allowance": 0.125,
+  "users": [
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionN1"
+      ],
+      "window": [
+        -48,
+        3,
+        0,
+        -32,
+        15,
+        6
+      ],
+      "at": {
+        "rotate": [
+          90,
+          0,
+          0
+        ],
+        "offset": [
+          58,
+          8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-n1",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionN2"
+      ],
+      "window": [
+        -32,
+        3,
+        0,
+        -16,
+        15,
+        6
+      ],
+      "at": {
+        "rotate": [
+          90,
+          0,
+          0
+        ],
+        "offset": [
+          42,
+          8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-n2",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionN3"
+      ],
+      "window": [
+        -16,
+        3,
+        0,
+        0,
+        15,
+        6
+      ],
+      "at": {
+        "rotate": [
+          90,
+          0,
+          0
+        ],
+        "offset": [
+          26,
+          8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-n3",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionN4"
+      ],
+      "window": [
+        0,
+        3,
+        0,
+        16,
+        15,
+        6
+      ],
+      "at": {
+        "rotate": [
+          90,
+          0,
+          0
+        ],
+        "offset": [
+          10,
+          8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-n4",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionN5"
+      ],
+      "window": [
+        16,
+        3,
+        0,
+        32,
+        15,
+        6
+      ],
+      "at": {
+        "rotate": [
+          90,
+          0,
+          0
+        ],
+        "offset": [
+          -6,
+          8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-n5",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionN6"
+      ],
+      "window": [
+        32,
+        3,
+        0,
+        48,
+        15,
+        6
+      ],
+      "at": {
+        "rotate": [
+          90,
+          0,
+          0
+        ],
+        "offset": [
+          -22,
+          8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-n6",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionS1"
+      ],
+      "window": [
+        -48,
+        3,
+        10,
+        -32,
+        15,
+        16
+      ],
+      "at": {
+        "rotate": [
+          -90,
+          0,
+          180
+        ],
+        "offset": [
+          -22,
+          -8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-s1",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionS2"
+      ],
+      "window": [
+        -32,
+        3,
+        10,
+        -16,
+        15,
+        16
+      ],
+      "at": {
+        "rotate": [
+          -90,
+          0,
+          180
+        ],
+        "offset": [
+          -6,
+          -8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-s2",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionS3"
+      ],
+      "window": [
+        -16,
+        3,
+        10,
+        0,
+        15,
+        16
+      ],
+      "at": {
+        "rotate": [
+          -90,
+          0,
+          180
+        ],
+        "offset": [
+          10,
+          -8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-s3",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionS4"
+      ],
+      "window": [
+        0,
+        3,
+        10,
+        16,
+        15,
+        16
+      ],
+      "at": {
+        "rotate": [
+          -90,
+          0,
+          180
+        ],
+        "offset": [
+          26,
+          -8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-s4",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionS5"
+      ],
+      "window": [
+        16,
+        3,
+        10,
+        32,
+        15,
+        16
+      ],
+      "at": {
+        "rotate": [
+          -90,
+          0,
+          180
+        ],
+        "offset": [
+          42,
+          -8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-s5",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbedsection",
+      "groups": [
+        "Root/Base/Frame/SectionS6"
+      ],
+      "window": [
+        32,
+        3,
+        10,
+        48,
+        15,
+        16
+      ],
+      "at": {
+        "rotate": [
+          -90,
+          0,
+          180
+        ],
+        "offset": [
+          58,
+          -8,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-bedsection-s6",
+        "from": "castbedsection",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "Bed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "castbearingbracketlarge",
+      "groups": [
+        "Root/ToolSupport/ShaftSupport2"
+      ],
+      "at": {
+        "rotate": [
+          0,
+          -90,
+          0
+        ],
+        "offset": [
+          57.95,
+          0,
+          16
+        ]
+      },
+      "worked": {
+        "item": "planer-drivebracket",
+        "from": "castbearingbracketlarge",
+        "steps": [
+          {
+            "step": "bore",
+            "cuts": []
+          }
+        ]
+      }
+    },
+    {
+      "blank": "casttoolhead-swivel",
+      "groups": [
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1186",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1187",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1188",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1189",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1190",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1191",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1192",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1193",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1194",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1195",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1196",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1197",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1198",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1199",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1200",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube1201",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/SwivelGuideN",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/SwivelGuideS",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/DownFeedBoss",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/ScrewBracketN",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/ScrewBracketS"
+      ],
+      "at": {
+        "rotate": [
+          0,
+          -90,
+          0
+        ],
+        "offset": [
+          16,
+          0,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-swivel",
+        "from": "casttoolhead-swivel",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "SwivelPlate"
+            ]
+          },
+          {
+            "step": "drill",
+            "cuts": [
+              "ScrewBossBore"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "casttoolhead-slide",
+      "groups": [
+        "element:Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube374",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube374/SlideTable",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube374/ApronSwivel/ClapperEarN",
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube374/ApronSwivel/ClapperEarS"
+      ],
+      "at": {
+        "rotate": [
+          0,
+          -90,
+          0
+        ],
+        "offset": [
+          16,
+          0,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-toolslide",
+        "from": "casttoolhead-slide",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "ToolSlide"
+            ]
+          },
+          {
+            "step": "drill",
+            "cuts": [
+              "ClapperEarPinW",
+              "ClapperEarPinE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blank": "casttoolhead-clapper",
+      "groups": [
+        "Root/MovableTurret/TurretRail/Turret/Cube362/RotatingCutter/Cube374/Apron"
+      ],
+      "at": {
+        "rotate": [
+          0,
+          -90,
+          0
+        ],
+        "offset": [
+          16,
+          0,
+          -1
+        ]
+      },
+      "worked": {
+        "item": "planer-clapper",
+        "from": "casttoolhead-clapper",
+        "steps": [
+          {
+            "step": "plane",
+            "cuts": [
+              "ClapperBed"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "castings": [
+    {
+      "item": "cast-planer-frame",
+      "station": "long",
+      "groups": [
+        {
+          "groups": [
+            "Root/Base/LedgeN"
+          ],
+          "lie": {
+            "x": {
+              "axis": "y",
+              "offset": -8.0
+            },
+            "y": {
+              "axis": "z",
+              "offset": 5.0
+            },
+            "z": {
+              "axis": "x",
+              "offset": -6.0
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/Base/LedgeS"
+          ],
+          "lie": {
+            "x": {
+              "axis": "y",
+              "offset": -1.5
+            },
+            "y": {
+              "axis": "z",
+              "offset": -8.0
+            },
+            "z": {
+              "axis": "x",
+              "offset": 2.0
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/Base/StandardW"
+          ],
+          "lie": {
+            "x": {
+              "axis": "x",
+              "offset": 41.5
+            },
+            "y": {
+              "axis": "y",
+              "offset": 5.0
+            },
+            "z": {
+              "axis": "z",
+              "offset": -45.5
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/Base/StandardE"
+          ],
+          "lie": {
+            "x": {
+              "axis": "y",
+              "offset": 17.0
+            },
+            "y": {
+              "axis": "x",
+              "offset": -25.0
+            },
+            "z": {
+              "axis": "-z",
+              "offset": 9.0
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/Base/StandardH"
+          ],
+          "lie": {
+            "x": {
+              "axis": "x",
+              "offset": 34.0
+            },
+            "y": {
+              "axis": "y",
+              "offset": 5.0
+            },
+            "z": {
+              "axis": "z",
+              "offset": -22.5
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/Base/StandardEW"
+          ],
+          "lie": {
+            "x": {
+              "axis": "x",
+              "offset": 65.0
+            },
+            "y": {
+              "axis": "y",
+              "offset": 5.0
+            },
+            "z": {
+              "axis": "z",
+              "offset": -38.0
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/Base/StandardC"
+          ],
+          "lie": {
+            "x": {
+              "axis": "x",
+              "offset": 27.5
+            },
+            "y": {
+              "axis": "y",
+              "offset": 5.0
+            },
+            "z": {
+              "axis": "z",
+              "offset": -22.5
+            }
+          }
+        },
+        {
+          "groups": [
+            "Root/Base/StandardEE"
+          ],
+          "lie": {
+            "x": {
+              "axis": "x",
+              "offset": -20.5
+            },
+            "y": {
+              "axis": "y",
+              "offset": 5.0
+            },
+            "z": {
+              "axis": "z",
+              "offset": -38.0
+            }
+          }
+        }
+      ],
+      "worked": [
+        {
+          "item": "planer-frame",
+          "steps": [
+            {
+              "step": "plane",
+              "cuts": [
+                "FrameSeats"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "cast-planer-pulleystand",
+      "station": "floor",
+      "source": {
+        "groups": [
+          "Root/ToolSupport/PulleyStand"
+        ]
+      },
+      "lie": {
+        "x": {
+          "axis": "x",
+          "offset": -5.9343
+        },
+        "y": {
+          "axis": "z",
+          "offset": -18.0
+        },
+        "z": {
+          "axis": "-y",
+          "offset": 6.0
+        }
+      },
+      "worked": [
+        {
+          "item": "planer-pulleystand",
+          "steps": [
+            {
+              "step": "plane",
+              "cuts": [
+                "PulleyStandSole"
+              ]
+            },
+            {
+              "step": "bore",
+              "cuts": [
+                "StandEyeBore"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "standard": [
+    {
+      "item": "castpulley-2",
+      "count": 3
+    },
+    {
+      "item": "castbearingblock",
+      "count": 5
+    }
+  ]
+}

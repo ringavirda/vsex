@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castshaperways",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 743 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-shaper-ways", "quantity": 1 }
+  ],
+  "needs": { "tool": "iiex:pattern-castshaperways", "temperature": 1300 },
+  "show": { "filling": "iiex:casting/longflask-filling-castshaperways" },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "mould": "closed",
+    "share": 0,
+    "exposure": 1.754
+  }
+}

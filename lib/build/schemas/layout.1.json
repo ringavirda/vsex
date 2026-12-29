@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exlib/schemas/layout.1.json",
+  "title": "Expanded layout, schema 1",
+  "description": "The resolved layout of a block that does not fill its cell: cells, boxes by stage and state, controls, doors, reaches and the elements each construction stage draws. Boxes are in sixteenths of a cell (voxels), north frame, the principal cell at [0, 0, 0]. A derived box of a filler cell or a reach is cut at the cell faces, one box per cell; a box of the principal cell and a pinned box may run past 0..16.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cells"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "stages": {
+      "description": "One entry per construction stage of the definition, under the stage name the definition uses.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stage"
+      }
+    },
+    "moving": {
+      "description": "The parts that move, by name.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/movingPart"
+      }
+    },
+    "cells": {
+      "description": "Every cell the block occupies; a cell with no box key is a full cube.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cell"
+      }
+    }
+  },
+  "$defs": {
+    "triple": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "sixteenths": {
+      "description": "x1, y1, z1, x2, y2, z2 with each corner below its opposite.",
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "boxes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/box"
+      }
+    },
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "box"
+      ],
+      "properties": {
+        "box": {
+          "$ref": "#/$defs/sixteenths"
+        },
+        "stage": {
+          "description": "First stage the box stands at.",
+          "type": "string",
+          "minLength": 1
+        },
+        "until": {
+          "description": "First stage the box is gone at.",
+          "type": "string",
+          "minLength": 1
+        },
+        "pinned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "cellControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "box"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "box": {
+          "$ref": "#/$defs/box"
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/triple"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "emptied": {
+          "type": "boolean"
+        },
+        "collision": {
+          "$ref": "#/$defs/boxes"
+        },
+        "selection": {
+          "$ref": "#/$defs/boxes"
+        },
+        "particle": {
+          "$ref": "#/$defs/boxes"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cellControl"
+          }
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/door"
+          }
+        },
+        "reach": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reach"
+          }
+        }
+      }
+    },
+    "reach": {
+      "description": "Pieces the cell carries over a free cell; at is the offset from the carrying cell.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/triple"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "emptied": {
+          "type": "boolean"
+        },
+        "collision": {
+          "$ref": "#/$defs/boxes"
+        },
+        "selection": {
+          "$ref": "#/$defs/boxes"
+        },
+        "particle": {
+          "$ref": "#/$defs/boxes"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cellControl"
+          }
+        }
+      }
+    },
+    "door": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "control"
+      ],
+      "properties": {
+        "control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shut": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sixteenths"
+          }
+        },
+        "open": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sixteenths"
+          }
+        },
+        "opening": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sixteenths"
+          }
+        },
+        "openCollides": {
+          "type": "boolean"
+        },
+        "within": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pinned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "description": "What the control is: door, instrument, valve; part is a fixed piece outlined on its own and hit as the body.",
+          "type": "string",
+          "minLength": 1
+        },
+        "alsoIds": {
+          "description": "Ids a click on the control may also act as, in the order they are tried.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "stage": {
+          "description": "The stage that builds the control's part; the control is hidden before it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "elements": {
+          "description": "Paths of the shape's elements from its root that the control's box is measured from; a path after '-' is left out.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "end": {
+      "description": "A value, then the degrees or voxels the element stands at there.",
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "movingPart": {
+      "description": "Boxes are in voxels of the north frame from the principal cell's min corner, at rest.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "element": {
+          "description": "Path of the shape's element from its root.",
+          "type": "string",
+          "minLength": 1
+        },
+        "parent": {
+          "description": "Path of the element an attachment rides on, in place of element.",
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "clip",
+            "value",
+            "spin",
+            "attachment"
+          ]
+        },
+        "control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boxes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selection": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sixteenths"
+              }
+            },
+            "collision": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sixteenths"
+              }
+            }
+          }
+        },
+        "sweeps": {
+          "type": "boolean"
+        },
+        "stage": {
+          "description": "The stage the part first stands at.",
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "description": "The name the block supplies.",
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "$ref": "#/$defs/end"
+        },
+        "to": {
+          "$ref": "#/$defs/end"
+        },
+        "axis": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "move": {
+          "description": "Whether a value part turns about the axis or slides along it; turn when absent.",
+          "enum": [
+            "turn",
+            "slide"
+          ]
+        },
+        "ratio": {
+          "type": "number"
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "elements"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elements": {
+          "description": "Paths of the shape's elements from its root, each drawn with everything below it.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "removes": {
+          "description": "Paths an earlier stage drew that this stage draws no more.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

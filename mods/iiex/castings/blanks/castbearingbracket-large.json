@@ -1,0 +1,41 @@
+{
+  "blank": "castbearingbracketlarge",
+  "size": [
+    4,
+    11.25,
+    12
+  ],
+  "form": {
+    "shape": "machine-tools/lathe/machine-mp-megablock-lathe-proposed.json",
+    "sha": "60a4749",
+    "groups": [
+      "Root/Base/Cube93"
+    ]
+  },
+  "lie": {
+    "x": {
+      "axis": "y",
+      "offset": 10
+    },
+    "y": {
+      "axis": "-x",
+      "offset": 40
+    },
+    "z": {
+      "axis": "z",
+      "offset": -8
+    }
+  },
+  "feeds": "auto",
+  "stations": [
+    {
+      "station": "floor",
+      "mould": "open"
+    }
+  ],
+  "job": {
+    "count": 1,
+    "for": "iiex:lathe-bracket"
+  },
+  "type": "castbearingbracketlarge"
+}

@@ -1,0 +1,530 @@
+#!/usr/bin/env python3
+"""Lands a branch on dev: lane land-code [--frozen] [--branch <name>] [--coverage] [--no-ff] [--no-push]
+| --resume [--coverage] [--no-ff] [--no-push];
+lane hold-status | hold-clear.
+
+land-code takes the commit --branch (default int) is at when it starts, checks it in the worktree
+ROOT/sessions/.worktrees/<repo>-frozen and fast-forwards dev to exactly that commit when every step is green; the branch
+and its worktree are never touched. --frozen changes nothing: every landing is a frozen one. Steps, each with its log:
+  format    scripts/exmod.sh format -Check
+  build     scripts/exmod.sh build -Tests, the one build; fails when its log lacks `build lock: taken`
+  verify    scripts/exmod.sh verify
+then at the same time, a red one stopping none of the others:
+  suite     scripts/exmod.sh test -NoBuild: every test assembly in its parts within the memory budget, the shape tool's too
+  smoke     scripts/exmod.sh smoke: the mods and the samples, a server each
+  vsshape   the tests of tools/vsshape and tools/family, in the environment uv makes from tools/vsshape
+  tools     the tests of tools/exmod, a process a file
+  lanes     the tests of tools/workspace
+  wiki      install, content build, typecheck and tests of wiki/site
+then, with --coverage only
+  coverage  scripts/exmod.sh test -Coverage: the coverage floors and the side gate
+and
+  ff, push  git merge --ff-only in the main checkout, git push origin dev (not with --no-push)
+format, build, verify, smoke and coverage get EXMOD_BUILD_LOCK; vsshape, tools, lanes and wiki get no EXMOD_ variable. A
+landing without --coverage says `coverage: not run` in summary.txt and report.txt. When suite is the only red step and
+every red assembly is red by its parts alone, those parts run once more (suite-red) and a green rerun counts.
+
+Green: the worktree is removed, its test logs copied beside the step logs, and `Landed: <old>..<new>` printed. --no-ff
+stops before the fast-forward and prints `would land <old>..<new>`. Red: nothing moves, the worktree stays, exit 1.
+--resume takes the commit of that worktree again and skips the steps that passed on it; it is refused when the worktree is
+gone, was given another commit or has tracked changes.
+
+Logs: LANE_LOGS/<date>-frozen (a second landing of the day replaces the first) with <step>.log, summary.txt, moved.txt (the
+recordings the run found moved, copied to moved/) and, on red, report.txt: `RED <date> <commit>`, `Step:`, `Red tests:`,
+`Logs:` and `Worktree:`. LANE_LOGS/frozen-latest.txt holds one line, `GREEN|DRY|RED|REFUSED <date> <file or reason>`.
+
+A step still running LANE_STEP_TIMEOUT seconds (default 1800; the suite and coverage LANE_CHECK_TIMEOUT, default 2700) after
+its start or its last `memory: ... took` or `build lock: taken` line is killed; time queued for memory does not count.
+
+Refused, exit 3, before any step: an unknown branch, dev not an ancestor of the commit, a main checkout not on dev or with
+changes at a path the landing brings. Landings run one after the other under ROOT/.land.lock.
+
+The landing holds the machine: it writes ROOT/work/master/hold-tests (its pid, then the time), which keeps other checkouts'
+test runs waiting, and passes its own steps through with EXMOD_HOLD_PID. It waits up to LANE_HOLD_WAIT seconds (default 1800,
+0 skips) for the test hosts running under ROOT/sessions/.worktrees. The file goes when the landing ends, by a signal too; after
+SIGKILL it stays. hold-status prints `live <pid> since <time>`, `stale <pid> since <time>`, `legacy <age>` (no pid) or `none`;
+hold-clear removes a stale hold or a legacy one over 4 hours old and refuses any other, exit 3.
+
+Exit codes: 0 landed, 1 a step stopped it, 2 usage, 3 refused. ROOT is described in lanes.py."""
+import argparse
+import datetime
+import fcntl
+import json
+import os
+import pathlib
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import time
+
+from lanes import LOGS, MAIN, ROOT, WT_DIR, add_worktree, drop_worktree, git, head_of, moved_lines, moved_recordings, step_env
+
+STEP_TIMEOUT = int(os.environ.get('LANE_STEP_TIMEOUT', '1800'))
+CHECK_TIMEOUT = int(os.environ.get('LANE_CHECK_TIMEOUT', '2700'))
+LONG_STEPS = ('suite', 'suite-red', 'coverage')
+POLL_SECONDS = 1
+FROZEN = WT_DIR / f'{MAIN.name}-frozen'
+PASSED = FROZEN / '.exmod' / 'landing.json'
+GRANT_LINE = re.compile(rb'^(memory: .* took |build lock: taken )')
+QUEUED_LINE = re.compile(rb'^memory: (.*) waits for ')
+TOOK_LINE = re.compile(rb'^memory: (.*) took ')
+FAILED_RUNS = re.compile(r'test run\(s\) failed: ([^;\n]+)')
+EXMOD = 'scripts/exmod.sh'
+SHELL = {
+    'vsshape': 'cd tools/vsshape && uv run --frozen --extra views --with pytest python -m pytest -q --tb=line tests ../family',
+    'tools': "cd tools/exmod/tools && ls test_*.py | sed 's/[.]py$//' | xargs -P 8 -n 1 python3 -m unittest",
+    'lanes': 'python3 -m unittest discover -s tools/workspace/tests',
+    'wiki': 'cd wiki/site && pnpm install --frozen-lockfile && pnpm --filter @exwiki/content build && pnpm -r typecheck && pnpm -r test',
+}
+STEPS = {
+    'format': [EXMOD, 'format', '-Check'],
+    'build': [EXMOD, 'build', '-Tests'],
+    'verify': [EXMOD, 'verify'],
+    'suite': [EXMOD, 'test', '-NoBuild'],
+    'suite-red': [EXMOD, 'test', '-NoBuild', '-Parts', 'red'],
+    'smoke': [EXMOD, 'smoke'],
+    'coverage': [EXMOD, 'test', '-Coverage'],
+    **{name: ['sh', '-c', script] for name, script in SHELL.items()},
+}
+LOCKED = ('format', 'build', 'verify', 'smoke', 'coverage')
+STAGES = (('format',), ('build',), ('verify',), ('suite', 'smoke', *SHELL), ('coverage',))
+NO_COVERAGE = 'coverage: not run'
+
+
+def write_latest(state, text):
+    """Writes LANE_LOGS/frozen-latest.txt: `<state> <date> <text>`."""
+    LOGS.mkdir(parents=True, exist_ok=True)
+    (LOGS / 'frozen-latest.txt').write_text(f'{state} {datetime.date.today().isoformat()} {text}\n')
+
+
+def refused(msg):
+    write_latest('REFUSED', msg)
+    print(f'lane land-code: {msg}', file=sys.stderr)
+    sys.exit(3)
+
+
+def dirty_paths(path):
+    """Paths with a modified, staged or untracked change in the checkout; a rename lists both names."""
+    entries = git(path, 'status', '--porcelain', '-z', '-uall').stdout.split('\0')
+    out, i = set(), 0
+    while i < len(entries) and entries[i]:
+        out.add(entries[i][3:])
+        if entries[i][0] in 'RC':
+            i += 1
+            out.add(entries[i])
+        i += 1
+    return out
+
+
+def pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+HOLD_LEGACY_SECONDS = 4 * 3600
+
+
+def hold_path():
+    return ROOT / 'work' / 'master' / 'hold-tests'
+
+
+def read_hold():
+    """(pid, time, age seconds) of the hold file, None when it is absent; pid is None when line 1 is not a bare pid."""
+    path = hold_path()
+    try:
+        lines = path.read_text().splitlines()
+        age = time.time() - path.stat().st_mtime
+    except FileNotFoundError:
+        return None
+    pid = int(lines[0]) if lines and lines[0].isdigit() and int(lines[0]) > 0 else None
+    return pid, (lines[1] if len(lines) > 1 else 'unknown'), age
+
+
+def write_hold():
+    path = hold_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f'.{path.name}.{os.getpid()}')
+    tmp.write_text(f'{os.getpid()}\n{datetime.datetime.now().astimezone().isoformat(timespec="seconds")}\n')
+    os.replace(tmp, path)
+
+
+def drop_hold():
+    """Removes the hold file when line 1 is this process's pid."""
+    held = read_hold()
+    if held and held[0] == os.getpid():
+        hold_path().unlink(missing_ok=True)
+
+
+def fmt_age(seconds):
+    return f'{int(seconds) // 3600}h{int(seconds) % 3600 // 60:02d}m'
+
+
+def test_hosts():
+    """[(pid, worktree name)] of the running test hosts under ROOT/sessions/.worktrees. LANE_HOLD_HOSTS names a file of
+    `<pid> <name>` lines that stands in for the process scan."""
+    fake = os.environ.get('LANE_HOLD_HOSTS')
+    if fake:
+        path = pathlib.Path(fake)
+        return [(int(p), n) for p, n in (l.split() for l in path.read_text().splitlines() if l.strip())] if path.is_file() else []
+    prefixes = {f'{WT_DIR}/', f'{WT_DIR.resolve()}/'}
+    found = []
+    for entry in pathlib.Path('/proc').iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            args = [a.decode(errors='replace') for a in (entry / 'cmdline').read_bytes().split(b'\0') if a]
+            if not any('testhost' in a for a in args):
+                continue
+            where = [os.readlink(entry / 'cwd'), *args]
+        except OSError:
+            continue
+        for text in where:
+            hit = next((p for p in prefixes if p in text), None)
+            if hit:
+                found.append((int(entry.name), text.split(hit, 1)[1].split('/')[0]))
+                break
+    return found
+
+
+def wait_for_hosts():
+    limit = int(os.environ.get('LANE_HOLD_WAIT', '1800'))
+    start = time.time()
+    said = None
+    while limit > 0:
+        hosts = test_hosts()
+        if not hosts:
+            return
+        now = time.time()
+        if now - start >= limit:
+            print(f'hold: {len(hosts)} test host(s) still running after {limit // 60} min, starting', flush=True)
+            return
+        if said is None or now - said >= 60:
+            said = now
+            for pid, name in hosts:
+                print(f'hold: waiting on test host {pid} in {name}', flush=True)
+        time.sleep(1)
+
+
+def hold_status():
+    held = read_hold()
+    if held is None:
+        print('none')
+    elif held[0] is None:
+        print(f'legacy {fmt_age(held[2])}')
+    else:
+        print(f'{"live" if pid_alive(held[0]) else "stale"} {held[0]} since {held[1]}')
+    return 0
+
+
+def hold_clear():
+    held = read_hold()
+    if held is None:
+        print('none')
+        return 0
+    pid, since, age = held
+    if pid is None:
+        if age < HOLD_LEGACY_SECONDS:
+            print(f'lane land-code: the legacy hold is {fmt_age(age)} old, under 4h; not removed', file=sys.stderr)
+            return 3
+        print(f'removed legacy hold {fmt_age(age)}')
+    elif pid_alive(pid):
+        print(f'lane land-code: the hold of pid {pid} since {since} is live; not removed', file=sys.stderr)
+        return 3
+    else:
+        print(f'removed stale hold {pid} since {since}')
+    hold_path().unlink(missing_ok=True)
+    return 0
+
+
+class Red(Exception):
+    """The names of the red steps."""
+
+
+class Landing:
+    def __init__(self, args, commit, passed=()):
+        self.args, self.commit, self.passed = args, commit, list(passed)
+        self.logdir = LOGS / f'{datetime.date.today().isoformat()}-frozen'
+        self.started = datetime.datetime.now().strftime('%H%M%S')  # two landings of one day share the folder, not the run ids
+        shutil.rmtree(self.logdir, ignore_errors=True)
+        self.logdir.mkdir(parents=True)
+        self.summary = self.logdir / 'summary.txt'
+        self.moved = {}
+        self.lock = threading.Lock()
+        self.written = False
+
+    def say(self, line):
+        with self.lock:
+            with self.summary.open('a') as f:
+                f.write(line + '\n')
+            print(line, flush=True)
+
+    def run_id(self, name):
+        return f'{self.logdir.name}-{self.started}-{name}'
+
+    def env(self, name):
+        env = step_env(name in LOCKED, EXMOD_MEMORY_PRIORITY='1', EXMOD_STOP_ON_RED='0',
+                       EXMOD_RUN_TRIGGER=f'landing:{name}', EXMOD_RUN_ID=self.run_id(name))
+        if name in SHELL:
+            env = {k: v for k, v in env.items() if not k.startswith('EXMOD_')}
+        pwsh = FROZEN / '.dotnet' / 'tools' / 'pwsh'
+        if pwsh.exists():
+            env.setdefault('PWSH', str(pwsh))
+        return env
+
+    def keep_moved(self, since):
+        """Copies the recordings written since `since`, and the received.json beside each, to logdir/moved."""
+        for path, line in moved_recordings(FROZEN, since):
+            if path in self.moved:
+                continue
+            copy = self.logdir / 'moved' / path.relative_to(FROZEN)
+            if not isinstance(line, OSError):
+                copy.parent.mkdir(parents=True, exist_ok=True)
+                for src in (path, path.with_name(path.name[:-len('.moved.txt')] + '.received.json')):
+                    if src.is_file():
+                        shutil.copy2(src, copy.with_name(src.name))
+            self.moved[path] = (path if isinstance(line, OSError) else copy, line)
+
+    def step(self, name):
+        """Runs a step to its log and summary line, or skips one that passed on this commit; returns whether it is green."""
+        log = self.logdir / f'{name}.log'
+        if name in self.passed:
+            log.write_text(f'{name} skipped: passed at {self.commit[:9]}\nexit 0\n')
+            self.say(f'{name} skipped: passed at {self.commit[:9]}')
+            return True
+        start = time.time()
+        with log.open('w') as f:
+            try:
+                rc = self.run_limited(name, STEPS[name], FROZEN, self.env(name), f)
+            except OSError as e:
+                f.write(f'{e}\n')
+                rc = 127
+            if rc == 0 and name == 'build' and 'build lock: taken' not in log.read_text():
+                f.write('lane land-code: the step printed no `build lock: taken` line\n')
+                rc = 1
+            f.write(f'exit {rc}\n')
+        self.say(f'{name} exit {rc} {round((time.time() - start) / 60)}m')
+        with self.lock:
+            try:
+                self.keep_moved(start)
+            except OSError as e:
+                print(f'Moved recordings: not kept: {e}', flush=True)
+            if rc == 0:
+                self.passed.append(name)
+                self.record()
+        return rc == 0
+
+    def record(self):
+        PASSED.parent.mkdir(exist_ok=True)
+        PASSED.write_text(json.dumps({'commit': self.commit, 'passed': self.passed}))
+
+    def run_limited(self, name, argv, cwd, env, f):
+        """Runs argv with its output to f; past its limit (CHECK_TIMEOUT seconds for LONG_STEPS, STEP_TIMEOUT for the
+        rest, counted from the step's start or the latest `memory: ... took` or `build lock: taken` line in f) its process group is killed, `<name> timeout <N>m` (`<N>s` when not whole minutes) is written to f and the
+        exit code is 124. While a `memory: <label> waits for` line in f has no `memory: <label> took` line after it, the step is queued for a grant and the deadline stays at now plus the limit."""
+        seconds = CHECK_TIMEOUT if name in LONG_STEPS else STEP_TIMEOUT
+        proc = subprocess.Popen(argv, cwd=cwd, env=env, stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+        deadline = time.time() + seconds
+        offset = 0
+        pending = b''
+        queued = set()
+        while True:
+            try:
+                return proc.wait(POLL_SECONDS)
+            except subprocess.TimeoutExpired:
+                pass
+            with open(f.name, 'rb') as r:
+                r.seek(offset)
+                data = r.read()
+            offset += len(data)
+            *lines, pending = (pending + data).split(b'\n')
+            for l in lines:
+                if (m := QUEUED_LINE.search(l)):
+                    queued.add(m.group(1))
+                elif (m := TOOK_LINE.search(l)):
+                    queued.discard(m.group(1))
+                if GRANT_LINE.search(l):
+                    deadline = time.time() + seconds
+            if queued:
+                deadline = time.time() + seconds
+            if time.time() >= deadline:
+                break
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+        limit = f'{seconds // 60}m' if seconds % 60 == 0 else f'{seconds}s'
+        f.write(f'{name} timeout {limit}\n')
+        f.flush()
+        return 124
+
+
+    def rows(self):
+        """The run-log rows of this landing's suite and suite-red, the last one of each label."""
+        path = pathlib.Path(os.environ.get('EXMOD_RUN_LOG') or pathlib.Path.home() / '.cache/exmod/test-runs.jsonl')
+        last = {}
+        for line in path.read_text().splitlines() if path.is_file() else []:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict) and row.get('run') in (self.run_id('suite'), self.run_id('suite-red')):
+                last[row.get('label')] = row
+        return list(last.values())
+
+    def rerun_helps(self):
+        """Whether `-Parts red` reruns all that was red in the suite: every red host was a part, and exmod named no other
+        assembly (one with no tests has no red host) and no fallen count."""
+        red = [r for r in self.rows() if r.get('exit') != 0]
+        text = (self.logdir / 'suite.log').read_text()
+        named = FAILED_RUNS.findall(text)
+        return (bool(red) and all(r.get('part') for r in red) and bool(named) and 'fell below' not in text
+                and set(named[-1].strip().split(', ')) == {r['label'].rsplit('/', 1)[0] for r in red})
+
+    def verify(self):
+        for stage in STAGES if self.args.coverage else STAGES[:-1]:
+            results = {}
+            threads = [threading.Thread(target=lambda n=name: results.update({n: self.step(n)})) for name in stage]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+            red = [name for name in stage if not results.get(name)]
+            if red == ['suite'] and self.rerun_helps() and self.step('suite-red'):
+                self.passed.append('suite')
+                self.record()
+                red = []
+            if red:
+                raise Red(', '.join(red))
+
+    def say_moved(self):
+        lines = moved_lines(self.moved.values())
+        for line in lines:
+            self.say(line)
+        if lines:
+            (self.logdir / 'moved.txt').write_text('\n'.join(lines) + '\n')
+
+    def red(self, steps):
+        logs = [*sorted(self.logdir.glob('*.log')), *(p for p in [FROZEN / '.exmod' / 'test-logs'] if p.is_dir())]
+        report = self.logdir / 'report.txt'
+        report.write_text('\n'.join([
+            f'RED {datetime.date.today().isoformat()} {self.commit}', f'Step: {steps}', 'Red tests:',
+            *(f'  {r.get("part") or r["label"]} {t}' for r in self.rows() for t in r.get('failures') or []),
+            *moved_lines(self.moved.values()), *([] if self.args.coverage else [NO_COVERAGE]), 'Logs:', *(f'  {p}' for p in logs), f'Worktree: {FROZEN}']) + '\n')
+        write_latest('RED', report)
+        self.written = True
+        self.say_moved()
+        self.say(f'stopped at {steps}: {report}')
+        sys.exit(1)
+
+    def moves(self, *args):
+        """Runs a git command that moves dev; stops the landing red when it fails."""
+        p = git(MAIN, *args)
+        if p.returncode != 0:
+            print(p.stderr.strip(), file=sys.stderr)
+            self.red(f'git {args[0]}')
+
+    def land(self):
+        if not self.passed:
+            error = add_worktree(FROZEN, '--detach', self.commit)
+            if error:
+                print(error, file=sys.stderr)
+                self.red('worktree')
+        self.record()
+        try:
+            self.verify()
+        except Red as e:
+            self.red(str(e))
+        self.moves('merge-base', '--is-ancestor', 'dev', self.commit)
+        old = git(MAIN, 'rev-parse', '--short=9', 'dev').stdout.strip()
+        if not self.args.no_ff:
+            self.moves('merge', '--ff-only', self.commit)
+            if not self.args.no_push:
+                self.moves('push', 'origin', 'dev')
+        logs = FROZEN / '.exmod' / 'test-logs'
+        if logs.is_dir():
+            shutil.copytree(logs, self.logdir / 'test-logs', dirs_exist_ok=True)
+        drop_worktree(FROZEN)
+        self.say_moved()
+        if not self.args.coverage:
+            self.say(NO_COVERAGE)
+        self.say(f'{"would land" if self.args.no_ff else "Landed:"} {old}..{self.commit[:9]}')
+        write_latest('DRY' if self.args.no_ff else 'GREEN', self.summary)
+        self.written = True
+
+
+def check_dev(commit):
+    """Refuses a commit dev cannot fast-forward to in the main checkout as it is."""
+    if git(MAIN, 'symbolic-ref', '--short', '-q', 'HEAD').stdout.strip() != 'dev':
+        refused(f'{MAIN} is not on dev')
+    if git(MAIN, 'merge-base', '--is-ancestor', 'dev', commit).returncode != 0:
+        refused(f'dev is not an ancestor of {commit[:9]}')
+    overlap = dirty_paths(MAIN) & set(git(MAIN, 'diff', '--name-only', f'dev..{commit}').stdout.splitlines())
+    if overlap:
+        refused(f'{MAIN} has changes in paths the landing brings: {", ".join(sorted(overlap))}')
+
+
+def held():
+    """The (commit, passed steps) of the worktree a red landing left; refuses when it cannot be taken again."""
+    try:
+        record = json.loads(PASSED.read_text())
+    except (OSError, ValueError):
+        refused(f'no red landing to resume at {FROZEN}')
+    if head_of(FROZEN) != record['commit'] or git(FROZEN, 'status', '--porcelain', '--untracked-files=no').stdout.strip():
+        refused(f'{FROZEN} is not the tree of {record["commit"][:9]} any more')
+    return record['commit'], record['passed']
+
+
+def main():
+    if sys.argv[1:] in (['hold-status'], ['hold-clear']):
+        sys.exit((hold_status if sys.argv[1] == 'hold-status' else hold_clear)())
+    ap = argparse.ArgumentParser(prog='lane land-code', description='Land a branch on dev.')
+    ap.add_argument('--frozen', action='store_true', help='accepted; every landing takes the commit as it is at the start')
+    which = ap.add_mutually_exclusive_group()
+    which.add_argument('--branch', default='int', help='the branch whose commit is landed (default int)')
+    which.add_argument('--resume', action='store_true', help='land the commit of the last red landing, skipping its green steps')
+    ap.add_argument('--coverage', action='store_true', help='also check the coverage floors and the side gate')
+    ap.add_argument('--no-ff', action='store_true', help='stop before the fast-forward and print what would land')
+    ap.add_argument('--no-push', action='store_true', help='do not push dev to origin')
+    args = ap.parse_args()
+    commit = None if args.resume else head_of(MAIN, f'refs/heads/{args.branch}^{{commit}}')
+    if not commit and not args.resume:
+        refused(f'{MAIN} has no branch {args.branch}')
+    if commit:
+        check_dev(commit)
+    ROOT.mkdir(parents=True, exist_ok=True)
+    lock = (ROOT / '.land.lock').open('w')
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print('land lock: waiting for .land.lock', flush=True)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+    commit, passed = held() if args.resume else (commit, [])
+    check_dev(commit)
+    landing = Landing(args, commit, passed)
+
+    def stop(signum, frame):
+        raise SystemExit(128 + signum)
+
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, stop)
+    try:
+        write_hold()
+        os.environ['EXMOD_HOLD_PID'] = str(os.getpid())
+        wait_for_hosts()
+        landing.land()
+    except SystemExit as e:
+        if e.code and not landing.written:
+            write_latest('RED', landing.summary)
+        raise
+    finally:
+        drop_hold()
+
+
+if __name__ == '__main__':
+    main()

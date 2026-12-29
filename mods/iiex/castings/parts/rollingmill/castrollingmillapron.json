@@ -1,0 +1,67 @@
+{
+  "blank": "castrollingmillapron",
+  "size": [
+    29.9,
+    8.525,
+    8.45
+  ],
+  "form": {
+    "shape": "items/cast-rollingmill-apron-proposed.json",
+    "sha": "11c5678",
+    "groups": [
+      "ApronS"
+    ]
+  },
+  "stations": [
+    {
+      "station": "long",
+      "mould": "open"
+    },
+    {
+      "station": "pit",
+      "mould": "open",
+      "lie": {
+        "x": {
+          "axis": "z",
+          "offset": 11.775
+        },
+        "y": {
+          "axis": "x",
+          "offset": -6.45
+        },
+        "z": {
+          "axis": "y",
+          "offset": -4.2625
+        }
+      }
+    }
+  ],
+  "job": {
+    "stock": true
+  },
+  "type": "castrollingmillapron",
+  "lie": {
+    "x": {
+      "axis": "-z",
+      "offset": 24.0
+    },
+    "y": {
+      "axis": "y",
+      "offset": -10.525
+    },
+    "z": {
+      "axis": "x",
+      "offset": -28.0
+    }
+  },
+  "feeds": "auto",
+  "draw": {
+    "waived": "one-piece pattern by the game's liberty"
+  },
+  "drawn": {
+    "pit": {
+      "filling": "../../../assets/iiex/shapes/casting/pitflask-filling-castrollingmillapron.json",
+      "right": "../../../assets/iiex/shapes/casting/pitflask-filling-castrollingmillapron-right.json"
+    }
+  }
+}

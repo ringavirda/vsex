@@ -1,0 +1,384 @@
+{
+  "code": "pipe",
+  "class": "iiex.BlockValve",
+  "entityClass": "iiex.BlockEntityValve",
+  "attributes": {
+    "handAssembly": {
+      "tool": "game:wrench-*",
+      "fastener": "iiex:bolt",
+      "perJoint": 2,
+      "cap": "iiex:pipecap-cast"
+    },
+    "handAssemblyByType": {
+      "*-riveted-*": {
+        "tool": "game:wrench-*",
+        "fastener": "iiex:bolt",
+        "perJoint": 2,
+        "cap": "iiex:pipecap-riveted"
+      }
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    },
+    {
+      "name": "Lockable"
+    },
+    {
+      "name": "ExOrientable",
+      "properties": {
+        "mode": "network",
+        "scheme": "DirectedAxis"
+      }
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorAssembled"
+    },
+    {
+      "name": "ClipActions"
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "maxstacksize": 1,
+  "creativeinventory": {
+    "general": [
+      "*-valve-sn-u"
+    ],
+    "iiex": [
+      "*-valve-sn-u"
+    ]
+  },
+  "variantgroups": [
+    {
+      "code": "tier",
+      "states": [
+        "cast",
+        "riveted"
+      ]
+    },
+    {
+      "code": "type",
+      "states": [
+        "valve"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "ns",
+        "we",
+        "ud",
+        "sn",
+        "ew",
+        "du"
+      ]
+    },
+    {
+      "code": "turn",
+      "states": [
+        "u",
+        "d",
+        "n",
+        "s",
+        "e",
+        "w"
+      ]
+    }
+  ],
+  "skipVariants": [
+    "*-ns-n",
+    "*-ns-s",
+    "*-sn-n",
+    "*-sn-s",
+    "*-we-e",
+    "*-we-w",
+    "*-ew-e",
+    "*-ew-w",
+    "*-ud-u",
+    "*-ud-d",
+    "*-du-u",
+    "*-du-d"
+  ],
+  "attributesByType": {
+    "*-cast-valve-*": {
+      "layout": "iiex:pipe/castvalve",
+      "clipActions": [
+        {
+          "clip": "open",
+          "state": "valveOpen",
+          "by": [
+            "iiex:blockhelp-valve-toggle"
+          ],
+          "seconds": 1.0
+        }
+      ]
+    },
+    "*-riveted-valve-*": {
+      "layout": "iiex:pipe/rivetedvalve",
+      "clipActions": [
+        {
+          "clip": "open",
+          "state": "valveOpen",
+          "by": [
+            "iiex:blockhelp-valve-toggle"
+          ],
+          "seconds": 0.75
+        }
+      ]
+    }
+  },
+  "renderpass": "OpaqueNoCull",
+  "faceCullMode": "NeverCull",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "shapebytype": {
+    "*-cast-valve-ns-u": {
+      "base": "iiex:pipe/valve"
+    },
+    "*-cast-valve-ns-d": {
+      "base": "iiex:pipe/valve",
+      "rotateZ": 180
+    },
+    "*-cast-valve-ns-e": {
+      "base": "iiex:pipe/valve",
+      "rotateZ": 270
+    },
+    "*-cast-valve-ns-w": {
+      "base": "iiex:pipe/valve",
+      "rotateZ": 90
+    },
+    "*-cast-valve-we-u": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 90
+    },
+    "*-cast-valve-we-d": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 90,
+      "rotateZ": 180
+    },
+    "*-cast-valve-we-n": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 90,
+      "rotateZ": 270
+    },
+    "*-cast-valve-we-s": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 90,
+      "rotateZ": 90
+    },
+    "*-cast-valve-ud-n": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90,
+      "rotateZ": 180
+    },
+    "*-cast-valve-ud-s": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90
+    },
+    "*-cast-valve-ud-e": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90,
+      "rotateZ": 270
+    },
+    "*-cast-valve-ud-w": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90,
+      "rotateZ": 90
+    },
+    "*-cast-valve-sn-u": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 180
+    },
+    "*-cast-valve-sn-d": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 180,
+      "rotateZ": 180
+    },
+    "*-cast-valve-sn-e": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 180,
+      "rotateZ": 90
+    },
+    "*-cast-valve-sn-w": {
+      "base": "iiex:pipe/valve",
+      "rotateY": 180,
+      "rotateZ": 270
+    },
+    "*-cast-valve-ew-u": {
+      "base": "iiex:pipe/valve",
+      "rotateY": -90
+    },
+    "*-cast-valve-ew-d": {
+      "base": "iiex:pipe/valve",
+      "rotateY": -90,
+      "rotateZ": 180
+    },
+    "*-cast-valve-ew-n": {
+      "base": "iiex:pipe/valve",
+      "rotateY": -90,
+      "rotateZ": 90
+    },
+    "*-cast-valve-ew-s": {
+      "base": "iiex:pipe/valve",
+      "rotateY": -90,
+      "rotateZ": 270
+    },
+    "*-cast-valve-du-n": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90,
+      "rotateY": 180,
+      "rotateZ": 180
+    },
+    "*-cast-valve-du-s": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90,
+      "rotateY": 180
+    },
+    "*-cast-valve-du-e": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90,
+      "rotateY": 180,
+      "rotateZ": 90
+    },
+    "*-cast-valve-du-w": {
+      "base": "iiex:pipe/valve",
+      "rotateX": 90,
+      "rotateY": 180,
+      "rotateZ": 270
+    },
+    "*-riveted-valve-ns-u": {
+      "base": "iiex:pipe/riveted/valve"
+    },
+    "*-riveted-valve-ns-d": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateZ": 180
+    },
+    "*-riveted-valve-ns-e": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateZ": 270
+    },
+    "*-riveted-valve-ns-w": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateZ": 90
+    },
+    "*-riveted-valve-we-u": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 90
+    },
+    "*-riveted-valve-we-d": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 90,
+      "rotateZ": 180
+    },
+    "*-riveted-valve-we-n": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 90,
+      "rotateZ": 270
+    },
+    "*-riveted-valve-we-s": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 90,
+      "rotateZ": 90
+    },
+    "*-riveted-valve-ud-n": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90,
+      "rotateZ": 180
+    },
+    "*-riveted-valve-ud-s": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90
+    },
+    "*-riveted-valve-ud-e": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90,
+      "rotateZ": 270
+    },
+    "*-riveted-valve-ud-w": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90,
+      "rotateZ": 90
+    },
+    "*-riveted-valve-sn-u": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 180
+    },
+    "*-riveted-valve-sn-d": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 180,
+      "rotateZ": 180
+    },
+    "*-riveted-valve-sn-e": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 180,
+      "rotateZ": 90
+    },
+    "*-riveted-valve-sn-w": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": 180,
+      "rotateZ": 270
+    },
+    "*-riveted-valve-ew-u": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": -90
+    },
+    "*-riveted-valve-ew-d": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": -90,
+      "rotateZ": 180
+    },
+    "*-riveted-valve-ew-n": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": -90,
+      "rotateZ": 90
+    },
+    "*-riveted-valve-ew-s": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateY": -90,
+      "rotateZ": 270
+    },
+    "*-riveted-valve-du-n": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90,
+      "rotateY": 180,
+      "rotateZ": 180
+    },
+    "*-riveted-valve-du-s": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90,
+      "rotateY": 180
+    },
+    "*-riveted-valve-du-e": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90,
+      "rotateY": 180,
+      "rotateZ": 90
+    },
+    "*-riveted-valve-du-w": {
+      "base": "iiex:pipe/riveted/valve",
+      "rotateX": 90,
+      "rotateY": 180,
+      "rotateZ": 270
+    }
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "iiex:block/metal/castiron"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

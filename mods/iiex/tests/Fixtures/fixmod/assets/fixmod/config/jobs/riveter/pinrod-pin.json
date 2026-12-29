@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "fixmod:riveter/pinrod-pin",
+  "machine": "iiex:riveter",
+  "inputs": [{ "type": "item", "code": "fixmod:pinrod" }],
+  "outputs": [{ "type": "item", "code": "fixmod:pin" }],
+  "needs": { "tool": "fixmod:die-pin" },
+  "work": {
+    "strokes": 4,
+    "cut": {
+      "kind": "upset",
+      "volumeVx3": 6,
+      "depthVx": 1,
+      "travelVx": 3,
+      "ratio": 2
+    }
+  }
+}
