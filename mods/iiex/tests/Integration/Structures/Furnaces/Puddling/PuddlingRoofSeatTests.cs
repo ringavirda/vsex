@@ -34,25 +34,30 @@ public class PuddlingRoofSeatTests {
       typeof(BlockBehaviorBlockEntityInteract)
     );
     foreach (
-      ExBlockDef def in new[]
-      {
-        ExDefinitions
-          .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
-          .Single(),
-        BlockPuddlingRoof.Definitions("iiex").Single(),
-        BlockPuddlingFirebox.Definitions("iiex").Single(),
-        BlockPuddlingHearth.Definitions("iiex").Single(),
-      }
+      ExBlockDef def in (ExBlockDef[])
+        [
+          ExDefinitions
+            .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
+            .Single(),
+          BlockPuddlingRoof.Definitions("iiex").Single(),
+          BlockPuddlingFirebox.Definitions("iiex").Single(),
+          BlockPuddlingHearth.Definitions("iiex").Single(),
+          .. PuddlingMirrorDefinitions.Definitions("iiex"),
+        ]
     )
       foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
         world.DefineBlock(def, variant);
     return world;
   }
 
+  // The roof's seat from a part; a mirrored part has it at the opposite x.
   private static Vec3i SeatFrom(string part) =>
-    part == "puddlingfirebox"
-      ? BlockPuddlingRoof.SeatFromFirebox
-      : BlockPuddlingRoof.SeatFromHearth;
+    part switch {
+      "puddlingfirebox" => new(1, 2, -1),
+      "puddlingfireboxmirror" => new(-1, 2, -1),
+      "puddlinghearth" => new(-1, 2, -1),
+      _ => new(1, 2, -1),
+    };
 
   private static BlockPos SeatOf(string part, string side) {
     Vec3i seat = SeatFrom(part);
@@ -131,6 +136,8 @@ public class PuddlingRoofSeatTests {
   [Theory]
   [InlineData("puddlingfirebox", "n", 3)]
   [InlineData("puddlingfirebox", "e", 3)]
+  [InlineData("puddlingfireboxmirror", "n", 3)]
+  [InlineData("puddlingfireboxmirror", "e", 3)]
   [InlineData("puddlinghearth", "n", 0)]
   public void The_roof_is_not_swallowed_on_a_face_looking_at_its_seat(
     string part,
@@ -149,6 +156,7 @@ public class PuddlingRoofSeatTests {
   [Theory]
   [InlineData("puddlingfirebox", "n")]
   [InlineData("puddlingfirebox", "e")]
+  [InlineData("puddlingfireboxmirror", "n")]
   public void A_brick_is_swallowed_on_a_face_looking_at_the_seat(
     string part,
     string side
@@ -229,6 +237,8 @@ public class PuddlingRoofSeatTests {
   [InlineData("puddlingfirebox", "w")]
   [InlineData("puddlinghearth", "e")]
   [InlineData("puddlinghearth", "w")]
+  [InlineData("puddlingfireboxmirror", "e")]
+  [InlineData("puddlinghearthmirror", "w")]
   public void The_roof_on_a_furnace_takes_the_furnaces_turn_whatever_the_look(
     string part,
     string side

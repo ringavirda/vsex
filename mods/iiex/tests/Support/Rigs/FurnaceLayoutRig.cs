@@ -236,28 +236,33 @@ public static class FurnaceLayoutRig {
   /// <summary>Stands a chimney of <paramref name="courses"/> courses over a puddling hearth facing
   /// <paramref name="side"/>: <paramref name="ring"/> ring courses of <paramref name="ringCode"/> from y 3, an
   /// upright tier 1 flue block in the bore of every course, and on the last a finished open top, returned, with
-  /// its chain hung to a pull at the foot.</summary>
+  /// its chain hung to a pull at the foot. <paramref name="mirrored"/> stands it over a mirrored hearth's bore.</summary>
   public static BlockEntityPuddlingTop SeatChimney(
     StructureRig rig,
     string side,
     int courses,
     int ring,
-    string ringCode = "iiex:hoopedbrick-thin-fire-n"
+    string ringCode = "iiex:hoopedbrick-thin-fire-n",
+    bool mirrored = false
   ) {
     TestWorld world = rig.World;
+    int hand = mirrored ? -1 : 1;
     // Raising the footprint stands an unbuilt top on the least chimney.
-    world.Accessor.SetBlock(0, rig.Cell(3, 3 + PuddlingChimney.MinCourses, -1));
+    world.Accessor.SetBlock(
+      0,
+      rig.Cell(hand * 3, 3 + PuddlingChimney.MinCourses, -1)
+    );
     Block brick = TestBlocks.Configure(new Block(), ringCode, 960);
     for (int y = 3; y < 3 + ring; y++)
       for (int x = 2; x <= 4; x++)
         for (int z = -2; z <= 0; z++)
           if ((x, z) != (3, -1))
-            world.Place(rig.Cell(x, y, z), brick);
+            world.Place(rig.Cell(hand * x, y, z), brick);
     for (int y = 3; y < 3 + courses; y++)
-      world.Place(rig.Cell(3, y, -1), Flue("tier1"));
+      world.Place(rig.Cell(hand * 3, y, -1), Flue("tier1"));
 
     string token = SideToken(side);
-    BlockPos pull = rig.Cell(3, 1, 1);
+    BlockPos pull = rig.Cell(hand * 3, 1, 1);
     world.Accessor.SetBlock(
       world
         .World.GetBlock(new AssetLocation($"iiex:furnace-puddlingpull-{token}"))
@@ -265,7 +270,7 @@ public static class FurnaceLayoutRig {
       pull
     );
     Finish((BlockEntity)world.Accessor.GetBlockEntity(pull)!);
-    BlockEntityPuddlingTop top = SeatTop(rig, side, courses);
+    BlockEntityPuddlingTop top = SeatTop(rig, side, courses, mirrored);
     top.Hang(1, courses + 2);
     return top;
   }
@@ -275,10 +280,12 @@ public static class FurnaceLayoutRig {
   public static BlockEntityPuddlingTop SeatTop(
     StructureRig rig,
     string side,
-    int courses
+    int courses,
+    bool mirrored = false
   ) {
     TestWorld world = rig.World;
-    BlockPos principal = rig.Cell(3, 3 + courses, -1);
+    int bore = mirrored ? -3 : 3;
+    BlockPos principal = rig.Cell(bore, 3 + courses, -1);
     world.Accessor.SetBlock(
       world
         .World.GetBlock(
@@ -290,12 +297,13 @@ public static class FurnaceLayoutRig {
     var top = (BlockEntityPuddlingTop)world.Accessor.GetBlockEntity(principal)!;
     Finish(top);
     top.Toggle();
-    world.PlaceFiller(rig.Cell(3, 3 + courses, 0), principal: principal);
-    world.PlaceFiller(rig.Cell(3, 3 + courses, 1), principal: principal);
+    world.PlaceFiller(rig.Cell(bore, 3 + courses, 0), principal: principal);
+    world.PlaceFiller(rig.Cell(bore, 3 + courses, 1), principal: principal);
     return top;
   }
 
-  private static void Finish(BlockEntity part) {
+  /// <summary>Sets the construction of <paramref name="part"/> to its last stage.</summary>
+  public static void Finish(BlockEntity part) {
     var rcc = (ExRightClickConstruction)
       ReflectionHelpers.GetField(
         part.GetBehavior<ExRightClickConstructable>()!,
