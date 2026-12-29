@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "id": "mouth",
+      "kind": "control",
+      "stage": "irons",
+      "elements": [ "Stage6/FireholePlate" ]
+    }
+  ],
+  "stages": [
+    {
+      "name": "base",
+      "elements": [ "Stage0" ]
+    },
+    {
+      "name": "first-course",
+      "elements": [ "Stage1", "BareSill" ]
+    },
+    {
+      "name": "grate",
+      "elements": [ "Stage2" ]
+    },
+    {
+      "name": "second-course",
+      "elements": [ "Stage3", "BareChamber", "BareBridge" ]
+    },
+    {
+      "name": "third-course",
+      "elements": [ "Stage4", "BareFireplace", "BareFireLintel" ]
+    },
+    {
+      "name": "fourth-course",
+      "elements": [ "Stage5", "BareChamberHigh" ]
+    },
+    {
+      "name": "irons",
+      "elements": [ "Stage6" ]
+    }
+  ],
+  "cells": [
+    {
+      "at": [ 0, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 0, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 0, 0, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 0, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 0, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 1, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 0, 1, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 1, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 0, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 0, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        },
+        {
+          "box": [ 0, 0, 16, 16, 16, 19 ],
+          "stage": "irons"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "mouth",
+          "box": {
+            "box": [ 0, 0, 16, 16, 16, 19 ],
+            "stage": "irons"
+          }
+        }
+      ]
+    },
+    {
+      "at": [ -1, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 2, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 0, 2, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 2, -2 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 2, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 0, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    }
+  ]
+}
