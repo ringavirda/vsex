@@ -20,6 +20,7 @@ see the git history.
 ### Fixed
 
 - **A padlock holds against a crucible** (ExpandedLib.Industry): a player a padlock keeps off a block that takes liquid metal can no longer pour a crucible into it, at the block or through a filler cell, sneaking or not. The refused player is shown the game's line.
+- **A padlock holds against the wrench** (ExpandedLib): a player a padlock keeps off a network block, such as a pipe or a valve, can no longer turn it with a wrench. The refused player is shown the game's line.
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
 - **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".

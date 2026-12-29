@@ -319,12 +319,14 @@ public class BlockLockTests {
     Assert.Equal(pours, ((BlockEntityMoltenCanalStart)be).CellAmount > 0);
   }
 
-  // Fails when a refused ladle says nothing, or says again what the canal's own click has said (mutant: told always
-  // false).
+  // Fails when a refused ladle says nothing, or says again what the canal's own click has said (mutants: told always
+  // false; its cell term dropped, so a filler cell stays silent).
   [Theory]
-  [InlineData(true, 1)]
-  [InlineData(false, 0)]
+  [InlineData(0, true, 1)]
+  [InlineData(0, false, 0)]
+  [InlineData(1, false, 1)]
   public void A_ladle_refused_by_a_padlock_tells_what_the_canals_click_has_not(
+    int east,
     bool sneak,
     int told
   ) {
@@ -335,9 +337,18 @@ public class BlockLockTests {
     using var disposed = world;
     Padlock(world, At);
     TestPlayer player = Player(world, "stranger");
+    world.Place(
+      At.EastCopy(),
+      TestBlocks.Configure(
+        new BlockStructureFiller(),
+        "exlib:structurefiller",
+        162
+      ),
+      new BlockEntityStructureFiller { Principal = At.Copy() }
+    );
 
     player.UseHeld(
-      At,
+      At.AddCopy(east, 0, 0),
       Vessel(world, "ladle"),
       null,
       BlockFacing.UP,

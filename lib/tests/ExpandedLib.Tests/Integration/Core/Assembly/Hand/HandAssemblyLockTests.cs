@@ -40,7 +40,8 @@ public class HandAssemblyLockTests {
       BlockPos pos,
       bool locked,
       int strength = 3,
-      TestPlayer? holder = null
+      TestPlayer? holder = null,
+      int group = 0
     ) {
       world.RegisterClass("Lockable", typeof(BlockBehaviorLockable));
       world.StartModSystem<ModSystemBlockReinforcement>();
@@ -57,6 +58,7 @@ public class HandAssemblyLockTests {
       var records = new Dictionary<int, BlockReinforcement> {
         [(pos.Y % 32 << 16) | (pos.Z % 32 << 8) | (pos.X % 32)] = new() {
           PlayerUID = (holder ?? world.Player(Owner)).Player.PlayerUID,
+          GroupUid = group,
           Strength = strength,
           Locked = locked,
           LockedByItemCode = locked ? Padlock : null,
@@ -460,6 +462,75 @@ public class HandAssemblyLockTests {
       .Received(remade ? 0 : 1)
       .SendIngameError(Locked, Arg.Any<string>(), Arg.Any<object[]>());
   }
+
+  // Fails when the wrench turns an unfixed node before the padlock is asked, or a refused stranger is not told once
+  // (mutants: the padlock not asked; told on every click; the sneak term or the direction term dropped).
+  [Theory]
+  [InlineData("stranger", false, -1, false, 0)]
+  [InlineData("stranger", true, -1, false, 1)]
+  [InlineData("stranger", false, 1, false, 1)]
+  [InlineData(Owner, false, -1, true, 0)]
+  [InlineData("member", false, 1, true, 0)]
+  public void The_wrench_turns_a_locked_node_for_its_owner_and_group_only(
+    string who,
+    bool sneak,
+    int dir,
+    bool turned,
+    int told
+  ) {
+    var (world, player) = NodeAt(who, locked: true);
+    player.Sneaking = sneak;
+
+    Turn(world, player, dir);
+
+    Assert.Equal(!turned, world.GetBlock(Cell).Code.Path == "node-ns");
+    ((IServerPlayer)player.Player)
+      .Received(told)
+      .SendIngameError(Locked, Arg.Any<string>(), Arg.Any<object[]>());
+  }
+
+  // Fails when another player's reinforcement without a padlock holds the wrench (mutant: asked with takes).
+  [Fact]
+  public void The_wrench_turns_a_reinforced_node_for_a_stranger() {
+    var (world, player) = NodeAt("stranger", locked: false);
+
+    Turn(world, player, -1);
+
+    Assert.NotEqual("node-ns", world.GetBlock(Cell).Code.Path);
+  }
+
+  // An unfixed node of three axes at Cell under the owner's record, shared with group 7.
+  private static (TestWorld, TestPlayer) NodeAt(string who, bool locked) {
+    string[] axes = ["ns", "we", "ud"];
+    var world = new TestWorld();
+    world.RegisterNetwork("test", sys => new StubNetwork(sys));
+    TestNetworkBlock[] family = TestNetworkBlock.Family(
+      "test",
+      "test:node",
+      "Axis",
+      axes
+    );
+    foreach (TestNetworkBlock block in family)
+      world.Register(block);
+    var entity = new OrientableNode {
+      Orientation = "ns",
+      PossibleOrientations = axes,
+    };
+    world.Place(Cell, family[0], entity);
+    world.Initialize(entity);
+    Protection.Of(world, Cell, locked, group: 7);
+    TestPlayer player = Act(world.Player(who), world, who);
+    if (who == "member")
+      player.Player.GetGroup(7).Returns(new PlayerGroupMembership());
+    return (world, player);
+  }
+
+  private static void Turn(TestWorld world, TestPlayer player, int dir) =>
+    ((TestNetworkBlock)world.GetBlock(Cell)).Rotate(
+      player.Entity,
+      new BlockSelection { Position = Cell.Copy(), Face = BlockFacing.UP },
+      dir
+    );
 
   // Fails when the locked code is worded from a line of its own and not the game's.
   [Fact]
