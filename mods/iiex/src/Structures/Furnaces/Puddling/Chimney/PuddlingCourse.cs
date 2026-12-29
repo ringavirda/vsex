@@ -60,7 +60,6 @@ internal static class PuddlingCourse {
           BlockPos principal = bore.AddCopy(-off.X, -up, -off.Z);
           if (
             blocks.GetBlock(principal) is BlockPuddlingHearth hearth
-            && PuddlingFrame.Of(hearth) == frame
             && RingAt(blocks, principal, cell) is { } ring
           )
             return (ring, hearth, principal);

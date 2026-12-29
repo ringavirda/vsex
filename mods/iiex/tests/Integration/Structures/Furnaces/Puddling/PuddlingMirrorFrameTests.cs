@@ -48,12 +48,13 @@ public class PuddlingMirrorFrameTests {
 
   private static BlockEntityPuddlingFurnace Furnace(
     out TestWorld world,
-    string side = "north"
+    string side = "north",
+    BlockPos? principal = null
   ) {
     world = new TestWorld();
     world.World.Side.Returns(EnumAppSide.Server);
     var furnace = new BlockEntityPuddlingFurnace {
-      Pos = Origin.Copy(),
+      Pos = (principal ?? Origin).Copy(),
       Block = MirroredHearthBlock(side),
     };
     world.Place(furnace.Pos, furnace.Block, furnace);
@@ -89,6 +90,7 @@ public class PuddlingMirrorFrameTests {
 
   #region Cells
 
+  // Fails when a cased cell, a fire end face or the fire end is taken in the drawn hand.
   [Fact]
   public void The_cased_cells_and_their_faces_are_reflected() {
     BlockEntityPuddlingFurnace furnace = Furnace(out TestWorld world);
@@ -104,6 +106,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Same(fire, furnace.FirePart);
   }
 
+  // Fails when a cell is turned before it is reflected, or a face of a turned furnace is not turned.
   [Fact]
   public void A_turned_mirrored_furnace_reflects_before_it_turns() {
     BlockEntityPuddlingFurnace furnace = Furnace(out TestWorld world, "west");
@@ -113,9 +116,11 @@ public class PuddlingMirrorFrameTests {
     Assert.Equal(At(-1, 1, -3), fire.CellPos(Casing(-3, 1, -1)));
     Assert.Equal("n", fire.FaceOf(Casing(-3, 1, -1)));
     Assert.Equal(At(-2, 0, 1), furnace.CellPos(Casing(1, 0, -2)));
+    Assert.Equal("w", furnace.FaceOf(Casing(1, 0, -2)));
     Assert.Equal(At(-1, 1, 4), furnace.FootCellPos(Foot(4, 1, -1)));
   }
 
+  // Fails when a foot cell, its wall or its kind is taken in the drawn hand.
   [Fact]
   public void The_foot_cells_their_walls_and_kinds_are_reflected() {
     BlockEntityPuddlingFurnace furnace = Furnace(out _);
@@ -142,6 +147,7 @@ public class PuddlingMirrorFrameTests {
   private static IEnumerable<(int, int, int)> Asked(ILinedPart part) =>
     part.Lining.Asked.Select(a => (a.At.X, a.At.Y, a.At.Z)).Order();
 
+  // Fails when the hearth part's courses or the cells asked are the drawn hand's.
   [Fact]
   public void The_hearth_parts_lining_is_reflected() {
     ILinedPart part = Furnace(out _);
@@ -162,6 +168,7 @@ public class PuddlingMirrorFrameTests {
     );
   }
 
+  // Fails when the fire end's courses or the cells asked are the drawn hand's.
   [Fact]
   public void The_fire_ends_lining_is_reflected() {
     TestWorld world = new();
@@ -201,6 +208,7 @@ public class PuddlingMirrorFrameTests {
     );
   }
 
+  // Fails when the foot's corners stand in the drawn hand's cells.
   [Fact]
   public void The_foots_corners_are_reflected() {
     BlockEntityPuddlingFurnace furnace = Furnace(out _);
@@ -223,6 +231,7 @@ public class PuddlingMirrorFrameTests {
     );
   }
 
+  // Fails when a hearth answers for the foot of the other hand, or the mirrored foot is not asked.
   [Fact]
   public void A_foot_cell_is_asked_by_the_hearth_of_its_own_hand() {
     var mirrored = new TestWorld();
@@ -265,6 +274,7 @@ public class PuddlingMirrorFrameTests {
     return cells;
   }
 
+  // Fails when the chimney is read over the drawn hand's bore.
   [Fact]
   public void The_chimney_is_read_over_the_reflected_bore() {
     Dictionary<BlockPos, Block> cells = Chimney();
@@ -283,6 +293,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Equal(At(-3, 10, -1), read.Top);
   }
 
+  // Fails when the bore that owns a top is the drawn hand's.
   [Fact]
   public void A_top_in_the_reflected_bore_alone_is_the_furnaces() {
     BlockEntityPuddlingFurnace furnace = Furnace(out TestWorld world);
@@ -294,25 +305,32 @@ public class PuddlingMirrorFrameTests {
     Assert.False(furnace.OwnsCell(At(3, 30, -1)));
   }
 
+  // Fails when the chimney is read without the hand, or the chunks asked for are the drawn ring's.
   [Fact]
   public void The_whole_chimney_stays_the_furnaces_with_a_chunk_of_it_unloaded() {
-    BlockEntityPuddlingFurnace furnace = Furnace(out TestWorld world);
+    // East of x 32, so the mirrored ring lies in one chunk and the drawn hand's in the next.
+    BlockPos principal = At(33, 0, 0);
+    BlockEntityPuddlingFurnace furnace = Furnace(
+      out TestWorld world,
+      principal: principal
+    );
+    BlockPos East(int x, int y, int z) => principal.AddCopy(x, y, z);
     foreach ((BlockPos pos, Block block) in Chimney())
       if (block is not BlockPuddlingTop)
-        world.Place(pos, block);
+        world.Place(pos.AddCopy(33, 0, 0), block);
     var top = new BlockEntityPuddlingTop {
-      Pos = At(-3, 10, -1),
+      Pos = East(-3, 10, -1),
       Block = Chimney()[At(-3, 10, -1)],
     };
     world.Place(top.Pos, top.Block, top);
     world.Attach(top);
 
-    Assert.True(furnace.OwnsCell(At(-4, 6, -2)));
-    Assert.False(furnace.OwnsCell(At(4, 6, -2)));
+    Assert.True(furnace.OwnsCell(East(-4, 6, -2)));
+    Assert.False(furnace.OwnsCell(East(4, 6, -2)));
 
-    world.UnloadChunkAt(At(-3, 3, -2));
+    world.UnloadChunkAt(East(-3, 3, -2));
 
-    Assert.True(furnace.OwnsCell(At(-4, 6, -2)));
+    Assert.True(furnace.OwnsCell(East(-4, 6, -2)));
   }
 
   #endregion
@@ -326,6 +344,7 @@ public class PuddlingMirrorFrameTests {
     return world;
   }
 
+  // Fails when no mirrored frame is tried for a bore.
   [Fact]
   public void A_course_is_found_round_the_reflected_bore() {
     TestWorld world = Hearth();
@@ -337,6 +356,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Null(PuddlingCourse.At(world.Accessor, At(2, 4, -1)));
   }
 
+  // Fails when the courses under a top are counted for a hearth of another frame.
   [Fact]
   public void A_hearth_of_another_turn_has_no_course_on_the_north_bore() {
     TestWorld world = Hearth("west");
@@ -345,6 +365,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Null(PuddlingCourse.CoursesUnder(world.Accessor, At(-3, 8, -1)));
   }
 
+  // Fails when no mirrored frame is tried, or a mirrored hearth answers for the drawn bore.
   [Fact]
   public void The_courses_under_a_top_are_counted_in_the_reflected_bore() {
     TestWorld world = Hearth();
@@ -353,6 +374,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Null(PuddlingCourse.CoursesUnder(world.Accessor, At(3, 8, -1)));
   }
 
+  // Fails when the ring is taken round the drawn hand's bore.
   [Fact]
   public void The_ring_stands_round_the_reflected_bore() {
     TestWorld world = Hearth();
@@ -367,6 +389,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Null(PuddlingCourse.RingAt(world.Accessor, Origin, At(4, 4, -2)));
   }
 
+  // Fails when a redraw walks the drawn hand's ring.
   [Fact]
   public void A_redraw_reaches_the_ring_round_the_reflected_bore() {
     TestWorld world = Hearth();
@@ -401,6 +424,7 @@ public class PuddlingMirrorFrameTests {
 
   #region Flame and light
 
+  // Fails when a lick or the grate's plan is not reflected.
   [Fact]
   public void The_flame_and_the_grate_are_reflected() {
     BlockEntityPuddlingFurnace furnace = Furnace(out _);
@@ -431,6 +455,7 @@ public class PuddlingMirrorFrameTests {
     return furnace;
   }
 
+  // Fails when a lit cell is read back in the drawn hand.
   [Fact]
   public void The_glow_lights_the_reflected_bed() {
     BlockEntityPuddlingFurnace furnace = Glowing(out TestWorld world);
@@ -443,6 +468,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Equal(0, Light(At(1, 0, -1)));
   }
 
+  // Fails when a relight exchanges the drawn hand's cells.
   [Fact]
   public void The_relight_exchanges_the_reflected_bed_cells() {
     Glowing(out TestWorld world);
@@ -455,6 +481,7 @@ public class PuddlingMirrorFrameTests {
     }
   }
 
+  // Fails when a removed hearth takes the light from the drawn hand's cells.
   [Fact]
   public void A_removed_hearth_puts_out_the_reflected_bed_cells() {
     BlockEntityPuddlingFurnace furnace = Glowing(out TestWorld world);
@@ -475,6 +502,7 @@ public class PuddlingMirrorFrameTests {
 
   #region Pull
 
+  // Fails when the pull is asked for at the drawn hand's cell.
   [Fact]
   public void The_pull_is_asked_at_the_reflected_cell() {
     TestLang.Init();
@@ -510,6 +538,7 @@ public class PuddlingMirrorFrameTests {
   private static string FootCode(string kind, string side, string brick) =>
     StackFoot.CodeFor(kind, side, StackFoot.KindOf(kind).LastFit, brick);
 
+  // Fails when a fit reads or places a foot cell as its drawn kind.
   [Fact]
   public void The_foot_is_ironed_by_hand_to_completion() {
     BlockEntityPuddlingFurnace furnace = Furnace(out TestWorld world);
@@ -560,6 +589,7 @@ public class PuddlingMirrorFrameTests {
     );
   }
 
+  // Fails when a fitted foot is read or seated as the drawn kinds.
   [Fact]
   public void A_fitted_foot_is_seated_in_the_reflected_kinds() {
     BlockEntityPuddlingFurnace furnace = Furnace(out TestWorld world);
