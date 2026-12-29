@@ -1,4 +1,3 @@
-using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
@@ -20,7 +19,7 @@ public class LoadTests {
 
     Assert.Empty(JobLoader.Load(world.Api).Errors);
     Assert.Empty(CastingPatterns.Validate(world.Api.World.Collectibles));
-    Assert.Empty(world.Log.Errors.Where(e => e.Contains("brasssconce")));
+    Assert.DoesNotContain(world.Log.Errors, e => e.Contains("brasssconce"));
     foreach (
       (string machine, string job) in new[]
       {

@@ -80,7 +80,7 @@ public class SconceTests : LoadedTest {
     string state,
     string[] dropped
   ) {
-    World.Place(At, World.World.GetBlock(Code(state, "east")));
+    World.Place(At, World.World.GetBlock(Code(state, "east"))!);
 
     ItemStack[] drops = World
       .Accessor.GetBlock(At)

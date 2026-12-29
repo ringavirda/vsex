@@ -184,7 +184,7 @@ public class BlockEntityLeverShear : BlockEntityProductionMachine, IMotionSource
     if (++_cuts < job.Strokes)
       return;
     var code = new AssetLocation(job.Output);
-    CollectibleObject made =
+    CollectibleObject? made =
       job.Job.Product.Type == "block"
         ? Api.World.GetBlock(code)
         : Api.World.GetItem(code);
