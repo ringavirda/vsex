@@ -1015,7 +1015,7 @@ emptied the registries or `GameWorlds.Release` is called. `restore` runs on each
 load its recipes there and call `MarkSwept`, then `Sweep` after each case puts the world back.
 `Sweep` answers what it cannot put back; release the world then. The classes that use it, and every
 class that loads a game of its own, go in one collection with `DisableParallelization`.
-`mods/bbm/tests/LoadedTest.cs` is the whole of it:
+`mods/bbm/tests/Support/LoadedTest.cs` is the whole of it:
 
 ```csharp
 [Collection(LoadedGame.Name)]

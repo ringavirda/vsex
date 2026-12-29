@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using BaggeBlower.BlockEntities;
 using ExpandedLib.Bills;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Pipes;

@@ -27,10 +27,10 @@ public class CraftWalkTests : LoadedTest {
     "iiex:hearthmetal-castiron",
   ];
 
-  private static string Invariants =>
-    Path.Combine(RepoPaths.Mod("bbm"), "tests", "Invariants");
+  private static string Rules =>
+    Path.Combine(RepoPaths.Mod("bbm"), "tests", "Rules");
 
-  private static string Kit => Path.Combine(Invariants, "craft-kit.json");
+  private static string Kit => Path.Combine(Rules, "craft-kit.json");
 
   private TestWorld Powered() {
     var power = new MechanicalPowerMod();

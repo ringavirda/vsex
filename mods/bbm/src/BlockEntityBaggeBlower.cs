@@ -15,7 +15,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 
-namespace BaggeBlower.BlockEntities;
+namespace BaggeBlower;
 
 /// <summary>A three-cylinder blowing machine: a shaft on its "mpshaft" port turns it, and it blows the air into the
 /// pipe main on its air cell. Its Motion behaviour draws the <c>cycle</c> clip at the shaft's angle, and each client
