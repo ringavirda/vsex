@@ -88,7 +88,7 @@ function Test-ExlibShapesStale([string]$Dll, [string]$Game) {
       Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' -and $_.Name -ne 'README.md' }
   }
   foreach ($root in $st, (Join-Path $ToolsRoot '..'), (Join-Path $ToolsRoot '../..')) {
-    foreach ($name in 'Directory.Build.props', 'Directory.Build.targets', 'Directory.Build.rsp', 'Directory.Packages.props', 'global.json', 'versions.json') {
+    foreach ($name in 'Directory.Build.props', 'Directory.Build.targets', 'Directory.Packages.props', 'global.json', 'versions.json') {
       $file = Join-Path $root $name
       if (Test-Path -LiteralPath $file) { $inputs += Get-Item -LiteralPath $file }
     }

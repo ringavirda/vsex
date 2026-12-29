@@ -247,8 +247,7 @@ function Get-NativeMarker([string]$InstallDir) {
 }
 
 # MSBuild worker nodes are not kept alive after a build: on this install idle nodes never exit and
-# a day of building left 74 of them holding 11 GB. Directory.Build.rsp says the same for builds
-# started outside this script.
+# a day of building left 74 of them holding 11 GB.
 $env:MSBUILDDISABLENODEREUSE = '1'
 # glibc 2.41 and later refuse to load a shared object that needs an executable stack; MonoMod's
 # native helper for .NET 7 is one, so every Harmony patch there fails without

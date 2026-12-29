@@ -1,5 +1,5 @@
 name: test
-description: Runs one area's tests, without the classes heavy-tests.txt names.
+description: Runs one area's tests, without the classes exmod.json lists in heavyTests.
 
 inputs:
   filter:
@@ -20,7 +20,7 @@ runs:
         EXMOD_MEMORY_GB: 14
         EXMOD_MEMORY_FLOOR_GB: 1
       run: |
-        heavy=$(awk '{ sub(/#.*/, ""); if (NF) printf "&FullyQualifiedName!~.%s.", $1 }' heavy-tests.txt)
+        heavy=$(jq -j '.heavyTests | keys_unsorted[] | "&FullyQualifiedName!~.\(.)."' exmod.json)
         bash scripts/exmod.sh test -Filter "($FILTER)$heavy" | tee "$RUNNER_TEMP/test.log"
         # exmod passes an assembly in which the filter matches nothing.
         grep -qE "^PASS +[^ ]+/($ASSEMBLIES) .*(Total:|tests in [0-9]+ shards)" "$RUNNER_TEMP/test.log"

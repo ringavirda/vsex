@@ -8,7 +8,7 @@ RUN pnpm build
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS cli
 WORKDIR /src
-COPY --from=tree Directory.Build.rsp Directory.Packages.props global.json versions.json /src/
+COPY --from=tree Directory.Packages.props global.json versions.json /src/
 COPY --from=tree tools/Directory.Build.props tools/Directory.Build.targets /src/tools/
 COPY --from=tree tools/assets/ExlibAssets/ExlibAssets.csproj tools/assets/ExlibAssets/*.cs /src/tools/assets/ExlibAssets/
 # Directory.Packages.props reads exlib's version from its modinfo.
