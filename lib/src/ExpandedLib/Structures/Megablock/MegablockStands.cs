@@ -233,8 +233,9 @@ internal static class MegablockStands {
     )?.Block;
   }
 
-  /// <summary>The drawn hand's stand facing <paramref name="toward"/>, a two-way one by its axis, among those
-  /// <paramref name="allowed"/> takes, else the first of those; all of them when it takes none.</summary>
+  /// <summary>The stand facing <paramref name="toward"/>, a two-way one by its axis, among the drawn hand's that
+  /// <paramref name="allowed"/> takes, else the first of those; where it takes no drawn stand, the same over the
+  /// mirrored hand's; where it takes none at all, over every drawn stand.</summary>
   /// <returns>Null when no drawn stand, allowed or not, faces <paramref name="toward"/>.</returns>
   public static MegablockStand? Free(
     IReadOnlyList<MegablockStand> stands,
@@ -248,7 +249,14 @@ internal static class MegablockStands {
 
     if (!stands.Any(s => !s.Mirrored && Faces(s)))
       return null;
-    List<MegablockStand> open = Open(stands, false, allowed);
+    List<MegablockStand> open =
+    [
+      .. stands.Where(s => !s.Mirrored && allowed(s.Block)),
+    ];
+    if (open.Count == 0)
+      open = [.. stands.Where(s => s.Mirrored && allowed(s.Block))];
+    if (open.Count == 0)
+      open = [.. stands.Where(s => !s.Mirrored)];
     foreach (MegablockStand stand in open)
       if (Faces(stand))
         return stand;
@@ -268,23 +276,34 @@ internal static class MegablockStands {
 
   /// <summary>The other hand of <paramref name="from"/>: in the same <c>side</c> or <c>orientation</c> state, or,
   /// for a block whose <c>placed.worked</c> attribute is true, in the state that keeps its facing where one
-  /// does.</summary>
-  /// <returns><paramref name="from"/> when there is no other hand.</returns>
+  /// does, among those <paramref name="allowed"/> takes, else the first of those; all of them when it takes no
+  /// stand of either hand.</summary>
+  /// <returns><paramref name="from"/> when there is no other hand, or <paramref name="allowed"/> takes stands of
+  /// the hand of <paramref name="from"/> alone.</returns>
   public static MegablockStand Flipped(
     IReadOnlyList<MegablockStand> stands,
-    MegablockStand from
+    MegablockStand from,
+    System.Func<Block, bool> allowed
   ) {
+    List<MegablockStand> other =
+    [
+      .. stands.Where(s => s.Mirrored != from.Mirrored),
+    ];
+    List<MegablockStand> open = [.. other.Where(s => allowed(s.Block))];
+    if (open.Count == 0) {
+      if (stands.Any(s => allowed(s.Block)))
+        return from;
+      open = other;
+    }
     bool worked = from.Block.Attributes?["placed"]["worked"].AsBool() ?? false;
     MegablockStand? kept = null;
-    foreach (MegablockStand stand in stands) {
-      if (stand.Mirrored == from.Mirrored)
-        continue;
+    foreach (MegablockStand stand in open) {
       if (worked && stand.Facing == from.Facing)
         return stand;
       if (TokenOf(stand.Block) == TokenOf(from.Block))
         kept = stand;
     }
-    return kept ?? from;
+    return kept ?? (open.Count < other.Count ? open[0] : from);
   }
 
   private static List<MegablockStand> Open(

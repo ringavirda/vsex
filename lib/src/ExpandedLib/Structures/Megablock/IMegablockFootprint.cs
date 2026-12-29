@@ -80,8 +80,9 @@ public interface IMegablockFootprint {
   ) => placing.Position.Copy();
 
   /// <summary>Whether the held block may be turned to <paramref name="stand"/> at <paramref name="placing"/>, as
-  /// where a part fits its site only some ways. The default rule and each turn step over the stands this takes; all
-  /// of them when it takes none.</summary>
+  /// where a part fits its site only some ways. The default rule takes a drawn-hand stand this takes, or a mirrored
+  /// one where it takes no drawn one; a turn steps over those of the hand held, and a mirror goes to those of the
+  /// other. Where this takes none, all of them count.</summary>
   /// <param name="world">The world the placement is in; read only.</param>
   /// <param name="stand">A variant of the held block.</param>
   /// <param name="placing">The placement selection, offset across the aimed face and lifted.</param>

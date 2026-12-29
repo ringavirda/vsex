@@ -48,7 +48,7 @@ public class ShaperHandsTests {
       FacingWorld.Pos
     );
     Block mirrored = MegablockStands
-      .Flipped(stands, stands.Single(s => s.Block == drawn))
+      .Flipped(stands, stands.Single(s => s.Block == drawn), _ => true)
       .Block;
     FacingWorld second = World();
     Block held = Held(second);

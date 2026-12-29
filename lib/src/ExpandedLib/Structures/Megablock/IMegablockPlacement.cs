@@ -15,7 +15,7 @@ public interface IMegablockPlacement {
   /// not replaceable, with <c>DidOffset</c> set as vanilla sets it, then raised by
   /// <see cref="IMegablockFootprint.PlacingLift"/>.</param>
   /// <returns>The block the placement puts down; null when that variant is missing. By default the variant of the
-  /// drawn hand whose front faces the player, as <see cref="BlockFilledMegastructure.PlacedBlock"/> describes; the
+  /// drawn hand whose front faces the player, or of the mirrored one, as <see cref="BlockFilledMegastructure.PlacedBlock"/> describes; the
   /// default needs the implementer to be a <see cref="Block"/>.</returns>
   Block? PlacedBlock(
     IWorldAccessor world,

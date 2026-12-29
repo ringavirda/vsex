@@ -30,6 +30,7 @@ public sealed class MultiblockLayoutBuilder {
   private JObject? _roles;
   private JObject? _connectors;
   private JArray? _freeTurns;
+  private bool _mirrored;
 
   /// <summary>Sets the top-left origin <paramref name="xLeft"/>/<paramref name="zTop"/> for a
   /// <see cref="Layer"/>, reinterpreted per grid kind; defaults to <c>(0, 0)</c>.</summary>
@@ -84,6 +85,15 @@ public sealed class MultiblockLayoutBuilder {
   /// <paramref name="about"/> is not drawn exactly once.</exception>
   public MultiblockLayoutBuilder FreeTurn(char symbol, char about) {
     _freeTurnAbout[symbol] = about;
+    return this;
+  }
+
+  /// <summary>Reflects the built structure across x through the cell (0,0,0): each drawn cell's x changes sign,
+  /// <see cref="Connector"/> faces and the direction segments of <see cref="Legend"/> codes swap east and west, and
+  /// <see cref="FreeTurn"/> turns about the reflected cell. <see cref="LegendAnyFacing"/> codes, the grids,
+  /// <see cref="Origin"/> and <see cref="Core"/> stay as drawn. A second call restores the drawn structure.</summary>
+  public MultiblockLayoutBuilder MirrorX() {
+    _mirrored = !_mirrored;
     return this;
   }
 
@@ -178,7 +188,7 @@ public sealed class MultiblockLayoutBuilder {
       return null;
     var o = new JObject();
     foreach ((string code, IReadOnlyList<int> segments) in _facingSegment)
-      o[code] = new JArray(segments);
+      o[new AssetLocation(Handed(code)).ToString()] = new JArray(segments);
     return o;
   }
 
@@ -201,10 +211,11 @@ public sealed class MultiblockLayoutBuilder {
     var wOf = new Dictionary<char, int>();
     int w = 1;
     foreach ((char symbol, string code) in _legend) {
-      if (!wOfCode.TryGetValue(code, out int cellW))
-        wOfCode[code] = cellW = w++;
+      string handed = Handed(code);
+      if (!wOfCode.TryGetValue(handed, out int cellW))
+        wOfCode[handed] = cellW = w++;
       wOf[symbol] = cellW;
-      mb.Number(code, cellW);
+      mb.Number(handed, cellW);
     }
 
     ValidateRoles(wOf);
@@ -223,11 +234,12 @@ public sealed class MultiblockLayoutBuilder {
         throw new InvalidOperationException(
           $"Multiblock layout uses symbol '{cell.Symbol}' at ({cell.X},{cell.Y},{cell.Z}) with no Legend entry."
         );
-      mb.At(cell.X, cell.Y, cell.Z, cellW);
+      int x = _mirrored ? -cell.X : cell.X;
+      mb.At(x, cell.Y, cell.Z, cellW);
       drawn.Add(cell.Symbol);
       if (!drawnAt.TryGetValue(cell.Symbol, out var at))
         drawnAt[cell.Symbol] = at = [];
-      at.Add((cell.X, cell.Y, cell.Z));
+      at.Add((x, cell.Y, cell.Z));
 
       if (_core == cell.Symbol)
         anchor ??= (cell.X, cell.Y, cell.Z);
@@ -237,7 +249,7 @@ public sealed class MultiblockLayoutBuilder {
           RoleArray(roleCells, role)
             .Add(
               new JObject {
-                ["x"] = cell.X,
+                ["x"] = x,
                 ["y"] = cell.Y,
                 ["z"] = cell.Z,
               }
@@ -245,10 +257,13 @@ public sealed class MultiblockLayoutBuilder {
 
       if (_connectorOf.TryGetValue(cell.Symbol, out List<string>? faces))
         foreach (string face in faces)
-          FaceArray(connectorCells, face)
+          FaceArray(
+              connectorCells,
+              _mirrored ? ExOrientation.MirrorSideX(face) : face
+            )
             .Add(
               new JObject {
-                ["x"] = cell.X,
+                ["x"] = x,
                 ["y"] = cell.Y,
                 ["z"] = cell.Z,
               }
@@ -290,6 +305,22 @@ public sealed class MultiblockLayoutBuilder {
     _roles = EmitRoles(roleCells);
     _connectors = EmitConnectors(connectorCells);
     return mb.Build();
+  }
+
+  // The legend code as built: an oriented code's direction segments reflected where MirrorX holds.
+  private string Handed(string code) {
+    if (
+      !_mirrored
+      || !_facingSegment.TryGetValue(
+        new AssetLocation(code).ToString(),
+        out IReadOnlyList<int>? segments
+      )
+    )
+      return code;
+    var segmented = new ExOrientation.SegmentedCode(code);
+    foreach (int i in segments)
+      segmented.Parts[i] = ExOrientation.MirrorSideX(segmented.Parts[i]);
+    return code[..(code.IndexOf(':') + 1)] + segmented.Join();
   }
 
   /// <summary>Draws every declared <see cref="Layer"/>, <see cref="Slice"/> and <see cref="Face"/> grid

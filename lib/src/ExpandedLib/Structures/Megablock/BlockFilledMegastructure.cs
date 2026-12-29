@@ -142,7 +142,7 @@ public class BlockFilledMegastructure
   /// not replaceable, with <c>DidOffset</c> set as vanilla sets it, then raised by
   /// <see cref="IMegablockFootprint.PlacingLift"/>.</param>
   /// <returns>By default the variant of the drawn hand whose front faces the player, among those
-  /// <see cref="StandAllowed"/> takes. A block of one cell, hand-assembled or with fewer than two horizontal states
+  /// <see cref="StandAllowed"/> takes, or of the mirrored hand where it takes no drawn one. A block of one cell, hand-assembled or with fewer than two horizontal states
   /// gives the variant the player's look picks under <c>ExOrientable</c> in player mode, else itself. Null when
   /// that variant is missing.</returns>
   public virtual Block? PlacedBlock(

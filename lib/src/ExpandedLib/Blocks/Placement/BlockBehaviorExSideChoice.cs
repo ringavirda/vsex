@@ -6,7 +6,9 @@ using Vintagestory.API.MathTools;
 
 namespace ExpandedLib.Blocks;
 
-/// <summary>Declares the two hands of a two-handed block; a placement puts down the drawn one.</summary>
+/// <summary>Declares the two hands of a two-handed block; a placement nobody has mirrored puts down the drawn one
+/// where the block's <see cref="Structures.IMegablockFootprint.StandAllowed"/> takes a stand of it, or takes none of either
+/// hand.</summary>
 /// <remarks>The two hands are two states of one variant group, mirror images of each other, and both carry this
 /// behaviour with the same properties: <c>key</c>, <c>drawn</c>, <c>mirror</c> and <c>face</c>.
 /// The placement, the placement preview and the drop read it, so they agree.</remarks>

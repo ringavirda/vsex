@@ -173,7 +173,10 @@ public class MegablockStandsTests {
     List<MegablockStand> stands = Stands(TwoHanded(front, worked));
     MegablockStand drawn = stands.Single(s => Code(s) == "two-press-n");
 
-    Assert.Equal(expected, Code(MegablockStands.Flipped(stands, drawn)));
+    Assert.Equal(
+      expected,
+      Code(MegablockStands.Flipped(stands, drawn, _ => true))
+    );
   }
 
   // Fails when the half turn is taken from one hand only.
@@ -185,9 +188,9 @@ public class MegablockStandsTests {
 
     Assert.Equal(8, stands.Count);
     foreach (MegablockStand stand in stands) {
-      MegablockStand other = MegablockStands.Flipped(stands, stand);
+      MegablockStand other = MegablockStands.Flipped(stands, stand, _ => true);
       Assert.NotEqual(stand.Mirrored, other.Mirrored);
-      Assert.Equal(stand, MegablockStands.Flipped(stands, other));
+      Assert.Equal(stand, MegablockStands.Flipped(stands, other, _ => true));
     }
   }
 
@@ -198,7 +201,7 @@ public class MegablockStandsTests {
 
     Assert.Equal(4, stands.Count);
     foreach (MegablockStand stand in stands)
-      Assert.Equal(stand, MegablockStands.Flipped(stands, stand));
+      Assert.Equal(stand, MegablockStands.Flipped(stands, stand, _ => true));
   }
 
   // Fails when a hit point picks the hand of a megablock placed by its own TryPlaceBlock.
@@ -243,6 +246,78 @@ public class MegablockStandsTests {
     }
 
     Assert.Equal(4, seen.Count);
+  }
+
+  // Fails when Free never looks at the mirrored stands StandAllowed takes.
+  [Theory]
+  [InlineData("north", "two-pressmirror-e")]
+  [InlineData("west", "two-pressmirror-e")]
+  public void Free_takes_a_mirrored_stand_where_no_drawn_one_is_allowed(
+    string look,
+    string expected
+  ) {
+    List<MegablockStand> stands = Stands(TwoHanded());
+
+    MegablockStand free = MegablockStands
+      .Free(
+        stands,
+        BlockFacing.FromCode(look).Opposite,
+        block => block.Code.Path == "two-pressmirror-e"
+      )!
+      .Value;
+
+    Assert.Equal(expected, Code(free));
+  }
+
+  // Fails when Free takes a mirrored stand ahead of an allowed drawn one.
+  [Fact]
+  public void Free_takes_an_allowed_drawn_stand_before_a_mirrored_one() {
+    List<MegablockStand> stands = Stands(TwoHanded());
+
+    MegablockStand free = MegablockStands
+      .Free(
+        stands,
+        BlockFacing.NORTH,
+        block => block.Code.Path is "two-press-e" or "two-pressmirror-s"
+      )!
+      .Value;
+
+    Assert.Equal("two-press-e", Code(free));
+  }
+
+  // Fails when Flipped does not ask what is allowed, or keeps a stand of a hand the site takes none of.
+  [Theory]
+  [InlineData("two-press-n", "two-press-n", "two-press-n")]
+  [InlineData("two-pressmirror-e", "two-pressmirror-e", "two-pressmirror-e")]
+  [InlineData("two-press-n", "two-pressmirror-e", "two-pressmirror-e")]
+  public void Flipped_goes_only_to_an_allowed_stand(
+    string from,
+    string only,
+    string expected
+  ) {
+    List<MegablockStand> stands = Stands(TwoHanded());
+
+    MegablockStand flipped = MegablockStands.Flipped(
+      stands,
+      stands.Single(s => Code(s) == from),
+      block => block.Code.Path == only
+    );
+
+    Assert.Equal(expected, Code(flipped));
+  }
+
+  // Fails when a block that allows nothing cannot be mirrored.
+  [Fact]
+  public void Flipped_of_a_block_that_allows_none_mirrors() {
+    List<MegablockStand> stands = Stands(TwoHanded());
+
+    MegablockStand flipped = MegablockStands.Flipped(
+      stands,
+      stands.Single(s => Code(s) == "two-press-n"),
+      _ => false
+    );
+
+    Assert.Equal("two-pressmirror-n", Code(flipped));
   }
 
   private sealed class OneWay : BlockFilledMegastructure {
