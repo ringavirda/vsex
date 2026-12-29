@@ -33,7 +33,7 @@ Each card carries the number of its step in the bar above; this page is step 1. 
 ## Liquid iron
 
 :::steps
-5. **Prepare the charge.** Ore and lime are made ready for the furnace. [Ore, Lime and Burden](/current/iiex/guide/orehandling/)
+5. **Prepare the charge.** Ore and lime are made ready for the furnace. It takes ore in bulk, and [Ore seams](/current/iiex/mechanics/ore-seams/) shows where that lies. [Ore, Lime and Burden](/current/iiex/guide/orehandling/)
 6. **Set up the air supply.** The furnace burns on blown air. [Air Supply](/current/iiex/guide/airsupply/)
 7. **Build the blast furnace.** It gives you liquid iron. [The Cold Blast Furnace](/current/iiex/guide/blastfurnace/)
 8. **Carry the iron away.** Canals, taps and ladles take it from the furnace. [Molten Metal: Canals, Taps and Ladles](/current/iiex/guide/moltencanals/)

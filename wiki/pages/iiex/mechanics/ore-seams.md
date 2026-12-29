@@ -9,6 +9,8 @@ furnace eats far more than that, so the mod adds two large bodies of iron ore: t
 can come up to the grass, and **massive hematite**, a small rich lens hidden in limestone. Vanilla's own iron ore is
 left as it was, and either kind will feed a furnace.
 
+![An ironstone seam, drawn block for block from a generated world with the ground over one corner taken away. The orange sheet is the ore, coloured to stand out: it comes up to the soil at the back and slopes down into the rock; under the rest of the ground it runs on unseen. The dark stones on the grass are loose ironstone, drawn larger than they are. The trees and the person are for scale.](images/ore-seam-cutaway.webp)
+
 | | Ironstone seam | Massive hematite |
 |---|---|---|
 | Rock | claystone, shale, sandstone, conglomerate | limestone |
@@ -23,11 +25,30 @@ left as it was, and either kind will feed a furnace.
 The lengths are the size a seam is drawn at. It exists only where the rock is one that carries it, so most seams are cut
 into pieces, some of them small, and the deep end often stops at the rock below.
 
+## What the ore looks like
+
+Ironstone is a dark brown block speckled with rust orange and a few darker marks. It is darker than claystone, sandstone and
+conglomerate, and browner than grey shale; against conglomerate the difference is smallest, so look for the rust flecks. Massive
+hematite is a very dark red, knobbed all over with rounded lumps and dotted with a few pale specks. The whole block is that
+colour, where vanilla's hematite shows as patches of ore on a face of plain rock.
+
+![Ironstone in claystone, shale, sandstone and conglomerate: four cuts of ground with grass on top. In each the brown band two blocks thick, stepping down a block, is the ore.](images/ore-in-rock.webp)
+
+![Two cuts of limestone. On the left a dark red band two blocks thick is massive hematite; on the right a thin line of ore patches is vanilla's own hematite.](images/hematite-in-rock.webp)
+
+![One face of each, square on: ironstone and shale above, massive hematite and limestone below.](images/ore-faces.webp)
+
 ## Finding ironstone
 
-Walk low ground in claystone, shale, sandstone or conglomerate and look for **Loose ironstone**, flat stones scattered on the
+Walk low ground in claystone, shale, sandstone or conglomerate and look for **Loose ironstone**, dark brown stones scattered on the
 ground. They lie only where the seam is less than about 10 blocks down, in a belt along the line where it reaches the
 surface, and they thicken towards that line. Right-click one to pick it up: it is a lump of ore.
+
+![Loose ironstone on a bank by the water: dark brown stones flecked with rust, the seam close under the ground.](images/oreseams-02.webp)
+
+![Loose ironstone in grass and bushes, where it is easier to miss.](images/oreseams-01.webp)
+
+![The same seam cut down its slope, true to scale. Loose ironstone lies over the shallow end; farther down the grass shows nothing, though the seam is still under it. The long dashed line is 48 blocks under the ground, as deep as a density reading looks.](images/ore-seam-section.svg)
 
 The top edge of a seam is set by height, not by the ground above it. In a world of the default height, with the sea at 110, it
 lies between about y 108 and y 137. Low country cuts across it and shows it. Under high ground the
@@ -45,6 +66,8 @@ and missing in cold, wet country. Dig under it and the ironstone begins.
 
 It is much the rarer of the two: the same two worlds held one lens between them. Nothing on the surface gives it away. Take readings with the prospecting pick over limestone, then sink a shaft where the
 reading is best. It starts 12 to 40 blocks down.
+
+![A massive hematite lens in limestone, cut through the middle. This one is 26 blocks down and the ground above gives no sign of it.](images/ore-seam-lens.svg)
 
 ## Reading the prospecting pick
 
