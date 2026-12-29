@@ -50,15 +50,31 @@ The finished machine is six blocks long, three wide and five high. The shaft com
 :::build
 Draw the machine's [diagram](/current/bbm/parts/diagram/) and craft the bed from it at the [vice bench](/current/iiex/stations/workbench/) with 6 burned bricks and 2 mortar; the diagram is kept. Place the bed on level ground with the whole of its room clear, and pay the stages on the spot. All the brick is of one colour, so choose it at the bed.
 
+::pic{name=blower-game-01.webp alt="The whole machine shown see-through where the bed is about to be placed"}
+
 The machine blows only when the last stage is built. The shaft couples once the machine's own drive shaft is laid.
+
+::pic{name=blower-game-02.webp alt="The machine half built: bed, crank, frames and gear wheels"}
+
+::pic{name=blower-game-03.webp alt="The deck and the three pistons on, before the barrels"}
 :::
 
 :::run
 1. **Join the shaft.** Run an iron shaft into the end face of the brick pier, at ground level.
+
+   ::pic{name=blower-game-04.webp alt="An iron shaft coupled to the end of the brick pier"}
 2. **Join the pipe.** Join it to the end face of the top end block that stands over the middle of the bed.
+
+   ::pic{name=blower-game-05.webp alt="The pipe joined to the end face of the top end block"}
 3. **Set the speed.** The air follows the shaft: at half the speed you get half the air. The machine brings a charcoal furnace to full heat at about :value[BlowerTurnsForCharcoal] turns a minute. On coke its highest pressure, :value[BlowerCeilingKPa] kPa, holds the furnace to about :value[BlowerAirOnCoke] L/s of the :value[BfBlastNeedCoke] L/s it needs for full heat.
 4. **Lead the air.** Run the pipe to every air port of the furnace. Cap every end that leads nowhere.
+
+   ::pic{name=blower-game-06.webp alt="The machine blows a lit blast furnace, its pipe led to both air ports"}
 5. **Mind the load.** The higher the pressure in the pipe, the more the shaft must give. If the furnace stays short of air, turn the shaft faster and look for a leak. On coke, turning faster adds nothing once the pipe is at the machine's highest pressure.
+
+   ::pic{name=blower-game-07.webp alt="The pipe at the machine, its pressure in the block info"}
+
+   ::pic{name=blower-game-08.webp alt="The shaft at the machine, its torque in the block info"}
 6. **Stop.** Stop the shaft or uncouple it. A furnace that is still lit then stands without air and cools.
 :::
 
