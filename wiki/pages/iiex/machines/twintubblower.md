@@ -15,7 +15,7 @@ stages:
     - Head box
     - Pipe end
 numbers:
-  - label: Air at 10 turns a minute
+  - label: Air at full speed, 10 turns a minute
     value: TwinTubBlowerOutputPerSecond
     unit: L/s
   - label: Most it raises the pressure in the pipe
@@ -55,7 +55,7 @@ The machine blows only when the last stage is built. Then join the axle to the a
    > Tub blast machine
    >
    > :msg[blower-info-blowing]{0="418 L/s" 1=100}
-2. **Set the speed.** The air follows the axle. At half the speed you get half the air, and a faster axle gives more than full speed. The blast furnace has its full heat on charcoal at about :value[TwinTubBlowerTurnsForCharcoal] turns a minute. On coke it never does: at its highest pressure, :value[TwinTubBlowerCeilingKPa] kPa, the machine gets about :value[TwinTubBlowerAirOnCoke] L/s of the :value[BfBlastNeedCoke] that full heat takes. The furnace runs, but slower and cooler. Once the pipe is at that pressure, turning faster adds nothing, and neither does a second machine.
+2. **Set the speed.** The air follows the axle. At half the speed you get half the air, and a faster axle gives more than full speed. The blast furnace has its full heat on charcoal at about :value[TwinTubBlowerSpeedForCharcoal]{as=percent} of full speed. On coke it never does: at its highest pressure, :value[TwinTubBlowerCeilingKPa] kPa, the machine gets about :value[TwinTubBlowerAirOnCoke] L/s of the :value[BfBlastNeedCoke] that full heat takes. The furnace runs, but slower and cooler. Once the pipe is at that pressure, turning faster adds nothing, and neither does a second machine.
 3. **Lead the air.** Run the pipe to every air port of the furnace. The blast furnace and the cupola each have two, so split the run with a T-junction. Cap every end that leads nowhere.
 4. **Mind the load.** The higher the pressure in the pipe, the heavier the machine is to turn. A furnace on coke holds back the air more than one on charcoal, and the axle slows if its drive is weak.
 5. **Stop.** Stop the axle or uncouple it. A furnace that is still lit then stands without air and cools.

@@ -12,6 +12,12 @@ published as a separate mod: iiex does not carry its worlds, block entities or c
 machines already built keep working, nothing new can be built from the two, and their items are
 removed from inventories and chests. For an old world, wait or start a new one.
 
+## [Unreleased]
+
+### Changed
+
+- A pipe or a machine reads a pressure under 1 atm in kPa, as `5.2 kPa`. Imperial reads psi as before.
+
 ## [0.7.0] - 2026-12-29
 
 ### For worlds of the previews

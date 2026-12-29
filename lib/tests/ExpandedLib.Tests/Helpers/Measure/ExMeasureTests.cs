@@ -45,6 +45,47 @@ public class ExMeasureTests : System.IDisposable {
     Assert.StartsWith("73.48 ", ExMeasure.Pressure(5f));
   }
 
+  // Fails when the kPa limit is dropped, moved off 1 atm or taken inclusive, and when a small negative prints "-0.0".
+  [Theory]
+  [InlineData(-0.5f, "-50.7 exlib:unit-kpa")]
+  [InlineData(-0.0001f, "0.0 exlib:unit-kpa")]
+  [InlineData(0f, "0.0 exlib:unit-kpa")]
+  [InlineData(0.05f, "5.1 exlib:unit-kpa")]
+  [InlineData(0.99f, "100.3 exlib:unit-kpa")]
+  [InlineData(1f, "1.000 exlib:unit-atm")]
+  [InlineData(6f, "6.000 exlib:unit-atm")]
+  public void Metric_pressure_reads_kPa_under_one_atmosphere(
+    float atm,
+    string expected
+  ) {
+    ExMeasure.System = MeasurementSystem.Metric;
+    Assert.Equal(expected, ExMeasure.Pressure(atm));
+  }
+
+  // Fails when the kPa path ignores the imperial system.
+  [Fact]
+  public void Imperial_pressure_under_one_atmosphere_stays_psi() {
+    ExMeasure.System = MeasurementSystem.Imperial;
+    Assert.Equal("0.73 exlib:unit-psi", ExMeasure.Pressure(0.05f));
+    Assert.Equal(
+      "0.7 / 7.3 exlib:unit-psi",
+      ExMeasure.PressureRange(0.05f, 0.5f)
+    );
+  }
+
+  // Fails when the unit of a pair follows its current figure, not its limit.
+  [Theory]
+  [InlineData(0.2f, 0.5f, "20.3 / 50.7 exlib:unit-kpa")]
+  [InlineData(0.5f, 4.5f, "0.5 / 4.5 exlib:unit-atm")]
+  public void A_pressure_range_reads_both_figures_in_the_unit_of_its_limit(
+    float atm,
+    float max,
+    string expected
+  ) {
+    ExMeasure.System = MeasurementSystem.Metric;
+    Assert.Equal(expected, ExMeasure.PressureRange(atm, max));
+  }
+
   // Fails when the clamp is removed: 0.5 gives -0.5.
   [Theory]
   [InlineData(1.0513f, 0.0513f)]

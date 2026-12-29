@@ -8,7 +8,7 @@ namespace ExpandedLib.Helpers;
 
 /// <summary>The unit system used when formatting measurements for the look-at HUD, block info and handbook.</summary>
 public enum MeasurementSystem {
-  /// <summary>Litres, atmospheres, degrees Celsius.</summary>
+  /// <summary>Litres, kilopascals under 1 atm and atmospheres from there, degrees Celsius.</summary>
   Metric,
 
   /// <summary>Imperial gallons, pounds per square inch, degrees Fahrenheit.</summary>
@@ -23,6 +23,7 @@ public static class ExMeasure {
 
   private const float LitresToImperialGallons = 0.219969248f;
   private const float AtmToPsi = 14.6959488f;
+  private const float AtmToKPa = 101.325f;
   private const float RadPerSecToRpm = 9.549296586f;
   private const float WattsToKilowatts = 0.001f;
   private const float WattsToHorsepower = 1f / 745.699872f;
@@ -65,10 +66,15 @@ public static class ExMeasure {
 
   #region Pressure
 
-  /// <summary>A pressure given in atmospheres, e.g. <c>"0.035 atm"</c> or <c>"73.48 psi"</c>.</summary>
-  /// <param name="format">Numeric format; null prints metric to three decimals and imperial to two.</param>
+  /// <summary>A pressure given in atmospheres, e.g. <c>"5.2 kPa"</c>, <c>"2.500 atm"</c> or <c>"73.48 psi"</c>.
+  /// Metric prints kPa under 1 atm.</summary>
+  /// <param name="atm">Pressure in atmospheres; a negative one keeps its sign.</param>
+  /// <param name="format">Numeric format of atm and psi; null prints atm to three decimals and psi to two. A kPa
+  /// figure always has one decimal.</param>
   public static string Pressure(float atm, string? format = null) {
-    var (num, unit) = Pres(atm, format ?? (Imperial ? "F2" : "F3"));
+    var (num, unit) = ReadsKPa(atm)
+      ? (KPa(atm), Unit("kpa"))
+      : Pres(atm, format ?? (Imperial ? "F2" : "F3"));
     return num + " " + unit;
   }
 
@@ -79,12 +85,18 @@ public static class ExMeasure {
   public static float GaugeAtm(float absoluteAtm) =>
     Math.Max(0f, absoluteAtm - 1f);
 
-  /// <summary>A pressure range (current / limit), e.g. <c>"3.0 / 8.0 atm"</c>.</summary>
+  /// <summary>A pressure range (current / limit), e.g. <c>"3.0 / 8.0 atm"</c>. Both figures are in the unit of the
+  /// limit: metric prints kPa when it is under 1 atm.</summary>
+  /// <param name="atm">Current pressure in atmospheres.</param>
+  /// <param name="maxAtm">Limit in atmospheres.</param>
+  /// <param name="format">Numeric format of atm and psi. A kPa figure always has one decimal.</param>
   public static string PressureRange(
     float atm,
     float maxAtm,
     string format = "F1"
   ) {
+    if (ReadsKPa(maxAtm))
+      return KPa(atm) + " / " + KPa(maxAtm) + " " + Unit("kpa");
     var (a, _) = Pres(atm, format);
     var (b, unit) = Pres(maxAtm, format);
     return a + " / " + b + " " + unit;
@@ -265,6 +277,12 @@ public static class ExMeasure {
     Imperial
       ? (Num(atm * AtmToPsi, format), Unit("psi"))
       : (Num(atm, format), Unit("atm"));
+
+  private static bool ReadsKPa(float atm) => !Imperial && atm < 1f;
+
+  // Adding 0 turns a negative zero, which prints "-0.0", into zero.
+  private static string KPa(float atm) =>
+    Num(MathF.Round(atm * AtmToKPa, 1) + 0f, "F1");
 
   private static (string num, string unit) Temp(float celsius, string format) =>
     Imperial

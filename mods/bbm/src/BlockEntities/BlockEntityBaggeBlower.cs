@@ -1,5 +1,7 @@
 using System;
+using System.Text;
 using ExpandedLib;
+using ExpandedLib.Blocks;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Industry.Helpers;
@@ -10,6 +12,7 @@ using ExpandedLib.Motion;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 
 namespace BaggeBlower.BlockEntities;
@@ -28,6 +31,9 @@ public class BlockEntityBaggeBlower
   private static readonly Vec3i AirCell = new(0, 4, 0);
 
   private const float LitresPerRadian = 124.6f;
+
+  // Full speed of the shaft: 30 turns a minute.
+  private const float FullRadPerSecond = 30f * GameMath.TWOPI / 60f;
   private const float CeilingKPa = 6.9f;
   private const float Efficiency = 0.625f;
   private const float BeatVolume = 0.4f;
@@ -40,6 +46,10 @@ public class BlockEntityBaggeBlower
   private readonly BEBehaviorMpDrive _drive;
   private readonly MpDriveJoin _join;
   private float _loadNm;
+
+  // The shaft's rad/s, unsigned, at the last production tick; synced for the block info.
+  [Persist("blowerSpeed")]
+  private float _lastSpeed;
 
   // Whole turns of the shaft as the client last drew it; null while the shaft stands or its run is not yet named.
   private long? _beat;
@@ -110,6 +120,11 @@ public class BlockEntityBaggeBlower
   }
 
   protected override void OnProductionTick(float dt) {
+    float speed = MathF.Abs(_drive.Read().SpeedRadS);
+    if (speed != _lastSpeed) {
+      _lastSpeed = speed;
+      MarkDirty();
+    }
     BlockPos air = Cell(AirCell);
     if (_drive.NetworkSystem?.GetNetworkAt(air) is not PipeNetwork main) {
       _loadNm = 0f;
@@ -127,10 +142,30 @@ public class BlockEntityBaggeBlower
       main,
       Pos,
       air,
-      MathF.Abs(_drive.Read().SpeedRadS) * LitresPerRadian * dt,
+      DeliveredPerSecond(speed) * dt,
       dt,
       HeatBody.AmbientAt(Api.World, Pos, ExlibValues.AmbientTemperature),
       1f + CeilingKPa / BlastOperatingPoint.AtmosphereKPa
+    );
+  }
+
+  // Litres of air a second at a shaft speed in rad/s.
+  private static float DeliveredPerSecond(float speedRadS) =>
+    speedRadS * LitresPerRadian;
+
+  /// <summary>Appends the air the finished machine blows and its share of full speed.</summary>
+  public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc) {
+    base.GetBlockInfo(forPlayer, dsc);
+    if (!StructureStanding.Of(this).IsBuilt)
+      return;
+    dsc.AppendLine(
+      _lastSpeed <= 0f
+        ? Lang.Get("iiex:blower-info-idle")
+        : Lang.Get(
+          "iiex:blower-info-blowing",
+          ExMeasure.FlowRate(DeliveredPerSecond(_lastSpeed)),
+          (int)(_lastSpeed / FullRadPerSecond * 100f)
+        )
     );
   }
 

@@ -76,7 +76,7 @@ Lay the pipe last, when the furnace stands.
 ## Read the machine
 
 :::steps
-13. **Look at the machine.** Its block info gives the air it blows and the share of its full speed. At 10 turns a minute it gives :value[TwinTubBlowerOutputPerSecond] L/s, at half that speed half as much. One machine is enough for a blast furnace. On charcoal about :value[TwinTubBlowerTurnsForCharcoal] turns a minute give it full heat. On coke it never gets full heat: the furnace runs slower and cooler on about :value[TwinTubBlowerAirOnCoke] L/s of the :value[BfBlastNeedCoke] it needs, and turning faster adds nothing once the pipe is at the machine's highest pressure.
+13. **Look at the machine.** Its block info gives the air it blows and the share of its full speed. At full speed, 10 turns a minute, it gives :value[TwinTubBlowerOutputPerSecond] L/s, at half that speed half as much. One machine is enough for a blast furnace. On charcoal about :value[TwinTubBlowerSpeedForCharcoal]{as=percent} of full speed gives it full heat. On coke it never gets full heat: the furnace runs slower and cooler on about :value[TwinTubBlowerAirOnCoke] L/s of the :value[BfBlastNeedCoke] it needs, and turning faster adds nothing once the pipe is at the machine's highest pressure.
 
     ::pic{name=airsupply-13.webp alt="The machine running, its block info showing the air it blows and the share of its full speed"}
 14. **Look at the pipe.** It shows its pressure. The machine raises it by at most :value[TwinTubBlowerCeilingKPa] kPa over the air around it, and no further.

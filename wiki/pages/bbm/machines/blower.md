@@ -16,8 +16,8 @@ stages:
     - Valve covers
     - Air chest
 numbers:
-  - label: Air at 30 turns a minute
-    value: BlowerAirAt30Turns
+  - label: Air at full speed, 30 turns a minute
+    value: BlowerAirAtFullSpeed
     unit: L/s
   - label: Most it raises the pressure in the pipe
     value: BlowerCeilingKPa
@@ -66,7 +66,7 @@ The machine blows only when the last stage is built. The shaft couples once the 
 2. **Join the pipe.** Join it to the end face of the top end block that stands over the middle of the bed.
 
    ::pic{name=blower-game-05.webp alt="The pipe joined to the end face of the top end block"}
-3. **Set the speed.** The air follows the shaft: at half the speed you get half the air. The machine brings a charcoal furnace to full heat at about :value[BlowerTurnsForCharcoal] turns a minute. On coke its highest pressure, :value[BlowerCeilingKPa] kPa, holds the furnace to about :value[BlowerAirOnCoke] L/s of the :value[BfBlastNeedCoke] L/s it needs for full heat.
+3. **Set the speed.** The air follows the shaft: at half the speed you get half the air, and a faster shaft gives more than full speed. Look at the machine: it shows the air it blows and its share of full speed. It brings a charcoal furnace to full heat at about :value[BlowerSpeedForCharcoal]{as=percent} of full speed. On coke its highest pressure, :value[BlowerCeilingKPa] kPa, holds the furnace to about :value[BlowerAirOnCoke] L/s of the :value[BfBlastNeedCoke] L/s it needs for full heat.
 4. **Lead the air.** Run the pipe to every air port of the furnace. Cap every end that leads nowhere.
 
    ::pic{name=blower-game-06.webp alt="The machine blows a lit blast furnace, its pipe led to both air ports"}

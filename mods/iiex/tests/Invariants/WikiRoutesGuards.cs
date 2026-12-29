@@ -10,7 +10,6 @@ using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkEnergy;
 using IronIndustryExpanded.BlockStructures.Crafting.Ledger;
 using IronIndustryExpanded.BlockStructures.Forming;
 using IronIndustryExpanded.BlockStructures.Furnaces;
@@ -18,7 +17,6 @@ using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
 using IronIndustryExpanded.Items;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
-using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
 using Xunit;
 using Xunit.Abstractions;
@@ -419,14 +417,11 @@ public class WikiRoutesGuards(
         ) * 1000
       )
     );
-    values["TwinTubBlowerTurnsForCharcoal"] = Number(
+    // A fraction of full speed.
+    values["TwinTubBlowerSpeedForCharcoal"] = Number(
       Math.Round(
-        config.BfBlastNeedCharcoal
-          / config.TwinTubBlowerOutputPerSecond
-          * BlockEntityTwinTubMPBlower.RatedSpeed
-          * NetworkUnit.RadPerSecond
-          * 60
-          / GameMath.TWOPI
+        config.BfBlastNeedCharcoal / config.TwinTubBlowerOutputPerSecond,
+        2
       )
     );
     values[nameof(LedgerBook.MaxCount)] = LedgerBook.MaxCount;
