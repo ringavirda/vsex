@@ -392,6 +392,33 @@ public sealed class ProcessTextSourcesTests {
     Assert.Null(edges.Single(e => e.Input == "game:brick").Action);
   }
 
+  // Fails when the structures a material builds come in the order they registered (mutant: the groups of sides unordered).
+  [Fact]
+  public void Construction_edges_come_in_the_order_of_the_blocks_codes() {
+    using var world = new TestWorld();
+    var properties = new Definitions.ConstructionStages()
+      .Stage(s => s.Require("game:brick", 4))
+      .Build();
+    int id = 7001;
+    foreach (string code in new[] { "t:cupola", "t:blast" }) {
+      Block block = TestBlocks.Configure(new Block(), code, id++);
+      block.BlockEntityBehaviors =
+      [
+        new BlockEntityBehaviorType
+        {
+          Name = "ExRightClickConstructable",
+          properties = new JsonObject(properties),
+        },
+      ];
+      world.Register(block);
+    }
+
+    Assert.Equal(
+      ["t:blast", "t:cupola"],
+      new ConstructionTextSource().Edges(world.World).Select(e => e.Output)
+    );
+  }
+
   // Fails when a client's tool, Consume false and no IsTool, is read as a part of the product.
   [Fact]
   public void A_clients_recipe_consumes_no_tool() {

@@ -11,9 +11,9 @@ namespace ExpandedLib.Testing;
 public static class DeclaredLineLaw {
   internal const string Name = "declaredlines";
 
-  /// <summary>Places the first variant of each blocktype of <paramref name="domain"/> that names an
-  /// entity class at a fresh cell of <paramref name="world"/> as <see cref="InfoLaw.Run"/> does, and
-  /// looks at its entity and behaviours, those of construction not counted.</summary>
+  /// <summary>Places, of each blocktype of <paramref name="domain"/>, the variant first by code among
+  /// those that name an entity class, at a fresh cell of <paramref name="world"/> as <see cref="InfoLaw.Run"/>
+  /// does, and looks at its entity and behaviours, those of construction not counted.</summary>
   /// <remarks>A finding is a blocktype whose entity or one of whose behaviours overrides
   /// <c>GetBlockInfo</c> while the blocktype has no <c>infoLines</c> attribute. A structure filler cell
   /// answers for its principal and is not judged. A placement that fails is left to
@@ -30,7 +30,11 @@ public static class DeclaredLineLaw {
     foreach (
       IGrouping<string, Block> type in BlockLaws.Blocktypes(world, domain)
     ) {
-      Block[] entities = [.. type.Where(b => b.EntityClass != null)];
+      Block[] entities =
+      [
+        .. type.Where(b => b.EntityClass != null)
+          .OrderBy(b => b.Code.ToString(), System.StringComparer.Ordinal),
+      ];
       if (entities.Length == 0)
         continue;
       blocks++;

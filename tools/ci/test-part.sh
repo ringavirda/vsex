@@ -7,7 +7,7 @@
 # `rest` takes every class no other part does, and `bbm` the Bagge Blower's tests.
 set -euo pipefail
 
-parts=('ColdBlast' 'C' 'Sh' 'S' 'B' 'P A' 'H I J K L' 'D E F G' 'R T')
+parts=('ColdBlast' 'C' 'Sh' 'S' 'Be Br' 'B' 'P A' 'H I' 'J K L' 'D E F G' 'R' 'T')
 root='FullyQualifiedName~IronIndustryExpanded.'
 part="${1:?part}"
 

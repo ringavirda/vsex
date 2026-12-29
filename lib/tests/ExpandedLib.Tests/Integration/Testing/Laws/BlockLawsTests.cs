@@ -1293,6 +1293,35 @@ public class BlockLawsTests {
     );
   }
 
+  // Fails when the variant judged is the first registered (mutant: DeclaredLineLaw's variants unordered).
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  [PlantedDefect(typeof(DeclaredLineLaw), nameof(DeclaredLineLaw.Run))]
+  public void The_variant_first_by_code_is_judged_in_either_order(bool reversed) {
+    ExBlockDef[] pair =
+    [
+      ExBlockDef
+        .Create("test", "pair", "pair/quiet")
+        .VariantGroup("kind", "b")
+        .EntityClass("test-plain"),
+      ExBlockDef
+        .Create("test", "pair", "pair/writes")
+        .VariantGroup("kind", "a")
+        .EntityClass("test-statustext"),
+    ];
+    if (reversed)
+      Array.Reverse(pair);
+
+    BlockLaws.Law law = DeclaredLineLaw.Run(Stand(pair), "test");
+
+    Assert.Equal(1, law.Blocks);
+    Assert.Equal(
+      ["test:pair-a writes block info and declares no infoLines"],
+      law.Findings
+    );
+  }
+
   // Fails when the law never reads an entity with its sand rammed, or the rammed read is not judged.
   [Fact]
   [PlantedDefect(typeof(StatusLaw), nameof(StatusLaw.Run))]
