@@ -30,6 +30,18 @@ public class PartProjectionTests {
           .Layer(0, "C #")
       );
 
+  // The part at (1,0,0), and a stone wanted in its footprint's east cell.
+  private static ExBlockDef BesideDef() =>
+    ExBlockDef
+      .Create("exlib", "testmega")
+      .MultiblockLayout(s =>
+        s.Origin(0, 0)
+          .Legend('C', "exlib:testmega*")
+          .Legend('#', "exlib:testpart*")
+          .Legend('s', "exlib:teststone")
+          .Layer(0, "C # s")
+      );
+
   private sealed class ColouredPart : BlockFilledMegastructure {
     public int Angle;
 
@@ -56,6 +68,10 @@ public class PartProjectionTests {
       "exlib:testpart-north",
       2
     );
+
+  private sealed class ColouredStone : Block {
+    public override int GetColor(ICoreClientAPI capi, BlockPos pos) => 0x808080;
+  }
 
   private const string Chimney = """[{ "x": 0, "y": 1, "z": 0 }]""";
 
@@ -98,7 +114,9 @@ public class PartProjectionTests {
     bool unfinished = false,
     int partAngle = 0,
     string footprint = Footprint,
-    Shape? shape = null
+    Shape? shape = null,
+    ExBlockDef? def = null,
+    bool wrongBeside = false
   ) {
     var world = new TestWorld();
     var machine = new TestMegablock();
@@ -111,7 +129,16 @@ public class PartProjectionTests {
     if (shape != null)
       Draw(world.Api, part, shape);
     BlockPos at = anchor.AddCopy(1, 0, 0);
-    StructureRig rig = StructureRig.Around(world, machine, Def());
+    StructureRig rig = StructureRig.Around(world, machine, def ?? Def());
+    if (def != null)
+      world.Register(
+        TestBlocks.Configure(new ColouredStone(), "exlib:teststone", 3)
+      );
+    if (wrongBeside)
+      rig.Occupy(
+        at.EastCopy(),
+        TestBlocks.Configure(new Block(), "exlib:testother", 4)
+      );
     if (placePart) {
       var entity = new TestPlainBlockEntity { Block = part };
       if (unfinished) {
@@ -165,6 +192,26 @@ public class PartProjectionTests {
     Assert.Equal(3, outline.Count);
     Assert.All(outline, c => Assert.Equal(ProjectionColors.Open, c.Color));
     Assert.Equal(at, Assert.Single(outline, c => c.Principal).At);
+  }
+
+  // Mutations: a wrong cell takes the part's tint; an empty cell takes its own in place of the part's.
+  [Theory]
+  [InlineData(true, 12500)]
+  [InlineData(false, 12550)]
+  public void A_wrong_block_under_a_missing_part_stays_red(bool wrong, int x) {
+    var (machine, at) = Stand(
+      new BlockPos(x, 10, 0),
+      placePart: false,
+      def: BesideDef(),
+      wrongBeside: wrong
+    );
+
+    var outline = machine.IncompleteOutline();
+
+    Assert.Equal(
+      wrong ? ProjectionColors.Refused : ProjectionColors.Of(0x336699),
+      Assert.Single(outline, c => c.At.Equals(at.EastCopy())).Color
+    );
   }
 
   // Fails when a standing unfinished part is turned by the layout's angle instead of its own.
@@ -355,6 +402,7 @@ public class PartProjectionTests {
       .ReceivedCalls()
       .Where(c =>
         c.GetMethodInfo().Name == nameof(IWorldAccessor.HighlightBlocks)
+        && (int)c.GetArguments()[1]! == MultiblockStructure.HighlightSlotId
       )
       .Select(c =>
         ((List<BlockPos>)c.GetArguments()[2]!, (List<int>)c.GetArguments()[3]!)

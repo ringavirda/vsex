@@ -52,6 +52,7 @@ public class ResolverDumpTests {
         "mods",
         "iiex",
         "tests",
+        "Data",
         "asbuilt",
         stem + ".json"
       );

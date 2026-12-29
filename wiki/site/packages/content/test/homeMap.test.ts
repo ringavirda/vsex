@@ -201,7 +201,7 @@ describe("the home map's data in a build", () => {
     await build({ workspace, outDir, brandDir, shapesCommand: stub, rendersDir: path.join(workspace, "renders-out"), schematicsDir: path.join(workspace, "schematics-out") });
     const iiex = (await readBuilt(path.join(outDir, "current", "iiex", "index.json"))) as PageIndex;
 
-    expect(iiex.status).toEqual({ version: "0.7.0", game: "1.22.0", needs: [{ mod: "exlib", version: "0.8.4" }], download: null });
+    expect(iiex.status).toEqual({ version: "0.7.0", game: "1.22.0", needs: [{ mod: "exlib", version: "0.8.4" }], download: "https://mods.vintagestory.at/iiex" });
   });
 
   // Fails if a build drops the roadmap's releases or the books a design page cites from the index.

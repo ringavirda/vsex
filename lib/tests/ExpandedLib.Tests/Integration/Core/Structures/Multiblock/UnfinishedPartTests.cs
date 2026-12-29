@@ -278,6 +278,52 @@ public class UnfinishedPartTests {
     );
   }
 
+  // Fails when LaidVariant answers null: the cell is then tinted as the first brick the wanted code takes.
+  [Theory]
+  [InlineData(null, null, "red", 0x445566)]
+  [InlineData(null, "red", "cream", 0x445566)]
+  [InlineData("clay-red", "cream", "cream", 0x445566)]
+  [InlineData(null, null, "tan", 0x112233)]
+  public void An_empty_cell_is_tinted_as_the_brick_the_anchor_is_laid_in(
+    string? stored,
+    string? variant,
+    string bare,
+    int color
+  ) {
+    var (world, machine, wall) = Stand(new BlockPos(11900, 10, 0));
+    var first = new Tinted(0x112233);
+    var laid = new Tinted(0x445566);
+    world.Register(TestBlocks.Configure(first, "exlib:testbrick-cream", 8));
+    world.Register(TestBlocks.Configure(laid, "exlib:testbrick-red", 9));
+    if (variant != null)
+      machine.Block = TestBlocks.Configure(
+        new Block(),
+        "exlib:testmega-n",
+        1,
+        ("brick", variant)
+      );
+    machine.Block.Attributes = new JsonObject(
+      JObject.Parse(
+        $$"""
+        {
+          "multiblockOutlineVariant": { "key": "brick", "bare": "{{bare}}" },
+          "multiblockOutlineAs": { "exlib:testbrick*": "*:@(testbrick-cream|testbrick-red)" }
+        }
+        """
+      )
+    );
+    if (stored != null)
+      machine
+        .GetBehavior<ExRightClickConstructable>()!
+        .StoreVariant("brick", stored);
+    world.Accessor.SetBlock(0, wall);
+
+    Assert.Equal(
+      ProjectionColors.Of(color),
+      Assert.Single(machine.IncompleteOutline(), c => c.At.Equals(wall)).Color
+    );
+  }
+
   // Fails when StageCount reads Stages.Length, counting the placing stage.
   [Fact]
   public void StageCount_ExcludesPlacing() {

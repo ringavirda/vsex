@@ -237,21 +237,12 @@
 }
 
 .home-map h2 {
-  margin: 1rem 0 0.4rem;
-  font-size: 18px;
+  margin: 0.45rem 0 0.25rem;
+  font-size: 16px;
 }
 
 .home-map h2 a {
   color: var(--heading);
-}
-
-.home-map h3 {
-  margin: 0 0 0.35rem;
-  color: var(--muted);
-  font-size: 0.85em;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .tiles {
@@ -279,7 +270,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 72px;
+  height: 96px;
   background: var(--pic);
 }
 
@@ -299,10 +290,6 @@
   padding: 0 0.5rem 0.35rem;
   color: var(--muted);
   font-size: 0.78em;
-}
-
-.kind-index .tile-pic {
-  height: 96px;
 }
 
 .kind-index .tile-group {
@@ -326,7 +313,7 @@
 }
 
 .home-map .tile-pic {
-  height: 36px;
+  height: 88px;
 }
 
 .home-map .tile-name {
@@ -389,20 +376,12 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
+  color: var(--muted);
 }
 
 .home-releases li a {
   display: block;
   font-weight: 600;
-}
-
-.home-releases li span {
-  color: var(--muted);
-}
-
-.home-map h2 {
-  margin: 0.45rem 0 0.25rem;
-  font-size: 16px;
 }
 
 .mod-library ul {

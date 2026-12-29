@@ -10,6 +10,7 @@ see the git history.
 ### Added
 
 - **A reflected layout and footprint** (ExpandedLib): `MultiblockLayoutBuilder.MirrorX` and `StructureFootprint.MirrorX` turn a structure and its filler cells into the other hand.
+- **The brick an empty cell is outlined in** (ExpandedLib): a structure's block may name it in its `multiblockOutlineVariant` attribute.
 
 ### Changed
 
@@ -18,6 +19,11 @@ see the git history.
 - **Test folders of the templates** (ExpandedLib.Templates): the templates write tests into `Integration`, `Rules` and `Support`, and goldens into `Data/goldens`.
 - The test harness reads a mod's goldens from `tests/Data/goldens` when that folder exists, else from `tests/goldens`.
 - **Pressures under 1 atm** (ExpandedLib): in metric, `ExMeasure.Pressure` prints a pressure under 1 atm in kPa with one decimal, as `5.2 kPa`, and `PressureRange` prints both figures so when the limit is under 1 atm. From 1 atm on they print atm, and imperial prints psi, as before.
+
+### Fixed
+
+- **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
+- **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
 
 ## [0.9.0] - 2026-12-29
 

@@ -38,6 +38,7 @@ public partial class BlockCrucibleFurnaceCore
           "game:block/clay/refractory/{tier}/front1",
           "iiex:block/furnace/cs"
         )
+        .Attribute("multiblockOutlineVariant", new { key = "tier" })
         .MultiblockLayout(s =>
           s.Origin(-1, -3)
             .Core('C')

@@ -18,6 +18,11 @@ removed from inventories and chests. For an old world, wait or start a new one.
 
 - A pipe or a machine reads a pressure under 1 atm in kPa, as `5.2 kPa`. Imperial reads psi as before.
 
+### Fixed
+
+- A furnace's build outline shows its empty brick cells in the brick it is laid in.
+- With a diagram in the workbench, boards laid for its work are no longer cut into cogs.
+
 ## [0.7.0] - 2026-12-29
 
 ### For worlds of the previews

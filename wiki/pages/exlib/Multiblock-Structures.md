@@ -943,6 +943,11 @@ An empty cell is outlined in the colour of the first block its wanted code match
 block names it in the `multiblockOutlineAs` attribute, an object from the wanted code, as turned with the structure, to
 a block code.
 
+Where a wanted code takes several blocks, such as a brick in any colour, `multiblockOutlineVariant` picks the one an
+empty cell is tinted as: `{ "key": "brick", "bare": "fire" }`. `key` names a value the structure's construction stores,
+else a variant of its block; `bare` stands for it while neither is set. The last dash word of that value is looked for
+among the dash words of the blocks the code takes; with no match the first of them is shown.
+
 A part the layout does not draw, such as one whose height the player picks, is answered by two overrides.
 `MissingBeyondLayout()` yields a `MissingCell` for each unsatisfied cell, at a world position with its wanted code
 already turned; these cells count against completion and are outlined and listed with the layout's own.

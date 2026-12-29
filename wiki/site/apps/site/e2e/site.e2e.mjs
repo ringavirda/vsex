@@ -414,6 +414,50 @@ for (const engine of engines) {
           }
         }));
 
+      for (const [width, columns] of [
+        [WIDE, 7],
+        [NARROW, 3]
+      ]) {
+        it(`gives the home's tiles square pictures in level rows, ${columns} guide steps across at ${width}px`, () =>
+          session(width, async (r) => {
+            await open(r, PAGES.currentHome);
+            const frames = await r.page.locator(".home-map .tile-pic").evaluateAll((pics) =>
+              pics.map((pic) => {
+                const { width, height } = pic.getBoundingClientRect();
+                return Math.abs(width - height) <= 1;
+              })
+            );
+            assert.ok(frames.length > 0);
+            assert.ok(frames.every(Boolean), `${frames.filter((square) => !square).length} pictures are not square`);
+            const rows = await r.page.locator(".home-map .tiles").evaluateAll((grids) =>
+              grids.flatMap((grid) => {
+                const found = new Map();
+                for (const tile of grid.querySelectorAll(".tile")) {
+                  const { top, bottom } = tile.getBoundingClientRect();
+                  found.set(Math.round(top), [...(found.get(Math.round(top)) ?? []), Math.round(bottom)]);
+                }
+                return [...found.values()].map((bottoms) => ({ guide: grid.closest(".home-guide") !== null, bottoms }));
+              })
+            );
+            for (const { bottoms } of rows) assert.equal(new Set(bottoms).size, 1, `a row's tiles end at ${bottoms.join(", ")}`);
+            assert.equal(Math.max(...rows.filter((row) => row.guide).map((row) => row.bottoms.length)), columns);
+          }));
+      }
+
+      it(`shows three square tiles across in the guide bar's step list at ${NARROW}px`, () =>
+        session(NARROW, async (r) => {
+          await open(r, GUIDE);
+          await r.page.locator(".guide-bar button").click();
+          const pics = await r.page.locator(".steps-panel .guide-stage:first-child .tile-pic").evaluateAll((found) =>
+            found.map((pic) => {
+              const { top, width, height } = pic.getBoundingClientRect();
+              return { top: Math.round(top), square: Math.abs(width - height) <= 1 };
+            })
+          );
+          assert.ok(pics.every((pic) => pic.square));
+          assert.equal(pics.filter((pic) => pic.top === pics[0].top).length, 3);
+        }));
+
       it("draws every picture tile on one ground and underlines a link in a paragraph", () =>
         session(WIDE, async (r) => {
           await r.page.emulateMedia({ colorScheme: "dark" });

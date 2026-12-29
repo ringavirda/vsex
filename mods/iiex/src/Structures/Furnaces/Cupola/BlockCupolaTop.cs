@@ -168,6 +168,10 @@ public partial class BlockCupolaTop : BlockShaftTop, IExBlockDefProvider {
             )
           )
           .MultiblockLayout(CupolaFurnaceLayout.Draw)
+          .Attribute(
+            "multiblockOutlineVariant",
+            new { key = "common", bare = "red" }
+          )
           .Replaceable(400)
           .Resistance(20f)
           .LightAbsorption(0)

@@ -275,8 +275,9 @@ public abstract class BlockEntityMultiblockStructure
   protected virtual bool OwnsBeyondLayout(BlockPos worldCell) => false;
 
   /// <summary>Draws <paramref name="outline"/> for <paramref name="player"/> into
-  /// <see cref="MultiblockStructure.HighlightSlotId"/>, a part's principal cell at the stronger alpha; an empty
-  /// outline clears the slot, and either resets <see cref="BlockBehaviorMultiblockStructure.ShownPart"/>.
+  /// <see cref="MultiblockStructure.HighlightSlotId"/>, its wrong cells into a slot of their own
+  /// (<see cref="BEBehaviorMultiblockLayout.RefusedSlotId"/>), a part's principal cell at the stronger alpha; an
+  /// empty outline clears both slots, and either resets <see cref="BlockBehaviorMultiblockStructure.ShownPart"/>.
   /// Client side only.</summary>
   /// <param name="outline">World positions, ARGB tints and whether the cell is a part's principal.</param>
   internal static void HighlightOutline(
