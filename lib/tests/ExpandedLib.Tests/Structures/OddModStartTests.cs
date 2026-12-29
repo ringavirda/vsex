@@ -68,13 +68,17 @@ public class OddModStartTests : IDisposable {
     OddMod.Run(
       Bodies,
       odd => {
-        FreeCellReachPatch.Overrides.Apply(
-          _harmony,
-          _log,
-          Loader(ModOf(odd, "oddmod"))
-        );
+        Mod mod = ModOf(odd, "oddmod");
+
+        FreeCellReachPatch.Overrides.Apply(_harmony, _log, Loader(mod));
 
         Assert.Equal(1, Patches());
+        // The substitutes outlive the test and would hold the assembly by its mod system.
+        ReflectionHelpers.SetProperty(
+          mod,
+          nameof(Mod.Systems),
+          Array.Empty<ModSystem>()
+        );
         _harmony.UnpatchAll(Id);
       }
     );
