@@ -909,9 +909,10 @@ public class BlockEntityWorkbench
 
   /// <summary>The loaded grid recipe the grid satisfies at this bench under the diagram in
   /// <see cref="DiagramSlot"/>, a sequenced one included. Recipes keyed to a diagram are tried before the
-  /// others.</summary>
+  /// others, and one of the others is not taken while every laid cell fits a recipe of the diagram.</summary>
   /// <param name="forPlayer">The player whose traits the recipe match reads.</param>
-  /// <returns>The first matching recipe, or null when none matches or the bench has no api.</returns>
+  /// <returns>The first matching recipe, or null when none matches, the match is held back for the diagram or
+  /// the bench has no api.</returns>
   public GridRecipe? LaidRecipe(IPlayer forPlayer) {
     if (Api == null || GridSlotArray.All(s => s.Empty))
       return null;
@@ -926,10 +927,22 @@ public class BlockEntityWorkbench
         .FirstOrDefault(r =>
           r.Matches(forPlayer, Api.World, GridSlotArray, GridWidth)
         );
+    if (found != null && RecipeDiagram.Of(found) == null && PartwayToDiagram())
+      found = null;
     _laidKey = new LaidKey(this, forPlayer, recipes);
     _laidResult = found;
     return found;
   }
+
+  // Whether the grid holds nothing that some recipe of the laid diagram does not want in its cell.
+  private bool PartwayToDiagram() =>
+    WorkbenchPatterns
+      .Members(Api!.World, DiagramCode)
+      .Any(r =>
+        WorkbenchPatterns
+          .Cells(r, GridSlotArray, Api.World)
+          .All(c => c.Mark != WorkbenchMark.Wrong)
+      );
 
   /// <summary>What <see cref="LaidRecipe"/> read to find its recipe: the grid and diagram stacks (cloned),
   /// the player's uid, class and traits, and the loaded recipe list.</summary>

@@ -3336,8 +3336,12 @@
         "aboutZ": 0
       }
     ],
+    "multiblockOutlineVariant": {
+      "key": "brick",
+      "bare": "cream"
+    },
     "multiblockOutlineAs": {
-      "*:@(refractorybricks-good-tier.*|bandedbrick-(face|corner|cornerleft|cornerright|end)-tier[123]-(n|e|s|w)|bandedbrick-plain-tier[123]|hoopedbrick-(face|corner|plain)-tier[123]-(n|e|s|w)|bandedbrick-(lined|linedcorner|linedface)-[a-z0-9]+-(n|e|s|w))": "iiex:bandedbrick-lined-red-s"
+      "*:@(refractorybricks-good-tier.*|bandedbrick-(face|corner|cornerleft|cornerright|end)-tier[123]-(n|e|s|w)|bandedbrick-plain-tier[123]|hoopedbrick-(face|corner|plain)-tier[123]-(n|e|s|w)|bandedbrick-(lined|linedcorner|linedface)-[a-z0-9]+-(n|e|s|w))": "iiex:bandedbrick-lined-*-s"
     }
   },
   "behaviors": [
