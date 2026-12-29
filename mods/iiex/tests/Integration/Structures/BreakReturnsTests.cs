@@ -544,13 +544,13 @@ public class BreakReturnsTests {
     world.Mods.Register(power);
     power.Start(world.Api);
     foreach (
-      ExBlockDef d in new[]
-      {
-        ExDefinitions
-          .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
-          .Single(),
-        def,
-      }
+      ExBlockDef d in (ExBlockDef[])
+        [
+          ExDefinitions
+            .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
+            .Single(),
+          .. PlacedPart.Hands(def),
+        ]
     )
       foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(d))
         world.DefineBlock(d, variant);

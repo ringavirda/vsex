@@ -1,15 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
-using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
-using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
-using Vintagestory.GameContent;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -30,31 +27,6 @@ public class PuddlingRoofFootprintTests {
     (3, -1, 0),
   ];
 
-  private static TestWorld Stand() {
-    var world = new TestWorld();
-    world.RegisterClasses(
-      typeof(BlockStructureFiller).Assembly,
-      typeof(IndustryModule).Assembly,
-      typeof(IronIndustryExpandedModSystem).Assembly
-    );
-    world.RegisterClass(
-      "BlockEntityInteract",
-      typeof(BlockBehaviorBlockEntityInteract)
-    );
-    foreach (
-      ExBlockDef def in new[]
-      {
-        ExDefinitions
-          .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
-          .Single(),
-        BlockPuddlingRoof.Definitions("iiex").Single(),
-      }
-    )
-      foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
-        world.DefineBlock(def, variant);
-    return world;
-  }
-
   // Fails when a filler offset is missing from the definition, or the offsets do not turn with the side.
   [Theory]
   [InlineData("n", 0, 4)]
@@ -66,7 +38,9 @@ public class PuddlingRoofFootprintTests {
     int dx,
     int dz
   ) {
-    TestWorld world = Stand();
+    TestWorld world = PlacedPart.Stand(
+      BlockPuddlingRoof.Definitions("iiex").Single()
+    );
     var block = (BlockPuddlingRoof)
       world.World.GetBlock(new AssetLocation("iiex:furnace-puddlingroof-n"));
     var player = world.Player();

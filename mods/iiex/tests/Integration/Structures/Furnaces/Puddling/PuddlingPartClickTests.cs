@@ -1,7 +1,5 @@
 using System.Linq;
 using ExpandedLib.Blocks;
-using ExpandedLib.Definitions;
-using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
@@ -9,7 +7,6 @@ using IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
-using Vintagestory.GameContent;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -18,31 +15,6 @@ namespace IronIndustryExpanded.Tests;
 /// from the click, the tool held as the stage asks.</summary>
 public class PuddlingPartClickTests {
   private static readonly BlockPos Origin = new(64, 64, 64);
-
-  private static TestWorld Stand(ExBlockDef part) {
-    var world = new TestWorld();
-    world.RegisterClasses(
-      typeof(BlockStructureFiller).Assembly,
-      typeof(IndustryModule).Assembly,
-      typeof(IronIndustryExpandedModSystem).Assembly
-    );
-    world.RegisterClass(
-      "BlockEntityInteract",
-      typeof(BlockBehaviorBlockEntityInteract)
-    );
-    foreach (
-      ExBlockDef def in new[]
-      {
-        ExDefinitions
-          .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
-          .Single(),
-        part,
-      }
-    )
-      foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
-        world.DefineBlock(def, variant);
-    return world;
-  }
 
   private static (Block Block, ExRightClickConstructable Build) Place(
     TestWorld world,
@@ -96,7 +68,9 @@ public class PuddlingPartClickTests {
   // to the control and toggle only), or its definition drops the BlockEntityInteract behaviour.
   [Fact]
   public void A_click_on_the_placed_chimney_top_builds_its_first_stage() {
-    TestWorld world = Stand(BlockPuddlingTop.Definitions("iiex").Single());
+    TestWorld world = PlacedPart.Stand(
+      BlockPuddlingTop.Definitions("iiex").Single()
+    );
     TestPlayer player = Player(world);
     var (block, build) = Place(world, "iiex:furnace-puddlingtop-n", player);
     Assert.Equal(0, build.CurrentCompletedStage);
@@ -118,7 +92,9 @@ public class PuddlingPartClickTests {
   // construction and the first course stays unpaid.
   [Fact]
   public void A_click_on_the_placed_roof_builds_its_first_stage() {
-    TestWorld world = Stand(BlockPuddlingRoof.Definitions("iiex").Single());
+    TestWorld world = PlacedPart.Stand(
+      BlockPuddlingRoof.Definitions("iiex").Single()
+    );
     TestPlayer player = Player(world);
     var (block, build) = Place(world, "iiex:furnace-puddlingroof-n", player);
     Assert.Equal(0, build.CurrentCompletedStage);

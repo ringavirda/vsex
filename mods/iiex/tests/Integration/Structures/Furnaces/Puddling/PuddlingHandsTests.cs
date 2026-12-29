@@ -378,16 +378,15 @@ public class PuddlingHandsTests {
   #region A furnace of iiex 0.7.0
 
   // Stands a drawn part with the entity 0.7.0 saved, its construction at `stage` or as saved when null.
-  private static T LoadReleased<T>(
+  private static IReadOnlyDictionary<string, string> LoadReleased(
     TestWorld world,
     TestPlayer player,
+    BlockEntity entity,
     string part,
     string side,
     int save,
-    int? stage,
-    out IReadOnlyDictionary<string, string> held
-  )
-    where T : BlockEntity, new() {
+    int? stage
+  ) {
     BlockPos at = CellOf(Origin, part, false, side);
     Block block = Get(world, Code(part, false, side));
     block.DoPlaceBlock(
@@ -398,7 +397,7 @@ public class PuddlingHandsTests {
     );
     TreeAttribute tree = AlphaTrees.Build(
       AlphaTrees
-        .All.Where(s => s.Class == $"iiex.{typeof(T).Name}")
+        .All.Where(s => s.Class == $"iiex.{entity.GetType().Name}")
         .ElementAt(save)
         .Tree,
       world.World
@@ -409,14 +408,13 @@ public class PuddlingHandsTests {
     tree.SetString("blockCode", block.Code.ToString());
     if (stage is { } built)
       tree.SetInt("currentStage", built);
-    held = AlphaTrees.Values(tree);
+    IReadOnlyDictionary<string, string> held = AlphaTrees.Values(tree);
 
-    var entity = new T();
     world.Place(at, block, entity);
     entity.CreateBehaviors(block, world.World);
     entity.FromTreeAttributes(tree, world.World);
     world.Initialize(entity);
-    return entity;
+    return held;
   }
 
   // Fails when a block of 0.7.0 reads as the mirrored hand, or a saved value of its entity is lost.
@@ -436,32 +434,35 @@ public class PuddlingHandsTests {
     foreach (string fuel in new[] { "game:coke", "game:charcoal" })
       world.RegisterItem(fuel);
     TestPlayer player = Builder(world);
-    var fire = LoadReleased<BlockEntityPuddlingFirebox>(
+    var fire = new BlockEntityPuddlingFirebox();
+    IReadOnlyDictionary<string, string> fireHeld = LoadReleased(
       world,
       player,
+      fire,
       Firebox,
       side,
       0,
-      whole ? null : 3,
-      out var fireHeld
+      whole ? null : 3
     );
-    var roof = LoadReleased<BlockEntityPuddlingRoof>(
+    var roof = new BlockEntityPuddlingRoof();
+    IReadOnlyDictionary<string, string> roofHeld = LoadReleased(
       world,
       player,
+      roof,
       Roof,
       side,
       0,
-      whole ? null : 2,
-      out var roofHeld
+      whole ? null : 2
     );
-    var furnace = LoadReleased<BlockEntityPuddlingFurnace>(
+    var furnace = new BlockEntityPuddlingFurnace();
+    IReadOnlyDictionary<string, string> hearthHeld = LoadReleased(
       world,
       player,
+      furnace,
       Hearth,
       side,
       whole ? 1 : 0,
-      whole ? null : 5,
-      out var hearthHeld
+      whole ? null : 5
     );
 
     foreach (

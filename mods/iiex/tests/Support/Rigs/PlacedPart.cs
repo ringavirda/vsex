@@ -6,6 +6,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Client;
@@ -21,7 +22,23 @@ namespace IronIndustryExpanded.Tests;
 internal static class PlacedPart {
   private static readonly BlockPos Origin = new(64, 64, 64);
 
-  /// <summary>A world that knows <paramref name="part"/> and the filler.</summary>
+  /// <summary><paramref name="part"/> and, for a drawn puddling part, its mirrored hand: the blocks a placement of
+  /// it looks up.</summary>
+  public static IEnumerable<ExBlockDef> Hands(ExBlockDef part) {
+    var mirror = (string?)
+      part.ToJson()
+        .SelectToken(
+          "behaviors[?(@.name == 'ExSideChoice')].properties.mirror"
+        );
+    return PuddlingMirrorDefinitions
+      .Definitions("iiex")
+      .Where(m =>
+        (string?)m.ToJson().SelectToken("variantgroups[0].states[0]") == mirror
+      )
+      .Prepend(part);
+  }
+
+  /// <summary>A world that knows <paramref name="part"/> in its <see cref="Hands"/> and the filler.</summary>
   public static TestWorld Stand(ExBlockDef part) {
     var world = new TestWorld();
     world.RegisterClasses(
@@ -33,13 +50,13 @@ internal static class PlacedPart {
       "BlockEntityInteract",
       typeof(BlockBehaviorBlockEntityInteract)
     );
-    var defs = new List<ExBlockDef>
-    {
+    ExBlockDef[] defs =
+    [
       ExDefinitions
         .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
         .Single(),
-      part,
-    };
+      .. Hands(part),
+    ];
     foreach (ExBlockDef def in defs)
       foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
         world.DefineBlock(def, variant);

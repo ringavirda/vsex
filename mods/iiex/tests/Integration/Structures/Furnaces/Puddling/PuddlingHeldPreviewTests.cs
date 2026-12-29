@@ -33,16 +33,17 @@ public class PuddlingHeldPreviewTests {
       typeof(BlockBehaviorBlockEntityInteract)
     );
     foreach (
-      ExBlockDef def in new[]
-      {
-        ExDefinitions
-          .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
-          .Single(),
-        BlockPuddlingRoof.Definitions("iiex").Single(),
-        BlockPuddlingTop.Definitions("iiex").Single(),
-        BlockPuddlingFirebox.Definitions("iiex").Single(),
-        BlockPuddlingHearth.Definitions("iiex").Single(),
-      }
+      ExBlockDef def in (ExBlockDef[])
+        [
+          ExDefinitions
+            .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
+            .Single(),
+          BlockPuddlingRoof.Definitions("iiex").Single(),
+          BlockPuddlingTop.Definitions("iiex").Single(),
+          BlockPuddlingFirebox.Definitions("iiex").Single(),
+          BlockPuddlingHearth.Definitions("iiex").Single(),
+          .. PuddlingMirrorDefinitions.Definitions("iiex"),
+        ]
     )
       foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
         world.DefineBlock(def, variant);
