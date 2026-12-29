@@ -10,8 +10,12 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    uses: ./.github/workflows/mods-tests.yml
+
   build:
     runs-on: ubuntu-latest
+    needs: test
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,15 +37,8 @@ jobs:
             !.game/.cache
           key: vs-game-client-${{ steps.versions.outputs.game }}
 
-      # The tests read the game's fonts and textures, which only the client archive ships.
       - name: Provision Vintage Story (client)
         run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
-
-      - name: Test
-        uses: ./.github/actions/test
-        with:
-          filter: FullyQualifiedName~IronIndustryExpanded.|FullyQualifiedName~BaggeBlower.
-          assemblies: '(IronIndustryExpanded|BaggeBlower)\.Tests'
 
       - name: Package (mod zips)
         run: |

@@ -1,0 +1,50 @@
+name: mods-tests
+
+# The tests of the family mods, in parts that run side by side; one host does not hold them all.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [ColdBlast, C, Sh, S, B, P A, H I J K L, D E F G, R T, rest, bbm]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read versions.json
+        id: versions
+        uses: ./.github/actions/versions
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.versions.outputs.dotnet }}
+
+      - name: Cache Vintage Story install
+        uses: actions/cache@v4
+        with:
+          path: |
+            .game
+            !.game/.cache
+          key: vs-game-client-${{ steps.versions.outputs.game }}
+
+      # The tests read the game's fonts and textures, which only the client archive ships.
+      - name: Provision Vintage Story (client)
+        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
+
+      - name: Choose the tests of the part
+        id: tests
+        run: bash tools/ci/test-part.sh "${{ matrix.part }}" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        uses: ./.github/actions/test
+        with:
+          filter: ${{ steps.tests.outputs.filter }}
+          assemblies: ${{ steps.tests.outputs.assemblies }}
