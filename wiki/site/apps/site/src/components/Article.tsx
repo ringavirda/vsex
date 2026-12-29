@@ -59,10 +59,14 @@ function shownSource(image: HTMLImageElement): string {
   return image.currentSrc === "" ? (image.getAttribute("src") ?? "") : image.currentSrc;
 }
 
-// The figure image a click or a keypress landed on, or null for anywhere else
-// in the article.
+// The images that open enlarged: every figure's, and every picture tile's
+// outside a link, a crafting slot and an item's name.
+const ENLARGEABLE = "figure img, .pic:not(a .pic, .slot .pic, .item .pic) img";
+
+// The enlargeable image a click or a keypress landed on, or null for anywhere
+// else in the article.
 function imageAt(target: EventTarget | null): HTMLImageElement | null {
-  const found = target instanceof Element ? target.closest("figure img") : null;
+  const found = target instanceof Element ? target.closest(ENLARGEABLE) : null;
   return found instanceof HTMLImageElement ? found : null;
 }
 
@@ -75,8 +79,8 @@ interface ArticleProps {
   comments?: boolean;
 }
 
-// A page's own article HTML, with every figure image enlarged in an overlay on
-// click or on Enter. The HTML is injected raw, so one delegated listener on the
+// A page's own article HTML, with its figures and pictures enlarged in an overlay
+// on click or on Enter. The HTML is injected raw, so one delegated listener on the
 // article answers for every image in it; the images are given the tab order
 // here, since nothing in the markup carries it. Each `figure.plant` has its
 // static frame replaced by the live Plant once its data file arrives; a fetch
@@ -91,7 +95,7 @@ export function Article({ html, source, comments = false }: ArticleProps) {
   const [size, setSize] = useState<Size | null>(null);
 
   useEffect(() => {
-    body.current?.querySelectorAll("figure img").forEach((image) => {
+    body.current?.querySelectorAll(ENLARGEABLE).forEach((image) => {
       image.setAttribute("tabindex", "0");
     });
   }, [html]);
