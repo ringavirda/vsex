@@ -22,8 +22,7 @@ internal static class OlderFillerHost {
   // turn of the side alone.
   private static readonly string[] TurnNames = ["StructureAngle", "BodyAngle"];
 
-  private static readonly ConcurrentDictionary<Type, TurnReader?> Turns =
-    [];
+  private static readonly ConcurrentDictionary<Type, TurnReader?> Turns = [];
 
   /// <summary>Whether <paramref name="block"/> is a filler host of such a mod.</summary>
   internal static bool Is(Block block) =>
@@ -67,6 +66,7 @@ internal static class OlderFillerHost {
       m => m.Name == "get_" + nameof(IFillerHost.StructureAngle)
     );
     return map.TargetMethods.ElementAtOrDefault(turn)?.DeclaringType
-      is null or { IsInterface: true };
+      is null
+        or { IsInterface: true };
   }
 }

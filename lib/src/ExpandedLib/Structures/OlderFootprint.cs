@@ -19,11 +19,7 @@ internal static class OlderFootprint {
   /// <param name="block">The machine's block, an <see cref="OlderFillerHost"/>.</param>
   /// <param name="principal">The machine's cell.</param>
   /// <returns>False when a footprint cell is not loaded yet and nothing was done.</returns>
-  internal static bool Heal(
-    ICoreServerAPI api,
-    Block block,
-    BlockPos principal
-  ) {
+  internal static bool Heal(ICoreServerAPI api, Block block, BlockPos principal) {
     int side = IFillerHost.AngleOf(block);
     if (OlderFillerHost.TurnOf(block) is not { } turn || turn == side)
       return true;
@@ -165,7 +161,8 @@ internal static class OlderFootprint {
           be.HostedBehaviors,
           be.PortFace,
           be.PortNetworkType
-        ) {
+        )
+        {
           AttachFaces = be.AttachFaces,
         }),
       ];
@@ -197,7 +194,7 @@ internal static class OlderFootprint {
     internal IBlockAccessor Real = null!;
     internal Block Filler = null!;
     internal readonly Dictionary<BlockPos, BlockEntityStructureFiller> Laid =
-      [];
+    [];
 
     protected override object? Invoke(MethodInfo? method, object?[]? args) {
       string name = method!.Name;
@@ -223,7 +220,8 @@ internal static class OlderFootprint {
         if (name == nameof(IBlockAccessor.GetBlockId))
           return Filler.Id;
       }
-      return name.StartsWith("get_")
+      return
+        name.StartsWith("get_")
         || name.StartsWith("Get")
         || name.StartsWith("Is")
         ? method.Invoke(Real, args)
