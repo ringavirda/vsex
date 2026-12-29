@@ -21,6 +21,7 @@ removed from inventories and chests. For an old world, wait or start a new one.
 ### Changed
 
 - A pipe or a machine reads a pressure under 1 atm in kPa, as `5.2 kPa`. Imperial reads psi as before.
+- The handbook page on ore, lime and burden starts with where to find iron ore.
 
 ### Fixed
 
