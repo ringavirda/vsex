@@ -53,6 +53,7 @@ public class BlockBuildMaterialGuards {
     ("furnace/puddlingpull", Iron),
     ("furnace/puddlingtop", Iron),
     ("furnace/puddlinghearth", Iron),
+    ("furnace/puddlinghearthmirror", Iron),
     ("furnace/twintubblower", Timber),
     ("furnace/twintubblowermirror", Timber),
     ("furnace/*", Masonry),
