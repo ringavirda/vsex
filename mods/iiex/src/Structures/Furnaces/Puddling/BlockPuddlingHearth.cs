@@ -390,14 +390,7 @@ public partial class BlockPuddlingHearth
   #region Interaction
 
   private Vec3i LocalOf(BlockPos principal, BlockPos clicked) =>
-    ExOrientation.RotateOffset(
-      new Vec3i(
-        clicked.X - principal.X,
-        clicked.Y - principal.Y,
-        clicked.Z - principal.Z
-      ),
-      -StructureAngle
-    );
+    PuddlingFrame.Of(this).Local(principal, clicked);
 
   /// <summary>Whether a clicked cell is the working door: the opening's cell or the one the leaf lifts into.</summary>
   private bool IsDoorCell(BlockPos principal, BlockPos clicked) =>

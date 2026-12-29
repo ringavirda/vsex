@@ -46,11 +46,16 @@ internal sealed record LiningFurnace(
   /// <summary>The first part of the refusal codes for a gap and a finished course.</summary>
   public string Refusals { get; init; } = "iiex-lining";
 
-  /// <summary>The puddling furnace's stack foot, one row for each turn of its hearth.</summary>
-  public static readonly IReadOnlyList<LiningFurnace> PuddlingFeet =
-  [
-    .. BandedBrick.Sides.Select((_, turn) => PuddlingFoot(turn * 90)),
-  ];
+  /// <summary>The puddling furnace's stack foot, one row for each turn of its hearth of the drawn hand.</summary>
+  public static readonly IReadOnlyList<LiningFurnace> PuddlingFeet = Turns(
+    false,
+    PuddlingFoot
+  );
+
+  private static readonly IReadOnlyList<LiningFurnace> MirroredFeet = Turns(
+    true,
+    PuddlingFoot
+  );
 
   /// <summary>The cold blast furnace: the six courses above the hearth part, and the throat's level above them,
   /// which takes no lining.</summary>
@@ -82,79 +87,41 @@ internal sealed record LiningFurnace(
     .. BandedBrick.Sides.Select((_, turn) => BlastHearth(turn * 90)),
   ];
 
-  /// <summary>The puddling furnace's hearth part, one row for each turn: the course from the bed up to the door's
-  /// lintel, and the course above it. The part keeps them, so no click is read against these rows; a click is asked
-  /// on its whole wall cells, clear of the door, its lever's chain and the bed.</summary>
-  public static readonly IReadOnlyList<LiningFurnace> PuddlingHearths =
-  [
-    .. BandedBrick.Sides.Select(
-      (_, turn) =>
-        Part(
-          block => block is BlockPuddlingHearth,
-          turn * 90,
-          [
-            (new Vec3i(0, 1, -2), "n", 1),
-            (new Vec3i(1, 1, -2), "n", 1),
-            (new Vec3i(1, 1, 0), "s", 1),
-            (new Vec3i(0, 1, 0), "s", 1),
-            (new Vec3i(0, 2, -2), "n", 1),
-            (new Vec3i(1, 2, -2), "n", 1),
-            (new Vec3i(1, 2, 0), "s", 1),
-            (new Vec3i(0, 2, 0), "s", 2),
-          ],
-          [
-            new Vec3i(0, 1, -2),
-            new Vec3i(1, 1, -2),
-            new Vec3i(1, 1, 0),
-            new Vec3i(0, 2, -2),
-            new Vec3i(1, 2, -2),
-          ]
-        )
-    ),
-  ];
+  /// <summary>The puddling furnace's hearth part, one row for each turn of the drawn hand: the course from the bed up
+  /// to the door's lintel, and the course above it. The part keeps them, so no click is read against these rows; a click
+  /// is asked on its whole wall cells, clear of the door, its lever's chain and the bed.</summary>
+  public static readonly IReadOnlyList<LiningFurnace> PuddlingHearths = Turns(
+    false,
+    HearthCourses
+  );
 
-  /// <summary>The puddling furnace's fire end, one row for each turn: the course from the grate up to the fire-hole's
-  /// lintel, and the course above it. The part keeps them, so no click is read against these rows; a click is asked on
-  /// every cell the part fills at both levels but the firing hole and the grate.</summary>
-  public static readonly IReadOnlyList<LiningFurnace> PuddlingFireboxes =
-  [
-    .. BandedBrick.Sides.Select(
-      (_, turn) =>
-        Part(
-          block => block is BlockPuddlingFirebox,
-          turn * 90,
-          [
-            (new Vec3i(0, 1, -2), "n", 1),
-            (new Vec3i(1, 1, -2), "n", 1),
-            (new Vec3i(-1, 1, -1), "w", 1),
-            (new Vec3i(1, 1, 0), "s", 1),
-            (new Vec3i(0, 1, 0), "s", 3),
-            (new Vec3i(1, 1, -1), "w", 2),
-            (new Vec3i(0, 2, -2), "n", 1),
-            (new Vec3i(1, 2, -2), "n", 1),
-            (new Vec3i(-1, 2, -1), "w", 1),
-            (new Vec3i(1, 2, 0), "s", 1),
-            (new Vec3i(0, 2, 0), "s", 2),
-          ],
-          [
-            new Vec3i(-1, 1, -2),
-            new Vec3i(0, 1, -2),
-            new Vec3i(1, 1, -2),
-            new Vec3i(-1, 1, -1),
-            new Vec3i(1, 1, -1),
-            new Vec3i(-1, 1, 0),
-            new Vec3i(1, 1, 0),
-            new Vec3i(-1, 2, -2),
-            new Vec3i(0, 2, -2),
-            new Vec3i(1, 2, -2),
-            new Vec3i(-1, 2, -1),
-            new Vec3i(-1, 2, 0),
-            new Vec3i(0, 2, 0),
-            new Vec3i(1, 2, 0),
-          ]
-        )
-    ),
-  ];
+  private static readonly IReadOnlyList<LiningFurnace> MirroredHearths = Turns(
+    true,
+    HearthCourses
+  );
+
+  /// <summary>The puddling furnace's fire end, one row for each turn of the drawn hand: the course from the grate up to
+  /// the fire-hole's lintel, and the course above it. The part keeps them, so no click is read against these rows; a
+  /// click is asked on every cell the part fills at both levels but the firing hole and the grate.</summary>
+  public static readonly IReadOnlyList<LiningFurnace> PuddlingFireboxes = Turns(
+    false,
+    FireboxCourses
+  );
+
+  private static readonly IReadOnlyList<LiningFurnace> MirroredFireboxes =
+    Turns(true, FireboxCourses);
+
+  /// <summary>The stack foot of a puddling furnace whose hearth stands in <paramref name="frame"/>.</summary>
+  public static LiningFurnace PuddlingFootOf(PuddlingFrame frame) =>
+    (frame.Mirrored ? MirroredFeet : PuddlingFeet)[frame.Angle / 90];
+
+  /// <summary>The puddling hearth part's courses in <paramref name="frame"/>.</summary>
+  public static LiningFurnace PuddlingHearthOf(PuddlingFrame frame) =>
+    (frame.Mirrored ? MirroredHearths : PuddlingHearths)[frame.Angle / 90];
+
+  /// <summary>The puddling fire end's courses in <paramref name="frame"/>.</summary>
+  public static LiningFurnace PuddlingFireboxOf(PuddlingFrame frame) =>
+    (frame.Mirrored ? MirroredFireboxes : PuddlingFireboxes)[frame.Angle / 90];
 
   /// <summary>The cupola's hearth part, one row for each turn as <see cref="BlastHearths"/>: its course at the level
   /// of the tap and its course at the level of the tuyeres. The floor lies under the sand and takes no
@@ -196,6 +163,7 @@ internal sealed record LiningFurnace(
     Blast,
     Cupola,
     .. PuddlingFeet,
+    .. MirroredFeet,
   ];
 
   /// <summary>The levels of the courses that take a lining, lowest first.</summary>
@@ -235,6 +203,75 @@ internal sealed record LiningFurnace(
       Refusals = "iiex-lining-foot",
     };
   }
+
+  // One row for each turn of one hand, in the order of BandedBrick.Sides.
+  private static IReadOnlyList<LiningFurnace> Turns(
+    bool mirrored,
+    System.Func<PuddlingFrame, LiningFurnace> of
+  ) =>
+    [
+      .. BandedBrick.Sides.Select(
+        (_, turn) => of(new PuddlingFrame(turn * 90, mirrored))
+      ),
+    ];
+
+  private static LiningFurnace HearthCourses(PuddlingFrame frame) =>
+    Part(
+      block => block is BlockPuddlingHearth,
+      frame,
+      [
+        (new Vec3i(0, 1, -2), "n", 1),
+        (new Vec3i(1, 1, -2), "n", 1),
+        (new Vec3i(1, 1, 0), "s", 1),
+        (new Vec3i(0, 1, 0), "s", 1),
+        (new Vec3i(0, 2, -2), "n", 1),
+        (new Vec3i(1, 2, -2), "n", 1),
+        (new Vec3i(1, 2, 0), "s", 1),
+        (new Vec3i(0, 2, 0), "s", 2),
+      ],
+      [
+        new Vec3i(0, 1, -2),
+        new Vec3i(1, 1, -2),
+        new Vec3i(1, 1, 0),
+        new Vec3i(0, 2, -2),
+        new Vec3i(1, 2, -2),
+      ]
+    );
+
+  private static LiningFurnace FireboxCourses(PuddlingFrame frame) =>
+    Part(
+      block => block is BlockPuddlingFirebox,
+      frame,
+      [
+        (new Vec3i(0, 1, -2), "n", 1),
+        (new Vec3i(1, 1, -2), "n", 1),
+        (new Vec3i(-1, 1, -1), "w", 1),
+        (new Vec3i(1, 1, 0), "s", 1),
+        (new Vec3i(0, 1, 0), "s", 3),
+        (new Vec3i(1, 1, -1), "w", 2),
+        (new Vec3i(0, 2, -2), "n", 1),
+        (new Vec3i(1, 2, -2), "n", 1),
+        (new Vec3i(-1, 2, -1), "w", 1),
+        (new Vec3i(1, 2, 0), "s", 1),
+        (new Vec3i(0, 2, 0), "s", 2),
+      ],
+      [
+        new Vec3i(-1, 1, -2),
+        new Vec3i(0, 1, -2),
+        new Vec3i(1, 1, -2),
+        new Vec3i(-1, 1, -1),
+        new Vec3i(1, 1, -1),
+        new Vec3i(-1, 1, 0),
+        new Vec3i(1, 1, 0),
+        new Vec3i(-1, 2, -2),
+        new Vec3i(0, 2, -2),
+        new Vec3i(1, 2, -2),
+        new Vec3i(-1, 2, -1),
+        new Vec3i(-1, 2, 0),
+        new Vec3i(0, 2, 0),
+        new Vec3i(1, 2, 0),
+      ]
+    );
 
   private static LiningFurnace CupolaTop(int angle) {
     BlockPos Turned(int x, int z) =>
@@ -366,58 +403,53 @@ internal sealed record LiningFurnace(
       select (new Vec3i(at.X, at.Y, at.Z), course.Value),
     ];
 
-  // A part whose courses are its levels; cells and asked are drawn unturned.
+  // A part whose courses are its levels; cells and asked are drawn, in the frame of neither hand nor turn.
   private static LiningFurnace Part(
     System.Func<Block, bool> isPart,
-    int angle,
+    PuddlingFrame frame,
     (Vec3i At, string Side, int Faces)[] cells,
     Vec3i[] asked
   ) {
-    BlockPos Turned(Vec3i at) =>
-      ExOrientation.GlobalPos(new BlockPos(0, 0, 0), at.X, at.Y, at.Z, angle);
     ILookup<int, LiningCell> courses = cells.ToLookup(
       c => c.At.Y,
       c => new LiningCell(
-        Turned(c.At),
+        frame.At(new BlockPos(0, 0, 0), c.At),
         BandedBrick.Lined,
-        ExOrientation.RotateSideWord(c.Side, angle),
+        frame.Side(c.Side),
         c.Faces,
         false
       )
     );
+    PuddlingFrame hand = frame with { Angle = 0 };
     return new LiningFurnace(
       isPart,
-      AskedOn(asked, angle),
+      AskedOn(asked.Select(hand.Offset), frame.Angle),
       y => [.. courses[y]],
       lining => LiningCourse.Bill(lining.Sum(c => c.Faces)),
       TakesHooped: false
     );
   }
 
-  private static LiningFurnace PuddlingFoot(int angle) {
-    BlockPos Turned(Vec3i at) =>
-      ExOrientation.GlobalPos(new BlockPos(0, 0, 0), at.X, at.Y, at.Z, angle);
-    Vec3i Offset(Vec3i at) {
-      BlockPos pos = Turned(at);
-      return new Vec3i(pos.X, pos.Y, pos.Z);
-    }
+  private static LiningFurnace PuddlingFoot(PuddlingFrame frame) {
+    BlockPos Turned(Vec3i at) => frame.At(new BlockPos(0, 0, 0), at);
     BlockFacing Facing(string side) =>
-      BlockFacing.FromFirstLetter(ExOrientation.RotateSideWord(side, angle));
+      BlockFacing.FromFirstLetter(frame.Side(side));
     return Foot(
       block =>
-        block is BlockPuddlingHearth hearth && hearth.StructureAngle == angle,
+        block is BlockPuddlingHearth hearth
+        && PuddlingFrame.Of(hearth) == frame,
       [
         .. StackFoot
           .Rows.Where(r => r.Lines)
           .Select(r => new LiningCell(
             Turned(r.Cell),
             r.Floor ? BandedBrick.LinedTop : BandedBrick.Lined,
-            ExOrientation.RotateSideWord(r.Side, angle),
+            frame.Side(r.Side),
             1,
             false
           )),
       ],
-      [.. StackFoot.Rows.Select(r => Offset(r.Cell))]
+      [.. StackFoot.Rows.Select(r => frame.Offset(r.Cell))]
     ) with {
       Bricks = StackFoot.CommonBricks,
       Corners =
@@ -429,8 +461,8 @@ internal sealed record LiningFurnace(
             Facing(c.Second)
           );
           return first.Axis == EnumAxis.X
-            ? (Offset(c.Cell), first, second)
-            : (Offset(c.Cell), second, first);
+            ? (frame.Offset(c.Cell), first, second)
+            : (frame.Offset(c.Cell), second, first);
         }),
       ],
     };

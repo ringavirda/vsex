@@ -65,20 +65,17 @@ public class BlockEntityPuddlingFurnace
 
   #region Casing cells
 
-  private int Angle => (Block as BlockPuddlingHearth)?.StructureAngle ?? 0;
+  private PuddlingFrame Frame => PuddlingFrame.Of(Block);
 
   /// <summary>The fit states of the hearth part's cells.</summary>
   public PartCasing Casing { get; } = new(PuddlingCasingLayout.HearthPart);
 
   /// <inheritdoc/>
-  public BlockPos CellPos(PuddlingCasingLayout.Row row) {
-    Vec3i local = PuddlingCasingLayout.LocalOf(row);
-    return ExOrientation.GlobalPos(Pos, local.X, local.Y, local.Z, Angle);
-  }
+  public BlockPos CellPos(PuddlingCasingLayout.Row row) =>
+    Frame.At(Pos, PuddlingCasingLayout.LocalOf(row));
 
   /// <inheritdoc/>
-  public string FaceOf(PuddlingCasingLayout.Row row) =>
-    ExOrientation.RotateSideWord(row.Side, Angle);
+  public string FaceOf(PuddlingCasingLayout.Row row) => Frame.Side(row.Side);
 
   /// <inheritdoc/>
   public void CasingChanged() => MarkDirty();
@@ -91,11 +88,7 @@ public class BlockEntityPuddlingFurnace
     string Side
   )> CasingCells() {
     foreach (PuddlingCasingLayout.Row row in PuddlingCasingLayout.Rows)
-      yield return (
-        row,
-        ExOrientation.GlobalPos(Pos, row.Cell.X, row.Cell.Y, row.Cell.Z, Angle),
-        row.Side
-      );
+      yield return (row, Frame.At(Pos, row.Cell), row.Side);
   }
 
   /// <summary>The cased cell at a world position.</summary>
@@ -115,22 +108,17 @@ public class BlockEntityPuddlingFurnace
   /// <summary>The fire end part of the furnace, or null when none stands at its place.</summary>
   public BlockEntityPuddlingFirebox? FirePart =>
     Api?.World.BlockAccessor.GetBlockEntity(
-      ExOrientation.GlobalPos(
-        Pos,
-        PuddlingCasingLayout.FirePrincipal.X,
-        PuddlingCasingLayout.FirePrincipal.Y,
-        PuddlingCasingLayout.FirePrincipal.Z,
-        Angle
-      )
+      Frame.At(Pos, PuddlingCasingLayout.FirePrincipal)
     ) as BlockEntityPuddlingFirebox;
 
   /// <summary>The world cell of a stack foot row, turned with the structure.</summary>
-  public BlockPos FootCellPos(StackFoot.Row row) =>
-    ExOrientation.GlobalPos(Pos, row.Cell.X, row.Cell.Y, row.Cell.Z, Angle);
+  public BlockPos FootCellPos(StackFoot.Row row) => Frame.At(Pos, row.Cell);
 
   /// <summary>The wall a stack foot row's block faces, a letter of <see cref="BandedBrick.Sides"/>, turned with the structure.</summary>
-  public string FootSide(StackFoot.Row row) =>
-    ExOrientation.RotateSideWord(row.Side, Angle);
+  public string FootSide(StackFoot.Row row) => Frame.Side(row.Side);
+
+  // The kind a stack foot row's block is placed as, without the lined suffix.
+  internal string FootKind(StackFoot.Row row) => Frame.KindDrawn(row.Kind);
 
   private IReadOnlyList<(StackFoot.Row Row, StackFoot.Held? Held)> FootHeld(
     IBlockAccessor blocks
@@ -139,7 +127,12 @@ public class BlockEntityPuddlingFurnace
       .. StackFoot.Rows.Select(row =>
         (
           row,
-          StackFoot.Read(blocks.GetBlock(FootCellPos(row)), row, FootSide(row))
+          StackFoot.Read(
+            blocks.GetBlock(FootCellPos(row)),
+            row,
+            FootSide(row),
+            FootKind(row)
+          )
         )
       ),
     ];
@@ -210,7 +203,7 @@ public class BlockEntityPuddlingFurnace
   /// <see cref="PuddlingHearthLayout.LinedCourses"/>.</summary>
   public int LinedCourses => _lining.Lined;
 
-  LiningFurnace ILinedPart.Lining => LiningFurnace.PuddlingHearths[Angle / 90];
+  LiningFurnace ILinedPart.Lining => LiningFurnace.PuddlingHearthOf(Frame);
 
   /// <inheritdoc/>
   int? ILinedPart.CourseAt(BlockPos cell) =>
@@ -314,7 +307,7 @@ public class BlockEntityPuddlingFurnace
       this,
       _glow,
       ref _litGlow,
-      [.. PuddlingHearthLayout.GlowCells().Select(GlobalOf)]
+      [.. PuddlingHearthLayout.GlowCells().Select(c => Frame.At(Pos, c))]
     );
     LiningCourse.ReleaseCorners(Api, Pos);
     DisposeClient();
@@ -412,17 +405,7 @@ public class BlockEntityPuddlingFurnace
 
   private static readonly Vec3i PullCell = new(3, 1, 1);
 
-  private BlockPos PullPos {
-    get {
-      Vec3i off = ExOrientation.RotateOffset(
-        PullCell.X,
-        PullCell.Y,
-        PullCell.Z,
-        ExOrientation.AngleFromSide(Block.Variant["side"])
-      );
-      return Pos.AddCopy(off.X, off.Y, off.Z);
-    }
-  }
+  private BlockPos PullPos => Frame.At(Pos, PullCell);
 
   /// <summary>The pull's cell holds a pull facing as the hearth with its chain hung.</summary>
   protected override string? UnfinishedReason(BlockPos at) {
@@ -479,7 +462,8 @@ public class BlockEntityPuddlingFurnace
       Block.Variant["side"],
       at =>
         Api.World.BlockAccessor.GetBlockEntity(at)
-          is BlockEntityStackDamper { IsConstructed: true }
+          is BlockEntityStackDamper { IsConstructed: true },
+      Frame.Mirrored
     );
     if (
       Api.Side == EnumAppSide.Server
@@ -496,20 +480,13 @@ public class BlockEntityPuddlingFurnace
   // Both chunk corners of the ring's square: it is narrower than a chunk, so it spans no third one a side.
   private bool ChimneyLoaded() {
     foreach (int x in (ReadOnlySpan<int>)[2, 4])
-      foreach (int z in (ReadOnlySpan<int>)[-2, 0]) {
-        Vec3i off = ExOrientation.RotateOffset(
-          x,
-          0,
-          z,
-          ExOrientation.AngleFromSide(Block.Variant["side"])
-        );
+      foreach (int z in (ReadOnlySpan<int>)[-2, 0])
         if (
           Api.World.BlockAccessor.GetChunkAtBlockPos(
-            Pos.AddCopy(off.X, off.Y, off.Z)
+            Frame.At(Pos, new Vec3i(x, 0, z))
           ) == null
         )
           return false;
-      }
     return true;
   }
 
@@ -551,13 +528,8 @@ public class BlockEntityPuddlingFurnace
   }
 
   private bool InBore(BlockPos pos) {
-    Vec3i off = ExOrientation.RotateOffset(
-      3,
-      0,
-      -1,
-      ExOrientation.AngleFromSide(Block.Variant["side"])
-    );
-    return pos.X == Pos.X + off.X && pos.Z == Pos.Z + off.Z;
+    BlockPos bore = Frame.At(Pos, new Vec3i(3, 0, -1));
+    return pos.X == bore.X && pos.Z == bore.Z;
   }
 
   /// <summary>Reads the chimney's height ahead of the base's look for the damper over it.</summary>
@@ -974,7 +946,7 @@ public class BlockEntityPuddlingFurnace
 
   /// <inheritdoc/>
   internal override IEnumerable<FlameLick> BridgeLicks =>
-    PuddlingHearthLayout.BridgeLicks;
+    PuddlingHearthLayout.BridgeLicks.Select(Frame.Lick);
 
   /// <inheritdoc/>
   internal override double ChamberTop => PuddlingHearthLayout.GrateRoof;
@@ -985,7 +957,7 @@ public class BlockEntityPuddlingFurnace
   /// <inheritdoc/>
   protected override (double X0, double Z0, double X1, double Z1) GratePlan(
     Vec3i cell
-  ) => PuddlingHearthLayout.GratePlan;
+  ) => Frame.Plan(PuddlingHearthLayout.GratePlan);
 
   /// <inheritdoc/>
   protected override void ApplyProcessTemperature(float targetTemp, float hours) {
@@ -1045,7 +1017,10 @@ public class BlockEntityPuddlingFurnace
 
   private void RelightLitCells() {
     byte before = _litGlow;
-    BlockPos[] cells = [.. PuddlingHearthLayout.GlowCells().Select(GlobalOf)];
+    BlockPos[] cells =
+    [
+      .. PuddlingHearthLayout.GlowCells().Select(c => Frame.At(Pos, c)),
+    ];
     if (Api!.Side == EnumAppSide.Client) {
       _litGlow = _savedGlow ?? GlowLightLevel;
       GlowRelight.Follow(this, before, _litGlow, cells);
@@ -1254,14 +1229,7 @@ public class BlockEntityPuddlingFurnace
 
   /// <summary>The cell the tap's spout reaches, one step out of the front wall: the bowl cell of the ladle that
   /// receives the cinder.</summary>
-  public BlockPos ReceiverPos =>
-    ExOrientation.GlobalPos(
-      Pos,
-      0,
-      0,
-      1,
-      (Block as BlockPuddlingHearth)?.StructureAngle ?? 0
-    );
+  public BlockPos ReceiverPos => Frame.At(Pos, new Vec3i(0, 0, 1));
 
   /// <summary>The shank ladle standing at <see cref="ReceiverPos"/>, or null when none does.</summary>
   public BlockEntityShankLadle? Ladle =>
@@ -1518,7 +1486,7 @@ public class BlockEntityPuddlingFurnace
       );
   }
 
-  private LiningFurnace FootLining => LiningFurnace.PuddlingFeet[Angle / 90];
+  private LiningFurnace FootLining => LiningFurnace.PuddlingFootOf(Frame);
 
   private static void AppendCharge(StringBuilder sb, PuddlingHearth bed) {
     sb.Append(

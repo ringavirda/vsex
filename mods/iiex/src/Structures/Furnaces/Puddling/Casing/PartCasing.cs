@@ -132,6 +132,7 @@ public sealed class PartCasing {
     ITesselatorAPI tesselator,
     Block block
   ) {
+    PuddlingFrame frame = PuddlingFrame.Of(block) with { Angle = 0 };
     MeshData? all = null;
     for (int i = 0; i < _rows.Count; i++) {
       if (_fits[i] == "")
@@ -141,7 +142,10 @@ public sealed class PartCasing {
       if (
         ExMeshCache.LoadShape(
           capi,
-          new AssetLocation("iiex", $"shapes/furnace/{row.Kind}.json")
+          new AssetLocation(
+            "iiex",
+            $"shapes/furnace/{frame.KindDrawn(row.Kind)}.json"
+          )
         )
         is not { } shape
       )
@@ -158,10 +162,10 @@ public sealed class PartCasing {
       cell.Rotate(
         new Vec3f(0.5f, 0.5f, 0.5f),
         0,
-        ExOrientation.AngleFromSide(row.Side) * GameMath.DEG2RAD,
+        ExOrientation.AngleFromSide(frame.Side(row.Side)) * GameMath.DEG2RAD,
         0
       );
-      Vec3i at = PuddlingCasingLayout.LocalOf(row);
+      Vec3i at = frame.Offset(PuddlingCasingLayout.LocalOf(row));
       cell.Translate(at.X, at.Y, at.Z);
       if (all == null)
         all = cell;

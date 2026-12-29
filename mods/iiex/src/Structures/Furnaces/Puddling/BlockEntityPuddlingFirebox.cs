@@ -47,27 +47,17 @@ public class BlockEntityPuddlingFirebox
 
   #region Casing cells
 
+  private PuddlingFrame Frame => PuddlingFrame.Of(Block);
+
   /// <summary>The fit states of the fire end's cells.</summary>
   public PartCasing Casing { get; } = new(PuddlingCasingLayout.FirePart);
 
   /// <inheritdoc/>
-  public BlockPos CellPos(PuddlingCasingLayout.Row row) {
-    Vec3i local = PuddlingCasingLayout.LocalOf(row);
-    return ExOrientation.GlobalPos(
-      Pos,
-      local.X,
-      local.Y,
-      local.Z,
-      (Block as BlockPuddlingFirebox)?.StructureAngle ?? 0
-    );
-  }
+  public BlockPos CellPos(PuddlingCasingLayout.Row row) =>
+    Frame.At(Pos, PuddlingCasingLayout.LocalOf(row));
 
   /// <inheritdoc/>
-  public string FaceOf(PuddlingCasingLayout.Row row) =>
-    ExOrientation.RotateSideWord(
-      row.Side,
-      (Block as BlockPuddlingFirebox)?.StructureAngle ?? 0
-    );
+  public string FaceOf(PuddlingCasingLayout.Row row) => Frame.Side(row.Side);
 
   /// <inheritdoc/>
   public void CasingChanged() => MarkDirty(true);
@@ -100,10 +90,7 @@ public class BlockEntityPuddlingFirebox
   /// above the principal.</summary>
   public int LinedCourses => _lining.Lined;
 
-  LiningFurnace ILinedPart.Lining =>
-    LiningFurnace.PuddlingFireboxes[
-      ((Block as BlockPuddlingFirebox)?.StructureAngle ?? 0) / 90
-    ];
+  LiningFurnace ILinedPart.Lining => LiningFurnace.PuddlingFireboxOf(Frame);
 
   /// <inheritdoc/>
   int? ILinedPart.CourseAt(BlockPos cell) =>
@@ -207,14 +194,7 @@ public class BlockEntityPuddlingFirebox
   public byte LitGlow => _litGlow;
 
   /// <summary>The cell that gives the light: the firing hole's.</summary>
-  public BlockPos GlowCell =>
-    ExOrientation.GlobalPos(
-      Pos,
-      BlockPuddlingFirebox.FireplaceCell.X,
-      BlockPuddlingFirebox.FireplaceCell.Y,
-      BlockPuddlingFirebox.FireplaceCell.Z,
-      (Block as BlockPuddlingFirebox)?.StructureAngle ?? 0
-    );
+  public BlockPos GlowCell => Frame.At(Pos, BlockPuddlingFirebox.FireplaceCell);
 
   // Publishes the live level and relights the firing hole when it moved; server only.
   private void FollowGlow() {

@@ -175,10 +175,16 @@ public static class StackFoot {
   /// <param name="row">The row.</param>
   /// <param name="side">The row's side turned with the structure.</param>
   /// <returns>Null when the block is no brick or foot block the row takes.</returns>
-  public static Held? Read(Block block, Row row, string side) {
+  public static Held? Read(
+    Block block,
+    Row row,
+    string side,
+    string? kind = null
+  ) {
     if (block.Code is not { } location)
       return null;
     string code = location.ToString();
+    string placed = kind ?? row.Kind;
     string[] reach = KindOf(row.Kind).ReachableFits;
     string? laid =
       location.Domain == "game" ? BandedBrick.BrickOf(location.Path) : null;
@@ -204,11 +210,11 @@ public static class StackFoot {
       if (row.Floor && !refractory)
         continue;
       for (int i = 0; i < reach.Length; i++) {
-        if (code == CodeFor(row.Kind, side, reach[i], brick))
+        if (code == CodeFor(placed, side, reach[i], brick))
           return new(i, brick, refractory);
         if (
           row.Wall
-          && code == CodeFor(row.Kind + LinedSuffix, side, reach[i], brick)
+          && code == CodeFor(placed + LinedSuffix, side, reach[i], brick)
         )
           return new(i, brick, true);
       }
