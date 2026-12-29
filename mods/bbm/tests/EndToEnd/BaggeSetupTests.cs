@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ExpandedLib.Catalogues;
 using ExpandedLib.Testing;
 using Xunit;
 
@@ -27,6 +28,8 @@ public class BaggeSetupTests : IDisposable {
         : throw new KeyNotFoundException(id),
     Recordings = Path.Combine(Tests, "Recordings"),
     ExlibVersion = "0.9.0",
+    // Without the roles the furnace's charging box refuses every fuel.
+    AfterLoad = world => MaterialRoleLoader.Load(world.Api),
   };
 
   public static IEnumerable<object[]> Rows() => SetupCases.In(Folder);
