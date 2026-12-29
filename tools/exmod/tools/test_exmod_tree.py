@@ -44,7 +44,8 @@ class TreeCommands(unittest.TestCase):
         # Mutation: the lib/ folder dropped from the path New-StarterMod is given. Fails here.
         dest = os.path.join(self.tmp, "starter")
         out = self.pwsh(f"Invoke-Starter @('{dest}')")
-        samples = read_json(TREE, "exmod.json")["samples"]
+        samples = [mod for mod, entry in read_json(TREE, "exmod.json")["samples"].items()
+                   if entry["path"].startswith("lib/samples/")]
         self.assertTrue(os.path.exists(os.path.join(dest, "exmod.json")), out)
         self.assertEqual(sorted(samples), sorted(read_json(dest, "exmod.json")["mods"]), out)
         version = read_json(TREE, "lib", "src", "ExpandedLib", "modinfo.json")["version"]

@@ -820,14 +820,15 @@ function Invoke-Starter([string[]]$Argv) {
   New-Item -ItemType Directory -Force -Path $dest | Out-Null
   $repoName = Split-Path $dest -Leaf
 
-  # Every sample exlib's own exmod.json names, in manifest order. $sampleFolderToId maps each
+  # Every sample exlib's own exmod.json names under lib/samples, in manifest order; one that stands
+  # elsewhere may need a mod the starter does not hold. $sampleFolderToId maps each
   # sample's folder name (its samples/<Folder> path) to the mod id this starter gives it, for
   # Set-CrossSampleReferences to rewrite a same-repo ProjectReference by.
   $exlibManifest = Get-Content (Join-Path $exlibRoot 'exmod.json') -Raw | ConvertFrom-Json
   if (-not $exlibManifest.PSObject.Properties['samples'] -or -not @($exlibManifest.samples.PSObject.Properties)) {
     throw "exlib checkout at $exlibRoot names no samples."
   }
-  $sampleEntries = @($exlibManifest.samples.PSObject.Properties)
+  $sampleEntries = @($exlibManifest.samples.PSObject.Properties | Where-Object { $_.Value.path -like 'lib/samples/*' })
   $sampleIds = @($sampleEntries | ForEach-Object { $_.Name })
   $sampleFolderToId = @{}
   foreach ($p in $sampleEntries) { $sampleFolderToId[(Split-Path $p.Value.path -Leaf)] = $p.Name }

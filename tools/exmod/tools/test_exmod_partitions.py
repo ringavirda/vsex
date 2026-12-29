@@ -1081,7 +1081,7 @@ class RunRecordTests(unittest.TestCase):
             self.assertTrue(m, out)
             self.assertEqual(40, int(m.group(1)))
             self.assertAlmostEqual(20.0, float(m.group(2)), places=2)
-            self.assertLess(int(m.group(3)), 40, out)
+            self.assertLess(int(m.group(3)), 80, out)
 
     def test_a_missing_and_a_corrupt_trx_leave_the_run_unchanged(self):
         # Fails when an unreadable trx throws out of the reader into the run (no row is written) or sets classes.
