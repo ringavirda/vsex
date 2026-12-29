@@ -58,11 +58,6 @@ internal static class OlderFootprint {
       return true;
     }
 
-    StructureFillers.PlaceFillers(
-      world,
-      principal,
-      laid.Where(c => free.Contains(c.Pos))
-    );
     foreach (FillerCell cell in laid) {
       if (
         free.Contains(cell.Pos)
@@ -76,7 +71,12 @@ internal static class OlderFootprint {
       }
       StructureFillers.Lay(be, cell);
     }
-    CellSplitBlocks.Restand(ba, principal);
+    // Last, so that a free cell marks the machine until the rest is done.
+    StructureFillers.PlaceFillers(
+      world,
+      principal,
+      laid.Where(c => free.Contains(c.Pos))
+    );
     api.Logger.Notification(
       "[exlib] {0} at {1}: {2} of its {3} filler cells were gone and are laid again.",
       block.Code,

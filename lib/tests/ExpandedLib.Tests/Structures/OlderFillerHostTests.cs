@@ -271,14 +271,21 @@ public class OlderFillerHostTests {
   private const string OneSided =
     """[ { "x": 0, "y": 0, "z": 1 }, { "x": 0, "y": 0, "z": 2 } ]""";
 
-  private sealed class HostedBehavior(BlockEntity be)
-    : BlockEntityBehavior(be) { }
+  private sealed class HostedBehavior(BlockEntity be, bool fails)
+    : BlockEntityBehavior(be) {
+    public override void Initialize(ICoreAPI api, JsonObject properties) {
+      base.Initialize(api, properties);
+      if (fails)
+        throw new InvalidOperationException("no start here");
+    }
+  }
 
   private sealed class Rig : IDisposable {
     // Its west neighbour cell is in another chunk column.
     public readonly BlockPos At = new(3 * GlobalConstants.ChunkSize, 5, 112);
     public readonly TestWorld World = new();
     public readonly Machine Block;
+    public bool HostedFails;
     private readonly Machine _asCurrent;
     private readonly int _turn;
 
@@ -297,7 +304,7 @@ public class OlderFillerHostTests {
       );
       World.RegisterBlockEntityBehaviorFactory(
         Hosted,
-        be => new HostedBehavior(be)
+        be => new HostedBehavior(be, HostedFails)
       );
       World.Filler.EntityClass = "test.Filler";
       World.Register(World.Filler);
@@ -738,6 +745,23 @@ public class OlderFillerHostTests {
     rig.Open();
 
     Assert.Equal(0, live.Placed);
+    Assert.Equal(placed, rig.Cells());
+  }
+
+  [Fact]
+  public void Healing_cut_short_is_finished_at_the_next_load() {
+    using var rig = new Rig(typeof(OwnStructureAngle));
+    string[] placed = rig.Cells();
+    rig.OpenOnCurrent();
+    rig.HostedFails = true;
+    rig.World.Log.Expect(EnumLogType.Warning, "no start here");
+
+    rig.Open();
+
+    Assert.Equal("u", rig.Filler(Above).PortFace);
+    Assert.True(rig.IsAir(Beside));
+    rig.HostedFails = false;
+    rig.Open();
     Assert.Equal(placed, rig.Cells());
   }
 
