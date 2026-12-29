@@ -51,7 +51,7 @@ internal sealed class StuckSnowAtLoad : ChunkColumnSweeperModSystem {
     IBlockAccessor ba = _sapi.World.BlockAccessor;
     // A position whose chunk has gone reads as air and is noted again when it loads.
     foreach (BlockPos pos in _due)
-      if (_bare.TryGetValue(ba.GetBlockId(pos), out int bare))
+      if (_bare.TryGetValue(ba.GetBlock(pos).BlockId, out int bare))
         ba.ExchangeBlock(bare, pos);
     _due.Clear();
   }

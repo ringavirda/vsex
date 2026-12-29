@@ -25,6 +25,7 @@ public class SlagFacingTests(SlagFacingWorld shared)
     params string[] codes
   ) {
     var world = new TestWorld();
+    world.Mods.Add("iiex", "1.0.0", true, "exlib");
     world.RegisterClasses(
       typeof(BlockExStairs).Assembly,
       typeof(IronIndustryExpandedModSystem).Assembly

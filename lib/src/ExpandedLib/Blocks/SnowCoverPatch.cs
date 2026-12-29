@@ -68,8 +68,11 @@ internal static class SnowCoverPatch {
     return bare?.EntityClass == block.EntityClass ? bare : null;
   }
 
-  private static Block? Cover(IWorldAccessor world, Block block, string state) =>
-    world.GetBlock(block.WithVariant("cover", state));
+  private static Block? Cover(
+    IWorldAccessor world,
+    Block block,
+    string state
+  ) => world.GetBlock(block.WithVariant("cover", state));
 
   private static bool DependsOnExlib(IModLoader mods, string domain) =>
     domain == ExlibDomain
