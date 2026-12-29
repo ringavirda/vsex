@@ -6,10 +6,10 @@ order: 0
 
 Vanilla iron ore lies in level discs one block thick, buried in the rock and mostly found one at a time. A blast
 furnace eats far more than that, so the mod adds two large bodies of iron ore: the **ironstone seam**, a sloping sheet that
-can come up to the grass, and the **massive hematite flat**, a small rich lens hidden in limestone. Vanilla's own iron ore is
+can come up to the grass, and **massive hematite**, a small rich lens hidden in limestone. Vanilla's own iron ore is
 left as it was, and either kind will feed a furnace.
 
-| | Ironstone seam | Massive hematite flat |
+| | Ironstone seam | Massive hematite |
 |---|---|---|
 | Rock | claystone, shale, sandstone, conglomerate | limestone |
 | Rock with Geology Additions | also mudstone and siltstone | also dolostone |
@@ -31,14 +31,19 @@ surface, and they thicken towards that line. Right-click one to pick it up: it i
 
 The top edge of a seam is set by height, not by the ground above it. In a world of the default height, with the sea at 110, it
 lies between about y 108 and y 137. Low country cuts across it and shows it. Under high ground the
-same seam is there with nothing to see on top.
+same seam is there with nothing to see on top. Most loose ironstone therefore lies between a few blocks under sea level and 10 blocks
+above it, on ground lower than the country around.
+
+Seams are large and far apart. In two worlds measured at the Normal setting, 4 by 4 km of each, the nearest ironstone was about a
+kilometre from an average spot, and more than 2 km from one spot in ten. Several pieces of seam often lie
+close together, so search around the first one before travelling on.
 
 In shale the first few blocks at the surface may have weathered to vanilla's poor or medium limonite. The strip is deepest in hot, dry country
 and missing in cold, wet country. Dig under it and the ironstone begins.
 
 ## Finding massive hematite
 
-Nothing on the surface gives it away. Take readings with the prospecting pick over limestone, then sink a shaft where the
+It is much the rarer of the two: the same two worlds held one lens between them. Nothing on the surface gives it away. Take readings with the prospecting pick over limestone, then sink a shaft where the
 reading is best. It starts 12 to 40 blocks down.
 
 ## Reading the prospecting pick
