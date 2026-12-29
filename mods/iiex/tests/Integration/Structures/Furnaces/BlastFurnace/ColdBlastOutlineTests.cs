@@ -450,9 +450,8 @@ public class ColdBlastOutlineTests(IiexWorld shared) : IClassFixture<IiexWorld> 
     );
   }
 
-  // Fails when an empty cell of the wall is tinted as the first refractory brick in place of a lined one
-  // (mutant: the hearth's multiblockOutlineAs attribute dropped), or as the first lined brick in place of the
-  // cream one the bare hearth shows (mutant: its multiblockOutlineVariant attribute dropped).
+  // Fails when an empty wall cell is tinted as an unlined brick (mutant: multiblockOutlineAs dropped) or as
+  // the first lined brick, not the bare hearth's cream one (mutant: multiblockOutlineVariant dropped).
   [Fact]
   public void An_empty_lining_cell_is_outlined_as_lined_brick() {
     var wall = new Wall();

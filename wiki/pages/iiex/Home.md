@@ -5,6 +5,11 @@ hammers, now it's time to expand that. Increase your iron output with blast furn
 puddle blooms and roll them into bars of higher quality. All that you need to start your own industrial revolution:
 stop surviving and start conquering this new harsh world.
 
+## Where to find the ore
+
+A blast furnace needs far more iron ore than the base game's deposits give at once. The mod adds two large bodies of it, and
+[[Ore seams]] tells how to find and mine them.
+
 ## For server owners
 
 The values a server can change, other mods' ores and the recipe costs are in [[Settings for server owners]].

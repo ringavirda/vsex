@@ -32,6 +32,10 @@ public class ExWorldStateTests {
       "the game's own clip names, constants of the game that no world changes",
     ["ExpandedLib.Helpers.ItemViewsPass.Originals"] = WeakByWorld,
     ["ExpandedLib.Helpers.TongViews.Shaped"] = WeakByWorld,
+    ["ExpandedLib.Structures.OlderFillerHost.Turns"] =
+      "how a loaded class tells its angle, read once a class and the same in every world",
+    ["ExpandedLib.FastForwarding.FastForwardModes.OlderTypes"] =
+      "whether a loaded class was compiled against an older exlib, the same in every world",
     ["ExpandedLib.Structures.FreeCellCollisionPatch._owner"] = Scratch,
     ["ExpandedLib.Structures.FreeCellCollisionPatch._found"] = Scratch,
     ["ExpandedLib.Structures.FreeCellRayPatch._box"] = Scratch,

@@ -128,7 +128,8 @@
     "CoreOracleTests": 18
   },
   "affectedSetups": [
-    { "class": "IiexSetupTests", "files": "mods/iiex/tests/EndToEnd/live/setups", "recordings": "mods/iiex/tests/EndToEnd/Recordings" }
+    { "class": "IiexSetupTests", "files": "mods/iiex/tests/EndToEnd/live/setups", "recordings": "mods/iiex/tests/EndToEnd/Recordings" },
+    { "class": "BaggeSetupTests", "files": "mods/bbm/tests/EndToEnd/live/setups", "recordings": "mods/bbm/tests/EndToEnd/Recordings" }
   ],
   "affectedMembers": ["IiexConfig"],
   "affectedAlways": [

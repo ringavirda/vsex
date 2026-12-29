@@ -1,0 +1,1939 @@
+{
+  "setup": "bagge-blower-furnace",
+  "description": "A north Bagge Blower blows a lit cold blast furnace on charcoal through a cast main to both its tuyeres. At a third of full speed, 10 turns a minute, the main reads 130 L/s and 0.2 kPa, and after 600 s the hearth is still under the melt point of 1482 C. At full speed, 30 turns, the main reads 391 L/s and 1.9 kPa and the hearth passes the melt point and melts. Stand-ins: the walls and pipes are laid by the setup, the furnace is completed by the setup after part of its stages is paid, the blower is completed by the setup and the shaft is turned by a source of the harness.",
+  "mods": [
+    "iiex",
+    "bbm"
+  ],
+  "game": "1.22",
+  "timeout": 2400,
+  "plot": [
+    32,
+    24,
+    40
+  ],
+  "load": [
+    "game:torch-basic-lit-up",
+    "game:clay-fire",
+    "game:wrench-iron",
+    "game:claybricks-good-fire"
+  ],
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          10,
+          0,
+          10
+        ],
+        "to": [
+          31,
+          0,
+          34
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "furnace",
+        "code": "iiex:furnace-coldblasthearth-n",
+        "at": [
+          20,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "pass-n",
+        "code": "iiex:pipe-cast-passthrough-fire-ns",
+        "at": [
+          20,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "pass-s",
+        "code": "iiex:pipe-cast-passthrough-fire-ns",
+        "at": [
+          20,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "door",
+        "code": "iiex:furnace-coldblasttop-n",
+        "at": [
+          19,
+          11,
+          20
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:burnedbrick-cream",
+          "count": 44
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 24
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 9
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:burnedbrick-cream",
+          "count": 45
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 23
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 9
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:cast-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "furnace"
+        },
+        "with": {
+          "stack": "iiex:cast-tuyere"
+        },
+        "returns": true
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          1,
+          17
+        ],
+        "to": [
+          23,
+          1,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          2,
+          17
+        ],
+        "to": [
+          23,
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          3,
+          17
+        ],
+        "to": [
+          19,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          21,
+          3,
+          17
+        ],
+        "to": [
+          23,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          1,
+          23
+        ],
+        "to": [
+          23,
+          1,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          2,
+          23
+        ],
+        "to": [
+          23,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          17,
+          3,
+          23
+        ],
+        "to": [
+          19,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:claybricks-good-fire",
+        "from": [
+          21,
+          3,
+          23
+        ],
+        "to": [
+          23,
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          1,
+          21
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "returns": true,
+        "face": "e"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          2,
+          21
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "returns": true,
+        "face": "e"
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          23,
+          3,
+          21
+        ],
+        "with": {
+          "stack": "iiex:band"
+        },
+        "offHand": {
+          "stack": "game:hammer-iron"
+        },
+        "returns": true,
+        "face": "e"
+      }
+    },
+    {
+      "complete": {
+        "of": "furnace"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "control": "tunneldoor",
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "IsOpen",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "furnace"
+        },
+        "member": "BedBoxesLeft",
+        "equals": 0
+      }
+    },
+    {
+      "place": {
+        "id": "blower",
+        "code": "bbm:blower-fire-n",
+        "at": [
+          22,
+          1,
+          28
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "place": {
+        "id": "shaft",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          28,
+          1,
+          29
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "main",
+        "code": "iiex:pipe-cast-straight-we",
+        "from": [
+          21,
+          5,
+          28
+        ],
+        "via": [
+          [
+            20,
+            5,
+            28
+          ],
+          [
+            20,
+            3,
+            28
+          ]
+        ],
+        "to": [
+          20,
+          3,
+          24
+        ],
+        "open": [
+          {
+            "at": [
+              21,
+              5,
+              28
+            ],
+            "face": "e"
+          },
+          {
+            "at": [
+              20,
+              3,
+              24
+            ],
+            "face": "n"
+          }
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "round",
+        "code": "iiex:pipe-cast-straight-we",
+        "from": [
+          19,
+          3,
+          25
+        ],
+        "via": [
+          [
+            15,
+            3,
+            25
+          ],
+          [
+            15,
+            3,
+            15
+          ],
+          [
+            20,
+            3,
+            15
+          ]
+        ],
+        "to": [
+          20,
+          3,
+          16
+        ],
+        "open": [
+          {
+            "at": [
+              19,
+              3,
+              25
+            ],
+            "face": "e"
+          },
+          {
+            "at": [
+              20,
+              3,
+              16
+            ],
+            "face": "s"
+          }
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "shaft"
+        },
+        "network": "mpshaft",
+        "speed": 1.0472,
+        "torque": 800000
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "BlastPassing",
+          "equals": true
+        },
+        "max": 60
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "iiex:tool-rabble"
+        }
+      }
+    },
+    {
+      "use": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "seconds": 4.2,
+        "keys": [
+          "sneak"
+        ],
+        "face": "e",
+        "with": {
+          "stack": "game:torch-basic-lit-up"
+        },
+        "keep": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "furnace"
+        },
+        "member": "BlownIn",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "returns": true,
+        "with": {
+          "stack": "game:clay-fire",
+          "count": 4
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "furnace"
+        },
+        "member": "IronHole.IsPlugged",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true,
+        "with": {
+          "stack": "iiex:chargingbox"
+        }
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": true
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "game:charcoal",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "door"
+        },
+        "member": "CokeDue",
+        "equals": false
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    },
+    {
+      "use": {
+        "at": [
+          19,
+          -1,
+          8
+        ],
+        "face": "u",
+        "offHand": {
+          "stack": "iiex:burden",
+          "count": 12
+        },
+        "seconds": 0,
+        "keep": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "door"
+        },
+        "keep": true,
+        "returns": true,
+        "control": "tunneldoor"
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "door"
+          },
+          "member": "TankCount",
+          "equals": 0
+        },
+        "max": 300
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 599,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "member": "_lastSpeed",
+            "min": 1.037,
+            "max": 1.057
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              3,
+              24
+            ],
+            "network": "pipe",
+            "member": "State.FlowRate",
+            "min": 129.5,
+            "max": 131.5
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              3,
+              24
+            ],
+            "network": "pipe",
+            "member": "State.Pressure",
+            "min": 1.001,
+            "max": 1.004
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "furnace"
+            },
+            "member": "BlownIn",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "furnace"
+            },
+            "member": "BlastPassing",
+            "equals": true
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "furnace"
+            },
+            "member": "InternalTemperature",
+            "max": 1481
+          }
+        }
+      ]
+    },
+    {
+      "at": 600,
+      "step": {
+        "power": {
+          "at": {
+            "of": "shaft"
+          },
+          "network": "mpshaft",
+          "speed": 3.1416,
+          "torque": 800000
+        }
+      }
+    },
+    {
+      "at": 1099,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "member": "_lastSpeed",
+            "min": 3.132,
+            "max": 3.152
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              3,
+              24
+            ],
+            "network": "pipe",
+            "member": "State.FlowRate",
+            "min": 390.2,
+            "max": 392.2
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              3,
+              24
+            ],
+            "network": "pipe",
+            "member": "State.Pressure",
+            "min": 1.017,
+            "max": 1.021
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "furnace"
+            },
+            "member": "InternalTemperature",
+            "min": 1482
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "furnace"
+            },
+            "member": "State",
+            "equals": "Melting"
+          }
+        }
+      ]
+    }
+  ],
+  "seconds": 1100,
+  "record": {
+    "runs": {
+      "main": {},
+      "round": {}
+    },
+    "machines": {
+      "blower": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "blowing"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          }
+        }
+      },
+      "furnace": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsChoked",
+                  "equals": true
+                },
+                "word": "choked"
+              },
+              {
+                "when": {
+                  "member": "BlownIn",
+                  "equals": false
+                },
+                "word": "unlit"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Melting"
+                },
+                "word": "melting"
+              },
+              {
+                "when": {
+                  "member": "State",
+                  "equals": "Firing"
+                },
+                "word": "firing"
+              },
+              "idle"
+            ]
+          },
+          "charge": {
+            "member": "ShaftChargeUnits",
+            "unit": "u"
+          },
+          "temp": {
+            "member": "InternalTemperature",
+            "unit": "C"
+          },
+          "flame": {
+            "member": "_tickFlameTemp",
+            "unit": "C"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "third",
+      "says": "the hearth is under the melt point of 1482 C for as long as the blower turns at a third of its speed",
+      "window": "all",
+      "never": {
+        "all": [
+          {
+            "series": "blower.speed",
+            "max": 1.1
+          },
+          {
+            "series": "furnace.temp",
+            "min": 1482
+          }
+        ]
+      }
+    },
+    {
+      "id": "full",
+      "says": "the furnace melts through the steady window",
+      "window": "steady",
+      "always": {
+        "series": "furnace.state",
+        "equals": "melting"
+      }
+    }
+  ],
+  "steady": [
+    1070,
+    1099
+  ]
+}

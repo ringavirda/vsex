@@ -756,6 +756,28 @@ for (const engine of engines) {
           await drawer.waitFor({ state: "hidden" });
         }));
 
+      it("enlarges a guide's screenshot on click and on Enter, and no crafting slot's picture", () =>
+        session(WIDE, async (r) => {
+          await open(r, "/current/iiex/guide/blastfurnace/");
+          const shot = r.page.locator(".guide-steps .pic.shot img").first();
+          const dialog = r.page.getByRole("dialog");
+          const small = (await shot.boundingBox()).width;
+          await shot.click();
+          await r.page.waitForFunction(
+            (least) => document.querySelector(".lightbox-image")?.getBoundingClientRect().width > least,
+            small * 3
+          );
+          assert.notEqual(await r.page.locator(".lightbox-caption").innerText(), "");
+          await r.page.keyboard.press("Escape");
+          await dialog.waitFor({ state: "detached" });
+          await shot.press("Enter");
+          await dialog.waitFor();
+          await r.page.keyboard.press("Escape");
+          await dialog.waitFor({ state: "detached" });
+          await open(r, "/current/iiex/guide/diagrams/");
+          assert.equal(await r.page.locator(".slot img[tabindex]").count(), 0);
+        }));
+
       it("closes the lightbox on Escape", () =>
         session(WIDE, async (r) => {
           await open(r, PAGES.blockCard);

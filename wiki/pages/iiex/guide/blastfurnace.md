@@ -6,7 +6,7 @@ read: "219d011373"
 A bloomery gives you one spongy lump at a time. The cold blast furnace gives you liquid iron, as much as you keep feeding it. It is a tower of brick on a hearth, strapped with iron bands, charged from the top and tapped at the bottom. It takes burden and fuel only; scrap is for the cupola.
 
 :::need
-- Boxes of :item[iiex:burden] and of fuel, each a full :item[iiex:chargingbox], from Ore, Lime and Burden
+- Boxes of :item[iiex:burden] and of fuel, each a full :item[iiex:chargingbox], from [Ore, Lime and Burden](/current/iiex/guide/orehandling/). For ore enough to fill the furnace, see [Ore seams](/current/iiex/mechanics/ore-seams/)
 - The tub blast machine and its pipe, from Air Supply
 - A canal under the iron tap, from the next page
 - 58 common bricks of one colour and 8 mortar to make the hearth

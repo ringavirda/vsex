@@ -51,8 +51,8 @@ brick, and two [[Sand Casting Bed]]s, each in a pit walled in stone four wide an
 6. Dig a pit on each side of the furnace and wall it in stone. Put a canal start under each tap's spout and run the
    canal to its pit. Place each bed by aiming its diagram at the pit floor with sand in the off hand, ram the rest of
    the sand in, and carve the main channel and the first two sows.
-7. Raise the bedding floor, lay crushed iron ore and crushed limestone on it, and dig the bed out with a shovel as
-   burden.
+7. Find ore enough for the furnace: [[Ore seams]] tells where it lies. Raise the bedding floor, lay crushed iron ore and
+   crushed limestone on it, and dig the bed out with a shovel as burden.
 8. Open the charging door with its lever and charge the shaft with the charging box: coke first, until the bottom
    course is coke across every column, then rounds of one box of coke and five boxes of burden. On charcoal a round is one box of
    fuel and three of burden. The door names the box that is due.

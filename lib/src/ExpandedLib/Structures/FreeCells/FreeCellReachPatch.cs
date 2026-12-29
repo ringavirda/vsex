@@ -73,7 +73,8 @@ internal static class FreeCellReachPatch {
       CellSplitBlocks.Track(__instance, (BlockPos)__args[1]);
   }
 
-  [HarmonyPatch]
+  /// <summary>The overrides of <see cref="Names"/> in the loaded assemblies. They are other mods' code, so each
+  /// is patched alone (<see cref="Apply"/>) and not with the assembly's <c>[HarmonyPatch]</c> classes.</summary>
   internal static class Overrides {
     private static readonly string[] Names =
     [
@@ -81,8 +82,11 @@ internal static class FreeCellReachPatch {
       nameof(Block.OnBlockRemoved),
     ];
 
-    /// <summary>The <c>OnBlockPlaced</c> and <c>OnBlockRemoved</c> each block class of the loaded assemblies
-    /// declares itself, the base <see cref="Block"/>'s excluded.</summary>
+    private static readonly object Gate = new();
+
+    /// <summary>The override of <see cref="Block"/>'s <c>OnBlockPlaced</c> and <c>OnBlockRemoved</c> each block
+    /// class of the loaded assemblies declares itself. An overload is none, and a generic class is left
+    /// out.</summary>
     internal static IEnumerable<MethodBase> Declared() =>
       AppDomain
         .CurrentDomain.GetAssemblies()
@@ -100,20 +104,63 @@ internal static class FreeCellReachPatch {
               | BindingFlags.DeclaredOnly
           )
         )
+        // The parameters are not read: an overload may take a type of an absent assembly.
         .Where(m =>
           !m.IsAbstract
           && Names.Contains(m.Name)
-          && m.GetParameters().Length >= 2
-        )
-        .Where(m =>
-          m.GetParameters()[0].ParameterType == typeof(IWorldAccessor)
-        )
-        .Where(m => m.GetParameters()[1].ParameterType == typeof(BlockPos))
-        .Cast<MethodBase>();
+          && m.GetBaseDefinition().DeclaringType == typeof(Block)
+        );
 
-    private static bool Prepare() => Declared().Any();
+    /// <summary>Patches each of <see cref="Declared"/> under <paramref name="harmony"/>'s id, one that is patched
+    /// already excepted. One that cannot be patched is left as it is, with a warning, and the rest go
+    /// on.</summary>
+    /// <param name="harmony">The id whose <c>UnpatchAll</c> takes the patches off.</param>
+    /// <param name="logger">Receives one warning for each method that cannot be patched.</param>
+    /// <param name="loader">Names the mod a method belongs to; a method of no loaded mod's own assembly is named
+    /// by its assembly.</param>
+    internal static void Apply(
+      Harmony harmony,
+      ILogger logger,
+      IModLoader loader
+    ) {
+      MethodInfo own = AccessTools.Method(typeof(Overrides), nameof(Postfix));
+      lock (Gate)
+        foreach (MethodBase target in Declared())
+          try {
+            if (
+              Harmony
+                .GetPatchInfo(target)
+                ?.Postfixes.Any(p => p.PatchMethod == own) != true
+            )
+              harmony.Patch(target, postfix: new HarmonyMethod(own));
+          } catch (Exception e) {
+            logger.Warning(
+              "{0}.{1} of {2} could not be patched: {3} {4}",
+              target.DeclaringType!.FullName,
+              target.Name,
+              OwnerOf(target.DeclaringType.Assembly, loader),
+              e.GetBaseException().Message,
+              Loss(target)
+            );
+          }
+    }
 
-    private static IEnumerable<MethodBase> TargetMethods() => Declared();
+    // A block with a block entity is indexed by TrackPrincipal, and an override that calls the base by TrackPlaced.
+    private static string Loss(MethodBase target) =>
+      target.Name == nameof(Block.OnBlockPlaced)
+        ? "If such a block is larger than its cell, the part outside the cell may not answer the mouse until the "
+          + "chunk loads again. Everything else works."
+        : "Nothing is lost in play.";
+
+    private static string OwnerOf(Assembly assembly, IModLoader loader) =>
+      loader
+        .Mods.FirstOrDefault(m =>
+          m.Systems.Any(s => s.GetType().Assembly == assembly)
+        )
+        ?.Info.ModID
+        is { } id
+        ? "mod " + id
+        : assembly.GetName().Name + ".dll";
 
     internal static void Postfix(
       Block __instance,

@@ -47,6 +47,7 @@ public class ExpandedLibModSystem : ModSystem {
 
     // Applied once per process whichever side starts first; each side holds it until its Dispose.
     _harmony = ExHarmony.PatchOnce(Mod, GetType().Assembly);
+    FreeCellReachPatch.Overrides.Apply(_harmony, Mod.Logger, api.ModLoader);
 
     // Turns a sequenced recipe away from every grid but its machine's, on both sides.
     Machines.CraftSequenceGate.Register(api.Event);

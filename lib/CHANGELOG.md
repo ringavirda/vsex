@@ -24,6 +24,19 @@ see the git history.
 
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
+- **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".
+## [0.9.1] - 2026-12-29
+
+### Fixed
+
+- **Older machines run through missed time** (ExpandedLib): Pipes and Power Expanded and Steelmaking Expanded machines were run through the time a player slept or was away: boilers could explode, engines break and furnaces go out. They stand still for that time again, as before 0.9.0.
+- **Older machines that lost cells** (ExpandedLib): boilers, engines, the fluid pump and the mechanical blower of the same two mods lost cells of their body and their pipe connections when a chunk loaded, and read as incomplete. They keep them, and a machine 0.9.0 has already damaged is made whole when its chunk loads. A cell something was built in stays as it is: take that out and load the world again. What an explosion took and what had leaked away does not come back.
+- **exlib failed to start beside some mods** (ExpandedLib): a mod with optional support for another mod that is not installed could stop exlib, and with it every mod built on it, or keep a server from starting. exlib now starts; a block method it cannot reach is named in one warning with its mod and what is lost.
+- **Admin commands of older mods open to every player** (ExpandedLib): in 0.9.0 any player on a server could run `/exmod molds` of Steelmaking Expanded and switch its molds off. It asks for the `controlserver` privilege again, as does every `/exmod` command of a mod built for an older exlib that names no privilege of its own.
+- **Roof beams lost to the thaw** (ExpandedLib): the game's roof beams and ridge beams, and the iron-tread stairs of Iron Industry Expanded, took a snowed form in snow and could lose every beam, or every railing and newel post, as it melted. They take no snow now, as in the game without exlib, and those standing snowed in a saved world are cleared as their chunk loads, with everything on them kept.
+- **For modders** (ExpandedLib): a production machine of a mod compiled against an exlib older than 0.9.0 now takes the `loaded` fast-forward mode unless its block or class names another.
+- **For modders** (ExpandedLib): the footprint of such a mod's filler host is laid at the angle its own `StructureAngle` or `BodyAngle` gives, not at its side's.
+- **For modders** (ExpandedLib): the snow cover of a block with a dash in its code is found only for exlib's blocks and those of a mod that lists exlib among its dependencies, and never for a block with a block entity in any of its covers.
 
 ## [0.9.0] - 2026-12-29
 

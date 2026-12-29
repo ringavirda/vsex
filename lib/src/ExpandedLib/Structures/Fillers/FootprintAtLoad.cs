@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Migrations;
@@ -10,7 +11,8 @@ namespace ExpandedLib.Structures;
 /// <summary>Brings the filler cells of a standing footprint up to what its block declares, as the principal's
 /// or a cell's chunk column loads on the server: a cell that differs is laid, and a filler the principal no
 /// longer reserves, or whose principal's cell holds air, is cleared. A declared cell that is gone or holds
-/// something else is left and logged.</summary>
+/// something else is left and logged. The fillers of an <see cref="OlderFillerHost"/> are left as they stand,
+/// but for the cells <see cref="OlderFootprint"/> gives back.</summary>
 internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
   private const int RunIntervalMs = 200;
 
@@ -64,10 +66,19 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
     IBlockAccessor ba = _sapi.World.BlockAccessor;
     // A position whose chunk has gone reads as air and is noted again when it loads.
     foreach (BlockPos pos in due) {
-      if (ba.GetBlockEntity(pos) is BlockEntityStructureFiller filler)
-        ClearUnreserved(filler, reserved);
-      else
-        BringUpToDate(pos);
+      try {
+        if (ba.GetBlockEntity(pos) is BlockEntityStructureFiller filler)
+          ClearUnreserved(filler, reserved);
+        else
+          BringUpToDate(pos);
+      } catch (Exception e) {
+        _sapi.Logger.Warning(
+          "[exlib] {0} at {1}: its footprint is left as it is. {2}",
+          ba.GetBlock(pos).Code,
+          pos,
+          e
+        );
+      }
     }
   }
 
@@ -76,6 +87,11 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
     Block block = world.BlockAccessor.GetBlock(principal);
     if (!_principalIds.Contains(block.BlockId))
       return;
+    if (OlderFillerHost.Is(block)) {
+      if (!OlderFootprint.Heal(_sapi, block, principal))
+        _waiting.Add(principal);
+      return;
+    }
 
     var host = (IFillerHost)block;
     // Cells a block reserves beyond its declaration are laid by its own code and are not compared.
@@ -139,7 +155,7 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
     // Air is a principal broken while this cell was not loaded; any other block, an unknown one among them,
     // keeps its fillers.
     if (block.Id != 0) {
-      if (!_principalIds.Contains(block.BlockId))
+      if (!_principalIds.Contains(block.BlockId) || OlderFillerHost.Is(block))
         return;
       if (!reserved.TryGetValue(principal, out HashSet<BlockPos>? held))
         reserved[principal] = held = [

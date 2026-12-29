@@ -30,6 +30,9 @@ import { pictureOf, renderCard, renderItem, type RenderOptions } from "./renders
 export const TEXT_FACTS = ["item", "value", "msg", "pic"] as const;
 export const LEAF_FACTS = ["grid", "takes", "pic"] as const;
 
+/** A guide's screenshot by its file name: the page's name, two digits and maybe a letter. */
+const SCREENSHOT = /-\d\d[a-z]?\.webp$/;
+
 type Attributes = Record<string, string | null | undefined>;
 
 // What a picture directive came to: the markup, nothing (the page goes on without a picture, and the
@@ -349,7 +352,7 @@ export function factSources(setup: FactSetup): FactSources {
       const name = attributes["name"];
       if (typeof name === "string") {
         if (!existsSync(path.join(imagesDir, "images", name))) return { warning: `no picture images/${name}` };
-        const kind = "window" in attributes ? "pic window" : "pic";
+        const kind = "window" in attributes ? "pic window" : SCREENSHOT.test(name) ? "pic shot" : "pic";
         return { html: `<span class="${kind}"><img src="images/${escapeHtml(name)}" alt="${escapeHtml(attributes["alt"] ?? "")}"></span>` };
       }
       if (attributes["stage"] !== undefined) return { warning: "a picture of a stage is drawn once the shape tool can" };

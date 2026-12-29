@@ -6,7 +6,8 @@ order: 1
 
 A shaft furnace does not eat ore. It eats **burden**, which is crushed iron ore blended with crushed
 limestone flux, and it eats fuel, and the two go into the shaft as separate layers. Burden is made in one
-block, the Bedding Floor, and charged through the charging door of the furnace's top part.
+block, the Bedding Floor, and charged through the charging door of the furnace's top part. Where to find ore enough for a
+furnace is in [[Ore seams]].
 
 ## Making burden
 

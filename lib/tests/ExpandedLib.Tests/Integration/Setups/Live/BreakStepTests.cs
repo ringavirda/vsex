@@ -139,6 +139,75 @@ public class BreakStepTests {
       present.Add(
         (new BlockPos(108, 51, 100), Spawned(2, new ItemStack(Ore, 3)))
       );
+    Hold(fixture, present);
+    fixture.Context.PlotBounds = (
+      new BlockPos(92, 50, 92),
+      new BlockPos(116, 82, 116)
+    );
+
+    fixture.Run(
+      LiveFixture
+        .Case("""[{ "break": { "at": [0, 0, 0], "by": "world" } }]""")
+        .Model.Steps
+    );
+
+    Assert.Equal(
+      ["test:ore"],
+      fixture.Context.LastBreak!.Dropped.Select(d =>
+        d.Collectible.Code.ToString()
+      )
+    );
+    Assert.Equal(3, fixture.Context.LastBreak.Dropped[0].StackSize);
+  }
+
+  /// <summary>Fails when the drops of a block that stands outside the plot are missed: struck at its own cell,
+  /// or at a filler cell nearer the plot, whose own margin does not reach the block.</summary>
+  /// <param name="struck">The plot-local x of the struck cell; the block stands at x 20, the plot ends at 16.</param>
+  [Theory]
+  [InlineData(20)]
+  [InlineData(16)]
+  public void Drops_of_a_block_outside_the_plot_are_collected(int struck) {
+    var fixture = new LiveFixture();
+    BlockPos principal = Cell.AddCopy(20, 0, 0);
+    var block = TestBlocks.Configure(new Recorder(), "test:recorder", 84);
+    fixture.Test.Place(principal, block);
+    var present = new List<(BlockPos At, EntityItem Item)>();
+    void Drop(BlockPos _) =>
+      present.Add((principal, Spawned(1, new ItemStack(Ore, 3))));
+    block.Spawn = Drop;
+    if (struck != 20) {
+      BlockPos cell = Cell.AddCopy(struck, 0, 0);
+      var filler = TestBlocks.Configure(new Recorder(), "test:filler", 85);
+      filler.Spawn = Drop;
+      fixture.Test.Place(
+        cell,
+        filler,
+        new BlockEntityStructureFiller { Principal = principal.Copy() }
+      );
+    }
+    Hold(fixture, present);
+    fixture.Context.PlotBounds = (
+      Cell.AddCopy(-16, 0, -16),
+      Cell.AddCopy(16, 32, 16)
+    );
+
+    fixture.Run(
+      LiveFixture
+        .Case(
+          $$"""[{ "break": { "at": [{{struck}}, 0, 0], "by": "world" } }]"""
+        )
+        .Model.Steps
+    );
+
+    ItemStack dropped = Assert.Single(fixture.Context.LastBreak!.Dropped);
+    Assert.Equal(3, dropped.StackSize);
+  }
+
+  // The world's item entities are the ones in present, each found by a cuboid that holds its cell.
+  private static void Hold(
+    LiveFixture fixture,
+    List<(BlockPos At, EntityItem Item)> present
+  ) =>
     fixture
       .Test.World.GetEntitiesInsideCuboid(
         Arg.Any<BlockPos>(),
@@ -160,25 +229,6 @@ public class BreakStepTests {
           .Select(p => (Entity)p.Item)
           .ToArray();
       });
-    fixture.Context.PlotBounds = (
-      new BlockPos(92, 50, 92),
-      new BlockPos(116, 82, 116)
-    );
-
-    fixture.Run(
-      LiveFixture
-        .Case("""[{ "break": { "at": [0, 0, 0], "by": "world" } }]""")
-        .Model.Steps
-    );
-
-    Assert.Equal(
-      ["test:ore"],
-      fixture.Context.LastBreak!.Dropped.Select(d =>
-        d.Collectible.Code.ToString()
-      )
-    );
-    Assert.Equal(3, fixture.Context.LastBreak.Dropped[0].StackSize);
-  }
 
   private static EntityItem Spawned(long id, ItemStack stack) =>
     new() { EntityId = id, Itemstack = stack };

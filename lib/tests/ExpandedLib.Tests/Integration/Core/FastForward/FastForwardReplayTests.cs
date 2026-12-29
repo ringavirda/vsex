@@ -19,7 +19,7 @@ using Xunit;
 namespace ExpandedLib.Tests;
 
 /// <summary>A production machine that records each call and runs an optional body.</summary>
-internal sealed class ReplayMachine : BlockEntityProductionMachine {
+internal class ReplayMachine : BlockEntityProductionMachine {
   public Action<ReplayMachine>? Work;
   public bool CanRun = true;
   public FastForwardMode? Mode;
