@@ -85,6 +85,7 @@ public class InteractionHelpTests {
     var rig = new Rig();
 
     rig.Select(1);
+    Assert.Equal(1, rig.Hud.Composed);
     rig.Hotbar[1].MarkDirty();
 
     Assert.Equal(1, rig.Hud.Composed);
