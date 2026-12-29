@@ -19,7 +19,7 @@ see the git history.
 
 ### Fixed
 
-- **exlib's texts in a mod's own repository** (ExpandedLib.Testing): `RealLang` reads exlib's language files from the exlib checkout the harness was built beside when the repository holds none. It answered with bare keys, as `exlib:unit-celsius`.
+- **exlib's assets and texts in a mod's own repository** (ExpandedLib.Testing): the package copies exlib's `modinfo.json` and assets into `exlib/` of the test output, and a harness world and `RealLang` read them there when the repository holds no exlib. A world loaded none of exlib's shapes, patches and texts, with no message, and `RealLang` answered with bare keys, as `exlib:unit-celsius`.
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
 - **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".

@@ -14,6 +14,7 @@
 
 ### Fixed
 
+- The developer bundle (`exlib-testing_<version>.zip`) holds exlib's `modinfo.json` and assets in `exlib/`, and `build/ExpandedLib.Testing.targets`, which copies them into the test output. The harness found no exlib assets outside an exlib checkout.
 - The tests of a starter run one class after another, as in this repository: `exmod starter` writes `xunit.runner.json` and a `Directory.Build.props` that hands it to every test project. Classes that load the game changed each other's registries. An existing `Directory.Build.props` is kept.
 - The launchers install PowerShell 7.6 where none is found. The newest one needs a later .NET than the game's.
 - `exmod pack -Verbose` lists what is left out of a zip. The flag did not reach the packer from a command line.

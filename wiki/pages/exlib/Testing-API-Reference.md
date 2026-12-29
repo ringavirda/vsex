@@ -212,7 +212,8 @@ and `LoadAssets(modPath)` is the list of one. Every listed mod's assets go into 
 every listed mod joins `Mods`, with its version and `modinfo.json` dependency ids, before anything
 starts; each mod's systems start in list order after exlib's. Each listed mod is preceded by the mods its
 `modinfo.json` `dependencies` name, other than `game`, `survival` and `creative`, whose folder `RepoPaths.Assets`
-finds for the id and which are not listed already, so exlib's own assets load for a mod that depends on it;
+finds for the id and which are not listed already, so exlib's own assets load for a mod that depends on it,
+from `exlib/` of the test output when the repository holds no exlib;
 a dependency whose folder cannot be read is skipped. The game's own `ModJsonPatchLoader`
 then applies every listed mod's patches, whichever mod is listed first, and the object loader runs
 once. A patch's `dependsOn` is met by exlib and the listed mods (and any id `Mods` held before the

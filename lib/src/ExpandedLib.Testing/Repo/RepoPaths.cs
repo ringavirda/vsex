@@ -46,23 +46,26 @@ public static class RepoPaths {
     return Path.Combine(Root, "mods", id);
   }
 
-  /// <summary>The folder of the exlib mod (<c>lib/src/ExpandedLib</c>) of the checkout this harness was built beside;
-  /// null when the harness came from a package or that checkout is gone. A consumer's tests register it as the
-  /// exlib asset root so a world loads the exlib assets of the code under test, not those of another checkout.</summary>
-  internal static string? ExlibSource {
-    get {
-      string? root = typeof(RepoPaths)
+  /// <summary>The folder of an exlib mod for a repository that holds none: <c>exlib</c> in the test output, which the
+  /// ExpandedLib.Testing package copies there, else the <c>lib/src/ExpandedLib</c> of the checkout this harness was
+  /// built beside; null when neither holds exlib's assets.</summary>
+  internal static string? ExlibSource =>
+    ExlibFolder(
+      AppContext.BaseDirectory,
+      typeof(RepoPaths)
         .Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
         .FirstOrDefault(a => a.Key == "ExlibSource")
-        ?.Value;
-      if (string.IsNullOrEmpty(root))
-        return null;
-      string full = Path.GetFullPath(root);
-      return Directory.Exists(Path.Combine(full, "assets", "exlib"))
-        ? full
-        : null;
-    }
-  }
+        ?.Value
+    );
+
+  // The first of <output>/exlib and builtBeside that holds assets/exlib; null when neither does.
+  internal static string? ExlibFolder(string output, string? builtBeside) =>
+    new[] { Path.Combine(output, "exlib"), builtBeside }
+      .Where(f => !string.IsNullOrEmpty(f))
+      .Select(f => Path.GetFullPath(f!))
+      .FirstOrDefault(f =>
+        Directory.Exists(Path.Combine(f, "assets", "exlib"))
+      );
 
   /// <summary>The asset folder of the exlib mod: the one <paramref name="assetsOf"/> finds when it exists, else that of
   /// <see cref="ExlibSource"/>. With neither it is the first, which need not exist.</summary>

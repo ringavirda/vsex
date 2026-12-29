@@ -1,0 +1,13 @@
+<Project>
+  <!-- Shipped in the ExpandedLib.Testing package (build/ExpandedLib.Testing.targets) and in the developer bundle.
+       Copies the exlib folder beside build/, its modinfo.json and assets, into the test output, where the harness
+       reads exlib's assets and language files in a repository that holds none. -->
+  <ItemGroup>
+    <None
+      Include="$(MSBuildThisFileDirectory)../exlib/**/*"
+      Link="exlib/%(RecursiveDir)%(Filename)%(Extension)"
+      CopyToOutputDirectory="PreserveNewest"
+      Visible="false"
+    />
+  </ItemGroup>
+</Project>
