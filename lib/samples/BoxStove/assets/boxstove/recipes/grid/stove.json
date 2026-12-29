@@ -1,10 +1,16 @@
 [
   {
     "name": "Box Stove",
-    "ingredientPattern": "PPP,_N_",
+    "ingredientPattern": "HN_,PPP",
     "width": 3,
     "height": 2,
     "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "quantity": 1,
+        "isTool": true
+      },
       "P": {
         "type": "item",
         "code": "game:metalplate-iron",
@@ -18,7 +24,7 @@
     },
     "output": {
       "type": "block",
-      "code": "boxstove:stove-cold-n",
+      "code": "boxstove:stove-cold-north",
       "quantity": 1
     }
   }
