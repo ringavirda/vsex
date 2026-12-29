@@ -168,7 +168,6 @@ public class BEBehaviorMultiblockLayout
     }
   }
 
-  /// <summary>Starts both the completion monitor and the production tick.</summary>
   private void ClearOutline(IWorldAccessor world, IPlayer player) {
     if (HighlightedStructure == null)
       return;
@@ -176,6 +175,7 @@ public class BEBehaviorMultiblockLayout
     world.HighlightBlocks(player, RefusedSlotId, [], []);
   }
 
+  /// <summary>Starts both the completion monitor and the production tick.</summary>
   internal void StartStructureTick() {
     StartMonitorTick();
     ProductionProcess.Start(Blockentity);
@@ -766,8 +766,9 @@ public class BEBehaviorMultiblockLayout
     HighlightOutline(Blockentity.Api.World, player, IncompleteOutline());
 
   /// <summary>Draws <paramref name="outline"/> for <paramref name="player"/> into
-  /// <see cref="MultiblockStructure.HighlightSlotId"/>, a part's principal cell at the stronger alpha; an empty
-  /// outline clears the slot, and either resets <see cref="BlockBehaviorMultiblockStructure.ShownPart"/>.
+  /// <see cref="MultiblockStructure.HighlightSlotId"/>, its wrong cells into a slot of their own
+  /// (<see cref="RefusedSlotId"/>), a part's principal cell at the stronger alpha; an
+  /// empty outline clears both slots, and either resets <see cref="BlockBehaviorMultiblockStructure.ShownPart"/>.
   /// Client side only.</summary>
   /// <param name="outline">World positions, ARGB tints and whether the cell is a part's principal.</param>
   internal static void HighlightOutline(
@@ -804,9 +805,7 @@ public class BEBehaviorMultiblockLayout
       ]
     );
 
-  // By RGB: a part's principal cell is drawn at another alpha.
-  private static bool IsRefused(int color) =>
-    (color & 0xFFFFFF) == (ProjectionColors.Refused & 0xFFFFFF);
+  private static bool IsRefused(int color) => color == ProjectionColors.Refused;
 
   /// <summary>The build outline: every cell <see cref="IncompleteBlockCount"/> names with its tint, a missing
   /// megablock part drawn as its whole footprint with the principal cell flagged. A wrong cell inside a footprint

@@ -142,6 +142,7 @@ public class MultiblockPlainHostTests {
       .ClientApi.World.ReceivedCalls()
       .Single(c =>
         c.GetMethodInfo().Name == nameof(IWorldAccessor.HighlightBlocks)
+        && (int)c.GetArguments()[1]! == MultiblockStructure.HighlightSlotId
       );
     Assert.Equal([wall], (List<BlockPos>)outlined.GetArguments()[2]!);
   }
