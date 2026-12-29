@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using System.IO;
+using System.Linq;
 using ExpandedLib.Testing;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>Every guard class in iiex's <c>Invariants</c> calls a proven check through
+/// <summary>Every guard class in the rule folders of iiex's tests calls a proven check through
 /// <see cref="GuardOfAttribute"/> or proves its own rule with a planted defect.</summary>
 [GuardOf(typeof(PlantedDefects), nameof(PlantedDefects.Unproven))]
 [GuardOf(typeof(FindingLists), nameof(FindingLists.Assert))]
@@ -17,10 +17,15 @@ public class UnprovenGuardTests {
   [Fact]
   public void No_guard_is_Unproven() {
     FindingLists.Assert(
-      PlantedDefects.Unproven(
-        typeof(UnprovenGuardTests).Assembly,
-        Path.Combine(RepoPaths.Mod("iiex"), "tests", "Invariants")
-      ),
+      [
+        .. HarnessUseGuards
+          .RuleFolders.SelectMany(folder =>
+            PlantedDefects.Unproven(typeof(UnprovenGuardTests).Assembly, folder)
+          )
+          .Where(f =>
+            !HarnessUseGuards.NotGuards.Contains(f.Split(':')[0] + ".cs")
+          ),
+      ],
       Allowed,
       new Dictionary<string, string>(),
       f => f.Split(':')[0]

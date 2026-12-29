@@ -135,29 +135,21 @@ public class HarnessUseGuards {
     );
   }
 
-  // Fails when a guard in Invariants reads a corpus with no Premise and is not allowed.
+  // Fails when a guard in a rule folder reads a corpus with no Premise and is not allowed.
   [Fact]
   public void Guards_assert_their_corpus() {
     FindingLists.Assert(
-      HarnessUse.Unpremised(
-        Directory.GetFiles(
-          Path.Combine(RepoPaths.Mod("iiex"), "tests", "Invariants"),
-          "*.cs"
-        )
-      ),
+      HarnessUse.Unpremised(RuleFiles()),
       PremiseAllowed,
       new Dictionary<string, string>(),
       f => f.Split(':')[0]
     );
   }
 
-  // Fails when a guard in Invariants names a check in [GuardOf] and never calls it.
+  // Fails when a guard in a rule folder names a check in [GuardOf] and never calls it.
   [Fact]
   public void Guards_call_the_checks_they_name() {
-    string[] files = Directory.GetFiles(
-      Path.Combine(RepoPaths.Mod("iiex"), "tests", "Invariants"),
-      "*.cs"
-    );
+    IReadOnlyList<string> files = RuleFiles();
 
     Assert.Contains(files, f => File.ReadAllText(f).Contains("[GuardOf("));
     IReadOnlyList<string> offenders = HarnessUse.UncalledGuards(files);
@@ -184,6 +176,78 @@ public class HarnessUseGuards {
 
     Assert.True(offenders.Count == 0, string.Join("\n", offenders));
   }
+
+  /// <summary>The folders of <c>tests/Rules</c> whose files are guards, but for
+  /// <see cref="NotGuards"/>.</summary>
+  internal static IReadOnlyList<string> RuleFolders { get; } =
+  [
+    .. new[]
+    {
+      "Code",
+      "Laws",
+      "Motion",
+      "Placement",
+      "Shapes",
+      "Textures",
+      "Recipes",
+      "Stages",
+      "Texts",
+    }.Select(f => Path.Combine(RepoPaths.Mod("iiex"), "tests", "Rules", f)),
+  ];
+
+  /// <summary>Files of <see cref="RuleFolders"/> that prove no check of their own and are read as
+  /// plain tests.</summary>
+  internal static readonly HashSet<string> NotGuards = new(
+    StringComparer.Ordinal
+  )
+  {
+    "AlphaMachinePageTests.cs",
+    "BenchBillTests.cs",
+    "BlowerWordingTests.cs",
+    "CheapLevelBillTests.cs",
+    "ConstructionToolWalkTests.cs",
+    "CostedGridRecipeTests.cs",
+    "CrushingPatchTests.cs",
+    "DiagramBuiltSightGuards.cs",
+    "DiagramLangTests.cs",
+    "DiagramRecipeTests.cs",
+    "FitterKitWalkTests.cs",
+    "ForeignLangFolderGuards.cs",
+    "ForgedPartBillGuards.cs",
+    "HandDrillWalkTests.cs",
+    "HandbookComposeGuards.cs",
+    "HandbookParityTests.cs",
+    "HandbookSearchTests.cs",
+    "HandbookSectionGuards.cs",
+    "IiexChecksTests.cs",
+    "LangKeyResolutionTests.cs",
+    "LangParityTests.cs",
+    "MaterialWordTests.cs",
+    "MetalNamesTests.cs",
+    "OreNameLangTests.cs",
+    "OtherModFettleTests.cs",
+    "PileWalkTests.cs",
+    "PlainBearingWalkTests.cs",
+    "ProcessTextLangTests.cs",
+    "RouteTimeTests.cs",
+    "SetRecipeTests.cs",
+    "SmithingPlanSupportTests.cs",
+    "StageBillGuards.cs",
+    "StageHotbarGuards.cs",
+    "StatusLineWidthTests.cs",
+    "SteelToolRecipeTests.cs",
+    "StructureStandingTableTests.cs",
+    "VanillaPatchTests.cs",
+    "ViceWalkTests.cs",
+    "WorldConfigLangTests.cs",
+  };
+
+  private static IReadOnlyList<string> RuleFiles() =>
+    [
+      .. RuleFolders
+        .SelectMany(folder => Directory.GetFiles(folder, "*.cs"))
+        .Where(f => !NotGuards.Contains(Path.GetFileName(f))),
+    ];
 
   private static string FileOf(string offender) => offender.Split(':')[0];
 
