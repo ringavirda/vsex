@@ -7,6 +7,7 @@ import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { hashedBasename } from "./cache.js";
 import { readCatalogue, readLang } from "./catalogue.js";
 import { citationsOf, collectCited, type CitedBy } from "./citations.js";
 import { designCiteText, designLinkResolver, designSlug, designTop, readDesign, type DesignPage } from "./design.js";
@@ -566,8 +567,9 @@ async function buildOne(
 
 async function copyLogo(source: ResolvedSource, brandDir: string, warnings: string[]): Promise<string | null> {
   if (source.logoPath === null) return null;
-  const fileName = `${source.section}-${source.key}.jpg`;
   try {
+    const [, hash] = /\.([0-9a-f]{8})\.[a-z]+$/.exec(await hashedBasename(source.logoPath)) ?? [];
+    const fileName = `${source.section}-${source.key}.${hash}.jpg`;
     await copyFile(source.logoPath, path.join(brandDir, fileName));
     return `/brand/${fileName}`;
   } catch {
