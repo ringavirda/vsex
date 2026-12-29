@@ -10,7 +10,9 @@ see the git history.
 ### Fixed
 
 - **Older machines run through missed time** (ExpandedLib): Pipes and Power Expanded and Steelmaking Expanded machines were run through the time a player slept or was away: boilers could explode, engines break and furnaces go out. They stand still for that time again, as before 0.9.0.
+- **Roof beams lost to the thaw** (ExpandedLib): the game's roof beams and ridge beams, and the iron-tread stairs of Iron Industry Expanded, took a snowed form in snow and could lose every beam, or every railing and newel post, as it melted. They take no snow now, as in the game without exlib, and those standing snowed in a saved world are cleared as their chunk loads, with everything on them kept.
 - **For modders** (ExpandedLib): a production machine of a mod compiled against an exlib older than 0.9.0 now takes the `loaded` fast-forward mode unless its block or class names another.
+- **For modders** (ExpandedLib): the snow cover of a block with a dash in its code is found only for exlib's blocks and those of a mod that lists exlib among its dependencies, and never for a block with a block entity in any of its covers.
 
 ## [0.9.0] - 2026-12-29
 
