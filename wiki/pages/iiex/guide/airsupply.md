@@ -1,6 +1,6 @@
 ---
 handbook: 06-airsupply
-read: 6b41baaebe
+read: 606a9f6d01
 ---
 
 A bloomery draws its own air, or you pump the bellows by hand. A blast furnace melts only while air is blown into it, more than any arm can give. Here you build the tub blast machine, turn it with a vanilla axle and lead its air to the furnace in riveted iron pipe.
