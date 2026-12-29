@@ -68,28 +68,6 @@ public static class WorkbenchPatterns {
       ? []
       : [.. world.GridRecipes.Where(r => RecipeDiagram.Of(r) == diagram)];
 
-  /// <summary>The recipe the window names for the grid: <paramref name="laid"/>, except a recipe keyed to no
-  /// diagram while the grid holds nothing the chosen row does not want.</summary>
-  /// <param name="world">The world the cells are matched in.</param>
-  /// <param name="laid">The recipe the grid satisfies; null for none.</param>
-  /// <param name="chosen">The variants of the chosen row; null when no row is chosen.</param>
-  /// <param name="grid">The 25 grid slots.</param>
-  /// <returns>Null when <paramref name="laid"/> is null or the grid is partway to the chosen row.</returns>
-  internal static GridRecipe? Shown(
-    IWorldAccessor world,
-    GridRecipe? laid,
-    IReadOnlyList<GridRecipe>? chosen,
-    ItemSlot[] grid
-  ) =>
-    laid != null
-    && chosen != null
-    && RecipeDiagram.Of(laid) == null
-    && chosen.Any(r =>
-      Cells(r, grid, world).All(c => c.Mark != WorkbenchMark.Wrong)
-    )
-      ? null
-      : laid;
-
   /// <summary>The name of a stack without its variant: the stack's lang entry by code, so a canal piece in
   /// any brick reads as the one layout.</summary>
   /// <param name="stack">The stack named.</param>
