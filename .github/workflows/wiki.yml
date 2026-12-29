@@ -93,6 +93,10 @@ jobs:
           key: exwiki-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: exwiki-
 
+      - name: Install the browser the pages are rendered in
+        run: pnpm exec playwright install --with-deps chromium
+        working-directory: wiki/site
+
       # The page an "Edit this page" change lands on, built from the whole content.
       - name: Build the site
         run: pnpm dist
