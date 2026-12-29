@@ -24,13 +24,17 @@ A blast furnace takes a lot of stone, brick and iron, and a machine takes parts 
    ::grid{recipe=officetable}
 2. **Place it and lay the top.** Keep 4 planks of one wood and 1 nails and strips in your hotbar and right click the table.
 
+   ::pic{name=ledger-02.webp alt="The office table with its top laid"}
+
    :key[rightmouse]
 3. **Lay the book.** Right click the table with a blank book in hand, of any colour. It is now an order ledger. To move your orders, sneak and right click with an empty hand: the ledger gives an order book, and an office table takes it back.
 
-   ::pic{name=ledger.webp alt="The order ledger"}
+   ::pic{name=ledger-03.webp alt="The order ledger"}
 
    :key[rightmouse]
 4. **Add candles, if you like.** Right click the ledger with 3 candles in one stack. They give light and nothing else. Hold right click on them with a lit torch or a firestarter, sneaking or not, to light them, and click them with an empty hand to put them out.
+
+   ::pic{name=ledger-04.webp alt="The order ledger with its candles"}
 
    :key[rightmouse]
 :::
@@ -43,9 +47,15 @@ A blast furnace takes a lot of stone, brick and iron, and a machine takes parts 
    :key[rightmouse]
 6. **Put in what you want.** The left slot, Diagram or item, takes it. A diagram lists every product it makes, an item lists itself. If the window says :msg[ledger-makes-none] Put in the diagram the thing is drawn on instead.
 7. **Choose a product.** Pick it under Makes, set the count with the - and + buttons and press Add. Add more products the same way.
+
+   ::pic{name=ledger-07.webp window alt="The Bill tab with the bedding floor diagram in the left slot and its three products under Makes"}
 8. **Read the list.** List shows the bill in groups, one for each shop that does the work. Raw goods stand under Stores: that is what you have to dig, cut or buy. Tools that are not used up stand under Needed once.
+
+   ::pic{name=ledger-08.webp window alt="The bill of one bedding floor in brick: Erecting, then Stores with 7 bricks and 2 mortar, then Needed once"}
 9. **Pick a way, if there is one.** A line that can be made in more than one way carries a button. Click it to take the next way, and the bill is added up again.
 10. **Read the chart.** Chart draws the same bill with raw goods at the left and products at the right. Point at a thing to light what it is made of and what it goes into, and drag to move the chart. Right click a line with more than one source to change the source. Tools that are not used up are left out of the chart; the list has them.
+
+    ::pic{name=ledger-10.webp window alt="The chart of two plain bearings, raw goods at the left and the bearings at the right"}
 
     :key[rightmouse]
 :::
