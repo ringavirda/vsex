@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Bills;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
@@ -7,10 +8,12 @@ using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Furnaces;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Furnaces.Puddling.Casing;
 using IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 using Xunit;
@@ -305,12 +308,7 @@ public class PuddlingHandsTests {
     rig.Raise();
     BlockEntityPuddlingTop top = FurnaceLayoutRig.SeatChimney(
       rig,
-      side switch {
-        "n" => "north",
-        "e" => "east",
-        "s" => "south",
-        _ => "west",
-      },
+      Look(side),
       7,
       7,
       mirrored: mirrored
@@ -318,6 +316,14 @@ public class PuddlingHandsTests {
     Assert.NotNull(top);
     return (furnace, rig);
   }
+
+  private static string Look(string side) =>
+    side switch {
+      "n" => "north",
+      "e" => "east",
+      "s" => "south",
+      _ => "west",
+    };
 
   private static string Lacking(BlockEntityPuddlingFurnace furnace) {
     var cells = new List<BlockEntityMultiblockStructure.MissingCell>();
@@ -365,6 +371,138 @@ public class PuddlingHandsTests {
       cells,
       c => c.At.Equals(at) && c.Wanted.ToString() == Code(part, mirrored, "n")
     );
+  }
+
+  #endregion
+
+  #region A furnace of iiex 0.7.0
+
+  // Stands a drawn part with the entity 0.7.0 saved, its construction at `stage` or as saved when null.
+  private static T LoadReleased<T>(
+    TestWorld world,
+    TestPlayer player,
+    string part,
+    string side,
+    int save,
+    int? stage,
+    out IReadOnlyDictionary<string, string> held
+  )
+    where T : BlockEntity, new() {
+    BlockPos at = CellOf(Origin, part, false, side);
+    Block block = Get(world, Code(part, false, side));
+    block.DoPlaceBlock(
+      world.World,
+      player.Player,
+      new BlockSelection { Position = at.Copy(), Face = BlockFacing.UP },
+      new ItemStack(block)
+    );
+    TreeAttribute tree = AlphaTrees.Build(
+      AlphaTrees
+        .All.Where(s => s.Class == $"iiex.{typeof(T).Name}")
+        .ElementAt(save)
+        .Tree,
+      world.World
+    );
+    tree.SetInt("posx", at.X);
+    tree.SetInt("posy", at.Y);
+    tree.SetInt("posz", at.Z);
+    tree.SetString("blockCode", block.Code.ToString());
+    if (stage is { } built)
+      tree.SetInt("currentStage", built);
+    held = AlphaTrees.Values(tree);
+
+    var entity = new T();
+    world.Place(at, block, entity);
+    entity.CreateBehaviors(block, world.World);
+    entity.FromTreeAttributes(tree, world.World);
+    world.Initialize(entity);
+    return entity;
+  }
+
+  // Fails when a block of 0.7.0 reads as the mirrored hand, or a saved value of its entity is lost.
+  [Theory]
+  [InlineData("n", true)]
+  [InlineData("e", true)]
+  [InlineData("s", true)]
+  [InlineData("w", true)]
+  [InlineData("n", false)]
+  [InlineData("e", false)]
+  public void A_released_furnace_loads_as_the_drawn_hand(
+    string side,
+    bool whole
+  ) {
+    TestLang.Init();
+    TestWorld world = World();
+    foreach (string fuel in new[] { "game:coke", "game:charcoal" })
+      world.RegisterItem(fuel);
+    TestPlayer player = Builder(world);
+    var fire = LoadReleased<BlockEntityPuddlingFirebox>(
+      world,
+      player,
+      Firebox,
+      side,
+      0,
+      whole ? null : 3,
+      out var fireHeld
+    );
+    var roof = LoadReleased<BlockEntityPuddlingRoof>(
+      world,
+      player,
+      Roof,
+      side,
+      0,
+      whole ? null : 2,
+      out var roofHeld
+    );
+    var furnace = LoadReleased<BlockEntityPuddlingFurnace>(
+      world,
+      player,
+      Hearth,
+      side,
+      whole ? 1 : 0,
+      whole ? null : 5,
+      out var hearthHeld
+    );
+
+    foreach (
+      (BlockEntity part, IReadOnlyDictionary<string, string> held) in new[]
+      {
+        ((BlockEntity)fire, fireHeld),
+        (roof, roofHeld),
+        (furnace, hearthHeld),
+      }
+    ) {
+      var written = new TreeAttribute();
+      part.ToTreeAttributes(written);
+      Assert.Empty(AlphaTreeTests.Lost(held, AlphaTrees.Values(written)));
+    }
+    foreach (string part in Parts)
+      Assert.Equal(
+        Code(part, false, side),
+        CodeAt(world, CellOf(Origin, part, false, side))
+      );
+    Assert.Same(fire, furnace.FirePart);
+
+    var cells = new List<BlockEntityMultiblockStructure.MissingCell>();
+    furnace.IncompleteBlockCount(cells.Add);
+    BlockPos[] parts = [.. Parts.Select(p => CellOf(Origin, p, false, side))];
+    Assert.DoesNotContain(cells, c => c.Wanted.Path.Contains("mirror"));
+    Assert.DoesNotContain(
+      cells,
+      c => c.Actual is BlockStructureFiller || (whole && parts.Contains(c.At))
+    );
+    if (!whole)
+      return;
+
+    StructureRig rig = StructureRig.Around(
+      world,
+      furnace,
+      BlockPuddlingHearth.Hand("iiex", false),
+      ExOrientation.AngleFromSide(side)
+    );
+    rig.Raise();
+    FurnaceLayoutRig.SeatChimney(rig, Look(side), 7, 7);
+    Assert.Equal("", Lacking(furnace));
   }
 
   #endregion
@@ -430,7 +568,7 @@ public class PuddlingHandsTests {
         {
           "variantgroups",
           "shape",
-          "shapeByType",
+          "shapebytype",
           "creativeinventory",
           "creativeinventoryStacksByType",
         }
@@ -479,7 +617,7 @@ public class PuddlingHandsTests {
 /// <summary>The bills of the puddling furnace's two hands.</summary>
 [Collection(SharedIiex.Name)]
 public class PuddlingHandsBillTests(SharedIiex shared) {
-  private string Bill(string type) =>
+  private string Stages(string type) =>
     shared
       .World.World.GetBlock(new AssetLocation($"iiex:furnace-{type}-n"))
       .BlockEntityBehaviors.Single(b => b.Name == "ExRightClickConstructable")
@@ -491,12 +629,32 @@ public class PuddlingHandsBillTests(SharedIiex shared) {
   [InlineData("puddlingfirebox")]
   [InlineData("puddlingroof")]
   public void Both_hands_cost_the_same_at_every_recipe_level(string type) {
-    string normal = Bill(type);
-    Assert.Equal(normal, Bill(type + "mirror"));
+    string normal = Stages(type);
+    Assert.Equal(normal, Stages(type + "mirror"));
 
     using var cheap = new CheapLevel(shared.World);
 
-    Assert.NotEqual(normal, Bill(type));
-    Assert.Equal(Bill(type), Bill(type + "mirror"));
+    Assert.NotEqual(normal, Stages(type));
+    Assert.Equal(Stages(type), Stages(type + "mirror"));
+  }
+
+  // Fails when the irons fitted to the laid walls are registered for the drawn hearth alone.
+  [Fact]
+  public void Both_hands_take_the_same_casing_irons() {
+    HashSet<string> irons =
+    [
+      .. PuddlingCasingBill.Inputs().Select(i => i.Code),
+    ];
+    (string, double)[] Irons(string type) =>
+      [
+        .. Bill.Expand(shared.World.World, $"iiex:furnace-{type}-n", 1)
+          .Where(l => irons.Contains(l.Code))
+          .Select(l => (l.Code, l.Count))
+          .Order(),
+      ];
+
+    (string, double)[] drawn = Irons("puddlinghearth");
+    Assert.NotEmpty(drawn);
+    Assert.Equal(drawn, Irons("puddlinghearthmirror"));
   }
 }
