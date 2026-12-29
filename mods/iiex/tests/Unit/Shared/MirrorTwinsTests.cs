@@ -22,6 +22,21 @@ public class MirrorTwinsTests {
       )
     );
 
+  // Fails when the cell's x is left as it is, or its y or z is turned round too.
+  [Theory]
+  [InlineData("(-1, 2, -2)", "(1, 2, -2)")]
+  [InlineData("(0, 1, 0)", "(0, 1, 0)")]
+  public void A_mirrored_cell_is_its_twins_with_x_negated(
+    string mirrored,
+    string drawn
+  ) =>
+    Assert.Equal(
+      $"iiex:furnace-puddlinghearth-n offers help in its cell at {drawn}",
+      MirrorTwins.Of(
+        $"iiex:furnace-puddlinghearthmirror-n offers help in its cell at {mirrored}"
+      )
+    );
+
   // Fails when a line of a drawn part, or of another machine's mirror, is changed.
   [Theory]
   [InlineData("iiex:furnace-puddlinghearth-n formed, bounds 0..2 0..3 -2..1")]

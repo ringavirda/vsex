@@ -736,7 +736,7 @@ public class BlockLawGuards(ITestOutputHelper output) {
       .Concat(
         new[] { "iron", "meteoriciron", "steel" }.ToDictionary(
           face =>
-            $"iiex:castanvil-{face} clicked on its cell with iiex:puddled-ironball and sneak held, which its help names for "
+            $"iiex:castanvil-{face} clicked on its cell with iiex:stock-bloompile2 and sneak held, which its help names for "
             + "\"blockhelp-anvil-placeworkable\", and the click was refused",
           _ =>
             "a faced anvil lists work as vanilla's anvil does, by tier, and a cold "

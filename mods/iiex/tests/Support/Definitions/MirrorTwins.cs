@@ -21,13 +21,21 @@ internal static class MirrorTwins {
     @"(?<=\bbounds )(-?[\d.]+?)\.\.(-?\d+(?:\.\d+)?)"
   );
 
+  private static readonly Regex Cell = new(@"(?<=\bcell at \()(-?\d+)(?=, )");
+
   /// <summary><paramref name="line"/> as the drawn twin has it: the part's drawn name, and the x range after
-  /// <c>bounds</c> (cells, north frame) reflected in the middle of the principal cell.</summary>
+  /// <c>bounds</c> and the x of a <c>cell at</c> (cells, north frame) reflected in the principal cell.</summary>
   /// <returns><paramref name="line"/> itself when it names none of the three mirrored parts.</returns>
   public static string Of(string line) =>
     Mirrored.IsMatch(line)
       ? Across.Replace(
-        Mirrored.Replace(line, "$1"),
+        Cell.Replace(
+          Mirrored.Replace(line, "$1"),
+          x =>
+            (-int.Parse(x.Value, CultureInfo.InvariantCulture)).ToString(
+              CultureInfo.InvariantCulture
+            )
+        ),
         range =>
           $"{Reflected(range.Groups[2].Value)}..{Reflected(range.Groups[1].Value)}"
       )
