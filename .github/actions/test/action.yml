@@ -16,6 +16,9 @@ runs:
       env:
         FILTER: ${{ inputs.filter }}
         ASSEMBLIES: ${{ inputs.assemblies }}
+        # The defaults leave 10 GiB to a desktop; a runner has 16 and nothing else to run.
+        EXMOD_MEMORY_GB: 14
+        EXMOD_MEMORY_FLOOR_GB: 1
       run: |
         heavy=$(awk '{ sub(/#.*/, ""); if (NF) printf "&FullyQualifiedName!~.%s.", $1 }' heavy-tests.txt)
         bash scripts/exmod.sh test -Filter "($FILTER)$heavy" | tee "$RUNNER_TEMP/test.log"
