@@ -8,6 +8,8 @@ repo_root="$(cd "$here/.." && pwd)"
 cd "$repo_root"
 
 pnpm --filter @exwiki/content exec tsx src/distGuard.ts preflight
+# A page whose source is gone stays in an earlier run's output.
+rm -rf apps/site/src/content
 pnpm content
 pnpm --filter @exwiki/content exec tsx src/distGuard.ts status
 pnpm --filter @exwiki/content build
