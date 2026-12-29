@@ -14,124 +14,124 @@ public class DeclaredLineGuards {
   private static readonly Dictionary<string, string> Allowed = new();
 
   private static readonly Dictionary<string, string> KnownFindings = new() {
-    ["iiex:boilercornish-n writes block info and declares no infoLines"] =
+    ["iiex:boilercornish-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F9 steam",
     ["iiex:castanvil-bare writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F4 castings and patterns",
     [
-      "iiex:casting-floorflask-floor-n writes block info and declares no infoLines"
+      "iiex:casting-floorflask-floor-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F4 castings and patterns",
     [
-      "iiex:casting-longflask-fire-n writes block info and declares no infoLines"
+      "iiex:casting-longflask-black-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F4 castings and patterns",
     ["iiex:casting-mold-ingot writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F4 castings and patterns",
-    ["iiex:casting-sandbed-n writes block info and declares no infoLines"] =
+    ["iiex:casting-sandbed-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F4 castings and patterns",
-    ["iiex:casting-smallflask-n writes block info and declares no infoLines"] =
+    ["iiex:casting-smallflask-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F4 castings and patterns",
     [
-      "iiex:castiron-wallboxmain-fire-ns writes block info and declares no infoLines"
+      "iiex:castiron-wallboxmain-andesite-ns writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F5 power line",
     [
-      "iiex:chargingbox-placed-empty-n writes block info and declares no infoLines"
+      "iiex:chargingbox-placed-empty-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:crafting-designtable-n writes block info and declares no infoLines"
+      "iiex:crafting-designtable-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F1 stations",
-    ["iiex:crafting-workbench-n writes block info and declares no infoLines"] =
+    ["iiex:crafting-workbench-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F1 stations",
-    ["iiex:enginewatt-n writes block info and declares no infoLines"] =
+    ["iiex:enginewatt-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F9 steam",
-    ["iiex:forming-bellyhelve-n writes block info and declares no infoLines"] =
+    ["iiex:forming-bellyhelve-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F6 puddling",
     [
-      "iiex:forming-drillingpress-n writes block info and declares no infoLines"
+      "iiex:forming-drillingpress-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F7 machine tools",
     ["iiex:furnace-chargepile writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:furnace-kilncore-fire-n writes block info and declares no infoLines"
+      "iiex:furnace-kilncore-black-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F2 coke oven and calcining kiln",
     [
-      "iiex:furnace-kilneye-left-n writes block info and declares no infoLines"
+      "iiex:furnace-kilneye-left-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F2 coke oven and calcining kiln",
     [
-      "iiex:furnace-twintubblower-n writes block info and declares no infoLines"
+      "iiex:furnace-twintubblower-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
-    ["iiex:furnace-chargedoor-n writes block info and declares no infoLines"] =
+    ["iiex:furnace-chargedoor-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:furnace-cruciblecore-tier1-n writes block info and declares no infoLines"
+      "iiex:furnace-cruciblecore-tier1-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
-    ["iiex:hearthmetal-pigiron writes block info and declares no infoLines"] =
+    ["iiex:hearthmetal-castiron writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F3 casting plant furnaces",
-    ["iiex:hopper-top-fire writes block info and declares no infoLines"] =
+    ["iiex:hopper-top-black writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F2 coke oven and calcining kiln",
-    ["iiex:manualfluidpump-n writes block info and declares no infoLines"] =
+    ["iiex:manualfluidpump-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F9 steam",
     [
-      "iiex:molten-canal-straight-fire-ns writes block info and declares no infoLines"
+      "iiex:molten-canal-bend-black-en writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:molten-canal-slope-fire-n writes block info and declares no infoLines"
+      "iiex:molten-canal-slope-black-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
-    ["iiex:molten-ladle-n writes block info and declares no infoLines"] =
+    ["iiex:molten-ladle-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:molten-shankladle-riveted-wet-n writes block info and declares no infoLines"
+      "iiex:molten-shankladle-cast-dried-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
     ["iiex:moltenpuddle writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:mpenergy-shaft-pulley1-ns writes block info and declares no infoLines"
+      "iiex:mpenergy-shaft-linegear11-ns writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F5 power line",
     ["iiex:mpenergy-bevel-ns writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F5 power line",
-    ["iiex:mpenergy-takeoff-n writes block info and declares no infoLines"] =
+    [
+      "iiex:mpenergy-flywheel-large-ns writes block info and declares no infoLines"
+    ] = "declares no infoLines; emptied by F5 power line",
+    ["iiex:mpenergy-takeoff-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F5 power line",
     [
-      "iiex:mpenergy-disengagingcoupling-n-drawn writes block info and declares no infoLines"
+      "iiex:mpenergy-disengagingcoupling-e-drawn writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F5 power line",
     [
-      "iiex:mpenergy-breastwheel-normal-black-n writes block info and declares no infoLines"
+      "iiex:mpenergy-breastwheel-large-black-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F5 power line",
     [
-      "iiex:mpenergy-shaft-main-ns writes block info and declares no infoLines"
-    ] = "declares no infoLines; emptied by F5 power line",
-    [
-      "iiex:ore-beddingfloor-black-n writes block info and declares no infoLines"
+      "iiex:ore-beddingfloor-black-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:ore-beddingfloor-birch-n writes block info and declares no infoLines"
+      "iiex:ore-beddingfloor-acacia-e writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F3 casting plant furnaces",
     [
-      "iiex:pipe-cast-passthrough-fire-ns writes block info and declares no infoLines"
+      "iiex:pipe-cast-passthrough-black-ns writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F9 steam",
     [
-      "iiex:pipe-cast-passthroughbanded-fire-ns-n writes block info and declares no infoLines"
+      "iiex:pipe-cast-passthroughbanded-black-ns-n writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F9 steam",
-    ["iiex:pipe-cast-straight-ns writes block info and declares no infoLines"] =
+    ["iiex:pipe-cast-bend-de writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F9 steam",
     [
-      "iiex:pipe-cast-indicator-ns-u writes block info and declares no infoLines"
+      "iiex:pipe-cast-indicator-ns-d writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F9 steam",
-    ["iiex:pipe-fluidintake-n writes block info and declares no infoLines"] =
+    ["iiex:pipe-fluidintake-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F9 steam",
     ["iiex:slagheap writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F3 casting plant furnaces",
-    ["iiex:steamcondenser-n writes block info and declares no infoLines"] =
+    ["iiex:steamcondenser-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F9 steam",
-    ["iiex:storage-rack-n writes block info and declares no infoLines"] =
+    ["iiex:storage-rack-e writes block info and declares no infoLines"] =
       "declares no infoLines; emptied by F1 stations",
     [
-      "iiex:woodenaxlewall-fire-ns writes block info and declares no infoLines"
+      "iiex:woodenaxlewall-black-ns writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F5 power line",
     [
       "iiex:woodenaxlewall-andesite-ns writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F5 power line",
     [
-      "iiex:woodenaxlewall-birch-ns writes block info and declares no infoLines"
+      "iiex:woodenaxlewall-acacia-ns writes block info and declares no infoLines"
     ] = "declares no infoLines; emptied by F5 power line",
   };
 
