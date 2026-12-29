@@ -23,10 +23,16 @@ A vanilla forge heats an ingot. The rolling mill wants more: shingled blooms, pi
 
 :::steps
 1. **Cast the parts.** Draw both diagrams, carve their patterns and pour the castings. The stand pipe, the nozzle, the tue iron and the blast valve are cast on end in the pit flask round a dry core.
+
+   ::pic{name=hollowfire-01.webp alt="The castings of the hollow fire forge laid out on the ground"}
 2. **Lay the bricks.** Put the hollow fire forge diagram in the vice bench, lay 13 refractory bricks of one kind on the shadow and press Craft.
 
    ::grid{recipe=reverberatory pick=iiex:furnace-hollowfire-n}
+
+   ::pic{name=hollowfire-02.webp alt="The vice bench with the hollow fire forge diagram, 13 refractory bricks laid in, and the base as the result"}
 3. **Place it.** The forge is three blocks across, two deep and three high. Leave the block behind the middle free for the air pipe, and the block against the right end of the front row free for a bellows, as you stand facing the mouth.
+
+   ::pic{name=hollowfire-03.webp alt="The brick base of the forge placed"}
 :::
 
 ## Build it up
@@ -39,26 +45,36 @@ Each stage is paid on the forge itself: keep what it takes in your hotbar, hold 
 4. **Fit the air fittings.** The cast fittings go in first, with the wrench.
 
    ::takes{block=furnace-hollowfire-n stage=2}
+
+   ::pic{name=hollowfire-04.webp alt="The nozzle and the stand pipe fitted on the base"}
+
+   ::pic{name=hollowfire-04b.webp alt="The blast valve and the pipe port on the back of the base"}
 5. **Lay the fire floor.** The fire plates with the hammer, then the brick floor with the trowel.
 
    ::takes{block=furnace-hollowfire-n stage=3}
 
    ::takes{block=furnace-hollowfire-n stage=4}
+
+   ::pic{name=hollowfire-05.webp alt="The brick fire floor laid, with the opening for the fuel in the middle"}
 6. **Raise the frame.** The uprights and the lintel with the wrench.
 
    ::takes{block=furnace-hollowfire-n stage=5}
+
+   ::pic{name=hollowfire-06.webp alt="The uprights and the lintel standing round the forge"}
 7. **Close the roof.** The roof plates and the brick above them with the trowel.
 
    ::takes{block=furnace-hollowfire-n stage=6}
 
    ::takes{block=furnace-hollowfire-n stage=7}
+
+   ::pic{name=hollowfire-07.webp alt="The roof closed over the mouth"}
 8. **Hang the doors.** The front plate and the door posts, then the leaves with their levers and chains, all with the wrench.
 
    ::takes{block=furnace-hollowfire-n stage=8}
 
    ::takes{block=furnace-hollowfire-n stage=9}
 
-   ::pic{name=hollowfire.webp alt="The hollow fire forge"}
+   ::pic{name=hollowfire-08.webp alt="The finished forge with both leaves down"}
 :::
 
 The forge takes no stock, fuel or light until the last stage is paid.
@@ -69,12 +85,18 @@ The forge takes no stock, fuel or light until the last stage is paid.
 9. **Lift a leaf.** The mouth is closed by two leaves. Right click a leaf or its lever to lift it, and again to let it down.
 
    :key[rightmouse]
+
+   ::pic{name=hollowfire-09.webp alt="Both leaves lifted, the mouth and the empty hearth open"}
 10. **Lay the fuel.** Hold coke, charcoal or coal and right click the fuel heap under the mouth. Each click adds one piece. The heap takes one kind at a time, and no lignite.
 
     :key[rightmouse]
+
+    ::pic{name=hollowfire-10.webp alt="Coke heaped in the middle of the hearth"}
 11. **Light it.** Hold a lit torch or a firestarter and hold right click on the heap for three seconds, sneaking or not.
 
     :key[rightmouse]
+
+    ::pic{name=hollowfire-11.webp alt="The fuel heap burning in the open mouth"}
 :::
 
 ## Blow it
@@ -83,9 +105,15 @@ Without air the fire stays below :value[RollingTempC] C, too cold for the mill. 
 
 :::steps
 12. **Pump a bellows.** Set a vanilla bellows on the ground against the right end of the front row, with its nozzle to the forge, and pump it. Each stroke blows the fire up, and it dies down again when you stop.
+
+    ::pic{name=hollowfire-12.webp alt="A vanilla bellows against the right end of the front row, the fire flaring at a stroke"}
 13. **Or join the blast main.** Join the riveted pipe of a :item[iiex:furnace-twintubblower-n] to the port behind the middle of the forge, then right click the blast valve at the back to open it. The air keeps coming as long as the blower runs. More air also burns the fuel faster.
 
     :key[rightmouse]
+
+    ::pic{name=hollowfire-13.webp alt="The riveted pipe from the tub blast machine joined to the port at the back of the forge"}
+
+    ::pic{name=hollowfire-13b.webp alt="The blast valve at the back of the forge, its block info reading open"}
 :::
 
 ## Heat a piece
@@ -94,8 +122,14 @@ Without air the fire stays below :value[RollingTempC] C, too cold for the mill. 
 14. **Lay it in.** Lift the leaf in front of the place you want, hold the piece and right click that spot in the mouth. Piles and short pieces lie at the two ends, bars along the back and front rows, plates across the whole fire. A piece that reaches past the middle needs both leaves up.
 
     :key[rightmouse]
+
+    ::pic{name=hollowfire-14.webp alt="A pile lying in the back of the mouth beside the fire"}
 15. **Let the leaves down.** A piece behind a lifted leaf heats at half the rate.
+
+    ::pic{name=hollowfire-15.webp alt="Both leaves down over the burning fire"}
 16. **Watch it.** The block info gives the heat of the fire, the air, the fuel left and the heat of every piece.
+
+    ::pic{name=hollowfire-16.webp alt="The forge with its block info: the heat of the fire, the air, the fuel left and the heat of the piece"}
 17. **Take it.** When a piece stands at :value[RollingTempC] C or more, lift the leaf and right click the piece with an empty hand. Carry it to the mill at once.
 
     :key[rightmouse]
