@@ -51,6 +51,32 @@ public class CuttingTests : LoadedTest {
     Assert.InRange(speeds.Min(), 0.2f, 0.4f);
   }
 
+  // Fails when a fed plate loads the shaft no more than an idle shear, or the load stays on after the hold.
+  [Fact]
+  public void The_shaft_is_loaded_with_a_cut_only_while_the_plate_is_fed() {
+    Scene scene = Laid().Turning();
+    scene.Run(40);
+    float idle = scene.Port.Speed;
+    Assert.Equal(0.1f, scene.Port.Resistance);
+
+    var loads = new List<float>();
+    var speeds = new List<float>();
+    scene.Hold(
+      10,
+      () => {
+        loads.Add(scene.Port.Resistance);
+        speeds.Add(scene.Port.Speed);
+        return false;
+      }
+    );
+    Assert.Equal(0.2f, loads[^1]);
+    // One wheel swings under the cut, so the hold is read by its mean.
+    Assert.InRange(speeds.Average(), 0.15f, idle - 0.02f);
+
+    scene.Run(1);
+    Assert.Equal(0.1f, scene.Port.Resistance);
+  }
+
   // Fails when the hold cuts without the port turning.
   [Fact]
   public void A_shaft_at_rest_cuts_nothing() {

@@ -27,6 +27,10 @@ public class BlockEntityLeverShear : BlockEntityProductionMachine, IMotionSource
   // Frames of the shape's cycle clip, one turn of the shaft.
   private const int CycleFrames = 24;
 
+  // What the port loads the network with; a vanilla consumer's is 0.1.
+  private const float IdleLoad = 0.1f;
+  private const float CutLoad = 0.2f;
+
   private static readonly MotionState Rest = new([]);
 
   [Persist("piece")]
@@ -163,7 +167,10 @@ public class BlockEntityLeverShear : BlockEntityProductionMachine, IMotionSource
   protected override void OnProductionTick(float dt) {
     IPlayer? feeder = _feeder;
     _feeder = null;
-    if (feeder == null || Port() is not { IsTurning: true } port)
+    if (Port() is not { } port)
+      return;
+    port.Resistance = feeder == null ? IdleLoad : CutLoad;
+    if (feeder == null || !port.IsTurning)
       return;
     _turned += port.Speed * BEBehaviorMpTakeoff.RadSPerVanillaUnit * dt;
     for (; _turned >= GameMath.TWOPI; _turned -= GameMath.TWOPI)
@@ -176,11 +183,13 @@ public class BlockEntityLeverShear : BlockEntityProductionMachine, IMotionSource
     MarkDirty();
     if (++_cuts < job.Strokes)
       return;
-    var product = new ItemStack(
-      Api.World.GetItem(new AssetLocation(job.Output)),
-      job.Count
-    );
-    // The nails keep the heat of the plate.
+    var code = new AssetLocation(job.Output);
+    CollectibleObject made =
+      job.Job.Product.Type == "block"
+        ? Api.World.GetBlock(code)
+        : Api.World.GetItem(code);
+    var product = new ItemStack(made, job.Count);
+    // The product keeps the heat of the piece.
     product.Collectible.SetTemperature(
       Api.World,
       product,
