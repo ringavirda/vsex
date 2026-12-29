@@ -130,9 +130,8 @@ public class WikiRoutesGuards : LoadedTest {
   private static JObject Values() {
     double litresPerRadian = Drive("LitresPerRadian");
     double ceiling = Drive("CeilingKPa");
+    double fullAir = litresPerRadian * Drive("FullRadPerSecond");
     var iiex = new IiexConfig();
-    double Turns(double litresPerSecond) =>
-      Math.Round(litresPerSecond / litresPerRadian * 60 / (2 * Math.PI));
     return new JObject {
       ["values"] = new JObject {
         ["BfBlastNeedCharcoal"] = Math.Round(iiex.BfBlastNeedCharcoal),
@@ -143,12 +142,16 @@ public class WikiRoutesGuards : LoadedTest {
             (float)ceiling
           ) * 1000
         ),
-        ["BlowerAirAt30Turns"] = Math.Round(litresPerRadian * Math.PI),
+        ["BlowerAirAtFullSpeed"] = Math.Round(fullAir),
         ["BlowerCeilingKPa"] = Math.Round(ceiling, 1),
         ["BlowerTorqueAtCeilingNm"] = Math.Round(
           ceiling * litresPerRadian / Drive("Efficiency")
         ),
-        ["BlowerTurnsForCharcoal"] = Turns(iiex.BfBlastNeedCharcoal),
+        // A fraction of full speed.
+        ["BlowerSpeedForCharcoal"] = Math.Round(
+          iiex.BfBlastNeedCharcoal / fullAir,
+          2
+        ),
       },
     };
   }

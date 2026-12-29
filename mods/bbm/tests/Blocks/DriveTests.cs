@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Industry.Pipes;
@@ -225,6 +227,80 @@ public class DriveTests : LoadedTest {
     Assert.Equal(PortRadS, rig.Speed, 0.01f);
   }
 
+  // Fails when the share is taken over another speed than 30 turns a minute.
+  [Theory]
+  [InlineData(PortRadS, 71)]
+  [InlineData(4f, 127)]
+  public void Every_box_of_a_turned_blower_shows_the_air_it_delivers(
+    float radS,
+    int share
+  ) {
+    var rig = new Rig(World, radS: radS);
+    rig.Turn();
+    double blown = rig.Blown();
+
+    BlockPos[] cells = rig.Cells();
+    Assert.True(cells.Length > 1);
+    Assert.All(
+      cells,
+      cell => {
+        foreach (
+          int box in Enumerable.Range(
+            0,
+            World.GetBlock(cell).GetSelectionBoxes(World.Accessor, cell)?.Length
+              ?? 0
+          )
+        ) {
+          object[] line = Assert.Single(rig.Lines(cell, box, BlowingKey));
+          Assert.Equal(blown, Litres(line), 0.1);
+          Assert.Equal(share, (int)line[1]);
+        }
+      }
+    );
+  }
+
+  // Fails when the speed is not synced (mutant: its Persist attribute taken away).
+  [Fact]
+  public void A_client_reads_the_speed_the_server_blew_at() {
+    var rig = new Rig(World);
+    ClientTwin twin = ClientTwin.Stand(World, World.GetBlockEntity(rig.Pos)!)[
+      0
+    ];
+    rig.Turn();
+    twin.Sync();
+    TestLang.Service.ClearReceivedCalls();
+
+    twin.Twin.GetBlockInfo(rig.Player.Player, new StringBuilder());
+
+    Assert.Equal(279.2, Litres(Assert.Single(Rig.Asked(BlowingKey))), 1.0);
+  }
+
+  // Fails when a standing shaft shows no line, or a blowing one.
+  [Fact]
+  public void A_blower_with_a_standing_shaft_reads_idle() {
+    var rig = new Rig(World, driven: false);
+    rig.Turn();
+
+    Assert.Single(rig.Lines(rig.Pos, 0, IdleKey));
+    Assert.Empty(rig.Lines(rig.Pos, 0, BlowingKey));
+  }
+
+  // Fails when the built guard is dropped.
+  [Fact]
+  public void An_unfinished_blower_shows_neither_line() {
+    var rig = new Rig(World, stages: BuildingTests.Stages.Length - 1);
+    rig.Turn();
+
+    Assert.Empty(rig.Lines(rig.Pos, 0, IdleKey));
+    Assert.Empty(rig.Lines(rig.Pos, 0, BlowingKey));
+  }
+
+  private const string BlowingKey = "iiex:blower-info-blowing";
+  private const string IdleKey = "iiex:blower-info-idle";
+
+  private static double Litres(object[] line) =>
+    double.Parse(((string)line[0]).Split(' ')[0], CultureInfo.InvariantCulture);
+
   internal sealed class Rig {
     public TestWorld World { get; }
     public TestPlayer Player { get; }
@@ -308,6 +384,43 @@ public class DriveTests : LoadedTest {
         BlowerTick();
       }
     }
+
+    // The machine's own cell and every filler of it.
+    public BlockPos[] Cells() {
+      var cells = new List<BlockPos> { Pos };
+      for (int x = -6; x <= 6; x++)
+        for (int y = 0; y <= 6; y++)
+          for (int z = -6; z <= 6; z++) {
+            BlockPos cell = Pos.AddCopy(x, y, z);
+            if (
+              World.GetBlockEntity(cell)
+                is BlockEntityStructureFiller { Principal: { } principal }
+              && principal.Equals(Pos)
+            )
+              cells.Add(cell);
+          }
+      return [.. cells];
+    }
+
+    // The arguments of each line of the key in the placed info of the box looked at.
+    public object[][] Lines(BlockPos cell, int box, string key) {
+      Player.Player.CurrentBlockSelection.Returns(
+        new BlockSelection { Position = cell.Copy(), SelectionBoxIndex = box }
+      );
+      TestLang.Service.ClearReceivedCalls();
+      World.GetBlock(cell).GetPlacedBlockInfo(World.World, cell, Player.Player);
+      return Asked(key);
+    }
+
+    public static object[][] Asked(string key) =>
+      [
+        .. TestLang
+          .Service.ReceivedCalls()
+          .Where(c => c.GetMethodInfo().Name == "Get")
+          .Select(c => c.GetArguments())
+          .Where(a => (string?)a[0] == key)
+          .Select(a => (object[])a[1]!),
+      ];
 
     public void BlowerTick() => World.FireBlockEntityTicks(1f);
 
