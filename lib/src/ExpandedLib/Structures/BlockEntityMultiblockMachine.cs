@@ -72,7 +72,7 @@ public abstract class BlockEntityMultiblockMachine
   /// game time its real ticks did not cover; an Off machine keeps the span of calendar time since its previous
   /// tick.</summary>
   protected virtual FastForwardMode FastForwardMode =>
-    FastForwardModes.Of(Block);
+    FastForwardModes.Of(Block, FastForwardModes.PredatesReplay(GetType()));
 
   /// <summary>Calendar time, in game hours, the running <see cref="OnProductionTick"/> call covers: the call's
   /// <c>dt</c> over 120 on a Replay machine, the hours since the previous tick on an Off machine (<c>0</c> on its first
