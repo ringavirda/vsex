@@ -71,6 +71,40 @@ public class DependencyLoadingTests {
     );
   }
 
+  // Fails when the test output is not read, or read after the folder of the machine that built the harness.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void The_exlib_folder_of_the_test_output_is_read_before_the_one_the_harness_was_built_beside(
+    bool builderIsHere
+  ) {
+    string output = Path.Combine(
+      Path.GetTempPath(),
+      "fxoutput-" + Path.GetRandomFileName()
+    );
+    Directory.CreateDirectory(Path.Combine(output, "exlib", "assets", "exlib"));
+    try {
+      Assert.Equal(
+        Path.Combine(output, "exlib"),
+        RepoPaths.ExlibFolder(
+          output,
+          builderIsHere
+            ? Path.Combine(RepoPaths.Root, "lib", "src", "ExpandedLib")
+            : Path.Combine(output, "gone")
+        )
+      );
+    } finally {
+      Directory.Delete(output, true);
+    }
+  }
+
+  // Fails when a folder without exlib's assets is taken.
+  [Fact]
+  public void No_exlib_folder_is_named_where_neither_holds_assets() =>
+    Assert.Null(
+      RepoPaths.ExlibFolder(Fixture("DependencyBase"), Fixture("DependencyTop"))
+    );
+
   // Fails when the exlib fallback is removed: a consumer's repository holds no exlib assets and the list lacks exlib.
   [Fact]
   public void A_consumer_repository_without_exlib_assets_loads_exlib_from_the_source_tree() {
@@ -92,6 +126,17 @@ public class DependencyLoadingTests {
         )
       )
     );
+  }
+
+  // Fails when the texts are read from the repository's own exlib folder alone: the key then answers itself.
+  [Fact]
+  public void A_consumer_repository_without_exlib_assets_reads_exlibs_texts_from_the_source_tree() {
+    RepoPaths.Register("exlib", "fxnowhere");
+    try {
+      Assert.Equal("°C", RealLang.English([]).Get("exlib:unit-celsius"));
+    } finally {
+      RepoPaths.Register("exlib", "exlib");
+    }
   }
 
   // Fails when a dependency folder that cannot be read throws instead of being skipped.

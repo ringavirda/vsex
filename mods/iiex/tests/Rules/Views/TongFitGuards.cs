@@ -18,8 +18,8 @@ using static ExpandedLib.Helpers.CollectibleViews;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>Every item and block of iiex and the samples that can be too hot for a bare hand has both tongs'
-/// transforms and lies in the jaws.</summary>
+/// <summary>Every item and block of iiex, bbm and the samples of <c>exmod.json</c> that can be too hot for a bare hand has
+/// both tongs' transforms and lies in the jaws.</summary>
 [Collection(SharedIiex.Name)]
 public class TongFitGuards : IDisposable {
   // The furthest a piece's nearest element may stand from the jaws, in voxels; a hollow casting is gripped beside its
@@ -32,20 +32,13 @@ public class TongFitGuards : IDisposable {
   private const string WoodTongs = "game:tongs";
   private const string MetalTongs = "game:tongsmetal-standard-iron";
 
-  private static readonly string[] Samples =
-  [
-    "twintubblower",
-    "burdenmaker",
-    "rivetedpipes",
-    "smokestack",
-    "sashweights",
-    "washerpunch",
-    "bbm",
-  ];
-
   private static TestWorld World =>
     GameWorlds.Get(
-      [RepoPaths.Mod("iiex"), .. Samples.Select(RepoPaths.Mod)],
+      [
+        RepoPaths.Mod("iiex"),
+        .. RepoManifest.Samples.Keys.Select(RepoPaths.Mod),
+        RepoPaths.Mod("bbm"),
+      ],
       variant: nameof(TongFitGuards)
     );
 

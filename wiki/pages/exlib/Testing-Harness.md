@@ -151,7 +151,8 @@ Three ways to use it from a separate mod repo, in the order the template tries t
 
 **A - NuGet.** `ExpandedLib` and `ExpandedLib.Testing` are on NuGet.org and are what the template's
 generated project references by default; pin the version you build against, as
-[Installing](Installing) describes.
+[Installing](Installing) describes. The harness package copies exlib's `modinfo.json` and `assets` into
+`exlib/` of the test output, where a world and `RealLang` read them when your repository holds no exlib.
 
 **B - Reference from source (recommended if you might tweak it).** Add `ExpandedLib.Testing` (and
 `ExpandedLib`) as a git submodule or sibling checkout and `ProjectReference` the `.csproj`s, exactly
@@ -160,9 +161,12 @@ as above. You track upstream changes and can debug into the harness.
 **C - The release bundle.** Each [GitHub release](https://github.com/ringavirda/vsex/releases)
 ships `exlib-testing_<version>.zip` (versioned in lockstep with exlib) containing
 `ExpandedLib.Testing.dll`, `ExpandedLib.Setups.dll`, `exlib.dll` and `exlib.industry.dll` (built for
-the current game version, 1.22 / net10.0). Drop all four into your repo and reference them with copy-local off, supplying the rest yourself:
+the current game version, 1.22 / net10.0), and exlib's assets in `exlib/` with `build/ExpandedLib.Testing.targets`, which
+copies them into the test output. Drop it all into your repo and reference the four with copy-local off, supplying the rest yourself:
 
 ```xml
+<Import Project="libs/build/ExpandedLib.Testing.targets" />
+
 <ItemGroup>
   <!-- the bundle (exlib's assembly name is "exlib") -->
   <Reference Include="exlib"><HintPath>libs/exlib.dll</HintPath><Private>false</Private></Reference>

@@ -624,7 +624,7 @@ class CakePackageTests(unittest.TestCase):
         self.assertIn("NOTICE", out.stdout + out.stderr)
 
     def test_the_developer_bundle_holds_every_assembly_the_harness_compiles_against(self):
-        # Fails if an assembly is left out of the bundle.
+        # Fails if an assembly, exlib's modinfo or assets, or the targets file that copies them is left out of the bundle.
         exlib = os.path.join(self.tmp, "lib", "src", "ExpandedLib")
         touch(os.path.join(self.tmp, "exmod.json"), json.dumps({"mods": {"exlib": {"path": "lib/src/ExpandedLib"}}}))
         touch(os.path.join(exlib, "ExpandedLib.csproj"), "<Project />")
@@ -640,12 +640,47 @@ class CakePackageTests(unittest.TestCase):
                 touch(os.path.join(folder, "bin", "Release", name), "x")
         for name in ("exlib.dll", "exlib.industry.dll"):
             touch(os.path.join(exlib, "bin", "Release", "Mods", "mod", "publish", name), "x")
+        touch(os.path.join(exlib, "assets", "exlib", "lang", "en.json"), "{}")
+        touch(os.path.join(self.tmp, "lib", "build", "ExpandedLib.Testing.targets"), "<Project />")
         touch(os.path.join(self.tmp, "NOTICE"), "notice")
         out = self.package("PackageTesting")
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
         with zipfile.ZipFile(os.path.join(self.tmp, "dist", "Releases", self.game, "exlib-testing_1.0.0.zip")) as z:
-            for name in ("ExpandedLib.Testing.dll", "ExpandedLib.Setups.dll", "exlib.dll", "exlib.industry.dll"):
+            for name in ("ExpandedLib.Testing.dll", "ExpandedLib.Setups.dll", "exlib.dll", "exlib.industry.dll",
+                         "exlib/modinfo.json", "exlib/assets/exlib/lang/en.json", "build/ExpandedLib.Testing.targets"):
                 self.assertIn(name, z.namelist())
+
+
+@unittest.skipUnless(DOTNET, "needs dotnet")
+class HarnessPackageTests(unittest.TestCase):
+    def dotnet(self, *args):
+        out = subprocess.run([DOTNET, *args, "-nodeReuse:false"], cwd=self.tmp, capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+        return out.stdout
+
+    def files(self, root):
+        return {os.path.relpath(os.path.join(d, f), root) for d, _, names in os.walk(root) for f in names}
+
+    def test_the_harness_package_puts_exlibs_assets_into_a_consumers_test_output(self):
+        # Fails if the harness project packs no exlib folder or no targets file, or the targets file copies nothing.
+        self.tmp = os.path.realpath(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        src = os.path.join(ROOT, "..", "..", "lib", "src")
+        project = os.path.join(src, "ExpandedLib.Testing", "ExpandedLib.Testing.csproj")
+        package = os.path.join(self.tmp, "package")
+        self.dotnet("restore", project, "-v:quiet")
+        self.dotnet("pack", project, "--no-build", "-p:IncludeBuildOutput=false", "-p:IncludeSymbols=false", "-o", self.tmp)
+        nupkg = next(f for f in os.listdir(self.tmp) if f.endswith(".nupkg"))
+        with zipfile.ZipFile(os.path.join(self.tmp, nupkg)) as z:
+            z.extractall(package)
+        consumer = os.path.join(self.tmp, "consumer", "Consumer.csproj")
+        touch(consumer, '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>'
+                        '<Import Project="../package/build/ExpandedLib.Testing.targets" /></Project>')
+        self.dotnet("build", consumer, "-o", os.path.join(self.tmp, "out"), "-v:quiet")
+        assets = os.path.join(src, "ExpandedLib", "assets")
+        self.assertIn(os.path.join("exlib", "lang", "en.json"), self.files(assets))
+        self.assertEqual({"modinfo.json"} | {os.path.join("assets", f) for f in self.files(assets)},
+                         self.files(os.path.join(self.tmp, "out", "exlib")))
 
 
 if __name__ == "__main__":

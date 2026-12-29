@@ -74,14 +74,14 @@ public static class RealLang {
         folders.Add(("game", Path.Combine(game, "assets", tree, "lang"), from));
     foreach (
       string tree in (trees ?? RepoPaths.AllAssetTrees()).Append(
-        RepoPaths.Assets("exlib")
+        RepoPaths.ExlibAssets()
       )
     )
       folders.Add((Path.GetFileName(tree), Path.Combine(tree, "lang"), locale));
     folders.Add(
       (
         "game",
-        Path.Combine(RepoPaths.Assets("exlib"), "..", "game", "lang"),
+        Path.Combine(RepoPaths.ExlibAssets(), "..", "game", "lang"),
         locale
       )
     );

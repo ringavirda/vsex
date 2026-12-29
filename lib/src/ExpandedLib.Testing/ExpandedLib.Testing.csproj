@@ -19,8 +19,8 @@
     <NoWarn>$(NoWarn);CS1591;CS1573;CS0419</NoWarn>
   </PropertyGroup>
 
-  <!-- The folder of the exlib mod this harness was built beside, read by TestWorld when a consumer's repository
-       holds no exlib assets of its own. -->
+  <!-- The folder of the exlib mod this harness was built beside, read when a consumer's repository holds no exlib
+       assets of its own and its test output holds no exlib folder. -->
   <ItemGroup>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
       <_Parameter1>ExlibSource</_Parameter1>
@@ -38,6 +38,28 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- exlib's modinfo and assets, which the packed targets file copies into a consumer's test output: the
+       ExpandedLib package holds none. -->
+  <ItemGroup>
+    <None
+      Include="../../build/ExpandedLib.Testing.targets"
+      Pack="true"
+      PackagePath="build/"
+    />
+    <None
+      Include="../ExpandedLib/modinfo.json"
+      Pack="true"
+      PackagePath="exlib/"
+      Visible="false"
+    />
+    <None
+      Include="../ExpandedLib/assets/**/*"
+      Pack="true"
+      PackagePath="exlib/assets/"
+      Visible="false"
+    />
   </ItemGroup>
 
   <PropertyGroup>

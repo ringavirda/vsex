@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "controls": [
+    {"id": "bed", "kind": "part", "elements": ["S1Bed"]},
+    {"id": "stand", "kind": "part", "stage": "stand", "elements": ["S2Stand"]},
+    {"id": "drive", "kind": "part", "stage": "drive", "elements": ["S3Drive"]},
+    {"id": "lever", "kind": "part", "stage": "lever", "elements": ["S4Lever"]},
+    {
+      "id": "blades",
+      "kind": "part",
+      "stage": "blades",
+      "elements": ["S5Blades", "-S5Blades/Jaw"]
+    },
+    {
+      "id": "jaw",
+      "kind": "part",
+      "stage": "blades",
+      "elements": ["S5Blades/Jaw"]
+    }
+  ],
+  "stages": [
+    {"name": "bed", "elements": ["S1Bed"]},
+    {"name": "stand", "elements": ["S2Stand"]},
+    {"name": "drive", "elements": ["S3Drive"]},
+    {"name": "lever", "elements": ["S4Lever"]},
+    {"name": "blades", "elements": ["S5Blades"]}
+  ],
+  "cells": [
+    {
+      "at": [0, 0, 0],
+      "collision": [
+        {"box": [0, 0, 0, 6, 4, 16]},
+        {"box": [4, 0, 8, 12, 16, 16]},
+        {"box": [6, 0, 0, 10, 16, 8]},
+        {"box": [10, 0, 0, 16, 4, 16]}
+      ],
+      "selection": [
+        {"box": [5, 9, 2, 7, 10, 11]},
+        {"box": [7, 10, 1, 10, 15, 11]},
+        {"box": [2, 0, 1, 14, 3, 16]},
+        {"box": [4, 3, 2, 7, 9, 11]},
+        {"box": [4, 3, 11, 7, 15, 16]},
+        {"box": [4, 10, 2, 7, 15, 11]},
+        {"box": [7, 3, 2, 12, 10, 16]},
+        {"box": [7, 10, 11, 12, 15, 16]},
+        {"box": [3, 15, 2, 7, 16, 11]},
+        {"box": [3, 15, 11, 7, 16, 16]},
+        {"box": [7, 15, 11, 10, 16, 16]},
+        {"box": [10, 11, 2, 13, 16, 11]},
+        {"box": [10, 15, 11, 13, 16, 16]}
+      ],
+      "controls": [
+        {"id": "blades", "box": {"box": [5, 9, 2, 7, 10, 11]}},
+        {"id": "jaw", "box": {"box": [7, 10, 1, 10, 15, 11]}},
+        {"id": "bed", "box": {"box": [2, 0, 1, 14, 3, 16]}},
+        {"id": "stand", "box": {"box": [4, 3, 2, 7, 9, 11]}},
+        {"id": "stand", "box": {"box": [4, 3, 11, 7, 15, 16]}},
+        {"id": "stand", "box": {"box": [4, 10, 2, 7, 15, 11]}},
+        {"id": "stand", "box": {"box": [7, 3, 2, 12, 10, 16]}},
+        {"id": "stand", "box": {"box": [7, 10, 11, 12, 15, 16]}},
+        {"id": "lever", "box": {"box": [3, 15, 2, 7, 16, 11]}},
+        {"id": "lever", "box": {"box": [3, 15, 11, 7, 16, 16]}},
+        {"id": "lever", "box": {"box": [7, 15, 11, 10, 16, 16]}},
+        {"id": "lever", "box": {"box": [10, 11, 2, 13, 16, 11]}},
+        {"id": "lever", "box": {"box": [10, 15, 11, 13, 16, 16]}}
+      ]
+    },
+    {
+      "at": [0, 0, 1],
+      "collision": [
+        {"box": [0, 0, 0, 16, 4, 16]},
+        {"box": [0, 0, 6, 16, 10, 10]},
+        {"box": [4, 6, 4, 16, 10, 12]},
+        {"box": [6, 10, 0, 12, 16, 10]}
+      ],
+      "selection": [
+        {"box": [0, 5, 5, 14, 11, 11]},
+        {"box": [2, 0, 0, 14, 3, 15]},
+        {"box": [4, 3, 6, 13, 5, 10]},
+        {"box": [7, 5, 0, 10, 14, 5]}
+      ],
+      "controls": [
+        {"id": "drive", "box": {"box": [0, 5, 5, 14, 11, 11]}},
+        {"id": "bed", "box": {"box": [2, 0, 0, 14, 3, 15]}},
+        {"id": "stand", "box": {"box": [4, 3, 6, 13, 5, 10]}},
+        {"id": "lever", "box": {"box": [7, 5, 0, 10, 14, 5]}}
+      ]
+    }
+  ]
+}

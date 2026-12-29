@@ -21,7 +21,11 @@
     "rivetedpipes": { "path": "lib/samples/RivetedPipes", "tests": "lib/samples/RivetedPipes/tests" },
     "smokestack": { "path": "lib/samples/SmokeStack", "tests": "lib/samples/SmokeStack/tests" },
     "sashweights": { "path": "lib/samples/SashWeights", "tests": "lib/samples/SashWeights/tests" },
-    "washerpunch": { "path": "lib/samples/WasherPunch", "tests": "lib/samples/WasherPunch/tests" }
+    "washerpunch": { "path": "lib/samples/WasherPunch", "tests": "lib/samples/WasherPunch/tests" },
+    "minthermometer": { "path": "lib/samples/MinThermometer", "tests": "lib/samples/MinThermometer/tests" },
+    "levershear": { "path": "lib/samples/LeverShear", "tests": "lib/samples/LeverShear/tests" },
+    "brasssconce": { "path": "lib/samples/BrassSconce", "tests": "lib/samples/BrassSconce/tests" },
+    "boxstove": { "path": "lib/samples/BoxStove", "tests": "lib/samples/BoxStove/tests" }
   },
   "tests": [
     "lib/tests/ExpandedLib.Tests",
@@ -49,6 +53,10 @@
     "SmokeStack.Tests": { "heapGb": 2 },
     "SashWeights.Tests": { "heapGb": 2 },
     "WasherPunch.Tests": { "heapGb": 2 },
+    "MinThermometer.Tests": { "heapGb": 2 },
+    "LeverShear.Tests": { "heapGb": 2 },
+    "BrassSconce.Tests": { "heapGb": 2 },
+    "BoxStove.Tests": { "heapGb": 2 },
     "BaggeBlower.Tests": { "heapGb": 3 },
     "IronIndustryExpanded.Tests": { "heapGb": 40, "filterHeapGb": 15, "filterStartGb": 4, "rowHeapGb": 3, "filterTestsPerGb": 200 },
     "ExlibVerify.Tests": { "heapGb": 11 },

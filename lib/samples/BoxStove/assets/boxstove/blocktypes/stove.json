@@ -1,0 +1,177 @@
+{
+  "code": "stove",
+  "entityClass": "boxstove.BlockEntityBoxStove",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "ambientByType": {
+      "*-lit-*": "game:sounds/environment/fireplace"
+    }
+  },
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "fire",
+      "states": [
+        "cold",
+        "lit"
+      ]
+    },
+    {
+      "code": "side",
+      "loadFromProperties": "abstract/horizontalorientation"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-cold-north"
+    ],
+    "boxstove": [
+      "*-cold-north"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "HorizontalOrientable",
+      "properties": {
+        "drop": {
+          "type": "block",
+          "code": "boxstove:stove-cold-north"
+        }
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
+      "name": "HeatSource"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorNetworkMember",
+      "properties": {
+        "networkType": "pipe",
+        "connectors": "u"
+      }
+    }
+  ],
+  "attributes": {
+    "fastForward": "loaded",
+    "fuels": [
+      "game:firewood",
+      "game:agedfirewood",
+      "game:peatbrick",
+      "game:charcoal",
+      "game:coke",
+      "game:ore-lignite",
+      "game:ore-bituminouscoal",
+      "game:ore-anthracite"
+    ],
+    "handbook": {
+      "page": "boxstove-stove",
+      "groupBy": [
+        "stove-*"
+      ]
+    }
+  },
+  "shapebytype": {
+    "*-cold-north": {
+      "base": "boxstove:block/stove",
+      "rotateY": 180,
+      "ignoreElements": [
+        "Fire"
+      ]
+    },
+    "*-cold-east": {
+      "base": "boxstove:block/stove",
+      "rotateY": 90,
+      "ignoreElements": [
+        "Fire"
+      ]
+    },
+    "*-cold-south": {
+      "base": "boxstove:block/stove",
+      "rotateY": 0,
+      "ignoreElements": [
+        "Fire"
+      ]
+    },
+    "*-cold-west": {
+      "base": "boxstove:block/stove",
+      "rotateY": 270,
+      "ignoreElements": [
+        "Fire"
+      ]
+    },
+    "*-lit-north": {
+      "base": "boxstove:block/stove",
+      "rotateY": 180
+    },
+    "*-lit-east": {
+      "base": "boxstove:block/stove",
+      "rotateY": 90
+    },
+    "*-lit-south": {
+      "base": "boxstove:block/stove",
+      "rotateY": 0
+    },
+    "*-lit-west": {
+      "base": "boxstove:block/stove",
+      "rotateY": 270
+    }
+  },
+  "lightHsvByType": {
+    "*-lit-*": [
+      7,
+      7,
+      16
+    ]
+  },
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "collisionboxes": [
+    {
+      "x1": 0.0625,
+      "y1": 0,
+      "z1": 0.0625,
+      "x2": 0.9375,
+      "y2": 0.75,
+      "z2": 0.9375
+    },
+    {
+      "x1": 0.25,
+      "y1": 0.75,
+      "z1": 0.25,
+      "x2": 0.75,
+      "y2": 1,
+      "z2": 0.75
+    }
+  ],
+  "selectionboxes": [
+    {
+      "x1": 0.0625,
+      "y1": 0,
+      "z1": 0.0625,
+      "x2": 0.9375,
+      "y2": 0.75,
+      "z2": 0.9375
+    },
+    {
+      "x1": 0.25,
+      "y1": 0.75,
+      "z1": 0.25,
+      "x2": 0.75,
+      "y2": 1,
+      "z2": 0.75
+    }
+  ]
+}

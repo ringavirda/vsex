@@ -370,7 +370,8 @@ public sealed class PackageTestingTask : FrostingTask<BuildContext> {
     + "TEST HARNESS. Add ExpandedLib.Testing.dll, ExpandedLib.Setups.dll, exlib.dll and\n"
     + "exlib.industry.dll to your test project with <Private>false</Private>, reference VintagestoryAPI/VSSurvivalMod/VSEssentials from your own\n"
     + "game install, add NSubstitute + xUnit from NuGet, and call VsAssemblyResolver.Register() +\n"
-    + "TestLang.Init() from a [ModuleInitializer].\n"
+    + "TestLang.Init() from a [ModuleInitializer]. Import build/ExpandedLib.Testing.targets in the project: it\n"
+    + "copies exlib/ (exlib's assets and language files) into the test output, where the harness reads it.\n"
     + "\n"
     + "  Helpers that read the source tree (goldens, the block-code table, handbook sync) resolve a\n"
     + "  repo root by looking upward for a .sln, .slnx or .git. If your layout has none, set the\n"
@@ -455,6 +456,21 @@ public sealed class PackageTestingTask : FrostingTask<BuildContext> {
       context,
       $"{context.PublishDir(exlib)}/exlib.industry.xml",
       $"{stageDir}/exlib.industry.xml"
+    );
+    // exlib's modinfo and assets, and the targets file that copies them into a consumer's test output.
+    context.EnsureDirectoryExists($"{stageDir}/exlib");
+    context.CopyFile(
+      context.Repo($"{exlib.ProjectDir}/modinfo.json"),
+      $"{stageDir}/exlib/modinfo.json"
+    );
+    context.CopyDirectory(
+      context.Repo($"{exlib.ProjectDir}/assets"),
+      $"{stageDir}/exlib/assets"
+    );
+    context.EnsureDirectoryExists($"{stageDir}/build");
+    context.CopyFile(
+      context.Repo("lib/build/ExpandedLib.Testing.targets"),
+      $"{stageDir}/build/ExpandedLib.Testing.targets"
     );
     // The source generators, under analyzers/. Without them the wiki's canonical config recipe -
     // [ExConfigRegister] on a POCO, then {Mod}Values.Load(api) - does not compile outside this repo:

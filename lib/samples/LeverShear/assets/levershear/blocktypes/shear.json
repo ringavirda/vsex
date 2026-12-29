@@ -1,0 +1,149 @@
+{
+  "code": "shear",
+  "class": "levershear.BlockLeverShear",
+  "entityClass": "levershear.BlockEntityLeverShear",
+  "blockmaterial": "Metal",
+  "sounds": {
+    "walk": "game:walk/wood",
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil"
+  },
+  "maxstacksize": 1,
+  "drops": [],
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*-n"
+    ],
+    "levershear": [
+      "*-n"
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "attributes": {
+    "layout": "levershear:shear",
+    "placed": {
+      "front": "north"
+    },
+    "fillerOffsets": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "behaviors": [
+          {
+            "code": "exlib.BEBehaviorMPFillerPort",
+            "face": "west",
+            "properties": {
+              "through": false,
+              "resistance": 0.1
+            }
+          }
+        ],
+        "allowAttach": true
+      }
+    ],
+    "handbook": {
+      "page": "levershear-shear",
+      "groupBy": [
+        "shear-*"
+      ]
+    }
+  },
+  "shape": {
+    "base": "levershear:block/shear",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
+    "selectiveElements": [
+      "S1Bed/*"
+    ]
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "bed"
+          },
+          {
+            "name": "stand",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 2
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "drive",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:ingot-iron",
+                "quantity": 1
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "lever",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:ingot-iron",
+                "quantity": 2
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "blades",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:metalplate-iron",
+                "quantity": 1
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Motion"
+    }
+  ],
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  }
+}

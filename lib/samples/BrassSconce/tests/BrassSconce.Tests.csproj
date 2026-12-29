@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <CurrentGameTfm Condition="'$(CurrentGameTfm)' == ''">net10.0</CurrentGameTfm>
+    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Private: test discovery probes these on disk before the harness's assembly resolver runs. -->
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GamePath)/VintagestoryAPI.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(GamePath)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(GamePath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="ExpandedLib" />
+    <PackageReference Include="ExpandedLib.Industry" />
+    <PackageReference Include="ExpandedLib.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../src/BrassSconce.csproj" />
+    <ProjectReference Include="../../LeverShear/src/LeverShear.csproj" />
+  </ItemGroup>
+
+  <!-- The shear's own test scene: a built shear, the player at it and the wheel that turns it. -->
+  <ItemGroup>
+    <Compile Include="../../LeverShear/tests/Support/Scene.cs" Link="Support/Scene.cs" />
+  </ItemGroup>
+
+</Project>
