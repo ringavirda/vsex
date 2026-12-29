@@ -241,7 +241,7 @@ public class AsBuiltTests {
   }
 
   private static string RealMap() {
-    return FixturePath.Tree("mods/iiex/tests/asbuilt/cupolahearth.json");
+    return FixturePath.Tree("mods/iiex/tests/Data/asbuilt/cupolahearth.json");
   }
 
   private static JObject ManifestOf(string golden, params string[] extra) {

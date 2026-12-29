@@ -98,6 +98,25 @@ public class RepoPathsRootTests {
     );
   }
 
+  // Each row fails when its folder is not looked in; the last when the folder beside Data is looked in first.
+  [Theory]
+  [InlineData("tests/Data/goldens", "tests/Data/goldens")]
+  [InlineData("tests/goldens", "tests/goldens")]
+  [InlineData("tests/Data/goldens", "tests/goldens", "tests/Data/goldens")]
+  public void Test_data_is_read_from_the_data_folder_first(
+    string expected,
+    params string[] folders
+  ) {
+    using var files = new PlantedFiles();
+    foreach (string folder in folders)
+      files.Write(folder + "/a.json", "{}");
+
+    Assert.Equal(
+      files.Path(expected),
+      RepoPaths.TestData(files.Path("tests"), "goldens")
+    );
+  }
+
   // Fails when Wiki or Handbook takes another folder.
   [Fact]
   public void Wiki_and_handbook_resolve_under_the_root_and_the_mod_assets() {

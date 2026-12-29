@@ -1,6 +1,7 @@
 // The iso render a box's card shows, on a transparent ground: a mod family's
 // is drawn in the variant and scale of the picture at the top of its own page;
 // a game block's is drawn from the install's own blocktype.
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import JSON5 from "json5";
@@ -24,7 +25,7 @@ export type PlantPictures = (code: string) => Promise<PlantPicture | null>;
 /**
  * Answers a cell's `structure` with the picture of the whole structure.
  * @param name The as-built file's stem.
- * @param setupsDir The section's setup files; the as-built files sit beside them.
+ * @param setupsDir The section's setup files; the as-built files sit in the suite's `Data/asbuilt`, or in `asbuilt` beside `live`.
  * @returns Null for a structure with no as-built file or one the tool could not draw.
  */
 export type PlantStructures = (name: string, setupsDir: string) => Promise<PlantPicture | null>;
@@ -196,13 +197,11 @@ export function plantStructures(renders: RenderOptions, root: string, warnings: 
   const answers = new Map<string, Promise<PlantPicture | null>>();
 
   const draw = async (name: string, setupsDir: string): Promise<PlantPicture | null> => {
-    const file = path.resolve(setupsDir, "../../asbuilt", `${name}.json`);
-    let content: string;
-    try {
-      content = await readFile(file, "utf8");
-    } catch {
-      return null;
-    }
+    const file = ["../../../Data/asbuilt", "../../asbuilt"]
+      .map((dir) => path.resolve(setupsDir, dir, `${name}.json`))
+      .find((candidate) => existsSync(candidate));
+    if (file === undefined) return null;
+    const content = await readFile(file, "utf8");
     const hash = cacheKey([content, String(renders.ppu), await toolFingerprint(renders.shapesCommand), await artDigest(file)]);
     const dir = path.join(renders.publicDir, hash);
     const manifestPath = path.join(dir, `${name}.structure.json`);

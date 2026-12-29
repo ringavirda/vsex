@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `exlib-shapes` reads a mod's goldens and box sheets from `tests/Data/goldens` and `tests/Data/boxsheets` when those folders exist, else from `tests/goldens` and `tests/boxsheets`.
 - `exlib-shapes gen` reads each drawing as it lies under `--shapes`, with no git checkout; a spec's `sha` is optional and not read.
 - `exlib-shapes gen --runtime` takes the domain from the mod the spec lies in; `--domain` overrides it, and there is no default domain.
 - `exlib-shapes gen` writes `provenance.jsonl` and `questions.json` only for a spec in a tree whose `exmod.json` has `"provenance": true`.

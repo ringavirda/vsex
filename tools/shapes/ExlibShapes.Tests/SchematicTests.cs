@@ -22,7 +22,7 @@ public class SchematicTests {
     );
 
   private static string CupolaMap =>
-    FixturePath.Tree("mods/iiex/tests/asbuilt/cupolahearth.json");
+    FixturePath.Tree("mods/iiex/tests/Data/asbuilt/cupolahearth.json");
 
   // The client install the texture facts need. CI provisions one (.github/workflows/ci.yml), so
   // its absence there fails rather than skipping and leaving the placeholder regression unguarded.

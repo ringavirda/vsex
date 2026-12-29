@@ -960,9 +960,16 @@ function Get-ScenarioModId([string]$Path) {
   throw "No modinfo.json under $Path to read the modid from."
 }
 
-# The scenario folders this checkout stages, in order, as ModId and Dir (Dir is $null for a mod without a
-# tests/live). A manifest that names a live mod is the framework's own: the folder its `live.scenarios`
-# names (tests/live without the key) comes first, filed under $ScenarioMod. Each manifest mod's tests/live
+# The scenario folder of a tests folder: EndToEnd/live when it exists, else live, which need not exist.
+function Get-LiveDir([string]$TestsDir) {
+  $dir = Join-Path $TestsDir 'EndToEnd/live'
+  if (Test-Path $dir) { return $dir }
+  return Join-Path $TestsDir 'live'
+}
+
+# The scenario folders this checkout stages, in order, as ModId and Dir (Dir is $null for a mod without
+# one). A manifest that names a live mod is the framework's own: the folder its `live.scenarios`
+# names (that of tests/ without the key) comes first, filed under $ScenarioMod. Each manifest mod's own
 # follows under that mod's modid, the framework's mod left out when its folder is already listed.
 function Get-ScenarioSources {
   $manifest = Get-ExmodManifest
@@ -971,20 +978,20 @@ function Get-ScenarioSources {
   if ($framework) {
     $dir = if ($manifest.live.PSObject.Properties['scenarios']) {
       Resolve-ManifestPath 'live.scenarios' $manifest.live.scenarios
-    } else { Join-Path $RepoRoot 'tests/live' }
+    } else { Get-LiveDir (Join-Path $RepoRoot 'tests') }
     $sources += [pscustomobject]@{ ModId = $ScenarioMod; Dir = $dir }
     if (-not $manifest.PSObject.Properties['mods']) { return $sources }
   }
   foreach ($mod in (Get-ExmodMods).GetEnumerator()) {
     $modId = Get-ScenarioModId $mod.Value.Path
     if ($framework -and $modId -eq $ScenarioMod) { continue }
-    $dir = Join-Path $mod.Value.Path 'tests/live'
+    $dir = Get-LiveDir (Join-Path $mod.Value.Path 'tests')
     $sources += [pscustomobject]@{ ModId = $modId; Dir = if (Test-Path $dir) { $dir } else { $null } }
   }
   return $sources
 }
 
-# Every scenario file under a source's tests/live: its Name, <modid>/<path without .json>, and its Path. The
+# Every scenario file under a source's folder: its Name, <modid>/<path without .json>, and its Path. The
 # factory lines and setups in their subfolders are included, the schematics folder, generic.json and
 # coverage-allow.json not.
 function Get-ScenarioFiles($Sources) {
@@ -1035,7 +1042,7 @@ function Invoke-LiveTest([string[]]$Argv) {
   $rest = @($Argv | Where-Object { $_ -notin @('-All', '-DryRun') })
   $opts = Get-ScenarioOptions $rest
   $present = @(Get-ScenarioSources | Where-Object { $_.Dir -and (Test-Path $_.Dir) })
-  if (-not $present) { throw "No tests/live under $RepoRoot." }
+  if (-not $present) { throw "No tests/EndToEnd/live or tests/live under $RepoRoot." }
   $files = @(Get-ScenarioFiles $present | ForEach-Object {
       [pscustomobject]@{ Name = $_.Name; Tag = Get-ScenarioLiveTag $_.Path }
     })
@@ -1048,7 +1055,7 @@ function Invoke-LiveTest([string[]]$Argv) {
   }
   # Invoke-Scenario given no name runs every file.
   if (-not $chosen) {
-    Write-Host "No file under tests/live has a ``live`` key: nothing to run (-All runs every file)."
+    Write-Host "No scenario file has a ``live`` key: nothing to run (-All runs every file)."
     return
   }
   if (-not $opts.Names -and -not $all) { $rest = @($chosen) + $rest }
@@ -1512,15 +1519,15 @@ function Get-ScenarioExitProblems($Reports) {
 }
 
 # Boots one server per shard with the built mods, the live mod and the -Mods folders, deals the named
-# scenarios out over them (every one in tests/live when none is named), prints the run's lines, stops the
+# scenarios out over them (every one when none is named), prints the run's lines, stops the
 # servers and throws when the run does not pass.
 function Invoke-Scenario([string[]]$Argv) {
   $opts = Get-ScenarioOptions $Argv
   $sources = @(Get-ScenarioSources)
   $present = @($sources | Where-Object { $_.Dir -and (Test-Path $_.Dir) })
-  if (-not $present) { throw "No tests/live under $RepoRoot." }
+  if (-not $present) { throw "No tests/EndToEnd/live or tests/live under $RepoRoot." }
   $names = @(if ($opts.Names) { Expand-ScenarioNames $opts.Names $sources[0].ModId } else { Get-ScenarioNames $present })
-  if (-not $names) { throw "No scenario file under tests/live in $RepoRoot." }
+  if (-not $names) { throw "No scenario file under tests/EndToEnd/live or tests/live in $RepoRoot." }
   if ($opts.ShardsAsked -and $opts.Shards -gt $names.Count) { throw "-Shards $($opts.Shards) is more than the $($names.Count) scenario name(s) to run." }
   $checkpoints = Get-ScenarioCheckpointRoot
   Clear-ScenarioCheckpoints $checkpoints
@@ -1661,7 +1668,8 @@ exmod scenario <name> -From <step>|last [options]
 Builds this checkout's live mod (exmod.json's `live` key), boots a dedicated server with the built mods
 and the live mod, copies each scenario folder into the server's Scenarios/<modid> folder, runs the named
 scenarios on it, prints the run's lines and stops the server. The folders are the framework's
-(`live.scenarios` in exmod.json, under exlib) and each mod's tests/live, under its own modid. A name is
+(`live.scenarios` in exmod.json, under exlib) and each mod's tests/EndToEnd/live, or
+tests/live, under its own modid. A name is
 <modid>/<stem>, such as exlib/sample, or a bare stem, which belongs to the first folder's modid (exlib
 here); with no name, every scenario file runs, factory lines and setups included. A checkout with no
 `live` key builds the live mod and the exlib mod from the checkout the ExlibRoot environment variable

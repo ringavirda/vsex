@@ -482,7 +482,7 @@ describe("schematicDirective", () => {
 
     const [invocation] = await calls();
     expect(invocation?.split(" ")[1]).toBe(
-      path.join(fixtureWorkspace, "mods/iiex/tests/goldens/iiex/blocktypes/twofold.json")
+      path.join(fixtureWorkspace, "mods/iiex/tests/Data/goldens/iiex/blocktypes/twofold.json")
     );
     expect(links.warnings).toEqual([]);
   });

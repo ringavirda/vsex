@@ -87,6 +87,30 @@ public class BoxSessionTests {
     Assert.Null(s.Doc.Controls.Single(c => c.Id == "tunneldoor").Words);
   }
 
+  // Fails when the sheets are read only directly under tests, or the mod is taken three folders above a sheet.
+  [Fact]
+  public void Sheets_under_the_data_folder_belong_to_their_mod() {
+    using var f = new BoxFixture(true);
+    string tests = Path.Combine(f.Root, "mods", "iiex", "tests");
+    Directory.CreateDirectory(Path.Combine(tests, "Data"));
+    Directory.Move(
+      Path.Combine(tests, "boxsheets"),
+      Path.Combine(tests, "Data", "boxsheets")
+    );
+
+    Assert.Contains("cupolatop", f.Project().Machines());
+    Assert.Equal(
+      Path.Combine(
+        f.Root,
+        ".exmod",
+        "boxes",
+        "iiex",
+        "cupolatop.layout.draft.json"
+      ),
+      Top(f).DraftPath
+    );
+  }
+
   // Fails when the draft is written anywhere but under the checkout's .exmod folder.
   [Fact]
   public void A_draft_stands_under_the_checkouts_exmod_folder() {

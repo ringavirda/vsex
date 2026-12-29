@@ -39,7 +39,7 @@ describe("the cache keys", () => {
     resetArtDigestsForTest();
     const mod = await mkdtemp(path.join(os.tmpdir(), "exwiki-art-"));
     const shapes = path.join(mod, "assets", "demo", "shapes", "block");
-    const definitions = path.join(mod, "tests", "goldens", "demo", "blocktypes");
+    const definitions = path.join(mod, "tests", "Data", "goldens", "demo", "blocktypes");
     await mkdir(shapes, { recursive: true });
     await mkdir(definitions, { recursive: true });
     const definition = path.join(definitions, "thing.json");

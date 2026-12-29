@@ -159,8 +159,8 @@ A wiki page renders a blocktype's structure as a figure with
 the block's domain and code, variants aside; a variant suffix such as `-tier1-n` picks the file
 named after that variant when several blocktypes share one `code` (iiex's furnace cores are all
 filed as "furnace"). The directive finds the blocktype JSON under the owning mod's
-`tests/goldens/<domain>/blocktypes/**`, or else its `assets/<domain>/blocktypes/**`; exlib's own
-blocks are read from the framework's test project,
+`tests/Data/goldens/<domain>/blocktypes/**` or `tests/goldens/<domain>/blocktypes/**`, or else its
+`assets/<domain>/blocktypes/**`; exlib's own blocks are read from the framework's test project,
 `lib/tests/ExpandedLib.Tests/goldens/exlib/blocktypes`, and then its assets. It runs
 `exlib-shapes schematic` (the tree's shape tool, behind `exmod schematic`) once per code, angle and the
 JSON's own content, and writes the result under `apps/site/public/schematics/<hash>/`. Each image

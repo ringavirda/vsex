@@ -130,7 +130,7 @@ public sealed class SetupRunOptions {
   /// only with <see cref="Status"/>. Default none.</summary>
   public IReadOnlyDictionary<string, string>? StatusKnown { get; init; }
 
-  /// <summary>The folder of info-key goldens, <c>tests/goldens/&lt;mod&gt;/infokeys</c>: with
+  /// <summary>The folder of info-key goldens, such as <c>tests/Data/goldens/&lt;mod&gt;/infokeys</c>: with
   /// <see cref="Status"/> on, a case writes the sorted lang keys each block code printed to
   /// <c>&lt;setup&gt;[.&lt;variant&gt;].json</c> there when <c>EXLIB_WRITE_GOLDENS</c> is <c>1</c>, and
   /// otherwise fails when they differ from that file; a case with no file there checks nothing. A case

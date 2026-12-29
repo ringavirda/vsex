@@ -269,7 +269,8 @@ public sealed class BoxProject {
     this.root = root;
   }
 
-  /// <summary>The codes that have a box sheet under <c>mods/*/tests/boxsheets</c>, sorted.</summary>
+  /// <summary>The codes that have a box sheet in the <c>boxsheets</c> folder
+  /// <see cref="TestData"/> finds in a mod's tests, sorted.</summary>
   public IReadOnlyList<string> Machines() {
     string mods = Path.Combine(root, "mods");
     if (!Directory.Exists(mods))
@@ -278,8 +279,8 @@ public sealed class BoxProject {
     [
       .. Directory
         .EnumerateDirectories(mods)
-        .Select(d => Path.Combine(d, "tests", "boxsheets"))
-        .Where(Directory.Exists)
+        .Select(SheetFolder)
+        .OfType<string>()
         .SelectMany(d => Directory.EnumerateFiles(d, "*.json"))
         .Select(f => Path.GetFileNameWithoutExtension(f))
         .Order(StringComparer.Ordinal),
@@ -383,14 +384,22 @@ public sealed class BoxProject {
     return Directory.Exists(mods)
       ? Directory
         .EnumerateDirectories(mods)
-        .Select(d => Path.Combine(d, "tests", "boxsheets", code + ".json"))
+        .Select(SheetFolder)
+        .OfType<string>()
+        .Select(d => Path.Combine(d, code + ".json"))
         .FirstOrDefault(File.Exists)
       : null;
   }
 
-  // The mods/NAME folder above the sheet's tests/boxsheets.
-  private string ModOf(Sheet sheet) =>
-    Path.GetFullPath(Path.Combine(SheetFile(sheet.Code)!, "..", "..", ".."));
+  private static string? SheetFolder(string mod) =>
+    TestData.Folder(Path.Combine(mod, "tests"), "boxsheets");
+
+  // The mods/NAME folder that holds the sheet.
+  private string ModOf(Sheet sheet) {
+    string mods = Path.GetFullPath(Path.Combine(root, "mods"));
+    string file = Path.GetRelativePath(mods, SheetFile(sheet.Code)!);
+    return Path.Combine(mods, file.Split(Path.DirectorySeparatorChar)[0]);
+  }
 
   private static Dictionary<string, string[]> ControlElements(JObject layout) =>
     ((JArray?)layout["controls"] ?? [])
