@@ -1,0 +1,25 @@
+<Project>
+  <ItemGroup Condition="'$(ExlibRoot)' != ''">
+    <_ExlibPackage Include="ExpandedLib;ExpandedLib.Industry;ExpandedLib.Testing" />
+    <_ExlibAbsent Include="@(_ExlibPackage)" Exclude="@(PackageReference)" />
+    <_ExlibSwapped Include="@(_ExlibPackage)" Exclude="@(_ExlibAbsent)" />
+    <PackageReference Remove="@(_ExlibSwapped)" />
+    <ProjectReference Include="@(_ExlibSwapped->'$(ExlibRoot)src/%(Identity)/%(Identity).csproj')" />
+  </ItemGroup>
+
+  <!-- A mod ships no copy of exlib, which the player installs on its own; a test project needs one.
+       The source generators come with the package, so a mod names them here. -->
+  <ItemGroup Condition="'$(ExlibRoot)' != '' and !$(MSBuildProjectName.EndsWith('.Tests'))">
+    <ProjectReference Update="$(ExlibRoot)**/*.csproj" Private="false" />
+    <ProjectReference
+      Include="$(ExlibRoot)src/ExpandedLib.Generators/ExpandedLib.Generators.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
+  </ItemGroup>
+
+  <Import
+    Project="../build/ExpandedLib.targets"
+    Condition="'$(ExlibRoot)' != ''"
+  />
+</Project>

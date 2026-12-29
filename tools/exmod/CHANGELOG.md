@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `exmod starter` copies each sample's project files as they are; a sample's csproj names packages only.
 - `exmod new` writes the smoke test into `tests/Unit` and `ModuleInit.cs` into `tests/Support`, and adds `moddb/moddb.html`, the text of the mod database page.
 - The heavy test classes are read from `heavyTests` of `exmod.json` (class name to seconds); without that key, from `heavy-tests.txt` at the repository root as before. `EXMOD_HEAVY_TESTS` still names another file.
 - `exmod scenario` and `exmod test live` read a mod's scenario files from `tests/EndToEnd/live`, and `exmod scaffold` finds its goldens in `tests/Data/goldens`. A mod without those folders keeps `tests/live` and `tests/goldens`.

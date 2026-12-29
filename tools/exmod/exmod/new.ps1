@@ -54,207 +54,6 @@ function Write-ExmodManifest([pscustomobject]$Manifest, [string]$Path) {
 
 #endregion
 
-#region csproj transform
-
-# Replaces the first occurrence of $Old with $New, or throws naming $Label - a block that has
-# vanished means the sample this transform reads from has changed shape, which is a transform bug,
-# not something to silently paper over. $New empty removes the block outright.
-function Set-CsprojText([string]$Text, [string]$Old, [string]$New, [string]$Label) {
-  if (-not $Text.Contains($Old)) { throw "starter transform: expected text not found ($Label)." }
-  return $Text.Replace($Old, $New)
-}
-
-# Replaces everything from the start of $Begin to the end of $End (searched after $Begin) with
-# $New. Used for the one block whose interior text differs between the samples' csprojs (a
-# generator comment naming the assembly) but whose edges do not, so a plain Set-CsprojText can't
-# match both files with one literal string.
-function Set-CsprojSpan([string]$Text, [string]$Begin, [string]$End, [string]$New, [string]$Label) {
-  $start = $Text.IndexOf($Begin)
-  if ($start -lt 0) { throw "starter transform: expected span start not found ($Label)." }
-  $endAt = $Text.IndexOf($End, $start)
-  if ($endAt -lt 0) { throw "starter transform: expected span end not found ($Label)." }
-  $stop = $endAt + $End.Length
-  return $Text.Substring(0, $start) + $New + $Text.Substring($stop)
-}
-
-# The sample mod csproj (TwinTubBlower.csproj or BurdenMaker.csproj) with its source-mode half
-# removed: the explicit Sdk.props/Sdk.targets split collapses to the ordinary Sdk attribute, the
-# $(ExlibRoot) default and the two conditioned build/ExpandedLib.props|targets imports go, and the
-# dual-mode ItemGroup unwraps to its package-mode half unconditioned. $(CurrentGameTfm)'s own
-# default survives - restore needs $(TargetFramework) before any package is present, so it can't
-# come from the package's own props, standalone or not. Fails loudly the moment the sample this
-# reads from stops matching the blocks below, rather than silently shipping half a transform.
-function ConvertTo-StarterModCsproj([string]$Text, [string]$Label) {
-  $Text = Set-CsprojText $Text @'
-<Project>
-  <!-- samples/ sits directly under this repo's root, so unlike a mod under mods/ in the family repo
-       it would otherwise auto-inherit Directory.Build.props/.targets the way every project below
-       the root does. It deliberately opts out (ImportDirectoryBuildProps/Targets=false, and the
-       explicit Sdk.props/Sdk.targets split that lets the props half take effect) and imports the
-       shared build files directly instead - the props here, the targets at the bottom of this file -
-       which is exactly what a third-party mod's own project gets from the ExpandedLib package; see
-       the wiki's Getting-Started for the standalone form. Source mode only ($(ExlibRoot) != ''): in
-       package mode the PackageReference below pulls the same two files in automatically (the NuGet
-       build/<id>.props|targets convention), and importing both ways would double them up. Opting out
-       of the repo's own Directory.Build.props also keeps -p:ExlibRoot= (forcing package mode)
-       meaningful here: that file's own default would otherwise refill it. -->
-  <PropertyGroup>
-    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
-    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
-  </PropertyGroup>
-  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-'@ '<Project Sdk="Microsoft.NET.Sdk">' "$Label header"
-
-  $Text = Set-CsprojText $Text @'
-
-  <PropertyGroup>
-    <!-- The source-mode switch, canonically set in this repo's own Directory.Build.props; this
-         project opts out of that file's auto-import (see above), so it carries the same one-line
-         default rather than importing that whole file, which would also pull in the version
-         manifest and test-only settings this project has no use for.
-         -p:ExlibRoot= (a global property) wins over this default and forces package mode. -->
-    <ExlibRoot Condition="'$(ExlibRoot)' == ''"
-      >$(MSBuildThisFileDirectory)../../../</ExlibRoot>
-    <!-- Restore needs $(TargetFramework) (below, reading $(CurrentGameTfm)) before any package is
-         present, so in package mode it can't come through ExpandedLib.props - the same reason the
-         target framework list always stays in the consumer, never the package. Source mode's
-         ExpandedLib.props sets the same default, guarded the same way, so this only ever fires
-         first. -->
-    <CurrentGameTfm Condition="'$(CurrentGameTfm)' == ''"
-      >net10.0</CurrentGameTfm>
-  </PropertyGroup>
-  <Import
-    Project="../../../build/ExpandedLib.props"
-    Condition="'$(ExlibRoot)' != ''"
-  />
-'@ @'
-
-  <PropertyGroup>
-    <!-- Restore needs $(TargetFramework) before any package is present, so this repo - standalone,
-         package mode only - carries the default itself rather than through an import. -->
-    <CurrentGameTfm Condition="'$(CurrentGameTfm)' == ''"
-      >net10.0</CurrentGameTfm>
-  </PropertyGroup>
-'@ "$Label ExlibRoot default + build/ExpandedLib.props import"
-
-  $Text = Set-CsprojSpan $Text @'
-  <!--
-    Inside this monorepo (source mode,
-'@ '  <ItemGroup Condition="''$(ExlibRoot)'' == ''''">' '  <ItemGroup>' "$Label dual-mode exlib reference"
-
-  $Text = Set-CsprojText $Text @'
-  <!-- Imported last so the properties it needs from the project body ($(TargetFramework),
-       $(AssetDomain)) are already evaluated; see ExpandedLib.targets for what this pulls in
-       (GamePath, provisioning, the capability constants, and - since $(AssetDomain) is set above -
-       the assets/ content glob and the AdditionalFiles feed for ExLangKeyGenerator). Source mode
-       only, same reason as the .props import above. -->
-  <Import
-    Project="../../../build/ExpandedLib.targets"
-    Condition="'$(ExlibRoot)' != ''"
-  />
-
-'@ '' "$Label build/ExpandedLib.targets import"
-
-  # The starter nests a mod's tests under its own folder (mods/<id>/tests, the layout
-  # Get-ExmodMods reads), unlike the sample this is generated from, which keeps its tests project
-  # entirely outside the sample folder - so the SDK's implicit compile glob, unmodified, would
-  # compile the test project's own sources into the mod's assembly too.
-  $Text = Set-CsprojText $Text @'
-    <OutputPath>bin\$(Configuration)\Mods\mod</OutputPath>
-'@ @'
-    <OutputPath>bin\$(Configuration)\Mods\mod</OutputPath>
-    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
-'@ "$Label tests/ compile exclusion"
-
-  $Text = Set-CsprojText $Text @'
-
-  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
-</Project>
-'@ @'
-
-</Project>
-'@ "$Label footer"
-
-  return $Text
-}
-
-# The sample test csproj with its source-mode half removed, the same way ConvertTo-StarterModCsproj
-# does for the mod project: the Sdk.props/Sdk.targets split collapses, the repo-root
-# Directory.Build.props import (which carried $(CurrentGameTfm) here) is replaced with the
-# project's own default, and the dual-mode ItemGroup unwraps to its package-mode half. The
-# ProjectReference to the mod project ("..\src\<Name>.csproj") needs no rewrite: the sample and the
-# starter both nest a mod's tests under its own folder, one level above src/, so the reference reads
-# the same in both trees.
-function ConvertTo-StarterTestCsproj([string]$Text, [string]$Label) {
-  $Text = Set-CsprojText $Text @'
-<Project>
-  <!-- samples/ sits directly under this repo's root, so it would otherwise auto-inherit
-       Directory.Build.props/.targets the way every project below the root does; opted out
-       (ImportDirectoryBuildProps/Targets=false, and the explicit Sdk.props/Sdk.targets split that
-       lets the props half take effect) so the explicit import below is the only source, not a
-       second copy layered on top of the automatic one. -->
-  <PropertyGroup>
-    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
-    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
-  </PropertyGroup>
-  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-  <Import Project="../../../../Directory.Build.props" />
-
-  <PropertyGroup>
-    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
-'@ @'
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <!-- Restore needs $(TargetFramework) before any package is present, so this repo - standalone,
-         package mode only - carries the default itself rather than through an import. -->
-    <CurrentGameTfm Condition="'$(CurrentGameTfm)' == ''"
-      >net10.0</CurrentGameTfm>
-    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
-'@ "$Label header"
-
-  $Text = Set-CsprojText $Text @'
-    <!-- Private=true, same as a family mod's own tests project: the vstest discoverer probes a test assembly's direct
-         references on disk BEFORE the harness's assembly resolver can run, and a reference missing
-         from the output folder makes discovery silently report zero tests rather than fail. -->
-'@ @'
-    <!-- Private=true: the vstest discoverer probes a test assembly's direct references on disk
-         BEFORE the harness's assembly resolver can run, and a reference missing from the output
-         folder makes discovery silently report zero tests rather than fail. -->
-'@ "$Label Private=true comment"
-
-  $Text = Set-CsprojSpan $Text @'
-  <!-- Dual mode, same switch as
-'@ '  <ItemGroup Condition="''$(ExlibRoot)'' == ''''">' '  <ItemGroup>' "$Label dual-mode harness reference"
-
-  $Text = Set-CsprojText $Text @'
-  <!-- Explicit import: GamePath (used above via HintPath) lives in ExpandedLib.targets,
-       imported after the project body - the Directory.Build.props import above only carries
-       ExpandedLib.props (the props half), and this project sits outside src/, so the
-       auto-imported Directory.Build.targets never reaches it either. Source mode only
-       ($(ExlibRoot) != ''): in package mode the ExpandedLib PackageReference above pulls the same
-       file in automatically, and importing both ways would double it up. -->
-  <Import
-    Project="../../../build/ExpandedLib.targets"
-    Condition="'$(ExlibRoot)' != ''"
-  />
-
-'@ '' "$Label build/ExpandedLib.targets import"
-
-  $Text = Set-CsprojText $Text @'
-
-  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
-</Project>
-'@ @'
-
-</Project>
-'@ "$Label footer"
-
-  return $Text
-}
-
-#endregion
-
 #region vscode
 
 # One process task running `scripts/exmod.ps1 <TaskArgs...>`, optionally carrying a "group" (a bare
@@ -493,40 +292,11 @@ function Copy-SourceTree([string]$Src, [string]$Dest) {
   }
 }
 
-# Rewrites one cross-sample <ProjectReference Include="..\..\<Folder>\src\<Folder>.csproj"> (the
-# family layout's own shape for a sample that depends on another) to the other sample's mod id -
-# "..\..\<Folder>\src\<Folder>.csproj" becomes "..\..\<id>\src\<Folder>.csproj", the csproj file
-# name itself untouched - and rewords the accompanying comment generically, the same wording the
-# old hellomodule-specific transform hand-wrote. $SampleFolderToId names every OTHER sample this
-# starter also generates; a sample naming none of them is a no-op.
-function Set-CrossSampleReferences([string]$Text, [hashtable]$SampleFolderToId, [string]$Label) {
-  foreach ($folder in $SampleFolderToId.Keys) {
-    $id = $SampleFolderToId[$folder]
-    $oldRef = "..\..\$folder\src\$folder.csproj"
-    if (-not $Text.Contains($oldRef)) { continue }
-    $Text = $Text.Replace($oldRef, "..\..\$id\src\$folder.csproj")
-    $Text = Set-CsprojText $Text @"
-  <!-- $id is a sample dependency inside this repo, not a package - referenced by project in
-       both modes. Copy-local off for the same reason as exlib above: the player installs
-       $id as its own mod. -->
-"@ @"
-  <!-- $id is this starter's own mod, referenced by project rather than package the same
-       way exlib is above. Copy-local off for the same reason: the player installs $id as
-       its own mod. -->
-"@ "$Label $id cross-sample comment"
-  }
-  return $Text
-}
-
-# One starter mod: copies the sample's src/, assets/ and tests/ verbatim (the family layout - see
-# Global constraints), pins src/modinfo.json's exlib dependency floor to $Version (the starter's
-# whole point - a guard other than this generator would otherwise have to keep in step by hand),
-# transforms the mod csproj and, when the sample carries one, the tests project.
+# One starter mod: copies the sample's src/, assets/ and tests/ as they are, and pins
+# src/modinfo.json's exlib dependency floor to $Version (the starter's whole point - a guard other
+# than this generator would otherwise have to keep in step by hand).
 function New-StarterMod {
-  param(
-    [string]$ExlibRoot, [string]$Dest, [string]$SampleName, [string]$ModId, [string]$Version,
-    [hashtable]$SampleFolderToId = @{}
-  )
+  param([string]$ExlibRoot, [string]$Dest, [string]$SampleName, [string]$ModId, [string]$Version)
   $samplePath = Join-Path $ExlibRoot "samples/$SampleName"
   if (-not (Test-Path $samplePath)) { throw "exlib checkout at $ExlibRoot has no samples/$SampleName." }
   $modDest = Join-Path $Dest "mods/$ModId"
@@ -555,17 +325,6 @@ function New-StarterMod {
   }
   $modinfoText = $modinfoText.Replace($oldExlibLine, "`"exlib`": `"$Version`"")
   Set-Content $modinfoPath $modinfoText -NoNewline
-
-  $csprojDest = Find-SingleCsproj (Join-Path $modDest 'src') "mods.$ModId"
-  $csprojText = ConvertTo-StarterModCsproj (Get-Content $csprojDest -Raw) $SampleName
-  $csprojText = Set-CrossSampleReferences $csprojText $SampleFolderToId $SampleName
-  Set-Content $csprojDest $csprojText -NoNewline
-
-  $testsDest = Join-Path $modDest 'tests'
-  if (-not (Test-Path $testsDest)) { return }
-  $testCsprojDest = Find-SingleCsproj $testsDest "mods.$ModId.tests"
-  $testCsprojText = ConvertTo-StarterTestCsproj (Get-Content $testCsprojDest -Raw) $SampleName
-  Set-Content $testCsprojDest $testCsprojText -NoNewline
 }
 
 # One PackageVersion's pinned version, read from exlib's own Directory.Packages.props by a literal
@@ -821,17 +580,13 @@ function Invoke-Starter([string[]]$Argv) {
   $repoName = Split-Path $dest -Leaf
 
   # Every sample exlib's own exmod.json names under lib/samples, in manifest order; one that stands
-  # elsewhere may need a mod the starter does not hold. $sampleFolderToId maps each
-  # sample's folder name (its samples/<Folder> path) to the mod id this starter gives it, for
-  # Set-CrossSampleReferences to rewrite a same-repo ProjectReference by.
+  # elsewhere may need a mod the starter does not hold.
   $exlibManifest = Get-Content (Join-Path $exlibRoot 'exmod.json') -Raw | ConvertFrom-Json
   if (-not $exlibManifest.PSObject.Properties['samples'] -or -not @($exlibManifest.samples.PSObject.Properties)) {
     throw "exlib checkout at $exlibRoot names no samples."
   }
   $sampleEntries = @($exlibManifest.samples.PSObject.Properties | Where-Object { $_.Value.path -like 'lib/samples/*' })
   $sampleIds = @($sampleEntries | ForEach-Object { $_.Name })
-  $sampleFolderToId = @{}
-  foreach ($p in $sampleEntries) { $sampleFolderToId[(Split-Path $p.Value.path -Leaf)] = $p.Name }
 
   # Every mod `exmod new` added since the last run, read before anything below touches exmod.json,
   # so a re-run carries them forward into the fresh manifest and solution instead of dropping them.
@@ -864,8 +619,7 @@ function Invoke-Starter([string[]]$Argv) {
   foreach ($p in $sampleEntries) {
     $id = $p.Name
     $folder = Split-Path $p.Value.path -Leaf
-    New-StarterMod -ExlibRoot $libRoot -Dest $dest -SampleName $folder -ModId $id -Version $version `
-      -SampleFolderToId $sampleFolderToId
+    New-StarterMod -ExlibRoot $libRoot -Dest $dest -SampleName $folder -ModId $id -Version $version
     $modInfos[$id] = Get-Content (Join-Path $dest "mods/$id/src/modinfo.json") -Raw | ConvertFrom-Json
   }
 
@@ -922,7 +676,6 @@ function Invoke-Starter([string[]]$Argv) {
     <PackageVersion Include="NSubstitute" Version="$nsubstituteVersion" />
 
     <PackageVersion Include="ExpandedLib" Version="$version" />
-    <!-- Referenced by no mod this starter generates; here for a mod that adds the Industry module. -->
     <PackageVersion Include="ExpandedLib.Industry" Version="$version" />
     <PackageVersion Include="ExpandedLib.Testing" Version="$version" />
   </ItemGroup>
@@ -1086,9 +839,9 @@ Generates a standalone starter monorepo at <dest>: one mod per sample exlib's ow
 names, in the family layout (mods/<id>/{src,assets,tests}), a solution, the launcher scripts, an
 exmod.json naming them, a Directory.Packages.props pinned to -Version, CI and the repo dotfiles -
 a repository that clones, restores from NuGet, builds, tests and smokes with nothing hand-edited.
-Every mod/test csproj and each mod's modinfo.json are generated from the samples' own files by a
-text transform (never a hand-maintained template), so they cannot drift from what exlib's own
-gate already proves; the solution, Directory.Packages.props, CI, the dotfiles and the README are
+Every mod/test csproj is the sample's own file, and each mod's modinfo.json the sample's with the
+exlib version pinned (never a hand-maintained template), so they cannot drift from what exlib's
+own gate already proves; the solution, Directory.Packages.props, CI, the dotfiles and the README are
 written by this command itself.
 
   -ExlibRoot   the checkout to read from, the one holding exmod.json and lib/; defaults to the one
@@ -1112,9 +865,7 @@ exlib checkout it reads from.
 
 # Every mod scaffold's csproj: package-mode shape (a PackageReference, never a ProjectReference -
 # `exmod new` never assumes a workspace sibling), $(AssetDomain) set so the package's own
-# build/ExpandedLib.targets globs assets/<modid> and feeds ExLangKeyGenerator automatically, unlike
-# the flat samples (see ConvertTo-StarterModCsproj) which hand-roll that glob for a layout with no
-# src/ split.
+# build/ExpandedLib.targets globs assets/<modid> and feeds ExLangKeyGenerator automatically.
 $NewModCsproj = @'
 <Project Sdk="Microsoft.NET.Sdk">
 
