@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { variantFor } from "../src/generate.js";
 import { layoutCards, layoutRates, portLabel, portLine, portMark, reachMarks, stateLine, type Card } from "../src/plant/Plant.js";
 import type { PlantBox, PlantEdge, PlantPage, PlantPicture, PlantPort, PlantRecording, PlantRun, PlantText, RecordedMachine } from "../src/plant/model.js";
-import { keyOutGround, plantPictures } from "../src/plant/pictures.js";
+import { keyOutGround, plantPictures, plantStructures } from "../src/plant/pictures.js";
 import { BLOCK_VIEWS, renderBlock, resetRenderCacheForTest, type RenderOptions } from "../src/renders.js";
 import { fixtureTargets } from "./plant-fixture.js";
 
@@ -393,6 +393,29 @@ describe("card pictures", () => {
     const pictures = plantPictures(await fixtureTargets(), renders, null, warnings);
     expect(await pictures("ppex:enginewatt-north")).toBeNull();
     expect(warnings).toEqual(["plant picture for ppex:enginewatt-north: stub-exlib-shapes: forced failure"]);
+  });
+
+  // Fails if either place of the as-built files is not looked in, or the older one is read first.
+  it("finds a structure's as-built cells in Data/asbuilt and else beside live", async () => {
+    await fresh("asbuilt");
+    process.env["STUB_FAIL"] = "1";
+    const tests = path.join(temp, "asbuilt", "tests");
+    const cells = JSON.stringify({ cells: [{ x: 0, y: 0, z: 0, code: "game:cobble" }] });
+    await mkdir(path.join(tests, "Data/asbuilt"), { recursive: true });
+    await mkdir(path.join(tests, "asbuilt"), { recursive: true });
+    await writeFile(path.join(tests, "Data/asbuilt/stack.json"), cells);
+    await writeFile(path.join(tests, "asbuilt/stack.json"), "stale");
+    await writeFile(path.join(tests, "asbuilt/kiln.json"), cells);
+    const warnings: string[] = [];
+    const structures = plantStructures(renders, temp, warnings);
+
+    await structures("stack", path.join(tests, "EndToEnd/live/setups"));
+    await structures("kiln", path.join(tests, "live/setups"));
+    expect(await structures("absent", path.join(tests, "live/setups"))).toBeNull();
+    expect(warnings).toEqual([
+      expect.stringMatching(/^plant picture for structure stack: [^]*forced failure/),
+      expect.stringMatching(/^plant picture for structure kiln: [^]*forced failure/)
+    ]);
   });
 });
 

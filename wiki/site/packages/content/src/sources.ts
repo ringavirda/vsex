@@ -146,8 +146,8 @@ const TABLE: SourceRow[] = [
     handbook: { sources: "mods/iiex/assets/iiex/handbook/en", descriptors: "mods/iiex/assets/iiex/config/handbook" },
     plants: {
       drawio: null,
-      setups: "mods/iiex/tests/live/setups",
-      recordings: "mods/iiex/tests/Setups/Recordings/1.22"
+      setups: "mods/iiex/tests/EndToEnd/live/setups",
+      recordings: "mods/iiex/tests/EndToEnd/Recordings/1.22"
     }
   },
   {
@@ -164,8 +164,8 @@ const TABLE: SourceRow[] = [
     handbook: null,
     plants: {
       drawio: null,
-      setups: "mods/iiex/tests/live/setups",
-      recordings: "mods/iiex/tests/Setups/Recordings/1.22"
+      setups: "mods/iiex/tests/EndToEnd/live/setups",
+      recordings: "mods/iiex/tests/EndToEnd/Recordings/1.22"
     }
   }
 ];
@@ -188,6 +188,7 @@ const SECTION_TABLE: SectionRow[] = [
 
 // Where a domain's blocktype JSON lives, for the schematic directive
 // (schematic.ts). A mod folder is searched for a golden under
+// `<folder>/tests/Data/goldens/<domain>/blocktypes/**`, then under
 // `<folder>/tests/goldens/<domain>/blocktypes/**`, then for a shipped block
 // under `<folder>/assets/<domain>/blocktypes/**`; an entry naming its
 // blocktype folders is searched in those, in order. `exlib` is the framework,
@@ -212,6 +213,7 @@ export function domainBlocktypeDirs(domain: string, root: string = workspaceRoot
   if (owner === undefined) return [];
   if (typeof owner !== "string") return owner.blocktypes.map((dir) => absolute(root, dir));
   return [
+    absolute(root, `${owner}/tests/Data/goldens/${domain}/blocktypes`),
     absolute(root, `${owner}/tests/goldens/${domain}/blocktypes`),
     absolute(root, `${owner}/assets/${domain}/blocktypes`)
   ];

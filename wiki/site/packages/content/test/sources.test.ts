@@ -59,6 +59,7 @@ describe("resolveSources", () => {
   // Fails if bbm has no owner, or its goldens and assets are searched in the other order.
   it("searches a sample mod's goldens and then its shipped blocktypes", () => {
     expect(domainBlocktypeDirs("bbm", fixtureWorkspace)).toEqual([
+      path.join(fixtureWorkspace, "mods/bbm/tests/Data/goldens/bbm/blocktypes"),
       path.join(fixtureWorkspace, "mods/bbm/tests/goldens/bbm/blocktypes"),
       path.join(fixtureWorkspace, "mods/bbm/assets/bbm/blocktypes")
     ]);
@@ -97,7 +98,7 @@ describe("EXWIKI_LEGACY", () => {
     expect(smex.dataDir).toBe("/previous/smex/assets/smex");
     expect(smex.logoPath).toBe("/previous/docs/smex/smex_logo_mini.jpg");
     expect(smex.markdownRel).toBe("legacy/wiki/smex");
-    expect(domainBlocktypeDirs("smex", fixtureWorkspace)[0]).toBe("/previous/smex/tests/goldens/smex/blocktypes");
+    expect(domainBlocktypeDirs("smex", fixtureWorkspace)[0]).toBe("/previous/smex/tests/Data/goldens/smex/blocktypes");
     expect(source("iiex").markdownDir).toBe(path.join(fixtureWorkspace, "wiki/pages/iiex"));
   });
 

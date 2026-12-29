@@ -466,8 +466,8 @@ describe("build with a plant directive", () => {
   it("links a setup box to the page of its key that its `page` names", async () => {
     const workspace = path.join(temp, "setup-page");
     await cp(path.join(figureDir, "../workspace"), workspace, { recursive: true });
-    const setups = path.join(workspace, "mods/iiex/tests/live/setups");
-    const recordings = path.join(workspace, "mods/iiex/tests/Setups/Recordings/1.22");
+    const setups = path.join(workspace, "mods/iiex/tests/EndToEnd/live/setups");
+    const recordings = path.join(workspace, "mods/iiex/tests/EndToEnd/Recordings/1.22");
     await mkdir(setups, { recursive: true });
     await mkdir(recordings, { recursive: true });
     const setup = JSON.parse(await readFile(path.join(figureDir, "casting-plant-blast.json"), "utf8")) as {

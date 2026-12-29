@@ -670,8 +670,8 @@ TreeKeys.AssertGolden(new BlockEntityFurnaceTap(), "iiex");
 
 `TreeKeys.Of` reads back a fresh instance's `ToTreeAttributes`, sorted and type-tagged
 (`"temp:float"`), nested trees flattened to `"parent/child"`. `AssertGolden` compares that against
-`mods/<domain>/tests/goldens/<domain>/treekeys/<ClassName>.txt`, reblessed under
-`EXLIB_WRITE_GOLDENS` like any other golden. `TreeKeys.OfDeclared` also warms every `HeatBody` the entity holds,
+`mods/<domain>/tests/Data/goldens/<domain>/treekeys/<ClassName>.txt` (`tests/goldens/...` in a suite with no
+`Data/goldens` folder), reblessed under `EXLIB_WRITE_GOLDENS` like any other golden. `TreeKeys.OfDeclared` also warms every `HeatBody` the entity holds,
 since a body never heated saves no key. The golden is the oracle for converting a hand-written
 `ToTreeAttributes`/`FromTreeAttributes` pair to `[Persist]`/`Persisted` - see
 Converting a hand-written pair on [Block Entities](Block-Entities).
@@ -1078,9 +1078,10 @@ game-loading failure and a test failure are reported distinctly.
 
 ### The scenario command
 
-`exmod scenario` runs the setup files under `tests/live` on a scratch dedicated server: every one, or
-the ones named. A long one does not have to be played again from its first step. A run saves a
-checkpoint a minute (`-Checkpoint <seconds>`, 0 for none): the world, and what the player holds.
+`exmod scenario` runs the setup files under `tests/EndToEnd/live`, or `tests/live` in a mod without
+that folder, on a scratch dedicated server: every one, or the ones named. A long one does not have to
+be played again from its first step. A run saves a checkpoint a minute (`-Checkpoint <seconds>`, 0 for none): the
+world, and what the player holds.
 
 ```
 exmod scenario iiex/setups/casting-plant -From 15     # the checkpoint nearest before step 15
