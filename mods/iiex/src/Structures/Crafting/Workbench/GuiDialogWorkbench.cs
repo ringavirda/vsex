@@ -371,7 +371,12 @@ public class GuiDialogWorkbench : GuiDialogBlockEntity {
         .SetHeights((float)_pane.Bounds.InnerHeight, _pane.TotalHeight);
     }
 
-    GridRecipe? laid = bench.LaidRecipe(player);
+    GridRecipe? laid = WorkbenchPatterns.Shown(
+      _capi.World,
+      bench.LaidRecipe(player),
+      _chosen < 0 ? null : _groups[_chosen],
+      bench.GridSlotArray
+    );
     _previewInventory[0].Itemstack = laid?.Output?.ResolvedItemStack?.Clone();
     _previewInventory[0].MarkDirty();
 
