@@ -8,4 +8,8 @@ tree="${EXWIKI_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 while [ ! -f "$tree/vsex.slnx" ] && [ "$tree" != / ]; do tree="$(dirname "$tree")"; done
 out="$tree/tools/shapes/ExlibShapes/bin/Release/net10.0"
 dll="$out/exlib-shapes.dll"
+if [ ! -f "$dll" ]; then
+  echo "exlib-shapes is not built: $dll" >&2
+  exit 1
+fi
 exec dotnet "$dll" "$@"
