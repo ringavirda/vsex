@@ -113,8 +113,7 @@ internal class UnmodedMegablock : BlockEntityMultiblockMachine {
 internal class PlainHost : BlockEntity { }
 
 /// <summary>A production behaviour for any block entity, recording the hours of each call.</summary>
-internal class HostedRecorder(BlockEntity be)
-  : BEBehaviorProductionMachine(be) {
+internal class HostedRecorder(BlockEntity be) : BEBehaviorProductionMachine(be) {
   public readonly List<double> Hours = [];
 
   protected override void OnProductionTick(float dt) =>
@@ -322,6 +321,7 @@ public class FastForwardOldModTests {
     AssertJump(w, At, machine.Hours, replays: true);
   }
 
+  // Fails when "off" is read as the assembly's default, so the machine counts one second of the eight hours.
   [Fact]
   public void An_old_machine_whose_block_says_off_takes_the_span_in_one_tick() {
     var w = new TestWorld();
@@ -374,8 +374,8 @@ public class FastForwardOldModTests {
 
   #region A world saved under 0.9.0
 
-  // Fails when an old machine reads the stamp or the peers 0.9.0 saved, so it stands frozen for a cell that is not
-  // loaded, or writes them back.
+  // Fails when PredatesReplay answers false, so the old machine stands frozen for a cell that is not loaded, or when
+  // a machine that runs only while loaded writes the keys back.
   [Theory]
   [InlineData(Old, false)]
   [InlineData(Current, true)]

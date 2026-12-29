@@ -29,9 +29,7 @@ internal static class FastForwardModes {
       "replay" => FastForwardMode.Replay,
       "off" => FastForwardMode.Off,
       "loaded" => FastForwardMode.Loaded,
-      _ => predatesReplay
-        ? FastForwardMode.Loaded
-        : FastForwardMode.Replay,
+      _ => predatesReplay ? FastForwardMode.Loaded : FastForwardMode.Replay,
     };
 
   /// <summary>Whether the assembly of <paramref name="machine"/> was compiled against an exlib older than 0.9.0, which had no replay; false for one that references no exlib. The references are read once per type.</summary>
