@@ -3,23 +3,23 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using WidgetNamespace.Items;
+using WidgetNamespace.Recipes;
 using Xunit;
 
-namespace WidgetNamespace.Tests.Definitions;
+namespace WidgetNamespace.Tests;
 
 /// <summary>
-/// Golden-file parity for the widget item's code-first definition, pinned through the harness's
+/// Golden-file parity for the widget recipe's code-first definition, pinned through the harness's
 /// own comparison engine. The domain here is a fixture id, not the mod's real <c>--Domain</c> - the
 /// def's shape is what is pinned, independent of which mod scaffolds it.
 /// </summary>
-public class WidgetItemGoldenTests {
+public class WidgetRecipeGoldenTests {
   private static string GoldenPath([CallerFilePath] string here = "") =>
-    Path.Combine(Path.GetDirectoryName(here)!, "..", "goldens", "WidgetItem.json");
+    Path.Combine(Path.GetDirectoryName(here)!, "..", "Data", "goldens", "WidgetRecipe.json");
 
   [Fact]
   public void Definition_reproduces_its_golden() {
-    ExItemDef def = WidgetItems.Definitions("fixture").Single();
+    ExRecipeDef def = WidgetRecipes.Definitions("fixture").Single();
     string file = GoldenPath();
     Assert.True(File.Exists(file), file);
 
@@ -28,7 +28,7 @@ public class WidgetItemGoldenTests {
     );
     Assert.True(
       DefinitionParity.Equal(expected, def.ToJson(), out string normalized),
-      $"widget item def diverged from its golden:\n{normalized}"
+      $"widget recipe def diverged from its golden:\n{normalized}"
     );
   }
 }

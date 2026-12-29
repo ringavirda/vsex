@@ -10,7 +10,7 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The construction stage lists of the tree against <c>released/stages/*.json</c>, the lists a
+/// <summary>The construction stage lists of the tree against <c>history/stages/*.json</c>, the lists a
 /// released build saved parts on: each block code without its side, then each stage's name and the keys it
 /// stored.</summary>
 [Collection(SharedIiex.Name)]
@@ -239,7 +239,7 @@ public class StageListGuards(SharedIiex shared) {
 
   private static string[] Files() =>
     Directory.GetFiles(
-      Path.Combine(RepoPaths.Mod("iiex"), "released", "stages"),
+      Path.Combine(RepoPaths.Mod("iiex"), "history", "stages"),
       "*.json"
     );
 

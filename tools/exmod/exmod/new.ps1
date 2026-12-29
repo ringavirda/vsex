@@ -1238,7 +1238,10 @@ function Invoke-New([string[]]$Argv) {
   $srcDir = Join-Path $modDir 'src'
   $langDir = Join-Path $modDir "assets/$modId/lang"
   $testsDir = Join-Path $modDir 'tests'
-  New-Item -ItemType Directory -Force -Path $srcDir, $langDir, $testsDir | Out-Null
+  $supportDir = Join-Path $testsDir 'Support'
+  $unitDir = Join-Path $testsDir 'Unit'
+  $moddbDir = Join-Path $modDir 'moddb'
+  New-Item -ItemType Directory -Force -Path $srcDir, $langDir, $supportDir, $unitDir, $moddbDir | Out-Null
 
   $modCsprojPath = Join-Path $srcDir "$pascalName.csproj"
   $testCsprojPath = Join-Path $testsDir "$pascalName.Tests.csproj"
@@ -1267,6 +1270,14 @@ function Invoke-New([string[]]$Argv) {
   "$modId-name": "$displayNameJson"
 }
 "@ | Set-Content (Join-Path $langDir 'en.json')
+
+  @"
+<h2>$([Security.SecurityElement]::Escape($displayName))</h2>
+<ul>
+  <li><strong>Game version:</strong> Vintage Story $CurrentGameVersion.</li>
+  <li><strong>Requires:</strong> <a href="https://mods.vintagestory.at/exlib">Expanded Library</a> $exlibVersion.</li>
+</ul>
+"@ | Set-Content (Join-Path $moddbDir 'moddb.html')
 
   if ($isModule) {
     @"
@@ -1325,7 +1336,7 @@ internal static class ModuleInit {
     _ = typeof(global::$pascalName.${pascalName}Module);
   }
 }
-"@ | Set-Content (Join-Path $testsDir 'ModuleInit.cs')
+"@ | Set-Content (Join-Path $supportDir 'ModuleInit.cs')
 
     @"
 using Xunit;
@@ -1340,7 +1351,7 @@ public class ${pascalName}SmokeTests {
     Assert.NotNull(typeof($pascalName.${pascalName}Module));
   }
 }
-"@ | Set-Content (Join-Path $testsDir "${pascalName}SmokeTests.cs")
+"@ | Set-Content (Join-Path $unitDir "${pascalName}SmokeTests.cs")
   } else {
     @"
 using ExpandedLib.Registries;
@@ -1378,7 +1389,7 @@ internal static class ModuleInit {
     TestLang.Init();
   }
 }
-"@ | Set-Content (Join-Path $testsDir 'ModuleInit.cs')
+"@ | Set-Content (Join-Path $supportDir 'ModuleInit.cs')
 
     @"
 using Xunit;
@@ -1393,7 +1404,7 @@ public class ${pascalName}SmokeTests {
     Assert.NotNull(typeof($pascalName.${pascalName}ModSystem));
   }
 }
-"@ | Set-Content (Join-Path $testsDir "${pascalName}SmokeTests.cs")
+"@ | Set-Content (Join-Path $unitDir "${pascalName}SmokeTests.cs")
   }
 
   if (-not $manifest.PSObject.Properties['mods']) {
@@ -1439,7 +1450,9 @@ exmod new <modid> [-Name <display name>] [--module]
 Scaffolds mods/<modid> into this repository (the one exmod.json names) and adds it there: a
 package-mode csproj (TargetFramework net10.0, AssetDomain <modid>), modinfo.json (game at the series' .0 and
 exlib pinned to Directory.Packages.props's own ExpandedLib version), assets/<modid>/lang/en.json,
-and mods/<modid>/tests wired to the harness with one smoke test that the mod system's type exists.
+moddb/moddb.html (the text of the mod database page, naming the mod, the game version and exlib),
+and mods/<modid>/tests wired to the harness (Support/ModuleInit.cs) with one smoke test in Unit/ that
+the mod system's type exists.
 Also added to the solution when this repository names one (exmod.json's own 'solution', or a
 single .slnx or .sln at its root).
 

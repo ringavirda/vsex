@@ -24,7 +24,7 @@ public class GoldenTests {
       .FirstOrDefault(a => a.GetName().Name == "YourModProject");
 
   private static string GoldenRoot([CallerFilePath] string here = "") =>
-    Path.Combine(Path.GetDirectoryName(here)!, "..", "goldens");
+    Path.Combine(Path.GetDirectoryName(here)!, "..", "Data", "goldens");
 
   private const string Domain = "YourModProject"; // your asset domain, if it differs from --ModName
 

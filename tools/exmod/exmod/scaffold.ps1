@@ -99,8 +99,8 @@ exmod scaffold <kind> <Name> [-Mod <id>]
 Puts a compiling, tested <kind> named <Name> into mods/<id>, from the dotnet new templates exlib
 ships (ExpandedLib.Templates, at the version Directory.Packages.props pins; this checkout's
 lib/templates when it has them) - the files that kind's template writes (a
-block: src/Blocks/Block<Name>.cs, src/BlockEntities/BlockEntity<Name>.cs, tests/<Name>Tests.cs);
-the command prints what it wrote. The lang keys the generated code reads are merged into
+block: src/Blocks/Block<Name>.cs, src/BlockEntities/BlockEntity<Name>.cs,
+tests/Integration/<Name>Tests.cs); the command prints what it wrote. The lang keys the generated code reads are merged into
 assets/<id>/lang/en.json.
 
   kind     block (a block and its entity with a saved counter), item (a code-first item), recipe (a
