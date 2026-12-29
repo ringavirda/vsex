@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Stovepipe (Straight)",
+    "ingredientPattern": "HP",
+    "width": 2,
+    "height": 1,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "quantity": 1,
+        "isTool": true
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "quantity": 1,
+        "allowedVariants": [
+          "copper",
+          "iron"
+        ]
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "boxstove:pipe-boxstove_sheet-straight-ns",
+      "quantity": 4
+    }
+  },
+  {
+    "name": "Stovepipe (Bend)",
+    "ingredientPattern": "H,P",
+    "width": 1,
+    "height": 2,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:hammer-*",
+        "quantity": 1,
+        "isTool": true
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-*",
+        "quantity": 1,
+        "allowedVariants": [
+          "copper",
+          "iron"
+        ]
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "boxstove:pipe-boxstove_sheet-bend-nw",
+      "quantity": 4
+    }
+  }
+]
