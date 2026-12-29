@@ -207,7 +207,7 @@ register in `Start`:
 ```csharp
 ExpandedLib.Bills.BillSources.Register(
   "iiex:screwplate",
-  new Items.ScrewPlateBillSource()
+  new Items.Fasteners.ScrewPlateBillSource()
 );
 ```
 
