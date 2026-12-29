@@ -27,7 +27,7 @@ public static class NetworkNodeContractCheck {
       ]
     );
 
-  // A node with no `type` states gets an empty OrientationMap entry; TryPlaceBlock then refuses.
+  // BlockNetworkNode.TryPlaceBlock answers false for a node with no `type` variant.
   internal static IEnumerable<string> TypeGroupViolations(
     ICheckSource source,
     string domain
@@ -38,9 +38,9 @@ public static class NetworkNodeContractCheck {
         continue;
 
       yield return $"{Named(source, domain, def, json)} declares NO `type` variant group - "
-        + "OrientationMap has nothing to contribute, so AllowedOrientations is empty, "
-        + "ComputeValidOrientations returns [] and TryPlaceBlock refuses. The block can never be "
-        + "placed, silently.";
+        + "BlockNetworkNode.TryPlaceBlock refuses it with no message, so only a class overriding "
+        + "that places it, and it never turns to its neighbours. Declare the group, or for a block "
+        + $"that is no piece of a run, a plain block with {MembershipKey} in entityBehaviors.";
     }
   }
 

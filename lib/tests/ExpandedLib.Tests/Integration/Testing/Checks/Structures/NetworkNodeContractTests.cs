@@ -232,6 +232,8 @@ public class NetworkNodeContractTests {
       "plantednodes:untyped (TypedNode) declares NO `type` variant group",
       finding
     );
+    Assert.Contains("only a class overriding that places it", finding);
+    Assert.Contains("a plain block with BEBehaviorNetworkMember", finding);
   }
 
   [Fact]
