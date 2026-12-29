@@ -55,6 +55,8 @@ gameplay numbers live in the `iiex` section of `ModConfig/ex_values.json` (see `
   `../assets/game/` vanilla lang override.
 - `../assets/iiex/sounds/` - the mod's own sound clips; `credits.tsv` beside them names the author, source and
   licence of each.
+- `../moddb/` - the mod database page and its logos.
+- `../history/` - the codes and saved keys of each version handed out. A test checks the tree against them.
 
 Depends on [Expanded Library](../../lib/README.md) (`exlib`) for the block-network,
 multiblock-structure, config, command and recipe-cost frameworks.

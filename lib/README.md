@@ -77,7 +77,7 @@ tests/      the framework's own suite
 build/      the MSBuild files the package ships
 samples/    the mods above
 templates/  the dotnet new templates
-release/    the mod database page
+moddb/      the mod database page and its logos
 ```
 
 Build and test from the repository root; see the

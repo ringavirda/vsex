@@ -715,7 +715,7 @@ over both trees. `RepoPaths` and `RepoManifest` resolve which tree is whose from
 resolve the same way, so these four checks read the same whether `exmod.json` exists or not.
 
 `dotnet new exlib-tests` scaffolds two of the four against `YourModProject`'s own tree -
-`Invariants/ShippedAssetJsonTests.cs` and `Localization/LangParityTests.cs` - trivially true (no
+`Rules/ShippedAssetJsonTests.cs` and `Rules/LangParityTests.cs` - trivially true (no
 files found, no failure) until the scaffolded mod ships assets and a translated locale to check.
 
 ### Clip actions: `ClipLaws`

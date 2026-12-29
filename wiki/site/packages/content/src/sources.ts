@@ -61,7 +61,7 @@ const TABLE: SourceRow[] = [
     sidebar: "wiki/pages/exlib/_Sidebar.md",
     lang: null,
     dataDir: null,
-    logo: "lib/release/exlib_logo_mini.jpg",
+    logo: "lib/moddb/exlib_logo_mini.jpg",
     release: null,
     handbook: null,
     plants: null
@@ -73,7 +73,7 @@ const TABLE: SourceRow[] = [
     sidebar: "legacy/docs/wiki/_Sidebar.md",
     lang: null,
     dataDir: null,
-    logo: "lib/release/exlib_logo_mini.jpg",
+    logo: "lib/moddb/exlib_logo_mini.jpg",
     release: null,
     handbook: null,
     plants: null
@@ -109,7 +109,7 @@ const TABLE: SourceRow[] = [
     sidebar: null,
     lang: null,
     dataDir: null,
-    logo: "lib/release/exlib_logo_mini.jpg",
+    logo: "lib/moddb/exlib_logo_mini.jpg",
     release: null,
     handbook: null,
     plants: CURRENT_PLANTS
@@ -121,7 +121,7 @@ const TABLE: SourceRow[] = [
     sidebar: null,
     lang: "mods/bbm/assets/bbm/lang/en.json",
     dataDir: "mods/bbm/assets/bbm",
-    logo: "mods/bbm/release/bbm_logo_mini.jpg",
+    logo: "mods/bbm/moddb/bbm_logo_mini.jpg",
     modinfo: "mods/bbm/src/modinfo.json",
     download: null,
     release: null,
@@ -139,7 +139,7 @@ const TABLE: SourceRow[] = [
     lang: "mods/iiex/assets/iiex/lang/en.json",
     dataDir: "mods/iiex/assets/iiex",
     docs: DESIGN,
-    logo: "mods/iiex/release/iiex_logo_mini.jpg",
+    logo: "mods/iiex/moddb/iiex_logo_mini.jpg",
     modinfo: "mods/iiex/src/modinfo.json",
     download: null,
     release: { side: "current", file: RELEASES },
@@ -159,7 +159,7 @@ const TABLE: SourceRow[] = [
     lang: "mods/iiex/assets/iiex/lang/en.json",
     dataDir: "mods/iiex/assets/iiex",
     docs: DESIGN,
-    logo: "mods/iiex/release/iiex_logo_mini.jpg",
+    logo: "mods/iiex/moddb/iiex_logo_mini.jpg",
     release: { side: "later", file: RELEASES },
     handbook: null,
     plants: {

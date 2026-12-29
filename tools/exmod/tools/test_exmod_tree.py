@@ -85,6 +85,23 @@ class TreeCommands(unittest.TestCase):
                 self.assertEqual(1, listed.count("mods/probemod/src/Probemod.csproj"), out)
                 self.assertEqual(1, listed.count("mods/probemod/tests/Probemod.Tests.csproj"), out)
 
+    def test_a_new_mod_has_its_page_and_its_tests_by_kind(self):
+        # Mutation: the display name written unescaped, or a file written to the tests folder itself. Fails here.
+        touch(os.path.join(self.repo, "Directory.Packages.props"),
+              '<PackageVersion Include="ExpandedLib" Version="0.9.0" />')
+        for mod, flag in (("probemod", ""), ("probemodule", ", '--module'")):
+            with self.subTest(mod=mod):
+                out = self.pwsh(f"Invoke-New @('{mod}', '-Name', 'Nuts & Bolts'{flag})")
+                made = os.path.join(self.repo, "mods", mod)
+                pascal = mod.capitalize()
+                self.assertEqual(sorted([f"{pascal}.Tests.csproj", "Support/ModuleInit.cs", f"Unit/{pascal}SmokeTests.cs"]),
+                                 sorted(os.path.relpath(p, os.path.join(made, "tests")) for p in
+                                        glob.glob(os.path.join(made, "tests", "**", "*.*"), recursive=True)), out)
+                with open(os.path.join(made, "moddb", "moddb.html"), encoding="utf-8-sig") as f:
+                    page = f.read()
+                self.assertIn("<h2>Nuts &amp; Bolts</h2>", page)
+                self.assertIn("Expanded Library</a> 0.9.0.", page)
+
     def test_scaffold_installs_the_templates_under_lib(self):
         # Mutation: the template folder looked for anywhere but lib/templates/content. Fails here.
         os.makedirs(os.path.join(self.repo, "lib", "templates", "content", "exlib-block"))

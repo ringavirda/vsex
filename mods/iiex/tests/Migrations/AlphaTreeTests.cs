@@ -453,7 +453,7 @@ public class AlphaTreeTests {
   [Fact]
   public void Every_released_block_entity_has_a_save() {
     ReleasedCodes.Snapshot released = ReleasedCodes.Read(
-      Path.Combine(RepoPaths.Mod("iiex"), "released", "alpha.json")
+      Path.Combine(RepoPaths.Mod("iiex"), "history", "alpha.json")
     );
 
     Assert.Equal(

@@ -109,7 +109,7 @@ public class CoresWithheldTests {
     string[] released =
     [
       .. ReleasedCodes
-        .Read(Path.Combine(RepoPaths.Mod(Domain), "released", "alpha.json"))
+        .Read(Path.Combine(RepoPaths.Mod(Domain), "history", "alpha.json"))
         .Blocks.Where(all.Cells.ContainsKey),
     ];
     Assert.Superset(

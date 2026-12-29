@@ -54,7 +54,7 @@ NuGet.org pushes happen only while the repository variable `NUGET_USER` is set.
 
 Before a mod build is handed out it is packed with `exmod pack`, which records it: the codes go into the
 files `exmod.json` `shippedCodes` names, and a snapshot of codes and saved keys goes into
-`mods/iiex/released/`. Commit both. `bbm` is recorded apart, in the files its own entry of `mods` names. The pack is refused while the version before is in no history, and
+`mods/iiex/history/`. Commit both. `bbm` is recorded apart, in the files its own entry of `mods` names. The pack is refused while the version before is in no history, and
 `exmod release` fails a mod whose history lacks a released or packed version (`exmod help pack`,
 `exmod help release`).
 
