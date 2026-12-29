@@ -123,7 +123,7 @@ const TABLE: SourceRow[] = [
     dataDir: "mods/bbm/assets/bbm",
     logo: "mods/bbm/release/bbm_logo_mini.jpg",
     modinfo: "mods/bbm/src/modinfo.json",
-    download: null,
+    download: "https://mods.vintagestory.at/bbm",
     release: null,
     handbook: {
       sources: "mods/bbm/assets/bbm/handbook/en",
@@ -141,7 +141,7 @@ const TABLE: SourceRow[] = [
     docs: DESIGN,
     logo: "mods/iiex/release/iiex_logo_mini.jpg",
     modinfo: "mods/iiex/src/modinfo.json",
-    download: null,
+    download: "https://mods.vintagestory.at/iiex",
     release: { side: "current", file: RELEASES },
     handbook: { sources: "mods/iiex/assets/iiex/handbook/en", descriptors: "mods/iiex/assets/iiex/config/handbook" },
     plants: {
