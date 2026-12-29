@@ -892,9 +892,8 @@ public class BEBehaviorMultiblockLayout
     );
   }
 
-  // The anchor's "multiblockOutlineVariant" attribute: "key" names a value its construction stores, else a
-  // variant of its block, and "bare" stands for it while neither is set. Its last dash word picks, among the
-  // blocks a wanted code takes, the one an empty cell is tinted as.
+  // The anchor's "multiblockOutlineVariant": "key" names a stored value or a variant, "bare" stands in while
+  // neither is set. Its last dash word picks the block an empty cell is tinted as.
   private string? LaidVariant() {
     JsonObject? rule = Blockentity
       .Block
