@@ -119,8 +119,8 @@ internal static class OlderFootprint {
       ? be
       : null;
 
-  /// <summary>Runs a block's own <c>OnBlockPlaced</c> against a stand-in world that keeps the fillers it lays and
-  /// drops every other write.</summary>
+  /// <summary>Runs a block's own <c>OnBlockPlaced</c> against a stand-in world that keeps the fillers it lays,
+  /// drops every other write made through it and has no other block entity.</summary>
   private static class Placing {
     /// <summary>The cells <paramref name="block"/> lays at <paramref name="principal"/>, with the ports its own code
     /// marks.</summary>
@@ -209,12 +209,12 @@ internal static class OlderFootprint {
         }
         return null;
       }
-      if (
-        args is [BlockPos cell, ..]
-        && Laid.TryGetValue(cell, out BlockEntityStructureFiller? be)
-      ) {
-        if (name == nameof(IBlockAccessor.GetBlockEntity))
-          return method.ReturnType.IsInstanceOfType(be) ? be : null;
+      BlockEntityStructureFiller? be = args is [BlockPos cell, ..]
+        ? Laid.GetValueOrDefault(cell)
+        : null;
+      if (name == nameof(IBlockAccessor.GetBlockEntity))
+        return method.ReturnType.IsInstanceOfType(be) ? be : null;
+      if (be != null) {
         if (name == nameof(IBlockAccessor.GetBlock))
           return Filler;
         if (name == nameof(IBlockAccessor.GetBlockId))

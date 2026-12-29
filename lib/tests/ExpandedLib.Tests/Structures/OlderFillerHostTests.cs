@@ -203,6 +203,25 @@ public class OlderFillerHostTests {
     }
   }
 
+  internal class WritesItsEntity : OwnStructureAngle {
+    public override void OnBlockPlaced(
+      IWorldAccessor world,
+      BlockPos blockPos,
+      ItemStack? byItemStack = null
+    ) {
+      base.OnBlockPlaced(world, blockPos, byItemStack);
+      IBlockAccessor ba = world.BlockAccessor;
+      if (ba.GetBlockEntity(blockPos) is PlacedCounter plain)
+        plain.Placed++;
+      if (ba.GetBlockEntity<PlacedCounter>(blockPos) is { } typed)
+        typed.Placed++;
+    }
+  }
+
+  internal class PlacedCounter : BlockEntity {
+    public int Placed;
+  }
+
   internal class ScattersAtPlacing : OwnStructureAngle {
     public override void OnBlockPlaced(
       IWorldAccessor world,
@@ -706,6 +725,20 @@ public class OlderFillerHostTests {
     string line = Assert.Single(rig.Lines("no turn here"));
     Assert.Contains($"test:machine-8-south at {throwing}", line);
     Assert.Contains(nameof(InvalidOperationException), line);
+  }
+
+  [Fact]
+  public void LiveEntity_of_the_machine_is_not_written_by_healing() {
+    using var rig = new Rig(typeof(WritesItsEntity));
+    string[] placed = rig.Cells();
+    rig.OpenOnCurrent();
+    var live = new PlacedCounter();
+    rig.World.Place(rig.At, rig.Block, live);
+
+    rig.Open();
+
+    Assert.Equal(0, live.Placed);
+    Assert.Equal(placed, rig.Cells());
   }
 
   [Fact]
