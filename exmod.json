@@ -3,7 +3,16 @@
   "provenance": true,
   "mods": {
     "exlib": { "path": "lib/src/ExpandedLib", "history": ["lib/tests/ExpandedLib.Tests/ReleasedHistorySeed.cs"] },
-    "iiex": { "path": "mods/iiex", "overlays": { "game": "iiex" }, "firstVersion": "0.7.0" }
+    "iiex": { "path": "mods/iiex", "overlays": { "game": "iiex" }, "firstVersion": "0.7.0" },
+    "bbm": {
+      "path": "mods/bbm",
+      "shippedCodes": ["mods/bbm/tests/Rules/shipped-codes.txt"],
+      "releaseSnapshot": {
+        "folder": "mods/bbm/released",
+        "env": "BBM_WRITE_RELEASE",
+        "filter": "FullyQualifiedName~BaggeBlower.Tests.HistoryTests."
+      }
+    }
   },
   "live": { "path": "lib/src/ExpandedLib.DevTools", "scenarios": "lib/tests/live" },
   "samples": {
@@ -12,8 +21,7 @@
     "rivetedpipes": { "path": "lib/samples/RivetedPipes", "tests": "lib/samples/RivetedPipes/tests" },
     "smokestack": { "path": "lib/samples/SmokeStack", "tests": "lib/samples/SmokeStack/tests" },
     "sashweights": { "path": "lib/samples/SashWeights", "tests": "lib/samples/SashWeights/tests" },
-    "washerpunch": { "path": "lib/samples/WasherPunch", "tests": "lib/samples/WasherPunch/tests" },
-    "bbm": { "path": "mods/bbm", "tests": "mods/bbm/tests" }
+    "washerpunch": { "path": "lib/samples/WasherPunch", "tests": "lib/samples/WasherPunch/tests" }
   },
   "tests": [
     "lib/tests/ExpandedLib.Tests",

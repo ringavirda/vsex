@@ -228,6 +228,83 @@ ConvertTo-Json -Compress -InputObject @($global:Cake)
         threw, _ = self.pack(TEST_NO_SNAPSHOT="1")
         self.assertIn("wrote no released snapshot", threw or "")
 
+    def two_records(self):
+        """iiex recorded by the root's keys and bbm, which depends on it, by its own; a server that lists both."""
+        iiex = self.mod("iiex", "0.7.0")
+        bbm = self.mod("bbm", "1.0.0", shippedCodes=["bbm.txt"],
+                       releaseSnapshot={"folder": "released", "env": "TEST_WRITE", "filter": "B"})
+        touch(os.path.join(self.repo, "mods", "bbm", "modinfo.json"),
+              json.dumps({"modid": "bbm", "version": "1.0.0", "dependencies": {"game": "1.22.0", "iiex": "0.7.0"}}))
+        self.manifest({"iiex": iiex, "bbm": bbm}, shippedCodes=["codes.txt"],
+                      releaseSnapshot={"folder": "released", "env": "TEST_WRITE", "filter": "F"})
+        self.zip("bbm_1.0.0.zip", "bbm")
+        self.zip("iiex_0.7.0.zip", "iiex")
+        return """
+function Invoke-CodesDump($Zips, $Version) {
+  $global:Cake += "dump $(@($Zips).Name -join ',')"
+  $names = @('block iiex:a', 'blockentity Assembled', 'blockentity iiex.A')
+  if (@($Zips).Name -like 'bbm_*') { $names += 'block bbm:b', 'blockentity bbm.B' }
+  return $names
+}
+"""
+
+    def pack_with(self, stub, *argv):
+        args = ", ".join(f"'{a}'" for a in argv)
+        out = self.pwsh(stub + f"""
+$threw = $null
+try {{ Invoke-Pack @({args}) *>$null }} catch {{ $threw = "$($_.Exception.Message)" }}
+ConvertTo-Json -Compress -InputObject @{{ threw = $threw; cake = @($global:Cake) }}
+""")
+        got = json.loads(out.stdout.strip().splitlines()[-1])
+        return got["threw"], got["cake"]
+
+    def test_a_mod_with_a_record_of_its_own_is_recorded_apart(self):
+        # Fails if the other mod's zip is on the first server or in its marks, a name of one lands in the other's
+        # list, or one snapshot takes both.
+        threw, cake = self.pack_with(self.two_records())
+        self.assertIsNone(threw)
+        self.assertEqual(["|Release|", "dump iiex_0.7.0.zip", "dump bbm_1.0.0.zip,iiex_0.7.0.zip",
+                          "test -Filter F iiex-0.7.0 hosts=none", "test -Filter B bbm-1.0.0 hosts=none"], cake)
+        self.assertEqual("# iiex 0.7.0\nblock iiex:a\nblockentity Assembled\nblockentity iiex.A\n",
+                         self.read("codes.txt"))
+        self.assertEqual("# bbm 1.0.0\nblock bbm:b\nblockentity bbm.B\n", self.read("bbm.txt"))
+
+    def test_a_pack_of_one_mod_takes_what_it_depends_on_and_writes_its_own_record_alone(self):
+        # Fails if -Mod does not narrow Cake's mods, leaves a dependency out, or asks for or writes the other record.
+        stub = self.two_records()
+        touch(os.path.join(self.repo, "mods", "iiex", "CHANGELOG.md"), "## [0.6.0]\n")
+        self.codes("iiex 0.7.0")
+        threw, cake = self.pack_with(stub, "-Mod", "bbm")
+        self.assertIsNone(threw)
+        self.assertEqual(["|Release|--mods=iiex,bbm", "dump bbm_1.0.0.zip,iiex_0.7.0.zip",
+                          "test -Filter B bbm-1.0.0 hosts=none"], cake)
+        self.assertEqual("# iiex 0.7.0\n", self.read("codes.txt"))
+        self.codes()
+        threw, cake = self.pack_with(stub, "-Mod", "bbm", "-Output", "again")
+        self.assertIsNone(threw)
+        threw, cake = self.pack_with(stub, "-Mod", "iiex", "-Output", "again")
+        self.assertIn("iiex 0.6.0, the version before 0.7.0, was never recorded", threw or "")
+        self.assertEqual([], cake)
+
+    def test_a_pack_of_one_mod_is_refused_for_no_such_mod_or_a_second_set(self):
+        # Fails if any one guard is dropped: the pack then reaches Cake.
+        stub = self.two_records()
+        for argv, message in ((["-Mod", "nope"], "names no mod nope. Mods: iiex, bbm"),
+                              (["-Mod", "bbm", "-All"], "-Mod takes no -All"),
+                              (["-Mod", "bbm", "-Playtest"], "-Mod takes no -All, no -Playtest"),
+                              (["-Mod", "bbm", "-Sample", "x"], "no -Sample")):
+            threw, cake = self.pack_with(stub, *argv)
+            self.assertIn(message, threw or "", argv)
+            self.assertEqual([], cake, argv)
+
+    def test_codes_are_not_read_without_a_mod_the_packed_one_needs(self):
+        # Fails if a server is started with the mod's dependency missing.
+        stub = self.two_records()
+        os.remove(os.path.join(self.packs, "iiex_0.7.0.zip"))
+        threw, cake = self.pack_with(stub, "-Mod", "bbm")
+        self.assertIn("bbm needs iiex, which the pack does not hold", threw or "")
+        self.assertEqual(1, len(cake))
+
     def shipped_rows(self):
         subprocess.run(["git", "init", "-q", self.repo], check=True)
         _, text = self.release()
@@ -281,7 +358,7 @@ ConvertTo-Json -Compress -InputObject @($global:Cake)
         # Fails if exmod.json's history path of a mod is wrong, or a mod's last release is in no file.
         self.repo = os.path.realpath(os.path.join(ROOT, "..", ".."))
         out = self.pwsh("""Get-ModManifests | ForEach-Object { "$($_.ModId)|$(Get-HistoryFault $_)" }""")
-        self.assertEqual(["exlib|", "iiex|"], out.stdout.split())
+        self.assertEqual(["exlib|", "iiex|", "bbm|"], out.stdout.split())
 
     def test_the_listing_names_each_zip_from_an_output_folder_given_with_dot_segments(self):
         # Fails if a name is cut by the length of the folder as it was given.

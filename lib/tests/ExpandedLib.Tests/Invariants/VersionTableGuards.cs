@@ -156,6 +156,55 @@ public class VersionTableGuards {
     Assert.Empty(stale);
   }
 
+  // Fails when a mod's modinfo and the table disagree, or a mod of exmod.json is no product of the table.
+  [Fact]
+  public void Every_mod_carries_its_version_of_the_version_table() {
+    using var table = JsonDocument.Parse(Read("versions.json"));
+    JsonElement products = table.RootElement.GetProperty("products");
+    Assert.All(
+      Premise.NotEmpty(RepoManifest.Mods.Keys, "mods of exmod.json"),
+      id => {
+        using var info = JsonDocument.Parse(
+          File.ReadAllText(Path.Combine(RepoPaths.Src(id), "modinfo.json"))
+        );
+        Assert.True(products.TryGetProperty(id, out JsonElement version), id);
+        Assert.Equal(
+          version.GetString(),
+          info.RootElement.GetProperty("version").GetString()
+        );
+      }
+    );
+  }
+
+  // Fails when a mod's modinfo names another version of a mod here than that mod's own.
+  [Fact]
+  public void Every_mod_depends_on_the_versions_beside_it() {
+    using var table = JsonDocument.Parse(Read("versions.json"));
+    JsonElement products = table.RootElement.GetProperty("products");
+    var stale = new List<string>();
+    int read = 0;
+    foreach (string id in RepoManifest.Mods.Keys) {
+      using var info = JsonDocument.Parse(
+        File.ReadAllText(Path.Combine(RepoPaths.Src(id), "modinfo.json"))
+      );
+      foreach (
+        JsonProperty needs in info
+          .RootElement.GetProperty("dependencies")
+          .EnumerateObject()
+          .Where(d => RepoManifest.Mods.ContainsKey(d.Name))
+      ) {
+        read++;
+        if (
+          needs.Value.GetString()
+          != products.GetProperty(needs.Name).GetString()
+        )
+          stale.Add($"{id}: {needs.Name} {needs.Value.GetString()}");
+      }
+    }
+    Assert.NotEqual(0, read);
+    Assert.Empty(stale);
+  }
+
   // Fails when Literals passes a current or older version, reads a comment, or takes another
   // number for a version.
   [Fact]
