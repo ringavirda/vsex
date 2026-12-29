@@ -58,6 +58,27 @@ jobs:
       - name: Every command is listed
         run: bash scripts/exmod.sh help
 
+      - name: Read versions.json
+        id: versions
+        uses: ./.github/actions/versions
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.versions.outputs.dotnet }}
+
+      - name: Cache Vintage Story install
+        uses: actions/cache@v4
+        with:
+          path: |
+            .game
+            !.game/.cache
+          key: vs-game-client-${{ steps.versions.outputs.game }}
+
+      # The pack tests build against the game's assemblies.
+      - name: Provision Vintage Story (client)
+        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
+
       - name: Test the Python tools
         run: python3 -m unittest discover -s tools/exmod/tools -p 'test_*.py'
 

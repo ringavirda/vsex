@@ -1822,7 +1822,7 @@ function Get-ExmodRemoteShardScript($TestHost, $Sync, [string]$Name, [string]$Fi
     'exec 3<&0'
     "r=$(& $q $results)"
     "pidfile=$(& $q "$($Sync.Base)/run/$Name.pid")"
-    'rm -rf "$r"; mkdir -p "$r"'
+    'rm -rf "$r"; mkdir -p "$r"; rm -f "$pidfile.stopped"'
     "cd $(& $q (Split-Path $Sync.Dll -Parent))"
     "export $($Sync.GameVariable)=$(& $q $Sync.Game)"
   )
@@ -1831,11 +1831,13 @@ function Get-ExmodRemoteShardScript($TestHost, $Sync, [string]$Name, [string]$Fi
     "setsid timeout -k 30 $($TestHost.TimeoutS) $dotnet vstest $(& $q $Sync.Dll) $(& $q "--TestCaseFilter:$Filter") --Blame `"--ResultsDirectory:`$r`" $(& $q "--logger:trx;LogFileName=$TrxName") </dev/null 3<&- &"
     'p=$!'
     'echo "$p" > "$pidfile"'
-    "( while read -r -t $SilenceS _ <&3; do :; done; kill -TERM -- -`$p 2>/dev/null; sleep 5; kill -KILL -- -`$p 2>/dev/null ) &"
+    "( while read -r -t $SilenceS _ <&3; do :; done; : > `"`$pidfile.stopped`"; kill -TERM -- -`$p 2>/dev/null; sleep 5; kill -KILL -- -`$p 2>/dev/null ) &"
     'w=$!'
     'wait "$p"; rc=$?'
     'kill "$w" 2>/dev/null'
-    'rm -f "$pidfile"'
+    # Not every timeout exits 143 when it is stopped itself; some exit 124, their code for the timeout.
+    'if [ -e "$pidfile.stopped" ]; then rc=143; fi'
+    'rm -f "$pidfile" "$pidfile.stopped"'
     'exit "$rc"'
   )
   return ($lines -join "`n") + "`n"
