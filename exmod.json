@@ -2,10 +2,10 @@
   "solution": "vsex.slnx",
   "provenance": true,
   "mods": {
-    "exlib": { "path": "lib/src/ExpandedLib", "history": ["lib/tests/ExpandedLib.Tests/ReleasedHistorySeed.cs"] },
+    "exlib": { "path": "lib/src/ExpandedLib", "history": ["lib/tests/ExpandedLib.Tests/Saves/ReleasedHistorySeed.cs"] },
     "iiex": { "path": "mods/iiex", "overlays": { "game": "iiex" }, "firstVersion": "0.7.0" }
   },
-  "live": { "path": "lib/src/ExpandedLib.DevTools", "scenarios": "lib/tests/live" },
+  "live": { "path": "lib/src/ExpandedLib.DevTools", "scenarios": "lib/tests/ExpandedLib.Tests/EndToEnd/live" },
   "samples": {
     "twintubblower": { "path": "lib/samples/TwinTubBlower", "tests": "lib/samples/TwinTubBlower/tests" },
     "burdenmaker": { "path": "lib/samples/BurdenMaker", "tests": "lib/samples/BurdenMaker/tests" },
@@ -55,11 +55,11 @@
     "ExpandedLib.Tests": {
       "parts": [
         { "name": "setups0", "heapGb": 3, "filter": "FullyQualifiedName~.SetupHoldTests.|FullyQualifiedName~.SetupExpectTests.|FullyQualifiedName~.SetupSceneTests.|FullyQualifiedName~.SetupPackStepTests.|FullyQualifiedName~.SetupPackCompleteTests.|FullyQualifiedName~.SetupPreflightTests.|FullyQualifiedName~.SetupSceneDumpTests." },
-        { "name": "setups1", "heapGb": 3, "paths": ["Setups"] },
+        { "name": "setups1", "heapGb": 3, "paths": ["EndToEnd", "Integration/Setups/Recording", "Integration/Setups/Scene", "Integration/Setups/Steps", "Unit/Setups/Files"] },
         { "name": "views0", "heapGb": 4, "filter": "FullyQualifiedName~.HeldClipTests.|FullyQualifiedName~.ItemViewsHideLargeTests.|FullyQualifiedName~.ItemViewsPassTests.|FullyQualifiedName~.ItemViewsSlotDepthTests.|FullyQualifiedName~.ItemViewsBlockTests.|FullyQualifiedName~.CollectibleViewsTests.|FullyQualifiedName~.LongGripTests.|FullyQualifiedName~.ViewBandsTests." },
-        { "name": "views1", "heapGb": 4, "paths": ["Views"] },
-        { "name": "recording", "heapGb": 3, "paths": ["Recording"] },
-        { "name": "harness", "heapGb": 4, "paths": ["Harness", "Checks"] },
+        { "name": "views1", "heapGb": 4, "paths": ["Integration/Testing/Views"] },
+        { "name": "recording", "heapGb": 3, "paths": ["Integration/DevTools/Recording", "Unit/DevTools/Recording"] },
+        { "name": "harness", "heapGb": 4, "paths": ["Integration/Testing/Checks", "Integration/Testing/Doubles", "Integration/Testing/Loading", "Integration/Testing/Rigs", "Integration/Testing/World", "Integration/Core/Checks", "Unit/Testing/Checks", "Unit/Testing/Gui", "Unit/Testing/Repo", "Unit/Testing/Rigs", "Unit/Testing/Scenes", "Unit/Testing/World", "Unit/Core/Checks"] },
         { "name": "rest", "heapGb": 4 }
       ]
     },

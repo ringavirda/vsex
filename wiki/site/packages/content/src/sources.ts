@@ -200,7 +200,7 @@ const DOMAIN_OWNERS: Record<string, string | { blocktypes: string[] }> = {
   ppex: "legacy/ppex",
   exlib: {
     blocktypes: [
-      "lib/tests/ExpandedLib.Tests/goldens/exlib/blocktypes",
+      "lib/tests/ExpandedLib.Tests/Data/goldens/exlib/blocktypes",
       "lib/src/ExpandedLib/assets/exlib/blocktypes"
     ]
   }

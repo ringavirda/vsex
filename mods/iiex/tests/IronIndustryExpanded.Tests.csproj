@@ -56,7 +56,7 @@
 
   <ItemGroup>
     <Compile
-      Include="..\..\..\lib\tests\ExpandedLib.Tests\Machining\ToolJobBridge.cs"
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Support\Registries\ToolJobBridge.cs"
       Link="Machining\ToolJobBridge.cs"
     />
   </ItemGroup>
@@ -90,11 +90,11 @@
 
   <ItemGroup>
     <Compile
-      Include="..\..\..\lib\tests\ExpandedLib.Tests\Casting\CastingTestData.cs"
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Support\Registries\CastingTestData.cs"
       Link="Fixtures\CastingTestData.cs"
     />
     <Compile
-      Include="..\..\..\lib\tests\ExpandedLib.Tests\Casting\CastingTestJobs.cs"
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Support\Registries\CastingTestJobs.cs"
       Link="Fixtures\CastingTestJobs.cs"
     />
   </ItemGroup>
