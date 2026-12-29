@@ -47,7 +47,7 @@ Pig iron comes from the blast furnace. It burns charcoal or coke with blown air,
 - Two tuyeres, two pipe passthroughs and 12 bands and 3 small bands: one band for each of the ten courses and the two lower courses of the top, and a small band for each of the three above them.
 - A canal and a casting bed or flasks for the iron, and a dried shank ladle for the slag if you want to keep it off the floor.
 - A charging box, a rabbling bar, fire clay and a torch.
-- Burden, and charcoal or coke.
+- Burden, and charcoal or coke. For ore enough to make it, see [Ore seams](/current/iiex/mechanics/ore-seams/).
 
 The hearth covers seven blocks by five, and the walls make the furnace seven by seven. As you first hold it, the iron tap is toward you and the slag tap on the far side. The tuyeres are to your left and your right, so the pipe comes in there. See [Turning a machine in your hand](/current/iiex/guide/building/). Keep the ground at both taps clear.
 :::

@@ -14,6 +14,7 @@ Here crushed ore and lime become burden, the load that a blast furnace takes. Yo
 :::before
 - The bedding floor diagram, and a vice bench to make the floor.
 - A trowel for a brick floor, or a hammer for a timber one.
+- Iron ore in bulk: [Ore seams](/current/iiex/mechanics/ore-seams/) shows where to find it.
 - A vanilla pulverizer for the ore and the lime.
 - A shovel, and a charging box to carry the burden.
 
