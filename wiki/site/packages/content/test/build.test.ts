@@ -187,7 +187,7 @@ describe("build", () => {
 
     const modders = await readIndex("modders", "0.9", "index.json");
     expect(modders.logo).toMatch(/^\/brand\/modders-0\.9\.[0-9a-f]{8}\.jpg$/);
-    expect(existsSync(path.join(brandDir, path.basename(modders.logo)))).toBe(true);
+    expect(existsSync(path.join(brandDir, path.basename(modders.logo ?? ""))).toBe(true);
 
     const preview = await readIndex("current", "iiex", "index.json");
     expect(preview.logo).toBe(null);
