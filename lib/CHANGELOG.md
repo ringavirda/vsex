@@ -21,6 +21,7 @@ see the git history.
 
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
+- **Pipes across a chunk edge** (ExpandedLib, ExpandedLib.Industry): steam or water used while the far part of a run was out of range no longer comes back when you return, and what the run gained meanwhile is kept. Two parts of a saved run that load apart each bring their own share.
 
 ## [0.9.0] - 2026-12-29
 

@@ -227,6 +227,34 @@ public class NetworkMembershipGraphRegistrationTests {
     Assert.Equal("hot", w.NetworkAt(anchor)?.State);
   }
 
+  // Fails when a cell new to a run that has stepped restores its save over the run's state, or into none.
+  [Theory]
+  [InlineData("cold", "cold")]
+  [InlineData(null, "hot")]
+  public void A_saved_cell_joining_a_stepped_run_restores_only_into_no_state(
+    string? live,
+    string expected
+  ) {
+    var w = NewGraphWorld();
+    var block = TestNetworkBlock.Create("test", "ns", id: 907);
+    var anchor = new BlockPos(0, 0, 0);
+    var reloading = new BlockPos(0, 0, 1);
+    w.Place(anchor, block, new TaggedNode());
+    w.Place(reloading, block, new TaggedNode());
+    w.Initialize(w.GetBlockEntity(anchor)!);
+    w.Initialize(w.GetBlockEntity(reloading)!);
+    BlockNetwork net = w.NetworkAt(anchor)!;
+    net.RestoreState("hot");
+    net.BroadcastUpdate(w.Accessor);
+    net.RestoreState(live);
+    w.RemoveNode(reloading);
+    w.Tick();
+
+    w.Reload(reloading);
+
+    Assert.Equal(expected, w.NetworkAt(anchor)?.State);
+  }
+
   /// <summary>A network node that persists its last broadcast network state. <c>StubNetwork</c> state
   /// is a plain string.</summary>
   private sealed class TaggedNode : BlockEntityNetworkNode {

@@ -205,7 +205,8 @@ public class BEBehaviorNetworkMember(BlockEntity blockentity)
     object? pendingRestore = SavedNetworkState;
 
     BlockNetworkModSystem system = NetworkSystem;
-    if (system.GetNetworkAt(Pos) == null)
+    bool standing = system.GetNetworkAt(Pos) != null;
+    if (!standing)
       NetworkMembership.Joining(
         Blockentity,
         () => system.AddNode(api.World.BlockAccessor, Pos, NetworkType)
@@ -214,13 +215,26 @@ public class BEBehaviorNetworkMember(BlockEntity blockentity)
       // A walk made while the chunk loads misses a hosted membership not yet created and leaves its cell apart.
       system.Rejoin(api.World.BlockAccessor, Pos);
 
-    if (
-      pendingRestore != null
-      && system.GetNetworkAt(Pos) is BlockNetwork network
-    ) {
-      network.RestoreState(pendingRestore);
-      network.BroadcastUpdate(api.World.BlockAccessor);
+    if (system.GetNetworkAt(Pos) is not BlockNetwork network)
+      return;
+
+    // An unload leaves the cell in its run, which went on without it: the save is older than the run.
+    if (standing) {
+      if (
+        (pendingRestore != null || network.State != null)
+        && Blockentity is INetworkNode node
+      )
+        network.SendTo(node);
+      return;
     }
+
+    if (pendingRestore == null)
+      return;
+    if (network.Stepped)
+      network.TakeLoadedCell(pendingRestore, api.World.BlockAccessor);
+    else
+      network.RestoreState(pendingRestore);
+    network.BroadcastUpdate(api.World.BlockAccessor);
   }
 
   // removal-only teardown: a chunk unload is not a removal, and deregistering there would fracture a live network.
