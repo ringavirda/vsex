@@ -69,39 +69,15 @@
   },
   "shape": {
     "base": "levershear:block/shear",
+    "rotateYByType": {
+      "*-n": 0,
+      "*-e": 270,
+      "*-s": 180,
+      "*-w": 90
+    },
     "selectiveElements": [
       "S1Bed/*"
     ]
-  },
-  "shapebytype": {
-    "*-n": {
-      "base": "levershear:block/shear",
-      "rotateY": 0,
-      "selectiveElements": [
-        "S1Bed/*"
-      ]
-    },
-    "*-e": {
-      "base": "levershear:block/shear",
-      "rotateY": 270,
-      "selectiveElements": [
-        "S1Bed/*"
-      ]
-    },
-    "*-s": {
-      "base": "levershear:block/shear",
-      "rotateY": 180,
-      "selectiveElements": [
-        "S1Bed/*"
-      ]
-    },
-    "*-w": {
-      "base": "levershear:block/shear",
-      "rotateY": 90,
-      "selectiveElements": [
-        "S1Bed/*"
-      ]
-    }
   },
   "entityBehaviors": [
     {
