@@ -15,8 +15,11 @@ public interface IFillerHost {
   /// to this variant's placement. Unless overridden, a <see cref="Block"/> reads its <c>side</c>
   /// variant, or its <c>orientation</c> variant without one, through
   /// <see cref="ExOrientation.AngleFromSide"/> (0 with neither), adds its <c>structureTurn</c> attribute
-  /// (degrees in quarter turns, default 0) and folds the sum below 360; any other host is 0.</summary>
-  int StructureAngle => this is Block block ? AngleOf(block) : 0;
+  /// (degrees in quarter turns, default 0) and folds the sum below 360; any other host is 0. A block of a mod
+  /// compiled against an exlib older than 0.9.0 answers with its own <c>StructureAngle</c> or
+  /// <c>BodyAngle</c> where it has one.</summary>
+  int StructureAngle =>
+    this is Block block ? OlderFillerHost.TurnOf(block) ?? AngleOf(block) : 0;
 
   internal static int AngleOf(Block block) =>
     (
