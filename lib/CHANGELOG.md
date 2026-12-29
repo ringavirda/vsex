@@ -10,7 +10,9 @@ see the git history.
 ### Fixed
 
 - **Older machines run through missed time** (ExpandedLib): Pipes and Power Expanded and Steelmaking Expanded machines were run through the time a player slept or was away: boilers could explode, engines break and furnaces go out. They stand still for that time again, as before 0.9.0.
+- **Older machines that lost cells** (ExpandedLib): boilers, engines, the fluid pump and the mechanical blower of the same two mods lost cells of their body and their pipe connections when a chunk loaded, and read as incomplete. They keep them, and a machine 0.9.0 has already damaged is made whole when its chunk loads. A cell something was built in stays as it is: take that out and load the world again. What an explosion took and what had leaked away does not come back.
 - **For modders** (ExpandedLib): a production machine of a mod compiled against an exlib older than 0.9.0 now takes the `loaded` fast-forward mode unless its block or class names another.
+- **For modders** (ExpandedLib): the footprint of such a mod's filler host is laid at the angle its own `StructureAngle` or `BodyAngle` gives, not at its side's.
 
 ## [0.9.0] - 2026-12-29
 
