@@ -25,13 +25,17 @@ You already know how to lay a recipe in the hand grid and hit iron on an anvil. 
    ::grid{recipe=officetable}
 2. **Place it and lay the top.** Keep 4 planks of one wood and 1 nails and strips in your hotbar and right click the table.
 
+   ::pic{name=diagrams-02.webp alt="The office table with its top laid"}
+
    :key[rightmouse]
 3. **Lay the board.** Keep the block above the table's left side free. With 1 plank and 1 nails and strips in your hotbar, right click the table with one of them in hand. It is now a drawing table.
 
-   ::pic{name=designtable.webp alt="The drawing table"}
+   ::pic{name=diagrams-03.webp alt="The drawing table"}
 
    :key[rightmouse]
 4. **Add candles, if you like.** Right click the table with 3 candles in one stack. They give light and nothing else.
+
+   ::pic{name=diagrams-04.webp alt="The drawing table with its candles"}
 
    :key[rightmouse]
 :::
@@ -67,8 +71,10 @@ You already know how to lay a recipe in the hand grid and hit iron on an anvil. 
     ::grid{recipe=workbench}
 12. **Place it.** It stands two blocks long.
 
-    ::pic{name=workbench.webp alt="The vice bench"}
+    ::pic{name=diagrams-12.webp alt="The frame of the vice bench"}
 13. **Lay the top.** Keep 5 planks and 1 bundle of bolts and nuts in your hotbar and right click the frame. The bench is ready.
+
+    ::pic{name=diagrams-13.webp alt="The vice bench with its top laid"}
 
     :key[rightmouse]
 :::
@@ -79,13 +85,19 @@ Your first part is the bedding floor in planks, where ore and lime are mixed lat
 
 :::steps
 14. **Put the diagram in the bench.** Right click the bench and drop the diagram in its slot. A list shows everything it makes: the floor in brick, the floor in planks and the charging box.
+
+    ::pic{name=diagrams-14.webp window alt="The Vice bench window with the bedding floor diagram in its slot and the three things it makes"}
 15. **Choose the floor in planks and lay out the materials.** The grid shows a faint shadow of every item. Lay 6 planks of one wood and 2 iron nails and strips on their shadows.
+
+    ::pic{name=diagrams-15.webp window alt="The floor in timber chosen, the shadows of 6 boards and 2 nails and strips in the grid"}
 16. **Work it.** Close the window, take the hammer and hold right click on the bench until the boards are nailed. With a wrong tool nothing is lost: the bench tells you which one it wants.
+
+    ::pic{name=diagrams-16.webp alt="The boards and nails lying on the bench, the hammer in hand"}
 
     :key[rightmouse]
 17. **Take the floor.** It goes straight into your inventory. Keep it until you [mix the burden](/current/iiex/guide/orehandling/).
 
-    ::pic{name=beddingfloor-timber.webp alt="The bedding floor in planks"}
+    ::pic{name=diagrams-17.webp alt="The bedding floor in planks"}
 :::
 
 ::pic{name=window-vicebench.webp window alt="The Vice bench window with the materials of a riveted tuyere laid out"}
