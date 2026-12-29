@@ -470,7 +470,7 @@ describe("schematicDirective", () => {
     expect(invocation?.split(" ")[1]).toBe(
       path.join(
         fixtureWorkspace,
-        "lib/tests/ExpandedLib.Tests/goldens/exlib/blocktypes/structurefiller.json"
+        "lib/tests/ExpandedLib.Tests/Data/goldens/exlib/blocktypes/structurefiller.json"
       )
     );
     expect(links.warnings).toEqual([]);

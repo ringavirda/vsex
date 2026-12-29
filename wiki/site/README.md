@@ -161,7 +161,7 @@ named after that variant when several blocktypes share one `code` (iiex's furnac
 filed as "furnace"). The directive finds the blocktype JSON under the owning mod's
 `tests/goldens/<domain>/blocktypes/**`, or else its `assets/<domain>/blocktypes/**`; exlib's own
 blocks are read from the framework's test project,
-`lib/tests/ExpandedLib.Tests/goldens/exlib/blocktypes`, and then its assets. It runs
+`lib/tests/ExpandedLib.Tests/Data/goldens/exlib/blocktypes`, and then its assets. It runs
 `exlib-shapes schematic` (the tree's shape tool, behind `exmod schematic`) once per code, angle and the
 JSON's own content, and writes the result under `apps/site/public/schematics/<hash>/`. Each image
 is then renamed to carry its own content hash (`thing-iso.a1b2c3d4.png`), so a tool change that

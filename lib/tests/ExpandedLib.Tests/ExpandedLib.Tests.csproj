@@ -67,11 +67,11 @@
 
   <ItemGroup>
     <None
-      Include="WorldGen/Fixtures/*.json"
+      Include="Data/WorldGen/*.json"
       CopyToOutputDirectory="PreserveNewest"
     />
     <None
-      Include="Checks/Fixtures/*.json;Config/Fixtures/*.json"
+      Include="Data/Checks/*.json;Data/Config/*.json"
       CopyToOutputDirectory="PreserveNewest"
     />
   </ItemGroup>
