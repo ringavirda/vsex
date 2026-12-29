@@ -18,25 +18,40 @@ public class ChecksProveThemselvesTests(ITestOutputHelper output) {
     StringComparer.Ordinal
   );
 
-  private static PlantedDefects.Census Testing() =>
-    PlantedDefects.Survey(
-      Path.Combine(
-        RepoPaths.Root,
-        "lib",
-        "src",
-        "ExpandedLib.Testing",
-        "Checks"
-      ),
-      typeof(PlantedDefects).Assembly,
-      typeof(ChecksProveThemselvesTests).Assembly
-    );
+  private static PlantedDefects.Census Testing() => InTree("Checks");
 
-  private static PlantedDefects.Census Laws() =>
-    PlantedDefects.Survey(
-      Path.Combine(RepoPaths.Root, "lib", "src", "ExpandedLib.Testing", "Laws"),
-      typeof(PlantedDefects).Assembly,
-      typeof(ChecksProveThemselvesTests).Assembly
+  private static PlantedDefects.Census Laws() => InTree("Laws");
+
+  // The surveys of a folder of ExpandedLib.Testing and of every folder below it, joined.
+  private static PlantedDefects.Census InTree(string name) {
+    string root = Path.Combine(
+      RepoPaths.Root,
+      "lib",
+      "src",
+      "ExpandedLib.Testing",
+      name
     );
+    PlantedDefects.Census[] folders =
+    [
+      .. Directory
+        .EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
+        .Select(f => Path.GetDirectoryName(f)!)
+        .Distinct()
+        .Order(StringComparer.Ordinal)
+        .Select(d =>
+          PlantedDefects.Survey(
+            d,
+            typeof(PlantedDefects).Assembly,
+            typeof(ChecksProveThemselvesTests).Assembly
+          )
+        ),
+    ];
+    return new(
+      [.. folders.SelectMany(c => c.Proven)],
+      [.. folders.SelectMany(c => c.Helpers)],
+      [.. folders.SelectMany(c => c.Unplanted)]
+    );
+  }
 
   private static PlantedDefects.Census Runs() =>
     PlantedDefects.Survey(
@@ -143,11 +158,11 @@ public class ChecksProveThemselvesTests(ITestOutputHelper output) {
     );
     using var dir = new FixtureDirectory();
     File.Copy(
-      Path.Combine(checks, "LangParity.cs"),
+      Path.Combine(checks, "Texts", "LangParity.cs"),
       Path.Combine(dir.Path, "LangParityRules.cs")
     );
     File.Copy(
-      Path.Combine(checks, "DefinitionJson.cs"),
+      Path.Combine(checks, "Definitions", "DefinitionJson.cs"),
       Path.Combine(dir.Path, "DefinitionJson.cs")
     );
 

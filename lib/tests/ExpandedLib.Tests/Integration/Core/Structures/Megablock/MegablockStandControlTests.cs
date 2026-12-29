@@ -912,6 +912,7 @@ public class MegablockStandControlTests {
         "src",
         "ExpandedLib",
         "Structures",
+        "Preview",
         file
       )
     );
