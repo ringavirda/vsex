@@ -101,7 +101,7 @@ public class BlockLawGuards(ITestOutputHelper output) {
   }
 
   /// <summary>The findings of a law over some of the family's blocks, every item of the family defined beside them, that
-  /// neither list of the law names.</summary>
+  /// neither list of the law names, a mirrored puddling part's in its twin's words.</summary>
   /// <param name="law">The law's name, as <see cref="Judge"/> takes it.</param>
   /// <param name="defs">The definitions judged, as their files lie under the blocktypes: <c>forming/shaper</c>.</param>
   internal static string[] Unlisted(string law, params string[] defs) {
@@ -111,11 +111,13 @@ public class BlockLawGuards(ITestOutputHelper output) {
     HashSet<string> listed = [.. allowed.Keys.Select(Unstaged)];
     return
     [
-      .. result.Findings.Where(finding =>
-        !listed.Contains(Unstaged(finding))
-        && !allowed.ContainsKey(BlockLaws.CodeOf(finding))
-        && !known.ContainsKey(BlockLaws.CodeOf(finding))
-      ),
+      .. result
+        .Findings.Select(MirrorTwins.Of)
+        .Where(finding =>
+          !listed.Contains(Unstaged(finding))
+          && !allowed.ContainsKey(BlockLaws.CodeOf(finding))
+          && !known.ContainsKey(BlockLaws.CodeOf(finding))
+        ),
     ];
   }
 
