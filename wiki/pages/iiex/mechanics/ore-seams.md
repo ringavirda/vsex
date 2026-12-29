@@ -25,6 +25,19 @@ left as it was, and either kind will feed a furnace.
 The lengths are the size a seam is drawn at. It exists only where the rock is one that carries it, so most seams are cut
 into pieces, some of them small, and the deep end often stops at the rock below.
 
+## What the ore looks like
+
+Ironstone is a dark brown block speckled with rust orange and a few darker marks. It is darker than claystone, sandstone and
+conglomerate, and browner than grey shale; against conglomerate the difference is smallest, so look for the rust flecks. Massive
+hematite is a very dark red, knobbed all over with rounded lumps and dotted with a few pale specks. Every block of it is ore, unlike
+vanilla's hematite, which is patches of ore on the face of the rock.
+
+![Ironstone in claystone, shale, sandstone and conglomerate: four cuts of ground with grass on top. In each the brown band two blocks thick, stepping down a block, is the ore.](images/ore-in-rock.webp)
+
+![Two cuts of limestone. On the left a dark red band two blocks thick is massive hematite; on the right a thin line of ore patches is vanilla's own hematite.](images/hematite-in-rock.webp)
+
+![One face of each, square on: ironstone and shale above, massive hematite and limestone below.](images/ore-faces.webp)
+
 ## Finding ironstone
 
 Walk low ground in claystone, shale, sandstone or conglomerate and look for **Loose ironstone**, dark brown stones scattered on the

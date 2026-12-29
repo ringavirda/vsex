@@ -1,0 +1,20 @@
+{
+  "ground": {
+    "ore-in-rock": [
+      {"name": "Claystone", "rock": "claystone", "depth": 3, "columns": [["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"]]},
+      {"name": "Shale", "rock": "shale", "depth": 3, "columns": [["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"]]},
+      {"name": "Sandstone", "rock": "sandstone", "depth": 3, "columns": [["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"]]},
+      {"name": "Conglomerate", "rock": "conglomerate", "depth": 3, "columns": [["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "ironstone", "ironstone", "rock", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"], ["grass", "rock", "rock", "ironstone", "ironstone", "rock"]]}
+    ],
+    "hematite-in-rock": [
+      {"name": "Massive hematite", "rock": "limestone", "depth": 3, "columns": [["rock", "massivehematite", "massivehematite", "rock", "rock"], ["rock", "massivehematite", "massivehematite", "rock", "rock"], ["rock", "massivehematite", "massivehematite", "rock", "rock"], ["rock", "rock", "massivehematite", "massivehematite", "rock"], ["rock", "rock", "massivehematite", "massivehematite", "rock"]]},
+      {"name": "Vanilla hematite", "rock": "limestone", "depth": 3, "columns": [["rock", "rock", "hematite", "rock", "rock"], ["rock", "rock", "hematite", "rock", "rock"], ["rock", "rock", "hematite", "rock", "rock"], ["rock", "rock", "hematite", "rock", "rock"], ["rock", "rock", "hematite", "rock", "rock"]]}
+    ]
+  },
+  "faces": [
+    ["Ironstone", "ironstone", "shale"],
+    ["Shale", "rock", "shale"],
+    ["Massive hematite", "massivehematite", "limestone"],
+    ["Limestone", "rock", "limestone"]
+  ]
+}
