@@ -59,8 +59,8 @@ public static class SelectorCoverage {
   }
 
   /// <summary>Every golden blocktype JSON <paramref name="domain"/> ships, then every blocktype file
-  /// of its asset folder, repo-relative and forward-slashed. The goldens are those in the tests folder of the
-  /// mod or sample that ships the domain; where that holds none, those of the manifest's test
+  /// of its asset folder, repo-relative and forward-slashed. The goldens are those in the tests folder
+  /// (<c>Data/goldens</c>, else <c>goldens</c>) of the mod or sample that ships the domain; where that holds none, those of the manifest's test
   /// projects.</summary>
   [CheckHelper("lists a domain's blocktype files, which Check reads")]
   public static IReadOnlyList<string> GoldenBlocktypes(string domain) {
@@ -79,10 +79,10 @@ public static class SelectorCoverage {
     ];
   }
 
-  // Each goldens/<domain>/blocktypes folder read for the domain; a listed folder need not exist.
+  // Each <domain>/blocktypes folder of goldens read for the domain; a listed folder need not exist.
   private static IEnumerable<string> GoldenFolders(string domain) {
     string Of(string tests) =>
-      Path.Combine(tests, "goldens", domain, "blocktypes");
+      Path.Combine(RepoPaths.TestData(tests, "goldens"), domain, "blocktypes");
     string owner = RepoPaths.Owner(domain);
     string own = Of(
       RepoManifest.Samples.TryGetValue(

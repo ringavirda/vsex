@@ -84,21 +84,30 @@ public sealed class BlockIndex {
 
   // Every blocktype file's own convention: the family's per-mod mods/<mod>/ and the published old
   // mods at <root>/<mod>/, or a single-mod repo's src/<project>/ and samples/<project>/ (shipped)
-  // and tests/<project>/goldens/ (code-first).
+  // and tests/<project>/goldens/ (code-first). Folder gives the domains' parent in one such folder,
+  // null when it has none.
   private static readonly (
     string WildcardDir,
-    string[] Literal
+    Func<string, string?> Folder
   )[] BlocktypeTrees =
   [
-    ("mods", ["assets"]),
-    ("mods", ["tests", "goldens"]),
-    (LegacyTree, ["assets"]),
-    (LegacyTree, ["tests", "goldens"]),
-    ("src", ["assets"]),
-    ("samples", ["assets"]),
-    ("samples", ["tests", "goldens"]),
-    ("tests", ["goldens"]),
+    ("mods", Assets),
+    ("mods", Goldens),
+    (LegacyTree, Assets),
+    (LegacyTree, Goldens),
+    ("src", Assets),
+    ("samples", Assets),
+    ("samples", Goldens),
+    ("tests", tests => TestData.Folder(tests, "goldens")),
   ];
+
+  private static string? Assets(string mod) {
+    string assets = Path.Combine(mod, "assets");
+    return Directory.Exists(assets) ? assets : null;
+  }
+
+  private static string? Goldens(string mod) =>
+    TestData.Folder(Path.Combine(mod, "tests"), "goldens");
 
   // A domain's real assets - shapes, textures, worldproperties - live only under one of these,
   // never under tests/*/goldens/: exlib ships framework-only blocks there with no shipped shapes
@@ -184,7 +193,8 @@ public sealed class BlockIndex {
   /// <c>mods/*/assets/*/blocktypes/**</c>, <c>mods/*/tests/goldens/*/blocktypes/**</c>, the same
   /// two under the root's own <c>*</c>, <c>src/*/assets/*/blocktypes/**</c>,
   /// <c>samples/*/assets/*/blocktypes/**</c>, <c>samples/*/tests/goldens/*/blocktypes/**</c> and
-  /// <c>tests/*/goldens/*/blocktypes/**</c>; in a root carrying <c>exmod.json</c>, "the root's own
+  /// <c>tests/*/goldens/*/blocktypes/**</c>, a <c>goldens</c> folder standing where
+  /// <see cref="TestData.Folder"/> finds it; in a root carrying <c>exmod.json</c>, "the root's own
   /// <c>*</c>" is only the folders that manifest's <c>mods</c> name), plus the game install's own
   /// <c>assets/survival/blocktypes/**</c> and <c>assets/game/blocktypes/**</c> under the
   /// <c>.game/&lt;version&gt;</c> nearest each root from the root upward (the latest version
@@ -238,12 +248,14 @@ public sealed class BlockIndex {
     var seen = new HashSet<string>(StringComparer.Ordinal);
     var parseWarnings = new List<string>();
     foreach (string root in roots) {
-      foreach ((string wildcardDir, string[] literal) in BlocktypeTrees)
+      foreach (
+        (string wildcardDir, Func<string, string?> folder) in BlocktypeTrees
+      )
         foreach (
           (string domain, string file) in GlobBlocktypes(
             root,
             wildcardDir,
-            literal
+            folder
           )
         ) {
           if (!seen.Add(file))
@@ -291,7 +303,8 @@ public sealed class BlockIndex {
   }
 
   /// <summary>True when <paramref name="file"/> sits in a mod folder at its repository's root
-  /// (<c>&lt;root&gt;/&lt;mod&gt;/assets/**</c> or <c>&lt;root&gt;/&lt;mod&gt;/tests/goldens/**</c>,
+  /// (<c>&lt;root&gt;/&lt;mod&gt;/assets/**</c> or its <c>tests/goldens/**</c> or
+  /// <c>tests/Data/goldens/**</c>,
   /// the repository found as <see cref="TextureRoots.Build"/> finds it) - the published old mods'
   /// layout, whose blocks resolve their ties toward that tree (the <c>legacyFirst</c> argument of
   /// <see cref="Build"/>).</summary>
@@ -302,7 +315,14 @@ public sealed class BlockIndex {
       .Split(Path.DirectorySeparatorChar);
     return parts.Length > 3
       && (
-        parts[1] == "assets" || (parts[1] == "tests" && parts[2] == "goldens")
+        parts[1] == "assets"
+        || (
+          parts[1] == "tests"
+          && (
+            parts[2] == "goldens"
+            || (parts[2] == "Data" && parts[3] == "goldens")
+          )
+        )
       );
   }
 
@@ -980,15 +1000,14 @@ public sealed class BlockIndex {
     }
   }
 
-  // <root>/<wildcardDir>/*/<literal...>/*/blocktypes/**/*.json, sorted at every level.
+  // <folder of <root>/<wildcardDir>/*>/*/blocktypes/**/*.json, sorted at every level.
   private static IEnumerable<(string Domain, string File)> GlobBlocktypes(
     string root,
     string wildcardDir,
-    string[] literal
+    Func<string, string?> folder
   ) {
     foreach (string modDir in ModDirs(root, wildcardDir)) {
-      string mid = literal.Aggregate(modDir, Path.Combine);
-      if (!Directory.Exists(mid))
+      if (folder(modDir) is not { } mid)
         continue;
       foreach (
         string domainDir in Directory

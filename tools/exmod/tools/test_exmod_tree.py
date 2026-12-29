@@ -92,6 +92,16 @@ class TreeCommands(unittest.TestCase):
                         "Install-ScaffoldTemplate 'block'")
         self.assertIn(f"dotnet new install {self.repo}/lib/templates/content/exlib-block --force", out)
 
+    def test_scaffold_finds_a_mods_goldens_in_either_folder(self):
+        # Mutation: one of the two folders dropped from Test-ScaffoldGoldens. Fails here.
+        mods = {"new": ["Data/goldens"], "old": ["goldens"], "both": ["Data/goldens", "goldens"], "none": ["Data/asbuilt"]}
+        for mod, folders in mods.items():
+            for folder in folders:
+                os.makedirs(os.path.join(self.tmp, mod, "tests", folder, "m", "recipes"))
+        out = self.pwsh("foreach ($m in 'new', 'old', 'both', 'none') "
+                        f"{{ Write-Host \"$m=$(Test-ScaffoldGoldens (Join-Path '{self.tmp}' $m))\" }}")
+        self.assertEqual(["new=True", "old=True", "both=True", "none=False"], out.split())
+
     def test_releasing_the_tools_tags_them_under_tools(self):
         # Mutation: the product's area read from its changelog folder, which is tools/exmod. Fails here.
         version = read_json(TREE, "versions.json")["products"]["tools"]

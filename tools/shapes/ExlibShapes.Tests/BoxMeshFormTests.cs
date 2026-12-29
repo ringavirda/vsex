@@ -20,7 +20,14 @@ public class BoxMeshFormTests {
   private static Sheet SheetOf(string code) =>
     Sheet.Read(
       FixturePath.Tree(
-        Path.Combine("mods", "iiex", "tests", "boxsheets", code + ".json")
+        Path.Combine(
+          "mods",
+          "iiex",
+          "tests",
+          "Data",
+          "boxsheets",
+          code + ".json"
+        )
       )
     );
 

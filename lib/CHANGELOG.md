@@ -9,6 +9,7 @@ see the git history.
 
 ### Changed
 
+- The test harness reads a mod's goldens from `tests/Data/goldens` when that folder exists, else from `tests/goldens`.
 - **Pressures under 1 atm** (ExpandedLib): in metric, `ExMeasure.Pressure` prints a pressure under 1 atm in kPa with one decimal, as `5.2 kPa`, and `PressureRange` prints both figures so when the limit is under 1 atm. From 1 atm on they print atm, and imperial prints psi, as before.
 
 ## [0.9.0] - 2026-12-29

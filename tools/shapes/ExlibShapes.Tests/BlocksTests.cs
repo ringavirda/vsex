@@ -399,6 +399,45 @@ public class BlocksTests {
     }
   }
 
+  // Fails when a mod's goldens are read only directly under its tests folder.
+  [Fact]
+  public void Goldens_under_the_data_folder_are_read() {
+    string root = Path.Combine(
+      Path.GetTempPath(),
+      "exlib-shapes-" + Guid.NewGuid().ToString("N")
+    );
+    string blocktypes = Path.Combine(
+      root,
+      "mods/demo/tests/Data/goldens/demo/blocktypes"
+    );
+    Directory.CreateDirectory(blocktypes);
+    File.Copy(
+      FixturePath.Of(
+        "schematic/samples/Post/tests/goldens/sample/blocktypes/post.json"
+      ),
+      Path.Combine(blocktypes, "post.json")
+    );
+    try {
+      Assert.NotNull(BlockIndex.Build([root]).Exact("demo:post-short"));
+    } finally {
+      Directory.Delete(root, true);
+    }
+  }
+
+  // Each row fails when its folder is not taken as a mod's goldens.
+  [Theory]
+  [InlineData("old/tests/goldens/demo/blocktypes/wall.json", true)]
+  [InlineData("old/tests/Data/goldens/demo/blocktypes/wall.json", true)]
+  [InlineData("old/tests/Data/asbuilt/wall.json", false)]
+  public void A_root_mods_goldens_are_under_the_legacy_tree(
+    string file,
+    bool legacy
+  ) =>
+    Assert.Equal(
+      legacy,
+      BlockIndex.UnderLegacyTree(Path.Combine(DemoRoot, file))
+    );
+
   [Fact]
   public void A_code_declared_on_both_sides_of_legacy_follows_the_side_the_index_serves() {
     // old/assets/demo/blocktypes/wall.json declares the same "wall" as the current

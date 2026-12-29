@@ -20,7 +20,7 @@ public class BoxMeshFrameTests {
     [
       .. Directory
         .EnumerateDirectories(FixturePath.Tree("mods"))
-        .Select(d => Path.Combine(d, "tests", "boxsheets"))
+        .Select(d => Path.Combine(d, "tests", "Data", "boxsheets"))
         .Where(Directory.Exists)
         .SelectMany(d => Directory.EnumerateFiles(d, "*.json"))
         .Order(StringComparer.Ordinal),

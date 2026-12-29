@@ -147,8 +147,9 @@ public static class TreeKeys {
   }
 
   /// <summary>Asserts that <paramref name="be"/>'s current <see cref="Of"/> matches the committed
-  /// golden at <c>mods/&lt;mod&gt;/tests/goldens/&lt;domain&gt;/treekeys/&lt;ClassName&gt;.txt</c>, one
-  /// key per line.</summary>
+  /// golden at <c>&lt;domain&gt;/treekeys/&lt;ClassName&gt;.txt</c>, one key per line, in
+  /// <c>mods/&lt;mod&gt;/tests/Data/goldens</c> when that folder exists, else in
+  /// <c>mods/&lt;mod&gt;/tests/goldens</c>.</summary>
   public static void AssertGolden(BlockEntity be, string domain) =>
     AssertGolden(be, domain, DefinitionGoldens.WriteRequested);
 
@@ -182,8 +183,14 @@ public static class TreeKeys {
     string domain,
     bool write
   ) {
-    string file = DefinitionGoldens.SolutionRelative(
-      $"mods/{domain}/tests/goldens/{domain}/treekeys/{className}.txt"
+    string file = Path.Combine(
+      RepoPaths.TestData(
+        DefinitionGoldens.SolutionRelative($"mods/{domain}/tests"),
+        "goldens"
+      ),
+      domain,
+      "treekeys",
+      $"{className}.txt"
     );
 
     if (write) {

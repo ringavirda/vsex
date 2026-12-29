@@ -52,6 +52,14 @@ function Install-ScaffoldTemplate([string]$Kind) {
   if ($LASTEXITCODE -ne 0) { throw "dotnet new install ExpandedLib.Templates::$($m.Groups[1].Value) failed." }
 }
 
+# Whether a mod keeps goldens of definitions, under tests/Data/goldens or tests/goldens.
+function Test-ScaffoldGoldens([string]$ModDir) {
+  $kinds = foreach ($goldens in 'tests/Data/goldens', 'tests/goldens') {
+    foreach ($kind in 'blocktypes', 'itemtypes', 'recipes') { Join-Path $ModDir "$goldens/*/$kind" }
+  }
+  return (Test-Path $kinds) -contains $true
+}
+
 function Invoke-Scaffold([string[]]$Argv) {
   $positional = @(Get-Positional $Argv @('-Mod') @())
   if ($positional.Count -lt 2) { throw "exmod scaffold needs a kind and a name: exmod scaffold <kind> <Name> [-Mod <id>]" }
@@ -86,7 +94,7 @@ function Invoke-Scaffold([string[]]$Argv) {
   Write-Host "Scaffolded $kind $name into mods/${modId}:"
   $planned | ForEach-Object { Write-Host "  $_" }
   if ($keys.Count -gt 0) { Write-Host "  lang keys merged: $($keys.Keys -join ', ')" }
-  if ($kind -in $ScaffoldDefinitionKinds -and (Test-Path (Join-Path $modDir 'tests/goldens/*/blocktypes'), (Join-Path $modDir 'tests/goldens/*/itemtypes'), (Join-Path $modDir 'tests/goldens/*/recipes')) -contains $true) {
+  if ($kind -in $ScaffoldDefinitionKinds -and (Test-ScaffoldGoldens $modDir)) {
     Write-Host "Bless the new definition's golden once: EXLIB_WRITE_GOLDENS=1 bash scripts/exmod.sh test latest"
   }
 }

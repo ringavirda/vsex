@@ -170,7 +170,7 @@ Try-Case 'shardPorts' { [ordered]@{ Clear = @(Get-ScenarioPorts 42600 2); Skips 
 
     def test_a_run_with_no_scenario_file_says_so_with_or_without_shards(self):
         for key in ("noFiles", "noFilesShards"):
-            self.assertIn("No scenario file under tests/live", self.results_of()[key].get("Error", "no error"))
+            self.assertIn("No scenario file under tests/EndToEnd/live or tests/live", self.results_of()[key].get("Error", "no error"))
 
     def test_shard_ports_run_upward_from_the_first_and_skip_smokes(self):
         got = self.results_of()["shardPorts"]
@@ -695,6 +695,20 @@ Try-Case 'staged' {
         self.assertEqual(["iiex=True", "steelindustry=False"], got["sources"])
         self.assertEqual(["Scenarios/iiex/coverage-allow.json", "Scenarios/iiex/generic.json", "Scenarios/iiex/lines/cold.json",
                           "Scenarios/iiex/sample.json", "Scenarios/iiex/schematics/s.json"], got["staged"])
+
+    def test_a_mods_scenarios_are_read_from_end_to_end_first(self):
+        # Mutation: Get-LiveDir returns tests/live alone, or looks there first. Fails here.
+        tests = os.path.join(self.repo, "mods", "iiex", "tests")
+        body = r"""
+Try-Case 'dirs' { @(Get-ScenarioSources | ForEach-Object { if ($_.Dir) { $_.Dir.Substring($RepoRoot.Length).Replace('\', '/') } }) }
+"""
+        touch(os.path.join(tests, "EndToEnd", "live", "new.json"), "{}")
+        self.assertEqual(["/mods/iiex/tests/EndToEnd/live"], as_list(run_cases(self.repo, body)["dirs"]))
+        shutil.rmtree(os.path.join(tests, "live"))
+        self.assertEqual(["/mods/iiex/tests/EndToEnd/live"], as_list(run_cases(self.repo, body)["dirs"]))
+        shutil.rmtree(os.path.join(tests, "EndToEnd"))
+        touch(os.path.join(tests, "live", "old.json"), "{}")
+        self.assertEqual(["/mods/iiex/tests/live"], as_list(run_cases(self.repo, body)["dirs"]))
 
     def test_no_name_runs_every_mods_scenario_files_and_a_bare_stem_is_the_first_mods(self):
         got = run_cases(self.repo, r"""

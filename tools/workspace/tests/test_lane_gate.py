@@ -1,8 +1,14 @@
 """lane close, merge-int, park, unpark and gate."""
 import json
+import re
 import unittest
 
-from fixture import LaneCase
+from fixture import LaneCase, put
+
+
+GENERATOR = '''import pathlib, sys
+(pathlib.Path(sys.argv[2]) / 'made.json').write_text('{}')
+'''
 
 
 class Int(LaneCase):
@@ -47,6 +53,17 @@ class Close(Int):
         self.assertTrue(self.record('a')['light'])
 
 
+    def test_light_reads_the_setups_changed_under_end_to_end(self):
+        # Mutation: EndToEnd dropped from SETUP_FILE, or live_folder returning tests/live. Fails here.
+        tests = 'mods/iiex/tests/EndToEnd'
+        tree = self.new_lane('a', **{f'{tests}/live/setups/one__json': '{}', f'{tests}/Recordings/1.22/two__json': '{}',
+                                     f'{tests}/live/gen/three__py': GENERATOR})
+        p = self.lane('close', str(tree), '--light', '--filter', 'FullyQualifiedName~X')
+        self.ok(p, 3)
+        for setup in ('one', 'two', 'made'):
+            self.assertRegex(p.stderr, rf'no row of .*\b{setup}\b')
+
+
 class MergeInt(Int):
     def test_one_closed_lane_on_the_tip_is_fast_forwarded(self):
         self.closed('a', b__txt='x\n')
@@ -73,6 +90,10 @@ class MergeInt(Int):
     def test_a_batch_with_a_changed_blocktype_runs_the_shape_guards(self):
         self.assertIn('LayoutWildcardGuards', self.batch_guards('mods/iiex/assets/iiex/blocktypes/one__json'))
 
+    def test_a_batch_with_a_changed_golden_runs_the_shape_guards(self):
+        # Mutation: Data/ dropped from SHAPES_PATH. Fails here.
+        self.assertIn('LayoutWildcardGuards', self.batch_guards('mods/iiex/tests/Data/goldens/one__json'))
+
     def test_a_batch_with_a_changed_itemtype_runs_the_shape_guards(self):
         self.assertIn('LayoutWildcardGuards', self.batch_guards('mods/iiex/assets/iiex/itemtypes/one__json'))
 
@@ -88,6 +109,14 @@ class MergeInt(Int):
 class Parked(Int):
     def parked(self):
         return (self.root / 'work' / 'master' / 'parked.txt').read_text()
+
+    def test_park_knows_the_setups_of_either_live_folder(self):
+        # Mutation: live_folder returning one folder alone, or Recordings read with no series folder. Fails here.
+        for path in ('old/tests/live/setups/a', 'new/tests/EndToEnd/live/setups/b', 'new/tests/live/setups/stale',
+                     'old/tests/Setups/Recordings/1.22/c', 'new/tests/EndToEnd/Recordings/1.22/d'):
+            put(self.int / 'mods' / f'{path}.json', '{}')
+        p = self.lane('park', 'belts', 'sec-a', 'a', 'b', 'c', 'd', 'stale')
+        self.assertEqual(re.findall(r'no setup (\S+)', p.stderr), ['stale'])
 
     def test_park_and_unpark_keep_one_line_a_feature(self):
         self.ok(self.lane('park', 'belts', 'sec-a', 'one'))

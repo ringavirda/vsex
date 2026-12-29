@@ -56,7 +56,7 @@ lane merge-int <branch>... [--accepted] [--dry-run] lands lanes on int under ROO
           merge, with the failed tests in place of the affected step when that had run to its end, and landed. No lane red
           alone refuses all, and so does a red guards or affected step with no failed test found.
           --accepted always takes the batch and runs the affected step without EXMOD_HEAVY=1. In a batch, a lane whose diff
-          touches a path matching (^|/)shapes/, /tests/(goldens|asbuilt)/, assets/[^/]+/(blocktypes|itemtypes)/ or
+          touches a path matching (^|/)shapes/, /tests/(Data/)?(goldens|asbuilt)/, assets/[^/]+/(blocktypes|itemtypes)/ or
           layout[^/]*$ (case-insensitive) adds the layout guards and the shape tool's tests to the guards. --dry-run checks
           the records, takes no lock, makes no worktree, prints the steps it would run and the int tip, and exits 0.
 Exit 0 all landed, 3 refused, 4 some lanes landed and others skipped or dropped, 1 a step failed in the one lane's worktree or
@@ -97,7 +97,7 @@ FAILED_ROW = re.compile(r'^\s+Failed (.+?) \[[^\]]*\]\s*$')
 NO_TEST = 'No test matches the given testcase filter'
 SLUG = re.compile(r'[a-z0-9][a-z0-9-]*$')
 SETUP_ID = re.compile(r'[a-z0-9][a-z0-9.-]*(/[a-z0-9][a-z0-9.-]*)?(@[a-z0-9][a-z0-9.-]*(,[a-z0-9][a-z0-9.-]*)*)?$')
-SHAPES_PATH = re.compile(r'(^|/)shapes/|/tests/(goldens|asbuilt)/|assets/[^/]+/(blocktypes|itemtypes)/|layout[^/]*$', re.I)
+SHAPES_PATH = re.compile(r'(^|/)shapes/|/tests/(Data/)?(goldens|asbuilt)/|assets/[^/]+/(blocktypes|itemtypes)/|layout[^/]*$', re.I)
 SHAPE_GUARDS = 'FullyQualifiedName~.LayoutWildcardGuards.|FullyQualifiedName~ExpandedLib.Shapes.'
 TIMES_SLACK = datetime.timedelta(seconds=2)
 
@@ -163,16 +163,23 @@ def close_args(args):
 
 
 SETUP_MODULES = ('steps.py', 'plant.py')
-SETUP_FILE = re.compile(r'mods/([^/]+)/tests/(?:live/(setups|gen)|Setups/Recordings/[^/]+)/([^/]+)\.(json|py)$')
+SETUP_FILE = re.compile(r'mods/([^/]+)/tests/(?:(?:EndToEnd/)?live/(setups|gen)|(?:EndToEnd|Setups)/Recordings/[^/]+)/([^/]+)\.(json|py)$')
+
+
+def live_folder(tests):
+    """EndToEnd/live of a mod's tests folder when it exists, else its live, which need not exist."""
+    new = tests / 'EndToEnd' / 'live'
+    return new if new.is_dir() else tests / 'live'
 
 
 def generated_setups(wt, mod, gen):
-    """The setup names the generator mods/<mod>/tests/live/gen/<gen>.py writes, run in the lane `wt` against a
+    """The setup names the generator gen/<gen>.py of the mod's live folder writes, run in the lane `wt` against a
     scratch out dir; the generator's own stem, with a line naming its exit, when it fails."""
-    path = wt / 'mods' / mod / 'tests' / 'live' / 'gen' / f'{gen}.py'
+    live = live_folder(wt / 'mods' / mod / 'tests')
+    path = live / 'gen' / f'{gen}.py'
     with tempfile.TemporaryDirectory() as out:
         try:
-            p = subprocess.run(['python3', '-I', str(path), str(wt / 'mods' / mod / 'tests' / 'live' / 'setups'), out],
+            p = subprocess.run(['python3', '-I', str(path), str(live / 'setups'), out],
                                cwd=wt, capture_output=True, text=True, timeout=120,
                                env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'})
             code = p.returncode
@@ -271,8 +278,8 @@ def parked_summary(lines):
 
 
 def setup_exists(setup):
-    base = INT / 'mods'
-    return any(base.glob(f'*/tests/live/setups/{setup}.json')) or any(base.glob(f'*/tests/Setups/Recordings/{setup}.json'))
+    return any((live_folder(tests) / 'setups' / f'{setup}.json').is_file()
+               or any(tests.glob(f'*/Recordings/*/{setup}.json')) for tests in (INT / 'mods').glob('*/tests'))
 
 
 def cmd_park(args):

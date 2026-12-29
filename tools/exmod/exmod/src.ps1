@@ -3077,7 +3077,7 @@ Builds every test project for the requested series (unless -NoBuild), then runs 
 needs nothing installed first. A series' test projects build in one parallel MSBuild call, so the
 mod projects they share build once.
 
-  live        `exmod scenario` over the tests/live files that carry a `live` key; -All runs every file, a name
+  live        `exmod scenario` over the scenario files that carry a `live` key; -All runs every file, a name
               runs that file whatever its key, and -DryRun lists the files by tag and starts nothing
   latest      the newest series only (the default)
   all         every supported series

@@ -31,9 +31,9 @@ public sealed class SelectorCoverageGoldenTests : IDisposable {
       $$"""{ {{entries}}, "tests": ["apart/Lib.Tests", "tools/Tool.Tests"] }"""
     );
 
-  private void Golden(string tests, string name) =>
+  private void Golden(string tests, string name, string folder = "goldens") =>
     _files.Write(
-      $"{tests}/goldens/{_domain}/blocktypes/{name}.json",
+      $"{tests}/{folder}/{_domain}/blocktypes/{name}.json",
       $$"""{ "code": "{{name}}" }"""
     );
 
@@ -52,6 +52,17 @@ public sealed class SelectorCoverageGoldenTests : IDisposable {
     Golden("tools/Tool.Tests", "beside");
 
     Assert.Equal(["own"], Read());
+  }
+
+  // Fails when Data/goldens is not looked in, or tests/goldens is looked in first.
+  [Fact]
+  public void Goldens_under_the_data_folder_are_read_first() {
+    Manifest($$""" "mods": { "{{_domain}}": { "path": "mods/own" } } """);
+    Golden("mods/own/tests", "data", "Data/goldens");
+    Assert.Equal(["data"], Read());
+
+    Golden("mods/own/tests", "beside");
+    Assert.Equal(["data"], Read());
   }
 
   // Fails when a sample's declared tests folder is not the one read.

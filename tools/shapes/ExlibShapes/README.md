@@ -373,7 +373,7 @@ roots, game install and legacy side, so the files the commands read must not cha
 `127.0.0.1:5180` and `[::1]:5180` (loopback only): a block's cells as boxes with kinds, read from the layout file its golden
 names, the composed collision and selection boxes for a stage and control states, a ray pick, edits as ops with undo and
 redo, and a save back into that file. `--exmods` is the tree that holds `mods/`, by default the nearest folder holding
-`exmod.json`, from the working directory up. The box sheets under `mods/*/tests/boxsheets` name the blocks; the mesh is
+`exmod.json`, from the working directory up. The box sheets under `mods/*/tests/Data/boxsheets`, or `mods/*/tests/boxsheets`, name the blocks; the mesh is
 drawn as the variant a sheet's `frame` names, the one whose structure angle is 0 and so the frame of its boxes. `--ui` serves
 a folder of static files at `/`. A block opens from its layout file with its cells, boxes by kind, stage and state, controls
 and doors, and the `pinned` and `emptied` marks. A save patches the layout file in place through the asset writer of

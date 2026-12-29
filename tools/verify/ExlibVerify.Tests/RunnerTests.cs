@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -40,6 +41,36 @@ public class RunnerTests {
     Assert.Equal("JsonParse", finding.Check);
     Assert.NotNull(finding.Line);
     Assert.Equal(1, exit);
+  }
+
+  // Each row fails when the goldens of a mod with an assembly are not read from its folder.
+  [Theory]
+  [InlineData("tests/goldens")]
+  [InlineData("tests/Data/goldens")]
+  public void A_code_mods_goldens_are_read(string goldens) {
+    string mod = Path.Combine(
+      Path.GetTempPath(),
+      "exlib-verify-" + Guid.NewGuid().ToString("N")
+    );
+    string recipes = Path.Combine(mod, goldens, "fixturemod/recipes/grid");
+    Directory.CreateDirectory(recipes);
+    Directory.CreateDirectory(Path.Combine(mod, "assets/fixturemod"));
+    string fixture = FixturePath.Of("bad-recipe-code");
+    File.Copy(
+      Path.Combine(fixture, "modinfo.json"),
+      Path.Combine(mod, "modinfo.json")
+    );
+    File.Copy(
+      Path.Combine(fixture, "assets/fixturemod/recipes/grid/test.json"),
+      Path.Combine(recipes, "test.json")
+    );
+    File.WriteAllText(Path.Combine(mod, "fixturemod.dll"), "");
+    try {
+      (_, List<Finding> findings) = Verify(mod);
+      Assert.Contains(findings, f => f.Check == "RecipeCode");
+    } finally {
+      Directory.Delete(mod, true);
+    }
   }
 
   [Fact]

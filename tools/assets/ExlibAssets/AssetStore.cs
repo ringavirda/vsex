@@ -62,7 +62,7 @@ public sealed class AssetStore {
   /// <summary>Loads every <c>*.json</c> file under <paramref name="domainDir"/> straight into
   /// <paramref name="domain"/> - no <c>assets/</c> wrapper, the shape a code-first mod's
   /// <c>tests/goldens/&lt;domain&gt;</c> tree already has (see
-  /// <c>ExpandedLib.Shapes.BlockIndex</c>'s own <c>tests/goldens</c> trees): that tree is what the
+  /// <c>ExpandedLib.Shapes.BlockIndex</c>'s own <c>goldens</c> trees): that tree is what the
   /// game actually sees for a definition its assembly injects rather than ships as a file, so a
   /// patch or a catalogue lookup against the domain resolves it the same way.</summary>
   public void AddDomainRoot(string domain, string domainDir) =>

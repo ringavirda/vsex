@@ -94,6 +94,13 @@ public static class RepoPaths {
     return Directory.Exists(srcPath) ? srcPath : modPath;
   }
 
+  // The folder of a tests folder's data, such as goldens: <tests>/Data/<name> when it exists, else <tests>/<name>,
+  // which need not exist.
+  internal static string TestData(string tests, string name) {
+    string data = Path.Combine(tests, "Data", name);
+    return Directory.Exists(data) ? data : Path.Combine(tests, name);
+  }
+
   /// <summary>Every packaged asset-domain directory under any mod or sample:
   /// <c>mods/*/assets/*</c> and <c>samples/*/assets/*</c>.</summary>
   public static IReadOnlyList<string> AllAssetTrees() {
