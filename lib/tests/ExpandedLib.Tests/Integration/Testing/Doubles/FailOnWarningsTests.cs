@@ -331,11 +331,11 @@ public class FailOnWarningsConstructorTests {
       nameof(A_warning_from_a_world_built_in_the_constructor_fails),
       typeof(FailOnWarningsConstructorTests)
     );
-    Assert.Contains("unexpected Warning: from the constructor", faults);
     Assert.Contains("unexpected Warning: from the body", faults);
-    Assert.StartsWith(
-      "ExpandedLib.Tests.FailOnWarningsConstructorTests."
-        + "A_warning_from_a_world_built_in_the_constructor_fails logged what it did not expect:",
+    Assert.StartsWith("unexpected Warning: from the constructor", faults);
+    Assert.EndsWith(
+      "logged by ExpandedLib.Tests.FailOnWarningsConstructorTests."
+        + "A_warning_from_a_world_built_in_the_constructor_fails",
       faults
     );
   }
