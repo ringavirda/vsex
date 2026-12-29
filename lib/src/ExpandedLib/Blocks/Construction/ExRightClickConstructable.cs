@@ -281,8 +281,7 @@ public class ExRightClickConstructable
       return true;
     var ingredients = new List<ExConstructionIngredient>();
     foreach (ExConstructionIngredient ingredient in required) {
-      ExConstructionIngredient filled = ingredient.Clone();
-      filled.Fill(rcc.StoredWildCards);
+      ExConstructionIngredient filled = rcc.Filled(ingredient);
       filled.Resolve(Api.World, "construction stage of " + Block.Code);
       ingredients.Add(filled);
     }

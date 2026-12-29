@@ -82,6 +82,10 @@ public class ExConstructionIngredient : CraftingRecipeIngredient {
 
   internal string? StoredKey => StoreAs ?? StoreWildCard;
 
+  /// <summary>The one variant of <see cref="StoreWildCard"/> a stack must have, that of an earlier stage
+  /// storing the same key; null for any.</summary>
+  internal string? Bound;
+
   /// <summary>Whether <see cref="CraftingRecipeIngredient.Code"/> is an any-of pattern: <c>@</c>
   /// then a regex over the whole code with its domain, <c>@(game:a|game:b-.*)</c>, as vanilla's
   /// <c>WildcardUtil</c> reads it. Such an ingredient is paid by any one code the pattern matches
@@ -94,6 +98,10 @@ public class ExConstructionIngredient : CraftingRecipeIngredient {
     !IsAnyOf
       ? base.SatisfiesAsIngredient(stack, checkStackSize)
         && !OutrunsVariant(stack)
+        && (
+          Bound == null
+          || (stack.Collectible.Variant?[StoreWildCard] ?? "") == Bound
+        )
       : stack?.Collectible != null
         && Type == stack.Class
         && WildcardUtil.Match(
@@ -124,6 +132,7 @@ public class ExConstructionIngredient : CraftingRecipeIngredient {
     if (cloneTo is ExConstructionIngredient ingredient) {
       ingredient.StoreWildCard = StoreWildCard;
       ingredient.StoreAs = StoreAs;
+      ingredient.Bound = Bound;
     }
   }
 
@@ -384,8 +393,7 @@ public class ExRightClickConstruction {
     if (stage.RequireStacks == null)
       return false;
     foreach (ExConstructionIngredient required in stage.RequireStacks) {
-      ExConstructionIngredient ingredient = required.Clone();
-      ingredient.Fill(StoredWildCards);
+      ExConstructionIngredient ingredient = Filled(required);
       if (
         (
           ingredient.Resolve(
@@ -398,6 +406,29 @@ public class ExRightClickConstruction {
     }
     return false;
   }
+
+  /// <summary>A copy of <paramref name="required"/> as the next stage asks it: its placeholders filled from
+  /// the stored variants, and a wildcard whose key an earlier stage paid bound to that variant.</summary>
+  internal ExConstructionIngredient Filled(ExConstructionIngredient required) {
+    ExConstructionIngredient filled = required.Clone();
+    filled.Fill(StoredWildCards);
+    if (
+      filled.StoreWildCard != null
+      && !filled.IsAnyOf
+      && IsPaid(filled.StoredKey!)
+    )
+      filled.Bound = StoredWildCards[filled.StoredKey!];
+    return filled;
+  }
+
+  // A stored value alone does not tell: a creative payment stores wood and metal for keys no stage asked.
+  private bool IsPaid(string key) =>
+    StoredWildCards.ContainsKey(key)
+    && Stages
+      .Take(CurrentCompletedStage + 1)
+      .Any(stage =>
+        stage.RequireStacks?.Any(ing => ing.StoredKey == key) == true
+      );
 
   private static bool HoldsTool(string pattern, ItemSlot hand) =>
     hand.Itemstack is { } held
@@ -480,7 +511,7 @@ public class ExRightClickConstruction {
   ) {
     if (!IsPattern(ing))
       return ing.ResolvedItemStack.GetName();
-    if (ing.Name != null)
+    if (ing.Name != null && ing.Bound == null)
       return Lang.Get(ing.Name);
     CollectibleObject[] matching = ConstructionHints.Matching(world, ing);
     return matching.Length > 0
@@ -526,8 +557,10 @@ public class ExRightClickConstruction {
       return;
     dsc.AppendLine(Lang.Get(ExlibLang.ConstructionInfoNext));
     foreach (ExConstructionIngredient required in stacks) {
-      ExConstructionIngredient ing = required.Clone();
-      ing.Fill(StoredWildCards);
+      ExConstructionIngredient ing = Filled(required);
+      // Only a resolved wildcard finds the collectible a bound one is named by.
+      if (ing.Bound != null && IsPattern(ing))
+        ing.Resolve(world, $"Block info on {codeForErrorLogging}");
       string name = IsPattern(ing)
         ? IngredientName(world, ing)
         : ExactName(world, ing);
@@ -685,12 +718,11 @@ public class ExRightClickConstruction {
     ExConstructionStage stage,
     ExConstructionIngredient[] extra
   ) {
-    var bill = new List<ExConstructionIngredient>();
-    foreach (var ing in stage.RequireStacks ?? [])
-      bill.Add(ing.Clone());
-    bill.AddRange(extra);
+    List<ExConstructionIngredient> bill =
+    [
+      .. (stage.RequireStacks ?? []).Concat(extra).Select(Filled),
+    ];
     foreach (var ing in bill) {
-      ing.Fill(StoredWildCards);
       if (
         !ing.Resolve(
           api.World,
@@ -763,7 +795,8 @@ public class ExRightClickConstruction {
       }
 
     foreach (var wc in newWildcards)
-      StoredWildCards[wc.Key] = wc.Value;
+      if (!creativeInstant || !IsPaid(wc.Key))
+        StoredWildCards[wc.Key] = wc.Value;
 
     foreach (var (slot, count) in allotment?.Takes ?? []) {
       taken.Add(slot.Itemstack);
@@ -956,8 +989,7 @@ public class ExRightClickConstruction {
         );
     }
     foreach (var required in stage.RequireStacks ?? []) {
-      var ingredient = required.Clone();
-      ingredient.Fill(StoredWildCards);
+      var ingredient = Filled(required);
       if (
         !ingredient.Resolve(
           api.World,

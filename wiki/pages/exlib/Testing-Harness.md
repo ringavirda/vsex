@@ -778,8 +778,8 @@ player can break it from any of them. Each stage is paid the way a player pays i
 block's own interaction and exlib's `ExRightClickConstruction`, three times over: in survival, in
 creative with sprint held, which construction charges nothing and records as `wood` oak, `metal` iron and any other key of an ingredient with `allowedVariants` as its first
 allowed variant, and in creative without sprint, which pays from the hotbar. A wildcard ingredient is paid in its next
-allowed variant, one wildcard stage after another, so two stages storing one key refund the second
-variant for both and fail the refund comparison. A paid stack whose resolved code the block lists as
+allowed variant, one wildcard stage after another, and in the stored variant when an earlier stage stored
+its key. A paid stack whose resolved code the block lists as
 lost must come back between floor and ceiling of its size times the ratio, and every other stack at
 exactly its size. A stage that stores a key is first offered that key
 in two variants, and must refuse it: the first payment picks the material. `prepare` registers what the block entities

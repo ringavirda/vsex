@@ -210,11 +210,12 @@ the stored one: `game:sand-*` storing `rock` takes `sand-granite` and not the la
 `ConstructionStage.Skipping(variants)` refuses the named variants in the ingredient last required (`skipVariants`). A
 creative player holding sprint stores the first allowed variant, or with no list the variant of the first loaded match.
 
-A key holds one value per construction, the last one paid, and the break refunds every ingredient
-storing that key at it. So store a key on one paid stage and have later stages take the stored
-value as a `{key}` placeholder, as vanilla's waterwheel does with `plank-{wood}`: the player pays
-the first stage in the material of his choice, later stages accept only that material, and the
-refund is exact. A `{key}` cannot be read in the stage that stores the key, since a stage is paid
+A key holds one value per construction, and the break refunds every ingredient storing that key at it.
+The first stage that stores a key picks its value: a later stage storing the same key takes that variant
+alone, its help and its info line name that variant, and the refund is exact. A later stage may also take
+the stored value as a `{key}` placeholder, as vanilla's waterwheel does with `plank-{wood}`. Stages that
+may differ in material store it under keys of their own with `storeAs`. A construction saved with stages
+paid in different variants under one key keeps the last one, and its remaining stages take that one. A `{key}` cannot be read in the stage that stores the key, since a stage is paid
 at once; instead `ExRightClickConstructable` refuses a payment that would take the key in two
 variants inside that stage, iron plates with steel rods say, and tells the player to build the
 stage from one material. A creative player holding sprint pays nothing and is not refused. The

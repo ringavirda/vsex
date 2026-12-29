@@ -16,6 +16,7 @@ internal readonly record struct HintKey(
   string? AllowedVariants,
   string? SkipVariants,
   string? StoreWildCard,
+  string? Bound,
   string? Attributes,
   ComplexTagCondition<TagSet> Tags
 ) {
@@ -31,6 +32,7 @@ internal readonly record struct HintKey(
         ? null
         : string.Join('\n', ingredient.SkipVariants),
       ingredient.StoreWildCard,
+      ingredient.Bound,
       ingredient.Attributes?.Token?.ToString(Formatting.None),
       ingredient.Tags
     );

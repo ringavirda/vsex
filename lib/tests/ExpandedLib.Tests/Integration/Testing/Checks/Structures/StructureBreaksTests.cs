@@ -920,11 +920,10 @@ public class StructureBreaksTests {
     );
   }
 
-  // Fails when every stage is paid in the same allowed variant: the shared key then refunds what
-  // each stage paid.
+  // Fails when a later stage storing a key is offered its own next variant and not the stored one: the stage
+  // is then refused.
   [Fact]
-  [PlantedDefect(typeof(StructureBreaks), nameof(StructureBreaks.Run))]
-  public void Two_stages_storing_one_key_fail_the_refund_comparison() {
+  public void Two_stages_storing_one_key_are_paid_in_the_first_variant() {
     string[] woods = ["oak", "birch"];
     StructureBreaks.Result result = Run(
       Mega("shared")
@@ -950,18 +949,7 @@ public class StructureBreaksTests {
         )
     );
 
-    Assert.Equal(2 * (1 + TwoCells.Length), result.Failures.Count);
-    Assert.All(
-      result.Failures,
-      f => {
-        Assert.Contains("at stage 2 paid in ", f);
-        Assert.DoesNotContain("with Ctrl held", f);
-        Assert.EndsWith(
-          "dropped game:plank-birch x5 (expected: 3..3), game:plank-oak x0 (expected: 2..2)",
-          f
-        );
-      }
-    );
+    Assert.Empty(result.Failures);
   }
 
   // Fails when ExRightClickConstructable admits a stored key in two variants inside the stage that
