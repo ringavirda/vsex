@@ -4,6 +4,7 @@ lib/templates) and `release -Mod tools|shapes` (versions.json and the product's 
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,32 @@ class TreeCommands(unittest.TestCase):
         version = read_json(TREE, "lib", "src", "ExpandedLib", "modinfo.json")["version"]
         for mod in samples:
             self.assertEqual(version, read_json(dest, "mods", mod, "src", "modinfo.json")["dependencies"]["exlib"])
+
+    def test_a_starter_project_finds_the_sample_its_paths_name(self):
+        # Mutation: the ../../<folder>/ rewrite dropped from New-StarterMod. Fails here.
+        dest = os.path.join(self.tmp, "starter")
+        out = self.pwsh(f"Invoke-Starter @('{dest}')")
+        across = []
+        for proj in glob.glob(os.path.join(dest, "mods", "**", "*.csproj"), recursive=True):
+            with open(proj, encoding="utf-8-sig") as f:
+                for path in re.findall(r'Include="(\.\./[^"*]+)"', f.read()):
+                    there = os.path.normpath(os.path.join(os.path.dirname(proj), path))
+                    self.assertTrue(os.path.exists(there), f"{proj}: {path}\n{out}")
+                    across += [path] if path.startswith("../../") else []
+        self.assertIn("../../levershear/src/LeverShear.csproj", across, out)
+
+    def test_a_starter_runs_one_test_class_at_a_time_and_keeps_the_owners_build_settings(self):
+        # Mutations: the copy of xunit.runner.json, or the guard for an existing Directory.Build.props, dropped.
+        dest = os.path.join(self.tmp, "starter")
+        out = self.pwsh(f"Invoke-Starter @('{dest}')")
+        self.assertIs(False, read_json(dest, "xunit.runner.json")["parallelizeTestCollections"], out)
+        props = os.path.join(dest, "Directory.Build.props")
+        with open(props, encoding="utf-8-sig") as f:
+            self.assertIn("xunit.runner.json", f.read(), out)
+        touch(props, "<Project />")
+        out = self.pwsh(f"Invoke-Starter @('{dest}')")
+        with open(props, encoding="utf-8-sig") as f:
+            self.assertEqual("<Project />", f.read().strip(), out)
 
     def test_the_starter_solution_lists_each_project_once_on_every_sdk(self):
         # Mutation: --include-references false dropped from New-StarterSolution, so adding a mod also adds

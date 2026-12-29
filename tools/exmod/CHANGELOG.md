@@ -4,7 +4,7 @@
 
 ### Changed
 
-- `exmod starter` copies each sample's project files as they are; a sample's csproj names packages only.
+- `exmod starter` copies each sample's project files as they are, but for a path into another sample (`../../<Sample>/`), which names that sample's folder in the starter (`../../<modid>/`); a sample's csproj takes exlib as packages only.
 - `exmod new` writes the smoke test into `tests/Unit` and `ModuleInit.cs` into `tests/Support`, and adds `moddb/moddb.html`, the text of the mod database page.
 - The heavy test classes are read from `heavyTests` of `exmod.json` (class name to seconds); without that key, from `heavy-tests.txt` at the repository root as before. `EXMOD_HEAVY_TESTS` still names another file.
 - `exmod scenario` and `exmod test live` read a mod's scenario files from `tests/EndToEnd/live`, and `exmod scaffold` finds its goldens in `tests/Data/goldens`. A mod without those folders keeps `tests/live` and `tests/goldens`.
@@ -14,6 +14,7 @@
 
 ### Fixed
 
+- The tests of a starter run one class after another, as in this repository: `exmod starter` writes `xunit.runner.json` and a `Directory.Build.props` that hands it to every test project. Classes that load the game changed each other's registries. An existing `Directory.Build.props` is kept.
 - The launchers install PowerShell 7.6 where none is found. The newest one needs a later .NET than the game's.
 - `exmod pack -Verbose` lists what is left out of a zip. The flag did not reach the packer from a command line.
 - `exmod pack` leaves the files of a withheld release out of the zip of a mod that declares releases and no `[assembly: ExDomain]`: its asset domain is its mod id. Such a zip kept them before.

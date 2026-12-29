@@ -294,9 +294,11 @@ function Copy-SourceTree([string]$Src, [string]$Dest) {
 
 # One starter mod: copies the sample's src/, assets/ and tests/ as they are, and pins
 # src/modinfo.json's exlib dependency floor to $Version (the starter's whole point - a guard other
-# than this generator would otherwise have to keep in step by hand).
+# than this generator would otherwise have to keep in step by hand). $ModIds maps the folder name of
+# every sample to its mod id: a project path into another sample, ../../<folder>/, is rewritten to
+# the folder that sample is copied to.
 function New-StarterMod {
-  param([string]$ExlibRoot, [string]$Dest, [string]$SampleName, [string]$ModId, [string]$Version)
+  param([string]$ExlibRoot, [string]$Dest, [string]$SampleName, [string]$ModId, [string]$Version, [hashtable]$ModIds)
   $samplePath = Join-Path $ExlibRoot "samples/$SampleName"
   if (-not (Test-Path $samplePath)) { throw "exlib checkout at $ExlibRoot has no samples/$SampleName." }
   $modDest = Join-Path $Dest "mods/$ModId"
@@ -306,6 +308,15 @@ function New-StarterMod {
   Copy-SourceTree (Join-Path $samplePath 'assets') (Join-Path $modDest 'assets')
   $testsSrc = Join-Path $samplePath 'tests'
   if (Test-Path $testsSrc) { Copy-SourceTree $testsSrc (Join-Path $modDest 'tests') }
+
+  foreach ($proj in Get-ChildItem $modDest -Recurse -File -Filter '*.csproj') {
+    $text = Get-Content $proj.FullName -Raw
+    $moved = $text
+    foreach ($folder in $ModIds.Keys) {
+      $moved = $moved.Replace("../../$folder/", "../../$($ModIds[$folder])/")
+    }
+    if ($moved -cne $text) { Set-Content $proj.FullName $moved -NoNewline }
+  }
 
   # Parsed rather than matched by a regex that would no-op silently if the shape ever changed: a
   # sample's modinfo.json missing an exlib dependency is a transform bug, not something to ship
@@ -609,17 +620,20 @@ function Invoke-Starter([string[]]$Argv) {
   # wiped-then-regenerated blind, for the same reason. .git, and anything else the owner added by
   # hand, is left alone too.
   foreach ($p in (@($sampleIds | ForEach-Object { "mods/$_" }) + @('scripts', '.github', '.vscode',
-      'Directory.Packages.props', '.gitignore', '.gitattributes', '.editorconfig', '.csharpierrc',
+      'Directory.Packages.props', 'xunit.runner.json', '.gitignore', '.gitattributes', '.editorconfig', '.csharpierrc',
       'LICENSE', 'README.md'))) {
     $full = Join-Path $dest $p
     if (Test-Path $full) { Remove-Item -Recurse -Force $full }
   }
 
+  $modIds = @{}
+  foreach ($p in $sampleEntries) { $modIds[(Split-Path $p.Value.path -Leaf)] = $p.Name }
+
   $modInfos = [ordered]@{}
   foreach ($p in $sampleEntries) {
     $id = $p.Name
     $folder = Split-Path $p.Value.path -Leaf
-    New-StarterMod -ExlibRoot $libRoot -Dest $dest -SampleName $folder -ModId $id -Version $version
+    New-StarterMod -ExlibRoot $libRoot -Dest $dest -SampleName $folder -ModId $id -Version $version -ModIds $modIds
     $modInfos[$id] = Get-Content (Join-Path $dest "mods/$id/src/modinfo.json") -Raw | ConvertFrom-Json
   }
 
@@ -681,6 +695,25 @@ function Invoke-Starter([string[]]$Argv) {
   </ItemGroup>
 </Project>
 "@ | Set-Content (Join-Path $dest 'Directory.Packages.props')
+
+  Copy-Item (Join-Path $exlibRoot 'tools/ci/xunit.runner.json') (Join-Path $dest 'xunit.runner.json') -Force
+  # The owner's build settings go in this file too, so an existing one is kept.
+  $buildProps = Join-Path $dest 'Directory.Build.props'
+  if (-not (Test-Path $buildProps)) {
+    @'
+<Project>
+  <!-- xunit.runner.json runs the test classes of an assembly one after another: each loads the game
+       into registries the whole process shares. -->
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <Content
+      Include="$(MSBuildThisFileDirectory)xunit.runner.json"
+      Link="xunit.runner.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+  </ItemGroup>
+</Project>
+'@ | Set-Content $buildProps
+  }
 
   $ciDir = Join-Path $dest '.github/workflows'
   New-Item -ItemType Directory -Force -Path $ciDir | Out-Null
