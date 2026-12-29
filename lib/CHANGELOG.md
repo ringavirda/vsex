@@ -14,6 +14,7 @@ see the git history.
 
 ### Changed
 
+- **Recording is on where the dev tools mod is installed** (ExpandedLib.DevTools): every player may start `/exmod record`; `AllowPlayRecorder` false keeps it to players with `controlserver`. The mod's zip is a file of each exlib release.
 - **A two-handed block follows its site** (ExpandedLib): where `StandAllowed` takes no stand of the drawn hand, a placement puts down an allowed stand of the mirrored one, and sprint and right click goes only to a hand the site takes.
 
 - **Test folders of the templates** (ExpandedLib.Templates): the templates write tests into `Integration`, `Rules` and `Support`, and goldens into `Data/goldens`.

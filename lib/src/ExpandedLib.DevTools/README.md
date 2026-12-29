@@ -5,7 +5,7 @@ lines, errors, slow ticks and the list of your mods, with a screenshot at each m
 
 ## Install
 
-Put the zip into the `Mods` folder beside Expanded Library (`exlib`) of the same version. No other mod is needed. In multiplayer both the
+Put the zip into the `Mods` folder beside Expanded Library (`exlib`) of the same version: each exlib release on GitHub has both. No other mod is needed. In multiplayer both the
 server and the player need it for a full recording.
 
 ## Record
