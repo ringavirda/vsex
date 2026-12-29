@@ -344,6 +344,42 @@ public class LineGearFitTests(IiexWorld shared) : IClassFixture<IiexWorld> {
     Assert.Equal(3, Held(player, "shaftkey"));
   }
 
+  // Fails when a 21 wheel's ring is laid in another player's claim, by hand or by a creative click, or a wheel without
+  // a ring is refused for it.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void An_l21_is_refused_with_its_ring_in_a_claim(bool creative) {
+    BlockPos cell = Cell();
+    TestPlayer player = Survivor(cell, 4);
+    BlockPos corner = cell.AddCopy(1, 1, 0);
+    ClaimedLand.Take(_world, [corner]);
+
+    if (creative) {
+      player.GameMode = EnumGameMode.Creative;
+      ItemStack held = Stack("iiex:linegear-21-main");
+      player.Hold(held);
+      player.Interact(cell, held, false);
+    } else
+      Assert.Equal("exlib-handassembly-claimed", FitWheel(player, cell, 21));
+
+    Assert.Equal("mpenergy-shaft-main-ns", CodeAt(cell));
+    Assert.Equal(0, _world.World.BlockAccessor.GetBlock(corner).Id);
+    Assert.Equal(1, player.ActiveSlot.StackSize);
+    Assert.Equal(4, Held(player, "shaftkey"));
+    ClaimedLand.AssertOwnerNamed(_world, player.Player, corner);
+    player
+      .ServerPlayer!.DidNotReceive()
+      .SendIngameError(
+        "exlib-handassembly-claimed",
+        Arg.Any<string>(),
+        Arg.Any<object[]>()
+      );
+
+    player.GameMode = EnumGameMode.Survival;
+    Assert.Null(FitWheel(player, cell, 16));
+  }
+
   // Fails when a 21 wheel claims its ring over an entity standing in it.
   [Theory]
   [InlineData(false)]

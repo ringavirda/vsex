@@ -179,6 +179,8 @@ each other when one is broken.
 A part that grows once it stands asks `FootprintClaims`, on the server. `Claim` lays a filler in every cell
 asked for, or in none: a cell that is not loaded, holds a block the filler cannot replace or has an entity in
 it is returned and nothing is laid. A cell the part already holds refuses nothing. `Free` gives cells back.
+`Claim` reads no land claim: where a player makes the part grow, ask `StructureFillers.ClaimedCells` first with the
+cells it does not hold yet.
 
 A cell beyond the declared footprint is listed by `IClaimedCells.ClaimedCells` on the block entity, from the
 entity's saved state. `BlockFilledMegastructure` then clears it with the part and the load pass leaves it.
@@ -569,7 +571,7 @@ as a lattice.
 ### A megablock of another base
 
 `BlockBehaviorMegablock`, registered `ExMegablock`, gives a block that implements `IFillerHost` on any base what a
-megablock needs. A placement is refused with `claimed` where a footprint cell is in a land claim that gives the player neither building nor use, with `notenoughspace` where a footprint cell is taken and with
+megablock needs. A placement is refused with `claimed` where a footprint cell is in a land claim that does not let the player build (the right to use alone is not enough), with `notenoughspace` where a footprint cell is taken and with
 `entityintersecting` where a player or creature stands in one; placing fills the cells and removing the block clears
 them. It fills them inside `Block.OnBlockPlaced`, before the rest of the block's own override. The block keeps
 `FillerOffsets` and `StructureAngle`. One that turns itself on placing implements `IMegablockPlacement`, whose

@@ -742,10 +742,10 @@ public class CupolaByHandTests {
       select site.CapCell.AddCopy(x, 0, z),
     ];
     Assert.Equal(cells, [.. (List<BlockPos>)tint.GetArguments()[2]!]);
-    Assert.Empty(CapClick.Preview(site.World.World, site.Head).Refuse);
+    Assert.Empty(CapClick.Preview(site.World.World, site.Head, null).Refuse);
 
     site.World.Place(site.CapCell, site.World.GetBlock(site.Cell(3)));
-    var blocked = CapClick.Preview(site.World.World, site.Head);
+    var blocked = CapClick.Preview(site.World.World, site.Head, null);
     Assert.Empty(blocked.Change);
     Assert.Equal(cells, [.. blocked.Refuse]);
 
@@ -753,7 +753,7 @@ public class CupolaByHandTests {
     SetCap(site);
     Assert.Equal(
       [site.Head],
-      CapClick.Preview(site.World.World, site.Head).Refuse
+      CapClick.Preview(site.World.World, site.Head, null).Refuse
     );
   }
 }

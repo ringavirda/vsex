@@ -8,6 +8,7 @@ using ExpandedLib.Industry.Heat;
 using ExpandedLib.Motion;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.BeddingFloor;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
@@ -320,11 +321,12 @@ public class BlockEntityTunnelDoor
     (Block as BlockShaftTop)?.StackCells(this, courses, capped) ?? [];
 
   // Claims the stack's cells, all or none, and lays the standing ones to the boxes the stack has now, a refused
-  // claim's too.
-  private bool LayStack() {
+  // claim's too. `asked`: a player laid the stack and the land claims were asked for him.
+  private bool LayStack(bool asked = false) {
     IReadOnlyList<FillerCell> stack = ClaimedCells;
     bool refused =
-      FootprintClaims.Refusing(Api.World, Block, Pos, stack).Count > 0;
+      FootprintClaims.Refusing(Api.World, Block, Pos, stack).Count > 0
+      || (!asked && CellClaims.AnyForeign(Api.World, Pos, Unheld(stack)));
     StructureFillers.PlaceFillers(
       Api.World,
       Pos,
@@ -344,6 +346,10 @@ public class BlockEntityTunnelDoor
     Api?.World.BlockAccessor.GetBlockEntity(cell.Pos)
       is BlockEntityStructureFiller filler
     && Pos.Equals(filler.Principal);
+
+  /// <summary>Those of <paramref name="cells"/> the part does not hold yet.</summary>
+  private IEnumerable<FillerCell> Unheld(IEnumerable<FillerCell> cells) =>
+    cells.Where(cell => !Holds(cell));
 
   /// <summary>Whether the cap stands over the stack: set, and its cell over the mouth held by the part. A set cap
   /// without that cell is kept, not drawn, and leaves the stack's one mouth.</summary>
@@ -365,13 +371,21 @@ public class BlockEntityTunnelDoor
     return null;
   }
 
+  /// <summary>The cells the cap would take besides those the part holds.</summary>
+  internal IEnumerable<FillerCell> CapToLay =>
+    Unheld((Block as BlockShaftTop)?.CapCells(this) ?? []);
+
   /// <summary>Why the cap may not be set now, resolved through <c>ingameerror-</c>; changes nothing.</summary>
-  /// <returns>Null when it may.</returns>
-  internal string? CapRefusal() {
+  /// <param name="player">The player asking, whose land claims bind; null asks none.</param>
+  /// <returns>Null when it may; <see cref="CellClaims.Code"/>, which has no such line, when a cell is
+  /// claimed.</returns>
+  internal string? CapRefusal(IPlayer? player) {
     if (IronAt(Pos.UpCopy(UpperChimney)) == CourseIron.None)
       return "iiex-cupola-capbind";
     if (IsCapped)
       return "iiex-cupola-capon";
+    if (StructureFillers.ClaimedCells(Api.World, CapToLay, player).Count > 0)
+      return CellClaims.Code;
     return
       (Block as BlockShaftTop)?.CapCells(this) is { } cap
       && FootprintClaims.Refusing(Api.World, Block, Pos, cap).Count > 0
@@ -379,8 +393,8 @@ public class BlockEntityTunnelDoor
       : null;
   }
 
-  /// <summary>Sets the cap or takes it off and gives its cells back, spending and giving nothing; a set cap's cells
-  /// are claimed on the next tick. Server only.</summary>
+  /// <summary>Sets the cap or takes it off and gives its cells back, spending and giving nothing. The caller asks
+  /// <see cref="CapRefusal"/> first. Server only.</summary>
   internal void SetCap(bool capped) {
     if (
       !capped
@@ -389,6 +403,8 @@ public class BlockEntityTunnelDoor
     )
       FootprintClaims.Free(Api.World, Pos, cap);
     IsCapped = capped;
+    if (capped)
+      LayStack(asked: true);
     _claimWait = 0;
     StartGrowing(Api);
     MarkDirty(true);
@@ -397,6 +413,11 @@ public class BlockEntityTunnelDoor
   /// <summary>Chimney courses built beyond the drawn ones.</summary>
   [Persist("courses")]
   public int ChimneyCourses { get; private set; }
+
+  /// <summary>The cells one more course, and the cap over it on a capped part, would take besides those the part
+  /// holds.</summary>
+  internal IEnumerable<FillerCell> CourseToLay =>
+    Unheld(StackCells(ChimneyCourses + 1, IsCapped));
 
   /// <summary>Whether the cells of one more course, and of the cap over it on a capped part, are free or held by
   /// the part.</summary>
@@ -412,7 +433,7 @@ public class BlockEntityTunnelDoor
     if (brick != null && Construction?.StoredVariant(PartBrick.Key) == null)
       Construction?.StoreVariant(PartBrick.Key, brick);
     ChimneyCourses++;
-    LayStack();
+    LayStack(asked: true);
     _claimWait = 0;
     StartGrowing(Api);
     MarkDirty(true);
@@ -481,6 +502,7 @@ public class BlockEntityTunnelDoor
     if (
       !IsGrown
       && (Block as BlockShaftTop)?.FurtherCells(this) is { Count: > 0 } cells
+      && !CellClaims.AnyForeign(Api.World, Pos, Unheld(cells))
       && FootprintClaims.Claim(Api.World, Pos, cells).Count == 0
     ) {
       IsGrown = true;
@@ -782,7 +804,7 @@ public class BlockEntityTunnelDoor
       dsc.AppendLine(irons);
     if (
       forPlayer?.CurrentBlockSelection?.Position is { } looked
-      && CourseClick.Info(this, looked) is { } course
+      && CourseClick.Info(this, looked, forPlayer) is { } course
     )
       dsc.AppendLine(course);
     if (Furnace is BlockEntityShaftFurnace shaft)

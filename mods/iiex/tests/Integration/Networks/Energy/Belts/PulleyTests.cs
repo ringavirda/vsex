@@ -241,6 +241,54 @@ public class PulleyTests {
     rig.AssertError("iiex-pulley-ring");
   }
 
+  // Fails when a ring cell in another player's claim is laid by a creative click, or the owner is not named.
+  [Fact]
+  public void Size2_is_refused_with_its_ring_in_a_claim() {
+    var rig = new Rig();
+    BlockPos corner = rig.Pos.AddCopy(1, 1, 0);
+    ClaimedLand.Take(rig.World, [corner]);
+
+    rig.Click(rig.Stack(2));
+
+    Assert.False(rig.Pulley.Fitted);
+    Assert.Equal("iiex:mpenergy-shaft-main-ns", rig.CodeAt(rig.Pos));
+    Assert.Equal(0, rig.World.GetBlock(corner).Id);
+    ClaimedLand.AssertOwnerNamed(rig.World, rig.Player.Player, corner);
+    rig.Player.ServerPlayer!.DidNotReceive()
+      .SendIngameError(
+        "exlib-handassembly-claimed",
+        Arg.Any<string>(),
+        Arg.Any<object[]>()
+      );
+
+    rig.Click(rig.Stack(1));
+    Assert.Equal(1, rig.Pulley.Size);
+  }
+
+  // Fails when the hand assembly's fit does not ask the claim for its player.
+  [Fact]
+  public void A_hand_fit_of_size2_is_refused_with_its_ring_in_a_claim() {
+    var rig = new Rig();
+    rig.Player.GameMode = EnumGameMode.Survival;
+    ClaimedLand.Take(rig.World, [rig.Pos.AddCopy(-1, 0, 0)]);
+    rig.Player.Hold(rig.Stack(2));
+    string code = "";
+
+    Assert.False(
+      ((BlockCastIronShaft)rig.World.GetBlock(rig.Pos)).Fit(
+        rig.World.World,
+        rig.Pos,
+        rig.Player.Player,
+        rig.Player.ActiveSlot,
+        ref code
+      )
+    );
+
+    Assert.Equal("exlib-handassembly-claimed", code);
+    Assert.False(rig.Pulley.Fitted);
+    Assert.Equal(1, rig.Player.ActiveSlot.StackSize);
+  }
+
   // Fails when a size 2 pulley claims its ring over an entity standing in it.
   [Theory]
   [InlineData(false)]

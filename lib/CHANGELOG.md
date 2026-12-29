@@ -22,9 +22,10 @@ see the git history.
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
 - **Stages paid in two materials** (ExpandedLib): where several construction stages store their material under one key, the first paid stage picks it and the later ones take that material alone, which the help and the block info name. Such a machine could be paid in iron and then in steel, and breaking it gave steel for every stage. A machine already built that way can be finished in the last material it was paid in.
-- **Large machines and land claims** (ExpandedLib): a megablock is no longer placed with a part of its footprint in another player's claim. The refusal names the owner, and the preview shows the claimed cells red.
+- **Large machines and land claims** (ExpandedLib): a megablock is no longer placed with a part of its footprint in a claim where the player may not build; the right to use alone is not enough. The refusal names the owner, and the preview shows the claimed cells red.
 - **Pipes across a chunk edge** (ExpandedLib, ExpandedLib.Industry): steam or water used while the far part of a run was out of range no longer comes back when you return, and what the run gained meanwhile is kept. Two parts of a saved run that load apart each bring their own share.
 - **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".
+
 ## [0.9.1] - 2026-12-29
 
 ### Fixed

@@ -383,8 +383,8 @@ public static class StructureFillers {
       && ClaimedCells(world, asked, player).Count == 0;
   }
 
-  /// <summary>The positions among <paramref name="cells"/> in a land claim that gives <paramref name="player"/>
-  /// neither building nor use, in the order of <paramref name="cells"/>. Tells the player nothing;
+  /// <summary>The positions among <paramref name="cells"/> in a land claim that does not let <paramref name="player"/>
+  /// build, in the order of <paramref name="cells"/>; the right to use alone is not enough. Tells the player nothing;
   /// <c>Claims.TryAccess</c> on a returned cell names the owner. A cell already filled is asked like an empty one,
   /// so a caller leaves out those its principal holds.</summary>
   /// <param name="world">The world whose claims are read.</param>
@@ -403,14 +403,13 @@ public static class StructureFillers {
       .. cells
         .Select(cell => cell.Pos)
         .Where(pos =>
-          Shut(pos, EnumBlockAccessFlags.BuildOrBreak)
-          && Shut(pos, EnumBlockAccessFlags.Use)
+          world.Claims.TestAccess(
+            player,
+            pos,
+            EnumBlockAccessFlags.BuildOrBreak
+          ) != EnumWorldAccessResponse.Granted
         ),
     ];
-
-    bool Shut(BlockPos pos, EnumBlockAccessFlags access) =>
-      world.Claims.TestAccess(player, pos, access)
-      != EnumWorldAccessResponse.Granted;
   }
 
   /// <summary>The positions among <paramref name="cells"/> that are neither air nor replaceable by the filler

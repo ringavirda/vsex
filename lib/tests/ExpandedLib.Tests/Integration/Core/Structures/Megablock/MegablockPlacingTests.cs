@@ -200,19 +200,23 @@ public class MegablockPlacingTests {
       );
   }
 
-  // Fails when a player whom the claim gives use, or building, is refused.
+  // Fails when use of the claim is enough to place, or building is not.
   [Theory]
-  [InlineData(EnumBlockAccessFlags.Use)]
-  [InlineData(EnumBlockAccessFlags.BuildOrBreak)]
-  public void A_player_with_access_to_the_claim_places(
-    EnumBlockAccessFlags given
+  [InlineData(EnumBlockAccessFlags.Use, false)]
+  [InlineData(EnumBlockAccessFlags.BuildOrBreak, true)]
+  public void Only_a_player_who_may_build_in_the_claim_places(
+    EnumBlockAccessFlags given,
+    bool places
   ) {
     var block = new Mega();
     var world = Stand(block);
     ClaimCell(world, At.UpCopy(1), given);
 
-    Assert.Equal((true, ""), Place(world, block));
-    Assert.Same(world.Filler, world.GetBlock(At.UpCopy(1)));
+    Assert.Equal((places, places ? "" : "claimed"), Place(world, block));
+    Assert.Same(
+      places ? world.Filler : world.Air,
+      world.GetBlock(At.UpCopy(1))
+    );
   }
 
   // Fails when a placement without a player asks the claim.

@@ -328,6 +328,124 @@ public class CupolaCoursesTests {
       Assert.Equal("iiex-cupola-capblocked", site.Refusals().Last());
   }
 
+  // Fails when a course is raised into another player's claim, or its brick is spent on the refusal.
+  [Theory]
+  [InlineData(false, 0)]
+  [InlineData(true, 1)]
+  public void A_course_is_refused_with_its_cells_in_a_claim(
+    bool capped,
+    int claimedAt
+  ) {
+    Site site = Stand("red");
+    BlockEntityTunnelDoor door = Hooped(site);
+    if (capped)
+      SetCap(site);
+    BlockPos claimed = site.CapCell.UpCopy(claimedAt);
+    ClaimedLand.Take(site.World, [claimed]);
+
+    ItemStack hand = Click(site, ThinHoop, site.CommonBrick, Mortar);
+
+    Assert.Equal(0, door.ChimneyCourses);
+    Assert.Equal(2, hand.StackSize);
+    Assert.Equal(64, site.Owned(site.CommonBrick));
+    Assert.True(Free(site, claimed));
+    ClaimedLand.AssertOwnerNamed(site.World, site.Player.Player, claimed);
+    Assert.DoesNotContain(
+      "iiex:blockhelp-cupolatop-raisecourse",
+      Help(site, door)
+    );
+  }
+
+  // Fails when a course asks the claim over the cells the part holds already.
+  [Fact]
+  public void A_claim_over_the_cells_a_part_holds_leaves_its_next_course() {
+    Site site = Stand("red");
+    BlockEntityTunnelDoor door = Hooped(site);
+    SetCap(site);
+    ClaimedLand.Take(site.World, [site.CapCell]);
+
+    Click(site, ThinHoop, site.CommonBrick, Mortar);
+
+    Assert.Equal(1, door.ChimneyCourses);
+    Assert.True(door.CapStands);
+  }
+
+  // Fails when a cap is set into another player's claim or offered there.
+  [Fact]
+  public void The_cap_is_refused_with_its_cells_in_a_claim() {
+    Site site = Stand("red");
+    BlockEntityTunnelDoor door = Hooped(site);
+    BlockPos corner = site.CapCell.AddCopy(1, 0, -1);
+    ClaimedLand.Take(site.World, [corner]);
+
+    ItemStack hand = SetCap(site);
+
+    Assert.False(door.IsCapped);
+    Assert.Equal(2, hand.StackSize);
+    Assert.True(Free(site, corner));
+    ClaimedLand.AssertOwnerNamed(site.World, site.Player.Player, corner);
+    Assert.DoesNotContain("iiex:blockhelp-cupolatop-setcap", Help(site, door));
+    (IReadOnlyList<BlockPos> change, IReadOnlyList<BlockPos> refuse) =
+      CapClick.Preview(site.World.World, site.Head, site.Player.Player);
+    Assert.Empty(change);
+    Assert.Equal(9, refuse.Count);
+  }
+
+  // Fails when a player the owner lets build is refused, or what he set is left without its cells (mutant: SetCap
+  // leaves its cells to the tick).
+  [Fact]
+  public void A_player_the_owner_lets_build_sets_the_cap_and_a_course() {
+    Site site = Stand("red");
+    BlockEntityTunnelDoor door = Hooped(site);
+    ClaimedLand.Take(
+      site.World,
+      Enumerable.Range(0, 3).Select(i => site.CapCell.UpCopy(i)),
+      EnumWorldAccessResponse.Granted
+    );
+
+    SetCap(site);
+    Assert.True(door.CapStands);
+    Click(site, ThinHoop, site.CommonBrick, Mortar);
+
+    Assert.Equal(1, door.ChimneyCourses);
+    Assert.True(door.CapStands);
+    Assert.Equal([0, 1], Held(site, door));
+  }
+
+  // Fails when a claim laid over a standing part stops its shutter, changes what the crowbar or the break gives back,
+  // or leaves a cell.
+  [Fact]
+  public void A_claim_over_a_standing_part_changes_nothing() {
+    Dictionary<string, int> free = Broken(true, 2, true);
+    Dictionary<string, int> claimed = Broken(true, 2, true, claim: true);
+
+    Assert.NotEmpty(free);
+    Assert.Equal(free, claimed);
+
+    Site site = Stand("red");
+    BlockEntityTunnelDoor door = Hooped(site);
+    SetCap(site);
+    ClaimedLand.Take(site.World, Cells(door));
+    bool open = door.IsOpen;
+    door.Toggle();
+    site.World.AdvanceBlockEntityTime(4000);
+    Assert.NotEqual(open, door.IsOpen);
+    Assert.True(door.CapStands);
+    Empty(site);
+    Pry(site);
+    Assert.False(door.IsCapped);
+    Assert.True(Free(site, site.CapCell));
+  }
+
+  private static IEnumerable<BlockPos> Cells(BlockEntityTunnelDoor door) =>
+    [
+      door.Pos,
+      .. ((BlockShaftTop)door.Block)
+        .ReservedCellsAt(door.Api.World, door.Pos)
+        .Select(c => c.Pos),
+      .. door.ClaimedCells.Select(c => c.Pos),
+    ];
+
   // The hat as drawn, in voxels: the eave's distance from the axis, its height over the feet, the rise a voxel inward,
   // the sheet's height through the slope and the four legs' boxes in the shaft cell's frame.
   private static (
@@ -596,13 +714,16 @@ public class CupolaCoursesTests {
   private static Dictionary<string, int> Broken(
     bool hooped,
     int courses,
-    bool capped
+    bool capped,
+    bool claim = false
   ) {
     Site site = Stand("red");
     BlockEntityTunnelDoor door = Built(site, hooped);
     Raise(site, door, hooped, courses);
     if (capped)
       SetCap(site);
+    if (claim)
+      ClaimedLand.Take(site.World, Cells(door));
     Assert.Equal(courses + (capped ? 1 : 0), Held(site, door).Length);
     site.World.Drops.Clear();
 
@@ -784,7 +905,11 @@ public class CupolaCoursesTests {
     Site site = Stand("tan");
     BlockEntityTunnelDoor door = Built(site, hooped);
     CourseIron iron = CourseIrons.Of(site.Stack(Iron(hooped)).Collectible);
-    CourseAnswer cost = ((BlockShaftTop)door.Block).TakesCourse(door, iron);
+    CourseAnswer cost = ((BlockShaftTop)door.Block).TakesCourse(
+      door,
+      iron,
+      null
+    );
     Assert.Equal(site.CommonBrick, cost.BrickCode);
     if (creative)
       site.Player.GameMode = EnumGameMode.Creative;
@@ -813,7 +938,7 @@ public class CupolaCoursesTests {
     BlockEntityTunnelDoor door = Hooped(site, irons: course - 1);
     CourseAnswer cost = door.Asks(site.Cell(course), CourseIron.ThinHoop);
 
-    string? line = CourseClick.Info(door, site.Cell(course));
+    string? line = CourseClick.Info(door, site.Cell(course), null);
 
     Assert.Equal(IiexLang.TunneldoorHoopcourse, line);
     Told(site, IiexLang.TunneldoorHoopcourse, cost, CourseIron.ThinHoop);
@@ -833,11 +958,11 @@ public class CupolaCoursesTests {
     Site site = Stand("tan");
     BlockEntityTunnelDoor door = Built(site, hooped);
     Raise(site, door, hooped, 5);
-    Assert.NotNull(CourseClick.Info(door, site.Head));
+    Assert.NotNull(CourseClick.Info(door, site.Head, null));
 
     Raise(site, door, hooped, 1);
 
-    Assert.Null(CourseClick.Info(door, site.Head));
+    Assert.Null(CourseClick.Info(door, site.Head, null));
   }
 
   // Fails when any cell of the part names the next course (mutant: the IsHead check out of Info).
@@ -850,6 +975,6 @@ public class CupolaCoursesTests {
     Site site = Stand("tan");
     BlockEntityTunnelDoor door = Hooped(site);
 
-    Assert.Null(CourseClick.Info(door, site.Cell(course)));
+    Assert.Null(CourseClick.Info(door, site.Cell(course), null));
   }
 }

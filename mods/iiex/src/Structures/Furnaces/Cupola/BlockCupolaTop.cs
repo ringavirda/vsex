@@ -8,6 +8,7 @@ using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Items.Fasteners;
 using IronIndustryExpanded.Items.Forgings;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 using IronIndustryExpanded.Structures.Furnaces.Charging;
 using IronIndustryExpanded.Structures.Furnaces.HollowFire;
@@ -656,7 +657,8 @@ public partial class BlockCupolaTop : BlockShaftTop, IExBlockDefProvider {
   /// <inheritdoc/>
   protected internal override CourseAnswer TakesCourse(
     BlockEntityTunnelDoor part,
-    CourseIron iron
+    CourseIron iron,
+    IPlayer? player
   ) {
     CourseIron worn = HeadIron(part);
     if (worn == CourseIron.None)
@@ -667,6 +669,12 @@ public partial class BlockCupolaTop : BlockShaftTop, IExBlockDefProvider {
       );
     if (part.ChimneyCourses >= CupolaTopLayout.MostCourses)
       return new("iiex-cupola-coursefull");
+    if (
+      StructureFillers
+        .ClaimedCells(part.Api.World, part.CourseToLay, player)
+        .Count > 0
+    )
+      return new(CellClaims.Code);
     if (!part.HasCourseRoom)
       return new(BlockEntityTunnelDoor.CapBlockedCode);
     (int bricks, int mortar) = CourseCost(worn);

@@ -1,6 +1,7 @@
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Networks.Pipes.Pumps;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.Machines.Later;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
@@ -62,5 +63,45 @@ public class ClaimedFootprintTests {
         Arg.Is<BlockPos>(p => p.Equals(cell)),
         EnumBlockAccessFlags.BuildOrBreak
       );
+  }
+
+  // Fails when a cell in another claim of the part's owner is foreign, or two claims that name no owner count as one's.
+  [Theory]
+  [InlineData("a", 0, "a", 0, false)]
+  [InlineData("a", 0, "b", 0, true)]
+  [InlineData(null, 7, null, 7, false)]
+  [InlineData(null, 7, null, 8, true)]
+  [InlineData(null, 0, null, 0, true)]
+  public void A_cell_is_foreign_by_the_owner_of_its_claim(
+    string? player,
+    int group,
+    string? otherPlayer,
+    int otherGroup,
+    bool foreign
+  ) {
+    var world = new TestWorld();
+    var at = new BlockPos(10, 10, 10);
+    Claim(at, player, group);
+    Claim(at.UpCopy(), otherPlayer, otherGroup);
+
+    Assert.Equal(
+      foreign,
+      CellClaims.AnyForeign(
+        world.World,
+        at,
+        [new FillerCell(at.UpCopy(), false, null)]
+      )
+    );
+
+    void Claim(BlockPos cell, string? uid, int gid) =>
+      world
+        .World.Claims.Get(Arg.Is<BlockPos>(p => p.Equals(cell)))
+        .Returns([
+          new LandClaim
+          {
+            OwnedByPlayerUid = uid,
+            OwnedByPlayerGroupUid = (uint)gid,
+          },
+        ]);
   }
 }

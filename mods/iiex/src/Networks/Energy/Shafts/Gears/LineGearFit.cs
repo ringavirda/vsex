@@ -5,6 +5,7 @@ using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Networks.Energy.Belts;
+using IronIndustryExpanded.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
@@ -95,7 +96,7 @@ internal static class LineGearFit {
   }
 
   /// <summary>The placement failure code that bars a wheel of <paramref name="wheel"/> from the shaft cell, checked in
-  /// the order fitted, sheared, unsupported, ring, tips, first.</summary>
+  /// the order fitted, sheared, unsupported, claimed, ring, tips, first.</summary>
   /// <param name="accessor">The accessor the cells are read through.</param>
   /// <param name="pos">The shaft cell.</param>
   /// <param name="wheel">16, 21 or 11.</param>
@@ -106,7 +107,7 @@ internal static class LineGearFit {
     IBlockAccessor accessor,
     BlockPos pos,
     int wheel
-  ) => Check(accessor, pos, wheel, out _);
+  ) => Check(accessor, pos, wheel, null, out _);
 
   /// <summary>The refusal of <see cref="Refusal"/> with the block that causes it, in the form the hand assembly shows:
   /// the code, then <c>|</c> and the block's name for <c>-ring</c>, <c>-tips</c> and <c>-first</c>; <c>-ring</c> and
@@ -114,13 +115,16 @@ internal static class LineGearFit {
   /// <param name="accessor">The accessor the cells are read through.</param>
   /// <param name="pos">The shaft cell.</param>
   /// <param name="wheel">16, 21 or 11.</param>
-  /// <returns>The failure; null when the wheel fits.</returns>
+  /// <param name="player">The player fitting, whom the land claims over a 21 wheel's ring are asked for; null asks
+  /// none.</param>
+  /// <returns>The failure, <see cref="CellClaims.Code"/> for a claimed ring; null when the wheel fits.</returns>
   internal static string? Failure(
     IBlockAccessor accessor,
     BlockPos pos,
-    int wheel
+    int wheel,
+    IPlayer? player = null
   ) {
-    string? code = Check(accessor, pos, wheel, out BlockPos? at);
+    string? code = Check(accessor, pos, wheel, player, out BlockPos? at);
     if (code == null || at == null)
       return code;
     return code == Prefix + "first"
@@ -171,6 +175,7 @@ internal static class LineGearFit {
     IBlockAccessor accessor,
     BlockPos pos,
     int wheel,
+    IPlayer? player,
     out BlockPos? at
   ) {
     at = null;
@@ -209,6 +214,11 @@ internal static class LineGearFit {
           )
         ),
       ];
+      if (
+        entity?.Api?.World is { } land
+        && StructureFillers.ClaimedCells(land, ring, player).Count > 0
+      )
+        return CellClaims.Code;
       if (
         entity?.Api?.World is { } world
         && StructureFillers.RefusingCells(world, open) is { Count: > 0 } blocked
@@ -261,9 +271,11 @@ internal static class LineGearFit {
   ) {
     if (!LineGearItemDefinitions.TryRead(slot.Itemstack, out int wheel, out _))
       return false;
-    string? failure = Fit(world, pos, slot, wheel, spend: false);
+    string? failure = Fit(world, pos, slot, wheel, spend: false, player);
     if (failure == null)
       return true;
+    if (failure == CellClaims.Code)
+      return false;
     string[] parts = failure.Split('|');
     (player as IServerPlayer)?.SendIngameError(
       parts[0],
@@ -279,16 +291,30 @@ internal static class LineGearFit {
   /// <param name="held">The slot holding the wheel.</param>
   /// <param name="wheel">16, 21 or 11.</param>
   /// <param name="spend">True to take the wheel out of <paramref name="held"/>.</param>
+  /// <param name="player">The player fitting, told the owner of a claimed ring; null for the server itself, which no
+  /// claim binds.</param>
   /// <returns>Null when the wheel was fitted; the failure of <see cref="Failure"/> otherwise.</returns>
   internal static string? Fit(
     IWorldAccessor world,
     BlockPos pos,
     ItemSlot held,
     int wheel,
-    bool spend
+    bool spend,
+    IPlayer? player = null
   ) {
-    if (Failure(world.BlockAccessor, pos, wheel) is { } failure)
+    if (Failure(world.BlockAccessor, pos, wheel, player) is { } failure) {
+      if (
+        failure == CellClaims.Code
+        && world.BlockAccessor.GetBlock(pos)
+          is BlockCastIronShaft { Orientation: { } axis }
+      )
+        CellClaims.Refuse(
+          world,
+          player,
+          Ring(world.BlockAccessor, pos, wheel, axis)
+        );
       return failure;
+    }
     if (
       world.BlockAccessor.GetBlock(pos) is not BlockCastIronShaft shaft
       || shaft.Orientation is not { } orientation
