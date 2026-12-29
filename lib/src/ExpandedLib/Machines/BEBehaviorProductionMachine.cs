@@ -105,11 +105,15 @@ public abstract class BEBehaviorProductionMachine(BlockEntity blockentity)
   )]
   protected virtual float AwayCatchupStepSeconds => ProductionTickMs / 1000f;
 
-  /// <summary>Whether the machine is a member of its fast-forward group, default the block's <c>fastForward</c> attribute (<c>"replay"</c>, <c>"off"</c> or <c>"loaded"</c>). A Replay machine's live tick stands aside while its group replays; an Off machine keeps the span of calendar time since its previous tick; a Loaded machine counts only the seconds its ticks cover.</summary>
+  /// <summary>Whether the machine is a member of its fast-forward group, default the block's <c>fastForward</c> attribute (<c>"replay"</c>, <c>"off"</c> or <c>"loaded"</c>). A Replay machine's live tick stands aside while its group replays; an Off machine keeps the span of calendar time since its previous tick; a Loaded machine counts only the seconds its ticks cover. With no attribute the machine is Replay, or Loaded when its assembly or its block entity's was compiled against an exlib older than 0.9.0.</summary>
   protected virtual FastForwardMode FastForwardMode =>
-    FastForwardModes.Of(Blockentity.Block);
+    FastForwardModes.Of(Blockentity.Block, PredatesReplay);
 
-  /// <summary>Calendar time, in game hours, the tick now running covers. On a Replay machine the call's <c>dt</c> over 120, live and in a replay. On an Off machine the hours since the previous tick, at most <see cref="MaxGameHoursPerTick"/>; a tick split by <see cref="GameStepHours"/> shows each call's share. 0 on an Off machine's first tick, when the calendar moved back, and outside a tick. On a Loaded machine the call's <c>dt</c>, not clamped, times the calendar's <c>SpeedOfTime * CalendarSpeedMul</c>, over 3600.</summary>
+  private bool PredatesReplay =>
+    FastForwardModes.PredatesReplay(GetType())
+    || FastForwardModes.PredatesReplay(Blockentity.GetType());
+
+  /// <summary>Calendar time, in game hours, the tick now running covers. On a Replay machine the call's <c>dt</c> over 120, live and in a replay. On an Off machine the hours since the previous tick, at most <see cref="MaxGameHoursPerTick"/>; a tick split by <see cref="GameStepHours"/> shows each call's share. 0 on an Off machine's first tick, when the calendar moved back, and outside a tick. On a Loaded machine the call's <c>dt</c>, clamped only for an assembly compiled against an exlib older than 0.9.0, times the calendar's <c>SpeedOfTime * CalendarSpeedMul</c>, over 3600.</summary>
   public double TickGameHours { get; private set; }
 
   /// <summary>Longest slice, in game hours, one <see cref="OnProductionTick"/> call is handed on an Off machine; a longer span runs as several calls. 0, the default, hands the whole span to one call. Read on an Off machine only.</summary>
@@ -248,6 +252,8 @@ public abstract class BEBehaviorProductionMachine(BlockEntity blockentity)
   }
 
   private void RunLoadedTick(float dt) {
+    if (PredatesReplay)
+      dt = ClampTick(dt);
     IGameCalendar? calendar = Blockentity.Api?.World?.Calendar;
     TickGameHours =
       calendar == null

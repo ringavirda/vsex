@@ -854,7 +854,7 @@ public abstract class BlockEntityMultiblockMachine : BlockEntityMultiblockStruct
 {
     protected virtual int ProductionTickMs { get; }          // tick interval, default 1000ms
     protected virtual bool AutoStartProduction { get; }      // register on load if already complete
-    protected virtual FastForwardMode FastForwardMode { get; } // Replay by default, Off or Loaded, from the block's fastForward attribute
+    protected virtual FastForwardMode FastForwardMode { get; } // Replay, Off or Loaded, from the block's fastForward attribute
     protected virtual double GameStepHours { get; }          // 0 hands a tick's whole span to one call
     protected virtual double MaxGameHoursPerTick { get; }    // most game hours one tick hands on, default 24
     protected virtual bool StandsStill { get; }              // true: no tick, as in an unloaded chunk; default false
