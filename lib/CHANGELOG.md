@@ -14,6 +14,9 @@ see the git history.
 - **exlib failed to start beside some mods** (ExpandedLib): a mod with optional support for another mod that is not installed could stop exlib, and with it every mod built on it, or keep a server from starting. exlib now starts; a block method it cannot reach is named in one warning with its mod and what is lost.
 - **For modders** (ExpandedLib): a production machine of a mod compiled against an exlib older than 0.9.0 now takes the `loaded` fast-forward mode unless its block or class names another.
 - **For modders** (ExpandedLib): the footprint of such a mod's filler host is laid at the angle its own `StructureAngle` or `BodyAngle` gives, not at its side's.
+- **Roof beams lost to the thaw** (ExpandedLib): the game's roof beams and ridge beams, and the iron-tread stairs of Iron Industry Expanded, took a snowed form in snow and could lose every beam, or every railing and newel post, as it melted. They take no snow now, as in the game without exlib, and those standing snowed in a saved world are cleared as their chunk loads, with everything on them kept.
+- **For modders** (ExpandedLib): a production machine of a mod compiled against an exlib older than 0.9.0 now takes the `loaded` fast-forward mode unless its block or class names another.
+- **For modders** (ExpandedLib): the snow cover of a block with a dash in its code is found only for exlib's blocks and those of a mod that lists exlib among its dependencies, and never for a block with a block entity in any of its covers.
 
 ## [0.9.0] - 2026-12-29
 

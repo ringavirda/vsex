@@ -90,4 +90,75 @@ public class SnowCoverPatchTests {
       path.World.GetBlock(Pos).Code.ToString()
     );
   }
+
+  private static (Block Free, Block Snow) Pair(
+    string code,
+    string? freeEntity = null,
+    string? snowEntity = null
+  ) {
+    var world = new TestWorld();
+    world.Mods.Add("exlib", "1.0.0");
+    world.Mods.Add("dependent", "1.0.0", true, "exlib");
+    world.Mods.Add("independent", "1.0.0");
+    Block Cover(string state, int id, string? entity) {
+      Block block = TestBlocks.Configure(
+        new Block(),
+        $"{code}-{state}",
+        id,
+        ("cover", state)
+      );
+      block.EntityClass = entity;
+      world.Register(block);
+      return block;
+    }
+    Block free = Cover("free", 1, freeEntity);
+    Block snow = Cover("snow", 2, snowEntity);
+    free.OnLoaded(world.Api);
+    snow.OnLoaded(world.Api);
+    return (free, snow);
+  }
+
+  // Fails when the postfix takes blocks of every domain.
+  [Theory]
+  [InlineData("game:beam-plane-oak")]
+  [InlineData("independent:slag-path")]
+  public void A_block_of_the_game_or_an_independent_mod_stays_unlinked(
+    string code
+  ) {
+    using var fixture = Patched();
+
+    (Block free, Block snow) = Pair(code);
+
+    Assert.Null(free.snowCovered1);
+    Assert.Null(snow.notSnowCovered);
+    Assert.Equal(0f, snow.snowLevel);
+  }
+
+  // Fails when the postfix takes exlib's own blocks alone.
+  [Fact]
+  public void A_block_of_a_mod_that_depends_on_exlib_is_linked() {
+    using var fixture = Patched();
+
+    (Block free, Block snow) = Pair("dependent:slag-path");
+
+    Assert.Same(snow, free.snowCovered1);
+    Assert.Same(free, snow.notSnowCovered);
+  }
+
+  // Fails when the postfix asks no block for its entity, or only the block it is called on.
+  [Theory]
+  [InlineData("test.Kept", "test.Kept")]
+  [InlineData("test.Kept", null)]
+  [InlineData(null, "test.Kept")]
+  public void A_block_with_an_entity_in_any_cover_stays_unlinked(
+    string? freeEntity,
+    string? snowEntity
+  ) {
+    using var fixture = Patched();
+
+    (Block free, Block snow) = Pair("exlib:slag-path", freeEntity, snowEntity);
+
+    Assert.Null(free.snowCovered1);
+    Assert.Null(snow.notSnowCovered);
+  }
 }
