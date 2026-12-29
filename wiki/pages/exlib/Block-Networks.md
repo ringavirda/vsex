@@ -181,7 +181,8 @@ placement with the `exlib-noorientation` failure code. It recalculates on a neig
 network neighbour and no solid face to attach to. It rotates the collision and selection boxes to
 match, drops the canonical fallback-orientation item rather than whichever variant was in the
 ground, and answers the wrench (`IWrenchOrientable`) so a player can cycle a piece through its
-valid orientations in place. A block that is also an `IFillerHost` never turns: `CanWrenchRotate` is false for it, so the
+valid orientations in place. A `Lockable` block padlocked against the player does not turn, and the player is shown the
+game's `ingameerror-locked`. A block that is also an `IFillerHost` never turns: `CanWrenchRotate` is false for it, so the
 wrench help shows no rotate line, and a neighbour change leaves its facing alone, since a turn would leave its fillers behind.
 
 ### Orientation convention
