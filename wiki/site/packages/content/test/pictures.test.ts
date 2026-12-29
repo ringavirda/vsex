@@ -152,7 +152,7 @@ describe("a run without pictures", () => {
 describe("the dist guard", () => {
   // Fails if a run set to skip its pictures is let through.
   it("refuses a dist from a run set to skip its pictures", async () => {
-    const refusals = await preflightRefusals({ EXWIKI_NO_PICTURES: "1" });
+    const refusals = await preflightRefusals({ EXWIKI_NO_PICTURES: "1" }, "/bin/false");
 
     expect(refusals[0]).toContain("EXWIKI_NO_PICTURES=1");
   });
