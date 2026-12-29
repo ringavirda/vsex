@@ -37,11 +37,24 @@ public class BlockBoxStove : BlockNetworkNode, IIgnitable {
     BlockSelection blockSel,
     ref string failureCode
   ) {
-    string side = SuggestedHVOrientation(byPlayer, blockSel)[0].Code[..1];
+    BlockFacing away = SuggestedHVOrientation(byPlayer, blockSel)[0];
+    string side = away.Opposite.Code[..1];
     Block stand = world.GetBlock(CodeWithParts("cold", side));
     return stand.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode)
       && stand.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
   }
+
+  /// <summary>The cold stove, whichever variant stands at <paramref name="pos"/>.</summary>
+  public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos) =>
+    new(world.GetBlock(CodeWithParts("cold", "n")));
+
+  /// <inheritdoc cref="OnPickBlock"/>
+  public override ItemStack[] GetDrops(
+    IWorldAccessor worldMap,
+    BlockPos pos,
+    IPlayer? byPlayer,
+    float dropQuantityMultiplier = 1f
+  ) => [OnPickBlock(worldMap, pos)];
 
   public override bool OnBlockInteractStart(
     IWorldAccessor world,
@@ -62,10 +75,9 @@ public class BlockBoxStove : BlockNetworkNode, IIgnitable {
     BlockPos pos,
     float secondsIgniting
   ) =>
-    Stove(byEntity.World, pos) is not { CanLight: true }
-      ? EnumIgniteState.NotIgnitablePreventDefault
-    : secondsIgniting >= IgniteSeconds ? EnumIgniteState.IgniteNow
-    : EnumIgniteState.Ignitable;
+    Stove(byEntity.World, pos)?.CanLight == true
+      ? Igniting(secondsIgniting)
+      : EnumIgniteState.NotIgnitablePreventDefault;
 
   /// <inheritdoc/>
   public void OnTryIgniteBlockOver(
@@ -85,8 +97,12 @@ public class BlockBoxStove : BlockNetworkNode, IIgnitable {
     ItemSlot slot,
     float secondsIgniting
   ) =>
-    Stove(byEntity.World, pos) is not { Lit: true }
-      ? EnumIgniteState.NotIgnitable
-    : secondsIgniting >= IgniteSeconds ? EnumIgniteState.IgniteNow
-    : EnumIgniteState.Ignitable;
+    Stove(byEntity.World, pos)?.Lit == true
+      ? Igniting(secondsIgniting)
+      : EnumIgniteState.NotIgnitable;
+
+  private static EnumIgniteState Igniting(float seconds) =>
+    seconds >= IgniteSeconds
+      ? EnumIgniteState.IgniteNow
+      : EnumIgniteState.Ignitable;
 }

@@ -21,6 +21,9 @@ public class BlockEntityBoxStove : BlockEntityPipe, IHeatSource {
   /// <summary>Most pieces of fuel the stove holds, the burning one not counted.</summary>
   public const int MaxFuel = 8;
 
+  // Times its vanilla duration a piece lasts in the shut stove.
+  private const float SlowBurn = 3f;
+
   /// <summary>Seconds a lit stove stands a run that takes less than half its smoke.</summary>
   public const float ChokeSeconds = 10f;
 
@@ -63,7 +66,9 @@ public class BlockEntityBoxStove : BlockEntityPipe, IHeatSource {
   public float FuelHours => _burning + (_fuel?.StackSize ?? 0) * PieceHours;
 
   private float PieceHours =>
-    BEBehaviorFuelBed.BurnDurationOf(_fuel) / GameTime.MachineSecondsPerHour;
+    BEBehaviorFuelBed.BurnDurationOf(_fuel)
+    * SlowBurn
+    / GameTime.MachineSecondsPerHour;
 
   protected override void DeclareState(ExBlockState state) {
     base.DeclareState(state);
