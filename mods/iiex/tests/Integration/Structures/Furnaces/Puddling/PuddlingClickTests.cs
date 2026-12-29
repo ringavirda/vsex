@@ -24,7 +24,8 @@ namespace IronIndustryExpanded.Tests;
 /// golden.</summary>
 [Collection(FurnaceConfigCollection.Name)]
 public class PuddlingClickTests {
-  private const string Golden = "mods/iiex/tests/Data/goldens/puddling-clicks.txt";
+  private const string Golden =
+    "mods/iiex/tests/Data/goldens/puddling-clicks.txt";
 
   private static readonly string[] States =
   [

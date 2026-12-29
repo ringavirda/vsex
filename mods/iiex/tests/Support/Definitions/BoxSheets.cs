@@ -417,7 +417,13 @@ public static class BoxSheets {
 
   /// <summary>The checked-in sheet of <paramref name="code"/>.</summary>
   public static string FilePath(string code) =>
-    Path.Combine(RepoPaths.Mod("iiex"), "tests", "Data", "boxsheets", code + ".json");
+    Path.Combine(
+      RepoPaths.Mod("iiex"),
+      "tests",
+      "Data",
+      "boxsheets",
+      code + ".json"
+    );
 
   /// <summary>The reason the row of <paramref name="machine"/> in <c>megablock-boxes.json</c> is pending.</summary>
   /// <returns>Null when the row is not pending.</returns>

@@ -60,7 +60,14 @@ public class ReleaseCheckTests {
   }
 
   private static string Goldens =>
-    Path.Combine(RepoPaths.Mod("iiex"), "tests", "Data", "goldens", "iiex", "treekeys");
+    Path.Combine(
+      RepoPaths.Mod("iiex"),
+      "tests",
+      "Data",
+      "goldens",
+      "iiex",
+      "treekeys"
+    );
 
   private static string[] Withheld =>
     [.. IiexReleases.LaterCodes.Select(c => "iiex:" + c)];
