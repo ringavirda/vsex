@@ -13118,37 +13118,6 @@
       "mode": "machine"
     },
     {
-      "id": "cuttings-castiron@forming-horizontalboring-n",
-      "makes": {
-        "code": "iiex:cuttings-castiron",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:shaped-rollingmill-chock",
-          "count": 1
-        },
-        {
-          "code": "iiex:forming-horizontalboring-n",
-          "count": 1,
-          "kept": true
-        }
-      ],
-      "byproducts": [
-        {
-          "code": "iiex:rollingmill-chock",
-          "count": 1
-        }
-      ],
-      "station": "iiex:forming-horizontalboring-n",
-      "mode": "machine",
-      "work": [
-        {
-          "seconds": 1.0
-        }
-      ]
-    },
-    {
       "id": "cuttings-castiron@forming-lathe-n-7",
       "makes": {
         "code": "iiex:cuttings-castiron",
@@ -13176,6 +13145,37 @@
       "work": [
         {
           "seconds": 1.15
+        }
+      ]
+    },
+    {
+      "id": "cuttings-castiron@forming-horizontalboring-n",
+      "makes": {
+        "code": "iiex:cuttings-castiron",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:shaped-rollingmill-chock",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-horizontalboring-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:rollingmill-chock",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-horizontalboring-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.0
         }
       ]
     },
@@ -34469,37 +34469,6 @@
       ]
     },
     {
-      "id": "rollingmill-chock@forming-horizontalboring-n",
-      "makes": {
-        "code": "iiex:rollingmill-chock",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:shaped-rollingmill-chock",
-          "count": 1
-        },
-        {
-          "code": "iiex:forming-horizontalboring-n",
-          "count": 1,
-          "kept": true
-        }
-      ],
-      "byproducts": [
-        {
-          "code": "iiex:cuttings-castiron",
-          "count": 1
-        }
-      ],
-      "station": "iiex:forming-horizontalboring-n",
-      "mode": "machine",
-      "work": [
-        {
-          "seconds": 1.0
-        }
-      ]
-    },
-    {
       "id": "rollingmill-chock@forming-lathe-n",
       "makes": {
         "code": "iiex:rollingmill-chock",
@@ -34527,6 +34496,37 @@
       "work": [
         {
           "seconds": 1.15
+        }
+      ]
+    },
+    {
+      "id": "rollingmill-chock@forming-horizontalboring-n",
+      "makes": {
+        "code": "iiex:rollingmill-chock",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:shaped-rollingmill-chock",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-horizontalboring-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-horizontalboring-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.0
         }
       ]
     },
