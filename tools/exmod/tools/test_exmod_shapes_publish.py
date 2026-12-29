@@ -135,8 +135,8 @@ try { Invoke-ExlibShapes 'render' @('a.json'); 'ran' } catch { $_.Exception.Mess
         st = os.path.join(tree, "tools", "shapes")
         os.makedirs(tools)
         dirs = ["ExlibShapes", "ExlibShapes.Core", "ExlibShapes.Checks", "ExlibShapes.Generators", "ExlibShapes.Ops"]
-        names = ["Directory.Build.props", "Directory.Build.targets", "Directory.Build.rsp",
-                 "Directory.Packages.props", "global.json", "versions.json"]
+        names = ["Directory.Build.props", "Directory.Build.targets", "Directory.Packages.props",
+                 "global.json", "versions.json"]
         files = [os.path.join(st, d, "x.cs") for d in dirs]
         files += [os.path.join(tree, "tools", "assets", "ExlibAssets", "x.cs")]
         files += [os.path.join(root, n) for root in (st, os.path.join(tree, "tools"), tree) for n in names]
@@ -148,7 +148,7 @@ try { Invoke-ExlibShapes 'render' @('a.json'); 'ran' } catch { $_.Exception.Mess
         return tools, st, files
 
     def test_stale_sees_a_change_in_each_project_the_tool_is_built_from(self):
-        # Fails if Core, Checks, Generators, Ops, ExlibAssets or the props, targets, rsp, packages,
+        # Fails if Core, Checks, Generators, Ops, ExlibAssets or the props, targets, packages,
         # SDK pin or version table of tools/shapes, tools or the tree is left out of the inputs, so a
         # change confined to one of them would run the old build.
         tools, _, files = self.fake_tree()

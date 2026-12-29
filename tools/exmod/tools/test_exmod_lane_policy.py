@@ -171,6 +171,24 @@ class HeavyListSource(unittest.TestCase):
         self.assertIn("names CraftWalkGuards, a heavy class", out)
         self.assertEqual(runs, [])
 
+    def manifest_names(self, name):
+        path = os.path.join(self.lane.root, "exmod.json")
+        with open(path) as f:
+            manifest = json.load(f)
+        touch(path, json.dumps({**manifest, "heavyTests": {name: 10}}))
+
+    def test_manifest_key_names_a_heavy_class(self):
+        """Fails when exmod.json's heavyTests is ignored or heavy-tests.txt is read beside it."""
+        self.manifest_names("CraftWalkGuards")
+        touch(os.path.join(self.lane.root, "heavy-tests.txt"), "OtherGuards\n")
+        code, out, runs = self.lane.run(self.FILTER)
+        self.assertEqual(code, 2, out)
+        self.assertIn("names CraftWalkGuards, a heavy class", out)
+        self.assertEqual(runs, [])
+        code, out, runs = self.lane.run("'1.22', '-Filter', 'FullyQualifiedName~OtherGuards'")
+        self.assertNotIn("heavy class", out)
+        self.assertEqual(len(runs), 1, out)
+
     def test_missing_file_is_an_empty_list(self):
         """Fails when a repository without heavy-tests.txt makes the reader throw."""
         code, out, runs = self.lane.run(self.FILTER)
@@ -187,7 +205,8 @@ class HeavyListSource(unittest.TestCase):
         self.assertEqual(len(runs), 1, out)
 
     def test_env_file_wins_over_repo_file(self):
-        """Fails when heavy-tests.txt at the root is read before $EXMOD_HEAVY_TESTS."""
+        """Fails when heavy-tests.txt or heavyTests is read before $EXMOD_HEAVY_TESTS."""
+        self.manifest_names("CraftWalkGuards")
         touch(os.path.join(self.lane.root, "heavy-tests.txt"), "CraftWalkGuards\n")
         other = os.path.join(self.lane.dir.name, "other.txt")
         touch(other, "OtherGuards\n")

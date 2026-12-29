@@ -2319,9 +2319,14 @@ function Get-ExmodAffectedPlan([string]$Root, [string[]]$Changed, [string[]]$Tes
   return [pscustomobject]@{ Classes = $classes; SkippedHeavy = $skipped; Filter = $filter }
 }
 
-# The heavy test classes: one per line of $EXMOD_HEAVY_TESTS when set, else of heavy-tests.txt at $RepoRoot beside exmod.json,
-# text after `#` ignored; empty when the file is missing.
+# The heavy test classes: one per line of $EXMOD_HEAVY_TESTS when set, else the names of exmod.json's `heavyTests`
+# (class name to seconds), else, without that key, one per line of heavy-tests.txt at $RepoRoot. In a file, text after `#` is
+# ignored; empty when the file is missing.
 function Get-ExmodHeavyClasses {
+  if (-not $env:EXMOD_HEAVY_TESTS) {
+    $key = (Get-ExmodManifest).PSObject.Properties['heavyTests']
+    if ($key) { return @($key.Value.PSObject.Properties | ForEach-Object Name) }
+  }
   $path = if ($env:EXMOD_HEAVY_TESTS) { $env:EXMOD_HEAVY_TESTS } else { Join-Path $RepoRoot 'heavy-tests.txt' }
   if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return @() }
   return @(Get-Content -LiteralPath $path | ForEach-Object { ($_ -split '#')[0].Trim() } | Where-Object { $_ })
@@ -3105,7 +3110,7 @@ mod projects they share build once.
               files diffed from the merge-base of its HEAD with `int`, -ExlibBase <ref> names another; a checkout on
               `int`, `dev` or `main`, or detached, reads no exlib changes without -ExlibBase. The plan prints the
               checkout and base it read.
-              A class listed in $EXMOD_HEAVY_TESTS (default heavy-tests.txt at the repository root)
+              A class listed in $EXMOD_HEAVY_TESTS (default exmod.json's heavyTests, else heavy-tests.txt)
               enters only through the first two. Prints each class with why it is in; -List stops there and runs nothing.
               Without -Affected, -List prints each partition of each test assembly: its name, heap and term count.
               Combined with -Filter, -Parts or -Coverage it errors
@@ -3139,7 +3144,7 @@ In a lane worktree (this repository's root under a sessions/.worktrees folder) t
 provisioning or lock, and exits 2 when: it has neither -Filter nor -Affected (-Coverage and -Parts count as unfiltered);
 a -Filter term (terms split at `|`, `&` and parentheses) is only the IronIndustryExpanded namespace, as
 `FullyQualifiedName~IronIndustryExpanded` or `=IronIndustryExpanded.Tests`; or the -Filter names, as a whole word, a class
-of $EXMOD_HEAVY_TESTS (default heavy-tests.txt at the repository root). A -Filter that
+of $EXMOD_HEAVY_TESTS (default exmod.json's heavyTests, else heavy-tests.txt). A -Filter that
 reaches such a class by a shorter term runs without it. EXMOD_HEAVY=1 lifts all of this, and a run whose EXMOD_RUN_TRIGGER starts with `landing:` is never
 refused. `exmod check` is not refused.
 
