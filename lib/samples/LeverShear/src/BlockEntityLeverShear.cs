@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using ExpandedLib.Blocks;
 using ExpandedLib.Catalogues;
@@ -8,8 +9,10 @@ using ExpandedLib.Machines;
 using ExpandedLib.Motion;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 
 namespace LeverShear;
@@ -17,9 +20,7 @@ namespace LeverShear;
 /// <summary>The shear's state: the piece in the jaw and the cuts made on it. A wooden axle on the tail cell's port turns
 /// the shaft, and each turn that passes while a player feeds the piece is one cut.</summary>
 [BlockEntityRegister]
-public class BlockEntityLeverShear
-  : BlockEntityProductionMachine,
-    IMotionSource {
+public class BlockEntityLeverShear : BlockEntityProductionMachine, IMotionSource {
   /// <summary>The machine key its jobs in <c>config/jobs/shear/</c> name.</summary>
   public const string Machine = "levershear:shear";
 
@@ -33,6 +34,10 @@ public class BlockEntityLeverShear
 
   [Persist("cuts")]
   private int _cuts;
+
+  // The piece as it lies in the jaw, and the code it was meshed for.
+  private IReadOnlyList<MotionAttachment> _shown = [];
+  private AssetLocation? _shownCode;
 
   // Radians the shaft has turned since the last cut.
   private float _turned;
@@ -82,7 +87,43 @@ public class BlockEntityLeverShear
 
   public override void Initialize(ICoreAPI api) {
     base.Initialize(api);
-    GetBehavior<BEBehaviorMotion>()!.Drive(new MotionSetup { State = Drawn });
+    GetBehavior<BEBehaviorMotion>()!
+      .Drive(new MotionSetup { State = Drawn, Attachments = Shown });
+  }
+
+  public override void FromTreeAttributes(
+    ITreeAttribute tree,
+    IWorldAccessor worldAccessForResolve
+  ) {
+    base.FromTreeAttributes(tree, worldAccessForResolve);
+    GetBehavior<BEBehaviorMotion>()?.Refresh();
+  }
+
+  // On the lower blade, against the cheeks of the stand.
+  private IReadOnlyList<MotionAttachment> Shown() {
+    AssetLocation? code = _piece?.Collectible.Code;
+    if (Api is not ICoreClientAPI capi || Equals(code, _shownCode))
+      return _shown;
+    _shownCode = code;
+    return _shown =
+      _piece?.Item is { } item
+      && ExChunkMesh.OfItem(capi, capi.Tesselator, item) is { } mesh
+        ?
+        [
+          new MotionAttachment(mesh.Translate(0, 10 / 16f, -4.5f / 16f))
+          {
+            WorkItem = true,
+            Glow = () =>
+              new MotionGlow(0)
+              {
+                WorkTempC = _piece?.Collectible.GetTemperature(
+                  capi.World,
+                  _piece
+                ),
+              },
+          },
+        ]
+        : [];
   }
 
   private MotionState? Drawn() =>
