@@ -33,6 +33,12 @@ public class BEBehaviorMultiblockLayout
     IProductionReadiness {
   internal const int DefaultCompletionTickMs = 3000;
 
+  /// <summary>The highlight slot of the outline's wrong cells. The game draws no face between two cells of one
+  /// slot, so a wrong block under cells still to build shows only in a slot of its own.</summary>
+  internal static readonly int RefusedSlotId = ExHighlightSlots.Reserve(
+    "exlib:outline-refused"
+  );
+
   /// <summary>Creates the check for <paramref name="blockentity"/>; nothing is read or registered until
   /// the entity loads.</summary>
   /// <param name="blockentity">The structure's block entity.</param>
@@ -122,7 +128,7 @@ public class BEBehaviorMultiblockLayout
     if (Blockentity.Api?.Side == EnumAppSide.Server)
       NoSnowCells.Unmark(Pos);
     if (Blockentity.Api is ICoreClientAPI capi)
-      HighlightedStructure?.ClearHighlights(capi.World, capi.World.Player);
+      ClearOutline(capi.World, capi.World.Player);
   }
 
   /// <summary>Chunk unload: stops the check's listeners and clears its client-side build outline.
@@ -131,7 +137,7 @@ public class BEBehaviorMultiblockLayout
     base.OnBlockUnloaded();
     StopStructureTick();
     if (Blockentity.Api is ICoreClientAPI capi)
-      HighlightedStructure?.ClearHighlights(capi.World, capi.World.Player);
+      ClearOutline(capi.World, capi.World.Player);
   }
 
   /// <inheritdoc/>
@@ -157,12 +163,19 @@ public class BEBehaviorMultiblockLayout
       && Blockentity.Api is ICoreClientAPI capi
       && HighlightedStructure != null
     ) {
-      HighlightedStructure.ClearHighlights(capi.World, capi.World.Player);
+      ClearOutline(capi.World, capi.World.Player);
       HighlightedStructure = null;
     }
   }
 
   /// <summary>Starts both the completion monitor and the production tick.</summary>
+  private void ClearOutline(IWorldAccessor world, IPlayer player) {
+    if (HighlightedStructure == null)
+      return;
+    HighlightedStructure.ClearHighlights(world, player);
+    world.HighlightBlocks(player, RefusedSlotId, [], []);
+  }
+
   internal void StartStructureTick() {
     StartMonitorTick();
     ProductionProcess.Start(Blockentity);
@@ -229,10 +242,7 @@ public class BEBehaviorMultiblockLayout
     MarkNoSnowCells();
 
     if (Blockentity.Api is ICoreClientAPI capi && HighlightedStructure != null) {
-      HighlightedStructure.ClearHighlights(
-        Blockentity.Api.World,
-        capi.World.Player
-      );
+      ClearOutline(Blockentity.Api.World, capi.World.Player);
       HighlightedStructure = null;
     }
   }
@@ -438,7 +448,7 @@ public class BEBehaviorMultiblockLayout
           "complete",
           Owner?.GetCompleteMessage() ?? CompleteMessage(Blockentity.Block)
         );
-        HighlightedStructure?.ClearHighlights(Blockentity.Api.World, byPlayer);
+        ClearOutline(Blockentity.Api.World, byPlayer);
         HighlightedStructure = null;
       }
     }
@@ -766,20 +776,41 @@ public class BEBehaviorMultiblockLayout
     List<(BlockPos At, int Color, bool Principal)> outline
   ) {
     BlockBehaviorMultiblockStructure.ShownPart = null;
-    world.HighlightBlocks(
+    ILookup<bool, (BlockPos At, int Color, bool Principal)> refused =
+      outline.ToLookup(c => IsRefused(c.Color));
+    Highlight(world, player, RefusedSlotId, refused[true]);
+    Highlight(
+      world,
       player,
       MultiblockStructure.HighlightSlotId,
-      [.. outline.Select(c => c.At)],
+      refused[false]
+    );
+  }
+
+  private static void Highlight(
+    IWorldAccessor world,
+    IPlayer player,
+    int slotId,
+    IEnumerable<(BlockPos At, int Color, bool Principal)> cells
+  ) =>
+    world.HighlightBlocks(
+      player,
+      slotId,
+      [.. cells.Select(c => c.At)],
       [
-        .. outline.Select(c =>
+        .. cells.Select(c =>
           c.Principal ? ProjectionColors.Marked(c.Color) : c.Color
         ),
       ]
     );
-  }
+
+  // By RGB: a part's principal cell is drawn at another alpha.
+  private static bool IsRefused(int color) =>
+    (color & 0xFFFFFF) == (ProjectionColors.Refused & 0xFFFFFF);
 
   /// <summary>The build outline: every cell <see cref="IncompleteBlockCount"/> names with its tint, a missing
-  /// megablock part drawn as its whole footprint with the principal cell flagged.</summary>
+  /// megablock part drawn as its whole footprint with the principal cell flagged. A wrong cell inside a footprint
+  /// keeps the wrong tint.</summary>
   /// <returns>World positions, ARGB tints and whether the cell is a part's principal; empty when the structure
   /// is complete or not loaded.</returns>
   internal List<(BlockPos At, int Color, bool Principal)> IncompleteOutline() {
@@ -810,9 +841,13 @@ public class BEBehaviorMultiblockLayout
     }
 
     var outline = new List<(BlockPos At, int Color, bool Principal)>(parts);
-    foreach (var single in singles)
-      if (!parts.Any(p => p.At.Equals(single.At)))
+    foreach (var single in singles) {
+      int under = outline.FindIndex(p => p.At.Equals(single.At));
+      if (under < 0)
         outline.Add(single);
+      else if (IsRefused(single.Color))
+        outline[under] = (single.At, single.Color, outline[under].Principal);
+    }
     return outline;
   }
 
@@ -847,9 +882,33 @@ public class BEBehaviorMultiblockLayout
     if (matches.Length == 0)
       return ProjectionColors.Unknown;
 
+    Block shown = matches[0];
+    if (LaidVariant() is { } laid)
+      shown =
+        matches.FirstOrDefault(m => m.Code.Path.Split('-').Contains(laid))
+        ?? shown;
+
     return ProjectionColors.Of(
-      matches[0].GetColor(Blockentity.Api as ICoreClientAPI, Pos)
+      shown.GetColor(Blockentity.Api as ICoreClientAPI, Pos)
     );
+  }
+
+  // The anchor's "multiblockOutlineVariant" attribute: "key" names a value its construction stores, else a
+  // variant of its block, and "bare" stands for it while neither is set. Its last dash word picks, among the
+  // blocks a wanted code takes, the one an empty cell is tinted as.
+  private string? LaidVariant() {
+    JsonObject? rule = Blockentity.Block?.Attributes?[
+      "multiblockOutlineVariant"
+    ];
+    if (rule?["key"].AsString() is not { } key)
+      return null;
+    string? laid =
+      Blockentity
+        .GetBehavior<ExRightClickConstructable>()
+        ?.StoredVariant(key)
+      ?? Blockentity.Block!.Variant?[key]
+      ?? rule["bare"].AsString();
+    return laid?.Split('-')[^1];
   }
 
   // The anchor's "multiblockOutlineAs" attribute maps a wanted code to the block whose colour an empty cell takes.

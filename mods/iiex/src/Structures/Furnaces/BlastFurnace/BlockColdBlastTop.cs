@@ -126,6 +126,7 @@ public partial class BlockColdBlastTop
           )
         )
         .MultiblockLayout(ColdBlastFurnaceLayout.Draw)
+        .Attribute("multiblockOutlineVariant", new { key = "common", bare = "red" })
         .Replaceable(400)
         .Resistance(20f)
         .LightAbsorption(0)

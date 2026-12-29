@@ -267,10 +267,11 @@ public partial class BlockColdBlastHearth
         )
       )
       .MultiblockLayout(ColdBlastFurnaceLayout.Draw)
+      .Attribute("multiblockOutlineVariant", new { key = "brick", bare = "cream" })
       .Attribute(
         "multiblockOutlineAs",
         new Dictionary<string, string> {
-          [IiexCodes.Lining] = "iiex:bandedbrick-lined-red-s",
+          [IiexCodes.Lining] = "iiex:bandedbrick-lined-*-s",
         }
       )
       .Replaceable(400)
