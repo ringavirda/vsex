@@ -134,7 +134,9 @@ stepped for that long and the rest is skipped. A change to the group's topology 
 that step. A replay plays no sounds and spawns no particles.
 
 `FastForwardMode` chooses the membership. The default reads the block's `fastForward` attribute,
-`"replay"` or `"off"`, and a block entity can override the property. An `Off` machine is no member:
+`"replay"`, `"off"` or `"loaded"`, and a block entity can override the property. With no attribute a
+machine is Replay, or Loaded when its assembly or its block entity's was compiled against an exlib
+older than 0.9.0. An `Off` machine is no member:
 it keeps no cursor, and its tick measures the span since its previous tick from the calendar, as
 described below. `MaxAwayCatchupSteps` and `AwayCatchupStepSeconds` are obsolete and read by
 nothing.
@@ -143,7 +145,8 @@ A third mode, `Loaded` (`"loaded"`), is for work that goes on only while the chu
 calendar's speed. The machine is no member of a group and keeps no cursor: its `LastTickHours` is -1
 and neither `pm_lastHours`, `ff_portsOff` nor `ff_peersOff` is saved. `TickGameHours` is the call's `dt`
 times `SpeedOfTime * CalendarSpeedMul` over 3600, so sleep speeds the work, while the time spent
-unloaded and a `/time add` count for nothing. Its `dt` is not clamped to twice the tick interval.
+unloaded and a `/time add` count for nothing. Its `dt` is not clamped to twice the tick interval, unless
+its assembly or its block entity's was compiled against an exlib older than 0.9.0.
 
 Every tick also knows how much calendar time it covers. `TickGameHours`, readable inside
 `OnProductionTick` and `OnIdleProductionTick`, is `dt` over 120 on a Replay machine, live and in a
