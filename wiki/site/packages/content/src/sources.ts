@@ -109,7 +109,7 @@ const TABLE: SourceRow[] = [
     sidebar: null,
     lang: null,
     dataDir: null,
-    logo: "legacy/docs/exlib/exlib_logo_mini.jpg",
+    logo: "lib/release/exlib_logo_mini.jpg",
     release: null,
     handbook: null,
     plants: CURRENT_PLANTS
