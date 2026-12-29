@@ -22,7 +22,8 @@ public class BillGuards(ITestOutputHelper output) {
     Path.Combine(
       RepoPaths.Mod("iiex"),
       "tests",
-      "Invariants",
+      "Rules",
+      "Lists",
       "bill-known.json"
     );
 

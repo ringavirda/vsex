@@ -13,7 +13,7 @@ namespace IronIndustryExpanded.Tests;
 /// <c>goldens/clicks</c>, one file per blocktype.</summary>
 [Collection(HarmonyCollection.Name)]
 public class ClickDumpTests(ITestOutputHelper output) {
-  private const string Folder = "mods/iiex/tests/goldens/clicks";
+  private const string Folder = "mods/iiex/tests/Data/goldens/clicks";
 
   // These answer by the cell clicked, not by its block or boxes.
   private static readonly string[] EveryCell =

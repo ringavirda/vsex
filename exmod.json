@@ -80,24 +80,24 @@
         { "name": "setup6", "heapGb": 13, "filter": "DisplayName~row: play-kiln|DisplayName~row: play-kiln-foundry|DisplayName~row: play-power|DisplayName~row: play-power-foundry-floor|DisplayName~row: play-power-foundry-long|DisplayName~row: play-power-foundry-small" },
         { "name": "frames", "heapGb": 3, "filter": "FullyQualifiedName~.MegablockFrameGuards." },
         { "name": "furnaces0", "heapGb": 8, "filter": "FullyQualifiedName~.BandedBrickTests.|FullyQualifiedName~.BandedBrickTests+|FullyQualifiedName~.BlastFurnaceBillTests.|FullyQualifiedName~.BlastFurnaceTapTests.|FullyQualifiedName~.BlastMakeTests.|FullyQualifiedName~.CasingFitTests.|FullyQualifiedName~.CasingFitTests+|FullyQualifiedName~.ChargeCodeGateTests.|FullyQualifiedName~.ChargeColumnTests.|FullyQualifiedName~.ChargePileTests.|FullyQualifiedName~.ColdBlastFormTests.|FullyQualifiedName~.ColdBlastFormTests+|FullyQualifiedName~.ColdBlastHearthTests.|FullyQualifiedName~.CourseRingTests.|FullyQualifiedName~.CourseRingTests+|FullyQualifiedName~.CupolaCourseTests.|FullyQualifiedName~.FireboxTickTests.|FullyQualifiedName~.FurnaceBillProofTests.|FullyQualifiedName~.FurnaceBillProofTests+|FullyQualifiedName~.FurnaceCasingTests.|FullyQualifiedName~.FurnaceCasingTests+|FullyQualifiedName~.FurnaceRoleCellsTests.|FullyQualifiedName~.HearthHeldFlameTests.|FullyQualifiedName~.HearthTopAttachTests.|FullyQualifiedName~.HearthWindowTests.|FullyQualifiedName~.HeatBalanceTests.|FullyQualifiedName~.HollowFireCastIronTests.|FullyQualifiedName~.HollowFireFireTests.|FullyQualifiedName~.HollowFireFitTests.|FullyQualifiedName~.HollowFireLayGateTests.|FullyQualifiedName~.HollowFireTableTests.|FullyQualifiedName~.HoopedBrickTests.|FullyQualifiedName~.HoopedBrickTests+|FullyQualifiedName~.HopperTopTests.|FullyQualifiedName~.InPlaceBrickRecipeTests.|FullyQualifiedName~.LinedBrickTests.|FullyQualifiedName~.LinedBrickTests+|FullyQualifiedName~.LiningActTests.|FullyQualifiedName~.LiningActTests+|FullyQualifiedName~.OreRecoveryGuardRailTests.|FullyQualifiedName~.PuddlingBlockInfoTests.|FullyQualifiedName~.PuddlingChimneyTests.|FullyQualifiedName~.PuddlingFireboxBuildTests.|FullyQualifiedName~.PuddlingHearthBuildTests.|FullyQualifiedName~.PuddlingHearthTests.|FullyQualifiedName~.PuddlingTapTests.|FullyQualifiedName~.ShaftColumnsTests.|FullyQualifiedName~.StackDraughtTests.|FullyQualifiedName~.StripeMeshTests.|FullyQualifiedName~.TunnelDoorTests.|FullyQualifiedName~.TwinTubBlowerTests.|FullyQualifiedName~.TwinTubControlTests.|FullyQualifiedName~.TwinTubStrokeBeatTests." },
-        { "name": "furnaces1", "heapGb": 8, "paths": ["Blocks/Furnaces"] },
-        { "name": "forming", "heapGb": 5, "paths": ["Blocks/Forming"] },
-        { "name": "casting", "heapGb": 5, "paths": ["Blocks/Casting", "Blocks/Molten"] },
+        { "name": "furnaces1", "heapGb": 8, "paths": ["Integration/Structures/Furnaces", "Unit/Structures/Furnaces"] },
+        { "name": "forming", "heapGb": 5, "paths": ["Integration/Structures/Machines", "Unit/Structures/Machines"] },
+        { "name": "casting", "heapGb": 5, "paths": ["Integration/Structures/Casting", "Unit/Structures/Casting", "Integration/Networks/Molten", "Unit/Networks/Molten"] },
         { "name": "ledger", "heapGb": 4, "filter": "FullyQualifiedName~.LedgerWindowTests." },
-        { "name": "blocksA", "heapGb": 6, "paths": ["Blocks/Crafting", "Blocks/Boiler"] },
-        { "name": "blocksB", "heapGb": 6, "paths": ["Blocks/Structural", "Blocks/Engine", "Blocks/Pipe", "Blocks/CastAnvil"] },
-        { "name": "blocks", "heapGb": 8, "paths": ["Blocks"] },
+        { "name": "blocksA", "heapGb": 6, "paths": ["Integration/Structures/Crafting", "Unit/Structures/Crafting", "Integration/Structures/Steam", "Unit/Structures/Steam"] },
+        { "name": "blocksB", "heapGb": 6, "paths": ["Integration/Structures/CastIron", "Unit/Structures/CastIron", "Integration/Networks/Pipes", "Unit/Networks/Pipes"] },
+        { "name": "blocks", "heapGb": 8, "paths": ["Integration/Structures", "Unit/Structures", "Integration/Networks", "Unit/Networks"] },
         { "name": "cold", "heapGb": 3, "filter": "FullyQualifiedName~.ColdBlastFurnaceScenarioTests." },
-        { "name": "defs", "heapGb": 5, "paths": ["Definitions"] },
-        { "name": "scenes", "heapGb": 7, "paths": ["Recipes", "Scenarios", "Invariants"] },
+        { "name": "defs", "heapGb": 5, "paths": ["Rules/Definitions"] },
+        { "name": "scenes", "heapGb": 7, "paths": ["Integration/Recipes", "Unit/Recipes", "EndToEnd/Scenarios", "Rules"] },
         { "name": "rest", "heapGb": 5 }
       ]
     }
   },
   "serverMemoryGb": 3,
   "shippedCodes": [
-    "mods/iiex/tests/Compat/preview-codes-now.txt",
-    "mods/iiex/tests/Compat/preview-codes-gone.txt"
+    "mods/iiex/tests/Saves/Releases/preview-codes-now.txt",
+    "mods/iiex/tests/Saves/Releases/preview-codes-gone.txt"
   ],
   "releaseSnapshot": {
     "folder": "mods/iiex/released",
@@ -105,7 +105,7 @@
     "filter": "FullyQualifiedName~.ReleaseCheckTests."
   },
   "affectedSetups": [
-    { "class": "IiexSetupTests", "files": "mods/iiex/tests/live/setups", "recordings": "mods/iiex/tests/Setups/Recordings" }
+    { "class": "IiexSetupTests", "files": "mods/iiex/tests/EndToEnd/live/setups", "recordings": "mods/iiex/tests/EndToEnd/Recordings" }
   ],
   "affectedMembers": ["IiexConfig"],
   "affectedAlways": [

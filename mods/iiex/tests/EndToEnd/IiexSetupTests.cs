@@ -19,8 +19,8 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests.Setups;
 
-/// <summary>Runs every setup file under <c>tests/live/setups</c> in the harness and compares its
-/// recording with the one under <c>tests/Setups/Recordings</c>.</summary>
+/// <summary>Runs every setup file under <c>tests/EndToEnd/live/setups</c> in the harness and compares its
+/// recording with the one under <c>tests/EndToEnd/Recordings</c>.</summary>
 [Collection(SetupsCollection.Name)]
 public class IiexSetupTests : IDisposable {
   private static readonly string Tests = Path.Combine(
@@ -35,7 +35,7 @@ public class IiexSetupTests : IDisposable {
       id == "iiex"
         ? Path.Combine(RepoPaths.Root, "mods", "iiex")
         : throw new KeyNotFoundException(id),
-    Recordings = Path.Combine(Tests, "Setups", "Recordings"),
+    Recordings = Path.Combine(Tests, "EndToEnd", "Recordings"),
     ExlibVersion = "0.8.4",
     Status = true,
     DrawnControls = new HashSet<string>
@@ -46,7 +46,7 @@ public class IiexSetupTests : IDisposable {
       "plate-w",
     },
     StatusKnown = StatusKnownFile.Read(),
-    InfoKeys = Path.Combine(Tests, "goldens", "iiex", "infokeys"),
+    InfoKeys = Path.Combine(Tests, "Data", "goldens", "iiex", "infokeys"),
     // Fails when the strata stand-in goes: a file crafting with bituminous coal fails to load for want of worldgen/blocklayers.json.
     BeforeLoad = _ =>
       typeof(Vintagestory.GameContent.BlockBituCoal)
@@ -83,7 +83,7 @@ public class IiexSetupTests : IDisposable {
   }
 
   public static IEnumerable<object[]> Rows() =>
-    SetupCases.In(Path.Combine(Tests, "live", "setups"));
+    SetupCases.In(Path.Combine(Tests, "EndToEnd", "live", "setups"));
 
   [SetupTheory, MemberData(nameof(Rows))]
   public void Case(SetupCaseRow row) => SetupCases.Run(row, Options);

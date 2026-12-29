@@ -21,7 +21,8 @@ public class RefusalTextGuards {
         Path.Combine(
           RepoPaths.Mod("iiex"),
           "tests",
-          "Invariants",
+          "Rules",
+          "Lists",
           "refusal-known.json"
         )
       )

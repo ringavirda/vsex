@@ -8,8 +8,8 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests.Setups;
 
-/// <summary>Runs every generator under <c>tests/live/gen</c> and compares what it writes with the
-/// setup of the same name under <c>tests/live/setups</c>; <c>steps.py</c> and <c>plant.py</c> are modules the
+/// <summary>Runs every generator under <c>tests/EndToEnd/live/gen</c> and compares what it writes with the
+/// setup of the same name under <c>tests/EndToEnd/live/setups</c>; <c>steps.py</c> and <c>plant.py</c> are modules the
 /// generators import, not generators, and <c>kept-*.py</c> writes setups that only make a kept world.</summary>
 public class SetupGeneratorTests {
   private const int TimeoutMs = 120_000;
@@ -19,6 +19,7 @@ public class SetupGeneratorTests {
     "mods",
     "iiex",
     "tests",
+    "EndToEnd",
     "live"
   );
 
@@ -38,7 +39,7 @@ public class SetupGeneratorTests {
   public void Generator_reproduces_its_setups(string generator) {
     var setups = Path.Combine(Live, "setups");
     var rerun =
-      $"python3 -I mods/iiex/tests/live/gen/{generator} mods/iiex/tests/live/setups";
+      $"python3 -I mods/iiex/tests/EndToEnd/live/gen/{generator} mods/iiex/tests/EndToEnd/live/setups";
     var outDir = Path.Combine(
       Path.GetTempPath(),
       "setupgen-" + Guid.NewGuid().ToString("N")
@@ -64,7 +65,7 @@ public class SetupGeneratorTests {
         var setup = Path.Combine(setups, name);
         if (!File.Exists(setup))
           Assert.Fail(
-            $"{generator} wrote {name}, which has no setup of that name under tests/live/setups."
+            $"{generator} wrote {name}, which has no setup of that name under tests/EndToEnd/live/setups."
           );
         if (
           !File.ReadAllBytes(file)

@@ -19,7 +19,7 @@ public class LayoutProofGuards {
     "mods",
     "iiex",
     "tests",
-    "Invariants",
+    "Data",
     "layout-proof"
   );
 

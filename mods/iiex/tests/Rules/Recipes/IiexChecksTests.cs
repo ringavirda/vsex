@@ -158,7 +158,8 @@ public class IiexChecksTests {
     string kitFile = Path.Combine(
       RepoPaths.Mod("iiex"),
       "tests",
-      "Invariants",
+      "Rules",
+      "Lists",
       "craft-kit.json"
     );
     var kit = JObject.Parse(File.ReadAllText(kitFile));

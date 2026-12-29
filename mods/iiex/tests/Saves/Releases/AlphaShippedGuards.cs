@@ -68,6 +68,7 @@ public class AlphaShippedGuards {
       Path.Combine(
         RepoPaths.Mod(Domain),
         "tests",
+        "Saves",
         "Releases",
         "later-codes.txt"
       )
@@ -343,6 +344,7 @@ public class AlphaShippedGuards {
     string folder = Path.Combine(
       RepoPaths.Mod(Domain),
       "tests",
+      "EndToEnd",
       "live",
       "setups"
     );

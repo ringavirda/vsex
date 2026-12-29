@@ -230,6 +230,7 @@ public class AsBuiltMapTests {
       Path.Combine(
         RepoPaths.Mod("iiex"),
         "tests",
+        "Data",
         "asbuilt",
         core.Name + ".json"
       );

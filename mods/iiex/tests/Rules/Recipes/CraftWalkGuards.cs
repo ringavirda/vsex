@@ -73,8 +73,8 @@ public class CraftWalkGuards(ITestOutputHelper output) {
   /// other finding of the walk is in it whole. The crafting of the rest is the shards'.</summary>
   internal static CraftWalk.Result WalkedResult => Focused.Value;
 
-  private static string Invariants =>
-    Path.Combine(RepoPaths.Mod("iiex"), "tests", "Invariants");
+  private static string Lists =>
+    Path.Combine(RepoPaths.Mod("iiex"), "tests", "Rules", "Lists");
 
   /// <summary>Loads iiex as the game and its recipes. <c>LoadRecipes</c> runs <c>OnLoaded</c> on
   /// every collectible a load left without its api, and vanilla's world generation hooks and
@@ -173,7 +173,7 @@ public class CraftWalkGuards(ITestOutputHelper output) {
     var load = new System.Collections.Generic.List<string>();
     var watch = Stopwatch.StartNew();
     Premise.NotEmpty(
-      Directory.GetFiles(Invariants, "craft-*.json"),
+      Directory.GetFiles(Lists, "craft-*.json"),
       "craft walk kit and rows"
     );
     using TestWorld world = LoadWithRecipes(
@@ -185,8 +185,8 @@ public class CraftWalkGuards(ITestOutputHelper output) {
     CraftWalk.Result result = CraftWalk.Run(
       world,
       "iiex",
-      Path.Combine(Invariants, "craft-kit.json"),
-      Path.Combine(Invariants, "craft-walk.json"),
+      Path.Combine(Lists, "craft-kit.json"),
+      Path.Combine(Lists, "craft-walk.json"),
       owns
     );
     return (

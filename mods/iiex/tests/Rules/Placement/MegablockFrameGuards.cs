@@ -42,7 +42,8 @@ public class MegablockFrameGuards {
       Path.Combine(
         RepoPaths.Mod("iiex"),
         "tests",
-        "Invariants",
+        "Rules",
+        "Lists",
         "megablock-reaches.json"
       ),
       world => {

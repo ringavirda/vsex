@@ -158,7 +158,7 @@ public class WorkbenchTextGoldenTests
       )
     );
     string file = DefinitionGoldens.SolutionRelative(
-      "mods/iiex/tests/goldens/iiex/benchtext/workbench.txt"
+      "mods/iiex/tests/Data/goldens/iiex/benchtext/workbench.txt"
     );
     if (DefinitionGoldens.WriteRequested) {
       Directory.CreateDirectory(Path.GetDirectoryName(file)!);

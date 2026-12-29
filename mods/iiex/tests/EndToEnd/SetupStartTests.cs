@@ -6,7 +6,7 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests.Setups;
 
-/// <summary>Resolves every name of every setup file under <c>tests/live/setups</c>, parked ones included,
+/// <summary>Resolves every name of every setup file under <c>tests/EndToEnd/live/setups</c>, parked ones included,
 /// against one loaded world; plays nothing.</summary>
 [Collection(SetupsCollection.Name)]
 public class SetupStartTests(SetupStartTests.Loaded loaded)
@@ -16,6 +16,7 @@ public class SetupStartTests(SetupStartTests.Loaded loaded)
     "mods",
     "iiex",
     "tests",
+    "EndToEnd",
     "live",
     "setups"
   );

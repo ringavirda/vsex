@@ -28,7 +28,7 @@ public class ForeignFormingTests : IDisposable {
   private const float StrokeSpeed = 4f * MathF.PI / 3f * 1.001f;
 
   private static string Fixture =>
-    Path.Combine(RepoPaths.Root, "mods", "iiex", "tests", "Fixtures", "fixmod");
+    Path.Combine(RepoPaths.Root, "mods", "iiex", "tests", "Support", "fixmod");
 
   // The load's own catalogues hold the fixture's entries, which the shared world's seeds would replace.
   private static TestWorld World =>

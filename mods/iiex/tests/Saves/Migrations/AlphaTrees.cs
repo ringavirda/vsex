@@ -46,6 +46,7 @@ internal static class AlphaTrees {
     string dir = Path.Combine(
       RepoPaths.Mod("iiex"),
       "tests",
+      "Saves",
       "Migrations",
       "alpha"
     );

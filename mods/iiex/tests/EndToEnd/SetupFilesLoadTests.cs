@@ -7,7 +7,7 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests.Setups;
 
-/// <summary>Reads every setup file under <c>tests/live/setups</c> through the harness reader, so a file the
+/// <summary>Reads every setup file under <c>tests/EndToEnd/live/setups</c> through the harness reader, so a file the
 /// reader refuses fails here and not as one undiscoverable row of <see cref="IiexSetupTests"/>.</summary>
 public class SetupFilesLoadTests {
   private static readonly string Folder = Path.Combine(
@@ -15,6 +15,7 @@ public class SetupFilesLoadTests {
     "mods",
     "iiex",
     "tests",
+    "EndToEnd",
     "live",
     "setups"
   );

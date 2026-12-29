@@ -276,6 +276,7 @@ public sealed class FlywheelReloadTests : IDisposable {
             "mods",
             "iiex",
             "tests",
+            "EndToEnd",
             "live",
             "setups",
             "flywheel-reload.json"

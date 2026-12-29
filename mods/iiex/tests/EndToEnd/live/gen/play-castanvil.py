@@ -200,7 +200,7 @@ pack = S.pack(
     ],
 )
 
-RECFILE = os.path.join(SET, "..", "..", "Setups", "Recordings", "1.22", "play-castanvil.json")
+RECFILE = os.path.join(SET, "..", "..", "Recordings", "1.22", "play-castanvil.json")
 if os.path.exists(RECFILE):
     rec = json.load(open(RECFILE))["pack"]
     pack["ends"] = {"stacks": dict({c: n for c, n in rec["end"].items() if c != "iiex:cupolahat"}, **{"iiex:rivet": 12}), "standing": S.cells([c for c, n in rec["standing"].items() for _ in range(n)], rec["standingAt"], SET, "play-castanvil")}

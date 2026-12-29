@@ -16,6 +16,7 @@ public class GradeLadderTests(IiexWorld shared) : IClassFixture<IiexWorld> {
     Path.Combine(
       RepoPaths.Mod("iiex"),
       "tests",
+      "Data",
       "goldens",
       "ladders",
       "iron.json"

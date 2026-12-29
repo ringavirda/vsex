@@ -21,7 +21,7 @@ public class SetupPartitionGuards {
     var bad = new List<string>();
     List<string> rows = SetupCases
       .In(
-        Path.Combine(RepoPaths.Root, "mods", "iiex", "tests", "live", "setups")
+        Path.Combine(RepoPaths.Root, "mods", "iiex", "tests", "EndToEnd", "live", "setups")
       )
       .Select(r => r[0].ToString()!)
       .ToList();

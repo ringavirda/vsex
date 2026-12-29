@@ -1400,7 +1400,8 @@ public class BlockLawGuards(ITestOutputHelper output) {
         Path.Combine(
           RepoPaths.Mod("iiex"),
           "tests",
-          "Invariants",
+          "Rules",
+          "Lists",
           "block-law-known.json"
         )
       )

@@ -14,7 +14,7 @@ using Xunit;
 namespace IronIndustryExpanded.Tests;
 
 /// <summary>The cuts of generated fillings, read off the pour slots the shape tool wrote: the floor, pit, open long and
-/// closed long flask, each on the left and the right, copied to <c>tests/pourfeeds</c>.</summary>
+/// closed long flask, each on the left and the right, copied to <c>tests/Data/pourfeeds</c>.</summary>
 public class GeneratedFillingFeedTests {
   private const double Tolerance = 1e-4;
 
@@ -61,7 +61,7 @@ public class GeneratedFillingFeedTests {
     Fixtures().Where(f => Cuts(Pour((string)f[0])).Any(c => c.Kind == "tap"));
 
   private static string FixtureDir =>
-    Path.Combine(RepoPaths.Mod("iiex"), "tests", "pourfeeds");
+    Path.Combine(RepoPaths.Mod("iiex"), "tests", "Data", "pourfeeds");
 
   private static JObject Pour(string file) =>
     (JObject)

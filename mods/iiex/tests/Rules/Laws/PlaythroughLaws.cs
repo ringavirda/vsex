@@ -18,13 +18,14 @@ namespace IronIndustryExpanded.Tests;
 /// task that retires it; a stage another names in <c>after</c> ends each standing block of structure material at its cell; structure material is a code a stage places between the <c>place</c> and the <c>complete</c> of another block and does not complete itself.</summary>
 public class PlaythroughLaws(ITestOutputHelper output) {
   private static string Setups =>
-    Path.Combine(RepoPaths.Mod("iiex"), "tests", "live", "setups");
+    Path.Combine(RepoPaths.Mod("iiex"), "tests", "EndToEnd", "live", "setups");
 
   private static string Kit =>
     Path.Combine(
       RepoPaths.Mod("iiex"),
       "tests",
-      "Invariants",
+      "Rules",
+      "Lists",
       "craft-kit.json"
     );
 

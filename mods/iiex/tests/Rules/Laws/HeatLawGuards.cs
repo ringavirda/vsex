@@ -40,7 +40,8 @@ public class HeatLawGuards(ITestOutputHelper output) {
           Path.Combine(
             RepoPaths.Mod("iiex"),
             "tests",
-            "Invariants",
+            "Rules",
+            "Lists",
             "heat-known.json"
           )
         )

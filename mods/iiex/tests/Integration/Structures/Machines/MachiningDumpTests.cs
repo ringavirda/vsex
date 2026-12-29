@@ -36,7 +36,7 @@ public class MachiningDumpTests(SharedIiex shared) {
 
     string actual = string.Join("\n", rows) + "\n";
     string file = DefinitionGoldens.SolutionRelative(
-      "mods/iiex/tests/goldens/machinejobs.txt"
+      "mods/iiex/tests/Data/goldens/machinejobs.txt"
     );
     if (DefinitionGoldens.WriteRequested) {
       File.WriteAllText(file, actual);

@@ -162,7 +162,7 @@ public class ChargeHeapTests {
         }
 
     string file = DefinitionGoldens.SolutionRelative(
-      "mods/iiex/tests/goldens/iiex/chargeheap/heaps.txt"
+      "mods/iiex/tests/Data/goldens/iiex/chargeheap/heaps.txt"
     );
     if (DefinitionGoldens.WriteRequested) {
       Directory.CreateDirectory(Path.GetDirectoryName(file)!);

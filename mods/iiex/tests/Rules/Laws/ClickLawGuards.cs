@@ -23,7 +23,7 @@ namespace IronIndustryExpanded.Tests;
 [GuardOf(typeof(ClickLaw), nameof(ClickLaw.LostControls))]
 [Collection(HarmonyCollection.Name)]
 public class ClickLawGuards {
-  private const string Dumps = "mods/iiex/tests/goldens/clicks";
+  private const string Dumps = "mods/iiex/tests/Data/goldens/clicks";
 
   private static readonly HashSet<string> BeforeNames =
   [

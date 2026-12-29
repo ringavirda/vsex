@@ -8,7 +8,7 @@ using static IronIndustryExpanded.Tests.TestMolds;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>Station entries printed by the generator script for fixtures in <c>tests/pourfeeds</c>, held to those records by
+/// <summary>Station entries printed by the generator script for fixtures in <c>tests/Data/pourfeeds</c>, held to those records by
 /// <see cref="FlaskShapeProvenanceGuards.Disagreements"/>: the text compiles and carries the feeds and the right side as the
 /// records have them.</summary>
 public class GeneratedEntryAgreementTests {
@@ -18,7 +18,7 @@ public class GeneratedEntryAgreementTests {
   private static JObject Fixture(string file) =>
     JObject.Parse(
       File.ReadAllText(
-        Path.Combine(RepoPaths.Mod("iiex"), "tests", "pourfeeds", file)
+        Path.Combine(RepoPaths.Mod("iiex"), "tests", "Data", "pourfeeds", file)
       )
     );
 
@@ -26,7 +26,7 @@ public class GeneratedEntryAgreementTests {
     ((string)fixture["shape"]!).Replace("-proposed.json", "");
 
   /// <summary>The disagreements between an entry the generator printed and the two records it was made from.</summary>
-  /// <param name="part">The fixture prefix of the part: the files <c>{part}-left.json</c> and <c>{part}-right.json</c> in <c>tests/pourfeeds</c>.</param>
+  /// <param name="part">The fixture prefix of the part: the files <c>{part}-left.json</c> and <c>{part}-right.json</c> in <c>tests/Data/pourfeeds</c>.</param>
   /// <param name="entry">The entry text compiled as a mold station.</param>
   /// <param name="units">The units the mold charges.</param>
   /// <returns>One line per difference, as <see cref="FlaskShapeProvenanceGuards.Disagreements"/> names them; empty when the entry agrees.</returns>

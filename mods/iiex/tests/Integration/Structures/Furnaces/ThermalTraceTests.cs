@@ -100,7 +100,7 @@ public class ThermalTraceTests {
 
     public void Assert(string machine) {
       string file = DefinitionGoldens.SolutionRelative(
-        $"mods/iiex/tests/goldens/iiex/traces/{machine}.txt"
+        $"mods/iiex/tests/Data/goldens/iiex/traces/{machine}.txt"
       );
       if (DefinitionGoldens.WriteRequested) {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);

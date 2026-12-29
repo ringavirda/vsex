@@ -58,6 +58,7 @@ public class BreastWheelHandsTests {
           "mods",
           "iiex",
           "tests",
+          "Saves",
           "Migrations",
           "alpha",
           "iiex.BlockEntityBreastWheel.json"

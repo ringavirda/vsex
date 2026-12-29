@@ -8,7 +8,7 @@ import steps as S
 
 SET = sys.argv[1]
 OUT = sys.argv[2] if len(sys.argv) > 2 else SET
-TYPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../assets/iiex/blocktypes")
+TYPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../assets/iiex/blocktypes")
 
 # The codes a break returns at the salvage ratio (IiexBreakReturns.Lost); every other ingredient returns whole.
 LOST = ["game:burnedbrick-*", "game:refractorybrick-*", "game:mortar", "game:clay-*", "game:sand-*", "game:lime",

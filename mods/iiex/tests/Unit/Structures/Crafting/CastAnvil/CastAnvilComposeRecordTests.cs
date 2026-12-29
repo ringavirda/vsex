@@ -19,8 +19,8 @@ public class CastAnvilComposeRecordTests {
     "mods",
     "iiex",
     "tests",
-    "Blocks",
-    "CastAnvil",
+    "Data",
+    "goldens",
     "compose-record.txt"
   );
 

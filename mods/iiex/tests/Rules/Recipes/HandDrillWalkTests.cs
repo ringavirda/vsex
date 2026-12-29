@@ -47,7 +47,8 @@ public class HandDrillWalkTests {
             Path.Combine(
               RepoPaths.Mod("iiex"),
               "tests",
-              "Invariants",
+              "Rules",
+              "Lists",
               "craft-walk.json"
             )
           )

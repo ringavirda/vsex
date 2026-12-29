@@ -1,7 +1,7 @@
 """Writes casting-plant-foundry.json.
 
 The plant's layout is plant.py's. Reads casting-plant-blast.json and plant-air.json from the setups dir, and the
-recording Setups/Recordings/1.22/casting-plant-foundry.json beside tests/live: the pack's ends come from that
+recording Recordings/1.22/casting-plant-foundry.json beside tests/EndToEnd/live: the pack's ends come from that
 recording's end stacks, with PACK_ENDS laid over them, and BUMP is added to the gathered stacks.
 
 Usage: python3 -I casting-plant-foundry.py <setups dir> [<out dir>]; the out dir defaults to the setups dir.
@@ -440,7 +440,7 @@ pack = S.pack(
     ends={"stacks": {"iiex:metalchunk-pigiron": 2, "iiex:metalbit-pigiron": 20}},
 )
 
-RECFILE = os.path.join(SET, "..", "..", "Setups", "Recordings", "1.22", "casting-plant-foundry.json")
+RECFILE = os.path.join(SET, "..", "..", "Recordings", "1.22", "casting-plant-foundry.json")
 if os.path.exists(RECFILE):
     rec = json.load(open(RECFILE))["pack"]
     stacks = dict(rec["end"])

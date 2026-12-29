@@ -6,7 +6,7 @@ using ExpandedLib.Testing;
 
 namespace IronIndustryExpanded.Tests.Setups;
 
-/// <summary>The status findings the setups do not fail on, read from <c>tests/Invariants/status-known.txt</c>.</summary>
+/// <summary>The status findings the setups do not fail on, read from <c>tests/Rules/Lists/status-known.txt</c>.</summary>
 public static class StatusKnownFile {
   /// <summary>The known findings of the file: each line is <c>&lt;setup&gt;: &lt;finding&gt;</c>, a tab and the
   /// family lane that empties it; blank lines and lines opening with <c>#</c> are skipped.</summary>
@@ -20,7 +20,8 @@ public static class StatusKnownFile {
           "mods",
           "iiex",
           "tests",
-          "Invariants",
+          "Rules",
+          "Lists",
           "status-known.txt"
         )
       )

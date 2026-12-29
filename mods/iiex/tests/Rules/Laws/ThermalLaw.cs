@@ -242,6 +242,7 @@ public class ThermalLaw {
     string goldens = Path.Combine(
       RepoPaths.Mod("iiex"),
       "tests",
+      "Data",
       "goldens",
       "iiex",
       "treekeys"

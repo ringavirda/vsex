@@ -38,7 +38,7 @@ public class MachiningTextDumpTests(SharedIiex shared) {
         ]
       ) + "\n";
     string file = DefinitionGoldens.SolutionRelative(
-      "mods/iiex/tests/goldens/machiningtext.txt"
+      "mods/iiex/tests/Data/goldens/machiningtext.txt"
     );
     if (DefinitionGoldens.WriteRequested) {
       File.WriteAllText(file, actual);

@@ -132,7 +132,8 @@ public class MegablockBoxGuards {
           Path.Combine(
             RepoPaths.Mod("iiex"),
             "tests",
-            "Invariants",
+            "Rules",
+            "Lists",
             "megablock-boxes.json"
           )
         )

@@ -361,7 +361,7 @@ GRANTS = " Grants: the charging box until it is built, the rabble until it is fo
 
 def emit(name, description, steps, variants):
     """Writes <name>.json; its pack's ends come from the recording of the same name, where there is one."""
-    rec_file = os.path.join(SET, "..", "..", "Setups", "Recordings", "1.22", name + ".json")
+    rec_file = os.path.join(SET, "..", "..", "Recordings", "1.22", name + ".json")
     own = dict(pack)
     if os.path.exists(rec_file):
         rec = json.load(open(rec_file))["pack"]

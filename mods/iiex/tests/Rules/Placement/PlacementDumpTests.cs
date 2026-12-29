@@ -32,7 +32,7 @@ public class PlacementDumpTests(ITestOutputHelper output) {
       "iiex"
     );
     string folder = DefinitionGoldens.SolutionRelative(
-      "mods/iiex/tests/goldens/placements"
+      "mods/iiex/tests/Data/goldens/placements"
     );
 
     if (DefinitionGoldens.WriteRequested) {

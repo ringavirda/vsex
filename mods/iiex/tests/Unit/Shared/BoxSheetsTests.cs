@@ -11,7 +11,7 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The checked-in box sheets (<c>tests/boxsheets</c>) held to what the code gives. Rewrite them with
+/// <summary>The checked-in box sheets (<c>tests/Data/boxsheets</c>) held to what the code gives. Rewrite them with
 /// <c>EXMOD_WRITE_BOXSHEETS=1</c>.</summary>
 public class BoxSheetsTests {
   public static TheoryData<string> Codes() =>

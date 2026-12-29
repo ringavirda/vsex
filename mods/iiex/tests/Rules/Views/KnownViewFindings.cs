@@ -19,7 +19,8 @@ internal static class KnownViewFindings {
         Path.Combine(
           RepoPaths.Mod("iiex"),
           "tests",
-          "Views",
+          "Rules",
+          "Lists",
           "known-view-findings.json"
         )
       )

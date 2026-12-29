@@ -2,7 +2,7 @@
 four turns, their parts at every construction stage, alone and in a furnace, parts across a chunk edge, a block over
 each top, a chest of parts and a cupola door with stock in its tank.
 
-No gate runs these setups, so the out dir is a scratch folder under tests/live and the argument is required. Reads
+No gate runs these setups, so the out dir is a scratch folder under tests/EndToEnd/live and the argument is required. Reads
 cupola.json and blast-furnace-blowin.json from the setups dir for the two lit furnaces. Run the written setups in one
 server with -Keep and save the world while their plots stand.
 

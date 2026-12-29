@@ -53,7 +53,8 @@ public class StageBillGuards {
         Path.Combine(
           RepoPaths.Mod("iiex"),
           "tests",
-          "Construction",
+          "Rules",
+          "Lists",
           "drawn-parts.json"
         )
       )

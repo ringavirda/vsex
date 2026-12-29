@@ -73,7 +73,7 @@ public class FormingJobDumpTests(SharedIiex shared) {
     Assert.All(actual, c => Assert.True(c < 128, $"not ASCII: U+{(int)c:X4}"));
 
     string file = DefinitionGoldens.SolutionRelative(
-      "mods/iiex/tests/goldens/formingjobs.txt"
+      "mods/iiex/tests/Data/goldens/formingjobs.txt"
     );
     if (DefinitionGoldens.WriteRequested) {
       File.WriteAllText(file, actual);

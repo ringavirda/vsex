@@ -40,7 +40,8 @@ public class ClipActionGuards(ITestOutputHelper output) {
       Path.Combine(
         RepoPaths.Mod("iiex"),
         "tests",
-        "Invariants",
+        "Rules",
+        "Lists",
         "clip-actions.json"
       ),
       world => {
@@ -72,7 +73,8 @@ public class ClipActionGuards(ITestOutputHelper output) {
       Path.Combine(
         RepoPaths.Mod("iiex"),
         "tests",
-        "Invariants",
+        "Rules",
+        "Lists",
         "breastwheel-clip-actions.json"
       ),
       world => {

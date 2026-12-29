@@ -124,6 +124,7 @@ public abstract class SavedLineGearMesh(IiexWorld shared, bool l21First) {
       Path.Combine(
         RepoPaths.Mod("iiex"),
         "tests",
+        "Data",
         "playerbuilds",
         "linegear-mill.json"
       ),
