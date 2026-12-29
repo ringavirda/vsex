@@ -34,6 +34,7 @@ see the git history.
 - **For modders** (ExpandedLib): a production machine of a mod compiled against an exlib older than 0.9.0 now takes the `loaded` fast-forward mode unless its block or class names another.
 - **For modders** (ExpandedLib): the footprint of such a mod's filler host is laid at the angle its own `StructureAngle` or `BodyAngle` gives, not at its side's.
 - **For modders** (ExpandedLib): the snow cover of a block with a dash in its code is found only for exlib's blocks and those of a mod that lists exlib among its dependencies, and never for a block with a block entity in any of its covers.
+- **A network node with no `type` group** (ExpandedLib): `NetworkNodeContractCheck` names what refuses the placement and the entity behaviour that serves a block which is no piece of a run. It said the block can never be placed, also of one whose class places itself.
 
 ## [0.9.0] - 2026-12-29
 
