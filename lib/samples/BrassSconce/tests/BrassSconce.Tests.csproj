@@ -31,11 +31,18 @@
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="ExpandedLib" />
+    <PackageReference Include="ExpandedLib.Industry" />
     <PackageReference Include="ExpandedLib.Testing" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="../src/BrassSconce.csproj" />
+    <ProjectReference Include="../../LeverShear/src/LeverShear.csproj" />
+  </ItemGroup>
+
+  <!-- The shear's own test scene: a built shear, the player at it and the wheel that turns it. -->
+  <ItemGroup>
+    <Compile Include="../../LeverShear/tests/Support/Scene.cs" Link="Support/Scene.cs" />
   </ItemGroup>
 
 </Project>

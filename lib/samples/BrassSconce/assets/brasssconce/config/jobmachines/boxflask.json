@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "machine": "brasssconce:boxflask",
+  "name": "brasssconce:castingstation-boxflask",
+  "action": "brasssconce:jobmachine-boxflask-action",
+  "blocks": ["brasssconce:boxflask"],
+  "department": "foundry",
+  "work": "casting",
+  "data": {
+    "moulds": ["open"],
+    "sand": {
+      "base": "brasssconce:block/boxflask/sand-base",
+      "half": "brasssconce:block/boxflask/sand-half",
+      "item": "game:sand-*"
+    },
+    "surface": "exlib:casting/filling"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "brasssconce:boxflask/sconce",
+  "machine": "brasssconce:boxflask",
+  "inputs": [{ "type": "metal", "code": "brass", "quantity": 200 }],
+  "outputs": [{ "type": "item", "code": "brasssconce:sconcepair" }],
+  "needs": { "tool": "brasssconce:pattern-sconce" },
+  "show": { "filling": "brasssconce:block/boxflask/impression-sconce" },
+  "work": { "metals": ["game:ingot-brass"], "mould": "open" }
+}

@@ -1,0 +1,146 @@
+{
+  "code": "sconce",
+  "class": "BlockTorchHolder",
+  "entityClass": "TorchHolder",
+  "blockmaterial": "Metal",
+  "variantgroups": [
+    { "code": "state", "states": ["empty", "filled"] },
+    { "code": "side", "states": ["north", "east", "south", "west"] }
+  ],
+  "behaviors": [
+    { "name": "HorizontalAttachable", "properties": { "handleDrops": false } },
+    { "name": "Lockable" }
+  ],
+  "attributes": { "reinforcable": true },
+  "shapebytype": {
+    "*-north": { "base": "brasssconce:block/sconce/{state}", "rotateY": 0 },
+    "*-east": { "base": "brasssconce:block/sconce/{state}", "rotateY": 270 },
+    "*-south": { "base": "brasssconce:block/sconce/{state}", "rotateY": 180 },
+    "*-west": { "base": "brasssconce:block/sconce/{state}", "rotateY": 90 }
+  },
+  "selectionboxbytype": {
+    "*-empty-*": {
+      "x1": 0.375,
+      "y1": 0.1875,
+      "z1": 0,
+      "x2": 0.625,
+      "y2": 0.5625,
+      "z2": 0.3125,
+      "rotateYByType": { "*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90 }
+    },
+    "*-filled-*": {
+      "x1": 0.375,
+      "y1": 0.1875,
+      "z1": 0,
+      "x2": 0.625,
+      "y2": 0.875,
+      "z2": 0.3125,
+      "rotateYByType": { "*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90 }
+    }
+  },
+  "collisionbox": null,
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "lightHsvByType": { "*-filled-*": [4, 4, 14] },
+  "replaceable": 5001,
+  "resistance": 0.5,
+  "maxstacksize": 8,
+  "rainPermeable": true,
+  "dropsByType": {
+    "*-empty-*": [{ "type": "block", "code": "brasssconce:sconce-empty-north" }],
+    "*-filled-*": [
+      { "type": "block", "code": "brasssconce:sconce-empty-north" },
+      { "type": "block", "code": "game:torch-basic-lit-up" }
+    ]
+  },
+  "particlePropertiesByType": {
+    "*-filled-*": [
+      {
+        "hsvaColor": [
+          { "avg": 20, "var": 20 },
+          { "avg": 255, "var": 50 },
+          { "avg": 255, "var": 50 },
+          { "avg": 255, "var": 0 }
+        ],
+        "gravityEffect": { "dist": "invexp", "avg": -0.07, "var": 0.4 },
+        "posOffset": [
+          { "avg": 0, "var": 0.1 },
+          { "avg": 0, "var": 0 },
+          { "avg": 0, "var": 0.1 }
+        ],
+        "velocity": [
+          { "avg": 0, "var": 0.15 },
+          { "avg": 0.5, "var": 0.1 },
+          { "avg": 0, "var": 0.15 }
+        ],
+        "quantity": { "avg": 0.015 },
+        "size": { "avg": 0.4, "var": 0 },
+        "sizeEvolve": { "transform": "quadratic", "factor": -0.7 },
+        "lifeLength": { "avg": 1.5 },
+        "vertexFlags": 128
+      },
+      {
+        "hsvaColor": [
+          { "avg": 0, "var": 0 },
+          { "avg": 0, "var": 0 },
+          { "avg": 40, "var": 30 },
+          { "avg": 220, "var": 50 }
+        ],
+        "opacityEvolve": { "transform": "quadratic", "factor": -16 },
+        "gravityEffect": { "avg": 0, "var": 0 },
+        "posOffset": [
+          { "avg": 0, "var": 0.1 },
+          { "avg": 0, "var": 0 },
+          { "avg": 0, "var": 0.1 }
+        ],
+        "velocity": [
+          { "avg": 0, "var": 0.025 },
+          { "avg": 0.15, "var": 0.1 },
+          { "avg": 0, "var": 0.025 }
+        ],
+        "quantity": { "avg": 0.05 },
+        "size": { "avg": 0.25, "var": 0.05 },
+        "sizeEvolve": { "transform": "linear", "factor": 0.5 },
+        "particleModel": "Quad"
+      },
+      {
+        "hsvaColor": [
+          { "avg": 20, "var": 20 },
+          { "avg": 255, "var": 50 },
+          { "avg": 255, "var": 50 },
+          { "avg": 255, "var": 0 }
+        ],
+        "opacityEvolve": { "transform": "quadratic", "factor": -16 },
+        "gravityEffect": { "avg": 0, "var": 0 },
+        "posOffset": [
+          { "avg": 0, "var": 0.1 },
+          { "avg": 0, "var": 0 },
+          { "avg": 0, "var": 0.1 }
+        ],
+        "velocity": [
+          { "avg": 0, "var": 0.025 },
+          { "avg": 0.18, "var": 0.07 },
+          { "avg": 0, "var": 0.025 }
+        ],
+        "quantity": { "avg": 0.4 },
+        "size": { "avg": 0.25, "var": 0.05 },
+        "sizeEvolve": { "transform": "linear", "factor": 0.5 },
+        "lifeLength": { "avg": 0.5 },
+        "particleModel": "Quad",
+        "vertexFlags": 128
+      }
+    ]
+  },
+  "guiTransform": {
+    "rotation": { "x": -23, "y": 137, "z": 0 },
+    "origin": { "x": 0.5, "y": 0.375, "z": 0.16 },
+    "scale": 2.5
+  },
+  "groundTransform": {
+    "rotation": { "x": 0, "y": 0, "z": 90 },
+    "origin": { "x": 0.5, "y": 0.375, "z": 0.1 },
+    "scale": 4.5
+  },
+  "creativeinventory": { "general": ["*-empty-north"] }
+}
