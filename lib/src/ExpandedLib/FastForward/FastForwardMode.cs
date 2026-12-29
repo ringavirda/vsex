@@ -15,11 +15,14 @@ public enum FastForwardMode {
 }
 
 internal static class FastForwardModes {
-  /// <summary>The mode a block declares in its <c>fastForward</c> attribute, <c>"replay"</c>, <c>"off"</c> or <c>"loaded"</c>; <see cref="FastForwardMode.Replay"/> when absent or unrecognised.</summary>
+  /// <summary>The mode a block declares in its <c>fastForward</c> attribute, <c>"replay"</c>, <c>"off"</c> or <c>"loaded"</c>; absent or unrecognised, <see cref="FastForwardMode.Loaded"/> for a block of ppex or smex and <see cref="FastForwardMode.Replay"/> for any other.</summary>
   internal static FastForwardMode Of(Block? block) =>
-    block?.Attributes?["fastForward"]?.AsString("replay") switch {
+    block?.Attributes?["fastForward"]?.AsString() switch {
+      "replay" => FastForwardMode.Replay,
       "off" => FastForwardMode.Off,
       "loaded" => FastForwardMode.Loaded,
-      _ => FastForwardMode.Replay,
+      _ => block?.Code?.Domain is "ppex" or "smex"
+        ? FastForwardMode.Loaded
+        : FastForwardMode.Replay,
     };
 }
