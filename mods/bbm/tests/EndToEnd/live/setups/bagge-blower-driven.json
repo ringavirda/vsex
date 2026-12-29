@@ -1,0 +1,298 @@
+{
+  "setup": "bagge-blower-driven",
+  "description": "A north Bagge Blower, turned by an iron shaft, blows into an open cast main: 10 turns a minute give 130 L/s, its full 30 give 391 and 45 give 587, the air following the shaft past full speed. Stand-ins: the blower is completed by the setup and the shaft is turned by a source of the harness.",
+  "mods": [
+    "iiex",
+    "bbm"
+  ],
+  "game": "1.22",
+  "seconds": 60,
+  "steps": [
+    {
+      "place": {
+        "id": "blower",
+        "code": "bbm:blower-fire-n",
+        "at": [
+          20,
+          3,
+          20
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "place": {
+        "id": "shaft",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          26,
+          3,
+          21
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "main",
+        "code": "iiex:pipe-cast-straight-we",
+        "from": [
+          19,
+          7,
+          20
+        ],
+        "to": [
+          15,
+          7,
+          20
+        ],
+        "open": [
+          {
+            "at": [
+              19,
+              7,
+              20
+            ],
+            "face": "e"
+          },
+          {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "face": "w"
+          }
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "shaft"
+        },
+        "network": "mpshaft",
+        "speed": 1.0472,
+        "torque": 800000
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 19,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "member": "_lastSpeed",
+            "min": 1.037,
+            "max": 1.057
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.MediumType",
+            "equals": "Air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.FlowRate",
+            "min": 129.5,
+            "max": 131.5
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "info": {
+              "lang": "iiex:blower-info-blowing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 20,
+      "step": {
+        "power": {
+          "at": {
+            "of": "shaft"
+          },
+          "network": "mpshaft",
+          "speed": 3.1416,
+          "torque": 800000
+        }
+      }
+    },
+    {
+      "at": 39,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "member": "_lastSpeed",
+            "min": 3.132,
+            "max": 3.152
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.MediumType",
+            "equals": "Air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.FlowRate",
+            "min": 390.4,
+            "max": 392.4
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "info": {
+              "lang": "iiex:blower-info-blowing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": 40,
+      "step": {
+        "power": {
+          "at": {
+            "of": "shaft"
+          },
+          "network": "mpshaft",
+          "speed": 4.7124,
+          "torque": 800000
+        }
+      }
+    },
+    {
+      "at": 59,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "member": "_lastSpeed",
+            "min": 4.702,
+            "max": 4.722
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.MediumType",
+            "equals": "Air"
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.FlowRate",
+            "min": 586.1,
+            "max": 588.1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "blower"
+            },
+            "info": {
+              "lang": "iiex:blower-info-blowing"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "runs": {
+      "main": {}
+    },
+    "machines": {
+      "blower": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "blowing"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "turned",
+      "says": "the blower reads a turning shaft from the first second",
+      "always": {
+        "series": "blower.speed",
+        "min": 1.0
+      }
+    }
+  ]
+}
