@@ -22,8 +22,8 @@ public class DevToolsConfig : IExVersionedConfig {
   /// value too.</summary>
   public static readonly ExConfigMigration[] Migrations = [];
 
-  /// <summary>Whether <c>/exmod record start</c> may begin a recording on this server; off, only
-  /// <c>.exmod record</c> (the client half alone) still starts one. Read at <c>start</c>. Off by
-  /// default: a world that records sets it in <c>ex_values.json</c>.</summary>
-  public bool AllowPlayRecorder { get; set; } = false;
+  /// <summary>Whether every player may begin a recording with <c>/exmod record start</c>. Off, only a player with
+  /// <c>controlserver</c> may, and the others have <c>.exmod record</c>, the client half alone. Read at
+  /// <c>start</c>.</summary>
+  public bool AllowPlayRecorder { get; set; } = true;
 }

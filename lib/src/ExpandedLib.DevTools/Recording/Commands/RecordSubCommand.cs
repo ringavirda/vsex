@@ -79,7 +79,7 @@ internal static class RecordSubCommand {
   /// <param name="choice">For a player in creative mode or with <c>controlserver</c>, <c>touched</c> records touched
   /// blocks only and anything else everything, at once. For any other, <c>all</c> or <c>touched</c> begins within a
   /// minute of the prompt; anything else shows it.</param>
-  /// <param name="allowed">The <c>AllowPlayRecorder</c> switch; false refuses.</param>
+  /// <param name="allowed">The <c>AllowPlayRecorder</c> switch; false refuses a player without <c>controlserver</c>.</param>
   /// <param name="nowMs">The world's elapsed milliseconds.</param>
   /// <param name="lang">Language of the reply.</param>
   internal static TextCommandResult DispatchStart(
@@ -91,7 +91,7 @@ internal static class RecordSubCommand {
     long nowMs,
     string lang
   ) {
-    if (!allowed)
+    if (!allowed && !player.HasPrivilege(Privilege.controlserver))
       return TextCommandResult.Success(
         Lang.GetL(lang, RecorderLang.CommandRecordOff)
       );

@@ -29,7 +29,7 @@ behaviour lives in sub-commands. exlib ships these:
 | `/exmod verify [<mod>]` | server | Run the [content checks](Checks) - dangling codes, missing lang, pinned network nodes - for one mod or all. |
 | `/exmod heal` | server | Sweep loaded chunks and recreate orphaned block entities ([healing](Migrations-and-Healing)). |
 | `/exmod molten <metal> <units> [temperature]` | server | Fill the held vessel (an `IMoltenFillable`, such as iiex's shank ladle), or else the `ILiquidMetalSink` you look at (a cell of a multi-block flask pours into the flask, at the spot you look at), with molten metal; for a creative or op player. `<metal>` is a metal token such as `iron` or a full ingot code, the temperature defaults to the melting point plus 100 C, slag to 1500 C, and the reply says how many units went in. |
-| `/exmod record start [touched]`, `/exmod record mark [<note>]`, `/exmod record stop` | server | Needs the dev tools mod (`exlibdev`). Record a play session of both sides to a zip in `PlayRecordings` in the player's data folder: their actions, the blocks and machines within 16 blocks, chat, log lines and the mod list, with a screenshot at each mark. `touched` keeps only the blocks they touch. Off until `/exmod config exlibdev AllowPlayRecorder true`. |
+| `/exmod record start [touched]`, `/exmod record mark [<note>]`, `/exmod record stop` | server | Needs the dev tools mod (`exlibdev`). Record a play session of both sides to a zip in `PlayRecordings` in the player's data folder: their actions, the blocks and machines within 16 blocks, chat, log lines and the mod list, with a screenshot at each mark. `touched` keeps only the blocks they touch. After `/exmod config exlibdev AllowPlayRecorder false` only a player with `controlserver` can start it. |
 | `.exmod record start`, `.exmod record mark [<note>]`, `.exmod record stop` | client | Needs the dev tools mod. The same for the player's own client alone; needs no server setting. A recording is stopped by the form that started it. |
 | `.exmod network hi` / `.exmod network unhi` | client | Toggle the transparent per-network colour highlight ([block networks](Block-Networks)); requires `controlserver`. |
 | `.exmod measure [metric\|imperial]` | client | Switch the display unit system ([preference](Registries)). |
@@ -39,7 +39,7 @@ behaviour lives in sub-commands. exlib ships these:
 Both roots require only `chat`, so any player can read the help. Each server sub-command states its
 own privilege: `config`, `recipes`, `verify`, `heal` and `scenario` require `controlserver`, so an
 ordinary player on a multiplayer server cannot reach them, while `molten` is open to a creative
-player and checks creative or `controlserver` itself. `record` is open to every player once the server allows it; a survival player without `controlserver` is first shown what it keeps and asked to choose. Of the client sub-commands, `network` requires
+player and checks creative or `controlserver` itself. `record` is open to every player unless the server keeps it to `controlserver`; a survival player without `controlserver` is first shown what it keeps and asked to choose. Of the client sub-commands, `network` requires
 `controlserver` and the server drops a highlight request from any other player, since the view shows
 every network in the world; the others change nothing outside
 the player's own client.
