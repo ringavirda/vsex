@@ -11,7 +11,8 @@ namespace IronIndustryExpanded.Tests;
 /// <summary>The other hand's shape and layout of each drawing in <see cref="Pairs"/> are the drawing reflected
 /// across a plane of the principal cell, x = 8 or z = 8: every element's corners and every face's texels, at rest
 /// and at each keyframe of each clip, every cell and box of the layout, a moving part's included, and everything a
-/// reflection leaves alone as it stands.</summary>
+/// reflection leaves alone as it stands. The drawings in <see cref="ShapesAlone"/> have no layout, and the casing
+/// kinds in <see cref="Twins"/> need no second file, being each other's reflection in x = 8 as drawn.</summary>
 public class MirroredShapeGuards {
   private const double Tolerance = 1e-3;
 
@@ -85,6 +86,13 @@ public class MirroredShapeGuards {
   private const int X = 0;
   private const int Z = 2;
 
+  private static readonly double[,] Identity =
+  {
+    { 1, 0, 0 },
+    { 0, 1, 0 },
+    { 0, 0, 1 },
+  };
+
   /// <summary>Each drawing, the file of its other hand and the axis the mirror plane is normal to.</summary>
   public static TheoryData<string, string, int> Pairs =>
     new()
@@ -96,6 +104,34 @@ public class MirroredShapeGuards {
       { "forming/shaper", "forming/shapermirror", X },
       { "forming/nailcutter", "forming/nailcuttermirror", X },
       { "forming/shear", "forming/shearmirror", X },
+      { "furnace/puddlinghearth", "furnace/puddlinghearthmirror", X },
+      { "furnace/puddlingfirebox", "furnace/puddlingfireboxmirror", X },
+      { "furnace/puddlingroof", "furnace/puddlingroofmirror", X },
+    };
+
+  /// <summary>As <see cref="Pairs"/>, for drawings that are shapes only.</summary>
+  public static TheoryData<string, string, int> ShapesAlone =>
+    new()
+    {
+      { "furnace/casingoff", "furnace/casingoffmirror", X },
+      { "furnace/casingventoff", "furnace/casingventoffmirror", X },
+      { "furnace/casingtopoff", "furnace/casingtopoffmirror", X },
+      { "furnace/casingendtop", "furnace/casingendtopmirror", X },
+      { "furnace/casingrodonly", "furnace/casingrodonlymirror", X },
+    };
+
+  /// <summary>The shape each casing kind is drawn with and the one whose boxes are its reflection in x = 8, which
+  /// is the same file for a kind that is its own.</summary>
+  public static TheoryData<string, string> Twins =>
+    new()
+    {
+      { "casing", "casing" },
+      { "casingvent", "casingvent" },
+      { "casingtop", "casingtop" },
+      { "casingtopnorod", "casingtopnorod" },
+      { "casingend", "casingend" },
+      { "casingcornere", "casingcornerw" },
+      { "casingcornertope", "casingcornertopw" },
     };
 
   private static (JObject Drawn, JObject Mirror) Read(
@@ -112,6 +148,7 @@ public class MirroredShapeGuards {
 
   [Theory]
   [MemberData(nameof(Pairs))]
+  [MemberData(nameof(ShapesAlone))]
   public void The_mirrored_shape_is_the_drawing_reflected(
     string name,
     string opposite,
@@ -130,8 +167,8 @@ public class MirroredShapeGuards {
     Premise.NotEmpty(drawn["elements"]!, $"elements of {name}");
     Compare(drawn, mirror, new JObject(), new JObject(), axis, "rest", faults);
 
-    JArray clips = (JArray)drawn["animations"]!;
-    JArray mirrored = (JArray)mirror["animations"]!;
+    JArray clips = (JArray?)drawn["animations"] ?? [];
+    JArray mirrored = (JArray?)mirror["animations"] ?? [];
     Assert.Equal(clips.Count, mirrored.Count);
     foreach (var (clip, other) in clips.Zip(mirrored)) {
       if (
@@ -173,6 +210,46 @@ public class MirroredShapeGuards {
     var (drawn, mirror) = Read("layouts", name, opposite);
     var faults = Unreflected(drawn, mirror, axis);
     Assert.True(faults.Count == 0, Report(faults));
+  }
+
+  [Theory]
+  [MemberData(nameof(Twins))]
+  public void The_twin_casing_is_the_drawing_reflected_in_its_boxes(
+    string name,
+    string opposite
+  ) {
+    var (drawn, twin) = Read("shapes/furnace", name, opposite);
+    double[][][] boxes =
+    [
+      .. Drawn((JArray)drawn["elements"]!, Identity, [0, 0, 0])
+        .Select(box => box.Select(c => Across(c, X)).ToArray()),
+    ];
+    double[][][] others =
+    [
+      .. Drawn((JArray)twin["elements"]!, Identity, [0, 0, 0]),
+    ];
+
+    Premise.NotEmpty(boxes, $"boxes of {name}");
+    Assert.Equal(boxes.Length, others.Length);
+    Assert.True(
+      SameSet(boxes, others, (a, b) => SameSet(a, b, Near)),
+      $"{opposite} is not {name} reflected"
+    );
+  }
+
+  // The corners of every element that shows a face.
+  private static IEnumerable<double[][]> Drawn(
+    JArray elements,
+    double[,] turn,
+    double[] origin
+  ) {
+    foreach (JObject element in elements.Cast<JObject>()) {
+      var (r, o) = Frame(element, null, turn, origin);
+      if (element["faces"] is JObject { Count: > 0 })
+        yield return [.. Box(element, r, o)];
+      foreach (var box in Drawn((JArray?)element["children"] ?? [], r, o))
+        yield return box;
+    }
   }
 
   /// <summary>What keeps <paramref name="mirror"/> from being the layout <paramref name="drawn"/> reflected: keys beside
@@ -435,18 +512,12 @@ public class MirroredShapeGuards {
       }
     }
 
-    double[,] identity =
-    {
-      { 1, 0, 0 },
-      { 0, 1, 0 },
-      { 0, 0, 1 },
-    };
     Walk(
       (JArray)drawn["elements"]!,
       (JArray)mirror["elements"]!,
-      identity,
+      Identity,
       [0, 0, 0],
-      identity,
+      Identity,
       [0, 0, 0],
       ""
     );
@@ -586,12 +657,7 @@ public class MirroredShapeGuards {
         .Range(0, 3)
         .Select(i => (double?)element["rotationOrigin"]?[i] ?? 0),
     ];
-    double[,] turn =
-    {
-      { 1, 0, 0 },
-      { 0, 1, 0 },
-      { 0, 0, 1 },
-    };
+    double[,] turn = Identity;
     for (int axis = 0; axis < 3; axis++) {
       string key = "rotation" + "XYZ"[axis];
       double degrees =

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "stages": [
+    {
+      "name": "centring",
+      "elements": [ "Stage0", "Centring" ]
+    },
+    {
+      "name": "first-course",
+      "elements": [ "Stage1" ]
+    },
+    {
+      "name": "second-course",
+      "elements": [ "Stage2" ]
+    },
+    {
+      "name": "third-course",
+      "elements": [ "Stage3" ]
+    },
+    {
+      "name": "strike",
+      "elements": [],
+      "removes": [ "Centring" ]
+    }
+  ],
+  "cells": [
+    {
+      "at": [ 0, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 4, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 4, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -3, -1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ 1, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -1, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 2, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 2, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -2, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    },
+    {
+      "at": [ -3, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ]
+        }
+      ]
+    }
+  ]
+}
