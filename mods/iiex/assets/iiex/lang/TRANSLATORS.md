@@ -12,8 +12,8 @@ whatever is not translated shows in English.
 | Iron Industry Expanded: handbook articles | `mods/iiex/assets/iiex/handbook/en/` |
 | Iron Industry Expanded: world settings | `mods/iiex/assets/game/lang/worldconfig-en.json` |
 | Expanded Library: units, commands, shared messages | `lib/src/ExpandedLib/assets/exlib/lang/en.json` |
-| Bagge Blower: names and messages | `lib/samples/BaggeBlower/assets/bbm/lang/en.json` |
-| Bagge Blower: handbook article | `lib/samples/BaggeBlower/assets/bbm/handbook/en/` |
+| Bagge Blower: names and messages | `mods/bbm/assets/bbm/lang/en.json` |
+| Bagge Blower: handbook article | `mods/bbm/assets/bbm/handbook/en/` |
 
 Copy the English file or folder and name the copy by the game's code of your language: `de.json`, `handbook/de/`,
 `worldconfig-de.json`. Start with Expanded Library, which is short and holds the units, then the names of Iron Industry

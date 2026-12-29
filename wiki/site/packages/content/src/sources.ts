@@ -119,15 +119,15 @@ const TABLE: SourceRow[] = [
     key: "bbm",
     markdown: "wiki/pages/bbm",
     sidebar: null,
-    lang: "lib/samples/BaggeBlower/assets/bbm/lang/en.json",
-    dataDir: "lib/samples/BaggeBlower/assets/bbm",
+    lang: "mods/bbm/assets/bbm/lang/en.json",
+    dataDir: "mods/bbm/assets/bbm",
     logo: "wiki/site/packages/content/logos/bbm.jpg",
-    modinfo: "lib/samples/BaggeBlower/src/modinfo.json",
+    modinfo: "mods/bbm/src/modinfo.json",
     download: null,
     release: null,
     handbook: {
-      sources: "lib/samples/BaggeBlower/assets/bbm/handbook/en",
-      descriptors: "lib/samples/BaggeBlower/assets/bbm/config/handbook"
+      sources: "mods/bbm/assets/bbm/handbook/en",
+      descriptors: "mods/bbm/assets/bbm/config/handbook"
     },
     plants: null
   },
@@ -194,7 +194,7 @@ const SECTION_TABLE: SectionRow[] = [
 // whose filler is a golden of its test project.
 const DOMAIN_OWNERS: Record<string, string | { blocktypes: string[] }> = {
   iiex: "mods/iiex",
-  bbm: "lib/samples/BaggeBlower",
+  bbm: "mods/bbm",
   smex: "legacy/smex",
   ppex: "legacy/ppex",
   exlib: {

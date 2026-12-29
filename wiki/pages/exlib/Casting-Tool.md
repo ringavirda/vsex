@@ -38,7 +38,7 @@ The steps below need version 0.4.0 or later.
 
 ## The sample, step by step
 
-The sample [BaggeBlower](https://github.com/ringavirda/vsex/tree/main/lib/samples/BaggeBlower) holds a blowing
+The example mod [BaggeBlower](https://github.com/ringavirda/vsex/tree/main/mods/bbm) holds a blowing
 machine's drawing and its casting files. It pours at the flasks of
 [Iron Industry Expanded](https://github.com/ringavirda/vsex/tree/main/mods/iiex).
 What a player does with it is on [the machine's page](/current/bbm/machines/blower/).

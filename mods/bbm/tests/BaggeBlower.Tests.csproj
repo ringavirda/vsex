@@ -1,6 +1,5 @@
 <Project>
-  <!-- samples/ sits directly under this repo's root, so it would otherwise auto-inherit
-       Directory.Build.props/.targets the way every project below the root does; opted out
+  <!-- A project below the repo's root auto-inherits Directory.Build.props/.targets; opted out
        (ImportDirectoryBuildProps/Targets=false, and the explicit Sdk.props/Sdk.targets split that
        lets the props half take effect) so the explicit import below is the only source, not a
        second copy layered on top of the automatic one. -->
@@ -9,7 +8,7 @@
     <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-  <Import Project="../../../../Directory.Build.props" />
+  <Import Project="../../../Directory.Build.props" />
 
   <PropertyGroup>
     <TargetFramework>$(CurrentGameTfm)</TargetFramework>
@@ -61,22 +60,22 @@
 
   <ItemGroup>
     <ProjectReference Include="..\src\BaggeBlower.csproj" />
-    <!-- The sample depends on iiex, whose built assembly the load reads. iiex has no package. -->
+    <!-- The mod depends on iiex, whose built assembly the load reads. iiex has no package. -->
     <ProjectReference
-      Include="..\..\..\..\mods\iiex\src\IronIndustryExpanded.csproj"
+      Include="..\..\iiex\src\IronIndustryExpanded.csproj"
     />
   </ItemGroup>
   <ItemGroup>
     <Compile
-      Include="..\..\..\..\mods\iiex\tests\Fixtures\DrawnFootprint.cs"
+      Include="..\..\iiex\tests\Fixtures\DrawnFootprint.cs"
       Link="Fixtures\DrawnFootprint.cs"
     />
     <Compile
-      Include="..\..\..\..\mods\iiex\tests\Fixtures\CastingDump.cs"
+      Include="..\..\iiex\tests\Fixtures\CastingDump.cs"
       Link="Fixtures\CastingDump.cs"
     />
     <Compile
-      Include="..\..\..\..\mods\iiex\tests\Fixtures\ShaperBite.cs"
+      Include="..\..\iiex\tests\Fixtures\ShaperBite.cs"
       Link="Fixtures\ShaperBite.cs"
     />
   </ItemGroup>
@@ -87,7 +86,7 @@
        ($(ExlibRoot) != ''): in package mode the ExpandedLib PackageReference above pulls the same
        file in automatically, and importing both ways would double it up. -->
   <Import
-    Project="../../../build/ExpandedLib.targets"
+    Project="../../../lib/build/ExpandedLib.targets"
     Condition="'$(ExlibRoot)' != ''"
   />
 

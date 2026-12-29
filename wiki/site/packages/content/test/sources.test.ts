@@ -49,7 +49,7 @@ describe("resolveSources", () => {
       path.join(fixtureWorkspace, "wiki/drawings")
     ]);
     expect(source("bbm").shapeDirs).toEqual([
-      path.join(fixtureWorkspace, "lib/samples/BaggeBlower/assets/bbm/shapes"),
+      path.join(fixtureWorkspace, "mods/bbm/assets/bbm/shapes"),
       path.join(fixtureWorkspace, "wiki/drawings")
     ]);
     expect(source("smex").shapeDirs).toBe(null);
@@ -59,8 +59,8 @@ describe("resolveSources", () => {
   // Fails if bbm has no owner, or its goldens and assets are searched in the other order.
   it("searches a sample mod's goldens and then its shipped blocktypes", () => {
     expect(domainBlocktypeDirs("bbm", fixtureWorkspace)).toEqual([
-      path.join(fixtureWorkspace, "lib/samples/BaggeBlower/tests/goldens/bbm/blocktypes"),
-      path.join(fixtureWorkspace, "lib/samples/BaggeBlower/assets/bbm/blocktypes")
+      path.join(fixtureWorkspace, "mods/bbm/tests/goldens/bbm/blocktypes"),
+      path.join(fixtureWorkspace, "mods/bbm/assets/bbm/blocktypes")
     ]);
   });
 

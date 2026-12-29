@@ -5,7 +5,7 @@ using Xunit;
 
 namespace BaggeBlower.Tests;
 
-/// <summary>The sample after one game load: its mod info, its dependencies and its drawing.</summary>
+/// <summary>The mod after one game load: its mod info, its dependencies and its drawing.</summary>
 public class ModLoadTests : LoadedTest {
   [Fact]
   public void The_sample_loads_with_iiex_and_its_drawing() {

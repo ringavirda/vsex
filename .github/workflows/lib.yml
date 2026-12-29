@@ -60,17 +60,20 @@ jobs:
       - name: Cache Vintage Story install
         uses: actions/cache@v4
         with:
-          path: .game
-          key: vs-game-server-${{ steps.versions.outputs.game }}
+          path: |
+            .game
+            !.game/.cache
+          key: vs-game-client-${{ steps.versions.outputs.game }}
 
-      - name: Provision Vintage Story (server assemblies)
-        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind server
+      # The tests read the game's fonts and textures, which only the client archive ships.
+      - name: Provision Vintage Story (client)
+        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
 
       - name: Test
         uses: ./.github/actions/test
         with:
-          filter: FullyQualifiedName!~IronIndustryExpanded.&FullyQualifiedName!~ExpandedLib.Shapes.&FullyQualifiedName!~ExpandedLib.Assets.&FullyQualifiedName!~ExpandedLib.Verify.
-          assemblies: '(ExpandedLib|TwinTubBlower|BurdenMaker|RivetedPipes|SmokeStack|SashWeights|WasherPunch|BaggeBlower)\.Tests'
+          filter: FullyQualifiedName!~IronIndustryExpanded.&FullyQualifiedName!~BaggeBlower.&FullyQualifiedName!~ExpandedLib.Shapes.&FullyQualifiedName!~ExpandedLib.Assets.&FullyQualifiedName!~ExpandedLib.Verify.
+          assemblies: '(ExpandedLib|TwinTubBlower|BurdenMaker|RivetedPipes|SmokeStack|SashWeights|WasherPunch)\.Tests'
 
   smoke:
     runs-on: ubuntu-latest
@@ -101,7 +104,5 @@ jobs:
 
       - name: Smoke-test the dedicated server boot
         run: |
-          mods=$(ls -d lib/src/ExpandedLib/bin/Debug/Mods/mod lib/samples/*/src/bin/Debug/Mods/mod | grep -v /BaggeBlower/ | paste -sd,)
+          mods=$(ls -d lib/src/ExpandedLib/bin/Debug/Mods/mod lib/samples/*/src/bin/Debug/Mods/mod | paste -sd,)
           bash scripts/exmod.sh smoke -Mods "$mods"
-          # BaggeBlower depends on iiex, whose block entity keys and grade ladders clash with other samples'.
-          bash scripts/exmod.sh smoke -Mods lib/src/ExpandedLib/bin/Debug/Mods/mod,mods/iiex/src/bin/Debug/Mods/mod,lib/samples/BaggeBlower/src/bin/Debug/Mods/mod

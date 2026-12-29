@@ -14,7 +14,7 @@ namespace ExpandedLib.Tests;
 public class PageExampleTests {
   private static readonly string[] Sources =
   [
-    "lib/samples/BaggeBlower/src/BlockEntities/BlockEntityBaggeBlower.cs",
+    "mods/bbm/src/BlockEntities/BlockEntityBaggeBlower.cs",
     "lib/samples/RivetedPipes/src/RivetedPipesModSystem.cs",
     "lib/samples/WasherPunch/src/BlockEntities/BlockEntityWasherPunch.cs",
     "lib/samples/TwinTubBlower/src/BlockEntities/BlockEntityTwinTubBlower.cs",

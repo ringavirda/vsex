@@ -670,6 +670,7 @@ public class HarnessUseGuards {
     {
       Path.Combine(RepoPaths.Root, "lib", "tests"),
       Path.Combine(RepoPaths.Root, "lib", "samples"),
+      RepoPaths.Mod("bbm"),
       Path.Combine(RepoPaths.Root, "lib", "src", "ExpandedLib.Testing"),
     }
       .SelectMany(d =>

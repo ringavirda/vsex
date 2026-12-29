@@ -149,7 +149,7 @@ describe("addsOnlyFrame", () => {
 
 describe("the bricks of the blowing machine's bed", () => {
   const routes = parseRoutes(readFileSync(new URL("../../../../pages/bbm/_generated/routes.json", import.meta.url), "utf8"));
-  const text = readFileSync(new URL("../../../../../lib/samples/BaggeBlower/assets/bbm/blocktypes/blower.json", import.meta.url), "utf8");
+  const text = readFileSync(new URL("../../../../../mods/bbm/assets/bbm/blocktypes/blower.json", import.meta.url), "utf8");
   const golden = JSON5.parse<Golden & { variantgroups: { code: string; states: string[] }[] }>(text);
   const behaviour = golden.entityBehaviors.find((entry) => entry.name === "ExRightClickConstructable");
   const built: ConstructionStage[] = (behaviour?.properties.stages ?? []).map((stage) => ({

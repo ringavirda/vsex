@@ -1,7 +1,6 @@
 <Project>
-  <!-- samples/ sits directly under this repo's root, so unlike a mod under mods/ in the family repo
-       it would otherwise auto-inherit Directory.Build.props/.targets the way every project below
-       the root does. It deliberately opts out (ImportDirectoryBuildProps/Targets=false, and the
+  <!-- A project below the repo's root auto-inherits Directory.Build.props/.targets. This one
+       deliberately opts out (ImportDirectoryBuildProps/Targets=false, and the
        explicit Sdk.props/Sdk.targets split that lets the props half take effect) and imports the
        shared build files directly instead - the props here, the targets at the bottom of this file -
        which is exactly what a third-party mod's own project gets from the ExpandedLib package; see
@@ -23,7 +22,7 @@
          manifest and test-only settings this project has no use for.
          -p:ExlibRoot= (a global property) wins over this default and forces package mode. -->
     <ExlibRoot Condition="'$(ExlibRoot)' == ''"
-      >$(MSBuildThisFileDirectory)../../../</ExlibRoot>
+      >$(MSBuildThisFileDirectory)../../../lib/</ExlibRoot>
     <!-- Restore needs $(TargetFramework) (below, reading $(CurrentGameTfm)) before any package is
          present, so in package mode it can't come through ExpandedLib.props - the same reason the
          target framework list always stays in the consumer, never the package. Source mode's
@@ -33,7 +32,7 @@
       >net10.0</CurrentGameTfm>
   </PropertyGroup>
   <Import
-    Project="../../../build/ExpandedLib.props"
+    Project="../../../lib/build/ExpandedLib.props"
     Condition="'$(ExlibRoot)' != ''"
   />
 
@@ -103,7 +102,7 @@
        the assets/ content glob and the AdditionalFiles feed for ExLangKeyGenerator). Source mode
        only, same reason as the .props import above. -->
   <Import
-    Project="../../../build/ExpandedLib.targets"
+    Project="../../../lib/build/ExpandedLib.targets"
     Condition="'$(ExlibRoot)' != ''"
   />
 

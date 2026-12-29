@@ -3,7 +3,7 @@
 This page is for a modder who already has a project, or is about to make one, and wants exlib in
 it. It covers what exlib ships, where each piece comes from, and the handful of lines that wire it
 into a mod. If you would rather read a finished mod first, the
-[Bagge Blower](https://github.com/ringavirda/vsex/tree/main/lib/samples/BaggeBlower) is one, with its source, assets and tests.
+[Bagge Blower](https://github.com/ringavirda/vsex/tree/main/mods/bbm) is one, with its source, assets and tests.
 
 ## What ships, and where
 

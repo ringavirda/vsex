@@ -28,25 +28,30 @@ jobs:
       - name: Cache Vintage Story install
         uses: actions/cache@v4
         with:
-          path: .game
-          key: vs-game-server-${{ steps.versions.outputs.game }}
+          path: |
+            .game
+            !.game/.cache
+          key: vs-game-client-${{ steps.versions.outputs.game }}
 
-      - name: Provision Vintage Story (server assemblies)
-        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind server
+      # The tests read the game's fonts and textures, which only the client archive ships.
+      - name: Provision Vintage Story (client)
+        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
 
       - name: Test
         uses: ./.github/actions/test
         with:
-          filter: FullyQualifiedName~IronIndustryExpanded.
-          assemblies: 'IronIndustryExpanded\.Tests'
+          filter: FullyQualifiedName~IronIndustryExpanded.|FullyQualifiedName~BaggeBlower.
+          assemblies: '(IronIndustryExpanded|BaggeBlower)\.Tests'
 
       - name: Package (mod zips)
-        run: bash scripts/exmod.sh pack
+        run: |
+          bash scripts/exmod.sh pack
+          bash scripts/exmod.sh pack -Sample bbm
 
       - name: Collect release assets
         run: |
           mkdir -p dist/assets
-          cp dist/Releases/*/iiex_*.zip dist/assets/
+          cp dist/Releases/*/iiex_*.zip dist/Samples/*/bbm_*.zip dist/assets/
 
       - name: Upload the release assets
         uses: actions/upload-artifact@v4

@@ -70,7 +70,7 @@ public class EditorSchemaGuards {
   // Fails when a compact definition of a mod or a sample takes no schema.
   [Theory]
   [InlineData("mods/iiex/defs/shaper.json")]
-  [InlineData("lib/samples/BaggeBlower/defs/parts/frame.json")]
+  [InlineData("mods/bbm/defs/parts/frame.json")]
   public void A_compact_definition_takes_the_definition_schema(string path) =>
     Assert.Equal(["def.1"], Schemas(path));
 

@@ -45,7 +45,9 @@ against the library, with its own tests.
 | `SmokeStack` | a multiblock chimney on the pipe network |
 | `SashWeights` | a casting added in JSON |
 | `WasherPunch` | machine jobs from job files and from C# |
-| `BaggeBlower` | a mod that depends on iiex: a blowing machine built in stages, turned by a shaft and blowing a blast main, with its castings and their patterns |
+
+[Bagge Blower](https://github.com/ringavirda/vsex/tree/main/mods/bbm) is a whole published mod built on the
+library and on iiex: a blowing machine raised in stages, with its castings and their patterns.
 
 ## Supported surface
 

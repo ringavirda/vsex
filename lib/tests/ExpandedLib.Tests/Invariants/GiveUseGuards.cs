@@ -22,10 +22,10 @@ public class GiveUseGuards {
   // TryGiveItemstack.
   [Fact]
   public void Exlibs_stacks_all_go_through_ExDrops() {
-    string[] files = new[] { "src", "samples" }
+    string[] files = new[] { "lib/src", "lib/samples", "mods/bbm" }
       .SelectMany(dir =>
         Directory.EnumerateFiles(
-          Path.Combine(RepoPaths.Root, "lib", dir),
+          Path.Combine(RepoPaths.Root, dir),
           "*.cs",
           SearchOption.AllDirectories
         )

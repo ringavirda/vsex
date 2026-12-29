@@ -105,11 +105,11 @@ a multiblock chimney,
 station kind and pattern declared in JSON,
 [WasherPunch](https://github.com/ringavirda/vsex/tree/main/lib/samples/WasherPunch) a press
 that reads its work from job files and a drilling machine that cuts to an energy budget, and
-[BaggeBlower](https://github.com/ringavirda/vsex/tree/main/lib/samples/BaggeBlower) the drawing
+[BaggeBlower](https://github.com/ringavirda/vsex/tree/main/mods/bbm) the drawing
 of a blowing machine on top of iiex and its castings with their patterns, placed and built in stages, which a shaft turns
 to blow the blast main
 ([the player's pages](/current/bbm/)). To see a whole mod at once, start with that one: its
-[readme](https://github.com/ringavirda/vsex/tree/main/lib/samples/BaggeBlower#readme) says which file shows what.
+[readme](https://github.com/ringavirda/vsex/tree/main/mods/bbm#readme) says which file shows what.
 
 ## Accuracy
 

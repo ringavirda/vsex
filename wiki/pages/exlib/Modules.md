@@ -262,8 +262,8 @@ mod of its own called `industry` - the id nothing installs and nothing could eve
 ## Building a module of your own
 
 None of the samples - [Getting Started](Getting-Started) and [First
-Machine](First-Machine)'s `TwinTubBlower` and `BurdenMaker`, `RivetedPipes`, `SmokeStack`, `SashWeights`,
-`WasherPunch` and `BaggeBlower` - is a module; all seven are ordinary content mods built on exlib,
+Machine](First-Machine)'s `TwinTubBlower` and `BurdenMaker`, `RivetedPipes`, `SmokeStack`, `SashWeights`
+and `WasherPunch` - is a module; all six are ordinary content mods built on exlib,
 which is what most mods should be. Reach
 for a module when a second assembly is the point: a layer other mods extend, or a part of your own
 mod with its own build and version. `ExpandedLib.Industry` above is the one worked example in this

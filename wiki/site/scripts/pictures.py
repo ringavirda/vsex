@@ -634,7 +634,7 @@ def run_machine(tree: Path, name: str, ppu: int = 16):
 # Machines of a mod other than iiex, by page slug: the mod's asset folder, its blocktype file and its wiki folder. The
 # finished picture draws the parts of every stage.
 OTHERS = {
-    "blower": ("lib/samples/BaggeBlower/assets/bbm", "blower", "wiki/pages/bbm"),
+    "blower": ("mods/bbm/assets/bbm", "blower", "wiki/pages/bbm"),
 }
 
 

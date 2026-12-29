@@ -15,7 +15,7 @@ public sealed class LoadedGame : ICollectionFixture<LoadedGame.Held> {
   }
 }
 
-/// <summary>A test on the game loaded with the sample and its recipes, put back to how it loaded after each
+/// <summary>A test on the game loaded with the mod and its recipes, put back to how it loaded after each
 /// case.</summary>
 [Collection(LoadedGame.Name)]
 public abstract class LoadedTest : IDisposable {
