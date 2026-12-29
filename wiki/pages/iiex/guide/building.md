@@ -40,9 +40,13 @@ Most brickwork is laid with a trowel. Most of the rest wants a wrench or a hamme
    > 4x Board (any wood)
    >
    > 1x Iron nails & strips
+
+   ::pic{name=building-04.webp alt="A new office table, its block info open: 0 of 1 stages built, and the boards and nails it needs next"}
 5. **Put the materials in your hotbar.** Only the hotbar is read, the held slot first. What is in your bag behind it does not count.
 6. **Take the tool.** If the block info names one under Tool, hold it in your main hand.
 7. **Right click the part once.** The materials leave your hotbar, the tool wears a little and the part grows by one stage. Repeat until the block info has nothing left to ask.
+
+   ::pic{name=building-07.webp alt="The office table with its top laid, the one stage paid"}
 
    :key[rightmouse]
 :::
@@ -57,18 +61,30 @@ A stage is paid from one kind, the first that has enough on its own: the held sl
 
 A machine or a large part that can face more than one way shows in the world how it will stand while you hold it, and a right click does not set it down. Right click turns it a quarter round. Some machines, such as the breast wheel, the tub blast machine, the engine lathe, the shaping machine, the nail machine and the shearing machine, have two hands; sprint and right click changes from one to the other, and the held item's help shows Mirror when there is one. Sneak and right click places it as shown. What you chose stays until you put the item away. With one in your hand, a chest or a handle you click is not opened or worked: the machine turns instead. The ladle support is the exception: it looks to the ladle by itself, and a plain right click on a side of the ladle places it.
 
+::pic{name=building-10.webp alt="The engine lathe in the hand, shown on the ground as it will stand"}
+
+::pic{name=building-11.webp alt="The same lathe turned a quarter round"}
+
+::pic{name=building-12.webp alt="The other hand of the lathe, its gears at the right end"}
+
 ## See where it will reach
 
 :::steps
 8. **Show the outline.** Hold sneak and sprint and right click the part. A part that stands alone shows its footprint in amber. The same click hides it.
 
+   ::pic{name=building-08.webp alt="The footprint of a half-built engine lathe in amber"}
+
    :key[ctrl+shift+rightmouse]
 9. **Check a furnace.** On a furnace the same click shows every block still missing, each in the colour of the block it wants, a wrong block in red and an unfinished part in amber. The chat lists what is still needed under "Structure incomplete! Still needed:". The outline goes when the furnace is complete.
+
+   ::pic{name=building-09.webp alt="The outline of a puddling furnace: the missing walls and flue, the unfinished hearth in amber, and a plank slab in the way in red"}
 :::
 
 ## Take it apart
 
 Break the part and every stage you paid gives its materials back. Brick, mortar, clay, sand, lime, iron nails and strips and rivets come back at :value[RccBrokenDropsRatio]{as=percent}, everything else whole.
+
+::pic{name=building-13.webp alt="The parts of an engine lathe on the ground where it stood"}
 
 :::wrong{title="When the game refuses"}
 - :msg[game:ingameerror-missingstack]{0=1 1=Book} Your hotbar is short of what the stage names. The count and the name are those of the stage.
