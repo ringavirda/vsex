@@ -17,10 +17,16 @@
       <HintPath>$(GamePath)/VintagestoryAPI.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <!-- Vanilla's ignition and heat source interfaces. -->
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(GamePath)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="ExpandedLib" ExcludeAssets="runtime" />
+    <PackageReference Include="ExpandedLib.Industry" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup>
