@@ -32,7 +32,9 @@ public sealed class CrucibleFillerLockTests : IDisposable {
     _world.StartModSystem<ModSystemBlockReinforcement>();
     _world.RegisterItem("game:ingot-iron", 1500f);
     var block = TestBlocks.Configure(new Block(), "exlibtest:sink", 40);
-    block.BlockBehaviors = [new BlockBehaviorLockable(block)];
+    var lockable = new BlockBehaviorLockable(block);
+    block.BlockBehaviors = [lockable];
+    block.CollectibleBehaviors = [lockable];
     _world.Place(Principal, block, _sink);
     _world.Attach(_sink);
     var filler = new BlockEntityStructureFiller {
