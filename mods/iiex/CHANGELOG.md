@@ -21,6 +21,7 @@ removed from inventories and chests. For an old world, wait or start a new one.
 
 ### Fixed
 
+- A padlock on the molten canal's start keeps a stranger from pouring a crucible or a shank ladle into it.
 - A furnace's build outline shows its empty brick cells in the brick it is laid in.
 - A large machine, a vice, a drawing board, a cope, a workbench piece, a parked ladle, a size 2 pulley, an L21 line gear or the cap and courses of a cupola's chimney can no longer reach into another player's land claim. Machines that already do keep working.
 - With a diagram in the workbench, boards laid for its work are no longer cut into cogs.

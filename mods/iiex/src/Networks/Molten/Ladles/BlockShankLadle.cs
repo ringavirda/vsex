@@ -472,6 +472,9 @@ public partial class BlockShankLadle
   /// <summary>Error: a pour aimed at a sink from a ladle that carries no metal.</summary>
   public const string AimEmptyError = "iiex-ladle-aimempty";
 
+  // The game's own code, whose line is game:ingameerror-locked.
+  private const string LockedError = "locked";
+
   /// <summary>Error: a pour aimed at a sink while the ladle's metal is below its melting point.</summary>
   public const string AimColdError = "iiex-ladle-aimcold";
 
@@ -622,9 +625,21 @@ public partial class BlockShankLadle
     if (
       blockSel == null
       || slot.Itemstack == null
-      || MoltenSinks.SinkAt(world, blockSel.Position, out _) is not { } found
+      || MoltenSinks.SinkAt(world, blockSel.Position, out Vec3i offset)
+        is not { } found
     )
       return false;
+    if (
+      byEntity is EntityPlayer { Player: { } player }
+      && BlockLock.TakingRefusal(
+        world,
+        player,
+        blockSel.Position.AddCopy(-offset.X, -offset.Y, -offset.Z)
+      ) == "exlib-handassembly-locked"
+    ) {
+      refusal = LockedError;
+      return false;
+    }
     (ItemStack? content, int carried) = MoltenContents.Read(
       slot.Itemstack,
       MoltenContents.BarrelUnitsKey,
@@ -693,8 +708,14 @@ public partial class BlockShankLadle
           out string? refusal
         )
       ) {
+        // Without the sneak key the client has clicked the aimed block first, and a locked one has told the player.
+        bool told =
+          refusal == LockedError
+          && !byEntity.Controls.ShiftKey
+          && offset.Equals(new Vec3i(0, 0, 0));
         if (
           refusal != null
+          && !told
           && byEntity.World.Side == EnumAppSide.Server
           && (byEntity as EntityPlayer)?.Player is IServerPlayer server
         )

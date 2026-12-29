@@ -665,7 +665,7 @@ public abstract class BlockNetworkNode
   #endregion
 
   #region IWrenchOrientable
-  /// <summary>Cycles the block's orientation through <see cref="GetWrenchOrientations"/> and re-registers the node in the network graph. On a laid part it does nothing. On a fixed piece it cycles nothing: a server click without sneak that is not a weep re-make takes off the cap of the end nearest the hit point, and tells the player a refusal.</summary>
+  /// <summary>Cycles the block's orientation through <see cref="GetWrenchOrientations"/> and re-registers the node in the network graph. On a laid part it does nothing, and a node a padlock keeps the player off is not turned. On a fixed piece it cycles nothing: a server click without sneak that is not a weep re-make takes off the cap of the end nearest the hit point, and tells the player a refusal.</summary>
   public virtual void Rotate(
     EntityAgent byEntity,
     BlockSelection blockSel,
@@ -696,6 +696,19 @@ public abstract class BlockNetworkNode
           is { } refusal
       )
         HandAssemblyServer.Tell(world, player, refusal.Code, refusal.Args);
+      return;
+    }
+
+    if (
+      byEntity is EntityPlayer { Player: { } holder }
+      && BlockLock.Bars(world, holder, pos, takes: false) is { } barred
+    ) {
+      // A right click, dir under 0, without the sneak key has clicked the block first, and a locked one has told.
+      if (
+        holder is IServerPlayer told
+        && (byEntity.Controls.ShiftKey || dir > 0)
+      )
+        HandAssemblyServer.Tell(world, told, barred);
       return;
     }
 

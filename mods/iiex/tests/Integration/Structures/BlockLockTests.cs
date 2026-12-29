@@ -10,6 +10,7 @@ using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 using IronIndustryExpanded.Networks.Pipes.Fittings;
 using IronIndustryExpanded.Structures.Crafting.CastAnvil;
 using NSubstitute;
@@ -55,12 +56,14 @@ public class BlockLockTests {
   internal static void Padlock(
     TestWorld world,
     BlockPos pos,
-    bool locked = true
+    bool locked = true,
+    int group = 0
   ) {
     byte[] data = SerializerUtil.Serialize(
       new Dictionary<int, BlockReinforcement> {
         [(pos.Y % 32 << 16) | (pos.Z % 32 << 8) | (pos.X % 32)] = new() {
           PlayerUID = world.Player(Owner).Player.PlayerUID,
+          GroupUid = group,
           Strength = 1,
           Locked = locked,
         },
@@ -253,6 +256,137 @@ public class BlockLockTests {
     Assert.Equal(sets, Click(world, block, player));
 
     Assert.Equal(sets, ((BlockEntityMoltenCanalTap)be).IsMold);
+  }
+
+  // Fails when a crucible's or a ladle's pour asks no padlock (mutants: CrucibleLockPatch.StepPrefix answers true; the
+  // padlock dropped from BlockShankLadle.TryAim, or compared with another code).
+  [Theory]
+  [InlineData("crucible", Owner, false, true)]
+  [InlineData("crucible", Owner, true, true)]
+  [InlineData("crucible", "member", false, true)]
+  [InlineData("crucible", "member", true, true)]
+  [InlineData("crucible", "stranger", false, false)]
+  [InlineData("crucible", "stranger", true, false)]
+  [InlineData("ladle", Owner, false, true)]
+  [InlineData("ladle", Owner, true, true)]
+  [InlineData("ladle", "member", false, true)]
+  [InlineData("ladle", "member", true, true)]
+  [InlineData("ladle", "stranger", false, false)]
+  [InlineData("ladle", "stranger", true, false)]
+  public void A_locked_canal_start_takes_metal_from_its_owner_and_group_only(
+    string vessel,
+    string who,
+    bool sneak,
+    bool pours
+  ) {
+    using var patches = new HarmonyFixture(
+      "iiextest.pourlock",
+      typeof(IndustryModule).Assembly
+    );
+    var (world, block, be) = Canal(
+      BlockMoltenCanalStart.Definitions("iiex"),
+      "iiex:molten-canal-start-red-s"
+    );
+    using var _ = world;
+    Padlock(world, At, group: 7);
+    TestPlayer player = Player(world, who);
+    if (who == "member")
+      player.Player.GetGroup(7).Returns(new PlayerGroupMembership());
+    ItemStack held = Vessel(world, vessel);
+    player.Hold(held);
+    var aim = new BlockSelection {
+      Position = At.Copy(),
+      Face = BlockFacing.UP,
+      HitPosition = new Vec3d(0.5, 1, 0.5),
+    };
+    player.Entity.Controls.ShiftKey = sneak;
+
+    if (!sneak)
+      Assert.False(Click(world, block, player));
+    var slot = new DummySlot(held);
+    var handling = EnumHandHandling.NotHandled;
+    held.Collectible.OnHeldInteractStart(
+      slot,
+      player.Entity,
+      aim,
+      null,
+      true,
+      ref handling
+    );
+    held.Collectible.OnHeldInteractStep(1f, slot, player.Entity, aim, null);
+
+    Assert.Equal(pours, ((BlockEntityMoltenCanalStart)be).CellAmount > 0);
+  }
+
+  // Fails when a refused ladle says nothing, or says again what the canal's own click has said (mutants: told always
+  // false; its cell term dropped, so a filler cell stays silent).
+  [Theory]
+  [InlineData(0, true, 1)]
+  [InlineData(0, false, 0)]
+  [InlineData(1, false, 1)]
+  public void A_ladle_refused_by_a_padlock_tells_what_the_canals_click_has_not(
+    int east,
+    bool sneak,
+    int told
+  ) {
+    var (world, _, _) = Canal(
+      BlockMoltenCanalStart.Definitions("iiex"),
+      "iiex:molten-canal-start-red-s"
+    );
+    using var disposed = world;
+    Padlock(world, At);
+    TestPlayer player = Player(world, "stranger");
+    world.Place(
+      At.EastCopy(),
+      TestBlocks.Configure(
+        new BlockStructureFiller(),
+        "exlib:structurefiller",
+        162
+      ),
+      new BlockEntityStructureFiller { Principal = At.Copy() }
+    );
+
+    player.UseHeld(
+      At.AddCopy(east, 0, 0),
+      Vessel(world, "ladle"),
+      null,
+      BlockFacing.UP,
+      sneak,
+      false,
+      2f
+    );
+
+    ((IServerPlayer)player.Player).Received(told).SendIngameError("locked");
+  }
+
+  private static ItemStack Vessel(TestWorld world, string vessel) {
+    const string iron = "game:ingot-iron";
+    if (world.World.GetItem(new AssetLocation(iron)) == null)
+      world.RegisterItem(iron, 1500f);
+    ItemStack metal = MoltenMetal.CreateStack(world.World, iron, 1700f)!;
+    if (vessel == "ladle") {
+      var ladle = new ItemStack(
+        TestBlocks.Configure(
+          new BlockShankLadle(),
+          "iiex:molten-shankladle-riveted-dried-n",
+          160,
+          ("construction", "riveted"),
+          ("daub", "dried"),
+          ("side", "n")
+        )
+      );
+      MoltenContents.Write(ladle, MoltenContents.BarrelUnitsKey, metal, 100);
+      return ladle;
+    }
+    var crucible = TestBlocks.Configure(
+      new BlockSmeltedContainer(),
+      "game:crucible-blue-smelted",
+      161
+    );
+    var stack = new ItemStack(crucible);
+    crucible.SetContents(stack, metal, 100);
+    crucible.SetTemperature(world.World, stack, 1700f);
+    return stack;
   }
 
   // Fails when the canal draws a plate without asking the padlock.

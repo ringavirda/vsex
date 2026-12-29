@@ -63,17 +63,34 @@ internal static class CrucibleFillerPourPatch {
   }
 
   private static ILiquidMetalSink? SinkFor(IBlockAccessor blocks, BlockPos pos) {
-    BlockEntity? at = blocks.GetBlockEntity(pos);
-    if (at is ILiquidMetalSink own)
-      return own;
-    return
-      at is BlockEntityStructureFiller { Principal: { } principal }
-      && blocks.GetBlockEntity(principal) is ILiquidMetalSink sink
-      ? new FillerSink(
+    ILiquidMetalSink? sink = SinkAt(blocks, pos, out BlockPos at);
+    return sink == null || at == pos
+      ? sink
+      : new FillerSink(
         sink,
-        new Vec3i(pos.X - principal.X, pos.Y - principal.Y, pos.Z - principal.Z)
-      )
-      : null;
+        new Vec3i(pos.X - at.X, pos.Y - at.Y, pos.Z - at.Z)
+      );
+  }
+
+  /// <summary>The sink a crucible aimed at a cell pours into: the cell's own block entity, or a structure filler's
+  /// principal.</summary>
+  /// <param name="blocks">The blocks the cell is among.</param>
+  /// <param name="pos">The aimed cell.</param>
+  /// <param name="at">Receives the sink's own cell; <paramref name="pos"/> itself when the cell is no filler's.</param>
+  /// <returns>The sink, or null when the cell takes no pour.</returns>
+  internal static ILiquidMetalSink? SinkAt(
+    IBlockAccessor blocks,
+    BlockPos pos,
+    out BlockPos at
+  ) {
+    at = pos;
+    BlockEntity? aimed = blocks.GetBlockEntity(pos);
+    if (aimed is ILiquidMetalSink own)
+      return own;
+    if (aimed is not BlockEntityStructureFiller { Principal: { } principal })
+      return null;
+    at = principal;
+    return blocks.GetBlockEntity(principal) as ILiquidMetalSink;
   }
 
   // The principal's sink as seen from a filler cell: a hit in that cell is offset into the principal's.

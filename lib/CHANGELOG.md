@@ -20,6 +20,8 @@ see the git history.
 ### Fixed
 
 - **exlib's assets and texts in a mod's own repository** (ExpandedLib.Testing): the package copies exlib's `modinfo.json` and assets into `exlib/` of the test output, and a harness world and `RealLang` read them there when the repository holds no exlib. A world loaded none of exlib's shapes, patches and texts, with no message, and `RealLang` answered with bare keys, as `exlib:unit-celsius`.
+- **A padlock holds against a crucible** (ExpandedLib.Industry): a player a padlock keeps off a block that takes liquid metal can no longer pour a crucible into it, at the block or through a filler cell, sneaking or not. The refused player is shown the game's line.
+- **A padlock holds against the wrench** (ExpandedLib): a player a padlock keeps off a network block, such as a pipe or a valve, can no longer turn it with a wrench. The refused player is shown the game's line.
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
 - **Stages paid in two materials** (ExpandedLib): where several construction stages store their material under one key, the first paid stage picks it and the later ones take that material alone, which the help and the block info name. Such a machine could be paid in iron and then in steel, and breaking it gave steel for every stage. A machine already built that way can be finished in the last material it was paid in.
