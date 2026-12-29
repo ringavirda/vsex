@@ -268,8 +268,8 @@ public class BlockFilledMegastructure
     );
 
   /// <summary>Refuses with the code of <see cref="IMegablockPlacement.SiteRefusal"/> when the block implements it
-  /// and names one, then as any block does, then with <c>notenoughspace</c> or <c>entityintersecting</c> for the
-  /// footprint.</summary>
+  /// and names one, then as any block does, then with <c>claimed</c>, <c>notenoughspace</c> or
+  /// <c>entityintersecting</c> for the footprint.</summary>
   public override bool CanPlaceBlock(
     IWorldAccessor world,
     IPlayer byPlayer,
@@ -284,7 +284,13 @@ public class BlockFilledMegastructure
       return false;
 
     if (
-      MegablockPlacing.Refusal(world, this, this, blockSel.Position) is { } taken
+      MegablockPlacing.Refusal(
+        world,
+        this,
+        this,
+        blockSel.Position,
+        byPlayer
+      ) is { } taken
     ) {
       failureCode = taken;
       return false;

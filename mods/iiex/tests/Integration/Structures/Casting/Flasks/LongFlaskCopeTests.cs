@@ -608,6 +608,33 @@ public partial class LongFlaskCopeTests {
   }
 
   [Fact]
+  // Fails when a cope is fitted into another player's claim, paid for, or refused without naming the owner.
+  public void A_claimed_cope_cell_refuses_the_fitting_and_pays_nothing() {
+    Rig rig = PayCasts();
+    BlockPos cell = Cell("n", 2, 1, -2);
+    rig.World.World.Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        Arg.Any<EnumBlockAccessFlags>()
+      )
+      .Returns(EnumWorldAccessResponse.LandClaimed);
+    Hold(rig, Hardware());
+
+    ClickBody(rig);
+
+    Assert.False(rig.Flask.CopeFitted);
+    Assert.Equal(6, Stage(rig));
+    Assert.False(Slot(rig, 0).Empty);
+    Assert.All(CopeCellsAt("n"), c => Assert.False(IsFiller(rig, c)));
+    rig.World.World.Claims.Received()
+      .TryAccess(
+        rig.Player.Player,
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        EnumBlockAccessFlags.BuildOrBreak
+      );
+  }
+
+  [Fact]
   // Fails when a fitting over a taken cell is refused without a word, or with another refusal's.
   public void A_taken_cope_cell_is_named_in_the_refusal() {
     Rig rig = PayCasts();

@@ -285,6 +285,38 @@ public class OfficeTableChangeTests {
     Assert.Equal(2, Held(player).Length);
   }
 
+  private static void ClaimCell(TestWorld world, BlockPos cell) =>
+    world
+      .World.Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        Arg.Any<EnumBlockAccessFlags>()
+      )
+      .Returns(EnumWorldAccessResponse.LandClaimed);
+
+  // Fails when the board is fitted into another player's claim, takes the payment, or does not name the owner.
+  [Fact]
+  public void A_claim_over_the_left_half_refuses_the_board() {
+    var (world, block, _, player, pos) = Bare();
+    PayTop(world, player, pos);
+    BlockPos cell = Cell(block, pos, 0, 1);
+    ClaimCell(world, cell);
+    Hand(player, Plank(world, "oak"), Nails(world));
+
+    Click(world, player, pos);
+
+    Assert.Equal(Bare_, At(world, pos));
+    Assert.Empty(Errors(player));
+    Assert.Equal(2, Held(player).Length);
+    world
+      .World.Claims.Received()
+      .TryAccess(
+        player.Player,
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        EnumBlockAccessFlags.BuildOrBreak
+      );
+  }
+
   // Fails when the cell over the left half is checked for the book too (mutant: the board's cells checked for
   // every target).
   [Fact]

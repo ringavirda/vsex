@@ -91,7 +91,20 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
     List<FillerCell> cells = mega.ReservedCellsAt(world, placing.Position);
     List<BlockPos> refusing = StructureFillers.RefusingCells(world, cells);
     Block principal = world.BlockAccessor.GetBlock(placing.Position);
-    bool principalClear = principal.Id == 0 || principal.IsReplacableBy(placed);
+    List<BlockPos> claimed = StructureFillers.ClaimedCells(
+      world,
+      cells,
+      player
+    );
+    bool principalClaimed =
+      world.Claims.TestAccess(
+        player,
+        placing.Position,
+        EnumBlockAccessFlags.BuildOrBreak
+      ) != EnumWorldAccessResponse.Granted;
+    bool principalClear =
+      !principalClaimed
+      && (principal.Id == 0 || principal.IsReplacableBy(placed));
 
     if (principalClear)
       clear.Add(placing.Position.Copy());
@@ -100,7 +113,11 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
     foreach (FillerCell cell in cells) {
       if (cell.Pos.Equals(placing.Position))
         continue;
-      (refusing.Contains(cell.Pos) ? refuse : clear).Add(cell.Pos.Copy());
+      (
+        refusing.Contains(cell.Pos) || claimed.Contains(cell.Pos)
+          ? refuse
+          : clear
+      ).Add(cell.Pos.Copy());
     }
 
     if (StandingOf(world, held, selection)) {
@@ -119,6 +136,8 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
     }
     if (refuse.Count == 0)
       return (clear, refuse, null);
+    if (principalClaimed || claimed.Count > 0)
+      return (clear, refuse, "game:placefailure-claimed");
     bool taken = refuse.Exists(pos =>
       world.BlockAccessor.GetBlock(pos) is BlockStructureFiller
     );

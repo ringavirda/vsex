@@ -5,6 +5,7 @@ using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -113,17 +114,18 @@ public partial class BlockSteamHammer
     if (!base.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode))
       return false;
 
-    if (!StructureFillers.CanPlace(world, FootprintCells(blockSel.Position))) {
+    List<FillerCell> cells = FootprintCells(blockSel.Position);
+    if (CellClaims.Refuse(world, byPlayer, cells)) {
+      failureCode = "claimed";
+      return false;
+    }
+    if (!StructureFillers.CanPlace(world, cells, byPlayer)) {
       failureCode = "notenoughspace";
       return false;
     }
     if (
-      StructureFillers.EntityInTheWay(
-        world,
-        this,
-        blockSel.Position,
-        FootprintCells(blockSel.Position)
-      ) != null
+      StructureFillers.EntityInTheWay(world, this, blockSel.Position, cells)
+      != null
     ) {
       failureCode = "entityintersecting";
       return false;

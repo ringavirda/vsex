@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using ExpandedLib.DevTools;
 using ExpandedLib.Industry;
 using ExpandedLib.Testing;
@@ -149,6 +150,59 @@ public class SourceLawGuards(ITestOutputHelper output) {
       new()
     );
 
+  // Fails when a footprint is checked with the two-argument CanPlace, which asks no land claim, outside the
+  // room rule the claim is added to.
+  [Fact]
+  public void A_footprint_is_checked_for_the_player_who_lays_it() {
+    const string call = "StructureFillers.CanPlace(";
+    IEnumerable<string> mods = Directory
+      .EnumerateDirectories(Path.Combine(RepoPaths.Root, "mods"))
+      .Select(mod => Path.Combine(mod, "src"))
+      .Where(Directory.Exists)
+      .SelectMany(Sources);
+    int read = 0;
+    List<string> unasked = [];
+    foreach (string file in Sources().Concat(mods)) {
+      string code = HarnessUse.CodeOnly(File.ReadAllText(file));
+      for (
+        int at = code.IndexOf(call, StringComparison.Ordinal);
+        at >= 0;
+        at = code.IndexOf(call, at + 1, StringComparison.Ordinal)
+      ) {
+        read++;
+        if (ArgumentCount(code, at + call.Length) == 2 && !RoomRule(code, at))
+          unasked.Add(
+            Path.GetFileName(file) + ": " + code[at..].Split('\n')[0]
+          );
+      }
+    }
+    Xunit.Assert.True(read > 0);
+    Xunit.Assert.Empty(unasked);
+  }
+
+  private static bool RoomRule(string code, int at) =>
+    Regex.IsMatch(
+      code[..at],
+      @"\bHasRoom(At)?\(\s*IWorldAccessor world,\s*BlockPos pos\s*\)\s*=>\s*$"
+    );
+
+  // The arguments of the call whose list opens before from, a trailing comma not counted.
+  private static int ArgumentCount(string code, int from) {
+    int depth = 0;
+    int count = 1;
+    for (int i = from; i < code.Length; i++) {
+      char c = code[i];
+      if (c is '(' or '[' or '{')
+        depth++;
+      else if (c is ')' or ']' or '}') {
+        if (depth-- == 0)
+          break;
+      } else if (c == ',' && depth == 0)
+        count++;
+    }
+    return count;
+  }
+
   private const string CheckpointFile =
     "a scenario checkpoint's JSON beside the saved world it is read back over, in no block's tree";
 
@@ -174,12 +228,11 @@ public class SourceLawGuards(ITestOutputHelper output) {
   }
 
   private static string[] Sources() =>
+    Sources(Path.Combine(RepoPaths.Root, "lib", "src"));
+
+  private static string[] Sources(string root) =>
     Directory
-      .EnumerateFiles(
-        Path.Combine(RepoPaths.Root, "lib", "src"),
-        "*.cs",
-        SearchOption.AllDirectories
-      )
+      .EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
       .Where(f =>
         !f.Contains("/bin/", StringComparison.Ordinal)
         && !f.Contains("/obj/", StringComparison.Ordinal)

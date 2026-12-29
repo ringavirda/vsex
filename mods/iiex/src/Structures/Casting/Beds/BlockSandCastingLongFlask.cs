@@ -9,6 +9,7 @@ using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Items.Castings;
 using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Shared;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -406,8 +407,11 @@ public partial class BlockSandCastingLongFlask
       return Drag(click);
 
     List<FillerCell> cells = CopeCells(world, pos);
+    if (cell.CopeStageNext && CellClaims.Refuse(world, click.Player, cells))
+      return ClickAnswer.Taken;
     bool cellsFree =
-      !cell.CopeStageNext || StructureFillers.CanPlace(world, cells);
+      !cell.CopeStageNext
+      || StructureFillers.CanPlace(world, cells, click.Player);
     if (cell.RefusesFit(click.Player, cellsFree))
       return ClickAnswer.Taken;
 

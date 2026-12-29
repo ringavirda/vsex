@@ -99,6 +99,18 @@ public interface IMegablockFootprint {
   /// single cell is to blame.</returns>
   bool HasRoomAt(IWorldAccessor world, BlockPos pos);
 
+  /// <summary>Whether a principal at <paramref name="pos"/> finds room for its fillers and no filler cell is in a
+  /// land claim that shuts <paramref name="player"/> out, see <see cref="StructureFillers.ClaimedCells"/>.</summary>
+  /// <param name="world">The world the placement is in; read only.</param>
+  /// <param name="pos">The principal cell, in world coordinates.</param>
+  /// <param name="player">The player placing; null for the server itself, which no claim binds.</param>
+  /// <returns>False when the placement would be refused.</returns>
+  bool HasRoomAt(IWorldAccessor world, BlockPos pos, IPlayer? player) =>
+    HasRoomAt(world, pos)
+    && StructureFillers
+      .ClaimedCells(world, ReservedCellsAt(world, pos), player)
+      .Count == 0;
+
   /// <summary>Whether the held block's preview draws the block <see cref="PlacedBlock"/> returns, as it will
   /// stand, translucent at the placing cell, instead of tinting the footprint.</summary>
   bool PreviewsPlacedShape { get; }

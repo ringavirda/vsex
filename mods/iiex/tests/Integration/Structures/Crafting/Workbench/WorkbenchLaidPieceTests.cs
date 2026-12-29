@@ -247,6 +247,28 @@ public class WorkbenchLaidPieceTests
     Assert.False(Claimed(p, Cell(p, 1, 1, 0)));
   }
 
+  // Fails when a piece is laid into a cell of another player's claim.
+  [Fact]
+  public void The_helve_is_refused_with_an_end_cell_in_a_claim() {
+    Placed p = Bench();
+    BlockPos cell = Cell(p, 2, 1, 0);
+    EnumWorldAccessResponse access = EnumWorldAccessResponse.LandClaimed;
+    _shared
+      .World.World.Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Is<BlockPos>(at => at.Equals(cell)),
+        Arg.Any<EnumBlockAccessFlags>()
+      )
+      .Returns(_ => access);
+
+    Lay(p, Helve);
+    // The world is shared with the other tests of the class.
+    access = EnumWorldAccessResponse.Granted;
+
+    Assert.False(p.Bench.TopLaid);
+    Assert.StartsWith("iiex:workbench-top-room", Assert.Single(Lines(p)));
+  }
+
   // Fails when a cell above the far half that holds a block still lets the piece lie: its box would rise into
   // a cell the bench cannot claim.
   [Fact]

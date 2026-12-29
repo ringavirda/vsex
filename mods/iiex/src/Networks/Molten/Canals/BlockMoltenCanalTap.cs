@@ -134,7 +134,7 @@ public partial class BlockMoltenCanalTap
         if (BlockShankLadle.IsWet(heldStack.Block))
           return ClickAnswer.Refused("iiex-ladlewet");
         string side = ParkSide(byPlayer, blockSel);
-        if (!be.CanParkLadle(side))
+        if (!be.CanParkLadle(side, byPlayer))
           return ClickAnswer.Refused("iiex-ladlenoroom");
         if (be.EntityInShankCell(side)) {
           // The line is a ready sentence, which a Refused answer cannot carry.
@@ -267,7 +267,7 @@ public partial class BlockMoltenCanalTap
       return null;
     string? refusal =
       BlockShankLadle.IsWet(ladle) ? "game:ingameerror-iiex-ladlewet"
-      : !be.CanParkLadle(side) ? "game:ingameerror-iiex-ladlenoroom"
+      : !be.CanParkLadle(side, byPlayer) ? "game:ingameerror-iiex-ladlenoroom"
       : be.EntityInShankCell(side) ? "game:placefailure-entityintersecting"
       : null;
     return (placed, aimed.Position.Copy(), refusal);

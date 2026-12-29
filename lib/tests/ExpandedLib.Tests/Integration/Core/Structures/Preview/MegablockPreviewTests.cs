@@ -231,6 +231,31 @@ public class MegablockPreviewTests {
     Assert.True(rig.ShapeAimLooking("north")!.Value.Refused);
   }
 
+  // Fails when a claimed cell, the principal's or a filler's, is drawn clear, or the preview tells the player.
+  [Theory]
+  [InlineData(0)]
+  [InlineData(1)]
+  public void A_claimed_cell_is_drawn_refused_with_the_claim_reason(int up) {
+    var rig = ExOrientableRig.Megablock(Footprint);
+    BlockPos cell = Origin.UpCopy(up);
+    rig.World.World.Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        Arg.Any<EnumBlockAccessFlags>()
+      )
+      .Returns(EnumWorldAccessResponse.LandClaimed);
+
+    var (clear, refuse) = rig.PreviewLooking("north");
+    ShapeAim aim = rig.ShapeAimLooking("north")!.Value;
+
+    Assert.Equal([cell], refuse);
+    Assert.DoesNotContain(cell, clear);
+    Assert.True(aim.Refused);
+    Assert.Equal("game:placefailure-claimed", aim.Reason);
+    rig.World.World.Claims.DidNotReceiveWithAnyArgs()
+      .TryAccess(null!, null!, default);
+  }
+
   // Fails when a solid block in the footprint is named as another structure, or goes unnamed.
   [Fact]
   public void A_solid_block_in_the_footprint_refuses_with_the_room_reason() {

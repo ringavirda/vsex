@@ -82,7 +82,13 @@ public class BlockBehaviorMegablock : BlockBehavior, IMegablockFootprint {
   ) {
     string? refusal =
       (block as IMegablockPlacement)?.SiteRefusal(world, blockSel)
-      ?? MegablockPlacing.Refusal(world, block, this, blockSel.Position);
+      ?? MegablockPlacing.Refusal(
+        world,
+        block,
+        this,
+        blockSel.Position,
+        byPlayer
+      );
     if (refusal == null)
       return true;
     failureCode = refusal;

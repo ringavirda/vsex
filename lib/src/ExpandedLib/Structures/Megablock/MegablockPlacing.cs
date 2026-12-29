@@ -118,17 +118,34 @@ internal static class MegablockPlacing {
         : selection.Position
     ) != null;
 
-  /// <summary>Why the footprint of <paramref name="block"/> cannot stand at <paramref name="pos"/>.</summary>
-  /// <returns><c>notenoughspace</c> where a cell is taken, <c>entityintersecting</c> where a player or creature
-  /// stands in one, else null.</returns>
+  /// <summary>Why the footprint of <paramref name="block"/> cannot stand at <paramref name="pos"/>. A claimed cell
+  /// tells <paramref name="player"/> whose claim it is, as <c>Block.CanPlaceBlock</c> does for the principal's.</summary>
+  /// <returns><c>claimed</c> where a filler cell is in a claim that shuts the player out, <c>notenoughspace</c>
+  /// where a cell is taken, <c>entityintersecting</c> where a player or creature stands in one, else null.</returns>
   public static string? Refusal(
     IWorldAccessor world,
     Block block,
     IMegablockFootprint footprint,
-    BlockPos pos
+    BlockPos pos,
+    IPlayer? player
   ) {
-    if (!footprint.HasRoomAt(world, pos))
-      return "notenoughspace";
+    if (!footprint.HasRoomAt(world, pos, player)) {
+      if (
+        StructureFillers.ClaimedCells(
+          world,
+          footprint.ReservedCellsAt(world, pos),
+          player
+        )
+        is not [var claimed, ..]
+      )
+        return "notenoughspace";
+      world.Claims.TryAccess(
+        player,
+        claimed,
+        EnumBlockAccessFlags.BuildOrBreak
+      );
+      return "claimed";
+    }
     return
       StructureFillers.EntityInTheWay(
         world,

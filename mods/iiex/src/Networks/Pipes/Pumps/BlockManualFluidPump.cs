@@ -5,6 +5,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Networks;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
@@ -92,7 +93,11 @@ public partial class BlockManualFluidPump
       blockSel.Position,
       StructureAngle
     );
-    if (!StructureFillers.CanPlace(world, cells)) {
+    if (CellClaims.Refuse(world, byPlayer, cells)) {
+      failureCode = "claimed";
+      return false;
+    }
+    if (!StructureFillers.CanPlace(world, cells, byPlayer)) {
       failureCode = "notenoughspace";
       return false;
     }

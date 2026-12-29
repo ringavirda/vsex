@@ -156,6 +156,98 @@ public class MegablockPlacingTests {
         call.ArgAt<BlockPos>(0).Equals(pos) ? new Entity[1] : []
       );
 
+  // Another player's claim over one cell, which gives everybody the access named and no other.
+  private static void ClaimCell(
+    TestWorld world,
+    BlockPos cell,
+    EnumBlockAccessFlags given = EnumBlockAccessFlags.None
+  ) =>
+    world
+      .World.Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        Arg.Any<EnumBlockAccessFlags>()
+      )
+      .Returns(call =>
+        call.ArgAt<EnumBlockAccessFlags>(2) == given
+          ? EnumWorldAccessResponse.Granted
+          : EnumWorldAccessResponse.LandClaimed
+      );
+
+  // Fails when a filler cell's claim is not asked, by the class or by the behaviour, or the owner goes unnamed.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_claimed_filler_cell_refuses_and_names_the_owner(bool orientable) {
+    Block block = orientable ? new Host() : new Mega();
+    var world = Stand(block);
+    if (orientable)
+      Orient(block, new BlockBehaviorMegablock(block));
+    TestPlayer player = world.Player();
+    BlockPos cell = At.UpCopy(1);
+    ClaimCell(world, cell);
+
+    Assert.Equal((false, "claimed"), Place(world, block, player));
+
+    Assert.Same(world.Air, world.GetBlock(At));
+    Assert.Same(world.Air, world.GetBlock(cell));
+    world
+      .World.Claims.Received()
+      .TryAccess(
+        player.Player,
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        EnumBlockAccessFlags.BuildOrBreak
+      );
+  }
+
+  // Fails when a player whom the claim gives use, or building, is refused.
+  [Theory]
+  [InlineData(EnumBlockAccessFlags.Use)]
+  [InlineData(EnumBlockAccessFlags.BuildOrBreak)]
+  public void A_player_with_access_to_the_claim_places(
+    EnumBlockAccessFlags given
+  ) {
+    var block = new Mega();
+    var world = Stand(block);
+    ClaimCell(world, At.UpCopy(1), given);
+
+    Assert.Equal((true, ""), Place(world, block));
+    Assert.Same(world.Filler, world.GetBlock(At.UpCopy(1)));
+  }
+
+  // Fails when a placement without a player asks the claim.
+  [Fact]
+  public void The_server_places_in_a_claim() {
+    var block = new Mega();
+    var world = Stand(block);
+    ClaimCell(world, At.UpCopy(1));
+    string code = "";
+
+    Assert.True(
+      block.CanPlaceBlock(
+        world.World,
+        null!,
+        new BlockSelection { Position = At.Copy(), Face = BlockFacing.UP },
+        ref code
+      )
+    );
+  }
+
+  // Fails when a taken cell is named before the claim.
+  [Fact]
+  public void A_claimed_cell_is_named_before_a_taken_one() {
+    var block = new Mega();
+    var world = Stand(
+      block,
+      """{ "fillerOffsets": [{ "x": 0, "y": 1, "z": 0 }, { "x": 0, "y": 2, "z": 0 }] }"""
+    );
+    Wall(world, At.UpCopy(1));
+    Assert.Equal((false, "notenoughspace"), Place(world, block));
+    ClaimCell(world, At.UpCopy(2));
+
+    Assert.Equal((false, "claimed"), Place(world, block));
+  }
+
   // Fails when the entity check runs before the room check, or is dropped.
   [Fact]
   public void A_taken_cell_is_named_before_a_creature_in_another() {

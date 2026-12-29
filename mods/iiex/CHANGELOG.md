@@ -21,6 +21,7 @@ removed from inventories and chests. For an old world, wait or start a new one.
 ### Fixed
 
 - A furnace's build outline shows its empty brick cells in the brick it is laid in.
+- A large machine, a vice, a drawing board, a cope, a workbench piece or a parked ladle can no longer reach into another player's land claim. Machines that already do keep working.
 - With a diagram in the workbench, boards laid for its work are no longer cut into cogs.
 
 ## [0.7.0] - 2026-12-29
