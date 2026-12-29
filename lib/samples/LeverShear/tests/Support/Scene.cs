@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Blocks;
+using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using Vintagestory.API.Common;
@@ -42,7 +42,9 @@ internal sealed class Scene {
     _front = front ?? BlockFacing.NORTH;
     Player = world.Player();
     Player.Entity.Pos.SetPos(
-      Pos.ToVec3d().Add(0.5, 0, 0.5).Add(_front.Normalf.X * 3, 0, _front.Normalf.Z * 3)
+      Pos.ToVec3d()
+        .Add(0.5, 0, 0.5)
+        .Add(_front.Normalf.X * 3, 0, _front.Normalf.Z * 3)
     );
     ItemStack placed = Stack("levershear:shear-n", 1);
     string failure = "";

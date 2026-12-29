@@ -51,10 +51,7 @@ public class BuildingTests : LoadedTest {
   public void A_break_gives_back_the_plate_in_the_jaw() {
     var scene = new Scene(World).Built();
     Assert.True(
-      scene.Player.Interact(
-        Scene.Pos,
-        scene.Stack("game:metalplate-copper", 1)
-      )
+      scene.Player.Interact(Scene.Pos, scene.Stack("game:metalplate-copper", 1))
     );
     Assert.Null(scene.Player.ActiveSlot.Itemstack);
 

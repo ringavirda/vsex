@@ -86,7 +86,10 @@ public class CuttingTests : LoadedTest {
       }
     );
 
-    Assert.Equal([0, 1, 2, 3, 0], cuts.Where((c, i) => i == 0 || c != cuts[i - 1]));
+    Assert.Equal(
+      [0, 1, 2, 3, 0],
+      cuts.Where((c, i) => i == 0 || c != cuts[i - 1])
+    );
     Assert.Null(scene.Shear.Piece);
     ItemStack nails = Enumerable
       .Range(0, TestPlayer.HotbarSlots)
