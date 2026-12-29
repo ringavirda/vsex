@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

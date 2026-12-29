@@ -1,7 +1,7 @@
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.MechanicalPower;
-using IronIndustryExpanded.BlockNetworkEnergy;
-using IronIndustryExpanded.BlockNetworkEnergy.BlockEntities;
+using IronIndustryExpanded.Networks.Energy;
+using IronIndustryExpanded.Networks.Energy.Shafts.Takeoff;
 using Vintagestory.API.MathTools;
 using Xunit;
 

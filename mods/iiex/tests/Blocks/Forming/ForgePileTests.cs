@@ -1,6 +1,5 @@
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.Items;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Forge;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
 using IronIndustryExpanded.Recipes.Smithing;
+using IronIndustryExpanded.Structures.Crafting.CastAnvil;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

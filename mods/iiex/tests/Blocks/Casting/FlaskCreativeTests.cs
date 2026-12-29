@@ -1,7 +1,7 @@
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
-using IronIndustryExpanded.BlockStructures.Products.Blocks;
+using IronIndustryExpanded.Structures.Casting.Beds;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

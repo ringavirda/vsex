@@ -3,7 +3,6 @@ using System.Linq;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

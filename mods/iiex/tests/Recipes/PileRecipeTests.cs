@@ -3,8 +3,8 @@ using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Machines;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.Common;
 using Xunit;
 

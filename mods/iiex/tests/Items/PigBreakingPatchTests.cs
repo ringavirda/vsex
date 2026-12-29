@@ -1,7 +1,7 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Items.Materials;
+using IronIndustryExpanded.Patches.Anvil;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;

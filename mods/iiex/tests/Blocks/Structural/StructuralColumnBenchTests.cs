@@ -5,7 +5,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Machines;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

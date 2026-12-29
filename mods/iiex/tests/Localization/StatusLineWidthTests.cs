@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.Shear;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Xunit;

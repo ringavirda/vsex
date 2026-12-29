@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Bills;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
 using Vintagestory.API.Common;
 using Xunit;
 

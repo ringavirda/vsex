@@ -1,7 +1,6 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.OreProcessing;
-using IronIndustryExpanded.BlockStructures.OreProcessing.BlockEntities;
+using IronIndustryExpanded.Structures.BeddingFloor;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

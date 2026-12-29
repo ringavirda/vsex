@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
 using Xunit;

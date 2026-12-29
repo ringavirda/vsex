@@ -1,8 +1,8 @@
 using System.Linq;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Molten;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.BlockStructures.Casting.BlockEntities;
+using IronIndustryExpanded.Structures.Casting.Beds;
+using IronIndustryExpanded.Structures.Casting.Patterns;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

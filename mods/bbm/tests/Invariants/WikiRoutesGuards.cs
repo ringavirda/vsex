@@ -9,7 +9,6 @@ using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
 using IronIndustryExpanded;
-using IronIndustryExpanded.Items;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;

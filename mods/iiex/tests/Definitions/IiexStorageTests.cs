@@ -6,8 +6,9 @@ using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Storage;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
 using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Crafting.DesignTable;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

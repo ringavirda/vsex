@@ -4,9 +4,9 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Castings;
 using IronIndustryExpanded.Recipes.Smithing;
+using IronIndustryExpanded.Structures.Casting.Patterns;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

@@ -8,11 +8,13 @@ using ExpandedLib.Industry.Forming;
 using ExpandedLib.Industry.Metals;
 using ExpandedLib.Testing;
 using ExpandedLib.Tests.Machining;
-using IronIndustryExpanded.BlockStructures.Crafting;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using IronIndustryExpanded.Text;
+using IronIndustryExpanded.Text.Progress;
+using IronIndustryExpanded.Text.Sources;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Xunit;
@@ -145,7 +147,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
     text.Gate(
       "iiex:squarebar",
       "iiex:squarebarhalf",
-      BlockStructures.Forming.Items.ItemSquareBar.FeedsPile
+      Structures.Machines.Stock.ItemSquareBar.FeedsPile
     );
     text.RegisterReader(new ShearProgressReader(World, null, Words));
     text.RegisterReader(

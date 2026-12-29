@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.CastAnvil;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.CastAnvil;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Xunit;

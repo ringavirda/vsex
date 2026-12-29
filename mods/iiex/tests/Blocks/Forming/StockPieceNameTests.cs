@@ -1,8 +1,7 @@
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming.Items;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

@@ -1,8 +1,7 @@
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
+using IronIndustryExpanded.Structures.Casting.CastMold;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

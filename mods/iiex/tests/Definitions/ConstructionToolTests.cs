@@ -4,7 +4,7 @@ using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Machines;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Tools;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;

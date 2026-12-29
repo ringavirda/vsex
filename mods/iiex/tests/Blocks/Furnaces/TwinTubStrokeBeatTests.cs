@@ -1,6 +1,6 @@
 using ExpandedLib.Industry.MechanicalPower;
-using IronIndustryExpanded.BlockNetworkEnergy;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Networks.Energy;
+using IronIndustryExpanded.Structures.Furnaces.Blower;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

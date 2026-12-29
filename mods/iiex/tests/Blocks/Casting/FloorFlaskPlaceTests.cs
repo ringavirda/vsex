@@ -1,6 +1,6 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Casting.Beds;
+using IronIndustryExpanded.Structures.Crafting.DesignTable;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

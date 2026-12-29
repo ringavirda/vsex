@@ -1,9 +1,7 @@
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
+using IronIndustryExpanded.Networks.Pipes.Fittings;
 using IronIndustryExpanded.Tests;
 using NSubstitute;
 using Vintagestory.API.Common;

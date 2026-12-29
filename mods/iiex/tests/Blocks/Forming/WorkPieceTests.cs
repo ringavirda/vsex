@@ -1,7 +1,7 @@
 using System;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Xunit;

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
+using IronIndustryExpanded.Networks.Molten.Canals;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

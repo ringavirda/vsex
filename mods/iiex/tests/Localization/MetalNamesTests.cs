@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Text;
+using IronIndustryExpanded.Text.MetalNaming;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NSubstitute;

@@ -5,7 +5,7 @@ using System.Linq;
 using ExpandedLib.Machines;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Puddling.Casing;
 using Vintagestory.API.Common;
 using Xunit;
 

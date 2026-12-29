@@ -1,6 +1,6 @@
 using ExpandedLib;
 using ExpandedLib.Industry;
-using IronIndustryExpanded.BlockNetworkEnergy;
+using IronIndustryExpanded.Networks.Energy;
 using Vintagestory.API.MathTools;
 using Xunit;
 

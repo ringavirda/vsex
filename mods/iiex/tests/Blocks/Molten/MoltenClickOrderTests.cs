@@ -1,8 +1,9 @@
 using System;
 using ExpandedLib.Blocks;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
-using IronIndustryExpanded.BlockStructures.Ladle.Blocks;
-using IronIndustryExpanded.BlockStructures.Products.Blocks;
+using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Networks.Molten.Ladles;
+using IronIndustryExpanded.Networks.Molten.Puddles;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests.Blocks.Molten;

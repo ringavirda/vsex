@@ -13,7 +13,7 @@ namespace IronIndustryExpanded.Tests;
 public class VariantLiteralGuards(ITestOutputHelper output) {
   private static readonly Dictionary<string, string> Allowed = new() {
     [
-      "BlockStructures/Furnaces/BlockEntities/BlockEntityCrucibleFurnace.cs: Variant[\"state\"] against \"opened\": not a state of state, which declares empty, loaded"
+      "Structures/Furnaces/Crucible/BlockEntityCrucibleFurnace.cs: Variant[\"state\"] against \"opened\": not a state of state, which declares empty, loaded"
     ] =
       "the damper cell holds the vanilla coke-oven door, whose state group is closed and opened (survival/blocktypes/metal/cokeovendoor.json)",
   };

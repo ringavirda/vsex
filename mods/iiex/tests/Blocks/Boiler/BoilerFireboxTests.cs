@@ -2,14 +2,14 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Boiler.Blocks;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Xunit;
-using BoilerState = IronIndustryExpanded.BlockStructures.Boiler.BlockEntityBoiler.BoilerState;
+using BoilerState = IronIndustryExpanded.Structures.Steam.Boilers.BlockEntityBoiler.BoilerState;
 
 namespace IronIndustryExpanded.Tests;
 

@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Threading.Tasks;
-using IronIndustryExpanded.BlockNetworkMolten;
+using IronIndustryExpanded.Networks.Molten.Puddles;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

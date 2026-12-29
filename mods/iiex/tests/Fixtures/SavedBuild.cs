@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines;
 using Newtonsoft.Json;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

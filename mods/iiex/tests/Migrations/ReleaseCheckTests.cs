@@ -6,7 +6,6 @@ using System.Reflection;
 using ExpandedLib.Industry;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
 using Xunit;

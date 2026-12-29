@@ -4,8 +4,8 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Casting.Patterns;
+using IronIndustryExpanded.Structures.Crafting.DesignTable;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

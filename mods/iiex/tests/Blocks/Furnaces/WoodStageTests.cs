@@ -2,7 +2,7 @@ using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures;
+using IronIndustryExpanded.Structures;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;

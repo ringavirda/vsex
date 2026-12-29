@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

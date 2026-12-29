@@ -6,7 +6,7 @@ using ExpandedLib.Blocks;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Machining;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;

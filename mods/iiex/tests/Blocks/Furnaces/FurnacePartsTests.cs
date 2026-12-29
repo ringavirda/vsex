@@ -4,9 +4,9 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Helpers;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Stock;
+using IronIndustryExpanded.Structures.Furnaces.Heating;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using Newtonsoft.Json;
 using Vintagestory.API.Common;
 using Xunit;
@@ -36,7 +36,7 @@ public class FurnacePartsTests {
       out int checkedCodes,
       (
         "iiex",
-        typeof(BlockStructures.Furnaces.Blocks.BlockPuddlingHearth).Assembly
+        typeof(Structures.Furnaces.Puddling.BlockPuddlingHearth).Assembly
       ),
       ("exlib", typeof(ExpandedLib.Structures.StructureFillers).Assembly)
     );
@@ -57,7 +57,7 @@ public class FurnacePartsTests {
       out int checkedCodes,
       (
         "iiex",
-        typeof(BlockStructures.Furnaces.Blocks.BlockPuddlingHearth).Assembly
+        typeof(Structures.Furnaces.Puddling.BlockPuddlingHearth).Assembly
       ),
       ("exlib", typeof(ExpandedLib.Structures.StructureFillers).Assembly)
     );

@@ -7,7 +7,7 @@ using ExpandedLib.Catalogues;
 using ExpandedLib.Helpers;
 using ExpandedLib.Machines;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;

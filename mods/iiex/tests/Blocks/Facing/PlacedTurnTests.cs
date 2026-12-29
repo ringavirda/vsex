@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Helpers;
-using IronIndustryExpanded.BlockNetworkEnergy.Blocks;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Networks.Energy.Wheels.Flywheels;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

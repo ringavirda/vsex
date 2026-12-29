@@ -7,7 +7,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.Items;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;

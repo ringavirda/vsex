@@ -2,9 +2,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Castings;
+using IronIndustryExpanded.Structures.CastIron;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using Newtonsoft.Json.Linq;
 
 namespace IronIndustryExpanded.Tests;

@@ -4,8 +4,7 @@ using System.Linq;
 using System.Text;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.OreProcessing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.BeddingFloor;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Xunit;
@@ -104,7 +103,7 @@ public class BulkOreTests {
   [InlineData("hematite-massive-lump", "game:nugget-hematite")]
   public void A_hammer_strikes_a_lump_into_nuggets(string lump, string nugget) {
     JObject recipe = Recipes
-      .Grid.BulkOreRecipeDefinitions.Definitions(Domain)
+      .Grid.BeddingFloor.BulkOreRecipeDefinitions.Definitions(Domain)
       .Select(d => (JObject)d.ToJson()[0]!)
       .Single(j => (string?)j["output"]?["code"] == nugget);
 

@@ -217,7 +217,7 @@ public class StrokeBenchLaw(SharedIiex shared) {
         .Select(s => s.Code),
     ];
     Premise.NotEmpty(codes, "job codes");
-    var sources = Sources("BlockStructures", "Forming")
+    var sources = Sources("Structures", "Machines")
       .Concat(Sources("Text"))
       .ToList();
     Premise.NotEmpty(

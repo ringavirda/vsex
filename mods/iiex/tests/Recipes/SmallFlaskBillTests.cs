@@ -1,8 +1,8 @@
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Casting;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

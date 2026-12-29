@@ -1,6 +1,6 @@
 using System.IO;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Newtonsoft.Json;
 using Vintagestory.API.Common;
 

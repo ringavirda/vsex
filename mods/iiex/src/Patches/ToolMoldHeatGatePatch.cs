@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
+using IronIndustryExpanded.Networks.Molten;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 

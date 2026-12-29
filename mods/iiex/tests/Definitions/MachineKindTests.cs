@@ -3,7 +3,9 @@ using System.Linq;
 using ExpandedLib.Industry.Machining;
 using ExpandedLib.Testing;
 using ExpandedLib.Tests.Machining;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.DrillingPress;
+using IronIndustryExpanded.Structures.Machines.Later;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

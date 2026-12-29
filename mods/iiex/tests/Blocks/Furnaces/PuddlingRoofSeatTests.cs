@@ -5,7 +5,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

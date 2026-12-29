@@ -1,8 +1,8 @@
 using System.Linq;
 using ExpandedLib.Helpers;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

@@ -9,7 +9,7 @@ namespace IronIndustryExpanded.Tests;
 public class IiexCodePrefixTests {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(IronIndustryExpanded.Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(IronIndustryExpanded.Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   [Fact]
   public void No_base_code_is_a_prefix_of_another() {

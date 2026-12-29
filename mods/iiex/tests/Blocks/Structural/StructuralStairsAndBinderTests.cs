@@ -3,8 +3,8 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.BlockStructures.Structural;
+using IronIndustryExpanded.Structures.Casting.Patterns;
+using IronIndustryExpanded.Structures.CastIron;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

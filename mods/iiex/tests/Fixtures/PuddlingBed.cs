@@ -1,8 +1,6 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

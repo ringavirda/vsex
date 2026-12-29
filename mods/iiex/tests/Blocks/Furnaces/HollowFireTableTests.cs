@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Xunit;
-using static IronIndustryExpanded.BlockStructures.Furnaces.HollowFireLayout;
+using static IronIndustryExpanded.Structures.Furnaces.HollowFire.HollowFireLayout;
 
 namespace IronIndustryExpanded.Tests;
 

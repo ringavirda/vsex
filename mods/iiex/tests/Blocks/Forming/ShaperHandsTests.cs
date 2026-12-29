@@ -4,7 +4,7 @@ using ExpandedLib.Blocks;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.Shaper;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

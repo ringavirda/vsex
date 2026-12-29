@@ -12,7 +12,8 @@ using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using HarmonyLib;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Anvil;
+using IronIndustryExpanded.Patches.Forge;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
@@ -63,7 +64,9 @@ public class IiexSetupTests : IDisposable {
       // Fails when the pig patch is not applied: pig-breaking then pays only the last hit's chunk, not the voxels the earlier hits shed.
       Patcher.CreateClassProcessor(typeof(AnvilPigBreakingPatches)).Patch();
       // Fails when the casing irons are not attached: a plate, stay or rod used on a cased cell then does nothing.
-      IronIndustryExpanded.Items.CasingIrons.Attach(world.Api);
+      IronIndustryExpanded.Structures.Furnaces.Puddling.Casing.CasingIrons.Attach(
+        world.Api
+      );
       // Fails when the forge patch is not applied: a plate bar too long for the forge is laid on it like any ingot.
       Patcher.CreateClassProcessor(typeof(ForgeAdmissionPatch)).Patch();
     },

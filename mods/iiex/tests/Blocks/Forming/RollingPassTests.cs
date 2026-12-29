@@ -1,7 +1,6 @@
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Industry.Heat;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
 using Xunit;
 using LibForm = ExpandedLib.Industry.Forming.StockForm;
 

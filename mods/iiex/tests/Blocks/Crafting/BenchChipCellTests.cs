@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

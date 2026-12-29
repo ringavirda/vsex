@@ -6,7 +6,7 @@ using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.DrillingPress;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Casting;
 using Vintagestory.API.Common;
 using Xunit;
 

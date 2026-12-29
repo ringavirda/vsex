@@ -789,7 +789,7 @@ public class IiexConfig : IExVersionedConfig {
 
   /// <summary>Share of the crank's work that becomes air in the main: wooden tubs deliver 50-55 % (Overman,
   /// p. 426). The axle's load is the back-pressure of the main at the blast connector times the air a radian
-  /// over this and <see cref="IronIndustryExpanded.BlockNetworkEnergy.NetworkUnit.TorqueNm"/>; it reads the
+  /// over this and <see cref="IronIndustryExpanded.Networks.Energy.NetworkUnit.TorqueNm"/>; it reads the
   /// furnace's last settle, which holds for one blower a main.</summary>
   [ExConfigRange(0.05, 1)]
   public float TwinTubBlowerShaftEfficiency { get; set; } = 0.525f;
@@ -1250,7 +1250,7 @@ public class IiexConfig : IExVersionedConfig {
 
 /// <summary>One named burden grade: a lang-keyed label (<c>iiex:burden-profile-{Key}</c>) plus an
 /// inclusive flux band (fraction 0..1 of the total mix). Pure data; the classifier lives in
-/// <see cref="Items.Burden"/>.</summary>
+/// <see cref="Structures.BeddingFloor.Burden"/>.</summary>
 public class BurdenProfile {
   /// <summary>Grade key; the bedding floor readout and the tooltip show <c>iiex:burden-profile-{Key}</c>.</summary>
   public string Key { get; set; } = "";
@@ -1258,7 +1258,7 @@ public class BurdenProfile {
   public float MinFlux { get; set; }
   public float MaxFlux { get; set; } = 1f;
 
-  /// <summary><see cref="MinFlux"/> on coke, read by <see cref="BlockStructures.Furnaces.BurdenFlux"/>; null for the
+  /// <summary><see cref="MinFlux"/> on coke, read by <see cref="Structures.Furnaces.BlastFurnace.BurdenFlux"/>; null for the
   /// same edge as on charcoal.</summary>
   public float? MinFluxCoke { get; set; }
 

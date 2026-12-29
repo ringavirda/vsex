@@ -4,8 +4,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Machining;
 using ExpandedLib.Motion;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Vintagestory.API.Common;
 using Xunit;
 

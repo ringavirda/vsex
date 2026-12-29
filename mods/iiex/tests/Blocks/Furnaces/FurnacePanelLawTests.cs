@@ -1,7 +1,9 @@
 using System.Linq;
 using System.Reflection;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

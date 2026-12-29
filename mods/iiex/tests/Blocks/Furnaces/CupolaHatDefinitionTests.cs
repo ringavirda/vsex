@@ -1,9 +1,8 @@
 using System;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;

@@ -5,7 +5,7 @@ using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

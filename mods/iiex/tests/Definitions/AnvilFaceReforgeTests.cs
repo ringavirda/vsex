@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 using Xunit;

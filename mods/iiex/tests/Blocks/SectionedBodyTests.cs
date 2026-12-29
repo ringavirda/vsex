@@ -9,9 +9,10 @@ using ExpandedLib.Motion;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkEnergy.Blocks;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Networks.Energy.Wheels.BreastWheel;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Heating;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -330,7 +331,7 @@ public class SectionedBodyTests {
     internal void Change(BlockEntity be) {
       if (be is BlockEntityHeatingHearth)
         ((ItemStack?[])ReflectionHelpers.GetField(be, "_rows")!)[
-          (int)BlockStructures.Furnaces.HearthRows.Row.Centre
+          (int)Structures.Furnaces.Heating.HearthRows.Row.Centre
         ] = new ItemStack(World.RegisterItem("iiex:caststock-billet-iron"));
       else
         Construction(be).Construction.CurrentCompletedStage = LastStage - 1;

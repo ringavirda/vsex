@@ -6,7 +6,6 @@ using ExpandedLib.Checks;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Industry.Metals;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Text;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

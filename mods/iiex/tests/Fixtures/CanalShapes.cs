@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
+using IronIndustryExpanded.Networks.Molten.Canals;
 using Vintagestory.API.Common;
 
 namespace IronIndustryExpanded.Tests;

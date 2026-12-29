@@ -1,7 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Engine;
-using IronIndustryExpanded.BlockStructures.Engine.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

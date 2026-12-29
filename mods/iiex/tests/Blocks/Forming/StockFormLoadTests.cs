@@ -4,7 +4,7 @@ using System.IO;
 using ExpandedLib.Industry;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

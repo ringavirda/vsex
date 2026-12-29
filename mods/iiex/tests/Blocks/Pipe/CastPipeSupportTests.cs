@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe;
+using IronIndustryExpanded.Networks.Pipes.Segments;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -487,7 +487,7 @@ public class CastPipeSupportDrawTests(CastPipeSupportDrawTests.DrawWorld shared)
     world.Place(
       pos,
       block,
-      new IronIndustryExpanded.BlockNetworkPipe.BlockEntities.BlockEntityPipeSegment {
+      new IronIndustryExpanded.Networks.Pipes.Segments.BlockEntityPipeSegment {
         Pos = pos,
         Block = block,
       }

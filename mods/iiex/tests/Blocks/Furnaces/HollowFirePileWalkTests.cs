@@ -1,14 +1,14 @@
 using System.Linq;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Xunit;
-using static IronIndustryExpanded.BlockStructures.Furnaces.HollowFireLayout;
+using static IronIndustryExpanded.Structures.Furnaces.HollowFire.HollowFireLayout;
 
 namespace IronIndustryExpanded.Tests;
 

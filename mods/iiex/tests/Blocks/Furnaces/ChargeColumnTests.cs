@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ExpandedLib.Industry.Heat;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.BeddingFloor;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

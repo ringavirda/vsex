@@ -1,8 +1,8 @@
 using System.Linq;
 using ExpandedLib.Bills;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

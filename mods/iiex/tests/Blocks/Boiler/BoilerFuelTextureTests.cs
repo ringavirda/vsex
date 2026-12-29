@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Boiler.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

@@ -1,6 +1,6 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.Common;
 using Xunit;
 

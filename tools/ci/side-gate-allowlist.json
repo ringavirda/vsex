@@ -36,192 +36,192 @@
       "reason": "Q8, client-only rendering judged by eye: adds the cached body mesh to the chunk."
     },
     {
-      "file": "mods/iiex/src/BlockNetworkEnergy/BlockEntities/BlockEntityFlywheel.cs",
+      "file": "mods/iiex/src/Networks/Energy/Wheels/Flywheels/BlockEntityFlywheel.cs",
       "member": "BlockEntityFlywheel.Initialize",
       "reason": "Q8, client-only rendering judged by eye: builds the flywheel's spin animator."
     },
     {
-      "file": "mods/iiex/src/BlockNetworkEnergy/BlockEntities/BlockEntityFlywheel.cs",
+      "file": "mods/iiex/src/Networks/Energy/Wheels/Flywheels/BlockEntityFlywheel.cs",
       "member": "BlockEntityFlywheel.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: re-poses the spin from the synced speed."
     },
     {
-      "file": "mods/iiex/src/BlockNetworkMolten/BlockEntities/BlockEntityMoltenCanal.cs",
+      "file": "mods/iiex/src/Networks/Molten/Canals/BlockEntityMoltenCanal.cs",
       "member": "BlockEntityMoltenCanal.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: relights the cell when its glow changed."
     },
     {
-      "file": "mods/iiex/src/BlockNetworkMolten/BlockEntities/BlockEntityMoltenCanalTap.cs",
+      "file": "mods/iiex/src/Networks/Molten/Canals/BlockEntityMoltenCanalTap.cs",
       "member": "BlockEntityMoltenCanalTap.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: refreshes the content renderer after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Boiler/BlockEntityBoiler.cs",
+      "file": "mods/iiex/src/Structures/Steam/Boilers/BlockEntityBoiler.cs",
       "member": "BlockEntityBoiler.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: rebuilds the fuel-bed mesh and replays the hatch poses."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntityCastMold.cs",
+      "file": "mods/iiex/src/Structures/Casting/CastMold/BlockEntityCastMold.cs",
       "member": "BlockEntityCastMold.Initialize",
       "reason": "Q8, client-only rendering judged by eye: builds the mold renderer and its refresh tick."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntityCastMold.cs",
+      "file": "mods/iiex/src/Structures/Casting/CastMold/BlockEntityCastMold.cs",
       "member": "BlockEntityCastMold.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: refreshes the mold renderer and glow after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingBed.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingBed.cs",
       "member": "BlockEntitySandCastingBed.Initialize",
       "reason": "Q8, client-only rendering judged by eye: builds the bed's surfaces and their refresh tick."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingBed.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingBed.cs",
       "member": "BlockEntitySandCastingBed.Carve",
       "reason": "Q8, client-only rendering judged by eye: rebuilds the carved surface."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingBed.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingBed.cs",
       "member": "BlockEntitySandCastingBed.RebuildSurface",
       "reason": "Q8, client-only rendering judged by eye: recomposes the bed's shape from its carved slots."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingBed.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingBed.cs",
       "member": "BlockEntitySandCastingBed.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: rebuilds the surface after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingBed.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingBed.cs",
       "member": "BlockEntitySandCastingBed.TryCarveAt",
       "reason": "Reached only on a bed finished through its right-click construction, and no fixture builds one yet; the client branch answers the server's carve check in advance so the hand animation plays. A constructed-bed rig in the iiex tests would cover it."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingCell.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingCell.cs",
       "member": "BlockEntitySandCastingCell.Initialize",
       "reason": "Q8, client-only rendering judged by eye: builds the cavity renderer and its refresh tick."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingCell.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingCell.cs",
       "member": "BlockEntitySandCastingCell.MarkDirtyAndTesselate",
       "reason": "Q8, client-only rendering judged by eye: rebuilds the cavity renderer."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingCell.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingCell.cs",
       "member": "BlockEntitySandCastingCell.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: re-tesselates after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityChargeDoor.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Charging/BlockEntityChargeDoor.cs",
       "member": "BlockEntityChargeDoor.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: re-poses the doors when they moved."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityChargePile.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Charging/BlockEntityChargePile.cs",
       "member": "BlockEntityChargePile.OnColumnChanged",
       "reason": "Q8, client-only rendering judged by eye: redraws the pile when its column changed."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityChargePile.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Charging/BlockEntityChargePile.cs",
       "member": "BlockEntityChargePile.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: re-snapshots the bands and redraws after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityFirebox.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Firebox/BlockEntityFirebox.cs",
       "member": "BlockEntityFirebox.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: re-snapshots and redraws after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityHeatingHearth.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Heating/BlockEntityHeatingHearth.cs",
       "member": "BlockEntityHeatingHearth.Changed",
       "reason": "Q8, client-only rendering judged by eye: redraws the hearth."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityHeatingHearth.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Heating/BlockEntityHeatingHearth.cs",
       "member": "BlockEntityHeatingHearth.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: redraws the hearth after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/PuddlingHearth.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Puddling/PuddlingHearth.cs",
       "member": "PuddlingHearth.Changed",
       "reason": "Q8, client-only rendering judged by eye: redraws the hearth."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityPuddlingFurnace.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Puddling/BlockEntityPuddlingFurnace.cs",
       "member": "BlockEntityPuddlingFurnace.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: redraws the hearth after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/ManualPump/BlockEntities/BlockEntityManualFluidPump.cs",
+      "file": "mods/iiex/src/Networks/Pipes/Pumps/BlockEntityManualFluidPump.cs",
       "member": "BlockEntityManualFluidPump.Initialize",
       "reason": "Q8, client-only rendering judged by eye: builds the pump animation and its tick."
     },
     {
-      "file": "mods/iiex/src/BlockNetworkEnergy/BlockEntities/BlockEntityFlywheel.cs",
+      "file": "mods/iiex/src/Networks/Energy/Wheels/Flywheels/BlockEntityFlywheel.cs",
       "member": "BlockEntityFlywheel.OnExchanged",
       "reason": "Q8, client-only rendering judged by eye: rebuilds the spin animator and re-poses it."
     },
     {
-      "file": "mods/iiex/src/BlockNetworkMolten/BlockEntities/BlockEntityMoltenCanal.cs",
+      "file": "mods/iiex/src/Networks/Molten/Canals/BlockEntityMoltenCanal.cs",
       "member": "BlockEntityMoltenCanal.OnExchanged",
       "reason": "Q8, client-only rendering judged by eye: rebuilds the molten-surface renderer for the new orientation."
     },
     {
-      "file": "mods/iiex/src/BlockNetworkMolten/Blocks/BlockShankLadle.cs",
+      "file": "mods/iiex/src/Networks/Molten/Ladles/BlockShankLadle.cs",
       "member": "BlockShankLadle.OnUnloaded",
       "reason": "Q8, client-only rendering judged by eye: drops the ladle's cached meshes."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Boiler/BlockEntityBoiler.Client.cs",
+      "file": "mods/iiex/src/Structures/Steam/Boilers/BlockEntityBoiler.Client.cs",
       "member": "BlockEntityBoiler.SpawnDangerSteam",
       "reason": "Q8, client-only rendering judged by eye: the steam plume at the man hatch."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Boiler/BlockEntityBoiler.Client.cs",
+      "file": "mods/iiex/src/Structures/Steam/Boilers/BlockEntityBoiler.Client.cs",
       "member": "BlockEntityBoiler.EmitSteamPlume",
       "reason": "Q8, client-only rendering judged by eye: steam particles and the hiss."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Boiler/BlockEntityBoiler.cs",
+      "file": "mods/iiex/src/Structures/Steam/Boilers/BlockEntityBoiler.cs",
       "member": "BlockEntityBoiler.Initialize",
       "reason": "Q8, client-only rendering judged by eye: builds the water renderer and its display tick."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Boiler/BlockEntityBoiler.cs",
+      "file": "mods/iiex/src/Structures/Steam/Boilers/BlockEntityBoiler.cs",
       "member": "BlockEntityBoiler.SwapBoilerRenderer",
       "reason": "Q8, client-only rendering judged by eye: replaces the animator's renderer with the boiler's own."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Casting/BlockEntities/BlockEntitySandCastingCell.cs",
+      "file": "mods/iiex/src/Structures/Casting/Beds/BlockEntitySandCastingCell.cs",
       "member": "BlockEntitySandCastingCell.OnTesselation",
       "reason": "Q8, client-only rendering judged by eye: adds the cavity mesh to the chunk."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Engine/BlockEntityEngine.cs",
+      "file": "mods/iiex/src/Structures/Steam/Engines/BlockEntityEngine.cs",
       "member": "BlockEntityEngine.Initialize",
       "reason": "Q8, client-only rendering judged by eye: rebuilds and poses the animator of an engine loaded broken."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Engine/BlockEntityEngine.cs",
+      "file": "mods/iiex/src/Structures/Steam/Engines/BlockEntityEngine.cs",
       "member": "BlockEntityEngine.FromTreeAttributes",
       "reason": "Q8, client-only rendering judged by eye: rebuilds and re-poses the animator after a sync."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Engine/BlockEntityEngine.cs",
+      "file": "mods/iiex/src/Structures/Steam/Engines/BlockEntityEngine.cs",
       "member": "BlockEntityEngine.GetBrokenSelectiveElements",
       "reason": "Q8, client-only rendering judged by eye: lists the shape elements drawn without the piston."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Engine/BlockEntityEngine.cs",
+      "file": "mods/iiex/src/Structures/Steam/Engines/BlockEntityEngine.cs",
       "member": "BlockEntityEngine.ReadCycleFrame",
       "reason": "Q8, client-only rendering judged by eye: reads the running animation's frame."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityChargePile.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Charging/BlockEntityChargePile.cs",
       "member": "BlockEntityChargePile.OnTesselation",
       "reason": "Q8, client-only rendering judged by eye: draws the charge band slabs."
     },
     {
-      "file": "mods/iiex/src/BlockStructures/Furnaces/BlockEntities/BlockEntityFirebox.cs",
+      "file": "mods/iiex/src/Structures/Furnaces/Firebox/BlockEntityFirebox.cs",
       "member": "BlockEntityFirebox.OnTesselation",
       "reason": "Q8, client-only rendering judged by eye: draws the fuel layers."
     }

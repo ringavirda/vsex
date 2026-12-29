@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Boiler;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

@@ -1,6 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

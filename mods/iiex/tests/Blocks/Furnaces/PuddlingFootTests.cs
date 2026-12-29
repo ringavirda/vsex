@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
 using Xunit;

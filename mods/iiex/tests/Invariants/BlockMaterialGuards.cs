@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
+using IronIndustryExpanded.Shared;
 using Newtonsoft.Json.Linq;
 using Xunit;
 
@@ -15,7 +16,7 @@ namespace IronIndustryExpanded.Tests;
 public class BlockMaterialGuards {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   /// <summary>What a block type lacks: a break or hit sound, or a <c>particlesTextureCode</c> that names none of
   /// its own <c>textures</c> or <c>texturesByType</c> keys. Empty when it has them all.</summary>

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Recipes.Grid.Networks;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

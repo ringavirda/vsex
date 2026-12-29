@@ -3,9 +3,7 @@ using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.Blower;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 

@@ -3,7 +3,7 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.MathTools;
 using Xunit;

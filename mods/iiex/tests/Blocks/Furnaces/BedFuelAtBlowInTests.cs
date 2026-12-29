@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

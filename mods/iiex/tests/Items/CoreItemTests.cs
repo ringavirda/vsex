@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Casting;
+using IronIndustryExpanded.Structures.Casting;
+using IronIndustryExpanded.Structures.Casting.Patterns;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

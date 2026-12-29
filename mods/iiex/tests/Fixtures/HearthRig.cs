@@ -1,6 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Products.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Products.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Vintagestory.API.Common;
 
 namespace IronIndustryExpanded.Tests;

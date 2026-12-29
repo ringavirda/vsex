@@ -1,8 +1,7 @@
 using System.Linq;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using Vintagestory.API.MathTools;
 using Xunit;
 using static IronIndustryExpanded.Tests.FurnaceLayoutRig;

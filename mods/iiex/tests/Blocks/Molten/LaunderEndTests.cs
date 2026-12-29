@@ -1,9 +1,8 @@
 using System.Linq;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten.BlockEntities;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
-using IronIndustryExpanded.BlockStructures.Ladle.BlockEntities;
+using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 using Vintagestory.API.MathTools;
 using Xunit;
 

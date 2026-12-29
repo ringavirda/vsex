@@ -1,12 +1,11 @@
 using System.Linq;
 using ExpandedLib.Testing;
 using HarmonyLib;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming.Items;
-using IronIndustryExpanded.BlockStructures.Storage.Blocks;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.GroundStorage;
+using IronIndustryExpanded.Structures.Crafting.StorageRack;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -225,13 +224,13 @@ public class StockGroundWalkTests(IiexWorld shared) : IClassFixture<IiexWorld> {
       .World.Blocks.Where(b =>
         b
           is BlockStorageRack
-            or BlockStructures.Forming.Blocks.BlockBellyHelve
-            or BlockStructures.Forming.Blocks.BlockFastenerBench
-            or BlockStructures.Forming.Blocks.BlockRollingMill
-            or BlockStructures.Forming.Blocks.BlockShear
-            or BlockStructures.Furnaces.Blocks.BlockHeatingHearth
-            or BlockStructures.Furnaces.Blocks.BlockHollowFire
-            or BlockStructures.Crafting.Blocks.BlockWorkbench
+            or Structures.Machines.BellyHelve.BlockBellyHelve
+            or Structures.Machines.FastenerBenches.BlockFastenerBench
+            or Structures.Machines.RollingMill.BlockRollingMill
+            or Structures.Machines.Shear.BlockShear
+            or Structures.Furnaces.Heating.BlockHeatingHearth
+            or Structures.Furnaces.HollowFire.BlockHollowFire
+            or Structures.Crafting.Workbench.BlockWorkbench
       )
       .ToList();
 
@@ -243,12 +242,12 @@ public class StockGroundWalkTests(IiexWorld shared) : IClassFixture<IiexWorld> {
   // placed against it (mutant: the PlacesBlock guard dropped from BlockHeatingHearth.OnBlockInteractStart).
   [Fact]
   public void A_sneaking_block_is_placed_against_a_machine_asked_first() {
-    var hearth = new BlockStructures.Furnaces.Blocks.BlockHeatingHearth();
+    var hearth = new Structures.Furnaces.Heating.BlockHeatingHearth();
     ReflectionHelpers.SetField(hearth, "api", _world.Api);
     _world.Place(
       Above,
       hearth,
-      new BlockStructures.Furnaces.BlockEntities.BlockEntityHeatingHearth {
+      new Structures.Furnaces.Heating.BlockEntityHeatingHearth {
         Pos = Above.Copy(),
       }
     );

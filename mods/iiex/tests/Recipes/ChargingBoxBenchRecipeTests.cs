@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Machines;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Vintagestory.API.Common;
 using Xunit;
 

@@ -1,6 +1,7 @@
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Forming;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Datastructures;
 using Xunit;

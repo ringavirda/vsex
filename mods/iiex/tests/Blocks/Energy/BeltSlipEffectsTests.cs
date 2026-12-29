@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Registries;
-using IronIndustryExpanded.BlockNetworkEnergy;
+using IronIndustryExpanded.Networks.Energy.Belts;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

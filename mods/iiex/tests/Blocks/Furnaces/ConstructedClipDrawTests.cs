@@ -6,7 +6,6 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
 using ExpandedLib.Motion;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

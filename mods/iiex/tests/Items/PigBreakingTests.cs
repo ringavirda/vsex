@@ -1,4 +1,4 @@
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Materials;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Util;
 using Xunit;

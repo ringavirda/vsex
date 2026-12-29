@@ -8,7 +8,7 @@ namespace IronIndustryExpanded.Tests;
 [Trait("exmod", "codes")]
 public class IiexBlockCodeTests {
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   [Fact]
   public void Generated_block_codes_match_the_definitions() {

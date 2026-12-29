@@ -1,5 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.StrokeCounter;
+using IronIndustryExpanded.Structures.Machines.StrokeCounter;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

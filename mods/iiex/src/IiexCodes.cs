@@ -1,4 +1,5 @@
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork;
+using IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
 
 namespace IronIndustryExpanded;
 
@@ -96,7 +97,7 @@ public static class IiexCodes {
   private const string Sides = "(n|e|s|w)";
 
   /// <summary>The block a vanilla brick is laid as, a regex alternative.</summary>
-  /// <param name="brick">An element of <see cref="BlockStructures.Furnaces.BandedBrick.Bricks"/>.</param>
+  /// <param name="brick">An element of <see cref="Structures.Furnaces.Brickwork.BandedBrick.Bricks"/>.</param>
   private static string Laid(string brick) =>
     brick switch {
       "tier1" or "tier2" or "tier3" => $"refractorybricks-good-{brick}",
@@ -107,16 +108,16 @@ public static class IiexCodes {
     };
 
   /// <summary>A cell of the calcining kiln's plain masonry, the pillar: the brick as laid, never banded or hooped.</summary>
-  /// <param name="brick">The core's brick, an element of <see cref="BlockStructures.Furnaces.BandedBrick.Bricks"/>.</param>
+  /// <param name="brick">The core's brick, an element of <see cref="Structures.Furnaces.Brickwork.BandedBrick.Bricks"/>.</param>
   public static string KilnPlain(string brick) => $"game:@({Laid(brick)})";
 
   /// <summary>A cell of the calcining kiln's banded layers: the brick of the core, banded on the faces that show outside, or banded plain.</summary>
-  /// <param name="brick">The core's brick, an element of <see cref="BlockStructures.Furnaces.BandedBrick.Bricks"/>.</param>
+  /// <param name="brick">The core's brick, an element of <see cref="Structures.Furnaces.Brickwork.BandedBrick.Bricks"/>.</param>
   public static string KilnBanded(string brick) =>
     $"*:@(bandedbrick-plain-{brick}|bandedbrick-(face|corner|end)-{brick}-{Sides})";
 
   /// <summary>A cell of the calcining kiln's thin hooped ring: the brick of the core, thin hooped on the faces that show outside, or thin hooped plain.</summary>
-  /// <param name="brick">The core's brick, an element of <see cref="BlockStructures.Furnaces.HoopedBrick.Bricks"/>.</param>
+  /// <param name="brick">The core's brick, an element of <see cref="Structures.Furnaces.Brickwork.HoopedBrick.Bricks"/>.</param>
   public static string KilnHooped(string brick) =>
     $"*:@(hoopedbrick-thinplain-{brick}-n|hoopedbrick-(thin|thincorner|thinplain)-{brick}-{Sides})";
 

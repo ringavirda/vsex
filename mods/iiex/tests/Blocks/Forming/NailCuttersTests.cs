@@ -5,7 +5,7 @@ using ExpandedLib.Catalogues;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Benches;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

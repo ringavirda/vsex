@@ -1,4 +1,5 @@
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

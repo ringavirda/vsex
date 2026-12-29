@@ -8,12 +8,11 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Items.Materials;
+using IronIndustryExpanded.Recipes.Grid.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
@@ -603,7 +602,7 @@ public class PuddlingYieldTests(SharedIiex shared) {
   }
 
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   private static JObject ShingleRecipe() =>
     (JObject)

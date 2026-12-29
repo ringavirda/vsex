@@ -5,8 +5,8 @@ using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

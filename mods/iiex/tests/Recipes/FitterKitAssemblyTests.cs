@@ -1,6 +1,6 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Items;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

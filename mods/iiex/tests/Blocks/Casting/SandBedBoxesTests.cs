@@ -8,7 +8,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;

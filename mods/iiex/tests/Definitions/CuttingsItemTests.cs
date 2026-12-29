@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Materials;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

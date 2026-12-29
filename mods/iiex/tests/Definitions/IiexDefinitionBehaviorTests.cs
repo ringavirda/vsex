@@ -5,8 +5,8 @@ using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
-using IronIndustryExpanded.BlockStructures.OreProcessing.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Blower;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

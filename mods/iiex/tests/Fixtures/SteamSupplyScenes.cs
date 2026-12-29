@@ -3,12 +3,9 @@ using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
-using IronIndustryExpanded.BlockStructures.Engine.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
-using IronIndustryExpanded.BlockStructures.ManualPump.BlockEntities;
+using IronIndustryExpanded.Networks.Pipes.Fittings;
+using IronIndustryExpanded.Networks.Pipes.Pumps;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -242,7 +239,7 @@ internal sealed class CondenserPlant {
     _scene = scene;
 
     var block = TestBlocks.Configure(
-      new IronIndustryExpanded.BlockNetworkPipe.Blocks.BlockSteamCondenser(),
+      new IronIndustryExpanded.Networks.Pipes.Fittings.BlockSteamCondenser(),
       "iiex:steamcondenser-n",
       66,
       ("side", "north")

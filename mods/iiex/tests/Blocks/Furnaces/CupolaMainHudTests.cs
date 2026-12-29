@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

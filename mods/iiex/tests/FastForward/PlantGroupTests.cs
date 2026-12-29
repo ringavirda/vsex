@@ -3,11 +3,10 @@ using ExpandedLib.FastForwarding;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Engine.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using Vintagestory.API.MathTools;
 using Xunit;
-using BoilerState = IronIndustryExpanded.BlockStructures.Boiler.BlockEntityBoiler.BoilerState;
+using BoilerState = IronIndustryExpanded.Structures.Steam.Boilers.BlockEntityBoiler.BoilerState;
 
 namespace IronIndustryExpanded.Tests;
 

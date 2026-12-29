@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

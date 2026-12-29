@@ -1,7 +1,6 @@
 using System.Text;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
+using IronIndustryExpanded.Networks.Pipes.Fittings;
 using NSubstitute;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;

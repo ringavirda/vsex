@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.Crafting;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Vintagestory.API.Common;
 using Xunit;
 

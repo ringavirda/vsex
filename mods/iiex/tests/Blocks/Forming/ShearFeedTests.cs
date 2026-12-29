@@ -1,6 +1,7 @@
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Benches;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.Shear;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

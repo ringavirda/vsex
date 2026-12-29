@@ -1,6 +1,5 @@
 using System.Linq;
-using IronIndustryExpanded.BlockNetworkEnergy.BlockEntities;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Networks.Energy.Belts;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

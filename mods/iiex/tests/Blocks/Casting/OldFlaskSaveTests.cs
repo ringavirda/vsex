@@ -1,7 +1,7 @@
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.BlockEntities;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Xunit;

@@ -2,10 +2,7 @@ using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Engine.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 

@@ -18,7 +18,7 @@ public class FurnaceFillerAccountingTests {
 
   private static readonly (string Domain, Assembly Assembly)[] Sources =
   [
-    ("iiex", typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly),
+    ("iiex", typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly),
     ("exlib", typeof(ExCodes).Assembly),
   ];
 

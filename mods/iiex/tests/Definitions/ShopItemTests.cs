@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Castings;
+using IronIndustryExpanded.Items.MachineParts;
+using IronIndustryExpanded.Items.Stock;
+using IronIndustryExpanded.Networks.Energy.Shafts.Gears;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

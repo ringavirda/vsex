@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;

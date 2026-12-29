@@ -1,7 +1,8 @@
 using System;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.BeddingFloor;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
 using Vintagestory.API.Common;
 using Xunit;
 

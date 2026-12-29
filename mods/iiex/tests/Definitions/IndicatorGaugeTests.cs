@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe;
+using IronIndustryExpanded.Networks.Pipes.Fittings;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

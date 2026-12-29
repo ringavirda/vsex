@@ -2,8 +2,7 @@ using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Benches;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

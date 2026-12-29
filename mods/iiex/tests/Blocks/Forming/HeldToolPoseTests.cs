@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines;
 using Vintagestory.API.MathTools;
 using Xunit;
 

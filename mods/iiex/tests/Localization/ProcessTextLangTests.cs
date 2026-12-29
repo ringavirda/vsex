@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text.Json;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

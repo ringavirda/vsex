@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
 using Vintagestory.API.Common;
 using Xunit;
 

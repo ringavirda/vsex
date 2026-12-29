@@ -4,9 +4,13 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Castings;
+using IronIndustryExpanded.Items.Stock;
+using IronIndustryExpanded.Structures.Casting.Beds;
+using IronIndustryExpanded.Structures.Casting.Patterns;
+using IronIndustryExpanded.Structures.CastIron;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
@@ -476,7 +480,7 @@ public class CastPartCatalogueTests : IDisposable {
   [Fact]
   public void The_cast_stock_route_is_all_cast_at_the_long_flask() {
     Assert.All(
-      Items.CastStockItemDefinitions.Forms.Select(f => f.Pattern),
+      Items.Stock.CastStockItemDefinitions.Forms.Select(f => f.Pattern),
       type => Assert.Contains(type, CastingJobSpecs.LongFlaskPatternTypes)
     );
   }
@@ -556,7 +560,7 @@ public class CastPartCatalogueTests : IDisposable {
   // Fails when the pit flask's shaft pieces are declared at 3, or its units are not the blank's 615.
   public void The_shaft_yields_four_a_pour_at_the_pit_flask() {
     MoldSpec pit = SpecAt("castshaft", "pitflask");
-    int shaft = Items.CastBlankItemDefinitions.ShaftUnits;
+    int shaft = Items.Castings.CastBlankItemDefinitions.ShaftUnits;
 
     Assert.Equal(615, shaft);
     Assert.Equal((4, 2460, 4), (pit.Pieces, pit.Capacity, pit.Cavity.Length));
@@ -699,7 +703,7 @@ public class CastPartCatalogueTests : IDisposable {
     );
     Assert.Equal("iiex:castgearblankbevel", spec.Output.Code.ToString());
     Assert.Equal(
-      (1, Items.CastBlankItemDefinitions.GearBlankBevelUnits),
+      (1, Items.Castings.CastBlankItemDefinitions.GearBlankBevelUnits),
       (spec.Pieces, spec.Capacity)
     );
     Assert.Equal(860, spec.Capacity);
@@ -846,7 +850,7 @@ public class CastPartCatalogueTests : IDisposable {
   ) {
     // Capacity is the whole impression, not one lane.
     (string _, int piece, string type) =
-      Items.CastStockItemDefinitions.Forms.Single(f => f.Form == form);
+      Items.Stock.CastStockItemDefinitions.Forms.Single(f => f.Form == form);
 
     MoldSpec spec = SpecAt(type, "longflask");
     Assert.Equal(lanes * piece, spec.Capacity);
@@ -898,9 +902,12 @@ public class CastPartCatalogueTests : IDisposable {
   [Fact]
   // Fails when the blank's units drift from its drawing's 1472 vx3 at 2.5 u a vx3.
   public void Roller_blank_units_are_the_drawing_s() {
-    Assert.Equal(3680, Items.CastBlankItemDefinitions.RollerBlankUnits);
     Assert.Equal(
-      Items.CastBlankItemDefinitions.RollerBlankUnits,
+      3680,
+      Items.Castings.CastBlankItemDefinitions.RollerBlankUnits
+    );
+    Assert.Equal(
+      Items.Castings.CastBlankItemDefinitions.RollerBlankUnits,
       (int)(1472 * 2.5)
     );
   }
@@ -911,7 +918,7 @@ public class CastPartCatalogueTests : IDisposable {
     MoldSpec blanks = SpecAt("castrollerblanks", "pitflask");
 
     Assert.Equal(
-      (2, 2 * Items.CastBlankItemDefinitions.RollerBlankUnits, 2),
+      (2, 2 * Items.Castings.CastBlankItemDefinitions.RollerBlankUnits, 2),
       (blanks.Pieces, blanks.Capacity, blanks.Cavity.Length)
     );
     Assert.Equal(2, blanks.Output.Quantity);

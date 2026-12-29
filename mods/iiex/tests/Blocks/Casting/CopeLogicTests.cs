@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockStructures.Casting;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

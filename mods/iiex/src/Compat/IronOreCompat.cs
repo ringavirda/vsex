@@ -1,6 +1,6 @@
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Materials;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using Vintagestory.API.Common;
 
 namespace IronIndustryExpanded.Compat;

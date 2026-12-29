@@ -130,8 +130,8 @@ public class CastIronCatalogueTests {
   public void Every_hearth_metal_variant_names_a_registered_metal() {
     RegisterHearthMetals();
 
-    JObject block = BlockStructures
-      .Products.Blocks.BlockHearthMetal.Definitions(Domain)
+    JObject block = Structures
+      .Furnaces.Tapping.BlockHearthMetal.Definitions(Domain)
       .Single()
       .ToJson();
     string[] metals =
@@ -153,8 +153,8 @@ public class CastIronCatalogueTests {
   /// <summary>The hearth-metal block carries no <c>metal</c> attribute.</summary>
   [Fact]
   public void The_hearth_metal_block_carries_no_metal_attribute() {
-    JObject block = BlockStructures
-      .Products.Blocks.BlockHearthMetal.Definitions(Domain)
+    JObject block = Structures
+      .Furnaces.Tapping.BlockHearthMetal.Definitions(Domain)
       .Single()
       .ToJson();
 

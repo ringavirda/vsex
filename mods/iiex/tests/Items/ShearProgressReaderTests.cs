@@ -1,6 +1,6 @@
 using ExpandedLib.Catalogues;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Text;
+using IronIndustryExpanded.Text.Progress;
 using Vintagestory.API.Common;
 using Xunit;
 

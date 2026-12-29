@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Castings;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

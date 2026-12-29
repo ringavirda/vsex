@@ -4,7 +4,7 @@ using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Machines;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

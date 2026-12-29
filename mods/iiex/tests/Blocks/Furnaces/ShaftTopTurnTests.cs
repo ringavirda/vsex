@@ -1,8 +1,10 @@
 using System.Linq;
 using ExpandedLib.Helpers;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

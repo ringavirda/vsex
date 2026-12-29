@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Checks;
 using ExpandedLib.Industry.Casting;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 
 namespace IronIndustryExpanded;
 

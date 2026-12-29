@@ -1,6 +1,6 @@
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
 
 namespace IronIndustryExpanded.Tests;
 

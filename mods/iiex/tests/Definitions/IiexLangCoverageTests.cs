@@ -9,7 +9,7 @@ namespace IronIndustryExpanded.Tests;
 public class IiexLangCoverageTests {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   [Fact]
   public void Every_block_code_resolves_to_a_name_in_every_locale() {

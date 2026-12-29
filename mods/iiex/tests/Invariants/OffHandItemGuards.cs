@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Assembling;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;

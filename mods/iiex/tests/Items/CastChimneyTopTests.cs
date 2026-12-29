@@ -1,4 +1,4 @@
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
 using Vintagestory.API.Client;
 using Xunit;
 

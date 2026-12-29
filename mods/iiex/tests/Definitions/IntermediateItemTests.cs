@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Castings;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

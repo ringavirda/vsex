@@ -1,13 +1,12 @@
 using System;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
-using static IronIndustryExpanded.BlockStructures.Furnaces.HollowFireLayout;
+using static IronIndustryExpanded.Structures.Furnaces.HollowFire.HollowFireLayout;
 
 namespace IronIndustryExpanded.Tests;
 

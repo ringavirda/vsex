@@ -2,10 +2,14 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Structures;
-using IronIndustryExpanded.BlockStructures;
-using IronIndustryExpanded.BlockStructures.Crafting.Blocks;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
+using IronIndustryExpanded.Structures.Machines.DrillingPress;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
+using IronIndustryExpanded.Structures.Machines.Later;
+using IronIndustryExpanded.Structures.Machines.Lathe;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
+using IronIndustryExpanded.Structures.Machines.Shear;
 using Vintagestory.API.MathTools;
 using Xunit;
 

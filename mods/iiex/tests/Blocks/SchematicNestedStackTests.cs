@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Storage.BlockEntities;
+using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Structures.Crafting.StorageRack;
+using IronIndustryExpanded.Structures.Furnaces.Heating;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;

@@ -2,7 +2,6 @@ using System.Linq;
 using ExpandedLib;
 using ExpandedLib.Industry;
 using ExpandedLib.Testing;
-using IronIndustryExpanded;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

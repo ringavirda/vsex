@@ -1,8 +1,10 @@
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.DrillingPress;
+using IronIndustryExpanded.Structures.Machines.Lathe;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
+using IronIndustryExpanded.Structures.Machines.Shaper;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

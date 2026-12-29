@@ -1,8 +1,7 @@
 using System;
 using HarmonyLib;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Forming.Items;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Forge;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Client;

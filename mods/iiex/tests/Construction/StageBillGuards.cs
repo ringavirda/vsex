@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Construction;
+using IronIndustryExpanded.Items.Fasteners;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Xunit;
@@ -20,6 +20,7 @@ public class StageBillGuards {
   private const string Blocktypes = "iiex/blocktypes/";
   private const int RivetsPerPile = IronIndustryExpanded
     .Items
+    .Fasteners
     .FastenerItemDefinitions
     .RivetsPerPile;
 

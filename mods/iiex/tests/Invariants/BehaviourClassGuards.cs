@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
+using IronIndustryExpanded.Structures.Furnaces.Puddling.Casing;
 using Vintagestory.API.Common;
 using Xunit;
 
@@ -20,7 +20,7 @@ public class BehaviourClassGuards(SharedIiex shared) {
   public void Every_behaviour_on_the_loaded_game_has_a_registered_class_name() {
     CasingIrons.Attach(_world.Api);
     WorkedStepShapes.Attach(_world.Api);
-    IronIndustryExpanded.BlockStructures.Casting.CollectibleBehaviorPatternPourInfo.Attach(
+    IronIndustryExpanded.Structures.Casting.Patterns.CollectibleBehaviorPatternPourInfo.Attach(
       _world.Api
     );
     IClassRegistryAPI registry = _world.Api.ClassRegistry;

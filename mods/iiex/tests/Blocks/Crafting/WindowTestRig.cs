@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting.Gui;
+using IronIndustryExpanded.Structures.Crafting;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

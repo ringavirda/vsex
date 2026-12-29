@@ -10,7 +10,7 @@ namespace IronIndustryExpanded.Tests;
 public class IiexRecipeOutputTests {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(IronIndustryExpanded.Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(IronIndustryExpanded.Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   [Fact]
   public void Every_recipe_output_names_a_registered_block() {

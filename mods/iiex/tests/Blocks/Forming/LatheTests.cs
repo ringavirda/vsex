@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

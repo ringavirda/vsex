@@ -1,7 +1,7 @@
 using System.Linq;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Vintagestory.API.Common;
 using Xunit;
 

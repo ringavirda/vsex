@@ -4,7 +4,8 @@ using System.Text;
 using System.Text.RegularExpressions;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

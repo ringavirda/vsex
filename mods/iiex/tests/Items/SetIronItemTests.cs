@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Xunit;

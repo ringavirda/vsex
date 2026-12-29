@@ -3,13 +3,13 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Industry.Metals;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 using Xunit;
-using static IronIndustryExpanded.BlockStructures.Furnaces.HollowFireLayout;
+using static IronIndustryExpanded.Structures.Furnaces.HollowFire.HollowFireLayout;
 
 namespace IronIndustryExpanded.Tests;
 
@@ -294,7 +294,7 @@ public class HollowFireFitTests {
         + Math.Abs(seat.Z - SeatOf(kind, heated, i).Z);
       Assert.True(
         yaw
-          <= IronIndustryExpanded.Patches.HandLaid.MaxYawDegrees
+          <= IronIndustryExpanded.Shared.HandLaid.MaxYawDegrees
             * MathF.PI
             / 180f
             + 1e-4f

@@ -2,7 +2,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.DrillingPress;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.MathTools;
 using Xunit;

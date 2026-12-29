@@ -1,6 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Boiler;
-using IronIndustryExpanded.BlockStructures.Boiler.BlockEntities;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Xunit;

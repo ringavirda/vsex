@@ -7,8 +7,9 @@ using ExpandedLib.Industry;
 using ExpandedLib.Motion;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -234,12 +235,12 @@ public class PuddlingPullTests {
       );
 
     Assert.Equal(
-      $"{BlockStructures.Construction.BoltBundles.Of(6)} iiex:bolt,"
+      $"{Items.Fasteners.BoltBundles.Of(6)} iiex:bolt,"
         + "1 game:metalplate-iron,1 iiex:lever,1 iiex:link",
       Bill(BlockPuddlingTop.Definitions("iiex").Single())
     );
     Assert.Equal(
-      $"{BlockStructures.Construction.BoltBundles.Of(8)} iiex:bolt",
+      $"{Items.Fasteners.BoltBundles.Of(8)} iiex:bolt",
       Bill(BlockPuddlingPull.Definitions("iiex").Single())
     );
   }

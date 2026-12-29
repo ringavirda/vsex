@@ -4,8 +4,9 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
 using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -18,7 +19,7 @@ public class StockFormRegistryTests {
   // Job outputs that are live items but not rolled products, so UnitsOf has no row for them.
   private static readonly HashSet<string> LiveJobOutputs =
   [
-    IronIndustryExpanded.Items.FastenerItemDefinitions.ShaftKeyCode,
+    IronIndustryExpanded.Items.Fasteners.FastenerItemDefinitions.ShaftKeyCode,
   ];
 
   [Fact]

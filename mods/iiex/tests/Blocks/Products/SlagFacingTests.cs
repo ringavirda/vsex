@@ -4,7 +4,7 @@ using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Products;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;

@@ -2,7 +2,8 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Furnaces;
+using IronIndustryExpanded.Recipes.Grid.Networks;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

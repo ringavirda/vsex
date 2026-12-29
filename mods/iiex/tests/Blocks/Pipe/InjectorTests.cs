@@ -1,5 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
+using IronIndustryExpanded.Networks.Pipes.Pumps;
 using Vintagestory.API.MathTools;
 using Xunit;
 

@@ -1,7 +1,6 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

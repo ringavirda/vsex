@@ -2,8 +2,8 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Construction;
-using IronIndustryExpanded.BlockStructures.Ladle.Blocks;
+using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

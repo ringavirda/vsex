@@ -1,8 +1,6 @@
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded;
-using IronIndustryExpanded.BlockNetworkPipe;
 using Vintagestory.API.MathTools;
 using Xunit;
 

@@ -6,7 +6,7 @@ using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Machines;
 using ExpandedLib.Rendering;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

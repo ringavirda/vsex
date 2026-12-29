@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.Boiler;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

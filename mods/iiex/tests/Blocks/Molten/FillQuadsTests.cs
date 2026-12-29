@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockNetworkMolten;
+using IronIndustryExpanded.Networks.Molten;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;

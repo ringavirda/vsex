@@ -4,7 +4,7 @@ using ExpandedLib.Blocks;
 using ExpandedLib.Machines;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

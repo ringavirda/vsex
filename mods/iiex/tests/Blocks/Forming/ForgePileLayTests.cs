@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Forge;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

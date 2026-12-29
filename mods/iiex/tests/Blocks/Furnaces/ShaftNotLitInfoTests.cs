@@ -1,6 +1,6 @@
 using System.Text;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

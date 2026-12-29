@@ -1,9 +1,10 @@
 using System.Linq;
 using System.Text;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Firebox;
+using IronIndustryExpanded.Structures.Furnaces.Heating;
+using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

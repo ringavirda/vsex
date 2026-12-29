@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Materials;
 
 namespace IronIndustryExpanded.Recipes.Smithing;
 

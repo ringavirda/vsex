@@ -12,13 +12,15 @@ public class ChatSourceGuards {
   private static readonly Dictionary<string, string> Allowed = new();
 
   private static readonly Dictionary<string, string> KnownFindings = new() {
-    ["BlockNetworkEnergy/ShaftDropSystem.cs: Fall calls SendLocalisedMessage"] =
+    [
+      "Networks/Energy/Shafts/ShaftDropSystem.cs: Fall calls SendLocalisedMessage"
+    ] =
       "the shaft drop reports to chat from the fall handler; emptied by F5 power line",
     [
-      "BlockStructures/Engine/BlockEngine.cs: TryRepair calls SendLocalisedMessage"
+      "Structures/Steam/Engines/BlockEngine.cs: TryRepair calls SendLocalisedMessage"
     ] = "the engine repair reports to chat; emptied by F9 steam",
     [
-      "BlockStructures/Engine/BlockEngine.cs: (outside a method) calls SendLocalisedMessage"
+      "Structures/Steam/Engines/BlockEngine.cs: (outside a method) calls SendLocalisedMessage"
     ] =
       "the engine repair reports to chat from a handler outside a method; emptied by F9 steam",
   };

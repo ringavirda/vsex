@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Tools;
 using IronIndustryExpanded.Recipes.Smithing;
 using Newtonsoft.Json.Linq;
 using Xunit;

@@ -3,7 +3,6 @@ using System.Linq;
 using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Util;
 using Xunit;

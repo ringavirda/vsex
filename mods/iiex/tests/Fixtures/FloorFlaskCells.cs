@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
+using IronIndustryExpanded.Structures.Casting.Beds;
 
 namespace IronIndustryExpanded.Tests;
 

@@ -1,6 +1,8 @@
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Machining;
-using IronIndustryExpanded.BlockStructures.Forming.Items;
+using IronIndustryExpanded.Structures.Machines.Stock;
+using IronIndustryExpanded.Text.Progress;
+using IronIndustryExpanded.Text.Sources;
 using Vintagestory.API.Common;
 
 namespace IronIndustryExpanded.Text;

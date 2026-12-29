@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockStructures.Forming.Items;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using Vintagestory.API.Client;
 using Xunit;
 

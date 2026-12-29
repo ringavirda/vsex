@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Furnaces;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

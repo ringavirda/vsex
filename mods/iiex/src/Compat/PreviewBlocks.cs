@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using ExpandedLib.Migrations;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockStructures.Structural;
-using IronIndustryExpanded.BlockStructures.Structural.BlockEntities;
+using IronIndustryExpanded.Networks.Pipes.Segments;
+using IronIndustryExpanded.Structures.CastIron.Railings;
+using IronIndustryExpanded.Structures.CastIron.Stairs;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.Server;

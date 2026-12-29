@@ -3,7 +3,7 @@ using System.Linq;
 using ExpandedLib.Industry.Metals;
 using ExpandedLib.Machines;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.Items;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Xunit;

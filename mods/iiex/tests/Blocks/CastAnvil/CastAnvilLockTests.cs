@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.CastAnvil;
+using IronIndustryExpanded.Structures.Crafting.CastAnvil;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

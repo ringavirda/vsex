@@ -1,8 +1,8 @@
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Tools;
+using IronIndustryExpanded.Structures.Machines;
 using Newtonsoft.Json.Linq;
 using Xunit;
 
@@ -15,14 +15,9 @@ public class CutterTextureShapeTests {
     [
       .. Directory
         .GetFiles(
-          Path.Combine(
-            RepoPaths.Mod("iiex"),
-            "src",
-            "BlockStructures",
-            "Forming",
-            "BlockEntities"
-          ),
-          "BlockEntity*.cs"
+          Path.Combine(RepoPaths.Mod("iiex"), "src", "Structures", "Machines"),
+          "BlockEntity*.cs",
+          SearchOption.AllDirectories
         )
         .Where(f => File.ReadAllText(f).Contains("new CutterTextureSource("))
         .Select(f =>

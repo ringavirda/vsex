@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

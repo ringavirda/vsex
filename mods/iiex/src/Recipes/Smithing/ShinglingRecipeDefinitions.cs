@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 
 namespace IronIndustryExpanded.Recipes.Smithing;
 

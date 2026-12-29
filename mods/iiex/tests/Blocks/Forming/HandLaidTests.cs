@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Forge;
+using IronIndustryExpanded.Shared;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

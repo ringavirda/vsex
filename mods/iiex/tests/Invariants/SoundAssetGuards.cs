@@ -6,6 +6,7 @@ using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Testing;
+using IronIndustryExpanded.Shared;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Xunit;
@@ -192,7 +193,10 @@ public class SoundAssetGuards {
     int read = 0;
     foreach (
       ExBlockDef def in DefinitionGoldens
-        .Collect("iiex", typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly)
+        .Collect(
+          "iiex",
+          typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly
+        )
         .OfType<ExBlockDef>()
     ) {
       read++;

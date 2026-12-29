@@ -3,9 +3,9 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Recipes.Grid.Crafting;
 using IronIndustryExpanded.Recipes.Smithing;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

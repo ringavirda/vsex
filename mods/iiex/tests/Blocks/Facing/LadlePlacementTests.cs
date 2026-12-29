@@ -1,7 +1,7 @@
 using System.Linq;
 using ExpandedLib.Helpers;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
-using IronIndustryExpanded.BlockStructures.Ladle.Blocks;
+using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

@@ -5,11 +5,9 @@ using System.Numerics;
 using ExpandedLib.Blocks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Construction;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Recipes.Grid.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
@@ -17,7 +15,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 using Xunit;
-using static IronIndustryExpanded.BlockStructures.Furnaces.HollowFireLayout;
+using static IronIndustryExpanded.Structures.Furnaces.HollowFire.HollowFireLayout;
 
 namespace IronIndustryExpanded.Tests;
 

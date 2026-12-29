@@ -1,8 +1,7 @@
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten.BlockEntities;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
+using IronIndustryExpanded.Networks.Molten.Canals;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;

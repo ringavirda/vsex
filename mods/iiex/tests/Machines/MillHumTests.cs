@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

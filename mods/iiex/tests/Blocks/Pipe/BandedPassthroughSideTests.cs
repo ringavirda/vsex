@@ -1,7 +1,7 @@
 using System.Linq;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe;
+using IronIndustryExpanded.Networks.Pipes.Segments;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

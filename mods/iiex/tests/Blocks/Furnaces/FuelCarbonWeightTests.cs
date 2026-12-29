@@ -3,7 +3,8 @@ using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Industry.Materials;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
 using Vintagestory.API.Common;
 using Xunit;
 

@@ -3,7 +3,6 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

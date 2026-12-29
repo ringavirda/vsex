@@ -4,13 +4,12 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
-using static IronIndustryExpanded.BlockStructures.Crafting.BenchDrawing;
+using static IronIndustryExpanded.Structures.Crafting.Workbench.BenchDrawing;
 
 namespace IronIndustryExpanded.Tests;
 

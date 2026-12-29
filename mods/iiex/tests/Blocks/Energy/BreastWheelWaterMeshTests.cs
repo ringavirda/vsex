@@ -1,5 +1,5 @@
 using System.Linq;
-using IronIndustryExpanded.BlockNetworkEnergy.BlockEntities;
+using IronIndustryExpanded.Networks.Energy.Wheels.BreastWheel;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

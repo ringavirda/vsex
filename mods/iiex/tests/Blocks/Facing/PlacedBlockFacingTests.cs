@@ -1,8 +1,8 @@
 using System.Linq;
 using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
+using IronIndustryExpanded.Structures.Casting.Beds;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using Vintagestory.API.MathTools;
 using Xunit;
 

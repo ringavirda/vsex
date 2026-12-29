@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using Newtonsoft.Json.Linq;
 using Xunit;
 
@@ -9,7 +9,7 @@ namespace IronIndustryExpanded.Tests;
 
 /// <summary>
 /// The jet condenser's footprint: placement only, no process yet. New block, not an edit of the
-/// single-cell <see cref="IronIndustryExpanded.BlockNetworkPipe.Blocks.BlockSteamCondenser"/> - both
+/// single-cell <see cref="IronIndustryExpanded.Networks.Pipes.Fittings.BlockSteamCondenser"/> - both
 /// ship.
 /// </summary>
 public class EngineJetCondenserTests {

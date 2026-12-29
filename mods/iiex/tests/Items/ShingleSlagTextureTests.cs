@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Anvil;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Fasteners;
 using static ExpandedLib.Definitions.ExIngredients;
 using static IronIndustryExpanded.Recipes.RecipeIngredients;
 

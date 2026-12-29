@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockNetworkEnergy;
+using IronIndustryExpanded.Networks.Energy;
 using Vintagestory.API.MathTools;
 using Xunit;
 

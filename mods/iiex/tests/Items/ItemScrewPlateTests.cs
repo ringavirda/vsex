@@ -1,8 +1,8 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Recipes.Grid.Machines;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

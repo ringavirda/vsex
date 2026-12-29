@@ -1,7 +1,9 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.BeddingFloor;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
+using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using Vintagestory.API.Common;
 using Xunit;
 

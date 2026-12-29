@@ -3,7 +3,6 @@ using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
 using ExpandedLib.Tests.Casting;
-using IronIndustryExpanded.BlockStructures.Casting;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Datastructures;
 using Xunit;

@@ -5,16 +5,14 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Boiler;
-using IronIndustryExpanded.BlockStructures.Boiler.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Boiler.Blocks;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 using Xunit;
-using BlockEntityBoiler = IronIndustryExpanded.BlockStructures.Boiler.BlockEntityBoiler;
+using BlockEntityBoiler = IronIndustryExpanded.Structures.Steam.Boilers.BlockEntityBoiler;
 
 namespace IronIndustryExpanded.Tests;
 

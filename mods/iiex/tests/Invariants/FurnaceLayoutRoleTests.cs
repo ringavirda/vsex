@@ -4,7 +4,7 @@ using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

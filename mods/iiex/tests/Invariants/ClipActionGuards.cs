@@ -5,9 +5,8 @@ using ExpandedLib.Definitions;
 using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkEnergy.Blocks;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Networks.Energy.Wheels.BreastWheel;
+using IronIndustryExpanded.Networks.Pipes.Fittings;
 using Xunit;
 using Xunit.Abstractions;
 

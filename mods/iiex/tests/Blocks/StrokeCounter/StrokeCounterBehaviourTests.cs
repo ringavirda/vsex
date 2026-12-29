@@ -1,8 +1,7 @@
 using System;
 using System.Text;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.StrokeCounter;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Machines.StrokeCounter;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;

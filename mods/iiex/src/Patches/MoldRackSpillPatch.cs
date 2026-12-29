@@ -1,6 +1,6 @@
 using ExpandedLib.Industry.Molten;
 using HarmonyLib;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
+using IronIndustryExpanded.Networks.Molten;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;

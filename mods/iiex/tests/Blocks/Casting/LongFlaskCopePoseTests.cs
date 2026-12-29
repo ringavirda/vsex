@@ -3,7 +3,7 @@ using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Motion;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.BlockEntities;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

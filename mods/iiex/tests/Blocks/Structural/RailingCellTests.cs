@@ -1,6 +1,6 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Structural;
+using IronIndustryExpanded.Structures.CastIron.Railings;
 using NSubstitute;
 using Vintagestory.API.Server;
 using Xunit;

@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkEnergy.BlockEntities;
+using IronIndustryExpanded.Networks.Energy.Wheels.Flywheels;
 using IronIndustryExpanded.Tests.Setups;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;

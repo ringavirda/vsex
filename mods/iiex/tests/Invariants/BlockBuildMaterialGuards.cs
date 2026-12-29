@@ -15,7 +15,7 @@ namespace IronIndustryExpanded.Tests;
 public class BlockBuildMaterialGuards {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   private static readonly EnumBlockMaterial[] Iron = [EnumBlockMaterial.Metal];
   private static readonly EnumBlockMaterial[] Timber = [EnumBlockMaterial.Wood];

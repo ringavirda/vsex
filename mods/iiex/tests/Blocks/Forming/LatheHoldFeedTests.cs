@@ -2,7 +2,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Motion;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Newtonsoft.Json;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

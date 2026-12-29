@@ -1,5 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.BeddingFloor;
 
 namespace IronIndustryExpanded.Tests;
 

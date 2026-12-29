@@ -1,7 +1,8 @@
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
-using IronIndustryExpanded.BlockStructures.Engine.Blocks;
+using IronIndustryExpanded.Structures.Casting.Beds;
+using IronIndustryExpanded.Structures.Casting.CastMold;
+using IronIndustryExpanded.Structures.Steam.Engines;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Datastructures;
 

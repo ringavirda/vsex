@@ -6,7 +6,7 @@ using System.Reflection;
 using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;

@@ -1,6 +1,4 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded;
-using IronIndustryExpanded.BlockNetworkPipe;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

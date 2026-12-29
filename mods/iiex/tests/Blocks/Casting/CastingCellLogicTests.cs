@@ -5,8 +5,7 @@ using ExpandedLib.Catalogues;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

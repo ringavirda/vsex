@@ -1,7 +1,7 @@
 using ExpandedLib.Industry.Metals;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Materials;
 using Vintagestory.API.Common;
 using Xunit;
 

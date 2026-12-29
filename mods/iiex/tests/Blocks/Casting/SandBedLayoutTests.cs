@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.Casting;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -121,9 +121,15 @@ public class SandBedLayoutTests {
   // Fails when PigUnits or PigVoxels moves off 75 u in 30 voxels, or the 2.5 u per voxel drifts.
   [Fact]
   public void The_pig_is_75_units_in_30_voxels() {
-    Assert.Equal(75, IronIndustryExpanded.Items.ItemPig.PigUnits);
-    Assert.Equal(30, IronIndustryExpanded.Items.PigBreaking.PigVoxels);
-    Assert.Equal(2.5f, IronIndustryExpanded.Items.PigBreaking.UnitsPerVoxel);
+    Assert.Equal(75, IronIndustryExpanded.Items.Materials.ItemPig.PigUnits);
+    Assert.Equal(
+      30,
+      IronIndustryExpanded.Items.Materials.PigBreaking.PigVoxels
+    );
+    Assert.Equal(
+      2.5f,
+      IronIndustryExpanded.Items.Materials.PigBreaking.UnitsPerVoxel
+    );
   }
 
   // Fails when MainCapacity moves off 555 u.
@@ -181,14 +187,18 @@ public class SandBedLayoutTests {
   [Fact]
   public void A_brick_and_a_pig_share_a_furrow_so_neither_pour_strands_a_remainder() {
     Assert.Equal(
-      IronIndustryExpanded.Items.ItemPig.PigUnits,
-      IronIndustryExpanded.Items.SlagItemDefinitions.SlagBrickUnits
+      IronIndustryExpanded.Items.Materials.ItemPig.PigUnits,
+      IronIndustryExpanded.Items.Materials.SlagItemDefinitions.SlagBrickUnits
     );
     Assert.Equal(
       0,
       SandBedLayout.FurrowsPerSow
-        * IronIndustryExpanded.Items.ItemPig.PigUnits
-        % IronIndustryExpanded.Items.SlagItemDefinitions.SlagBrickUnits
+        * IronIndustryExpanded.Items.Materials.ItemPig.PigUnits
+        % IronIndustryExpanded
+          .Items
+          .Materials
+          .SlagItemDefinitions
+          .SlagBrickUnits
     );
   }
 

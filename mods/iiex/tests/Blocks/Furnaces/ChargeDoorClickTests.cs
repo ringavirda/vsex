@@ -1,7 +1,7 @@
 using ExpandedLib.Blocks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
+using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

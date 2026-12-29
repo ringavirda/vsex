@@ -1,6 +1,5 @@
 using ExpandedLib.Industry.Heat;
-using IronIndustryExpanded;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.BeddingFloor;
 using Vintagestory.API.Common;
 using Xunit;
 

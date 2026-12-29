@@ -1,5 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

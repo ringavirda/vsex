@@ -7,7 +7,6 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using ExpandedLib.Checks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;

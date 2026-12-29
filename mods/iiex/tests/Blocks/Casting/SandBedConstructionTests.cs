@@ -1,6 +1,6 @@
 using ExpandedLib.Blocks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

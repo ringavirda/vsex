@@ -12,7 +12,7 @@ namespace IronIndustryExpanded.Tests;
 public class SmithingPlanSupportTests {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   /// <summary>The cells of <paramref name="pattern"/> (layers of rows of characters, layer 0 the bottom) that hold
   /// metal over a cell that does not, as "layer L row R col C".</summary>

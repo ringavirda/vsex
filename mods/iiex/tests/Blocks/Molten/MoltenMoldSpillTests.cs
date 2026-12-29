@@ -1,8 +1,7 @@
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
-using IronIndustryExpanded.BlockStructures.Casting.Blocks;
+using IronIndustryExpanded.Networks.Molten;
+using IronIndustryExpanded.Structures.Casting.CastMold;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 using Xunit;

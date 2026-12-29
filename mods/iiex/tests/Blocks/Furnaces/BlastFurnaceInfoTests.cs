@@ -3,8 +3,8 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

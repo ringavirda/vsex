@@ -1,7 +1,7 @@
 using System;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
 using Vintagestory.API.Common;
 using Xunit;
 

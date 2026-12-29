@@ -5,7 +5,7 @@ using System.Linq;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting.BlockEntities;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

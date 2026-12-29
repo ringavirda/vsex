@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Datastructures;
 using Xunit;

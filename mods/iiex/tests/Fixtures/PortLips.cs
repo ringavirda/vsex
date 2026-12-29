@@ -3,7 +3,7 @@ using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkEnergy.Blocks;
+using IronIndustryExpanded.Networks.Energy.Shafts;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 

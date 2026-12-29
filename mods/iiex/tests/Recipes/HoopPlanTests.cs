@@ -12,7 +12,10 @@ public class HoopPlanTests {
   private static readonly ExRecipeDef[] Definitions =
   [
     .. DefinitionGoldens
-      .Collect("iiex", typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly)
+      .Collect(
+        "iiex",
+        typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly
+      )
       .OfType<ExRecipeDef>(),
   ];
 

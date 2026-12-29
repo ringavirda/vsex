@@ -106,7 +106,7 @@ public class SharedTickGuards(SharedIiex shared) {
   public void Every_machine_works_on_the_shared_tick() {
     TestWorld world = shared.World;
     var sources = Sources(
-        Path.Combine(RepoPaths.Mod("iiex"), "src", "BlockStructures", "Forming")
+        Path.Combine(RepoPaths.Mod("iiex"), "src", "Structures", "Machines")
       )
       .Concat(
         Sources(

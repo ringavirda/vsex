@@ -6,7 +6,7 @@ using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Machining;
 using ExpandedLib.Testing;
 using ExpandedLib.Tests.Machining;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Vintagestory.API.Common;
 using Xunit;
 

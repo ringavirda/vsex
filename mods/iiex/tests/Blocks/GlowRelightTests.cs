@@ -1,7 +1,7 @@
 using System.Linq;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten.BlockEntities;
+using IronIndustryExpanded.Networks.Molten.Canals;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

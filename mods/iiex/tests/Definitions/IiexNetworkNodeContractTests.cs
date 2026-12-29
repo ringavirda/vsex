@@ -7,7 +7,7 @@ namespace IronIndustryExpanded.Tests;
 /// <summary>Checks every network node against <see cref="NetworkNodeContract"/>'s type-group and scheme rules.</summary>
 public class IiexNetworkNodeContractTests {
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   [Fact]
   public void Every_network_node_declares_at_least_one_type_state() {

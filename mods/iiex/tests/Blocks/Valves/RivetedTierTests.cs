@@ -1,8 +1,7 @@
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Pipes;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
+using IronIndustryExpanded.Networks.Pipes.Fittings;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

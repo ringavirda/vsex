@@ -1,5 +1,5 @@
 using ExpandedLib.Motion;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Vintagestory.API.Client;
 using Xunit;
 

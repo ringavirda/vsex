@@ -3,8 +3,7 @@ using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Machines;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
 using Vintagestory.API.MathTools;
 using Xunit;
 

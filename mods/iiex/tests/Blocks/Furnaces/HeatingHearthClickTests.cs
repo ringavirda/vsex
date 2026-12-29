@@ -1,6 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces.Heating;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

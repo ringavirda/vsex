@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.DesignTable;
 using Vintagestory.API.Common;
 using Xunit;
 

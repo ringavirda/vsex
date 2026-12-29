@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -106,22 +106,20 @@ public class ClipNameTableGuards {
 
   // Words that stand in a table for something other than the clip a job plays.
   private static readonly Dictionary<string, string> Allowed = new() {
-    ["BlockNetworkMolten/MoltenSurfaces.cs: fill"] = "a surface's variable",
-    ["BlockNetworkMolten/MoltenSurfaces.cs: temperature"] =
-      "a surface's variable",
-    ["BlockNetworkPipe/PipeIndicatorDefinitions.cs: pressure"] =
+    ["Networks/Molten/MoltenSurfaces.cs: fill"] = "a surface's variable",
+    ["Networks/Molten/MoltenSurfaces.cs: temperature"] = "a surface's variable",
+    ["Networks/Pipes/Fittings/PipeIndicatorDefinitions.cs: pressure"] =
       "the indicator's own dial",
-    ["BlockNetworkPipe/PipeIndicatorDefinitions.cs: temperature"] =
+    ["Networks/Pipes/Fittings/PipeIndicatorDefinitions.cs: temperature"] =
       "the indicator's own dial",
-    ["BlockNetworkPipe/PipeIndicatorDefinitions.cs: cockshut"] =
+    ["Networks/Pipes/Fittings/PipeIndicatorDefinitions.cs: cockshut"] =
       "the indicator's own cock",
-    ["BlockNetworkPipe/Blocks/BlockIndicator.cs: turn"] = "a variant group",
-    [
-      "BlockStructures/Furnaces/BlockEntities/BlockEntityPuddlingFurnace.cs: Paddle"
-    ] = "the drawing's element",
-    ["BlockStructures/Casting/PatternItemDefinitions.cs: fill"] =
+    ["Networks/Pipes/Fittings/BlockIndicator.cs: turn"] = "a variant group",
+    ["Structures/Furnaces/Puddling/BlockEntityPuddlingFurnace.cs: Paddle"] =
+      "the drawing's element",
+    ["Structures/Casting/Patterns/PatternItemDefinitions.cs: fill"] =
       "an attribute's name",
-    ["BlockStructures/Casting/PatternItemDefinitions.cs: closed"] =
+    ["Structures/Casting/Patterns/PatternItemDefinitions.cs: closed"] =
       "an attribute's value",
   };
 

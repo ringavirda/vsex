@@ -5,9 +5,11 @@ using System.Linq;
 using System.Reflection;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces.Blocks;
+using IronIndustryExpanded.Structures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
+using IronIndustryExpanded.Structures.Furnaces.Cupola;
+using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;
@@ -418,7 +420,7 @@ public class ChargeConservationTests(IiexWorld shared)
 
     ItemStack pig = Assert.Single(broken ? rig.Break() : rig.Dig());
 
-    Assert.False(Items.Burden.Read(pig).HasContent);
+    Assert.False(Structures.BeddingFloor.Burden.Read(pig).HasContent);
   }
 
   // Fails when a creative player's break of a retort furnace drops its charge.

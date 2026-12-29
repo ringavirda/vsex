@@ -6,7 +6,8 @@ using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines;
+using IronIndustryExpanded.Structures.Machines.DrillingPress;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

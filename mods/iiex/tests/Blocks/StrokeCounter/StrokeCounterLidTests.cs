@@ -3,7 +3,7 @@ using System.Text;
 using ExpandedLib.Blocks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.StrokeCounter;
+using IronIndustryExpanded.Structures.Machines.StrokeCounter;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;

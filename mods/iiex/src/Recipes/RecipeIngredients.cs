@@ -11,7 +11,7 @@ internal static class RecipeIngredients {
     int quantity
   ) =>
     i =>
-      i.Item($"{domain}:{Items.FastenerItemDefinitions.RivetCode}")
+      i.Item($"{domain}:{Items.Fasteners.FastenerItemDefinitions.RivetCode}")
         .Quantity(quantity);
 
   /// <summary>An iron metal plate: <c>game:metalplate-*</c> named <c>metal</c>, iron only.</summary>

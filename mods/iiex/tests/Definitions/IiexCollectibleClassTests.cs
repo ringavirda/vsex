@@ -112,7 +112,7 @@ public class IiexCollectibleClassTests {
     Assert.True(Resolves("ItemIngot", live, typeof(Item)));
     Assert.True(
       Resolves(
-        EntityRegistry.KeyFor("iiex", typeof(Items.ItemPigWorkItem)),
+        EntityRegistry.KeyFor("iiex", typeof(Items.Materials.ItemPigWorkItem)),
         live,
         typeof(Item)
       )

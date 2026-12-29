@@ -1,5 +1,5 @@
 using System.Linq;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Stock;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

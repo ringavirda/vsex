@@ -3,8 +3,8 @@ using System.IO;
 using System.Linq;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Castings;
+using IronIndustryExpanded.Structures.Casting.Patterns;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

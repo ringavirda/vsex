@@ -6,8 +6,8 @@ using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Storage;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

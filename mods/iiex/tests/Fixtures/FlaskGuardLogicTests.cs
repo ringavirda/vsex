@@ -5,7 +5,6 @@ using System.Linq;
 using System.Security.Cryptography;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.MathTools;
 using Xunit;

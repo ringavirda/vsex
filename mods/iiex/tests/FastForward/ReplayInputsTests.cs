@@ -6,19 +6,15 @@ using ExpandedLib.Industry.Molten;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten;
-using IronIndustryExpanded.BlockNetworkMolten.BlockEntities;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
-using IronIndustryExpanded.BlockStructures.ManualPump.BlockEntities;
+using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Networks.Molten.Puddles;
+using IronIndustryExpanded.Networks.Pipes.Pumps;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Xunit;
-using BoilerState = IronIndustryExpanded.BlockStructures.Boiler.BlockEntityBoiler.BoilerState;
+using BoilerState = IronIndustryExpanded.Structures.Steam.Boilers.BlockEntityBoiler.BoilerState;
 
 namespace IronIndustryExpanded.Tests;
 

@@ -1,5 +1,5 @@
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.Casting;
+using IronIndustryExpanded.Structures.Casting.Patterns;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

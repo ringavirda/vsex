@@ -1,7 +1,5 @@
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

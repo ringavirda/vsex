@@ -1,6 +1,6 @@
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Networks.Energy.Belts;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

@@ -1,8 +1,8 @@
 using System;
 using ExpandedLib.Testing;
 using HarmonyLib;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Forge;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

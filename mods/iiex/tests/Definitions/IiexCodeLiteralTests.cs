@@ -10,7 +10,7 @@ namespace IronIndustryExpanded.Tests;
 public class IiexCodeLiteralTests {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   [Fact]
   public void No_source_literal_names_a_variant_grouped_block_by_its_bare_code() {

@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
 using Vintagestory.API.Client;
 using Xunit;
 

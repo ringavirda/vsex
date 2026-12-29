@@ -9,7 +9,7 @@ using ExpandedLib.Industry.Machining;
 using ExpandedLib.Motion;
 using ExpandedLib.Rendering;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.BlockEntities;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using Newtonsoft.Json;
 using NSubstitute;
 using Vintagestory.API.Client;

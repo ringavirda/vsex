@@ -3,7 +3,7 @@ using ExpandedLib.Industry.Machining;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using ExpandedLib.Tests.Machining;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.Lathe;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

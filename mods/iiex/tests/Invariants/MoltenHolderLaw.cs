@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reflection;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Products.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Vintagestory.API.Common;
 using Xunit;
 

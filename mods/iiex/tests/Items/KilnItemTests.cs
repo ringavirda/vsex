@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Xunit;

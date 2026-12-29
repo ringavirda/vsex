@@ -14,7 +14,7 @@ namespace IronIndustryExpanded.Tests;
 public class IiexDefinitionGoldenTests {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
   private static readonly string GoldenRoot = Path.GetDirectoryName(
     RepoPaths.Assets(Domain)
   )!;

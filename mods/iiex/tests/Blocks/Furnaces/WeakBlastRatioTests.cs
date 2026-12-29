@@ -1,5 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

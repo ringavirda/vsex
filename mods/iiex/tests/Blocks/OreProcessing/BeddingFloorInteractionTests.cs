@@ -1,9 +1,9 @@
 using System.Linq;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.OreProcessing;
-using IronIndustryExpanded.BlockStructures.OreProcessing.Blocks;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Shared;
+using IronIndustryExpanded.Structures.BeddingFloor;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

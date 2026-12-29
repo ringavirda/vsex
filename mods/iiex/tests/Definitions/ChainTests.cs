@@ -1,6 +1,6 @@
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Forgings;
 using IronIndustryExpanded.Recipes.Smithing;
 using Newtonsoft.Json.Linq;
 using Xunit;

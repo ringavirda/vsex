@@ -39,14 +39,17 @@ gameplay numbers live in the `iiex` section of `ModConfig/ex_values.json` (see `
 
 ## Code layout
 
-- `BlockNetworkPipe/` - the riveted and cast tiers and the fittings of the pipe network. The base
-  `BlockPipe`/`BlockEntityPipe` live in `exlib`.
-- `BlockNetworkMolten/` - the molten-metal network, canals, taps, ladles.
-- `BlockNetworkEnergy/` - shafting, flywheels, gears and belts.
-- `BlockStructures/` - the machines and furnaces of many blocks, by kind. `Boiler/`, `Engine/` and `ManualPump/` are
+A thing the player builds has one folder with its blocks, entities, layouts and renderers.
+
+- `Networks/` - `Energy/` holds shafts, gears, wheels and belts, `Molten/` canals, ladles and puddles, `Pipes/` the
+  riveted and cast pipes, their fittings and pumps. The base `BlockPipe`/`BlockEntityPipe` live in `exlib`.
+- `Structures/` - the machines and furnaces of many blocks: `Furnaces/`, `Machines/`, `Casting/`, `Crafting/`,
+  `CastIron/`, `BeddingFloor/` and `Steam/`. `Steam/`, `Machines/Later/` and the hand pump in `Networks/Pipes/Pumps/` are
   Alpha 2 work: `IiexReleases` keeps their blocks and items out of the current release.
-- `Recipes/` - code-first grid and smithing recipes.
-- `Items/` - the mod's items.
+- `Items/` - the mod's items by use. An item of one machine stands with the machine.
+- `Recipes/` - code-first grid and smithing recipes, the grid ones by the groups above.
+- `Text/` - the texts of processes, progress and metal names.
+- `Shared/` - clicks, sounds and brick textures used across the mod.
 - `Patches/` - Harmony patches into vanilla (anvil pig breaking, filled-mold rack spill,
   tool-mold heat gate, chimney look-at info).
 - `Compat/` - other mods' iron-ore registrations for the furnace hoppers.

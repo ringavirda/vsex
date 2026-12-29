@@ -338,17 +338,17 @@ def puddling_scene(tree_for_scene=None):
     cells = []
     for part, at in (("hearth", (5, 1, 5)), ("firebox", (3, 1, 5)), ("roof", (4, 3, 4)), ("top", (8, 11, 4)), ("pull", (8, 2, 6))):
         cells.append({"at": list(at), "code": f"iiex:furnace-puddling{CARRIER.get(part, part)}-n", "role": "core", "shape": f"iiex:furnace/pic-puddling{part}"})
-    src = tree_for_scene / "mods/iiex/src/BlockStructures/Furnaces"
+    src = tree_for_scene / "mods/iiex/src/Structures/Furnaces"
     row = re.compile(r'new\(new\((-?\d+), (-?\d+), (-?\d+)\), "(\w+)", "(\w)"')
     foot = re.compile(row.pattern + r', ("tier1"|Common)')
-    for x, y, z, kind, side, brick in foot.findall((src / "StackFoot.cs").read_text()):
+    for x, y, z, kind, side, brick in foot.findall((src / "Brickwork/StackFoot.cs").read_text()):
         # the last fit of a foot kind: the buckstay for a column, the plates for the rest
         fit = "stay" if kind.startswith("stackfootcolumn") else "plates"
         code = f"iiex:furnace-{kind}-{side}-{fit}-{'red' if brick == 'Common' else 'tier1'}"
         if kind == "stackfoot" and brick == "Common":
             code = "game:brickcourse-four-running-red"  # a plain common cell stays the brick it is laid in
         cells.append({"at": [5 + int(x), 1 + int(y), 5 + int(z)], "code": code, "role": "block"})
-    for x, y, z, kind, side in row.findall((src / "PuddlingCasingLayout.cs").read_text()):
+    for x, y, z, kind, side in row.findall((src / "Puddling/Casing/PuddlingCasingLayout.cs").read_text()):
         cells.append({"at": [5 + int(x), 1 + int(y), 5 + int(z)], "code": f"iiex:furnace-puddlingfirebox-{side}", "role": "core", "shape": f"iiex:furnace/pic-cs-{kind}"})
     for y in range(4, 11):
         ring(8, 4, 1, y, "iiex:hoopedbrick-thin-red-{side}", "iiex:hoopedbrick-thincorner-red-{side}", cells)

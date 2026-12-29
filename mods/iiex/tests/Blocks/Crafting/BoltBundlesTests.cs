@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockStructures.Construction;
+using IronIndustryExpanded.Items.Fasteners;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

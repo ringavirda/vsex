@@ -6,10 +6,12 @@ using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Registries;
 using HarmonyLib;
-using IronIndustryExpanded.BlockNetworkMolten;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
 using IronIndustryExpanded.Compat;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Items.Stock;
+using IronIndustryExpanded.Networks.Molten;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Furnaces.Puddling.Casing;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -30,8 +32,8 @@ public class IronIndustryExpandedModSystem : ModSystem {
   public override void Dispose() {
     ReleaseHarmony();
     if (_side is { } side) {
-      BlockStructures.Furnaces.LeaningWall.Clear(side);
-      BlockStructures.Furnaces.LiningCourse.ClearCorners(side);
+      Structures.Furnaces.BlastFurnace.LeaningWall.Clear(side);
+      Structures.Furnaces.Lining.LiningCourse.ClearCorners(side);
     }
     base.Dispose();
   }
@@ -51,18 +53,18 @@ public class IronIndustryExpandedModSystem : ModSystem {
       units =>
         units
         * IiexValues.PuddlingCinderPerHeat
-        / BlockStructures.Furnaces.PuddlingHearthLayout.HeatCinderUnits
+        / Structures.Furnaces.Puddling.PuddlingHearthLayout.HeatCinderUnits
     );
 
   public override void Start(ICoreAPI api) {
     _side = api.Side;
-    BlockStructures.Crafting.DiagramTypes.Logger = api.Logger;
+    Structures.Crafting.DesignTable.DiagramTypes.Logger = api.Logger;
     ExpandedLib.Catalogues.JobRegistry.Shared.DefineSchema(
-      new BlockStructures.Forming.PadworkSchema()
+      new Structures.Machines.BellyHelve.PadworkSchema()
     );
     // Gameplay tunables from ex_values.json. Must run before any block entity is constructed.
     IiexValues.Load(api);
-    BlockStructures.Furnaces.FuelBedText.SetBedDefaults();
+    Structures.Furnaces.FuelBedText.SetBedDefaults();
     // The family's metal recovery-item default, read once at load.
     MetalRegistry.DefaultRecoveryFallback = new AssetLocation(
       IiexValues.MetalRecoveryFallback
@@ -75,7 +77,7 @@ public class IronIndustryExpandedModSystem : ModSystem {
     );
     ExpandedLib.Blocks.ExRccSettings.RegisterBrokenDropsLost(
       Mod.Info.ModID,
-      BlockStructures.IiexBreakReturns.Lost
+      Structures.IiexBreakReturns.Lost
     );
 
     // Recipe-cost catalogue and profile, applied through ExRecipeProfiles.
@@ -113,19 +115,19 @@ public class IronIndustryExpandedModSystem : ModSystem {
     // The Foundry's edges from the loaded patterns and the cupola's melt of their cast iron.
     ExpandedLib.Bills.BillSources.Register(
       "iiex:casting",
-      new BlockStructures.Casting.CastingBillSource()
+      new Structures.Casting.Patterns.CastingBillSource()
     );
     ExpandedLib.Bills.BillSources.Register(
       "iiex:screwplate",
-      new Items.ScrewPlateBillSource()
+      new Items.Fasteners.ScrewPlateBillSource()
     );
     ExpandedLib.Bills.BillSources.Register(
       "iiex:millfeed",
-      new BlockStructures.Forming.MillFeedBillSource()
+      new Structures.Machines.RollingMill.MillFeedBillSource()
     );
     ExpandedLib.Bills.BillSources.Register(
       "iiex:coredrying",
-      new BlockStructures.Forming.CoreDryBillSource()
+      new Structures.Machines.RollingMill.CoreDryBillSource()
     );
     ExpandedLib.Bills.BillSources.RegisterStation(
       "workbench",
@@ -136,62 +138,64 @@ public class IronIndustryExpandedModSystem : ModSystem {
         $"iiex:crafting-{table}-*",
         "iiex:crafting-officetable-n"
       );
-    foreach (string brick in BlockStructures.Furnaces.BandedBrick.Bricks)
+    foreach (string brick in Structures.Furnaces.Brickwork.BandedBrick.Bricks)
       ExpandedLib.Bills.BillSources.RegisterWorkedBlock(
-        BlockStructures.Furnaces.BandedBrick.PlacedCode(brick)
+        Structures.Furnaces.Brickwork.BandedBrick.PlacedCode(brick)
       );
-    foreach (string brick in BlockStructures.Furnaces.BandedBrick.CommonBricks)
+    foreach (
+      string brick in Structures.Furnaces.Brickwork.BandedBrick.CommonBricks
+    )
       foreach (
         string kind in new[]
         {
-        BlockStructures.Furnaces.BandedBrick.Lined,
-        BlockStructures.Furnaces.BandedBrick.LinedCorner,
-        BlockStructures.Furnaces.BandedBrick.LinedFace,
+        Structures.Furnaces.Brickwork.BandedBrick.Lined,
+        Structures.Furnaces.Brickwork.BandedBrick.LinedCorner,
+        Structures.Furnaces.Brickwork.BandedBrick.LinedFace,
         }
       )
         ExpandedLib.Bills.BillSources.RegisterFinishedBlock(
           $"iiex:bandedbrick-{kind}-{brick}-*",
-          BlockStructures.Furnaces.BandedBrick.PlacedCode(brick)
+          Structures.Furnaces.Brickwork.BandedBrick.PlacedCode(brick)
         );
     ExpandedLib.Bills.BillSources.RegisterFittings(
       "iiex:furnace-coldblasthearth-*",
       [
-        .. BlockStructures.Furnaces.LiningBill.Inputs(
-          BlockStructures.Furnaces.LiningFurnace.Blast,
-          BlockStructures.Furnaces.LiningFurnace.BlastHearths[0]
+        .. Structures.Furnaces.Lining.LiningBill.Inputs(
+          Structures.Furnaces.Lining.LiningFurnace.Blast,
+          Structures.Furnaces.Lining.LiningFurnace.BlastHearths[0]
         ),
-        .. BlockStructures.Furnaces.ColdBlastTopLayout.Irons(),
+        .. Structures.Furnaces.BlastFurnace.ColdBlastTopLayout.Irons(),
       ]
     );
     ExpandedLib.Bills.BillSources.RegisterFittings(
       "iiex:furnace-cupolahearth-*",
       [
-        .. BlockStructures.Furnaces.LiningBill.Inputs(
-          BlockStructures.Furnaces.LiningFurnace.Cupola,
-          BlockStructures.Furnaces.LiningFurnace.CupolaHearths[0],
-          BlockStructures.Furnaces.LiningFurnace.CupolaTops[0]
+        .. Structures.Furnaces.Lining.LiningBill.Inputs(
+          Structures.Furnaces.Lining.LiningFurnace.Cupola,
+          Structures.Furnaces.Lining.LiningFurnace.CupolaHearths[0],
+          Structures.Furnaces.Lining.LiningFurnace.CupolaTops[0]
         ),
-        .. BlockStructures.Furnaces.CupolaBill.Irons(),
+        .. Structures.Furnaces.Cupola.CupolaBill.Irons(),
       ]
     );
     ExpandedLib.Bills.BillSources.RegisterFittings(
       "iiex:furnace-puddlinghearth-*",
       [
-        .. BlockStructures.Furnaces.PuddlingCasingBill.Inputs(),
-        .. BlockStructures.Furnaces.LiningBill.Inputs(
-          BlockStructures.Furnaces.LiningFurnace.PuddlingFeet[0],
-          BlockStructures.Furnaces.LiningFurnace.PuddlingHearths[0],
-          BlockStructures.Furnaces.LiningFurnace.PuddlingFireboxes[0]
+        .. Structures.Furnaces.Puddling.Casing.PuddlingCasingBill.Inputs(),
+        .. Structures.Furnaces.Lining.LiningBill.Inputs(
+          Structures.Furnaces.Lining.LiningFurnace.PuddlingFeet[0],
+          Structures.Furnaces.Lining.LiningFurnace.PuddlingHearths[0],
+          Structures.Furnaces.Lining.LiningFurnace.PuddlingFireboxes[0]
         ),
-        .. BlockStructures.Furnaces.PuddlingChimneyBill.Inputs(),
+        .. Structures.Furnaces.Puddling.Chimney.PuddlingChimneyBill.Inputs(),
       ]
     );
     ExpandedLib.Bills.BillSources.RegisterMelt(
-      BlockStructures.Furnaces.CupolaBill.CastIron,
-      BlockStructures.Furnaces.CupolaBill.Shared
+      Structures.Furnaces.Cupola.CupolaBill.CastIron,
+      Structures.Furnaces.Cupola.CupolaBill.Shared
     );
     ExpandedLib.Bills.BillSources.RegisterName(
-      BlockStructures.Furnaces.CupolaBill.CastIron,
+      Structures.Furnaces.Cupola.CupolaBill.CastIron,
       "iiex:metal-castiron"
     );
     ExpandedLib.Bills.BillSources.RegisterName(
@@ -301,24 +305,24 @@ public class IronIndustryExpandedModSystem : ModSystem {
     base.AssetsFinalize(api);
     IiexChecks.DeclareCasts(Mod.Info.ModID);
     CasingIrons.Attach(api);
-    BlockStructures.Furnaces.CastIronParts.Attach(api);
+    Structures.Furnaces.Cupola.CastIronParts.Attach(api);
     AnvilRods.Attach(api);
-    BlockStructures.Casting.CollectibleBehaviorPatternPourInfo.Attach(api);
-    BlockStructures.Crafting.WorkedStepShapes.Attach(api);
+    Structures.Casting.Patterns.CollectibleBehaviorPatternPourInfo.Attach(api);
+    Structures.Crafting.Workbench.WorkedStepShapes.Attach(api);
     // Server-side only; validates roll sets at load.
     if (api.Side != EnumAppSide.Server)
       return;
 
     // Validates the mill's roll-gap sequences at load.
     foreach (
-      string error in BlockStructures.Forming.RollSetValidation.Validate(
+      string error in Structures.Machines.RollingMill.RollSetValidation.Validate(
         api.World.Collectibles
       )
     )
       api.Logger.Error("[iiex] invalid roll set - " + error);
 
     // Warns of two blocks that name one pit of a diagram.
-    BlockStructures.Casting.FlaskPits.Of(api.World);
+    Structures.Casting.Beds.FlaskPits.Of(api.World);
   }
 
   public override void StartClientSide(ICoreClientAPI api) {
@@ -328,13 +332,13 @@ public class IronIndustryExpandedModSystem : ModSystem {
       ExCreativeTabs.EnsureTab(IiexCreativeTabs.PatternsTab);
 
       // Registers iiex's display preferences and their sub-commands; exlib owns load/persist/apply.
-      Text.MetalNamesPreference.Api = api;
+      Text.MetalNaming.MetalNamesPreference.Api = api;
       PreferenceRegistry.RegisterAll(api, Mod, GetType().Assembly);
       CommandRegistry.RegisterAll(api, Mod, GetType().Assembly);
 
-      BlockStructures.OreProcessing.BedStockTextures.Register(api);
+      Structures.BeddingFloor.BedStockTextures.Register(api);
       api.Event.LevelFinalize += () =>
-        BlockStructures.Crafting.WorkedStepShapes.Attach(api);
+        Structures.Crafting.Workbench.WorkedStepShapes.Attach(api);
     } catch {
       ReleaseHarmony();
       throw;

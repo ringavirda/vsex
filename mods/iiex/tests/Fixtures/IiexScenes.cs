@@ -1,13 +1,9 @@
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkPipe;
-using IronIndustryExpanded.BlockNetworkPipe.BlockEntities;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
-using IronIndustryExpanded.BlockStructures.Boiler.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Boiler.Blocks;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
-using BoilerState = IronIndustryExpanded.BlockStructures.Boiler.BlockEntityBoiler.BoilerState;
+using BoilerState = IronIndustryExpanded.Structures.Steam.Boilers.BlockEntityBoiler.BoilerState;
 
 namespace IronIndustryExpanded.Tests;
 

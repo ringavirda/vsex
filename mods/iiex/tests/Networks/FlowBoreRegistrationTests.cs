@@ -1,5 +1,4 @@
 using ExpandedLib.Industry.Pipes;
-using IronIndustryExpanded;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

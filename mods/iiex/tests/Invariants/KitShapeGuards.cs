@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkEnergy.Blocks;
+using IronIndustryExpanded.Networks.Energy.Shafts.Takeoff;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

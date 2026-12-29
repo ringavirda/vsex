@@ -1,4 +1,3 @@
-using IronIndustryExpanded;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

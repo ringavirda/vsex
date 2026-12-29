@@ -25,7 +25,10 @@ public class ShaftLineLightTests {
 
   private static int ShaftAbsorption() =>
     DefinitionGoldens
-      .Collect("iiex", typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly)
+      .Collect(
+        "iiex",
+        typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly
+      )
       .OfType<ExBlockDef>()
       .Single(d => DefinitionGoldens.RelativePath(d) == ShaftPath)
       .ToJson()["lightAbsorption"]

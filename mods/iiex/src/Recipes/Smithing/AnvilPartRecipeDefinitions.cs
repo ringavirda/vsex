@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Crafting.CastAnvil;
 
 namespace IronIndustryExpanded.Recipes.Smithing;
 

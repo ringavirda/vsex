@@ -8,13 +8,13 @@ using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkMolten;
-using IronIndustryExpanded.BlockNetworkMolten.BlockEntities;
-using IronIndustryExpanded.BlockNetworkMolten.Blocks;
-using IronIndustryExpanded.BlockStructures.Casting.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Furnaces;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Materials;
+using IronIndustryExpanded.Networks.Molten;
+using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Networks.Molten.Ladles;
+using IronIndustryExpanded.Structures.CastIron;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;
@@ -312,11 +312,12 @@ public class StreamFeetTests {
     };
     world.Place(host.Pos, host.Block, host);
     world.Attach(host);
-    var hole = new IronIndustryExpanded.BlockStructures.Furnaces.FurnaceTapHole(
-      host,
-      () => BlockFacing.NORTH,
-      () => null
-    );
+    var hole =
+      new IronIndustryExpanded.Structures.Furnaces.Tapping.FurnaceTapHole(
+        host,
+        () => BlockFacing.NORTH,
+        () => null
+      );
     BlockEntityMoltenCanalStart start = StartAt(world, hole.SpoutPos()!);
     float empty = hole.StreamFoot!.Value;
     start.PushMetal(start.MaxUnitCapacity, Metal(world), world.World);

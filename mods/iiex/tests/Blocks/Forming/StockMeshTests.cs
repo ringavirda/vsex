@@ -1,5 +1,5 @@
 using ExpandedLib.Industry.Forming;
-using IronIndustryExpanded.BlockStructures.Forming;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.MathTools;
 using Xunit;
 

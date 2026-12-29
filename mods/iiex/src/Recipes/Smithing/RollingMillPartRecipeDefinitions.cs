@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Machines.RollingMill;
 
 namespace IronIndustryExpanded.Recipes.Smithing;
 

@@ -1,9 +1,7 @@
 using ExpandedLib.Industry.Metals;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Testing;
-using IronIndustryExpanded;
-using IronIndustryExpanded.BlockNetworkMolten;
-using IronIndustryExpanded.BlockNetworkMolten.BlockEntities;
+using IronIndustryExpanded.Networks.Molten.Canals;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;

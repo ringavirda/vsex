@@ -11,7 +11,7 @@ namespace IronIndustryExpanded.Tests;
 /// <summary>Checks that no two cost-catalogue selectors match the same block, and that every craftable block has a row.</summary>
 public class IiexCostSelectorTests {
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   [Fact]
   public void No_two_cost_selectors_match_the_same_block() {

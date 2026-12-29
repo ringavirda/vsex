@@ -1,6 +1,6 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.Forge;
+using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.Common;
 using Xunit;
 

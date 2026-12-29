@@ -3,7 +3,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Casting;
+using IronIndustryExpanded.Structures.Casting.Patterns;
 using Vintagestory.API.Common;
 using Xunit;
 
@@ -50,8 +50,9 @@ public class PatternJobGuards(SharedIiex shared) {
           Path.Combine(
             RepoPaths.Mod("iiex"),
             "src",
-            "BlockStructures",
+            "Structures",
             "Casting",
+            "Patterns",
             "PatternItemDefinitions.cs"
           )
         )

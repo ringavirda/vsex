@@ -49,17 +49,13 @@ public class MasonryPartHiddenHoldTests(SharedIiex shared) {
   public void Every_trowel_laid_block_source_hides_its_hold() {
     string[] laid =
     [
-      .. new[] { "Furnaces", "OreProcessing" }
+      .. new[] { "Furnaces", "BeddingFloor" }
         .Select(area =>
-          Path.Combine(
-            RepoPaths.Mod("iiex"),
-            "src",
-            "BlockStructures",
-            area,
-            "Blocks"
-          )
+          Path.Combine(RepoPaths.Mod("iiex"), "src", "Structures", area)
         )
-        .SelectMany(dir => Directory.GetFiles(dir, "*.cs"))
+        .SelectMany(dir =>
+          Directory.GetFiles(dir, "*.cs", SearchOption.AllDirectories)
+        )
         .Where(f => File.ReadAllText(f).Contains("StageTools.Trowel")),
     ];
     Premise.NotEmpty(laid, "trowel-laid block source");

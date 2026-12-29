@@ -7,9 +7,10 @@ using ExpandedLib.Industry.Heat;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Testing;
 using HarmonyLib;
-using IronIndustryExpanded.BlockStructures.OreProcessing;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Patches.GroundStorage;
+using IronIndustryExpanded.Shared;
+using IronIndustryExpanded.Structures.BeddingFloor;
+using IronIndustryExpanded.Structures.Furnaces.Charging;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;
@@ -200,7 +201,7 @@ public class ChargingBoxTests {
 
   private static ItemStack Stamped(TestWorld world, int size, float flux) {
     var stack = Stack(world, "iiex:burden", size);
-    IronIndustryExpanded.Items.Burden.Write(
+    IronIndustryExpanded.Structures.BeddingFloor.Burden.Write(
       stack,
       new BurdenMix(1f - flux, flux, 0f)
     );
@@ -233,7 +234,7 @@ public class ChargingBoxTests {
     Assert.Equal(12, load.StackSize);
     Assert.Equal(
       0.0387f,
-      IronIndustryExpanded.Items.Burden.Read(load).FluxFrac,
+      IronIndustryExpanded.Structures.BeddingFloor.Burden.Read(load).FluxFrac,
       4
     );
   }
@@ -286,7 +287,9 @@ public class ChargingBoxTests {
     Assert.Equal(40, sink.StackSize);
     Assert.Equal(
       0.055f,
-      IronIndustryExpanded.Items.Burden.Read(sink.Itemstack).FluxFrac,
+      IronIndustryExpanded
+        .Structures.BeddingFloor.Burden.Read(sink.Itemstack)
+        .FluxFrac,
       4
     );
   }

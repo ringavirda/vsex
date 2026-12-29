@@ -14,7 +14,7 @@ namespace IronIndustryExpanded.Tests;
 public class StackRuleTests {
   private const string Domain = "iiex";
   private static readonly Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   private static readonly Lazy<List<(string Path, JObject Json)>> Defs = new(
     () =>

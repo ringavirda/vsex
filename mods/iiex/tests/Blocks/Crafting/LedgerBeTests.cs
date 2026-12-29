@@ -1,9 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
-using IronIndustryExpanded.BlockStructures.Crafting.Blocks;
-using IronIndustryExpanded.BlockStructures.Crafting.Ledger;
+using IronIndustryExpanded.Structures.Crafting.Ledger;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;

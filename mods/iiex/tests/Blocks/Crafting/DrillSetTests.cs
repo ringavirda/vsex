@@ -3,10 +3,11 @@ using System.Linq;
 using System.Text.Json.Nodes;
 using ExpandedLib.Machines;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Construction;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Items.MachineParts;
+using IronIndustryExpanded.Items.Stock;
+using IronIndustryExpanded.Recipes.Grid.Machines;
+using IronIndustryExpanded.Structures.Machines.DrillingPress;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

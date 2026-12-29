@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.CastAnvil;
+using IronIndustryExpanded.Structures.Crafting.CastAnvil;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

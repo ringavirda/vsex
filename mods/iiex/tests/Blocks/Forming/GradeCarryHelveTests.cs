@@ -1,8 +1,8 @@
 using System.Linq;
 using ExpandedLib.Industry.Metals;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Xunit;

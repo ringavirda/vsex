@@ -1,7 +1,7 @@
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Pipes;
-using IronIndustryExpanded.BlockNetworkPipe;
+using IronIndustryExpanded.Networks.Pipes.Fittings;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

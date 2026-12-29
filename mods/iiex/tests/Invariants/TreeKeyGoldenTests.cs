@@ -8,7 +8,7 @@ using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Furnaces;
 using Vintagestory.API.Common;
 using Xunit;
 

@@ -1,5 +1,5 @@
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Crafting.BlockEntities;
+using IronIndustryExpanded.Structures.Crafting.DesignTable;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

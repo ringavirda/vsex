@@ -1,7 +1,7 @@
 using ExpandedLib.Assembling;
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockNetworkEnergy.BlockEntities;
+using IronIndustryExpanded.Networks.Energy.Shafts;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;

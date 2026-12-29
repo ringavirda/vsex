@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.OreProcessing;
+using IronIndustryExpanded.Structures.BeddingFloor;
 using Vintagestory.API.Datastructures;
 using Xunit;
 

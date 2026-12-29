@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using ExpandedLib.Definitions;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Items.Materials;
 using IronIndustryExpanded.Recipes.Smithing;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;

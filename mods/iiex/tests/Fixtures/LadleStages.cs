@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Structures;
-using IronIndustryExpanded.BlockStructures.Ladle.Blocks;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 
 namespace IronIndustryExpanded.Tests;
 

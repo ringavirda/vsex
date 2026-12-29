@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.Structural;
+using IronIndustryExpanded.Structures.CastIron.Railings;
+using IronIndustryExpanded.Structures.CastIron.Stairs;
 using Vintagestory.API.MathTools;
 using Xunit;
 

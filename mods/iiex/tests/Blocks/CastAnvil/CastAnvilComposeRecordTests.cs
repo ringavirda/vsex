@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.CastAnvil;
+using IronIndustryExpanded.Structures.Crafting.CastAnvil;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;

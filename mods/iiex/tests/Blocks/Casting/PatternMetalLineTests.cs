@@ -2,7 +2,7 @@ using System.Linq;
 using System.Text;
 using ExpandedLib.Testing;
 using ExpandedLib.Tests.Casting;
-using IronIndustryExpanded.BlockStructures.Casting;
+using IronIndustryExpanded.Structures.Casting.Patterns;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;

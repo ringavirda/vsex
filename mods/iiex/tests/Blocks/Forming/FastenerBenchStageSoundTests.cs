@@ -4,7 +4,7 @@ using ExpandedLib.Blocks;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Forming.Blocks;
+using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using IronIndustryExpanded.Tests.Setups;
 using Newtonsoft.Json.Linq;
 using NSubstitute;

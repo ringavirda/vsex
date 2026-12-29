@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text.Json.Nodes;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Recipes;
-using IronIndustryExpanded.Recipes.Grid;
+using IronIndustryExpanded.Items.MachineParts;
+using IronIndustryExpanded.Recipes.Grid.Casting;
+using IronIndustryExpanded.Recipes.Grid.Items;
+using IronIndustryExpanded.Structures.CastIron;
 using Newtonsoft.Json.Linq;
 using Xunit;
 

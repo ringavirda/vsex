@@ -3,14 +3,12 @@ using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Heat;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Boiler;
-using IronIndustryExpanded.BlockStructures.Boiler.Blocks;
-using IronIndustryExpanded.BlockStructures.Furnaces;
+using IronIndustryExpanded.Structures.Steam.Boilers;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Xunit;
-using ModBoiler = IronIndustryExpanded.BlockStructures.Boiler.BlockEntityBoiler;
+using ModBoiler = IronIndustryExpanded.Structures.Steam.Boilers.BlockEntityBoiler;
 
 namespace IronIndustryExpanded.Tests;
 

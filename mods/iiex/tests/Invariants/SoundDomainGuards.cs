@@ -12,7 +12,7 @@ namespace IronIndustryExpanded.Tests;
 /// the block's own domain, where iiex ships only a few clips.</summary>
 public class SoundDomainGuards {
   private static readonly System.Reflection.Assembly Mod =
-    typeof(Recipes.Grid.FurnaceRecipeDefinitions).Assembly;
+    typeof(Recipes.Grid.Furnaces.FurnaceRecipeDefinitions).Assembly;
 
   // Fails when a sound value has no domain, e.g. "walk/metal" for "game:walk/metal", or names an iiex clip
   // the mod does not ship.

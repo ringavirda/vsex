@@ -2,8 +2,6 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using HarmonyLib;
-using IronIndustryExpanded;
-using IronIndustryExpanded.BlockNetworkPipe.Blocks;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;

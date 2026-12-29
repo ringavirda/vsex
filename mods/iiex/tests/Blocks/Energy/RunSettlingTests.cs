@@ -1,4 +1,4 @@
-using IronIndustryExpanded.BlockNetworkEnergy;
+using IronIndustryExpanded.Networks.Energy;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;

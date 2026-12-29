@@ -7,7 +7,7 @@ using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.BlockStructures.Furnaces.BlockEntities;
+using IronIndustryExpanded.Structures.Furnaces.Firebox;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Xunit;
@@ -189,7 +189,7 @@ public class NetworkBootOrderTests {
   public void Iiex_start_registers_its_lost_expendables() =>
     StartIiex(_ =>
       Assert.Equal(
-        IronIndustryExpanded.BlockStructures.IiexBreakReturns.Lost,
+        IronIndustryExpanded.Structures.IiexBreakReturns.Lost,
         ExpandedLib.Blocks.ExRccSettings.BrokenDropsLost("iiex")
       )
     );

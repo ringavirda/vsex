@@ -1,7 +1,6 @@
 using System.Linq;
-using IronIndustryExpanded.BlockStructures.OreProcessing;
-using IronIndustryExpanded.BlockStructures.OreProcessing.BlockEntities;
-using IronIndustryExpanded.Items;
+using IronIndustryExpanded.Structures.BeddingFloor;
+using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
