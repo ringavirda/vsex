@@ -19,6 +19,7 @@ see the git history.
 
 ### Fixed
 
+- **exlib's texts in a mod's own repository** (ExpandedLib.Testing): `RealLang` reads exlib's language files from the exlib checkout the harness was built beside when the repository holds none. It answered with bare keys, as `exlib:unit-celsius`.
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
 - **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".

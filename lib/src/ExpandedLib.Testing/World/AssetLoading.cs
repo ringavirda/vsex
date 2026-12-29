@@ -511,13 +511,8 @@ public sealed partial class TestWorld {
       foreach (string id in mod.Dependencies) {
         if (id is "game" or "survival" or "creative" || !known.Add(id))
           continue;
-        string assets = assetsOf(id);
-        if (
-          id == "exlib"
-          && !Directory.Exists(assets)
-          && RepoPaths.ExlibSource is { } source
-        )
-          assets = Path.Combine(source, "assets", "exlib");
+        string assets =
+          id == "exlib" ? RepoPaths.ExlibAssets(assetsOf) : assetsOf(id);
         try {
           Add(
             ReadListedMod(

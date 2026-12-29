@@ -94,6 +94,17 @@ public class DependencyLoadingTests {
     );
   }
 
+  // Fails when the texts are read from the repository's own exlib folder alone: the key then answers itself.
+  [Fact]
+  public void A_consumer_repository_without_exlib_assets_reads_exlibs_texts_from_the_source_tree() {
+    RepoPaths.Register("exlib", "fxnowhere");
+    try {
+      Assert.Equal("°C", RealLang.English([]).Get("exlib:unit-celsius"));
+    } finally {
+      RepoPaths.Register("exlib", "exlib");
+    }
+  }
+
   // Fails when a dependency folder that cannot be read throws instead of being skipped.
   [Fact]
   public void A_dependency_folder_without_a_modinfo_is_skipped() {

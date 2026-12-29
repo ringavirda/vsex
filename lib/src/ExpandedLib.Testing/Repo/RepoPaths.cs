@@ -64,6 +64,16 @@ public static class RepoPaths {
     }
   }
 
+  /// <summary>The asset folder of the exlib mod: the one <paramref name="assetsOf"/> finds when it exists, else that of
+  /// <see cref="ExlibSource"/>. With neither it is the first, which need not exist.</summary>
+  /// <param name="assetsOf">A domain's asset folder; null for <see cref="Assets"/>.</param>
+  internal static string ExlibAssets(Func<string, string>? assetsOf = null) {
+    string assets = (assetsOf ?? Assets)("exlib");
+    return !Directory.Exists(assets) && ExlibSource is { } source
+      ? Path.Combine(source, "assets", "exlib")
+      : assets;
+  }
+
   /// <summary>The absolute path to a domain's packaged asset tree,
   /// <c>&lt;mod or sample path&gt;/assets/&lt;domain&gt;</c>. An unknown domain falls back to
   /// <c>mods/&lt;domain&gt;</c>, not an exception.</summary>
