@@ -3385,7 +3385,9 @@ function Invoke-DotnetFormatWhitespace([string]$Dir) {
     $summary = @($report | Where-Object { $_ -match '^Formatted \d+ of \d+ files' })
     $allman = @()
     if ($summary.Count -gt 0 -and $summary[-1] -match '^Formatted 0 of [1-9]') {
-      $allman = @($files | Where-Object { Select-String -LiteralPath $_.FullName -Pattern '^\s*\{\s*$' -Quiet })
+      # dotnet format leaves generated files as they are.
+      $allman = @($files | Where-Object { $_.Name -notlike '*.g.cs' } |
+        Where-Object { Select-String -LiteralPath $_.FullName -Pattern '^\s*\{\s*$' -Quiet })
     }
     if ($configured -and $allman.Count -eq 0) { break }
     $report | Where-Object { $_ -notmatch '^\s*Formatted code file ' } | ForEach-Object { Write-Host $_ }
