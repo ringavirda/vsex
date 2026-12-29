@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using ExpandedLib.Registries;
 using Vintagestory.API.Common;
@@ -65,17 +66,23 @@ public class BlockEntityHealModSystem : ChunkColumnSweeperModSystem {
   }
 
   /// <summary>Scans every loaded assembly for concrete <see cref="BlockEntity"/> types carrying
-  /// <see cref="BlockEntityRegisterAttribute"/>.</summary>
-  private static HashSet<Type> CollectRegisteredBlockEntityTypes() {
+  /// <see cref="BlockEntityRegisterAttribute"/>. A type with an attribute that does not load is left out.</summary>
+  internal static HashSet<Type> CollectRegisteredBlockEntityTypes() {
     HashSet<Type> types = [];
     foreach (Assembly asm in AppDomain.CurrentDomain.GetAssemblies())
       foreach (Type t in ReflectionScan.GetCandidateTypes(asm))
-        if (
-          typeof(BlockEntity).IsAssignableFrom(t)
-          && t.GetCustomAttribute<BlockEntityRegisterAttribute>() != null
-        )
+        if (typeof(BlockEntity).IsAssignableFrom(t) && IsRegistered(t))
           types.Add(t);
     return types;
+  }
+
+  // Reading one attribute resolves the types of them all, and one may be of an absent assembly.
+  private static bool IsRegistered(Type type) {
+    try {
+      return type.GetCustomAttribute<BlockEntityRegisterAttribute>() != null;
+    } catch (Exception e) when (e is IOException or TypeLoadException) {
+      return false;
+    }
   }
 
   // Pre-reject: only the watched block ids can carry an orphanable BE.

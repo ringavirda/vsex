@@ -61,17 +61,16 @@ internal static class CellSplitBlocks {
       )
     );
 
+  // The parameters are not read: an overload may take a type of an absent assembly.
   private static bool OverridesBoxes(Block block) =>
     block
       .GetType()
-      .GetMethod(
-        nameof(Block.GetSelectionBoxes),
-        BindingFlags.Public | BindingFlags.Instance,
-        null,
-        [typeof(IBlockAccessor), typeof(BlockPos)],
-        null
-      )
-      ?.DeclaringType != typeof(Block);
+      .GetMethods(BindingFlags.Public | BindingFlags.Instance)
+      .Any(m =>
+        m.Name == nameof(Block.GetSelectionBoxes)
+        && m.DeclaringType != typeof(Block)
+        && m.GetBaseDefinition().DeclaringType == typeof(Block)
+      );
 
   /// <summary>Indexes the block at <paramref name="pos"/> again, its filler cells included, after a structure
   /// placed them: <see cref="FreeCellReach.Refresh"/> for a block that <see cref="Gives"/> boxes, else
