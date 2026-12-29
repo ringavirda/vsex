@@ -22,6 +22,12 @@ internal readonly record struct PuddlingFrame(int Angle, bool Mirrored) {
       part.Variant?["type"]?.EndsWith(MirrorSuffix) == true
     );
 
+  /// <summary>The <c>type</c> state of a part in one hand.</summary>
+  /// <param name="drawn">The state of the drawn hand.</param>
+  /// <param name="mirrored">Whether the mirrored hand's is asked for.</param>
+  public static string TypeOf(string drawn, bool mirrored) =>
+    mirrored ? drawn + MirrorSuffix : drawn;
+
   /// <summary>A drawn cell offset as it stands.</summary>
   public Vec3i Offset(Vec3i drawn) =>
     ExOrientation.RotateOffset(Reflect(drawn), Angle);

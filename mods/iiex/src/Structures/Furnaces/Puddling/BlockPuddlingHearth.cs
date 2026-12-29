@@ -83,6 +83,14 @@ public partial class BlockPuddlingHearth
     CourseIron iron
   ) => PuddlingCourse.Refusal(blocks, principal, cell, iron);
 
+  /// <summary>At its seat on another standing part of the furnace only that part's side and hand; elsewhere every
+  /// one.</summary>
+  public override bool StandAllowed(
+    IWorldAccessor world,
+    Block stand,
+    BlockSelection placing
+  ) => PuddlingSeats.Allows(world, stand, placing.Position);
+
   /// <summary>Redraws the ring of bricks already standing over the hearth.</summary>
   public override void OnBlockPlaced(
     IWorldAccessor world,
@@ -150,212 +158,221 @@ public partial class BlockPuddlingHearth
       },
     };
 
+  // The drawn hand alone; PuddlingMirrorDefinitions gives the mirrored one.
   public static IEnumerable<ExBlockDef> Definitions(string domain) =>
-    [
-      PartBrick.Textures(
-        ExBlockDef
-          .Create(
-            domain,
-            BlockFurnaceCoreBase.FurnaceCode,
-            "furnace/puddlinghearth"
+    [Hand(domain, mirrored: false)];
+
+  /// <summary>The part's definition in one hand.</summary>
+  internal static ExBlockDef Hand(string domain, bool mirrored) {
+    string type = PuddlingFrame.TypeOf("puddlinghearth", mirrored);
+    ExBlockDef def = ExBlockDef
+      .Create(domain, BlockFurnaceCoreBase.FurnaceCode, "furnace/" + type)
+      .Class<BlockPuddlingHearth>()
+      .EntityClass<BlockEntityPuddlingFurnace>()
+      .EntityBehavior("Motion")
+      .Attribute("heatGlow", HearthHeatGlow)
+      .Material(EnumBlockMaterial.Metal)
+      .MaxStackSize(1)
+      .HiddenInHand()
+      .Behavior("MultiblockStructure")
+      .Behavior("ExOrientable")
+      .BothHands("puddlinghearth")
+      .Behavior("BlockEntityInteract")
+      .NoDrops()
+      .Construction(c =>
+        c.PaidTexture("common", $"{PartBrick.Key}-{{{PartBrick.Key}}}")
+          .Stage("kit", _ => { })
+          .Stage(
+            "sole-plates",
+            s =>
+              CasingPlates(
+                  s.Require(
+                    $"{domain}:{TakeoffItemDefinitions.SoleCode}",
+                    PuddlingHearthLayout.SolePlates,
+                    $"{domain}:rcc-ingredient-hearthsoleplate"
+                  ),
+                  domain,
+                  PuddlingHearthLayout.StopPlates
+                )
+                .Tool(StageTools.Hammer)
           )
-          .Class<BlockPuddlingHearth>()
-          .EntityClass<BlockEntityPuddlingFurnace>()
-          .EntityBehavior("Motion")
-          .Attribute("heatGlow", HearthHeatGlow)
-          .Material(EnumBlockMaterial.Metal)
-          .MaxStackSize(1)
-          .HiddenInHand()
-          .Behavior("MultiblockStructure")
-          .Behavior("ExOrientable")
-          .Behavior("BlockEntityInteract")
-          .NoDrops()
-          .Construction(c =>
-            c.PaidTexture("common", $"{PartBrick.Key}-{{{PartBrick.Key}}}")
-              .Stage("kit", _ => { })
-              .Stage(
-                "sole-plates",
-                s =>
+          .Stage("first-course", s => Courses(s, domain, 2))
+          .Stage("second-course", s => Courses(s, domain, 3))
+          .Stage("third-course", s => Courses(s, domain, 4))
+          .Stage("tap-front", s => Courses(s, domain, 5))
+          .Stage(
+            "front-casing",
+            s =>
+              Buckstays(
                   CasingPlates(
-                      s.Require(
-                        $"{domain}:{TakeoffItemDefinitions.SoleCode}",
-                        PuddlingHearthLayout.SolePlates,
-                        $"{domain}:rcc-ingredient-hearthsoleplate"
-                      ),
-                      domain,
-                      PuddlingHearthLayout.StopPlates
-                    )
-                    .Tool(StageTools.Hammer)
-              )
-              .Stage("first-course", s => Courses(s, domain, 2))
-              .Stage("second-course", s => Courses(s, domain, 3))
-              .Stage("third-course", s => Courses(s, domain, 4))
-              .Stage("tap-front", s => Courses(s, domain, 5))
-              .Stage(
-                "front-casing",
-                s =>
-                  Buckstays(
-                      CasingPlates(
-                        s,
-                        domain,
-                        PuddlingHearthLayout.FrontCasingPlates
-                      ),
-                      domain,
-                      1
-                    )
-                    .Require(
-                      $"{domain}:{FastenerItemDefinitions.BoltCode}",
-                      BoltBundles.Of(5),
-                      $"{domain}:rcc-ingredient-bolt"
-                    )
-                    .Tool(StageTools.Wrench)
-              )
-              .Stage("door-jambs", s => Courses(s, domain, 7))
-              .Stage(
-                "rails",
-                s =>
-                  CasingPlates(s, domain, PuddlingHearthLayout.RailCasingPlates)
-                    .Require(
-                      $"{domain}:{FastenerItemDefinitions.BoltCode}",
-                      BoltBundles.Of(12),
-                      $"{domain}:rcc-ingredient-bolt"
-                    )
-                    .Tool(StageTools.Wrench)
-              )
-              .Stage(
-                "door-irons",
-                s =>
-                  Buckstays(s, domain, 2)
-                    .RequireIronRod(domain, 2)
-                    .Require(
-                      $"{domain}:{ForgedPartItemDefinitions.LeverCode}",
-                      1,
-                      $"{domain}:rcc-ingredient-lever"
-                    )
-                    .Require(
-                      $"{domain}:{FastenerItemDefinitions.BoltCode}",
-                      BoltBundles.Of(4),
-                      $"{domain}:rcc-ingredient-bolt"
-                    )
-                    .Tool(StageTools.Wrench)
-              )
-              .Stage(
-                "door",
-                s =>
-                  s.RequireIronPlate(domain, 1)
-                    .Require(
-                      $"{domain}:chain-iron",
-                      2,
-                      $"{domain}:rcc-ingredient-chain"
-                    )
-                    .Require(
-                      $"{domain}:{ForgedPartItemDefinitions.PullHookCode}",
-                      1,
-                      $"{domain}:rcc-ingredient-pullhook"
-                    )
-                    .Require(
-                      $"{domain}:{FastenerItemDefinitions.BoltCode}",
-                      BoltBundles.Of(2),
-                      $"{domain}:rcc-ingredient-bolt"
-                    )
-                    .Tool(StageTools.Wrench)
-              )
-              .Stage(
-                "heat-board",
-                s =>
-                  s.RequirePlanks(domain, PuddlingHearthLayout.BoardPlanks)
-                    .Require(
-                      $"{domain}:{FastenerItemDefinitions.BoltCode}",
-                      BoltBundles.Of(PuddlingHearthLayout.BoardBolts),
-                      $"{domain}:rcc-ingredient-bolt"
-                    )
-                    .Tool(StageTools.Wrench)
-              )
+                    s,
+                    domain,
+                    PuddlingHearthLayout.FrontCasingPlates
+                  ),
+                  domain,
+                  1
+                )
+                .Require(
+                  $"{domain}:{FastenerItemDefinitions.BoltCode}",
+                  BoltBundles.Of(5),
+                  $"{domain}:rcc-ingredient-bolt"
+                )
+                .Tool(StageTools.Wrench)
           )
-          // `type` names the family member; every furnace part shares the code `iiex:furnace`.
-          .VariantGroup("type", "puddlinghearth")
-          .SideVariant()
-          .Attribute("placed", new { front = "south", worked = true })
-          .ShapeByTypePerOrientation("iiex:furnace/puddlinghearth", 0)
-          .Attribute(
-            MoltenSpout.AttributeKey,
-            new
-            {
-              lip = new[] { 8f, 17.25f, 20.5f },
-              landing = 0.9f,
-              width = 1.5f,
-              depth = 1f,
-              hole = new[] { 8f, 16.75f, 0f },
-            }
+          .Stage("door-jambs", s => Courses(s, domain, 7))
+          .Stage(
+            "rails",
+            s =>
+              CasingPlates(s, domain, PuddlingHearthLayout.RailCasingPlates)
+                .Require(
+                  $"{domain}:{FastenerItemDefinitions.BoltCode}",
+                  BoltBundles.Of(12),
+                  $"{domain}:rcc-ingredient-bolt"
+                )
+                .Tool(StageTools.Wrench)
           )
-          // Courses, irons, fettle, pigs and the bath are drawn by the block entity.
-          .ShapeSelectiveElements(PuddlingHearthLayout.StageElements[0])
-          .CreativeCommon("*-n")
-          .HandbookPage("iiex-puddlingfurnace")
-          .Layout("iiex:furnace/puddlinghearth")
-          // Two cells across the bed, three from the back wall to the tap front, over three courses, with the
-          // door's two lintel cells over the front: the principal and 17 fillers.
-          .FillerOffsets(
-            StructureFootprint
-              .Layout(f =>
-                f.Origin(0, -2)
-                  .Layer(
-                    0,
-                    """
-                    # #
-                    # #
-                    0 #
-                    """
-                  )
-                  .Layer(
-                    1,
-                    """
-                    # #
-                    # #
-                    # #
-                    """
-                  )
-                  .Layer(
-                    2,
-                    """
-                    + +
-                    . .
-                    # #
-                    """
-                  )
-                  .Layer(
-                    3,
-                    """
-                    . .
-                    . .
-                    + +
-                    """
-                  )
-              )
-              .Derive(
-                PuddlingFurnaceLayout.Draw,
-                "iiex:furnace-puddlinghearth",
-                PuddlingFurnaceLayout.Parts
-              )
+          .Stage(
+            "door-irons",
+            s =>
+              Buckstays(s, domain, 2)
+                .RequireIronRod(domain, 2)
+                .Require(
+                  $"{domain}:{ForgedPartItemDefinitions.LeverCode}",
+                  1,
+                  $"{domain}:rcc-ingredient-lever"
+                )
+                .Require(
+                  $"{domain}:{FastenerItemDefinitions.BoltCode}",
+                  BoltBundles.Of(4),
+                  $"{domain}:rcc-ingredient-bolt"
+                )
+                .Tool(StageTools.Wrench)
           )
-          .MultiblockLayout(PuddlingFurnaceLayout.Draw)
-          .Attribute(
-            "multiblockOutlineVariant",
-            new { key = "common", bare = "red" }
+          .Stage(
+            "door",
+            s =>
+              s.RequireIronPlate(domain, 1)
+                .Require(
+                  $"{domain}:chain-iron",
+                  2,
+                  $"{domain}:rcc-ingredient-chain"
+                )
+                .Require(
+                  $"{domain}:{ForgedPartItemDefinitions.PullHookCode}",
+                  1,
+                  $"{domain}:rcc-ingredient-pullhook"
+                )
+                .Require(
+                  $"{domain}:{FastenerItemDefinitions.BoltCode}",
+                  BoltBundles.Of(2),
+                  $"{domain}:rcc-ingredient-bolt"
+                )
+                .Tool(StageTools.Wrench)
           )
-          .Replaceable(400)
-          .Resistance(20f)
-          .LightAbsorption(0)
-          .Sound("walk", "game:walk/stone")
-          .Sound("place", "game:block/anvil")
-          .SoundByTool(
-            EnumTool.Pickaxe,
-            "game:block/rock-hit-pickaxe",
-            "game:block/rock-break-pickaxe"
+          .Stage(
+            "heat-board",
+            s =>
+              s.RequirePlanks(domain, PuddlingHearthLayout.BoardPlanks)
+                .Require(
+                  $"{domain}:{FastenerItemDefinitions.BoltCode}",
+                  BoltBundles.Of(PuddlingHearthLayout.BoardBolts),
+                  $"{domain}:rcc-ingredient-bolt"
+                )
+                .Tool(StageTools.Wrench)
           )
-          .SolidNonOpaque()
-      ),
-    ];
+      )
+      // `type` names the family member; every furnace part shares the code `iiex:furnace`.
+      .VariantGroup("type", type)
+      .SideVariant()
+      .Attribute("placed", new { front = "south", worked = true })
+      .ShapeByTypePerOrientation("iiex:furnace/" + type, 0)
+      .Attribute(
+        MoltenSpout.AttributeKey,
+        new {
+          lip = new[] { 8f, 17.25f, 20.5f },
+          landing = 0.9f,
+          width = 1.5f,
+          depth = 1f,
+          hole = new[] { 8f, 16.75f, 0f },
+        }
+      )
+      // Courses, irons, fettle, pigs and the bath are drawn by the block entity.
+      .ShapeSelectiveElements(PuddlingHearthLayout.StageElements[0]);
+    if (mirrored)
+      def.Handbook("furnace-puddlinghearth-*");
+    else
+      def.CreativeCommon("*-n");
+    return PartBrick.Textures(
+      def.HandbookPage("iiex-puddlingfurnace")
+        .Layout("iiex:furnace/" + type)
+        // Two cells across the bed, three from the back wall to the tap front, over three courses, with the
+        // door's two lintel cells over the front: the principal and 17 fillers.
+        .FillerOffsets(
+          StructureFootprint
+            .Layout(f =>
+              f.Origin(0, -2)
+                .Layer(
+                  0,
+                  """
+                  # #
+                  # #
+                  0 #
+                  """
+                )
+                .Layer(
+                  1,
+                  """
+                  # #
+                  # #
+                  # #
+                  """
+                )
+                .Layer(
+                  2,
+                  """
+                  + +
+                  . .
+                  # #
+                  """
+                )
+                .Layer(
+                  3,
+                  """
+                  . .
+                  . .
+                  + +
+                  """
+                )
+            )
+            .Derive(
+              PuddlingFurnaceLayout.Draw,
+              "iiex:furnace-puddlinghearth",
+              PuddlingFurnaceLayout.Parts
+            )
+            .InHand(mirrored)
+        )
+        .MultiblockLayout(
+          mirrored
+            ? PuddlingFurnaceLayout.DrawMirrored
+            : PuddlingFurnaceLayout.Draw
+        )
+        .Attribute(
+          "multiblockOutlineVariant",
+          new { key = "common", bare = "red" }
+        )
+        .Replaceable(400)
+        .Resistance(20f)
+        .LightAbsorption(0)
+        .Sound("walk", "game:walk/stone")
+        .Sound("place", "game:block/anvil")
+        .SoundByTool(
+          EnumTool.Pickaxe,
+          "game:block/rock-hit-pickaxe",
+          "game:block/rock-break-pickaxe"
+        )
+        .SolidNonOpaque()
+    );
+  }
 
   #endregion
 

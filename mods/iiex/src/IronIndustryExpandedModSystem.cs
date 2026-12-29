@@ -179,7 +179,7 @@ public class IronIndustryExpandedModSystem : ModSystem {
       ]
     );
     ExpandedLib.Bills.BillSources.RegisterFittings(
-      "iiex:furnace-puddlinghearth-*",
+      "iiex:furnace-puddlinghearth*",
       [
         .. Structures.Furnaces.Puddling.Casing.PuddlingCasingBill.Inputs(),
         .. Structures.Furnaces.Lining.LiningBill.Inputs(

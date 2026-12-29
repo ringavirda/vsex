@@ -1,0 +1,259 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockPuddlingRoof",
+  "entityClass": "iiex.BlockEntityPuddlingRoof",
+  "blockmaterial": "Ceramic",
+  "maxstacksize": 1,
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "south",
+      "worked": false
+    },
+    "handbook": {
+      "groupBy": [
+        "furnace-puddlingroof-*"
+      ],
+      "page": "iiex-puddlingfurnace"
+    },
+    "layout": "iiex:furnace/puddlingroofmirror",
+    "fillerOffsets": [
+      {
+        "x": -3,
+        "y": -1,
+        "z": 0,
+        "attachFaces": "nsd"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "attachFaces": "u"
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 0,
+        "attachFaces": "u"
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 0,
+        "attachFaces": "u"
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "z": 0,
+        "attachFaces": "nsu"
+      }
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "puddlingroof",
+        "mirror": "puddlingroofmirror",
+        "face": "east"
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "drops": [],
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "centring"
+          },
+          {
+            "name": "first-course",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 5,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick1"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "second-course",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 6,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick2"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "third-course",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "game:refractorybrick-fired-*",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-refractorybrick",
+                "allowedVariants": [
+                  "tier1",
+                  "tier2",
+                  "tier3"
+                ],
+                "storeWildCard": "type",
+                "storeAs": "brick3"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "strike",
+            "tool": "game:crowbar-*",
+            "sound": "game:sounds/block/planks",
+            "returnStacks": [
+              {
+                "type": "item",
+                "code": "game:plank-oak",
+                "quantity": 3
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "puddlingroofmirror"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/puddlingroofmirror",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Stage0/*",
+        "Centring/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/puddlingroofmirror",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Stage0/*",
+        "Centring/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/puddlingroofmirror",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Stage0/*",
+        "Centring/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/puddlingroofmirror",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Stage0/*",
+        "Centring/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Stage0/*",
+      "Centring/*"
+    ]
+  },
+  "replaceable": 400,
+  "resistance": 6.0,
+  "lightAbsorption": 0,
+  "sounds": {
+    "byTool": {
+      "Pickaxe": {
+        "hit": "game:block/rock-hit-pickaxe",
+        "break": "game:block/rock-break-pickaxe"
+      }
+    },
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "textures": {
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

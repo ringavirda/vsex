@@ -109,10 +109,17 @@ public class IiexBlockDefaults : IExBlockDefDecorator {
     ("furnace/kilneye", "Metal", "iiex:block/metal/castiron"),
     ("furnace/kilnhead", "Metal", "iiex:block/metal/castiron"),
     ("furnace/puddlingfirebox", "Brick", "burned"),
+    ("furnace/puddlingfireboxmirror", "Brick", "burned"),
     ("furnace/puddlinghearth", "Metal", "iiex:block/metal/castiron"),
+    ("furnace/puddlinghearthmirror", "Metal", "iiex:block/metal/castiron"),
     ("furnace/puddlingpull", "Metal", "iiex:block/metal/castiron"),
     (
       "furnace/puddlingroof",
+      "Brick",
+      "game:block/clay/brick/four/running/fire1"
+    ),
+    (
+      "furnace/puddlingroofmirror",
       "Brick",
       "game:block/clay/brick/four/running/fire1"
     ),
