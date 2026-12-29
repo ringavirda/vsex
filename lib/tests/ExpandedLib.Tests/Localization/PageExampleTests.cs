@@ -19,7 +19,7 @@ public class PageExampleTests {
     "lib/samples/WasherPunch/src/BlockEntities/BlockEntityWasherPunch.cs",
     "lib/samples/TwinTubBlower/src/BlockEntities/BlockEntityTwinTubBlower.cs",
     "lib/src/ExpandedLib.Industry/IndustryModule.cs",
-    "lib/src/ExpandedLib/Structures/BEBehaviorMultiblockLayout.cs",
+    "lib/src/ExpandedLib/Structures/Multiblock/BEBehaviorMultiblockLayout.cs",
     "mods/iiex/src/BlockNetworkEnergy/BlockEntities/BlockEntityCastIronShaft.cs",
     "mods/iiex/src/BlockNetworkEnergy/BlockEntities/BlockEntityFlywheel.cs",
     "mods/iiex/src/BlockNetworkMolten/Blocks/BlockShankLadle.cs",
