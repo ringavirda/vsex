@@ -66,7 +66,7 @@ function Get-DevToolsZips([string]$Releases) {
 
 #region released history
 
-# A mod's history is the versions of it marked in the `shippedCodes` files and in the files its exmod.json
+# A mod's history is the versions of it marked in the `shippedCodes` files of its record (Get-ReleaseRecords) and in the files its exmod.json
 # entry lists under `history`. The entry's `released: false` marks a mod that needs none, and its
 # `firstVersion` drops the changelog headings below it.
 
@@ -84,7 +84,8 @@ function Get-ModHistory($Mod) {
     "\[`"$id`"\]\s*=\s*`"([^`"]+)`""
   )
   $versions = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-  foreach ($file in @(Get-ShippedCodeFiles) + $listed) {
+  $record = Get-ReleaseRecords | Where-Object { $_.Mods -contains $Mod.Folder } | Select-Object -First 1
+  foreach ($file in @(if ($record) { $record.Files }) + $listed) {
     if (-not (Test-Path -LiteralPath $file)) { continue }
     $text = "$(Get-Content -LiteralPath $file -Raw)"
     foreach ($mark in $marks) {
@@ -134,9 +135,9 @@ function Get-VersionBefore($Mod, [string]$Version) {
   return Get-LastReleased $Mod ([version]($Version -replace '-.*$'))
 }
 
-# Throws while a mod to be packed has no record of the version before it.
-function Assert-PreviousVersionsRecorded {
-  foreach ($mod in Get-ModManifests) {
+# Throws while a mod of $Folders has no record of the version before it.
+function Assert-PreviousVersionsRecorded([string[]]$Folders) {
+  foreach ($mod in Get-ModManifests | Where-Object { $Folders -contains $_.Folder }) {
     if (-not (Test-ModReleased $mod)) { continue }
     $history = Get-ModHistory $mod
     if ($history.Absent) { throw "$($mod.ModId) has no history file at $($history.Absent -join ', ')" }
@@ -148,13 +149,11 @@ function Assert-PreviousVersionsRecorded {
   }
 }
 
-# Writes the released snapshot exmod.json's `releaseSnapshot` describes: its tests, filtered by `filter`,
+# Writes the released snapshot a record's `releaseSnapshot`, $Spec, describes: its tests, filtered by `filter`,
 # run with the variable `env` set to the file's name and write <folder>/<name>.json. The name is the
 # packed versions; a file that exists is never overwritten, and a copy equal to the last one is dropped.
-function Add-ReleaseSnapshot([string[]]$Versions) {
-  $spec = (Get-ExmodManifest).PSObject.Properties['releaseSnapshot']
-  if (-not $spec) { return }
-  $spec = $spec.Value
+function Add-ReleaseSnapshot([string[]]$Versions, $Spec) {
+  if (-not $Spec) { return }
   $folder = Join-Path $RepoRoot $spec.folder
   $base = ($Versions | ForEach-Object { $_ -replace ' ', '-' }) -join '_'
   $name = $base
@@ -199,7 +198,22 @@ function Get-PackedSample([string]$Name) {
   return @{ Id = $id; ModId = $info.modid; Version = $info.version }
 }
 
-# Every mod, built for every supported game version and zipped into dist/Releases/<gameVersion>/.
+# The manifest keys of $Folders and of the mods here they depend on, directly or through one another, in manifest
+# order.
+function Get-ModsWithDependencies([string[]]$Folders) {
+  $mods = @(Get-ModManifests)
+  $wanted = @($Folders)
+  for ($i = 0; $i -lt $wanted.Count; $i++) {
+    $depends = ($mods | Where-Object { $_.Folder -eq $wanted[$i] }).Depends
+    if (-not $depends) { continue }
+    foreach ($id in $depends.PSObject.Properties.Name) {
+      $wanted += @($mods | Where-Object { $_.ModId -eq $id -and $wanted -notcontains $_.Folder } | ForEach-Object { $_.Folder })
+    }
+  }
+  return @($mods.Folder | Where-Object { $wanted -contains $_ })
+}
+
+# Every mod, or with -Mod one and those it depends on, built for every supported game version and zipped into dist/Releases/<gameVersion>/.
 # Cake rebuilds from scratch (it wipes each mod's bin first), so this is minutes, not seconds.
 function Invoke-Pack([string[]]$Argv) {
   $configuration = Get-Opt $Argv '-Configuration' 'Release'
@@ -208,6 +222,14 @@ function Invoke-Pack([string[]]$Argv) {
   $output = Get-Opt $Argv '-Output'
   $dryRun = Get-Flag $Argv '-DryRun'
   $sample = Get-Opt $Argv '-Sample'
+  $one = Get-Opt $Argv '-Mod'
+  if ($one -and ($all -or $playtest -or $sample)) { throw 'exmod pack -Mod takes no -All, no -Playtest and no -Sample.' }
+  $folders = @(Get-ModManifests | ForEach-Object { $_.Folder })
+  if ($one) {
+    $one = $folders | Where-Object { $_ -ieq $one }
+    if (-not $one) { throw "exmod.json names no mod $(Get-Opt $Argv '-Mod'). Mods: $($folders -join ', ')" }
+    $folders = @(Get-ModsWithDependencies $one)
+  }
   if ($sample -and ($all -or $playtest)) { throw 'exmod pack -Sample takes no -All and no -Playtest.' }
   if ($playtest -and $all) { throw 'exmod pack -Playtest takes no -All: the developer bundle and the packages are release files.' }
   if ($playtest -and -not (Get-ExmodManifest).PSObject.Properties['live']) {
@@ -222,20 +244,23 @@ function Invoke-Pack([string[]]$Argv) {
   if ($playtest) { $cake += '--playtest' }
   if ($playtest -or $output -or $packed) { $cake += "--output=$releases" }
   if ($packed) { $cake += "--sample=$($packed.Id)" }
+  if ($one) { $cake += "--mods=$($folders -join ',')" }
   # The dispatcher takes -Verbose as a common parameter, so a command line's never reaches $Argv.
   if ((Get-Flag $Argv '-Verbose') -or ($VerbosePreference -eq 'Continue')) { $cake += '--list-left-out' }
 
-  $shipped = @(if ($configuration -eq 'Release' -and -not $packed) { Get-ShippedCodeFiles })
-  if ($shipped) {
-    Assert-PreviousVersionsRecorded
-    Assert-PackedVersionsListed $shipped $releases
+  $records = @(if ($configuration -eq 'Release' -and -not $packed) {
+      Get-ReleaseRecords | Where-Object { -not $one -or $_.Mods -contains $one }
+    })
+  foreach ($record in $records) {
+    Assert-PreviousVersionsRecorded @($record.Mods | Where-Object { $folders -contains $_ })
+    Assert-PackedVersionsListed $record $releases
   }
 
   if ($dryRun) {
-    $mods = if ($packed) { $packed } else { Get-ModManifests }
+    $mods = if ($packed) { $packed } else { Get-ModManifests | Where-Object { $folders -contains $_.Folder } }
     Write-Host "packs: $(@($mods | ForEach-Object { "$($_.ModId) $($_.Version)" }) -join ', ')"
     Write-Host "into: $releases"
-    Write-Host "records: $(if ($shipped) { $shipped -join ', ' } else { 'nothing' })"
+    Write-Host "records: $(if ($records) { @($records.Files) -join ', ' } else { 'nothing' })"
     return
   }
 
@@ -254,11 +279,14 @@ function Invoke-Pack([string[]]$Argv) {
     if ($refused) { throw "Not a release, do not hand these out:`n$($refused -join "`n")" }
   }
 
-  if ($shipped) {
+  if ($records) {
     Write-Step 'Shipped codes'
     $zipped = @(Get-PackedModZips $releases)
-    Add-PackToShippedCodes $zipped $CurrentGameVersion
-    Add-ReleaseSnapshot @($zipped | ForEach-Object { Get-ZipModVersion $_.Name })
+    Add-PackToShippedCodes $zipped $CurrentGameVersion $records
+    foreach ($record in $records) {
+      $own = @(Select-RecordZips $zipped $record)
+      if ($own) { Add-ReleaseSnapshot @($own | ForEach-Object { Get-ZipModVersion $_.Name }) $record.Snapshot }
+    }
   }
 
   $zips = @(Get-ChildItem $releases -Recurse -Filter '*.zip' -ErrorAction SilentlyContinue)
@@ -269,10 +297,10 @@ function Invoke-Pack([string[]]$Argv) {
   }
 }
 
-Add-ExmodCommand -Group package -Name pack -Summary 'zip every mod, or one sample, for the current game version' -Action {
+Add-ExmodCommand -Group package -Name pack -Summary 'zip every mod, one mod or one sample, for the current game version' -Action {
   param([string[]]$Argv) Invoke-Pack $Argv
 } -Detail @'
-exmod pack [-Configuration Release|Debug] [-All] [-Playtest] [-Sample <id>] [-Output <path>] [-DryRun] [-Verbose]
+exmod pack [-Configuration Release|Debug] [-All] [-Playtest] [-Mod <id>] [-Sample <id>] [-Output <path>] [-DryRun] [-Verbose]
 
 Builds every mod for the current game version and zips one archive per mod into
 dist/Releases/<gameVersion>/. The archives carry the publish output, its assets, the mod icon, the
@@ -287,10 +315,13 @@ packed versions' codes to that list (see `exmod shippedcodes`) and, with `releas
 their codes and saved keys. It is refused while the version before one it packs is in no history (the
 preview before a numbered prerelease, else the last release in the changelog below it), or a version the
 last pack left in the same folder is not in the list. -Playtest records too: its worlds are players' worlds.
+A mod whose entry in `mods` has `shippedCodes` and `releaseSnapshot` of its own is recorded in those alone.
 
   -All       also build the developer bundle and the NuGet packages, which is what a release needs
   -Playtest  the playtester bundle: every mod and the live mod exmod.json's `live` names, into
              dist/Playtest/<gameVersion>/; takes no -All
+  -Mod       one mod of exmod.json's `mods` and the mods here it depends on, zipped like a whole pack; only
+             the record that mod belongs to is checked and written. Takes no -All, no -Playtest and no -Sample
   -Sample    one sample exmod.json's `samples` names, zipped like a mod into dist/Samples/<gameVersion>/;
              no mod or other sample is packed and nothing is recorded. Refused when its modinfo names another
              version of a mod here than that mod's own; takes no -All and no -Playtest

@@ -27,6 +27,8 @@
 
 ### Added
 
+- A mod's entry in `exmod.json` `mods` takes `shippedCodes` and `releaseSnapshot` of its own. Such a mod's codes are read off a second server, with the mods here it depends on, and its history is kept, asked for and checked apart from the one the root's keys name.
+- `exmod pack -Mod <id>` packs one mod and the mods here it depends on, and checks and writes that mod's record alone.
 - `exmod scenario NAME -From <step>|last` goes on from a checkpoint an earlier run of that setup saved, and `-Checkpoint <seconds>` sets how far apart they are (default 60, 0 writes none). Such a run reports `from step <n>:`, records nothing and leaves `.game/.scenario-last` alone. Checkpoints are in `.game/.scenario-checkpoints`, removed 7 days after a setup's last one.
 - `exmod pack -Sample <id>` zips one sample `exmod.json` names, like a mod, into `dist/Samples`: no mod and no other sample, no shipped codes. It is refused when the sample's modinfo depends on another version of a mod here than that mod's own. `clean -Deep` removes `dist/Samples` too.
 - `exmod shapetool mirror shape|layout SRC DST [--plane z|x]` writes a shape or layout reflected across the plane z = 8 or x = 8.

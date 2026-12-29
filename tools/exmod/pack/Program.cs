@@ -93,7 +93,13 @@ public class BuildContext : FrostingContext {
       );
       return;
     }
-    foreach (var prop in ((JObject)manifest["mods"]!).Properties())
+    // --mods packs those of the manifest's mods alone, by id.
+    string[]? only = context.Argument<string>("mods", null)?.Split(',');
+    foreach (
+      var prop in ((JObject)manifest["mods"]!)
+        .Properties()
+        .Where(p => only == null || only.Contains(p.Name))
+    )
       AddProject(context, prop.Name, (string)prop.Value["path"]!);
     // The playtester bundle also holds the live mod.
     if (context.HasArgument("playtest"))

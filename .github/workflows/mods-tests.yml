@@ -3,17 +3,37 @@ name: mods-tests
 # The tests of the family mods, in parts that run side by side; one host does not hold them all.
 on:
   workflow_call:
+    inputs:
+      mod:
+        description: The mod whose tests run, iiex or bbm; empty for both.
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
+  parts:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.parts.outputs.parts }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: List the parts
+        id: parts
+        env:
+          MOD: ${{ inputs.mod }}
+        run: bash tools/ci/test-part.sh --list "$MOD" >> "$GITHUB_OUTPUT"
+
   part:
+    needs: parts
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        part: [ColdBlast, C, Sh, S, B, P A, H I J K L, D E F G, R T, rest, bbm]
+        part: ${{ fromJSON(needs.parts.outputs.parts) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

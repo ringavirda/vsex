@@ -1,5 +1,5 @@
 # The list of every code a handed-out version had, kept in the repository's files that
-# $Manifest.shippedCodes names: one `<block|item|blockentity> <name>` a line, and a
+# $Manifest.shippedCodes names, or a mod's entry names for that mod alone: one `<block|item|blockentity> <name>` a line, and a
 # `# <modid> <version>` line for each packed version whose names it holds. A version's names are read
 # off a server running its zips.
 #
@@ -12,6 +12,60 @@
 function Get-ShippedCodeFiles {
   if (-not $Manifest.PSObject.Properties['shippedCodes']) { return @() }
   return @($Manifest.shippedCodes | ForEach-Object { Join-Path $RepoRoot $_ })
+}
+
+# The records a release is kept in: one for each mod whose exmod.json entry has `shippedCodes` or
+# `releaseSnapshot` of its own, and first, for the other mods together, the one the root's keys name. Each is
+# @{ Mods; Files; Snapshot }: the mod ids, the list's full paths and the snapshot's spec or $null.
+function Get-ReleaseRecords {
+  if (-not $Manifest.PSObject.Properties['mods']) { return @() }
+  $rest = @()
+  $own = @()
+  foreach ($mod in $Manifest.mods.PSObject.Properties) {
+    $codes = $mod.Value.PSObject.Properties['shippedCodes']
+    $snapshot = $mod.Value.PSObject.Properties['releaseSnapshot']
+    if (-not $codes -and -not $snapshot) { $rest += $mod.Name; continue }
+    $own += [pscustomobject]@{
+      Mods     = @($mod.Name)
+      Files    = @(if ($codes) { $codes.Value | ForEach-Object { Join-Path $RepoRoot $_ } })
+      Snapshot = if ($snapshot) { $snapshot.Value }
+    }
+  }
+  $files = @(Get-ShippedCodeFiles)
+  $shared = $Manifest.PSObject.Properties['releaseSnapshot']
+  return @(
+    if ($files) { [pscustomobject]@{ Mods = $rest; Files = $files; Snapshot = if ($shared) { $shared.Value } } }
+  ) + @($own | Where-Object { $_.Files })
+}
+
+# The zips of $Zips that are mods of $Record.
+function Select-RecordZips([object[]]$Zips, $Record) {
+  return @($Zips | Where-Object { $Record.Mods -contains ((Get-ZipModVersion $_.Name) -split ' ')[0] })
+}
+
+# The zips of $Zips a server needs for $Record's: its own and those of the mods here they depend on, directly or
+# through one another. Throws when $Zips lacks one of these.
+function Select-RecordServerZips([object[]]$Zips, $Record) {
+  $byId = @{}
+  foreach ($zip in $Zips) { $byId[((Get-ZipModVersion $zip.Name) -split ' ')[0]] = $zip }
+  $wanted = Get-ModsWithDependencies @(Select-RecordZips $Zips $Record | ForEach-Object { ((Get-ZipModVersion $_.Name) -split ' ')[0] })
+  $absent = @($wanted | Where-Object { -not $byId.ContainsKey($_) })
+  if ($absent) { throw "$($Record.Mods -join ', ') needs $($absent -join ', '), which the pack does not hold." }
+  return @($Zips | Where-Object { $wanted -contains ((Get-ZipModVersion $_.Name) -split ' ')[0] })
+}
+
+# $Names without those of the mods outside $Record: a code or class name of another mod's domain, or one another
+# record's list holds.
+function Select-RecordNames([string[]]$Names, $Record) {
+  $others = @($Manifest.mods.PSObject.Properties.Name | Where-Object { $Record.Mods -notcontains $_ })
+  $held = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+  foreach ($other in Get-ReleaseRecords) {
+    if ($other.Files[0] -eq $Record.Files[0]) { continue }
+    foreach ($line in Read-ShippedLines $other.Files) { $null = $held.Add($line) }
+  }
+  return @($Names | Where-Object {
+      -not $held.Contains($_) -and -not ($_ -cmatch '^\S+ ([a-z0-9]+)[:.]' -and $others -contains $Matches[1])
+    })
 }
 
 # The lines of the list's files that exist.
@@ -37,13 +91,14 @@ function Get-PackedModZips([string]$releases = (Join-Path $RepoRoot 'dist/Releas
       Sort-Object FullName)
 }
 
-# Throws while a version the last pack left in $Releases has no line in the list.
-function Assert-PackedVersionsListed([string[]]$Files, [string]$Releases) {
-  $listed = @(Read-ShippedLines $Files)
-  foreach ($zip in Get-PackedModZips $Releases) {
+# Throws while a version of $Record's mods the last pack left in $Releases has no line in the record's list.
+function Assert-PackedVersionsListed($Record, [string]$Releases) {
+  $files = $Record.Files
+  $listed = @(Read-ShippedLines $files)
+  foreach ($zip in Select-RecordZips @(Get-PackedModZips $Releases) $Record) {
     $version = Get-ZipModVersion $zip.Name
     if ($listed -cnotcontains "# $version") {
-      throw "$version, packed before, is not in $($Files[0]). Add it first: exmod shippedcodes -Pack $($zip.DirectoryName)"
+      throw "$version, packed before, is not in $($files[0]). Add it first: exmod shippedcodes -Pack $($zip.DirectoryName)"
     }
   }
 }
@@ -109,33 +164,38 @@ function Invoke-CodesDump([System.IO.FileInfo[]]$Zips, [string]$Version) {
   }
 }
 
-# Adds the names of the zips to the list and says what was added.
-function Add-PackToShippedCodes([System.IO.FileInfo[]]$Zips, [string]$Version) {
-  $files = @(Get-ShippedCodeFiles)
-  $versions = @($Zips | ForEach-Object { Get-ZipModVersion $_.Name })
-  $names = @(Invoke-CodesDump $Zips $Version)
-  if (-not $names) { throw 'The server listed no codes.' }
-  $added = Add-ShippedNames $files $versions $names
-  Write-Host "shipped codes: $($names.Count) name(s) of $($versions -join ', '), $added new in $($files[0])"
+# Adds the names of the zips to the list of each of $Records and says what was added. Each record is read off a
+# server of its own mods and the ones they need; a record none of the zips belongs to is passed over.
+function Add-PackToShippedCodes([System.IO.FileInfo[]]$Zips, [string]$Version, [object[]]$Records) {
+  foreach ($record in $Records) {
+    $own = @(Select-RecordZips $Zips $record)
+    if (-not $own) { continue }
+    $versions = @($own | ForEach-Object { Get-ZipModVersion $_.Name })
+    $names = @(Select-RecordNames @(Invoke-CodesDump @(Select-RecordServerZips $Zips $record) $Version) $record)
+    if (-not $names) { throw 'The server listed no codes.' }
+    $added = Add-ShippedNames $record.Files $versions $names
+    Write-Host "shipped codes: $($names.Count) name(s) of $($versions -join ', '), $added new in $($record.Files[0])"
+  }
 }
 
 function Invoke-ShippedCodes([string[]]$Argv) {
   $positional = @(Get-Positional $Argv @('-Pack', '-Version') @('-DryRun'))
   if ($positional) { throw "exmod shippedcodes takes no argument '$($positional[0])'." }
-  $files = @(Get-ShippedCodeFiles)
-  if (-not $files) { throw 'exmod.json names no shippedCodes file.' }
+  $records = @(Get-ReleaseRecords)
+  if (-not $records) { throw 'exmod.json names no shippedCodes file.' }
   $version = Get-Opt $Argv '-Version' $CurrentGameVersion
   $pack = Get-Opt $Argv '-Pack' $null
   $zips = @(if ($pack) { Get-WorldPackZips $pack } else { Get-PackedModZips })
   $zips = @($zips | Where-Object { Get-ZipModVersion $_.Name })
+  $records = @($records | Where-Object { Select-RecordZips $zips $_ })
   if (-not $zips) { throw 'No mod zip to read: run exmod pack, or name a folder with -Pack.' }
 
   if (Get-Flag $Argv '-DryRun') {
     Write-Host "versions: $(@($zips | ForEach-Object { Get-ZipModVersion $_.Name }) -join ', ')"
-    Write-Host "list: $($files -join ', ')"
+    Write-Host "list: $(@($records.Files) -join ', ')"
     return
   }
-  Add-PackToShippedCodes $zips $version
+  Add-PackToShippedCodes $zips $version $records
 }
 
 Add-ExmodCommand -Group package -Name shippedcodes -Summary 'add a packed version''s codes to the shipped list' -Action {
@@ -147,6 +207,8 @@ Boots a dedicated server on a new world with the zips of -Pack (without it, thos
 dist/Releases for the current series), the dependencies they do not hold and this checkout's live mod, and
 adds to the list every block code, item code and block entity class name of the mods. The list is the files
 exmod.json's `shippedCodes` names; new lines go to the first, with a `# <modid> <version>` line for each zip.
+A mod whose entry in `mods` has a `shippedCodes` of its own is read off a second server, with the mods here it
+depends on, and its names go to its own files alone.
 `exmod pack` does this in the Release configuration, with -Playtest too.
 
   -Pack      a folder of mod zips named <modid>_<version>.zip

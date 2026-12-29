@@ -12,6 +12,8 @@ permissions:
 jobs:
   test:
     uses: ./.github/workflows/mods-tests.yml
+    with:
+      mod: iiex
 
   build:
     runs-on: ubuntu-latest
@@ -40,15 +42,13 @@ jobs:
       - name: Provision Vintage Story (client)
         run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
 
-      - name: Package (mod zips)
-        run: |
-          bash scripts/exmod.sh pack
-          bash scripts/exmod.sh pack -Sample bbm
+      - name: Package (mod zip)
+        run: bash scripts/exmod.sh pack -Mod iiex
 
       - name: Collect release assets
         run: |
           mkdir -p dist/assets
-          cp dist/Releases/*/iiex_*.zip dist/Samples/*/bbm_*.zip dist/assets/
+          cp dist/Releases/*/iiex_*.zip dist/assets/
 
       - name: Upload the release assets
         uses: actions/upload-artifact@v4
