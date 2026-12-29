@@ -116,6 +116,7 @@ public class MultiblockClientCheckTests {
 
     Assert.Empty(Outlines(world)[1]);
     Assert.Empty(Refused(world)[1]);
+    Assert.Equal(Outlines(world).Count, Refused(world).Count);
   }
 
   // Fails when Interact's client guard never holds on the client.
