@@ -6,6 +6,21 @@ All notable changes to this mod are documented here. The format is based on
 see the git history.
 
 ## [0.9.2] - 2026-12-30
+## [Unreleased]
+
+### Added
+
+- **A reflected layout and footprint** (ExpandedLib): `MultiblockLayoutBuilder.MirrorX` and `StructureFootprint.MirrorX` turn a structure and its filler cells into the other hand.
+- **The brick an empty cell is outlined in** (ExpandedLib): a structure's block may name it in its `multiblockOutlineVariant` attribute.
+
+### Changed
+
+- **Recording is on where the dev tools mod is installed** (ExpandedLib.DevTools): every player may start `/exmod record`; `AllowPlayRecorder` false keeps it to players with `controlserver`. The mod's zip is a file of each exlib release.
+- **A two-handed block follows its site** (ExpandedLib): where `StandAllowed` takes no stand of the drawn hand, a placement puts down an allowed stand of the mirrored one, and sprint and right click goes only to a hand the site takes.
+
+- **Test folders of the templates** (ExpandedLib.Templates): the templates write tests into `Integration`, `Rules` and `Support`, and goldens into `Data/goldens`.
+- The test harness reads a mod's goldens from `tests/Data/goldens` when that folder exists, else from `tests/goldens`.
+- **Pressures under 1 atm** (ExpandedLib): in metric, `ExMeasure.Pressure` prints a pressure under 1 atm in kPa with one decimal, as `5.2 kPa`, and `PressureRange` prints both figures so when the limit is under 1 atm. From 1 atm on they print atm, and imperial prints psi, as before.
 
 ### Fixed
 

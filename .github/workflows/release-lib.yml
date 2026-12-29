@@ -1,6 +1,6 @@
 name: release-lib
 
-# Publishes a lib/v* tag: the exlib zip, the developer bundle and the four framework packages as
+# Publishes a lib/v* tag: the exlib zip, the dev tools mod's, the developer bundle and the four framework packages as
 # GitHub release assets, and the packages to NuGet.org.
 on:
   push:
@@ -50,10 +50,14 @@ jobs:
       - name: Package (mod zips, developer bundle, NuGet packages)
         run: bash scripts/exmod.sh pack -All
 
+      - name: Package (dev tools mod)
+        run: bash scripts/exmod.sh pack -Playtest
+
       - name: Collect release assets
         run: |
           mkdir -p dist/assets
           cp dist/Releases/*/exlib_*.zip dist/Releases/*/exlib-testing_*.zip dist/assets/
+          cp dist/Playtest/*/exlibdev_*.zip dist/assets/
           cp dist/nuget/ExpandedLib.[0-9]*.nupkg dist/nuget/ExpandedLib.{Industry,Testing,Templates}.*.nupkg dist/assets/
 
       - name: Upload the release assets
