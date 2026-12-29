@@ -690,6 +690,10 @@ public class OlderFillerHostTests {
     Assert.Equal(harmed, rig.Cells());
     rig.AssertNothingWritten();
     Assert.Single(rig.Lines(NotCertain));
+    Assert.All(
+      rig.Lines("no room here"),
+      l => Assert.Contains(nameof(InvalidOperationException), l)
+    );
   }
 
   [Theory]

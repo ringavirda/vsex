@@ -148,7 +148,7 @@ internal static class OlderFootprint {
           "[exlib] {0} at {1}: {2}",
           block.Code,
           principal,
-          e.InnerException?.Message ?? e.Message
+          e
         );
         return null;
       }
