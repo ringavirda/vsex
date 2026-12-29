@@ -35,11 +35,9 @@ public class PuddlingMirrorFrameTests {
       ("side", side)
     );
     var attributes = (JObject)
-      BlockPuddlingHearth
-        .Definitions("iiex")
-        .Single()
-        .ToJson()["attributes"]!
-        .DeepClone();
+      BlockPuddlingHearth.Definitions("iiex").Single().ToJson()[
+        "attributes"
+      ]!.DeepClone();
     foreach (
       JToken offset in (JArray)attributes["multiblockStructure"]!["offsets"]!
     )
@@ -125,10 +123,7 @@ public class PuddlingMirrorFrameTests {
     Assert.Equal(At(-4, 1, -1), furnace.FootCellPos(Foot(4, 1, -1)));
     Assert.Equal("w", furnace.FootSide(Foot(4, 1, -1)));
     Assert.Equal("n", furnace.FootSide(Foot(4, 2, -2)));
-    Assert.Equal(
-      "stackfootcolumntopcornerw",
-      furnace.FootKind(Foot(4, 2, -2))
-    );
+    Assert.Equal("stackfootcolumntopcornerw", furnace.FootKind(Foot(4, 2, -2)));
   }
 
   #endregion
@@ -152,7 +147,8 @@ public class PuddlingMirrorFrameTests {
     ILinedPart part = Furnace(out _);
 
     Assert.Equal(
-      new[] {
+      new[]
+      {
         (-1, 1, -2, "n"),
         (-1, 1, 0, "s"),
         (0, 1, -2, "n"),
@@ -172,7 +168,8 @@ public class PuddlingMirrorFrameTests {
     ILinedPart part = Fire(world, At(2, 0, 0));
 
     Assert.Equal(
-      new[] {
+      new[]
+      {
         (-1, 1, -2, "n"),
         (-1, 1, -1, "e"),
         (-1, 1, 0, "s"),
@@ -183,7 +180,8 @@ public class PuddlingMirrorFrameTests {
       Course(part, 1)
     );
     Assert.Equal(
-      new[] {
+      new[]
+      {
         (-1, 1, -2),
         (-1, 1, -1),
         (-1, 1, 0),
@@ -210,7 +208,8 @@ public class PuddlingMirrorFrameTests {
       ReflectionHelpers.GetProperty(furnace, "FootLining")!;
 
     Assert.Equal(
-      new[] {
+      new[]
+      {
         (-4, 1, -2, "east", "south"),
         (-4, 1, 0, "east", "north"),
         (-4, 2, -2, "east", "south"),
@@ -236,10 +235,7 @@ public class PuddlingMirrorFrameTests {
       LiningCourse.At(mirrored.Accessor, At(-3, 1, -2))?.Hearth
     );
     Assert.Null(LiningCourse.At(mirrored.Accessor, At(3, 1, -2)));
-    Assert.Equal(
-      Origin,
-      LiningCourse.At(drawn.Accessor, At(3, 1, -2))?.Hearth
-    );
+    Assert.Equal(Origin, LiningCourse.At(drawn.Accessor, At(3, 1, -2))?.Hearth);
     Assert.Null(LiningCourse.At(drawn.Accessor, At(-3, 1, -2)));
   }
 
@@ -272,10 +268,7 @@ public class PuddlingMirrorFrameTests {
   [Fact]
   public void The_chimney_is_read_over_the_reflected_bore() {
     Dictionary<BlockPos, Block> cells = Chimney();
-    var air = new Block {
-      BlockId = 0,
-      Code = new AssetLocation("game:air"),
-    };
+    var air = new Block { BlockId = 0, Code = new AssetLocation("game:air") };
 
     PuddlingChimney.Reading read = PuddlingChimney.Read(
       at => cells.GetValueOrDefault(at, air),
@@ -356,10 +349,7 @@ public class PuddlingMirrorFrameTests {
   public void The_courses_under_a_top_are_counted_in_the_reflected_bore() {
     TestWorld world = Hearth();
 
-    Assert.Equal(
-      5,
-      PuddlingCourse.CoursesUnder(world.Accessor, At(-3, 8, -1))
-    );
+    Assert.Equal(5, PuddlingCourse.CoursesUnder(world.Accessor, At(-3, 8, -1)));
     Assert.Null(PuddlingCourse.CoursesUnder(world.Accessor, At(3, 8, -1)));
   }
 
@@ -374,9 +364,7 @@ public class PuddlingMirrorFrameTests {
     );
 
     Assert.Equal(At(-3, 4, -1), ring?.Bore);
-    Assert.Null(
-      PuddlingCourse.RingAt(world.Accessor, Origin, At(4, 4, -2))
-    );
+    Assert.Null(PuddlingCourse.RingAt(world.Accessor, Origin, At(4, 4, -2)));
   }
 
   [Fact]
@@ -474,7 +462,9 @@ public class PuddlingMirrorFrameTests {
     furnace.OnBlockRemoved();
 
     foreach (int y in new[] { 0, 1 }) {
-      world.Accessor.Received().RemoveBlockLight(Arg.Any<byte[]>(), At(-1, y, -1));
+      world
+        .Accessor.Received()
+        .RemoveBlockLight(Arg.Any<byte[]>(), At(-1, y, -1));
       world
         .Accessor.DidNotReceive()
         .RemoveBlockLight(Arg.Any<byte[]>(), At(1, y, -1));
@@ -518,12 +508,7 @@ public class PuddlingMirrorFrameTests {
     world.GetBlock(pos).Code.ToString();
 
   private static string FootCode(string kind, string side, string brick) =>
-    StackFoot.CodeFor(
-      kind,
-      side,
-      StackFoot.KindOf(kind).LastFit,
-      brick
-    );
+    StackFoot.CodeFor(kind, side, StackFoot.KindOf(kind).LastFit, brick);
 
   [Fact]
   public void The_foot_is_ironed_by_hand_to_completion() {
