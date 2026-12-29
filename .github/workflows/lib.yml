@@ -71,7 +71,7 @@ jobs:
         uses: ./.github/actions/test
         with:
           filter: FullyQualifiedName!~IronIndustryExpanded.&FullyQualifiedName!~BaggeBlower.&FullyQualifiedName!~ExpandedLib.Shapes.&FullyQualifiedName!~ExpandedLib.Assets.&FullyQualifiedName!~ExpandedLib.Verify.
-          assemblies: '(ExpandedLib|TwinTubBlower|BurdenMaker|RivetedPipes|SmokeStack|SashWeights|WasherPunch)\.Tests'
+          assemblies: '(ExpandedLib|TwinTubBlower|BurdenMaker|RivetedPipes|SmokeStack|SashWeights|WasherPunch|MinThermometer|LeverShear|BrassSconce|BoxStove)\.Tests'
 
   smoke:
     runs-on: ubuntu-latest
