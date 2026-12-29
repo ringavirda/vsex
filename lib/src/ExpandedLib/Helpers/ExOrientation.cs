@@ -159,6 +159,17 @@ public static class ExOrientation {
     return sb.ToString();
   }
 
+  /// <summary>The side word or letter <paramref name="side"/> reflected across x: east and west swap, anything
+  /// else comes back unchanged.</summary>
+  internal static string MirrorSideX(string side) =>
+    side switch {
+      "e" => "w",
+      "w" => "e",
+      "east" => "west",
+      "west" => "east",
+      _ => side,
+    };
+
   /// <summary>Inverse of <see cref="AngleFromSide"/>: the side word for a rotation angle.</summary>
   public static string SideFromAngle(int angle, bool asLetter = false) {
     angle = ((angle % 360) + 360) % 360;

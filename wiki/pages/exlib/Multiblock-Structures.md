@@ -112,6 +112,14 @@ ring, rim or open-frame cell with partial boxes refuses it. `FillerFaces.Solid(a
 the same answer to code that asks whether a face is solid, and a block that is not a filler answers its own
 SideSolid.
 
+`StructureFootprint.MirrorX(cells)` gives the other hand of a footprint: each cell's x changes sign, and the east
+and west of `attachFaces` and of a port's face swap. It throws `ArgumentException` for a cell with a collision or
+selection box, a control, a door or a reach, and for one hosting a behaviour on an east or west face.
+`MultiblockLayoutBuilder.MirrorX()` does the same for a multiblock layout: it reflects the drawn cells across the
+anchor, swaps east and west in `Connector` faces and in the direction segments of `Legend` codes, and turns a
+`FreeTurn` part about the reflected cell. `LegendAnyFacing` codes and the grids stay as drawn, and a second call
+restores the drawn structure.
+
 `FillerFaces.Passes(accessor, pos, face)` asks whether something passes through a face: a network connector of
 the block, of a membership on its block entity or of a filler's port, or a mechanical power connector of the
 block or of a behaviour its filler hosts. A support does not stand against such a face.
@@ -595,7 +603,8 @@ north-facing shape, and whether the player works at it:
   its help names no turn. True when left out.
 
 A block that fits its site only some ways overrides `StandAllowed(world, stand, placing)` of `IMegablockFootprint`;
-the rule then picks among the states it takes, or among all of them when it takes none. A `BlockNetworkNode` takes
+the rule then picks among the states it takes, or among all of them when it takes none. For a
+[two-handed block](#a-two-handed-block) it asks the drawn hand's states first, then the mirrored hand's. A `BlockNetworkNode` takes
 the states its neighbours leave open. A block with `placed.turned` false, one of one cell, a hand-assembled one or
 one with fewer than two horizontal states gets the `ExOrientable` player-mode variant, else itself, and its `front`
 does nothing. `PlacedBlock` left unimplemented in
@@ -615,7 +624,7 @@ With a block that stands in two or more ways in hand (the blocks the rule above 
 | click | does |
 |-|-|
 | right click | one turn clockwise, seen from above, over the states `StandAllowed` takes |
-| sprint and right click | the other hand of a [two-handed block](#a-two-handed-block), facing the same way where `worked` is set |
+| sprint and right click | the other hand of a [two-handed block](#a-two-handed-block), facing the same way where `worked` is set, over the states `StandAllowed` takes; nothing where it takes states of the held hand alone |
 | sneak and right click | places the stand shown |
 
 The keys are `EntityControls.CtrlKey` (sprint) and `ShiftKey` (sneak); with both held the click places, except on an
@@ -653,7 +662,8 @@ images of each other. They are two states of one variant group, each with its ow
 - `face`: the horizontal face of the drawn hand, facing north, on which the part stands; `north` when left out.
 
 A placement puts down the drawn hand wherever the player aims, unless the player has given the held
-block its other hand (see [Turning a held machine](#turning-a-held-machine)). A block whose mirrored state is missing logs an error
+block its other hand (see [Turning a held machine](#turning-a-held-machine)) or `StandAllowed` takes no state of the
+drawn hand but one of the mirrored hand. A block whose mirrored state is missing logs an error
 once at its first placement.
 
 A network node turns itself by its neighbours. Its `PlacedBlock` answers `BlockNetworkNode.PlacedVariant` for the

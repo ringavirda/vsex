@@ -112,13 +112,10 @@ internal sealed class MegablockStandControl(IClientNetworkChannel channel) {
     if (from < 0)
       return;
     IMegablockFootprint footprint = MegablockFootprint.Of(held)!;
+    bool Allowed(Block stand) => footprint.StandAllowed(world, stand, placing);
     MegablockStand to = player.Entity.Controls.CtrlKey
-      ? MegablockStands.Flipped(stands, stands[from])
-      : MegablockStands.Next(
-        stands,
-        stands[from],
-        stand => footprint.StandAllowed(world, stand, placing)
-      );
+      ? MegablockStands.Flipped(stands, stands[from], Allowed)
+      : MegablockStands.Next(stands, stands[from], Allowed);
     MegablockStands.Choose(world, player, held, to.Block);
   }
 

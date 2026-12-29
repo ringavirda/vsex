@@ -1,6 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
+using ExpandedLib.Structures;
 using Newtonsoft.Json.Linq;
+using Vintagestory.API.MathTools;
 using Xunit;
 
 namespace ExpandedLib.Tests;
@@ -125,5 +130,69 @@ public class MultiblockLayoutBuilderTests {
         .ToJson()["attributes"]!["multiblockStructure"]!;
 
     Assert.Equal(2, ((JArray)structure["offsets"]!).Count);
+  }
+
+  private static JObject Handed(string grid, int left, string east, int flips) {
+    JObject attributes = (JObject)
+      ExBlockDef
+        .Create("d", "c")
+        .MultiblockLayout(s => {
+          string west = east == "e" ? "w" : "e";
+          s.Origin(left, 0)
+            .Core('C')
+            .Legend('C', "mod:core")
+            .Legend('a', $"mod:arm-{east}")
+            .Legend('b', $"mod:beam-{(east == "e" ? "west" : "east")}")
+            .LegendAnyFacing('f', "mod:flue-e")
+            .Connector('a', BlockFacing.FromFirstLetter(east))
+            .Connector('b', BlockFacing.FromFirstLetter(west), BlockFacing.UP)
+            .Role('a', CellRole.Of("arm"))
+            .FreeTurn('b', 'a')
+            .Layer(0, grid);
+          for (int i = 0; i < flips; i++)
+            s.MirrorX();
+        })
+        .ToJson()["attributes"]!;
+    foreach (JProperty table in attributes.Properties())
+      Sort(table.Value);
+    return attributes;
+  }
+
+  // Cell lists come out in drawing order, which a reflected grid reverses along a row.
+  private static void Sort(JToken token) {
+    foreach (JToken child in token.Children().ToList())
+      Sort(child);
+    if (token is JArray array && array.First is JObject) {
+      List<JToken> sorted = array
+        .OrderBy(t => t.ToString(), StringComparer.Ordinal)
+        .ToList();
+      array.RemoveAll();
+      foreach (JToken t in sorted)
+        array.Add(t);
+    }
+  }
+
+  // Fails when MirrorX leaves x, a connector face, a free turn's axis or a pinned segment as drawn.
+  [Fact]
+  public void A_grid_reflected_twice_is_the_grid() {
+    JObject drawn = Handed("f C a . b", -1, "e", flips: 0);
+    JObject twice = Handed("b . a C f", -3, "w", flips: 1);
+
+    Assert.Equal(drawn.ToString(), twice.ToString());
+  }
+
+  // Fails when a second MirrorX reflects again or does nothing to the first.
+  [Fact]
+  public void A_second_MirrorX_restores_the_drawn_structure() {
+    JObject drawn = Handed("f C a . b", -1, "e", flips: 0);
+
+    Assert.Equal(
+      drawn.ToString(),
+      Handed("f C a . b", -1, "e", flips: 2).ToString()
+    );
+    Assert.NotEqual(
+      drawn.ToString(),
+      Handed("f C a . b", -1, "e", flips: 1).ToString()
+    );
   }
 }

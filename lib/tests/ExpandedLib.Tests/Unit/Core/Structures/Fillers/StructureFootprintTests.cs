@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Blocks;
 using ExpandedLib.Structures;
 using Vintagestory.API.MathTools;
 using Xunit;
@@ -238,6 +239,67 @@ public class StructureFootprintTests {
       new FillerCellSpec(1, 0, 0),
       new FillerCellSpec(-1, 0, 0),
     ]);
+  }
+
+  // Fails when MirrorX keeps x, an east or west attach letter, or a port's face.
+  [Fact]
+  public void MirrorX_reflects_offsets_attach_letters_and_ports() {
+    IReadOnlyList<FillerCellSpec> mirrored = new FillerCellSpec[]
+    {
+      new(1, 2, 3) { AttachFaces = "nesu" },
+      new(-2, 0, 0, PortFace: "w", PortNetworkType: "pipe"),
+      new(3, 0, 0, Behaviors: [new("exlib:b", "up")], CollisionBoxes: []),
+    }.MirrorX();
+
+    Assert.Equal(
+      [(-1, 2, 3), (2, 0, 0), (-3, 0, 0)],
+      mirrored.Select(c => (c.X, c.Y, c.Z))
+    );
+    Assert.Equal("nswu", mirrored[0].AttachFaces);
+    Assert.Equal("e", mirrored[1].PortFace);
+    Assert.Empty(mirrored[2].CollisionBoxes!);
+  }
+
+  public static TheoryData<string, FillerCellSpec> Unmirrorable() =>
+    new()
+    {
+      { "collision", new(1, 0, 0, CollisionBoxes: [new Cuboidf()]) },
+      { "selection", new(1, 0, 0, SelectionBoxes: [new Cuboidf()]) },
+      {
+        "control",
+        new(1, 0, 0, Controls: [new ControlBox("c", new Cuboidf())])
+      },
+      {
+        "door",
+        new(1, 0, 0, Doors: [new DoorLeaf("c", [new Cuboidf()], [], [], false)])
+      },
+      {
+        "reach",
+        new(1, 0, 0)
+        {
+          Reaches =
+          [
+            new CellReach(
+              new Vec3i(0, 1, 0),
+              new CellBoxes(null, null, null, null)
+            ),
+          ],
+        }
+      },
+      { "east", new(1, 0, 0, Behaviors: [new("exlib:b", "east")]) },
+      { "w", new(1, 0, 0, Behaviors: [new("exlib:b", "w")]) },
+    };
+
+  // Each row fails when its own guard is left out of MirrorX.
+  [Theory]
+  [MemberData(nameof(Unmirrorable))]
+  public void MirrorX_refuses_what_it_cannot_reflect(
+    string what,
+    FillerCellSpec cell
+  ) {
+    var ex = Assert.Throws<ArgumentException>(() => new[] { cell }.MirrorX());
+    Assert.Contains("MirrorX", ex.Message);
+    Assert.NotEmpty(what);
   }
 
   #endregion

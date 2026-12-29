@@ -396,7 +396,7 @@ public class PlacedSideGuards(ITestOutputHelper output) {
     foreach (MegablockStand stand in stands.Where(s => !s.Mirrored).ToArray()) {
       var drawn = (BlockBreastWheel)stand.Block;
       var mirrored = (BlockBreastWheel)
-        MegablockStands.Flipped(stands, stand).Block;
+        MegablockStands.Flipped(stands, stand, _ => true).Block;
 
       Assert.NotEqual(drawn.PortCell(at), mirrored.PortCell(at));
       Assert.Equal(drawn.IntakeCells(at), mirrored.IntakeCells(at));
@@ -418,7 +418,7 @@ public class PlacedSideGuards(ITestOutputHelper output) {
       MegablockStand free = MegablockStands
         .Free(stands, toward, _ => true)!
         .Value;
-      MegablockStand flipped = MegablockStands.Flipped(stands, free);
+      MegablockStand flipped = MegablockStands.Flipped(stands, free, _ => true);
 
       Assert.True(flipped.Mirrored);
       Assert.Equal(toward, flipped.Facing);

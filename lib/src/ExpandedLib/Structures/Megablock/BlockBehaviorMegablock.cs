@@ -29,7 +29,8 @@ public class BlockBehaviorMegablock : BlockBehavior, IMegablockFootprint {
   }
 
   /// <summary>What the block's <see cref="IMegablockPlacement"/> returns; without one, the variant of the drawn
-  /// hand whose front faces the player, among those <see cref="StandAllowed"/> takes. A block of one cell,
+  /// hand whose front faces the player, among those <see cref="StandAllowed"/> takes, or of the mirrored hand where
+  /// it takes no drawn one. A block of one cell,
   /// hand-assembled or with fewer than two horizontal states gives the variant the player's look picks under
   /// <c>ExOrientable</c> in player mode, else the block.</summary>
   /// <param name="world">The world the placement is in; read only.</param>
