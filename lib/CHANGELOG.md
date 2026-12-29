@@ -7,6 +7,10 @@ see the git history.
 
 ## [Unreleased]
 
+### Added
+
+- **The brick an empty cell is outlined in** (ExpandedLib): a structure's block may name it in its `multiblockOutlineVariant` attribute.
+
 ### Changed
 
 - **Test folders of the templates** (ExpandedLib.Templates): the templates write tests into `Integration`, `Rules` and `Support`, and goldens into `Data/goldens`.
