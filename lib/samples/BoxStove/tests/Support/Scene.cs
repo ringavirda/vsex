@@ -28,7 +28,7 @@ internal sealed class Scene {
     Player.Entity.Pos.SetPos(
       Pos.ToVec3d().Add(0.5 + to.X * 3, 0, 0.5 + to.Z * 3)
     );
-    Place("boxstove:stove-cold-n", Pos);
+    Place("boxstove:stove-cold-north", Pos);
   }
 
   internal BlockEntityBoxStove Stove =>
@@ -85,16 +85,20 @@ internal sealed class Scene {
     return this;
   }
 
+  // What the game asks when a flame is held to the cell.
+  private IIgnitable? Flammable =>
+    _world.Accessor.GetBlock(Pos).GetInterface<IIgnitable>(_world.World, Pos);
+
   /// <summary>What the stove answers a flame held to it for <paramref name="seconds"/>.</summary>
   internal EnumIgniteState Answer(float seconds = 3.1f) =>
     Assert
-      .IsAssignableFrom<IIgnitable>(_world.Accessor.GetBlock(Pos))
+      .IsAssignableFrom<IIgnitable>(Flammable)
       .OnTryIgniteBlock(Player.Entity, Pos, seconds);
 
   /// <summary>What the stove answers a dead torch held to it for <paramref name="seconds"/>.</summary>
   internal EnumIgniteState Gives(float seconds) =>
     Assert
-      .IsAssignableFrom<IIgnitable>(_world.Accessor.GetBlock(Pos))
+      .IsAssignableFrom<IIgnitable>(Flammable)
       .OnTryIgniteStack(
         Player.Entity,
         Pos,

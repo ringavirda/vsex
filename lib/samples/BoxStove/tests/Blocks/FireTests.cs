@@ -24,7 +24,7 @@ public class FireTests : LoadedTest {
     Assert.InRange(scene.Warmth, 9f, 10f);
   }
 
-  // Fails when the stove offers more than twice what one open end leaks, or the collar is no opening.
+  // Fails when the stove asks for a pipe.
   [Fact]
   public void The_collar_alone_smokes_into_the_room() {
     Scene scene = new Scene(World).Fuelled(8).Lit();
@@ -32,7 +32,6 @@ public class FireTests : LoadedTest {
     scene.Seconds(60);
 
     Assert.True(scene.Stove.Lit);
-    Assert.Equal(1, scene.Run.State!.OpeningsCount);
   }
 
   // Fails when a piece lasts its bare vanilla duration.
@@ -166,7 +165,7 @@ public class FireTests : LoadedTest {
     scene.Seconds(80);
 
     Assert.Equal(
-      "boxstove:stove-cold-n",
+      "boxstove:stove-cold-north",
       World
         .Accessor.GetBlock(Scene.Pos)
         .OnPickBlock(World.World, Scene.Pos)
@@ -175,7 +174,7 @@ public class FireTests : LoadedTest {
     World.Accessor.BreakBlock(Scene.Pos, scene.Player.Player);
 
     Assert.Equal(
-      ["boxstove:stove-cold-n 1", "game:firewood 6"],
+      ["boxstove:stove-cold-north 1", "game:firewood 6"],
       scene.Dropped()
     );
   }

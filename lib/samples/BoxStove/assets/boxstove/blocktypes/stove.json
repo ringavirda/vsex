@@ -1,6 +1,5 @@
 {
   "code": "stove",
-  "class": "boxstove.BlockBoxStove",
   "entityClass": "boxstove.BlockEntityBoxStove",
   "blockmaterial": "Metal",
   "sounds": {
@@ -13,12 +12,6 @@
     }
   },
   "maxstacksize": 1,
-  "drops": [
-    {
-      "type": "block",
-      "code": "boxstove:stove-cold-n"
-    }
-  ],
   "variantgroups": [
     {
       "code": "fire",
@@ -29,25 +22,41 @@
     },
     {
       "code": "side",
-      "states": [
-        "n",
-        "e",
-        "s",
-        "w"
-      ]
+      "loadFromProperties": "abstract/horizontalorientation"
     }
   ],
   "creativeinventory": {
     "general": [
-      "*-cold-n"
+      "*-cold-north"
     ],
     "boxstove": [
-      "*-cold-n"
+      "*-cold-north"
     ]
   },
   "behaviors": [
     {
+      "name": "HorizontalOrientable",
+      "properties": {
+        "drop": {
+          "type": "block",
+          "code": "boxstove:stove-cold-north"
+        }
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    },
+    {
       "name": "HeatSource"
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "exlib.BEBehaviorNetworkMember",
+      "properties": {
+        "networkType": "pipe",
+        "connectors": "u"
+      }
     }
   ],
   "attributes": {
@@ -70,49 +79,49 @@
     }
   },
   "shapebytype": {
-    "*-cold-n": {
-      "base": "boxstove:block/stove",
-      "rotateY": 0,
-      "ignoreElements": [
-        "Fire"
-      ]
-    },
-    "*-cold-e": {
-      "base": "boxstove:block/stove",
-      "rotateY": 270,
-      "ignoreElements": [
-        "Fire"
-      ]
-    },
-    "*-cold-s": {
+    "*-cold-north": {
       "base": "boxstove:block/stove",
       "rotateY": 180,
       "ignoreElements": [
         "Fire"
       ]
     },
-    "*-cold-w": {
+    "*-cold-east": {
       "base": "boxstove:block/stove",
       "rotateY": 90,
       "ignoreElements": [
         "Fire"
       ]
     },
-    "*-lit-n": {
+    "*-cold-south": {
       "base": "boxstove:block/stove",
-      "rotateY": 0
+      "rotateY": 0,
+      "ignoreElements": [
+        "Fire"
+      ]
     },
-    "*-lit-e": {
+    "*-cold-west": {
       "base": "boxstove:block/stove",
-      "rotateY": 270
+      "rotateY": 270,
+      "ignoreElements": [
+        "Fire"
+      ]
     },
-    "*-lit-s": {
+    "*-lit-north": {
       "base": "boxstove:block/stove",
       "rotateY": 180
     },
-    "*-lit-w": {
+    "*-lit-east": {
       "base": "boxstove:block/stove",
       "rotateY": 90
+    },
+    "*-lit-south": {
+      "base": "boxstove:block/stove",
+      "rotateY": 0
+    },
+    "*-lit-west": {
+      "base": "boxstove:block/stove",
+      "rotateY": 270
     }
   },
   "lightHsvByType": {

@@ -1,5 +1,7 @@
+using System.Linq;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
+using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
@@ -23,6 +25,24 @@ public class SmokeTests : LoadedTest {
     Assert.False(scene.Stove.Lit);
     Assert.True(scene.Stove.CanLight);
   }
+
+  // Fails when the bare collar shows no smoke, or the stove shows it under a pipe.
+  [Fact]
+  public void The_bare_collar_alone_shows_its_smoke() {
+    Scene scene = new Scene(World).Piped().Shut().Fuelled(8).Lit();
+    int before = Wisps();
+    scene.Seconds(3);
+    Assert.Equal(before, Wisps());
+
+    World.Accessor.SetBlock(0, Scene.Above(1));
+    scene.Seconds(3);
+    Assert.True(Wisps() > before);
+  }
+
+  private int Wisps() =>
+    World
+      .World.ReceivedCalls()
+      .Count(c => c.GetMethodInfo().Name == "SpawnParticles");
 
   // Fails when a stone on the collar is taken for an opening.
   [Fact]
@@ -76,27 +96,27 @@ public class SmokeTests : LoadedTest {
     Scene scene = new Scene(World, BlockFacing.EAST).Piped().Fuelled(3);
     BlockEntityBoxStove stove = scene.Stove;
     PipeNetwork run = scene.Run;
-    Assert.Equal("boxstove:stove-cold-e", scene.CodeAt(Scene.Pos));
+    Assert.Equal("boxstove:stove-cold-west", scene.CodeAt(Scene.Pos));
 
     scene.Lit();
-    Assert.Equal("boxstove:stove-lit-e", scene.CodeAt(Scene.Pos));
+    Assert.Equal("boxstove:stove-lit-west", scene.CodeAt(Scene.Pos));
     Assert.Same(stove, scene.Stove);
     Assert.Same(run, scene.Run);
     Assert.Equal(1.8f, stove.FuelHours, 0.01f);
 
     scene.Shut().Seconds(120);
-    Assert.Equal("boxstove:stove-cold-e", scene.CodeAt(Scene.Pos));
+    Assert.Equal("boxstove:stove-cold-west", scene.CodeAt(Scene.Pos));
     Assert.Same(stove, scene.Stove);
     Assert.Same(World.NetworkAt(Scene.Above(1)), scene.Run);
     Assert.True(stove.CanLight);
   }
 
-  // Fails when the door faces away, or the collar is not a connector.
+  // The side is the way the player looks. Fails when the door faces away, or the collar is not a connector.
   [Theory]
-  [InlineData("north", "n")]
-  [InlineData("east", "e")]
-  [InlineData("south", "s")]
-  [InlineData("west", "w")]
+  [InlineData("north", "south")]
+  [InlineData("east", "west")]
+  [InlineData("south", "north")]
+  [InlineData("west", "east")]
   public void The_door_faces_the_player_and_the_pipe_meets_the_collar(
     string front,
     string side
