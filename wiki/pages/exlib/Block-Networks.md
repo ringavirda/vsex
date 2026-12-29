@@ -328,7 +328,10 @@ block entity itself when it is a `T`, else its first behaviour that is one, and 
 
 `RestoreState` runs on world load: node block entities
 come back before any tick, and the first one to load hands its saved state to the network the
-manager has just built for that run. A tree read on the server after the join restores into a run that holds nothing. A pipe run
+manager has just built for that run. A cell whose chunk unloads stays in its network, which goes on without it, so when
+the chunk returns the cell takes the network's state and its save is dropped. A cell that was not in the graph and joins a
+network that has already ticked restores only when that network holds no state; a pipe run adds the cell's share of the saved
+contents instead. A tree read on the server after the join restores into a run that holds nothing. A pipe run
 restored into fewer cells than saved it keeps its share by volume from its first tick.
 
 Three of these carry a contract, and it is the same contract every time state is conserved (fluid,

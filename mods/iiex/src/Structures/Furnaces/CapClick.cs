@@ -5,6 +5,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 using IronIndustryExpanded.Structures.Furnaces.Charging;
 using Vintagestory.API.Client;
@@ -37,8 +38,12 @@ internal static class CapClick {
       return ClickAnswer.Taken;
     bool creative =
       click.Player.WorldData.CurrentGameMode == EnumGameMode.Creative;
-    if (part.CapRefusal() is { } refusal)
-      return ClickAnswer.Refused(refusal);
+    if (part.CapRefusal(click.Player) is { } refusal)
+      return
+        refusal == CellClaims.Code
+        && CellClaims.Refuse(click.World, click.Player, part.CapToLay)
+        ? ClickAnswer.Taken
+        : ClickAnswer.Refused(refusal);
     if (!OffHandHammer.Held(click.Player.Entity, creative))
       return ClickAnswer.Refused("iiex-cupola-capnohammer");
     if (click.World.Side == EnumAppSide.Server) {
@@ -118,7 +123,8 @@ internal static class CapClick {
   internal static WorldInteraction[] Help(
     IWorldAccessor world,
     BlockPos principal,
-    BlockPos cell
+    BlockPos cell,
+    IPlayer? player
   ) {
     if (Head(world, principal, cell) is not { } part)
       return [];
@@ -129,7 +135,7 @@ internal static class CapClick {
       help.Add(
         CrowbarHold.Help(world, "iiex:blockhelp-cupolatop-removecourse")
       );
-    if (part.CapRefusal() == null && Cap(world, part) is { } stack)
+    if (part.CapRefusal(player) == null && Cap(world, part) is { } stack)
       help.Add(
         new WorldInteraction {
           ActionLangCode = "iiex:blockhelp-cupolatop-setcap",
@@ -145,7 +151,7 @@ internal static class CapClick {
   internal static (
     IReadOnlyList<BlockPos> Change,
     IReadOnlyList<BlockPos> Refuse
-  ) Preview(IWorldAccessor world, BlockPos aimed) {
+  ) Preview(IWorldAccessor world, BlockPos aimed, IPlayer? player) {
     if (
       world.BlockAccessor.GetBlockEntity(aimed)
         is not BlockEntityStructureFiller { Principal: { } principal }
@@ -154,9 +160,12 @@ internal static class CapClick {
       || top.CapCells(part) is not { Count: > 0 } cap
     )
       return ([], []);
-    return part.CapRefusal() switch {
+    return part.CapRefusal(player) switch {
       null => ([.. cap.Select(c => c.Pos)], []),
-      BlockEntityTunnelDoor.CapBlockedCode => ([], [.. cap.Select(c => c.Pos)]),
+      BlockEntityTunnelDoor.CapBlockedCode or CellClaims.Code => (
+        [],
+        [.. cap.Select(c => c.Pos)]
+      ),
       _ => ([], [aimed]),
     };
   }

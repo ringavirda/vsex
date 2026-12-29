@@ -581,16 +581,27 @@ public class BEBehaviorPulley(BlockEntity blockentity)
 
   /// <summary>The placement failure code that bars a pulley of <paramref name="size"/> from this cell.</summary>
   /// <param name="size">The pulley's size, 1 or 2.</param>
+  /// <param name="player">The player fitting, whom the land claims over a size 2 pulley's ring are asked for; null
+  /// asks none.</param>
   /// <returns><c>iiex-pulley-fitted</c> when a pulley is fitted, <c>iiex-pulley-sheared</c> when the shaft has
-  /// sheared, <c>iiex-pulley-ring</c> with the blocking block's name and side after <c>|</c> when a size 2 pulley's ring is not clear, <c>iiex-pulley-on-support</c> when the
+  /// sheared, <c>exlib-handassembly-claimed</c> when a size 2 pulley's ring is in a claim, <c>iiex-pulley-ring</c> with the blocking block's name and side after <c>|</c> when a size 2 pulley's ring is not clear, <c>iiex-pulley-on-support</c> when the
   /// cell draws a support, <c>entityintersecting</c> when an entity stands in a size 2 pulley's ring, otherwise the <see cref="ShaftSupports.SpanRefusal"/> code
   /// (<c>iiex-pulley-supports</c>, <c>iiex-pulley-span</c> or <c>iiex-pulley-overhang</c>) with its counts after <c>|</c>;
   /// null when it fits.</returns>
-  public string? FitRefusal(int size) {
+  public string? FitRefusal(int size, IPlayer? player = null) {
     if (Fitted || Blockentity.Block is BlockCastIronLineGearShaft)
       return "iiex-pulley-fitted";
     if (Blockentity is BlockEntityCastIronShaft { Sheared: true })
       return "iiex-pulley-sheared";
+    if (
+      size == 2
+      && Blockentity.Api != null
+      && (Blockentity.Block as BlockCastIronShaft)?.Orientation is { } axis
+      && StructureFillers
+        .ClaimedCells(Blockentity.Api.World, Ring(axis), player)
+        .Count > 0
+    )
+      return CellClaims.Code;
     if (
       size == 2
       && Blockentity.Api != null
@@ -642,20 +653,28 @@ public class BEBehaviorPulley(BlockEntity blockentity)
   /// <param name="slot">The slot holding the pulley.</param>
   /// <param name="spend">False to leave the stack as it is, as a creative fit does.</param>
   /// <returns>True when it was fitted. False, with the player told why, when a pulley is fitted, the shaft has
-  /// sheared, or a size 2 pulley's ring is not clear; false with no word when the stack is no pulley.</returns>
+  /// sheared, or a size 2 pulley's ring is claimed or not clear; false with no word when the stack is no pulley.</returns>
   public bool TryFit(IPlayer byPlayer, ItemSlot slot, bool spend = true) {
-    if (Fit(slot, spend, out string? refusal))
+    if (Fit(slot, spend, out string? refusal, byPlayer))
       return true;
-    return refusal != null && Refuse(byPlayer, refusal);
+    return refusal != null
+      && refusal != CellClaims.Code
+      && Refuse(byPlayer, refusal);
   }
 
-  /// <summary>Fits the pulley held in <paramref name="slot"/> to the cell as <see cref="TryFit"/> does, telling no
-  /// one: the caller shows the refusal. Server side.</summary>
+  /// <summary>Fits the pulley held in <paramref name="slot"/> to the cell as <see cref="TryFit"/> does. Tells
+  /// the player the owner of a claimed ring; any other refusal the caller shows. Server side.</summary>
   /// <param name="slot">The slot holding the pulley.</param>
   /// <param name="spend">False to leave the stack as it is.</param>
   /// <param name="refusal">The code from <see cref="FitRefusal"/> when the fit is refused; null otherwise.</param>
+  /// <param name="player">The player fitting; null for the server itself, which no claim binds.</param>
   /// <returns>True when it was fitted.</returns>
-  public bool Fit(ItemSlot slot, bool spend, out string? refusal) {
+  public bool Fit(
+    ItemSlot slot,
+    bool spend,
+    out string? refusal,
+    IPlayer? player = null
+  ) {
     refusal = null;
     if (
       Blockentity.Api is not { Side: EnumAppSide.Server }
@@ -669,10 +688,12 @@ public class BEBehaviorPulley(BlockEntity blockentity)
       )
     )
       return false;
-    refusal = FitRefusal(size);
+    List<FillerCell> ring = size == 2 ? Ring(orientation) : [];
+    refusal = FitRefusal(size, player);
+    if (refusal == CellClaims.Code)
+      CellClaims.Refuse(Blockentity.Api.World, player, ring);
     if (refusal != null)
       return false;
-    List<FillerCell> ring = size == 2 ? Ring(orientation) : [];
     if (
       Blockentity.Api.World.GetBlock(
         block.CodeWithPath($"mpenergy-shaft-pulley{size}-{orientation}")

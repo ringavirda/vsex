@@ -282,6 +282,58 @@ public class CupolaOldWorldTests {
     Assert.True(Saved(door).GetBool("grown"));
   }
 
+  // Fails when an old top or its cap grows into a claim that is not its owner's, loses its cap to it, or does not grow
+  // in its owner's own claim or once the claim is gone.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void An_old_top_grows_into_no_claim_but_its_owners(bool own) {
+    var (world, door) = Stand();
+    Load(world, door, 7);
+    var top = (BlockShaftTop)door.Block;
+    List<BlockPos> over =
+    [
+      .. top.FurtherCells(door).Select(c => c.Pos),
+      .. top.CapCells(door).Select(c => c.Pos),
+    ];
+    ClaimedLand.Take(world, over);
+    if (own)
+      ClaimedLand.Take(world, [door.Pos]);
+    door.Initialize(world.Api);
+
+    world.AdvanceBlockEntityTime(8000);
+
+    bool Holds(BlockPos cell) =>
+      world.GetBlockEntity(cell) is BlockEntityStructureFiller filler
+      && door.Pos.Equals(filler.Principal);
+    Assert.Equal(own, door.IsGrown);
+    Assert.Equal(own ? over.Count : 0, over.Count(Holds));
+    Assert.True(door.IsCapped);
+    Assert.Equal(own, door.CapStands);
+
+    world.World.Claims.Get(Arg.Any<BlockPos>()).Returns([]);
+    world.AdvanceBlockEntityTime(4000);
+
+    Assert.True(door.IsGrown);
+    Assert.True(door.CapStands);
+  }
+
+  // Fails when a top is placed with a cell of its chimney in another player's claim.
+  [Fact]
+  public void A_top_is_not_placed_with_its_chimney_in_a_claim() {
+    var (world, door) = Stand();
+    Block block = door.Block;
+    var at = new BlockPos(24, 16, 24, 0);
+    var selection = new BlockSelection { Position = at, Face = BlockFacing.UP };
+    IPlayer player = world.Player().Player;
+    string code = "";
+    Assert.True(block.CanPlaceBlock(world.World, player, selection, ref code));
+    ClaimedLand.Take(world, [Further(door).AddCopy(16, 0, 16)]);
+
+    Assert.False(block.CanPlaceBlock(world.World, player, selection, ref code));
+    Assert.Equal("claimed", code);
+  }
+
   // Fails when a block beside an old cap's one cell takes the cap off or leaves it the whole block it was (mutant:
   // LayStack laying nothing on a refused claim), or the cap never takes the rest.
   [Fact]

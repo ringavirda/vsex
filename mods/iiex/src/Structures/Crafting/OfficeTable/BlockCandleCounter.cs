@@ -364,7 +364,9 @@ public abstract class BlockCandleCounter
           is not BlockEntityStructureFiller { Principal: { } owner }
         || !owner.Equals(pos)
       );
-    if (!StructureFillers.CanPlace(world, cells)) {
+    if (CellClaims.Refuse(world, byPlayer, cells))
+      return true;
+    if (!StructureFillers.CanPlace(world, cells, byPlayer)) {
       server?.SendIngameError(BlockedCode);
       return true;
     }

@@ -131,6 +131,8 @@ public static class StructureFillers
     public static List<FillerOffset> ReadOffsets(JsonObject? offsetsNode);
     public static List<FillerCell> FootprintCells(IFillerHost principal, BlockPos principalPos, int angle);
     public static bool CanPlace(IWorldAccessor world, IEnumerable<FillerCell> cells);
+    public static bool CanPlace(IWorldAccessor world, IEnumerable<FillerCell> cells, IPlayer? player);
+    public static List<BlockPos> ClaimedCells(IWorldAccessor world, IEnumerable<FillerCell> cells, IPlayer? player);
     public static BlockPos? EntityInTheWay(IWorldAccessor world, Block principal, BlockPos principalPos, IEnumerable<FillerCell> cells, bool built = false);
     public static void PlaceFillers(IWorldAccessor world, BlockPos principalPos, IEnumerable<FillerCell> cells);
     public static void RemoveFillers(IWorldAccessor world, BlockPos principalPos, IEnumerable<FillerCell> cells);
@@ -145,8 +147,13 @@ is clear before you place anything, so a half-placed machine cannot exist, and c
 break, so the player is not left with invisible solid cells in the air:
 
 ```csharp
-// In TryPlaceBlock: bail if the footprint isn't clear or a player or animal stands in it.
+// In TryPlaceBlock: bail if the footprint is in another player's land claim or isn't clear, or a player or animal stands in it.
 var cells = StructureFillers.FootprintCells(this, blockSel.Position, placeAngle);
+if (StructureFillers.ClaimedCells(world, cells, byPlayer) is [var claimed, ..]) {
+    world.Claims.TryAccess(byPlayer, claimed, EnumBlockAccessFlags.BuildOrBreak); // names the owner to the player
+    failureCode = "claimed";
+    return false;
+}
 if (!StructureFillers.CanPlace(world, cells)) { failureCode = "notenoughspace"; return false; }
 if (StructureFillers.EntityInTheWay(world, this, blockSel.Position, cells) != null) { failureCode = "entityintersecting"; return false; }
 // ...place the controller block, then:
@@ -172,6 +179,8 @@ each other when one is broken.
 A part that grows once it stands asks `FootprintClaims`, on the server. `Claim` lays a filler in every cell
 asked for, or in none: a cell that is not loaded, holds a block the filler cannot replace or has an entity in
 it is returned and nothing is laid. A cell the part already holds refuses nothing. `Free` gives cells back.
+`Claim` reads no land claim: where a player makes the part grow, ask `StructureFillers.ClaimedCells` first with the
+cells it does not hold yet.
 
 A cell beyond the declared footprint is listed by `IClaimedCells.ClaimedCells` on the block entity, from the
 entity's saved state. `BlockFilledMegastructure` then clears it with the part and the load pass leaves it.
@@ -562,7 +571,7 @@ as a lattice.
 ### A megablock of another base
 
 `BlockBehaviorMegablock`, registered `ExMegablock`, gives a block that implements `IFillerHost` on any base what a
-megablock needs. A placement is refused with `notenoughspace` where a footprint cell is taken and with
+megablock needs. A placement is refused with `claimed` where a footprint cell is in a land claim that does not let the player build (the right to use alone is not enough), with `notenoughspace` where a footprint cell is taken and with
 `entityintersecting` where a player or creature stands in one; placing fills the cells and removing the block clears
 them. It fills them inside `Block.OnBlockPlaced`, before the rest of the block's own override. The block keeps
 `FillerOffsets` and `StructureAngle`. One that turns itself on placing implements `IMegablockPlacement`, whose
@@ -672,7 +681,7 @@ megablock:
    stand the player has turned the block to; else `PlacedBlock`;
 6. that variant's `SiteRefusal`;
 7. its `CanPlaceBlock`: for a `BlockFilledMegastructure` the replaceable and land claim checks and the block's
-   behaviors, then `notenoughspace` and `entityintersecting`;
+   behaviors, then `claimed`, `notenoughspace` and `entityintersecting`;
 8. its `DoPlaceBlock`, whose answer is the answer of the placement.
 
 A `BlockNetworkNode` keeps its own order, since its orientation follows the neighbouring network: `CellRefusal`, the
@@ -694,7 +703,7 @@ A player holding the item of a megablock, a block `MegablockFootprint.Of` answer
 `BlockBehaviorMegablock`), sees, client side, the cells the placement would
 reserve at the aimed cell and turn: the principal cell and every reserved cell, tinted green where the cell is
 clear and red where it refuses, in the colours of `ExCoursePreview` (`94,215,94` and `215,94,94`, alpha `0x60`).
-A cell refuses as the room check decides: it holds a block the filler cannot replace; when a block overrides
+A cell refuses as the room check decides: it holds a block the filler cannot replace, or it is in a land claim that refuses the player; when a block overrides
 `HasRoom` and refuses with no cell to blame, the whole footprint is red. The variant shown is the one the player has
 [turned the block to](#turning-a-held-machine), else the one of
 `IMegablockFootprint.PlacedBlock(world, player, selection)`: a block declaring `ExOrientable` in the player mode is

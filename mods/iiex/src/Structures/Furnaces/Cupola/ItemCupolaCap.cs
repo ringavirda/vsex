@@ -39,7 +39,7 @@ public class ItemCupolaCap : Item {
       player,
       this,
       player.CurrentBlockSelection,
-      sel => CapClick.Preview(byEntity.World, sel.Position)
+      sel => CapClick.Preview(byEntity.World, sel.Position, player)
     );
   }
 }

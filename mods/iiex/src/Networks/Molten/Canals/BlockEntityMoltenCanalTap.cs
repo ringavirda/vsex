@@ -622,9 +622,9 @@ public class BlockEntityMoltenCanalTap
       BlockShankLadle.ShankBoxes(side)
     );
 
-  /// <summary>Whether the shank cell of a ladle parked on <paramref name="side"/> (<c>n</c>, <c>e</c>, <c>s</c> or <c>w</c>, the way the parker looked) is free.</summary>
-  public bool CanParkLadle(string side) =>
-    StructureFillers.CanPlace(Api.World, [ShankCell(side)]);
+  /// <summary>Whether the shank cell of a ladle parked on <paramref name="side"/> (<c>n</c>, <c>e</c>, <c>s</c> or <c>w</c>, the way the parker looked) is free and in no land claim that shuts <paramref name="player"/> out.</summary>
+  public bool CanParkLadle(string side, IPlayer? player) =>
+    StructureFillers.CanPlace(Api.World, [ShankCell(side)], player);
 
   /// <summary>Whether an interactable entity stands where the shank of a ladle parked on <paramref name="side"/> would.</summary>
   public bool EntityInShankCell(string side) =>

@@ -44,6 +44,23 @@ public abstract class BlockNetwork(BlockNetworkModSystem system) {
     State = state;
   }
 
+  /// <summary>Whether this network has stepped: until then its cells are taken to be still loading, each with a
+  /// copy of the one saved state.</summary>
+  internal bool Stepped { get; set; }
+
+  /// <summary>Takes in the state saved by a loaded cell that has just joined this network, which has stepped
+  /// without it. By default a network that holds a state keeps it.</summary>
+  /// <param name="saved">The state the cell saved, of the run it was in then.</param>
+  /// <param name="world">The accessor the network's cells are read through.</param>
+  internal virtual void TakeLoadedCell(object saved, IBlockAccessor world) {
+    if (State == null)
+      RestoreState(saved);
+  }
+
+  /// <summary>Sends the current state to <paramref name="receiver"/> alone.</summary>
+  internal void SendTo(INetworkNode receiver) =>
+    receiver.OnNetworkUpdate(GetStatePayload());
+
   #endregion
 
   #region Broadcasting
@@ -148,13 +165,15 @@ public abstract class BlockNetwork(BlockNetworkModSystem system) {
     IBlockAccessor world,
     float dt,
     BlockNetworkModSystem manager
-  ) =>
-    new(
+  ) {
+    Stepped = true;
+    return new(
       world,
       dt,
       _clock.Advance(manager.ServerWorld?.Calendar?.TotalHours ?? -1d),
       manager
     );
+  }
 
   /// <summary>Transfers persistent state from <paramref name="source"/> into this instance,
   /// called by <see cref="BlockNetworkModSystem.RebuildFromRoot"/>; no-op by default, override to

@@ -854,7 +854,7 @@ public static class StructureBreaks {
   /// took, at the salvage ratio, once a stage is paid.</summary>
   /// <remarks>A wildcard ingredient is paid in its next allowed variant, one wildcard stage after
   /// another; one that names none, which the game matches against any code, in the next variant of
-  /// it the world holds. An any-of ingredient is paid in the next code it matches, its whole
+  /// it the world holds; and one whose key an earlier stage stored, in the stored variant. An any-of ingredient is paid in the next code it matches, its whole
   /// alternatives registered first. Before paying a stage from the hotbar, a key the stage stores
   /// is offered in two variants, and the stage must refuse it. What a stage paid with Ctrl held
   /// took is what the game records: its codes with the stored keys filled.</remarks>
@@ -1075,7 +1075,13 @@ public static class StructureBreaks {
               ? $"stage {index} stores wildcard '{key}' for {ing.Code} but names no allowed variant, and the world holds none"
               : $"stage {index} asks for {ing.Code} but names no allowed variant, and the world holds none"
           );
-        string variant = allowed[turn % allowed.Length];
+        // A wildcard whose key is stored asks the stored variant alone.
+        string variant =
+          ing.StoredKey is { } paidKey
+          && stored.TryGetValue(paidKey, out string? paidIn)
+          && allowed.Contains(paidIn)
+            ? paidIn
+            : allowed[turn % allowed.Length];
         return new Offer(
           pattern,
           pattern.Replace("*", variant),

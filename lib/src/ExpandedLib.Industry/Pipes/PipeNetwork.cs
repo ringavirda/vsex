@@ -57,6 +57,17 @@ public class PipeNetwork : BlockNetwork {
     }
   }
 
+  /// <summary>Adds the share one cell has of the run that saved <paramref name="saved"/>, as a merge adds a
+  /// pool; <paramref name="saved"/> is cut to that share.</summary>
+  internal override void TakeLoadedCell(object saved, IBlockAccessor world) {
+    if (NetworkSystem == null)
+      return;
+    var cell = new PipeNetwork(NetworkSystem, _vent, _taxonomy);
+    cell.RestoreState(saved);
+    cell.SettleRestored(1);
+    OnMerge(cell, world);
+  }
+
   // Cuts a restored pool to the share a run of this many cells has of the run that saved it. Run at the
   // first tick: the cells of a loading or pasted run join one by one.
   private bool SettleRestored(int cells) {
@@ -412,6 +423,8 @@ public class PipeNetwork : BlockNetwork {
     }
 
     if (State == null) {
+      if (Stepped)
+        otherPipe.SettleRestored(otherPipe.Nodes.Count);
       State = otherPipe.State;
       State.MaxVolume = Nodes.Count * IndustryValues.LitresPerPipe;
       State.Volume = Math.Min(

@@ -1,2 +1,5 @@
 #nullable enable
 const ExpandedLib.ExlibLang.UnitKpa = "exlib:unit-kpa" -> string!
+ExpandedLib.Structures.IMegablockFootprint.HasRoomAt(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.MathTools.BlockPos! pos, Vintagestory.API.Common.IPlayer? player) -> bool
+static ExpandedLib.Structures.StructureFillers.CanPlace(Vintagestory.API.Common.IWorldAccessor! world, System.Collections.Generic.IEnumerable<ExpandedLib.Structures.FillerCell>! cells, Vintagestory.API.Common.IPlayer? player) -> bool
+static ExpandedLib.Structures.StructureFillers.ClaimedCells(Vintagestory.API.Common.IWorldAccessor! world, System.Collections.Generic.IEnumerable<ExpandedLib.Structures.FillerCell>! cells, Vintagestory.API.Common.IPlayer? player) -> System.Collections.Generic.List<Vintagestory.API.MathTools.BlockPos!>!

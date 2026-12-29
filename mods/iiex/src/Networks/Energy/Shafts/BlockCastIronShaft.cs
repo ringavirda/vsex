@@ -403,7 +403,7 @@ public partial class BlockCastIronShaft
   /// <summary>The pulley shaft a pulley makes of a bare shaft, or the line gear shaft a line gear does, with the
   /// refusal the fit meets in <paramref name="failureCode"/>; null for a pulley or line gear on a fitted, sheared or
   /// unsupported cell, or an item that fits nothing, a bevel gear included: that fit is
-  /// <see cref="IHandFitCellTarget"/>'s.</summary>
+  /// <see cref="IHandFitCellTarget"/>'s. Asks no land claim: <see cref="Fit"/> does, for its player.</summary>
   public virtual Block? FitResult(
     IBlockAccessor accessor,
     BlockPos pos,
@@ -454,7 +454,7 @@ public partial class BlockCastIronShaft
   ) {
     bool spend = player.WorldData.CurrentGameMode != EnumGameMode.Creative;
     if (LineGearItemDefinitions.TryRead(held.Itemstack, out int wheel, out _)) {
-      string? refused = LineGearFit.Fit(world, pos, held, wheel, spend);
+      string? refused = LineGearFit.Fit(world, pos, held, wheel, spend, player);
       failureCode = refused ?? failureCode;
       return refused == null;
     }
@@ -463,7 +463,7 @@ public partial class BlockCastIronShaft
       is not { } pulley
     )
       return false;
-    bool fitted = pulley.Fit(held, spend, out string? refusal);
+    bool fitted = pulley.Fit(held, spend, out string? refusal, player);
     failureCode = refusal ?? failureCode;
     return fitted;
   }

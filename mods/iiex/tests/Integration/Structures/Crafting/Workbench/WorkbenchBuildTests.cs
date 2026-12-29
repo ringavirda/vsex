@@ -575,6 +575,37 @@ public class WorkbenchBuildTests {
     );
   }
 
+  private static void ClaimCell(TestWorld world, BlockPos cell) =>
+    world
+      .World.Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        Arg.Any<EnumBlockAccessFlags>()
+      )
+      .Returns(EnumWorldAccessResponse.LandClaimed);
+
+  // Fails when a fit lays a filler in another player's claim, takes the vice for it, or does not name the owner.
+  [Fact]
+  public void A_fit_is_refused_while_a_vice_cell_is_claimed() {
+    var (world, block, bench, player, pos) = PlaceTopPaid();
+    BlockPos cell = ViceCellsOf(block, pos)[2];
+    ClaimCell(world, cell);
+    HoldVice(world, player);
+
+    ClickBench(world, block, player, pos);
+
+    Assert.False(bench.ViceFitted);
+    Assert.False(player.Hotbar[0].Empty);
+    Assert.All(ViceCellsOf(block, pos), c => Assert.False(Fitted(world, c)));
+    world
+      .World.Claims.Received()
+      .TryAccess(
+        player.Player,
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        EnumBlockAccessFlags.BuildOrBreak
+      );
+  }
+
   // Fails when a shift click with a block in hand works the built bench instead of passing to the placement.
   [Fact]
   public void A_shift_click_with_a_block_leaves_the_built_bench_to_the_placement() {

@@ -1,4 +1,5 @@
 using ExpandedLib.Blocks;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 using IronIndustryExpanded.Structures.Furnaces.Charging;
 using Vintagestory.API.Client;
@@ -37,9 +38,17 @@ internal static class CourseClick {
       return ClickAnswer.Taken;
     bool creative =
       click.Player.WorldData.CurrentGameMode == EnumGameMode.Creative;
-    CourseAnswer answer = top.TakesCourse(part, CourseIrons.Of(item));
+    CourseAnswer answer = top.TakesCourse(
+      part,
+      CourseIrons.Of(item),
+      click.Player
+    );
     if (answer.Refusal is { } refusal)
-      return ClickAnswer.Refused(refusal);
+      return
+        refusal == CellClaims.Code
+        && CellClaims.Refuse(click.World, click.Player, part.CourseToLay)
+        ? ClickAnswer.Taken
+        : ClickAnswer.Refused(refusal);
     if (!OffHandHammer.Held(click.Player.Entity, creative))
       return ClickAnswer.Refused(
         item is ItemHoop ? ItemHoop.NoHammerCode : ItemBand.NoHammerCode
@@ -74,7 +83,11 @@ internal static class CourseClick {
   /// <summary>The block info line on a cell of the part: what a further course costs on the head, or what a hoop on
   /// a bare chimney course costs besides itself.</summary>
   /// <returns>The line, localised; null where the part takes no course now, or the iron alone pays.</returns>
-  internal static string? Info(BlockEntityTunnelDoor part, BlockPos cell) {
+  internal static string? Info(
+    BlockEntityTunnelDoor part,
+    BlockPos cell,
+    IPlayer? player
+  ) {
     if (part.Block is not BlockShaftTop top)
       return null;
     foreach (CourseIron iron in Offered) {
@@ -85,7 +98,7 @@ internal static class CourseClick {
       }
       if (!top.IsHead(part, cell))
         continue;
-      CourseAnswer raising = top.TakesCourse(part, iron);
+      CourseAnswer raising = top.TakesCourse(part, iron, player);
       if (raising.Refusal == null)
         return Line(IiexLang.TunneldoorNextcourse, raising, iron);
     }
@@ -112,7 +125,8 @@ internal static class CourseClick {
   internal static WorldInteraction[] Help(
     IWorldAccessor world,
     BlockPos principal,
-    BlockPos cell
+    BlockPos cell,
+    IPlayer? player
   ) {
     if (
       CapClick.Head(world, principal, cell)
@@ -121,7 +135,7 @@ internal static class CourseClick {
       return [];
     foreach (CourseIron iron in Offered)
       if (
-        top.TakesCourse(part, iron).Refusal == null
+        top.TakesCourse(part, iron, player).Refusal == null
         && world.GetItem(new AssetLocation(CourseIrons.ItemCode(iron)!))
           is { } item
       )

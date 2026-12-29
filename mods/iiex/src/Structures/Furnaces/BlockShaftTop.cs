@@ -125,10 +125,14 @@ public abstract class BlockShaftTop
 
   /// <summary>Whether <paramref name="part"/> takes a further chimney course with <paramref name="iron"/>, and what
   /// the course costs besides the iron; changes nothing.</summary>
+  /// <param name="part">The part asked.</param>
+  /// <param name="iron">The iron the course is bound with.</param>
+  /// <param name="player">The player asking, whose land claims bind; null asks none.</param>
   /// <returns>The answer; a refusal here.</returns>
   protected internal virtual CourseAnswer TakesCourse(
     BlockEntityTunnelDoor part,
-    CourseIron iron
+    CourseIron iron,
+    IPlayer? player
   ) => new(ItemBand.NothingToBandCode);
 
   /// <summary>What one further chimney course of <paramref name="part"/> gives back, its iron included.</summary>
@@ -368,13 +372,13 @@ public abstract class BlockShaftTop
     BlockSelection principalSel,
     IPlayer forPlayer,
     BlockPos clickedCell
-  ) => Help(world, principalSel, clickedCell);
+  ) => Help(world, principalSel, forPlayer, clickedCell);
 
   public override WorldInteraction[] GetPlacedBlockInteractionHelp(
     IWorldAccessor world,
     BlockSelection selection,
     IPlayer forPlayer
-  ) => Help(world, selection);
+  ) => Help(world, selection, forPlayer);
 
   // What each furnace kind charges, one stack per registered item; resolved once per kind.
   private readonly Dictionary<System.Type, ItemStack[]> _chargeStacks = [];
@@ -384,6 +388,7 @@ public abstract class BlockShaftTop
   private WorldInteraction[] Help(
     IWorldAccessor world,
     BlockSelection selection,
+    IPlayer? player,
     BlockPos? clickedCell = null
   ) {
     BlockPos principal = selection.Position;
@@ -413,10 +418,15 @@ public abstract class BlockShaftTop
 
     help.AddRange(BrickUnhoop.Help(world, clickedCell ?? selection.Position));
     help.AddRange(
-      CapClick.Help(world, principal, clickedCell ?? selection.Position)
+      CapClick.Help(world, principal, clickedCell ?? selection.Position, player)
     );
     help.AddRange(
-      CourseClick.Help(world, principal, clickedCell ?? selection.Position)
+      CourseClick.Help(
+        world,
+        principal,
+        clickedCell ?? selection.Position,
+        player
+      )
     );
     if (be.ResolveOwningAnchor() is { StructureComplete: false })
       help.AddRange(BlockBehaviorMultiblockStructure.ProjectionHelp(this));

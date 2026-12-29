@@ -136,8 +136,7 @@ internal static class SetupConstruction {
     foreach (
       ExConstructionIngredient each in rcc.Stages[stage].RequireStacks ?? []
     ) {
-      ExConstructionIngredient ingredient = each.Clone();
-      ingredient.Fill(rcc.StoredWildCards);
+      ExConstructionIngredient ingredient = rcc.Filled(each);
       ingredient.Resolve(world, "construction walk");
       ItemStack stack =
         Pick(world, ingredient, wanted)

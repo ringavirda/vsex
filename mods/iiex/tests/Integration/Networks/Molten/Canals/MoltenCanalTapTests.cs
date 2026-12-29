@@ -816,6 +816,31 @@ public class MoltenCanalTapTests {
     );
   }
 
+  private static void ClaimCell(TestWorld world, BlockPos cell) =>
+    world
+      .World.Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Is<BlockPos>(p => p.Equals(cell)),
+        Arg.Any<EnumBlockAccessFlags>()
+      )
+      .Returns(EnumWorldAccessResponse.LandClaimed);
+
+  // Fails when a ladle is parked with its shank in another player's claim.
+  [Fact]
+  public void A_park_is_refused_while_the_shank_cell_is_claimed() {
+    var world = ParkWorld();
+    var (be, block) = TapAtCell(world);
+    TestPlayer player = world.Player();
+    ClaimCell(world, TapAt.AddCopy(0, 0, 1));
+
+    Assert.True(Park(world, block, 0, 1, HeldLadle(world), player));
+    player
+      .ServerPlayer!.Received()
+      .SendIngameError("iiex-ladlenoroom", null, Arg.Any<object[]>());
+    Assert.False(be.IsLadle);
+    Assert.Equal(0, world.GetBlock(TapAt.AddCopy(0, 0, 1)).BlockId);
+  }
+
   // Fails when the shank cell is taken from a fixed side instead of the parker's side.
   [Theory]
   [InlineData(0, 1, "n")]
@@ -2354,6 +2379,20 @@ public class MoltenCanalTapTests {
         be.Pos.AddCopy(face),
         world.World.GetBlock(new AssetLocation("game:rock-granite"))
       );
+
+    var pose = block.ParkedPose(world.World, player.Player, aimed);
+
+    Assert.Equal("game:ingameerror-iiex-ladlenoroom", pose!.Value.Refusal);
+  }
+
+  // Fails when the ghost fits where the click says the shank's cell is another player's.
+  [Fact]
+  public void A_ladle_whose_shank_cell_is_claimed_previews_refused() {
+    var (world, block, be) = PlacedTap();
+    TestPlayer player = Holding(world, Ladle(world));
+    BlockSelection aimed = LookedFromEast(be, player);
+    foreach (BlockFacing face in BlockFacing.HORIZONTALS)
+      ClaimCell(world, be.Pos.AddCopy(face));
 
     var pose = block.ParkedPose(world.World, player.Player, aimed);
 

@@ -254,6 +254,8 @@ public class BlockNetworkModSystem : ModSystem {
       .Where(_posToNetwork.ContainsKey)
       .Select(p => _networks[_posToNetwork[p]])
       .Distinct()
+      // A run that has stepped takes in one still loading, never the other way round.
+      .OrderByDescending(n => n.Stepped)
       .ToList();
 
     if (adjacentNetworks.Count == 0) {

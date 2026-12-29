@@ -368,6 +368,50 @@ public static class StructureFillers {
     IEnumerable<FillerCell> cells
   ) => ResolveFiller(world) != null && RefusingCells(world, cells).Count == 0;
 
+  /// <summary>True when every cell is free (air or replaceable) and in no land claim that shuts
+  /// <paramref name="player"/> out, see <see cref="ClaimedCells"/>. Tells the player nothing.</summary>
+  /// <param name="world">The world whose blocks, filler registration and claims are read.</param>
+  /// <param name="cells">The footprint cells to test.</param>
+  /// <param name="player">The player who lays the cells; null for the server itself, which no claim binds.</param>
+  public static bool CanPlace(
+    IWorldAccessor world,
+    IEnumerable<FillerCell> cells,
+    IPlayer? player
+  ) {
+    List<FillerCell> asked = [.. cells];
+    return CanPlace(world, asked)
+      && ClaimedCells(world, asked, player).Count == 0;
+  }
+
+  /// <summary>The positions among <paramref name="cells"/> in a land claim that does not let <paramref name="player"/>
+  /// build, in the order of <paramref name="cells"/>; the right to use alone is not enough. Tells the player nothing;
+  /// <c>Claims.TryAccess</c> on a returned cell names the owner. A cell already filled is asked like an empty one,
+  /// so a caller leaves out those its principal holds.</summary>
+  /// <param name="world">The world whose claims are read.</param>
+  /// <param name="cells">The footprint cells to test.</param>
+  /// <param name="player">The player who lays the cells; null for the server itself, which no claim binds.</param>
+  /// <returns>A new list; empty when no claim is in the way or there is no player.</returns>
+  public static List<BlockPos> ClaimedCells(
+    IWorldAccessor world,
+    IEnumerable<FillerCell> cells,
+    IPlayer? player
+  ) {
+    if (player == null)
+      return [];
+    return
+    [
+      .. cells
+        .Select(cell => cell.Pos)
+        .Where(pos =>
+          world.Claims.TestAccess(
+            player,
+            pos,
+            EnumBlockAccessFlags.BuildOrBreak
+          ) != EnumWorldAccessResponse.Granted
+        ),
+    ];
+  }
+
   /// <summary>The positions among <paramref name="cells"/> that are neither air nor replaceable by the filler
   /// block, in the order of <paramref name="cells"/>; empty when every cell is free. Every position is returned
   /// when the filler block is not registered.</summary>

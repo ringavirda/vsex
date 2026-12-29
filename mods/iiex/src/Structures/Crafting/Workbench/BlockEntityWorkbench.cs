@@ -1193,7 +1193,7 @@ public class BlockEntityWorkbench
     if (
       Block is BlockWorkbench bench
       && PieceBox(hand.Itemstack!) is { } box
-      && !bench.RoomForPiece(Api.World, Pos, box)
+      && !bench.RoomForPiece(Api.World, Pos, box, byPlayer)
     )
       return Refuse(byPlayer, "iiex:workbench-top-room");
     if (

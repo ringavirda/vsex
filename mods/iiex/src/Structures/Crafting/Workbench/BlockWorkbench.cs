@@ -183,12 +183,19 @@ public partial class BlockWorkbench
     Cuboidf box
   ) => AboveTopCells(pos, BaseCells(world, pos), box);
 
-  /// <summary>Whether every cell a piece's box enters that the bench does not claim is air or replaceable: the
-  /// cells above the top and, for a piece longer or wider than the slab, the ones past its ends and sides.</summary>
+  /// <summary>Whether every cell a piece's box enters that the bench does not hold is air or replaceable and in
+  /// no land claim that shuts the player out: the cells above the top and, for a piece longer or wider than the
+  /// slab, the ones past its ends and sides.</summary>
   /// <param name="world">The world the bench stands in.</param>
   /// <param name="pos">The bench's principal cell.</param>
   /// <param name="box">The box <see cref="BenchDrawing.LaidBox"/> gives the piece.</param>
-  public bool RoomForPiece(IWorldAccessor world, BlockPos pos, Cuboidf box) {
+  /// <param name="player">The player laying the piece; null for the server itself, which no claim binds.</param>
+  public bool RoomForPiece(
+    IWorldAccessor world,
+    BlockPos pos,
+    Cuboidf box,
+    IPlayer? player
+  ) {
     List<FillerCell> own = BaseCells(world, pos);
     return StructureFillers.CanPlace(
       world,
@@ -196,7 +203,8 @@ public partial class BlockWorkbench
         .CellsOf(box)
         .Select(c => CellAt(pos, c))
         .Where(p => !p.Equals(pos) && !own.Exists(c => c.Pos.Equals(p)))
-        .Select(p => new FillerCell(p, false, null))
+        .Select(p => new FillerCell(p, false, null)),
+      player
     );
   }
 
@@ -233,7 +241,7 @@ public partial class BlockWorkbench
       ) {
         own.CollisionBoxes = cell.CollisionBoxes;
         own.MarkDirty(true);
-      } else if (StructureFillers.CanPlace(world, [cell]))
+      } else if (StructureFillers.CanPlace(world, [cell], player: null))
         fresh.Add(cell);
     StructureFillers.PlaceFillers(world, pos, fresh);
     ReleaseCells(
@@ -439,7 +447,9 @@ public partial class BlockWorkbench
           is not BlockEntityStructureFiller { Principal: { } owner }
         || !owner.Equals(pos)
       );
-    if (!StructureFillers.CanPlace(world, cells))
+    if (CellClaims.Refuse(world, click.Player, cells))
+      return ClickAnswer.Taken;
+    if (!StructureFillers.CanPlace(world, cells, click.Player))
       return ClickAnswer.Refused(ViceBlockedCode);
     if (
       StructureFillers.EntityInTheWay(world, this, pos, cells, built: true)
