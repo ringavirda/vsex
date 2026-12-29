@@ -43,7 +43,7 @@ reading is best. It starts 12 to 40 blocks down.
 
 ## Reading the prospecting pick
 
-A density reading names the two as **Ironstone** and **Hematite flat**. Vanilla's *Hematite* and *Limonite* on the same list are
+A density reading names the two as **Ironstone** and **Massive hematite**. Vanilla's *Hematite* and *Limonite* on the same list are
 its own small discs.
 
 - The reading looks at the top 48 blocks under the surface, wherever in the column the samples were dug.
