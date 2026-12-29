@@ -17,7 +17,7 @@ left as it was, and either kind will feed a furnace.
 | Rock with Geology Additions | also mudstone and siltstone | also dolostone |
 | Shows on the ground | yes, where it comes up | never |
 | Whole length and width | 336 to 624 blocks along the seam, 168 to 312 down the slope | 64 by 48 blocks |
-| Thickness | 2 to 4 blocks, swelling and pinching from place to place | 3 blocks, thinning to nothing at the edge |
+| Thickness | mostly 2 to 4 blocks, swelling and pinching from place to place | 3 blocks, thinning to nothing at the edge |
 | Slope | down 2 to 4 blocks in every 10 | nearly level, at most 1 in 10 |
 | Depth | from the surface down | 12 to 40 blocks under the surface |
 | Iron | the lean ore | twice the iron of ironstone |
