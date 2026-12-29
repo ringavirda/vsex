@@ -7,12 +7,12 @@ TREE is a tree checkout (default: the one holding this script). Pictures are wri
 into the iiex wiki's images folder (a machine of OTHERS into its own mod's): a finished machine as <page slug>.webp (about 900 px wide), a page's kinds as
 <slug>-<kind>.webp (the names its frontmatter `pictures:` lists), a build stage as <last segment of the family code>-<stage index>.webp
 (about 440 px wide, one camera through a machine's stages), the furnaces' tops as cupolatop-*.webp. A name in --only is a picture's internal name (the keys of SCENES, SETS, MACHINES and ITEMS, or stages:NAME for the build stages of a machine).
-A run with no --only leaves out the CLIENT scenes; naming one in --only draws over its page's picture.
 Needs `scripts/exmod.sh shapes-build` to have been run once (EXMOD_SHAPES_NO_BUILD=1 is set here); takes no lock. Stops before drawing when a machine
 or station page of the wiki has no entry for its picture.
 """
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -99,7 +99,7 @@ FLAT_PATH = {"hollowfire": ("Masonry", "Plinth")}
 
 # The common brick of the finished shapes of these subjects: red, which no lining is.
 COMMON_BRICK = "iiex:block/pic-commonbrick"
-COMMON_BRICKED = ("cupola", "puddling")
+COMMON_BRICKED = ("cupola", "puddling", "coldblast")
 
 
 def chained(tree: Path, top: dict) -> dict:
@@ -183,36 +183,89 @@ def ring(cx, cz, half, y, face_code, corner_code, cells, skip=()):
 def cupola_scene():
     cells = []
     x, y, z = 6, 1, 6
-    # the hearth block draws no shape given to a scene, so its finished shape goes on a firebox block's cell
-    cells.append({"at": [x, y, z], "code": "iiex:furnace-puddlingfirebox-s", "role": "core", "shape": "iiex:furnace/pic-cupolahearth"})
+    # the hearth block draws no shape given to a scene, so its finished shape goes on a brick block's cell of the same turn
+    cells.append({"at": [x, y, z], "code": "iiex:bandedbrick-face-red-s", "role": "core", "shape": "iiex:furnace/pic-cupolahearth"})
     for layer in (3, 4):
         ring(x, z, 1, y + layer, "iiex:hoopedbrick-face-red-{side}", "iiex:hoopedbrick-corner-red-{side}", cells)
     cells.append({"at": [x, y + 5, z + 1], "code": "iiex:furnace-cupolatop-e", "role": "core", "shape": "iiex:furnace/pic-cupolatop"})
     return cells
 
 
+LEAN = 0.2  # voxels in for each voxel up, LeaningBrickMesh.Slope of the mod
+LEAN_COURSES = 5
+LEAN_FOOT = 56  # voxels from the furnace's middle to the wall's face at the lowest leaning course
+LEAN_ROW = 4  # voxels, a row of the brick texture
+
+
+def leaning_wall(face: dict, corner: dict) -> dict:
+    """The leaning courses of the cold blast furnace as one shape about the middle of a cell, the lowest course on the
+    cell's floor. `face` and `corner` are the banded brick's own shapes, whose bands and bars it takes; the brick is laid
+    in rows tilted as the game leans the laid blocks."""
+    tilt = round(math.degrees(math.atan(LEAN)), 3)
+    banded = {e["name"]: e for shape in (face, corner) for e in shape["elements"]}
+
+    def group(name, at, children, **turn):
+        return {"name": name, "from": at, "to": at, "rotationOrigin": at, **turn, "faces": {}, "children": children}
+
+    def moved(name, new, x0=None, x1=None, dx=0.0):
+        e = banded[name]
+        lo, hi = [e["from"][0] + dx, *e["from"][1:]], [e["to"][0] + dx, *e["to"][1:]]
+        if x0 is not None:
+            lo[0], hi[0] = x0, x1
+        return {"name": new, "from": lo, "to": hi, "faces": e["faces"]}
+
+    side = []
+    for row in range(LEAN_COURSES * 16 // LEAN_ROW):
+        y = row * LEAN_ROW
+        depth = LEAN_FOOT - LEAN * y
+        half = depth - LEAN * LEAN_ROW / 2
+        v = 16 - y % 16
+        edges = [-half, *(x for x in range(-56, 57, 16) if abs(x) < half), half]
+        bricks = []
+        for i, (x0, x1) in enumerate(zip(edges, edges[1:])):
+            u = 16 - (x1 + 56) % 16 if (x1 + 56) % 16 else 0
+            uv = [u, v - LEAN_ROW, min(16, u + x1 - x0), v]
+            thin = [0, v - LEAN_ROW, 3, v]
+            faces = {f: {"texture": "#front1", "uv": uv if f == "north" else thin} for f in ("north", "east", "west")}
+            faces["up"] = {"texture": "#front1", "uv": [0, 0, uv[2] - u, 3]}
+            bricks.append({"name": f"Row{row}_{i}", "from": [x0, 0, 0], "to": [x1, LEAN_ROW * math.hypot(1, LEAN), 3], "faces": faces})
+        side.append(group(f"Row{row}", [0, y, -depth], bricks, rotationX=tilt))
+    for course in range(LEAN_COURSES):
+        y = course * 16
+        depth = LEAN_FOOT - LEAN * y
+        half = depth - LEAN * 12
+        inner = 40 if course < 2 else 24
+        cells = range(-inner, inner, 16)
+        bands = [moved("BandNorth", f"Band{course}", -half, half)]
+        bands += [moved(n, f"{n}{course}_{x}", dx=x) for x in cells for n in ("EyeNorth", "KeyNorth")]
+        side.append(group(f"Course{course}", [0, y, -depth], bands, rotationX=tilt))
+        bar = [moved(n, f"{n}{course}", dx=-16) for n in ("CornerBarNorth", "CornerEyeNorth")]
+        side.append(group(f"Corner{course}", [depth, y, -depth], bar, rotationX=tilt, rotationZ=tilt))
+    sides = [group(f"Side{turn}", [8, 0, 8], side, rotationY=turn) for turn in (0, 90, 180, 270)]
+    return {"textures": corner["textures"], "elements": sides}
+
+
 def coldblast_scene():
     cells = []
     x, y, z = 8, 1, 8
-    cells.append({"at": [x, y, z], "code": "iiex:furnace-coldblasthearth-n", "role": "core", "shape": "iiex:furnace/pic-coldblasthearth"})
-    face = "iiex:bandedbrick-face-cream-{side}"
-    corner = "iiex:bandedbrick-corner-cream-{side}"
+    # the hearth block draws no shape given to a scene, so its finished shape goes on a brick block's cell of the same turn
+    cells.append({"at": [x, y, z], "code": "iiex:bandedbrick-face-red-e", "role": "core", "shape": "iiex:furnace/pic-coldblasthearth"})
     # layers 0-2: the laid courses at z = +-3 between the hearth's own sides
     for layer in range(3):
         for dx in range(-3, 4):
             for dz, side in ((-3, "n"), (3, "s")):
-                code = f"iiex:bandedbrick-face-cream-{side}"
+                code = f"iiex:bandedbrick-face-red-{side}"
+                if abs(dx) == 3:
+                    code = f"iiex:bandedbrick-corner-red-{CORNER[(dx // 3, dz // 3)]}"
                 if layer == 2 and dx == 0:
-                    code = f"iiex:pipe-riveted-passthroughbanded-cream-ns-{side}"
+                    code = f"iiex:pipe-riveted-passthroughbanded-red-ns-{side}"
                 cells.append({"at": [x + dx, y + layer, z + dz], "code": code, "role": "block"})
-    for layer in (3, 4, 5):
-        ring(x, z, 3, y + layer, face, corner, cells)
-    for layer in (6, 7):
-        ring(x, z, 2, y + layer, face, corner, cells, skip=((0, -2), (0, 2), (-2, 0), (2, 0)))
-        for dx, dz in ((0, -2), (0, 2), (-2, 0), (2, 0)):
-            cells.append({"at": [x + dx, y + layer, z + dz], "code": "iiex:bandedbrick-plain-cream", "role": "block"})
-    for layer in (8, 9):
-        ring(x, z, 2, y + layer, face, corner, cells)
+    write_shape("coldblastwall", leaning_wall(source_shape(TREE, "furnace/bandedbrick"), source_shape(TREE, "furnace/bandedbrickcorner")))
+    face = "iiex:bandedbrick-face-red-{side}"
+    corner = "iiex:bandedbrick-corner-red-{side}"
+    ring(x, z, 3, y + 3, face, corner, cells)
+    cells.append({"at": [x, y + 4, z], "code": "iiex:bandedbrick-plain-red", "role": "block", "shape": "iiex:furnace/pic-coldblastwall"})
+    ring(x, z, 2, y + 9, face, corner, cells)
     cells.append({"at": [x - 1, y + 10, z], "code": "iiex:furnace-coldblasttop-n", "role": "core", "shape": "iiex:furnace/pic-coldblasttop"})
     return cells
 
@@ -306,8 +359,8 @@ def cupola_stage_sets(tree: Path) -> dict[str, dict]:
     Each set is {"pics": {name: cells}, "specks": cells}."""
     x, y, z = 6, 1, 6
     sets = {}
-    # the hearth goes on a firebox block's cell, as in cupola_scene
-    for name, code, box in (("cupolahearth", "iiex:furnace-puddlingfirebox-s", HEARTH_BOX), ("cupolatop", "iiex:furnace-cupolatop-e", TOP_BOX)):
+    # the hearth goes on a brick block's cell, as in cupola_scene
+    for name, code, box in (("cupolahearth", "iiex:bandedbrick-face-red-s", HEARTH_BOX), ("cupolatop", "iiex:furnace-cupolatop-e", TOP_BOX)):
         shape = source_shape(tree, f"furnace/{name}")
         shape["textures"]["common"] = COMMON_BRICK
         pics = {}
@@ -575,8 +628,6 @@ SCENES = {
     "hollowfire": (hollowfire_scene, "sw"),
 }
 
-# Scenes whose page picture is taken in the game client: a run with no --only does not draw them.
-CLIENT = {"bf"}
 
 # Machines and stations: name -> (blocktype file under blocktypes, extra `exmod block` arguments).
 # The finished machine is the golden's default variant unless `--variant` names another; the shape of a machine
@@ -928,8 +979,7 @@ def picture_files() -> set[str]:
 
 def whole_run() -> list[str]:
     """The names a run with no --only draws."""
-    scenes = [n for n in SCENES if n not in CLIENT]
-    return [*scenes, *SETS, *MACHINES, *ITEMS, *OTHERS, *(f"stages:{n}" for n in STAGES)]
+    return [*SCENES, *SETS, *MACHINES, *ITEMS, *OTHERS, *(f"stages:{n}" for n in STAGES)]
 
 
 def station_slugs(wiki: Path) -> list[str]:
