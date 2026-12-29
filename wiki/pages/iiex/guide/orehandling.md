@@ -7,7 +7,7 @@ In vanilla you feed ore straight into a bloomery. A blast furnace is fussier: it
 
 :::need
 - A pulverizer and the vice bench
-- Iron ore, and limestone, chalk or marble
+- Iron ore, and limestone, chalk or marble. A furnace eats a lot of ore: [Ore seams](/current/iiex/mechanics/ore-seams/) shows where to find plenty
 - 3 bricks and 1 mortar, or 6 planks and 2 iron nails and strips, for the floor; 4 more bricks and 1 mortar, or 4 more planks, for its walls
 - 2 iron plates, 1 iron rod and a hammer for each charging box
 - Plenty of charcoal or coke
