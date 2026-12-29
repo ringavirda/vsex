@@ -170,6 +170,17 @@ public class HistoryTests : LoadedTest {
     );
   }
 
+  // Fails when the derivation counts a block or an item of a mod the blower depends on as the blower's.
+  [Fact]
+  public void The_derivation_leaves_out_the_mods_it_depends_on() {
+    ReleasedCodes.Snapshot derived = Tree.Value.Derived;
+
+    Assert.DoesNotContain(
+      derived.Blocks.Concat(derived.Items),
+      code => code.StartsWith("iiex:") || code.StartsWith("exlib:")
+    );
+  }
+
   // Fails when a block entity or a behaviour of its blocks writes a key more, fewer or of another type.
   [Fact]
   public void Every_block_entity_writes_the_keys_of_its_golden() {
