@@ -138,7 +138,48 @@ def test_the_anvil_is_drawn_with_its_face_and_the_ladle_in_both_constructions():
     assert "riveted" in riveted[0] and "cast" in cast[0]
 
 
-def test_a_whole_run_leaves_the_client_s_pictures():
+def test_a_whole_run_draws_the_furnaces_and_their_stages():
     names = pictures.whole_run()
-    assert "bf" not in names
-    assert "cupola" in names and "stages:puddlingtop" in names and "stages:puddlingpull" in names
+    assert "bf" in names and "cupola" in names
+    assert "stages:puddlingtop" in names and "stages:puddlingpull" in names
+
+
+def banded_shapes():
+    return [pictures.source_shape(pictures.DEFAULT_TREE, f"furnace/bandedbrick{kind}") for kind in ("", "corner")]
+
+
+def test_the_leaning_wall_comes_in_from_the_low_courses_to_the_high_ones():
+    side = pictures.leaning_wall(*banded_shapes())["elements"][0]
+    rows = [e for e in side["children"] if e["name"].startswith("Row")]
+    assert (rows[0]["from"][1], rows[0]["from"][2]) == (0, -56)
+    top = rows[-1]
+    tilt = np.radians(top["rotationX"])
+    height = top["children"][0]["to"][1]
+    assert top["from"][1] + height * np.cos(tilt) == pytest.approx(80, abs=0.01)
+    assert top["from"][2] + height * np.sin(tilt) == pytest.approx(-40, abs=0.01)
+    for row in rows:
+        ends = [x for brick in row["children"] for x in (brick["from"][0], brick["to"][0])]
+        assert max(ends) == -min(ends) == pytest.approx(-row["from"][2] - 0.4)
+
+
+def test_the_leaning_wall_keeps_its_brick_texture_inside_the_tile():
+    side = pictures.leaning_wall(*banded_shapes())["elements"][0]
+    for row in (e for e in side["children"] if e["name"].startswith("Row")):
+        for brick in row["children"]:
+            u0, v0, u1, v1 = brick["faces"]["north"]["uv"]
+            assert 0 <= u0 < u1 <= 16 and 0 <= v0 < v1 <= 16
+            assert u1 - u0 == pytest.approx(brick["to"][0] - brick["from"][0])
+
+
+def test_every_leaning_course_has_its_band_and_an_eye_for_each_brick_between_the_corners():
+    side = pictures.leaning_wall(*banded_shapes())["elements"][0]
+    names = [c["name"] for e in side["children"] if e["name"].startswith("Course") for c in e["children"]]
+    assert [sum(n.startswith(f"EyeNorth{c}_") for n in names) for c in range(5)] == [5, 5, 3, 3, 3]
+    assert [f"Band{c}" in names for c in range(5)] == [True] * 5
+
+
+@pytest.mark.parametrize("scene", ["cupola_scene", "coldblast_scene"])
+def test_a_furnace_scene_stands_on_no_block_that_paints_over_its_brick(scene, tmp_path, monkeypatch):
+    monkeypatch.setattr(pictures, "WORK", tmp_path)
+    codes = [cell["code"] for cell in getattr(pictures, scene)()]
+    assert not [c for c in codes if "firebox" in c or "cream" in c]
