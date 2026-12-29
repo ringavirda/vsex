@@ -25,7 +25,14 @@ public class HistoryTests : LoadedTest {
     Path.Combine(RepoPaths.Mod("bbm"), "history");
 
   private static string Goldens =>
-    Path.Combine(RepoPaths.Mod("bbm"), "tests", "Data", "goldens", "bbm", "treekeys");
+    Path.Combine(
+      RepoPaths.Mod("bbm"),
+      "tests",
+      "Data",
+      "goldens",
+      "bbm",
+      "treekeys"
+    );
 
   // Every history's names together.
   private static ReleasedCodes.Snapshot History() {
