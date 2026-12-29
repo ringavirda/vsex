@@ -10,7 +10,8 @@ namespace ExpandedLib.Structures;
 /// <summary>Brings the filler cells of a standing footprint up to what its block declares, as the principal's
 /// or a cell's chunk column loads on the server: a cell that differs is laid, and a filler the principal no
 /// longer reserves, or whose principal's cell holds air, is cleared. A declared cell that is gone or holds
-/// something else is left and logged. The fillers of an <see cref="OlderFillerHost"/> are left as they stand.</summary>
+/// something else is left and logged. The fillers of an <see cref="OlderFillerHost"/> are left as they stand,
+/// but for the cells <see cref="OlderFootprint"/> gives back.</summary>
 internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
   private const int RunIntervalMs = 200;
 
@@ -74,8 +75,13 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
   private void BringUpToDate(BlockPos principal) {
     IWorldAccessor world = _sapi.World;
     Block block = world.BlockAccessor.GetBlock(principal);
-    if (!_principalIds.Contains(block.BlockId) || OlderFillerHost.Is(block))
+    if (!_principalIds.Contains(block.BlockId))
       return;
+    if (OlderFillerHost.Is(block)) {
+      if (!OlderFootprint.Heal(_sapi, block, principal))
+        _waiting.Add(principal);
+      return;
+    }
 
     var host = (IFillerHost)block;
     // Cells a block reserves beyond its declaration are laid by its own code and are not compared.
