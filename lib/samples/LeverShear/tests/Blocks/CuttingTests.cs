@@ -36,6 +36,21 @@ public class CuttingTests : LoadedTest {
     Assert.Equal(2, scene.Shear.Cuts);
   }
 
+  // Fails when the port loads the shaft so hard that one wheel saws it up and down.
+  [Fact]
+  public void One_wheel_holds_the_shaft_at_speed() {
+    Scene scene = new Scene(World).Built().Turning();
+    scene.Run(40);
+    var speeds = new List<float>();
+
+    for (int i = 0; i < 80; i++) {
+      scene.Run(0.5f);
+      speeds.Add(scene.Port.Speed);
+    }
+
+    Assert.InRange(speeds.Min(), 0.2f, 0.4f);
+  }
+
   // Fails when the hold cuts without the port turning.
   [Fact]
   public void A_shaft_at_rest_cuts_nothing() {
