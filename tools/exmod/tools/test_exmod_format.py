@@ -32,8 +32,8 @@ class DotnetFormatPassTests(unittest.TestCase):
         self.src = os.path.join(self.repo, "src")
         self.calls = os.path.join(self.tmp, "calls.txt")
 
-    def source(self, text="class A {\n}\n"):
-        touch(os.path.join(self.src, "A.cs"), text)
+    def source(self, text="class A {\n}\n", name="A.cs"):
+        touch(os.path.join(self.src, name), text)
 
     def run_pass(self, fake):
         env = exmod_env(os.path.join(self.tmp, "local"), TEST_REPO=self.repo, TEST_CALLS=self.calls)
@@ -100,6 +100,12 @@ class DotnetFormatPassTests(unittest.TestCase):
         # Fails if a zero-change pass is rejected without looking for a lone brace.
         self.source("using System;\n")
         code, out = self.run_pass(fake_dotnet(CONFIG_LINE, "Formatted 0 of 5 files."))
+        self.assertEqual(0, code, out)
+
+    def test_a_lone_brace_in_a_generated_file_passes(self):
+        # Fails if *.g.cs files, which dotnet format skips, count as left with Allman braces.
+        self.source("class A\n{\n}\n", "A.g.cs")
+        code, out = self.run_pass(fake_dotnet(CONFIG_LINE, "Formatted 0 of 1 files."))
         self.assertEqual(0, code, out)
 
     def test_a_non_zero_exit_fails_with_the_report(self):
