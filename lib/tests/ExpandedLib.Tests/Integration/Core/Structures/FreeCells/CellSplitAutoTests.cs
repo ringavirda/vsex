@@ -193,6 +193,11 @@ public class CellSplitAutoTests {
   public void An_override_without_the_base_call_is_indexed() {
     using var fixture = Patched();
     using var world = new TestWorld();
+    FreeCellReachPatch.Overrides.Apply(
+      fixture.Harmony,
+      world.Api.Logger,
+      world.Api.ModLoader
+    );
     BlockPos at = new(31500, 5, 0);
     Block bare = Made(new Bare(), "test:bare", 88);
     world.Register(bare);

@@ -19,6 +19,12 @@ In vanilla you feed ore straight into a bloomery. A blast furnace is fussier: it
 - :pic{item="iiex:burden"} :item[iiex:burden]
 :::
 
+## Find the ore
+
+A blast furnace eats far more ore than vanilla's small discs can give, so find a seam before you build one. Walk low ground in claystone, shale, sandstone or conglomerate and look for loose ironstone on the grass: a sheet of ore lies under it. [Ore seams](/current/iiex/mechanics/ore-seams/) shows how to find a seam and dig it.
+
+::pic{name=ore-seam-cutaway.webp alt="A block of ground cut open: loose ironstone on the grass, and under it the ironstone seam sloping down into the rock"}
+
 ## Crush the ore and the lime
 
 :::steps

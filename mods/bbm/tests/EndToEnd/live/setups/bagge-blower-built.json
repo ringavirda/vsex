@@ -1,0 +1,1847 @@
+{
+  "setup": "bagge-blower-built",
+  "description": "A player places the Bagge Blower's bed by hand and pays its fourteen stages from the hotbar, each with its tool, a brick of another colour and a wrong tool first refused at the walls. An iron shaft turns at its port all the while and the blower's production reads no shaft speed until the last stage is paid, then blows its capped main to pressure. Stand-ins: the shaft is turned by a source of the harness and the stacks are granted.",
+  "mods": [
+    "iiex",
+    "bbm"
+  ],
+  "game": "1.22",
+  "ground": 1,
+  "seconds": 20,
+  "steps": [
+    {
+      "fill": {
+        "id": "blower",
+        "code": "game:soil-medium-none",
+        "from": [
+          20,
+          -1,
+          20
+        ],
+        "to": [
+          20,
+          -1,
+          20
+        ]
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          20,
+          0,
+          23
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          -1,
+          20
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-fire-n"
+        },
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "block": "bbm:blower-fire-n"
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          26,
+          0,
+          23
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "shaft",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          26,
+          0,
+          21
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "shaft"
+        },
+        "network": "mpshaft",
+        "speed": 3.1416,
+        "torque": 800000
+      }
+    },
+    {
+      "stand": {
+        "at": [
+          20,
+          0,
+          23
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          4,
+          20
+        ],
+        "to": [
+          14,
+          4,
+          20
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "main",
+        "code": "iiex:pipe-cast-straight-we",
+        "from": [
+          19,
+          4,
+          20
+        ],
+        "to": [
+          15,
+          4,
+          20
+        ],
+        "open": [
+          {
+            "at": [
+              19,
+              4,
+              20
+            ],
+            "face": "e"
+          },
+          {
+            "at": [
+              15,
+              4,
+              20
+            ],
+            "face": "w"
+          }
+        ]
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:burnedbrick-black",
+          "count": 5
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "game:burnedbrick-black",
+        "count": 5
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": "game:mortar",
+        "count": 1
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:burnedbrick-fire",
+          "count": 5
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 0
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": "game:burnedbrick-fire",
+        "count": 5
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 1
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:cast-blower-soleplate",
+          "count": 2
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:cast-blower-crosssole",
+          "count": 4
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 7
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 2
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bearing-plain",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 3
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:mpenergy-shaft-main-ns",
+          "count": 2
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:shaftkey",
+          "count": 2
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 1
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 4
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-throw",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:mpenergy-shaft-main-ns",
+          "count": 1
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:shaftkey",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 2
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 5
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 4,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:cast-blower-framehalf",
+          "count": 8
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 8
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 6
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:pinion",
+          "count": 1
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-crankwheel",
+          "count": 1
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:shaftkey",
+          "count": 2
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 7
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-guide",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:cast-blower-toprail",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 15
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 8
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-rod",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-crosshead",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:turnedrod-iron",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bush-brass",
+          "count": 12
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 5
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 2
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 9
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 4,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 5,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:cast-blower-deck",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 10
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-piston",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:leather-normal-plain",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 11
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:blower-barrel",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 12
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "bbm:cast-blower-cover",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:leather-normal-plain",
+          "count": 3
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 3
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:metalplate-iron",
+          "count": 5
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 4
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:wrench-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 13
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 3,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 4,
+        "code": null
+      }
+    },
+    {
+      "wait": {
+        "seconds": 3
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "_lastSpeed",
+        "equals": 0
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "game:metalplate-iron",
+          "count": 20
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          18,
+          -1,
+          24
+        ],
+        "face": "u",
+        "with": {
+          "stack": "iiex:bolt",
+          "count": 6
+        },
+        "keep": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "with": {
+          "stack": "game:hammer-iron"
+        },
+        "seconds": 4,
+        "returns": true
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.CurrentCompletedStage",
+        "equals": 14
+      }
+    },
+    {
+      "expect": {
+        "slot": 1,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "slot": 2,
+        "code": null
+      }
+    },
+    {
+      "expect": {
+        "at": [
+          20,
+          0,
+          20
+        ],
+        "member": "ExRightClickConstructable.IsComplete",
+        "equals": true
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 19,
+      "steps": [
+        {
+          "expect": {
+            "at": [
+              20,
+              0,
+              20
+            ],
+            "member": "_lastSpeed",
+            "min": 3.13,
+            "max": 3.15
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              0,
+              20
+            ],
+            "member": "_loadNm",
+            "min": 1370,
+            "max": 1376
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              4,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.Pressure",
+            "min": 1.066,
+            "max": 1.07
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              0,
+              20
+            ],
+            "info": {
+              "lang": "iiex:blower-info-blowing"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "runs": {
+      "main": {}
+    },
+    "machines": {
+      "blower": {
+        "code": "bbm:blower-fire-n",
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": [
+                    20,
+                    0,
+                    20
+                  ],
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "turned"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "at": [
+              20,
+              0,
+              20
+            ],
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "at": [
+              20,
+              0,
+              20
+            ],
+            "member": "_loadNm",
+            "unit": "Nm"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "blows",
+      "says": "the finished blower holds its capped main at its highest pressure",
+      "always": {
+        "series": "main.pressure",
+        "min": 1.06
+      }
+    }
+  ]
+}

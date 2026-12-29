@@ -28,7 +28,8 @@ A group with no member, a pipe run with only pipes, is no group; its networks st
 
 ## Declarative
 
-A block's `fastForward` attribute is `"replay"` (the default) or `"off"`. An `off` block is no member
+A block's `fastForward` attribute is `"replay"`, `"off"` or `"loaded"`. With none, a production machine is
+`"replay"`, or `"loaded"` when its mod was compiled against an exlib older than 0.9.0. An `off` block is no member
 and no vertex of any group: it keeps its own span of calendar time, `TickGameHours`.
 A `"loaded"` block is no member either and works only while it is loaded: each tick covers its own
 seconds at the calendar's speed, so a sleep speeds it and an unload or a `/time add` gives it nothing.

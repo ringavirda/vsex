@@ -68,15 +68,17 @@ public abstract class BlockEntityMultiblockMachine
   protected virtual bool StandsStill => false;
 
   /// <summary>Whether the machine is a member of its fast-forward group, default the block's <c>fastForward</c>
-  /// attribute (<c>"replay"</c>, or <c>"off"</c>). A Replay machine's tick stands aside while its group replays the
-  /// game time its real ticks did not cover; an Off machine keeps the span of calendar time since its previous
-  /// tick.</summary>
+  /// attribute (<c>"replay"</c>, <c>"off"</c> or <c>"loaded"</c>). A Replay machine's tick stands aside while its group
+  /// replays the game time its real ticks did not cover; an Off machine keeps the span of calendar time since its
+  /// previous tick; a Loaded machine counts only the seconds its ticks cover. With no attribute the machine is Replay,
+  /// or Loaded when its assembly was compiled against an exlib older than 0.9.0.</summary>
   protected virtual FastForwardMode FastForwardMode =>
-    FastForwardModes.Of(Block);
+    FastForwardModes.Of(Block, FastForwardModes.PredatesReplay(GetType()));
 
   /// <summary>Calendar time, in game hours, the running <see cref="OnProductionTick"/> call covers: the call's
   /// <c>dt</c> over 120 on a Replay machine, the hours since the previous tick on an Off machine (<c>0</c> on its first
-  /// tick, when the calendar moved back, and outside a tick).</summary>
+  /// tick, when the calendar moved back, and outside a tick), the <c>dt</c> at the calendar's speed on a Loaded
+  /// machine.</summary>
   protected double TickGameHours => _process.TickGameHours;
 
   /// <summary>Bounded sub-ticks replayed to catch up game time spent unloaded. Read by nothing: the group's

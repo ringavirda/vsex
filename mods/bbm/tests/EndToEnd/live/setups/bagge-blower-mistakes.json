@@ -1,0 +1,654 @@
+{
+  "setup": "bagge-blower-mistakes",
+  "description": "Four north Bagge Blowers, each built a different wrong way. One has no pipe and turns free of load. One blows a capped main to its highest pressure, loses a pipe to a break and gets it back. One has its pipe on the top of the air cell, not its end face, and gives that pipe nothing. One has no shaft and stands idle. Stand-ins: the blowers are completed by the setup, three shafts are turned by sources of the harness and a pipe is broken by the world.",
+  "mods": [
+    "iiex",
+    "bbm"
+  ],
+  "game": "1.22",
+  "seconds": 60,
+  "steps": [
+    {
+      "place": {
+        "id": "bare",
+        "code": "bbm:blower-fire-n",
+        "at": [
+          20,
+          3,
+          10
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "bare"
+      }
+    },
+    {
+      "place": {
+        "id": "bare-shaft",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          26,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "bare-shaft"
+        },
+        "network": "mpshaft",
+        "speed": 3.1416,
+        "torque": 800000
+      }
+    },
+    {
+      "place": {
+        "id": "torn",
+        "code": "bbm:blower-fire-n",
+        "at": [
+          20,
+          3,
+          20
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "torn"
+      }
+    },
+    {
+      "place": {
+        "id": "torn-shaft",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          26,
+          3,
+          21
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "torn-shaft"
+        },
+        "network": "mpshaft",
+        "speed": 3.1416,
+        "torque": 800000
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          7,
+          20
+        ],
+        "to": [
+          14,
+          7,
+          20
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "main",
+        "code": "iiex:pipe-cast-straight-we",
+        "from": [
+          19,
+          7,
+          20
+        ],
+        "to": [
+          15,
+          7,
+          20
+        ],
+        "open": [
+          {
+            "at": [
+              19,
+              7,
+              20
+            ],
+            "face": "e"
+          },
+          {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "face": "w"
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "above",
+        "code": "bbm:blower-fire-n",
+        "at": [
+          20,
+          3,
+          30
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "above"
+      }
+    },
+    {
+      "place": {
+        "id": "above-shaft",
+        "code": "iiex:mpenergy-shaft-main-we",
+        "at": [
+          26,
+          3,
+          31
+        ]
+      }
+    },
+    {
+      "power": {
+        "at": {
+          "of": "above-shaft"
+        },
+        "network": "mpshaft",
+        "speed": 3.1416,
+        "torque": 800000
+      }
+    },
+    {
+      "run": {
+        "id": "riser",
+        "code": "iiex:pipe-cast-straight-ud",
+        "from": [
+          20,
+          8,
+          30
+        ],
+        "to": [
+          20,
+          10,
+          30
+        ],
+        "open": [
+          {
+            "at": [
+              20,
+              8,
+              30
+            ],
+            "face": "d"
+          },
+          {
+            "at": [
+              20,
+              10,
+              30
+            ],
+            "face": "u"
+          }
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "unshafted",
+        "code": "bbm:blower-fire-n",
+        "at": [
+          20,
+          3,
+          40
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "unshafted"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          7,
+          40
+        ],
+        "to": [
+          14,
+          7,
+          40
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "still",
+        "code": "iiex:pipe-cast-straight-we",
+        "from": [
+          19,
+          7,
+          40
+        ],
+        "to": [
+          15,
+          7,
+          40
+        ],
+        "open": [
+          {
+            "at": [
+              19,
+              7,
+              40
+            ],
+            "face": "e"
+          },
+          {
+            "at": [
+              15,
+              7,
+              40
+            ],
+            "face": "w"
+          }
+        ]
+      }
+    }
+  ],
+  "during": [
+    {
+      "at": 19,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "bare"
+            },
+            "member": "_lastSpeed",
+            "min": 3.13,
+            "max": 3.15
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "bare"
+            },
+            "member": "_loadNm",
+            "max": 1
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              7,
+              10
+            ],
+            "network": "pipe",
+            "member": "Nodes.Count",
+            "equals": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "bare"
+            },
+            "info": {
+              "lang": "iiex:blower-info-blowing"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "torn"
+            },
+            "member": "_loadNm",
+            "min": 1370,
+            "max": 1376
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.Pressure",
+            "min": 1.066,
+            "max": 1.07
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              7,
+              30
+            ],
+            "network": "pipe",
+            "member": "Nodes.Count",
+            "equals": 1
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "above"
+            },
+            "member": "_loadNm",
+            "max": 1
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              20,
+              9,
+              30
+            ],
+            "network": "pipe",
+            "member": "Nodes.Count",
+            "equals": 3
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "unshafted"
+            },
+            "member": "_lastSpeed",
+            "equals": 0
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "unshafted"
+            },
+            "info": {
+              "lang": "iiex:blower-info-idle"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              40
+            ],
+            "network": "pipe",
+            "member": "Nodes.Count",
+            "equals": 6
+          }
+        }
+      ]
+    },
+    {
+      "at": 20,
+      "step": {
+        "break": {
+          "at": [
+            17,
+            7,
+            20
+          ],
+          "by": "world"
+        }
+      }
+    },
+    {
+      "at": 39,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "torn"
+            },
+            "member": "_loadNm",
+            "max": 1
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              18,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.FlowRate",
+            "min": 390,
+            "max": 392.5
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "Nodes.Count",
+            "equals": 2
+          }
+        }
+      ]
+    },
+    {
+      "at": 40,
+      "step": {
+        "place": {
+          "code": "iiex:pipe-cast-straight-we",
+          "at": [
+            17,
+            7,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "at": 59,
+      "steps": [
+        {
+          "expect": {
+            "at": {
+              "of": "torn"
+            },
+            "member": "_loadNm",
+            "min": 1370,
+            "max": 1376
+          }
+        },
+        {
+          "expect": {
+            "at": [
+              15,
+              7,
+              20
+            ],
+            "network": "pipe",
+            "member": "State.Pressure",
+            "min": 1.066,
+            "max": 1.07
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "runs": {
+      "main": {},
+      "riser": {},
+      "still": {}
+    },
+    "machines": {
+      "bare": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "turned"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "_loadNm",
+            "unit": "Nm"
+          }
+        }
+      },
+      "torn": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "turned"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "_loadNm",
+            "unit": "Nm"
+          }
+        }
+      },
+      "above": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "turned"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "_loadNm",
+            "unit": "Nm"
+          }
+        }
+      },
+      "unshafted": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "turned"
+              },
+              "idle"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": "rad/s"
+          },
+          "load": {
+            "member": "_loadNm",
+            "unit": "Nm"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "free",
+      "says": "a blower with no pipe on its air cell never asks torque of the shaft",
+      "always": {
+        "all": [
+          {
+            "series": "bare.load",
+            "max": 1
+          },
+          {
+            "series": "above.load",
+            "max": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "idle",
+      "says": "a blower with no shaft never turns",
+      "always": {
+        "series": "unshafted.speed",
+        "max": 0
+      }
+    },
+    {
+      "id": "wrong-face",
+      "says": "the pipe on the top of the air cell gets no air",
+      "always": {
+        "series": "riser.volume",
+        "max": 0
+      }
+    },
+    {
+      "id": "unblown",
+      "says": "the main of a blower with no shaft gets no air",
+      "always": {
+        "series": "still.volume",
+        "max": 0
+      }
+    },
+    {
+      "id": "whole",
+      "says": "no pipe of the three mains bursts",
+      "intact": [
+        "riser",
+        "still"
+      ]
+    }
+  ]
+}

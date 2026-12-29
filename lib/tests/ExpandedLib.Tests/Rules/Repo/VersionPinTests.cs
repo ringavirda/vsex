@@ -156,8 +156,14 @@ public class VersionPinTests {
         ExlibDependency.Matches(text).Count > 0,
         $"{file} names no \"exlib\" dependency."
       );
+      // A published mod keeps the floor it was released with, never above this version.
+      bool published = !sample.Path.StartsWith(
+        Path.Combine(RepoPaths.Root, "lib", "samples"),
+        StringComparison.Ordinal
+      );
       foreach (string found in StaleExlibDependencies(text, version))
-        stale.Add($"{file}: exlib={found}");
+        if (!published || Version.Parse(found) > Version.Parse(version))
+          stale.Add($"{file}: exlib={found}");
     }
 
     Assert.True(
