@@ -1,6 +1,6 @@
 ---
 handbook: 05-orehandling
-read: "9e7bc6cd85"
+read: "34fa7bd4cd"
 ---
 
 In vanilla you feed ore straight into a bloomery. A blast furnace is fussier: it wants its ore crushed, mixed with a little lime and brought to the top in measured boxes, with the fuel in boxes of its own. Get this right once and every charge after it is the same easy routine.
