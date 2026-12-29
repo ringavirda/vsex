@@ -267,7 +267,10 @@ public partial class BlockColdBlastHearth
         )
       )
       .MultiblockLayout(ColdBlastFurnaceLayout.Draw)
-      .Attribute("multiblockOutlineVariant", new { key = "brick", bare = "cream" })
+      .Attribute(
+        "multiblockOutlineVariant",
+        new { key = "brick", bare = "cream" }
+      )
       .Attribute(
         "multiblockOutlineAs",
         new Dictionary<string, string> {

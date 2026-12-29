@@ -42,7 +42,8 @@ public class OutlineBrickTests {
 
   // Each row: the furnace, a wanted code of its layout, a block the code takes, and the one the outline shows.
   public static TheoryData<string, string, string, string> Rows =>
-    new() {
+    new()
+    {
       {
         "puddlinghearth",
         IiexCodes.PuddlingRing,

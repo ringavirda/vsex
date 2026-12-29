@@ -95,9 +95,7 @@ public class InteractionHelpTests {
   [Fact]
   public void A_change_of_the_held_stack_composes_once() {
     var rig = new Rig();
-    rig.Hotbar[0].Itemstack = new ItemStack(
-      Tool(rig.Api, "testhammer", 91)
-    );
+    rig.Hotbar[0].Itemstack = new ItemStack(Tool(rig.Api, "testhammer", 91));
 
     rig.Hotbar[0].MarkDirty();
 
@@ -109,7 +107,8 @@ public class InteractionHelpTests {
   [Fact]
   public void A_change_of_temperature_composes_nothing() {
     var rig = new Rig();
-    rig.Hotbar[0].Itemstack.Attributes.GetOrAddTreeAttribute("temperature")
+    rig.Hotbar[0]
+      .Itemstack.Attributes.GetOrAddTreeAttribute("temperature")
       .SetFloat("temperature", 800);
 
     rig.Hotbar[0].MarkDirty();

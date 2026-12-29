@@ -86,7 +86,8 @@ internal sealed class InteractionHelpModSystem : ModSystem {
   /// <param name="hud">The help HUD, or null.</param>
   /// <returns>Null for a null HUD or one without the method.</returns>
   internal static Action? Composer(object? hud) =>
-    hud?.GetType()
+    hud
+      ?.GetType()
       .GetMethod(
         "ComposeBlockWorldInteractionHelp",
         BindingFlags.NonPublic | BindingFlags.Instance

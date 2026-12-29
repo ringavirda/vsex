@@ -31,9 +31,7 @@ public class WorkbenchDiagramHoldTests(WorkbenchSequenceTests.BenchWorld shared)
     );
     if (diagram != null)
       bench.Inventory[BlockEntityWorkbench.DiagramSlot].Itemstack =
-        new ItemStack(
-          _world.World.GetItem(new AssetLocation(diagram))
-        );
+        new ItemStack(_world.World.GetItem(new AssetLocation(diagram)));
     return bench;
   }
 
@@ -59,8 +57,9 @@ public class WorkbenchDiagramHoldTests(WorkbenchSequenceTests.BenchWorld shared)
 
     Assert.Equal(
       "iiex:cog-oak",
-      bench.LaidRecipe(player.Player)?.Output.ResolvedItemStack
-        .Collectible.Code.ToString()
+      bench
+        .LaidRecipe(player.Player)
+        ?.Output.ResolvedItemStack.Collectible.Code.ToString()
     );
   }
 
@@ -69,9 +68,7 @@ public class WorkbenchDiagramHoldTests(WorkbenchSequenceTests.BenchWorld shared)
   public void The_finished_bedding_floor_grid_gives_the_floor() {
     BlockEntityWorkbench bench = Boards(Bedding);
     bench.GridSlotArray[1].Itemstack = new ItemStack(
-      _world.World.GetItem(
-        new AssetLocation("game:metalnailsandstrips-iron")
-      ),
+      _world.World.GetItem(new AssetLocation("game:metalnailsandstrips-iron")),
       2
     );
     TestPlayer player = TestPlayer.Create(_world);

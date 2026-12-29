@@ -896,15 +896,14 @@ public class BEBehaviorMultiblockLayout
   // variant of its block, and "bare" stands for it while neither is set. Its last dash word picks, among the
   // blocks a wanted code takes, the one an empty cell is tinted as.
   private string? LaidVariant() {
-    JsonObject? rule = Blockentity.Block?.Attributes?[
-      "multiblockOutlineVariant"
-    ];
+    JsonObject? rule = Blockentity
+      .Block
+      ?.Attributes
+      ?["multiblockOutlineVariant"];
     if (rule?["key"].AsString() is not { } key)
       return null;
     string? laid =
-      Blockentity
-        .GetBehavior<ExRightClickConstructable>()
-        ?.StoredVariant(key)
+      Blockentity.GetBehavior<ExRightClickConstructable>()?.StoredVariant(key)
       ?? Blockentity.Block!.Variant?[key]
       ?? rule["bare"].AsString();
     return laid?.Split('-')[^1];
