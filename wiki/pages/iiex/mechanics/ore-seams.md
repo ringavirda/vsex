@@ -53,7 +53,7 @@ its own small discs.
 
 Node search counts the ore blocks close to the pick, and a seam is the largest thing it will ever meet: beside one it
 usually reports huge amounts of *Ironstone* or *Massive hematite*. How far it looks is a setting of the base game: 6 blocks
-each way in Survive and Build, 8 in Exploration, and off in Wilderness Survival.
+each way in the Standard playstyle, 8 in Exploration, and off in Wilderness Survival.
 
 ## Mining a seam
 
