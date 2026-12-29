@@ -12,9 +12,9 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The released histories <c>released/*.json</c> against the tree: a code or save key any of them put
+/// <summary>The released histories <c>history/*.json</c> against the tree: a code or save key any of them put
 /// into worlds is still held, is moved by a registered migration, or is withheld. Run with
-/// <c>EXLIB_WRITE_RELEASE=&lt;name&gt;</c> to first write <c>released/&lt;name&gt;.json</c> from the
+/// <c>EXLIB_WRITE_RELEASE=&lt;name&gt;</c> to first write <c>history/&lt;name&gt;.json</c> from the
 /// tree.</summary>
 [Collection(ItemViewsCollection.Name)]
 public class ReleaseCheckTests {
@@ -26,7 +26,7 @@ public class ReleaseCheckTests {
   ];
 
   private static string Releases =>
-    Path.Combine(RepoPaths.Mod("iiex"), "released");
+    Path.Combine(RepoPaths.Mod("iiex"), "history");
 
   // Every history's names together.
   private static ReleasedCodes.Snapshot History() {

@@ -22,8 +22,8 @@ takes flasks, pinion, trowel and machine tools from Iron Industry Expanded throu
 | To see how to | Read |
 | --- | --- |
 | build a large machine in stages | `assets/bbm/blocktypes/blower.json` and `assets/bbm/layouts` |
-| take a shaft's power and blow a pipe main | `src/BlockEntities/BlockEntityBaggeBlower.cs` |
-| draw the moving parts at the shaft's angle | `src/BlockEntities/BlockEntityBaggeBlower.cs` and [Motion](https://github.com/ringavirda/vsex/blob/main/wiki/pages/exlib/Motion.md) |
+| take a shaft's power and blow a pipe main | `src/BlockEntityBaggeBlower.cs` |
+| draw the moving parts at the shaft's angle | `src/BlockEntityBaggeBlower.cs` and [Motion](https://github.com/ringavirda/vsex/blob/main/wiki/pages/exlib/Motion.md) |
 | add diagrams, patterns, castings and machining | `assets/bbm/itemtypes`, `recipes` and `config/jobs` |
 | draw the castings and their fillings | `castings` and [Casting Tool](https://github.com/ringavirda/vsex/blob/main/wiki/pages/exlib/Casting-Tool.md) |
 | hold a job back for a later release | `src/BaggeBlowerModSystem.cs` |

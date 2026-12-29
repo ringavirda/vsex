@@ -93,12 +93,7 @@ public class AlphaStageNumberTests {
     [
       .. JObject.Parse(
         File.ReadAllText(
-          Path.Combine(
-            RepoPaths.Mod("iiex"),
-            "released",
-            "stages",
-            "alpha.json"
-          )
+          Path.Combine(RepoPaths.Mod("iiex"), "history", "stages", "alpha.json")
         )
       )[block]!.Select(stage => stage["name"]),
     ];

@@ -15,7 +15,7 @@ public class ChatSourceGuards {
     ["ExpandedLibModSystem.cs: StartServerSide calls SendMessage"] =
       "a server-start hook writes to chat",
     [
-      "Structures/BEBehaviorMultiblockLayout.cs: ShowMissingBlocksReport calls ShowChatMessage"
+      "Structures/Multiblock/BEBehaviorMultiblockLayout.cs: ShowMissingBlocksReport calls ShowChatMessage"
     ] =
       "the missing-blocks report of a multiblock goes to chat; emptied by F3 casting plant furnaces",
   };

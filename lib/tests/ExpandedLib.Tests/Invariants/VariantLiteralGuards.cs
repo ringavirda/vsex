@@ -14,7 +14,7 @@ namespace ExpandedLib.Tests;
 public class VariantLiteralGuards(ITestOutputHelper output) {
   private static readonly Dictionary<string, string> Allowed = new() {
     [
-      "Blocks/BlockExStairs.cs: Variant[\"verticalorientation\"] against \"up\": no definition declares that variant group"
+      "Blocks/Placement/BlockExStairs.cs: Variant[\"verticalorientation\"] against \"up\": no definition declares that variant group"
     ] =
       "BlockExStairs serves the stair definitions of the mods and the game, which declare verticalorientation",
   };

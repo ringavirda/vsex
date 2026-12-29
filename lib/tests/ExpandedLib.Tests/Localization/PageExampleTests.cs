@@ -14,12 +14,12 @@ namespace ExpandedLib.Tests;
 public class PageExampleTests {
   private static readonly string[] Sources =
   [
-    "mods/bbm/src/BlockEntities/BlockEntityBaggeBlower.cs",
+    "mods/bbm/src/BlockEntityBaggeBlower.cs",
     "lib/samples/RivetedPipes/src/RivetedPipesModSystem.cs",
     "lib/samples/WasherPunch/src/BlockEntities/BlockEntityWasherPunch.cs",
     "lib/samples/TwinTubBlower/src/BlockEntities/BlockEntityTwinTubBlower.cs",
     "lib/src/ExpandedLib.Industry/IndustryModule.cs",
-    "lib/src/ExpandedLib/Structures/BEBehaviorMultiblockLayout.cs",
+    "lib/src/ExpandedLib/Structures/Multiblock/BEBehaviorMultiblockLayout.cs",
     "mods/iiex/src/Networks/Energy/Shafts/BlockEntityCastIronShaft.cs",
     "mods/iiex/src/Networks/Energy/Wheels/Flywheels/BlockEntityFlywheel.cs",
     "mods/iiex/src/Networks/Molten/Ladles/BlockShankLadle.cs",

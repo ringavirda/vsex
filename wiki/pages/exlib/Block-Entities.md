@@ -14,7 +14,7 @@ mistyped, loses its value at the next world load with no error anywhere. Two fur
 `OnStoreCollectibleMappings` and `OnLoadCollectibleMappings`, repeat the exercise for any item stack
 the block entity holds, so a schematic pasted into another world still resolves to the right items.
 
-`Blocks/ExBlockEntity.cs` and `Blocks/ExBlockState.cs` collapse that into one declaration. Name a
+`Blocks/State/ExBlockEntity.cs` and `Blocks/State/ExBlockState.cs` collapse that into one declaration. Name a
 field once - usually by marking it `[Persist]` - and exlib writes it, reads it, syncs it to the
 client and remaps its collectible ids from that single naming. Declaring the same key twice is an
 error the moment the state is built, not a mismatch you find on the next load.

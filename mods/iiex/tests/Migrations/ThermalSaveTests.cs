@@ -21,7 +21,7 @@ public class ThermalSaveTests {
   [InlineData("iiex.BlockEntityPuddlingFirebox")]
   public void Every_released_key_is_loaded_and_saved(string classKey) {
     ReleasedCodes.Snapshot released = ReleasedCodes.Read(
-      Path.Combine(RepoPaths.Mod("iiex"), "released", "alpha.json")
+      Path.Combine(RepoPaths.Mod("iiex"), "history", "alpha.json")
     );
     AlphaTrees.Saved[] saves =
     [
