@@ -9,7 +9,7 @@ furnace eats far more than that, so the mod adds two large bodies of iron ore: t
 can come up to the grass, and **massive hematite**, a small rich lens hidden in limestone. Vanilla's own iron ore is
 left as it was, and either kind will feed a furnace.
 
-![An ironstone seam, drawn block for block from a generated world with the ground over one corner taken away. The orange sheet comes up to the soil at the back and slopes down into the rock; under the rest of the ground it runs on unseen. The pale stones on the grass are loose ironstone. The trees and the person are for scale.](images/ore-seam-cutaway.webp)
+![An ironstone seam, drawn block for block from a generated world with the ground over one corner taken away. The orange sheet is the ore, coloured to stand out: it comes up to the soil at the back and slopes down into the rock; under the rest of the ground it runs on unseen. The dark stones on the grass are loose ironstone, drawn larger than they are. The trees and the person are for scale.](images/ore-seam-cutaway.webp)
 
 | | Ironstone seam | Massive hematite |
 |---|---|---|
@@ -27,9 +27,13 @@ into pieces, some of them small, and the deep end often stops at the rock below.
 
 ## Finding ironstone
 
-Walk low ground in claystone, shale, sandstone or conglomerate and look for **Loose ironstone**, flat stones scattered on the
+Walk low ground in claystone, shale, sandstone or conglomerate and look for **Loose ironstone**, dark brown stones scattered on the
 ground. They lie only where the seam is less than about 10 blocks down, in a belt along the line where it reaches the
 surface, and they thicken towards that line. Right-click one to pick it up: it is a lump of ore.
+
+![Loose ironstone on a bank by the water: dark brown stones flecked with rust, the seam close under the ground.](images/oreseams-02.webp)
+
+![Loose ironstone in grass and bushes, where it is easier to miss.](images/oreseams-01.webp)
 
 ![The same seam cut down its slope, true to scale. Loose ironstone lies over the shallow end; farther down the grass shows nothing, though the seam is still under it. The long dashed line is 48 blocks under the ground, as deep as a density reading looks.](images/ore-seam-section.svg)
 

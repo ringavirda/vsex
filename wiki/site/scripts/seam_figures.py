@@ -37,7 +37,8 @@ EARTH = (100, 74, 45)
 SHALE = (92, 91, 89)
 IRONSTONE = (214, 132, 54)
 WATER = (58, 104, 150)
-STONE = (236, 224, 204)
+STONE = (92, 64, 52)
+STONE_ON_SKY = (176, 128, 98)
 TRUNK = (92, 66, 40)
 LEAVES = (58, 96, 44)
 SKY = (28, 32, 36)
@@ -391,10 +392,10 @@ def section(probe, out, x, z, length):
     cut.path("M" + reach[1:], stroke=hexed(REACH), width=1.4, extra='stroke-dasharray="7 5"')
 
     for s in sorted(cut.stones):
-        cut.path(f"M{cut.x(s):.1f} {cut.y(cut.ground[s]):.1f}v-3.6h{cut.scale * 1.2:.1f}v3.6z", hexed(STONE))
+        cut.path(f"M{cut.x(s):.1f} {cut.y(cut.ground[s]):.1f}v-3.6h{cut.scale * 1.2:.1f}v3.6z", hexed(STONE_ON_SKY))
     first, last = min(cut.stones), max(cut.stones) + 1
     top = cut.y(max(cut.ground[first:last])) - 10
-    cut.path(f"M{cut.x(first):.1f} {top + 6:.1f}v-6H{cut.x(last):.1f}v6", stroke=hexed(STONE), width=1.4)
+    cut.path(f"M{cut.x(first):.1f} {top + 6:.1f}v-6H{cut.x(last):.1f}v6", stroke=hexed(TEXT), width=1.4)
     cut.text((cut.x(first) + cut.x(last)) / 2, top - 8, "Loose ironstone", "middle")
 
     man = min(length - 6, last + 18)
