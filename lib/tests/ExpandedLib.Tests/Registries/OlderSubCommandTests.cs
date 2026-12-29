@@ -71,18 +71,32 @@ public class OlderSubCommandTests {
     Assert.True(command.IsAvailableTo(With(Privilege.controlserver)));
   }
 
-  // Fails when Attach asks no version, side, root or privilege of the command's own.
-  [Theory]
-  [InlineData(typeof(Plain), "0.9.0.0", EnumAppSide.Server)]
-  [InlineData(typeof(Plain), "0.8.0.0", EnumAppSide.Client)]
-  [InlineData(typeof(Elsewhere), "0.8.0.0", EnumAppSide.Server)]
-  [InlineData(typeof(Open), "0.8.0.0", EnumAppSide.Server)]
-  public void Any_other_command_keeps_what_it_asks_for(
-    System.Type type,
-    string exlib,
-    EnumAppSide side
-  ) =>
+  // Fails when Attach asks no exlib version.
+  [Fact]
+  public void A_current_mods_command_follows_the_root() =>
     Assert.True(
-      Attached(type, exlib, side).IsAvailableTo(With(Privilege.chat))
+      Attached(typeof(Plain), "0.9.0.0").IsAvailableTo(With(Privilege.chat))
+    );
+
+  // Fails when Attach asks no side: a client has no controlserver on a server it joined.
+  [Fact]
+  public void An_older_mods_client_command_follows_the_root() =>
+    Assert.True(
+      Attached(typeof(Plain), "0.8.0.0", EnumAppSide.Client)
+        .IsAvailableTo(With(Privilege.chat))
+    );
+
+  // Fails when Attach asks no parent.
+  [Fact]
+  public void An_older_mods_command_under_another_root_follows_that_root() =>
+    Assert.True(
+      Attached(typeof(Elsewhere), "0.8.0.0").IsAvailableTo(With(Privilege.chat))
+    );
+
+  // Fails when Attach asks no privilege of the command's own.
+  [Fact]
+  public void An_older_mods_command_keeps_the_privilege_it_names() =>
+    Assert.True(
+      Attached(typeof(Open), "0.8.0.0").IsAvailableTo(With(Privilege.chat))
     );
 }
