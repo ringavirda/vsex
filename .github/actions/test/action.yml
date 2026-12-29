@@ -20,7 +20,7 @@ runs:
         heavy=$(awk '{ sub(/#.*/, ""); if (NF) printf "&FullyQualifiedName!~.%s.", $1 }' heavy-tests.txt)
         bash scripts/exmod.sh test -Filter "($FILTER)$heavy" | tee "$RUNNER_TEMP/test.log"
         # exmod passes an assembly in which the filter matches nothing.
-        grep -qE "^PASS +[^ ]+/($ASSEMBLIES) .*Total:" "$RUNNER_TEMP/test.log"
+        grep -qE "^PASS +[^ ]+/($ASSEMBLIES) .*(Total:|tests in [0-9]+ shards)" "$RUNNER_TEMP/test.log"
         if grep -E "^PASS +[^ ]+/($ASSEMBLIES) +no test matched" "$RUNNER_TEMP/test.log"; then
           echo "::error::the filter matched no test in an assembly of this area"
           exit 1
