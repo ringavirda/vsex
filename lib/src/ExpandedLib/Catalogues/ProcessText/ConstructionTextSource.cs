@@ -14,7 +14,8 @@ namespace ExpandedLib.Catalogues;
 /// <remarks>A requirement any one of several named materials pays gives an edge to each; a wildcard or a stored
 /// placeholder gives none. A material only an optional stage takes is told as one the block works without, and what
 /// an optional stage takes of another is not counted. A block turned several ways gives the edges of one side, the
-/// first in a creative tab. A block no grid recipe crafts has one more edge from its registered frame
+/// first in a creative tab. The edges come block by block, in the order of the codes of the blocks' north sides.
+/// A block no grid recipe crafts has one more edge from its registered frame
 /// (<see cref="ExpandedLib.Bills.BillSources.RegisterFrame"/>). An item of another domain than the block's has no
 /// action line.</remarks>
 public sealed class ConstructionTextSource : IProcessTextSource {
@@ -41,6 +42,7 @@ public sealed class ConstructionTextSource : IProcessTextSource {
         && b.BlockEntityBehaviors?.Any(e => e.Name == BehaviorName) == true
       )
       .GroupBy(b => (ConstructionSides.North(b) ?? b.Code).ToString())
+      .OrderBy(sides => sides.Key, StringComparer.Ordinal)
       .SelectMany(sides => {
         Block shown =
           sides.FirstOrDefault(b =>
