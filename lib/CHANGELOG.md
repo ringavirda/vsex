@@ -10,6 +10,7 @@ see the git history.
 ### Fixed
 
 - **Older machines run through missed time** (ExpandedLib): Pipes and Power Expanded and Steelmaking Expanded machines were run through the time a player slept or was away: boilers could explode, engines break and furnaces go out. They stand still for that time again, as before 0.9.0.
+- **exlib failed to start beside some mods** (ExpandedLib): a mod with optional support for another mod that is not installed could stop exlib, and with it every mod built on it, or keep a server from starting. exlib now starts; a block method it cannot reach is named in one warning with its mod and what is lost.
 - **For modders** (ExpandedLib): a production machine of a mod compiled against an exlib older than 0.9.0 now takes the `loaded` fast-forward mode unless its block or class names another.
 
 ## [0.9.0] - 2026-12-29

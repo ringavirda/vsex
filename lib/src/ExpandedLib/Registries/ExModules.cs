@@ -162,6 +162,14 @@ public static class ExModules {
     return new ExModuleSet([.. orderedIds.Select(id => byId[id])], errors);
   }
 
+  // Only such an assembly can declare a module. Another's attributes are not read: one of an absent assembly throws.
+  private static bool SeesExlib(Assembly asm) {
+    Assembly exlib = typeof(ExModuleAttribute).Assembly;
+    return asm == exlib
+      || asm.GetReferencedAssemblies()
+        .Any(name => name.Name == exlib.GetName().Name);
+  }
+
   private static IReadOnlyList<ExModuleInfo> Discover() {
     int count = AppDomain.CurrentDomain.GetAssemblies().Length;
     if (_all != null && count == _lastAssemblyCount)
@@ -175,6 +183,8 @@ public static class ExModules {
       .OrderBy(a => a.FullName, StringComparer.Ordinal);
 
     foreach (Assembly asm in assemblies) {
+      if (!SeesExlib(asm))
+        continue;
       if (asm.GetCustomAttribute<ExModuleAttribute>() is not { } attr)
         continue;
 
