@@ -159,6 +159,16 @@ public sealed class RecordCommandTests : IDisposable {
     Assert.False(_rig.System.IsRecording(_rig.Player));
   }
 
+  // Fails when the switch refuses a player with controlserver too.
+  [Fact]
+  public void The_switch_off_leaves_an_admin_recording() {
+    PlayerIs(EnumGameMode.Survival, controlserver: true);
+
+    ServerStart(null, allowed: false);
+
+    Assert.True(_rig.System.IsRecording(_rig.Player));
+  }
+
   // Fails when this refusal goes with an error status.
   [Fact]
   public void The_switch_off_refuses_the_server_command_and_leaves_the_client_command() {
