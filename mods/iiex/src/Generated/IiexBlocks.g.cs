@@ -2160,6 +2160,34 @@ public static class IiexBlocks
       WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
   }
 
+  /// <summary><c>iiex:furnace</c> - furnace/puddlingfireboxmirror. Variant groups: type(puddlingfireboxmirror), side(n|e|s|w).</summary>
+  [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+  public static class FurnacePuddlingfireboxmirror
+  {
+    /// <summary>The bare code, no variants: <c>iiex:furnace</c>.</summary>
+    public const string Code = "iiex:furnace";
+
+    /// <summary>Any variant: <c>iiex:furnace-puddlingfireboxmirror-*</c>.</summary>
+    public const string Any = "iiex:furnace-puddlingfireboxmirror-*";
+
+    /// <summary>The <c>side</c> variant group.</summary>
+    public static class Side
+    {
+      public const string N = "n";
+      public const string E = "e";
+      public const string S = "s";
+      public const string W = "w";
+    }
+
+    /// <summary>Pin only <c>side</c>: <c>iiex:furnace-puddlingfireboxmirror-{side}</c>.</summary>
+    public static string WithSide(string side) =>
+      $"iiex:furnace-puddlingfireboxmirror-{side}";
+
+    /// <summary>Pin only <c>side</c>, from a facing rather than a token: <c>iiex:furnace-puddlingfireboxmirror-{side}</c>.</summary>
+    public static string WithSide(Vintagestory.API.MathTools.BlockFacing side) =>
+      WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
+  }
+
   /// <summary><c>iiex:furnace</c> - furnace/puddlinghearth. Variant groups: type(puddlinghearth), side(n|e|s|w).</summary>
   [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
   public static class FurnacePuddlinghearth
@@ -2184,6 +2212,34 @@ public static class IiexBlocks
       $"iiex:furnace-puddlinghearth-{side}";
 
     /// <summary>Pin only <c>side</c>, from a facing rather than a token: <c>iiex:furnace-puddlinghearth-{side}</c>.</summary>
+    public static string WithSide(Vintagestory.API.MathTools.BlockFacing side) =>
+      WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
+  }
+
+  /// <summary><c>iiex:furnace</c> - furnace/puddlinghearthmirror. Variant groups: type(puddlinghearthmirror), side(n|e|s|w).</summary>
+  [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+  public static class FurnacePuddlinghearthmirror
+  {
+    /// <summary>The bare code, no variants: <c>iiex:furnace</c>.</summary>
+    public const string Code = "iiex:furnace";
+
+    /// <summary>Any variant: <c>iiex:furnace-puddlinghearthmirror-*</c>.</summary>
+    public const string Any = "iiex:furnace-puddlinghearthmirror-*";
+
+    /// <summary>The <c>side</c> variant group.</summary>
+    public static class Side
+    {
+      public const string N = "n";
+      public const string E = "e";
+      public const string S = "s";
+      public const string W = "w";
+    }
+
+    /// <summary>Pin only <c>side</c>: <c>iiex:furnace-puddlinghearthmirror-{side}</c>.</summary>
+    public static string WithSide(string side) =>
+      $"iiex:furnace-puddlinghearthmirror-{side}";
+
+    /// <summary>Pin only <c>side</c>, from a facing rather than a token: <c>iiex:furnace-puddlinghearthmirror-{side}</c>.</summary>
     public static string WithSide(Vintagestory.API.MathTools.BlockFacing side) =>
       WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
   }
@@ -2240,6 +2296,34 @@ public static class IiexBlocks
       $"iiex:furnace-puddlingroof-{side}";
 
     /// <summary>Pin only <c>side</c>, from a facing rather than a token: <c>iiex:furnace-puddlingroof-{side}</c>.</summary>
+    public static string WithSide(Vintagestory.API.MathTools.BlockFacing side) =>
+      WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
+  }
+
+  /// <summary><c>iiex:furnace</c> - furnace/puddlingroofmirror. Variant groups: type(puddlingroofmirror), side(n|e|s|w).</summary>
+  [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+  public static class FurnacePuddlingroofmirror
+  {
+    /// <summary>The bare code, no variants: <c>iiex:furnace</c>.</summary>
+    public const string Code = "iiex:furnace";
+
+    /// <summary>Any variant: <c>iiex:furnace-puddlingroofmirror-*</c>.</summary>
+    public const string Any = "iiex:furnace-puddlingroofmirror-*";
+
+    /// <summary>The <c>side</c> variant group.</summary>
+    public static class Side
+    {
+      public const string N = "n";
+      public const string E = "e";
+      public const string S = "s";
+      public const string W = "w";
+    }
+
+    /// <summary>Pin only <c>side</c>: <c>iiex:furnace-puddlingroofmirror-{side}</c>.</summary>
+    public static string WithSide(string side) =>
+      $"iiex:furnace-puddlingroofmirror-{side}";
+
+    /// <summary>Pin only <c>side</c>, from a facing rather than a token: <c>iiex:furnace-puddlingroofmirror-{side}</c>.</summary>
     public static string WithSide(Vintagestory.API.MathTools.BlockFacing side) =>
       WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
   }

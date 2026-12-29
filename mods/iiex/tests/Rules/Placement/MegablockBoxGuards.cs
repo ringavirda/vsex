@@ -87,6 +87,9 @@ public class MegablockBoxGuards {
       BlockPuddlingTop.Definitions("iiex").Single(),
     ["BlockPuddlingRoof:puddlingroof"] = () =>
       BlockPuddlingRoof.Definitions("iiex").Single(),
+    ["BlockPuddlingHearth:puddlinghearthmirror"] = () => Mirror(0),
+    ["BlockPuddlingFirebox:puddlingfireboxmirror"] = () => Mirror(1),
+    ["BlockPuddlingRoof:puddlingroofmirror"] = () => Mirror(2),
     ["BlockTwinTubMPBlower:twintubblower"] = () =>
       BlockTwinTubMPBlower.Definitions("iiex").First(),
     ["BlockTwinTubMPBlower:twintubblowermirror"] = () =>
@@ -134,6 +137,9 @@ public class MegablockBoxGuards {
     ["BlockTakeoff:takeoff"] = () => BlockTakeoff.Definitions("iiex").Single(),
   };
 
+  private static ExBlockDef Mirror(int part) =>
+    PuddlingMirrorDefinitions.Definitions("iiex").ElementAt(part);
+
   private static ExBlockDef Bench(string type) =>
     BlockFastenerBench
       .Definitions("iiex")
@@ -141,7 +147,7 @@ public class MegablockBoxGuards {
         d.VariantGroups.Single(g => g.Name == "type").States[0] == type
       );
 
-  private static IReadOnlyList<Row> Rows =>
+  private static IReadOnlyList<Row> Listed =>
     [
       .. JObject.Parse(
         File.ReadAllText(
@@ -176,6 +182,21 @@ public class MegablockBoxGuards {
         ],
         (int?)r["cellBox"] ?? 0
       )),
+    ];
+
+  /// <summary>The listed rows, then the row of each mirrored puddling part: its twin's with the mirrored shape.</summary>
+  private static IReadOnlyList<Row> Rows =>
+    [
+      .. Listed,
+      .. Listed
+        .Where(r => MirrorTwins.MirrorOf(r.Machine) != r.Machine)
+        .Select(r =>
+          r with
+          {
+            Machine = MirrorTwins.MirrorOf(r.Machine),
+            Copy = MirrorTwins.MirrorOf(r.Copy!),
+          }
+        ),
     ];
 
   private static IEnumerable<string> Machines() {

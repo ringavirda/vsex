@@ -172,7 +172,7 @@ internal sealed class CasingRig {
           new AssetLocation(
             fitted
               ? StackFoot.CodeFor(
-                row.Kind,
+                furnace.FootKind(row),
                 furnace.FootSide(row),
                 StackFoot.KindOf(row.Kind).LastFit,
                 Least(row)

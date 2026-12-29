@@ -101,7 +101,7 @@ public class BlockLawGuards(ITestOutputHelper output) {
   }
 
   /// <summary>The findings of a law over some of the family's blocks, every item of the family defined beside them, that
-  /// neither list of the law names.</summary>
+  /// neither list of the law names, a mirrored puddling part's in its twin's words.</summary>
   /// <param name="law">The law's name, as <see cref="Judge"/> takes it.</param>
   /// <param name="defs">The definitions judged, as their files lie under the blocktypes: <c>forming/shaper</c>.</param>
   internal static string[] Unlisted(string law, params string[] defs) {
@@ -111,11 +111,13 @@ public class BlockLawGuards(ITestOutputHelper output) {
     HashSet<string> listed = [.. allowed.Keys.Select(Unstaged)];
     return
     [
-      .. result.Findings.Where(finding =>
-        !listed.Contains(Unstaged(finding))
-        && !allowed.ContainsKey(BlockLaws.CodeOf(finding))
-        && !known.ContainsKey(BlockLaws.CodeOf(finding))
-      ),
+      .. result
+        .Findings.Select(MirrorTwins.Of)
+        .Where(finding =>
+          !listed.Contains(Unstaged(finding))
+          && !allowed.ContainsKey(BlockLaws.CodeOf(finding))
+          && !known.ContainsKey(BlockLaws.CodeOf(finding))
+        ),
     ];
   }
 
@@ -736,7 +738,7 @@ public class BlockLawGuards(ITestOutputHelper output) {
       .Concat(
         new[] { "iron", "meteoriciron", "steel" }.ToDictionary(
           face =>
-            $"iiex:castanvil-{face} clicked on its cell with iiex:puddled-ironball and sneak held, which its help names for "
+            $"iiex:castanvil-{face} clicked on its cell with iiex:stock-bloompile2 and sneak held, which its help names for "
             + "\"blockhelp-anvil-placeworkable\", and the click was refused",
           _ =>
             "a faced anvil lists work as vanilla's anvil does, by tier, and a cold "
@@ -2128,7 +2130,11 @@ public class BlockLawGuards(ITestOutputHelper output) {
           + "a variant or a part broke less than once"
       );
     }
-    IEnumerable<string> judged = result.Findings;
+    // A slice may hold a mirrored part and not its twin, so only a whole law asks that the twin has the finding too.
+    IEnumerable<string> judged =
+      slice < 0
+        ? MirrorTwins.Shared(result.Findings)
+        : result.Findings.Select(MirrorTwins.Of);
     if (law == "break" && !full) {
       // A reduced sample breaks later variants at their last stage, so a self-drop is named at a stage
       // the list does not carry; the list is read without stage numbers.
@@ -2143,7 +2149,8 @@ public class BlockLawGuards(ITestOutputHelper output) {
     if (slice >= 0) {
       HashSet<string> codes =
       [
-        .. SliceCodes(BreakSlices.Value[slice].Select(unit => unit.Def)),
+        .. SliceCodes(BreakSlices.Value[slice].Select(unit => unit.Def))
+          .Select(MirrorTwins.Of),
       ];
       known = known.Where(entry => codes.Contains(entry.Key)).ToDictionary();
     }

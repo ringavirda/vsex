@@ -72,6 +72,10 @@ public static class Footprint {
       0.27,
       "the firing door's irons stand proud of the back casing"
     ),
+    ["iiex:furnace-puddlinghearthmirror"] = new(
+      0.27,
+      "the firing door's irons stand proud of the back casing"
+    ),
   };
 
   /// <summary>An axis-aligned box in blocks about the principal cell's centre, as (x, y, z)

@@ -64,7 +64,8 @@ internal static class StackFootFit {
       StackFoot.Read(
         world.BlockAccessor.GetBlock(pos),
         row,
-        furnace.FootSide(row)
+        furnace.FootSide(row),
+        furnace.FootKind(row)
       )
         is { } held
       ? new(row, pos, held.At, held.Brick, held.Lined)
@@ -306,10 +307,9 @@ internal static class StackFootFit {
     string fit
   ) {
     // A refractory brick in a wall cell is its own lining and takes the unlined form.
-    string kind =
-      cell.Lined && !BandedBrick.RefractoryBricks.Contains(cell.Brick)
-        ? cell.Row.Kind + StackFoot.LinedSuffix
-        : cell.Row.Kind;
+    string kind = furnace.FootKind(cell.Row);
+    if (cell.Lined && !BandedBrick.RefractoryBricks.Contains(cell.Brick))
+      kind += StackFoot.LinedSuffix;
     Block block = world.GetBlock(
       new AssetLocation(
         StackFoot.CodeFor(kind, furnace.FootSide(cell.Row), fit, cell.Brick)

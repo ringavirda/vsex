@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
+using ExpandedLib.Helpers;
 using Vintagestory.API.MathTools;
 
 namespace ExpandedLib.Structures;
@@ -239,6 +240,61 @@ public static class StructureFootprint {
     }
     return result;
   }
+
+  /// <summary>
+  /// The cells reflected across x through the principal: each offset's x changes sign, and the east and west of
+  /// <see cref="FillerCellSpec.AttachFaces"/> and <see cref="FillerCellSpec.PortFace"/> swap. Order is kept. A null
+  /// or empty box, control, door or reach list is kept as it is.
+  /// </summary>
+  /// <param name="cells">Cells in the north frame; not changed.</param>
+  /// <exception cref="ArgumentNullException"><paramref name="cells"/> is null.</exception>
+  /// <exception cref="ArgumentException">A cell with a collision or selection box, a control, a door or a reach,
+  /// or a hosted behaviour whose face is east or west.</exception>
+  public static IReadOnlyList<FillerCellSpec> MirrorX(
+    this IReadOnlyList<FillerCellSpec> cells
+  ) {
+    ArgumentNullException.ThrowIfNull(cells);
+    var result = new List<FillerCellSpec>(cells.Count);
+    foreach (FillerCellSpec cell in cells) {
+      if (
+        cell.CollisionBoxes?.Count > 0
+        || cell.SelectionBoxes?.Count > 0
+        || cell.Controls?.Count > 0
+        || cell.Doors?.Count > 0
+        || cell.Reaches?.Count > 0
+      )
+        throw new ArgumentException(
+          $"Filler cell ({cell.X},{cell.Y},{cell.Z}) carries boxes, controls, doors or reaches, which MirrorX does not reflect."
+        );
+      if (cell.Behaviors?.Any(b => FacesAlongX(b.Face)) == true)
+        throw new ArgumentException(
+          $"Filler cell ({cell.X},{cell.Y},{cell.Z}) hosts a behaviour on an east or west face, which MirrorX does not reflect."
+        );
+      result.Add(
+        cell with {
+          X = -cell.X,
+          PortFace =
+            cell.PortFace == null
+              ? null
+              : ExOrientation.MirrorSideX(cell.PortFace),
+          AttachFaces =
+            cell.AttachFaces == null
+              ? null
+              : string.Concat(
+                AttachLetters.Where(c =>
+                  cell.AttachFaces.Contains(
+                    ExOrientation.MirrorSideX(c.ToString())[0]
+                  )
+                )
+              ),
+        }
+      );
+    }
+    return result;
+  }
+
+  private static bool FacesAlongX(string? face) =>
+    face is "e" or "w" or "east" or "west";
 
   private const string AttachLetters = "neswud";
 

@@ -75,20 +75,19 @@ internal static class PuddlingChimney {
   /// <param name="hearth">The hearth's principal.</param>
   /// <param name="side">The hearth's <c>side</c> variant.</param>
   /// <param name="built">Whether the chimney top with its principal at a position has every stage built.</param>
+  /// <param name="mirrored">Whether the hearth is of the mirrored hand.</param>
   /// <returns>What stands and every cell it lacks. The lowest ring course is the layout's: while it is not laid
   /// the chimney is unfinished and <see cref="Reading.Missing"/> leaves its cells out.</returns>
   internal static Reading Read(
     System.Func<BlockPos, Block> blockAt,
     BlockPos hearth,
     string side,
-    System.Func<BlockPos, bool> built
+    System.Func<BlockPos, bool> built,
+    bool mirrored = false
   ) {
-    int angle = ExOrientation.AngleFromSide(side);
+    PuddlingFrame frame = new(ExOrientation.AngleFromSide(side), mirrored);
 
-    BlockPos At(int x, int y, int z) {
-      Vec3i off = ExOrientation.RotateOffset(x, y, z, angle);
-      return hearth.AddCopy(off.X, off.Y, off.Z);
-    }
+    BlockPos At(int x, int y, int z) => frame.At(hearth, new Vec3i(x, y, z));
 
     bool Course(AssetLocation ring, int y) =>
       Array.TrueForAll(

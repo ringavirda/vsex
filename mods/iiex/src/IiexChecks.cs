@@ -134,14 +134,14 @@ internal static class IiexChecks {
       domain,
       "iiex:puddled-ironball",
       "the puddling furnace",
-      "iiex:furnace-puddlinghearth-*",
+      "iiex:furnace-puddlinghearth*",
       "iiex:pig"
     );
     ExlibChecks.Produces(
       domain,
       $"{domain}:{FettleItemDefinitions.TapCinderCode}",
       "the shank ladle, chiselled or broken from the puddling furnace's set cinder",
-      "iiex:furnace-puddlinghearth-*",
+      "iiex:furnace-puddlinghearth*",
       "iiex:pig"
     );
     foreach (
@@ -157,7 +157,7 @@ internal static class IiexChecks {
         domain,
         $"{domain}:{code}",
         "the puddling furnace's set bath, broken out with chisel and hammer",
-        "iiex:furnace-puddlinghearth-*",
+        "iiex:furnace-puddlinghearth*",
         "iiex:pig"
       );
     ExlibChecks.Produces(

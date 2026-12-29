@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using System.Linq;
-using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
@@ -30,9 +30,17 @@ internal static class PuddlingCourse {
 
   private static readonly AssetLocation _brick = new(IiexCodes.AnyLaidBrick);
 
-  // The bore's column from the principal, at the hearth's turn.
-  private static Vec3i Bore(int angle) =>
-    ExOrientation.RotateOffset(3, 0, -1, angle);
+  // The bore's column from the principal, in the hearth's frame.
+  private static Vec3i Bore(PuddlingFrame frame) =>
+    frame.Offset(new Vec3i(3, 0, -1));
+
+  // Every frame a hearth can stand in.
+  private static IEnumerable<PuddlingFrame> Frames() {
+    for (int angle = 0; angle < 360; angle += 90) {
+      yield return new(angle, false);
+      yield return new(angle, true);
+    }
+  }
 
   /// <summary>The ring of the puddling hearth that holds <paramref name="cell"/>, sought under each cell beside it
   /// that is an open bore.</summary>
@@ -46,8 +54,8 @@ internal static class PuddlingCourse {
       BlockPos bore = cell.AddCopy(x, 0, z);
       if (!CourseRing.IsOpenBore(blocks.GetBlock(bore)))
         continue;
-      for (int angle = 0; angle < 360; angle += 90) {
-        Vec3i off = Bore(angle);
+      foreach (PuddlingFrame frame in Frames()) {
+        Vec3i off = Bore(frame);
         for (int up = FootCourse; up <= LastCourse; up++) {
           BlockPos principal = bore.AddCopy(-off.X, -up, -off.Z);
           if (
@@ -65,13 +73,13 @@ internal static class PuddlingCourse {
   /// height over the puddling hearth whose bore column it is in.</summary>
   /// <returns>Null when no hearth has the cell in its bore column.</returns>
   internal static int? CoursesUnder(IBlockAccessor blocks, BlockPos cell) {
-    for (int angle = 0; angle < 360; angle += 90) {
-      Vec3i off = Bore(angle);
+    foreach (PuddlingFrame frame in Frames()) {
+      Vec3i off = Bore(frame);
       for (int up = FootCourse; up <= SoughtUnder; up++) {
         BlockPos principal = cell.AddCopy(-off.X, -up, -off.Z);
         if (
           blocks.GetBlock(principal) is BlockPuddlingHearth hearth
-          && ExOrientation.AngleFromSide(hearth.Variant["side"]) == angle
+          && PuddlingFrame.Of(hearth) == frame
         )
           return up - FootCourse;
       }
@@ -141,7 +149,7 @@ internal static class PuddlingCourse {
     BlockPos principal,
     Block hearth
   ) {
-    Vec3i off = Bore(ExOrientation.AngleFromSide(hearth.Variant["side"]));
+    Vec3i off = Bore(PuddlingFrame.Of(hearth));
     BlockPos bore = principal.AddCopy(off.X, FootCourse, off.Z);
     CourseRing ring = new(bore, bore.Y, principal.Y + LastCourse, true);
     for (int y = ring.FootY; y <= ring.LastY; y++)
@@ -182,9 +190,7 @@ internal static class PuddlingCourse {
 
   // The ring at its lowest course, with the highest a chimney can reach.
   private static CourseRing Foot(IBlockAccessor blocks, BlockPos principal) {
-    Vec3i off = Bore(
-      ExOrientation.AngleFromSide(blocks.GetBlock(principal).Variant["side"])
-    );
+    Vec3i off = Bore(PuddlingFrame.Of(blocks.GetBlock(principal)));
     BlockPos bore = principal.AddCopy(off.X, FootCourse, off.Z);
     return new(bore, bore.Y, principal.Y + LastCourse, true);
   }

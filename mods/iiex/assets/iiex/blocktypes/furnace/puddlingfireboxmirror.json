@@ -1,0 +1,502 @@
+{
+  "code": "furnace",
+  "class": "iiex.BlockPuddlingFirebox",
+  "entityClass": "iiex.BlockEntityPuddlingFirebox",
+  "entityBehaviors": [
+    {
+      "name": "iiex.BEBehaviorFirebox",
+      "properties": {
+        "bedElement": "Coke",
+        "layerPrefix": "CokeG",
+        "layers": 6
+      }
+    },
+    {
+      "name": "iiex.BEBehaviorFireplaceBed",
+      "properties": {
+        "bedElement": "Coke",
+        "layerPrefix": "CokeL",
+        "layers": 6,
+        "capacity": 9
+      }
+    },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {
+            "name": "base"
+          },
+          {
+            "name": "first-course",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "@(game:burnedbrick-black|game:burnedbrick-brown|game:burnedbrick-cream|game:burnedbrick-gray|game:burnedbrick-orange|game:burnedbrick-red|game:burnedbrick-tan|game:burnedbrick-clinker|game:burnedbrick-fire|game:refractorybrick-fired-tier1|game:refractorybrick-fired-tier2|game:refractorybrick-fired-tier3)",
+                "quantity": 12,
+                "name": "iiex:rcc-ingredient-commonbrick",
+                "storeAs": "common"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "grate",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castgratebar",
+                "quantity": 4,
+                "name": "iiex:rcc-ingredient-fireboxgratebars"
+              },
+              {
+                "type": "item",
+                "code": "iiex:castplate-casing",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-fireboxcasing"
+              }
+            ],
+            "tool": "game:hammer-*"
+          },
+          {
+            "name": "second-course",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "@(game:burnedbrick-black|game:burnedbrick-brown|game:burnedbrick-cream|game:burnedbrick-gray|game:burnedbrick-orange|game:burnedbrick-red|game:burnedbrick-tan|game:burnedbrick-clinker|game:burnedbrick-fire|game:refractorybrick-fired-tier1|game:refractorybrick-fired-tier2|game:refractorybrick-fired-tier3)",
+                "quantity": 15,
+                "name": "iiex:rcc-ingredient-commonbrick",
+                "storeAs": "common"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "third-course",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "@(game:burnedbrick-black|game:burnedbrick-brown|game:burnedbrick-cream|game:burnedbrick-gray|game:burnedbrick-orange|game:burnedbrick-red|game:burnedbrick-tan|game:burnedbrick-clinker|game:burnedbrick-fire|game:refractorybrick-fired-tier1|game:refractorybrick-fired-tier2|game:refractorybrick-fired-tier3)",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-commonbrick",
+                "storeAs": "common"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "fourth-course",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "@(game:burnedbrick-black|game:burnedbrick-brown|game:burnedbrick-cream|game:burnedbrick-gray|game:burnedbrick-orange|game:burnedbrick-red|game:burnedbrick-tan|game:burnedbrick-clinker|game:burnedbrick-fire|game:refractorybrick-fired-tier1|game:refractorybrick-fired-tier2|game:refractorybrick-fired-tier3)",
+                "quantity": 13,
+                "name": "iiex:rcc-ingredient-commonbrick",
+                "storeAs": "common"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-mortar"
+              }
+            ],
+            "tool": "iiex:trowel-*"
+          },
+          {
+            "name": "irons",
+            "requireStacks": [
+              {
+                "type": "item",
+                "code": "iiex:castplate-casing",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-fireboxcasing"
+              },
+              {
+                "type": "item",
+                "code": "iiex:castbuckstay",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-fireboxbuckstay"
+              },
+              {
+                "type": "item",
+                "code": "iiex:bolt",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-bolt"
+              }
+            ],
+            "tool": "game:wrench-*"
+          }
+        ],
+        "placedKeys": [
+          "common"
+        ],
+        "paidTextures": {
+          "common": "common-{common}"
+        }
+      }
+    }
+  ],
+  "blockmaterial": "Ceramic",
+  "maxstacksize": 1,
+  "attributes": {
+    "itemViews": {
+      "held": "hidden"
+    },
+    "placed": {
+      "front": "south",
+      "worked": true
+    },
+    "heatGlow": {
+      "groups": {
+        "Coke": {
+          "as": "fuel"
+        }
+      }
+    },
+    "handbook": {
+      "page": "iiex-puddlingfurnace",
+      "ignoreCreativeInvStacks": true,
+      "groupBy": [
+        "furnace-puddlingfirebox-*"
+      ]
+    },
+    "layout": "iiex:furnace/puddlingfireboxmirror",
+    "fillerOffsets": [
+      {
+        "x": 1,
+        "y": 0,
+        "z": -2,
+        "attachFaces": "ned"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": -2,
+        "attachFaces": "nd"
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": -2,
+        "attachFaces": "nd"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": -1,
+        "attachFaces": "ed"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": -1,
+        "attachFaces": "d"
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": -1,
+        "attachFaces": "d"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "attachFaces": "esd"
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "z": 0,
+        "attachFaces": "sd"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": -2,
+        "attachFaces": "ne"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": -2,
+        "attachFaces": "n"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": -2,
+        "attachFaces": "n"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": -1,
+        "attachFaces": "e"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": -1,
+        "attachFaces": ""
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": -1,
+        "attachFaces": ""
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "attachFaces": "es"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "attachFaces": "s"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "z": 0,
+        "attachFaces": "s"
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "z": -2,
+        "attachFaces": "neu"
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": -2,
+        "attachFaces": "nu"
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "z": -2,
+        "attachFaces": "nu"
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "z": -1,
+        "attachFaces": "eu"
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "z": 0,
+        "attachFaces": "esu"
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "attachFaces": "su"
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "z": 0,
+        "attachFaces": "su"
+      }
+    ]
+  },
+  "behaviors": [
+    {
+      "name": "MultiblockStructure"
+    },
+    {
+      "name": "ExOrientable"
+    },
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "key": "type",
+        "drawn": "puddlingfirebox",
+        "mirror": "puddlingfireboxmirror",
+        "face": "east"
+      }
+    },
+    {
+      "name": "BlockEntityInteract"
+    }
+  ],
+  "drops": [],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "puddlingfireboxmirror"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    }
+  ],
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/puddlingfireboxmirror",
+      "rotateY": 0,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/puddlingfireboxmirror",
+      "rotateY": 270,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/puddlingfireboxmirror",
+      "rotateY": 180,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/puddlingfireboxmirror",
+      "rotateY": 90,
+      "selectiveElements": [
+        "Stage0/*"
+      ]
+    }
+  },
+  "shape": {
+    "selectiveElements": [
+      "Stage0/*"
+    ]
+  },
+  "textures": {
+    "burned": {
+      "base": "game:block/clay/vessel/sides/burned"
+    },
+    "coke": {
+      "base": "game:block/coal/coke"
+    },
+    "bituminous": {
+      "base": "game:block/coal/bituminous"
+    },
+    "anthracite": {
+      "base": "game:block/coal/anthracite"
+    },
+    "charcoal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "common": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    },
+    "common-burnedbrick-black": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/black1"
+      ]
+    },
+    "common-burnedbrick-brown": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/brown1"
+      ]
+    },
+    "common-burnedbrick-cream": {
+      "base": "game:block/clay/brick/four/running/cream1"
+    },
+    "common-burnedbrick-gray": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/gray1"
+      ]
+    },
+    "common-burnedbrick-orange": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/orange1"
+      ]
+    },
+    "common-burnedbrick-red": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/red1"
+      ]
+    },
+    "common-burnedbrick-tan": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/tan1"
+      ]
+    },
+    "common-burnedbrick-clinker": {
+      "base": "game:block/clay/brick/four/running/clinker1"
+    },
+    "common-burnedbrick-fire": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    },
+    "common-refractorybrick-fired-tier1": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    },
+    "common-refractorybrick-fired-tier2": {
+      "base": "game:block/clay/refractory/tier2/front1"
+    },
+    "common-refractorybrick-fired-tier3": {
+      "base": "game:block/clay/refractory/tier3/front1"
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/vessel/sides/burned"
+    }
+  },
+  "replaceable": 400,
+  "resistance": 6.0,
+  "lightAbsorption": 0,
+  "sounds": {
+    "byTool": {
+      "Pickaxe": {
+        "hit": "game:block/rock-hit-pickaxe",
+        "break": "game:block/rock-break-pickaxe"
+      }
+    },
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe",
+    "walk": "game:walk/stone"
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "particlesTextureCode": "mainmaterial"
+}

@@ -202,6 +202,7 @@ public class FuelBedDataTests : IDisposable {
   [Theory]
   [InlineData("iiex:furnace-firebox-tier1-n")]
   [InlineData("iiex:furnace-puddlingfirebox-n")]
+  [InlineData("iiex:furnace-puddlingfireboxmirror-n")]
   public void A_firebox_draws_the_items_own_texture(string blockCode) {
     using TestWorld world = ItemViewsCollection.LoadIiex();
     Item item = ForeignItem(world);

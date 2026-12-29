@@ -20,15 +20,38 @@ public static class PuddlingFurnaceLayout {
 
   /// <summary>Draws the furnace on <paramref name="s"/>: the hearth principal as the core.</summary>
   /// <param name="s">The layout builder of the hearth's block definition.</param>
-  public static void Draw(MultiblockLayoutBuilder s) =>
+  public static void Draw(MultiblockLayoutBuilder s) => Draw(s, false);
+
+  /// <summary>Draws the furnace of the mirrored hand on <paramref name="s"/>: the cells of <see cref="Draw(MultiblockLayoutBuilder)"/>
+  /// reflected across x, its three parts of the mirrored hand.</summary>
+  /// <param name="s">The layout builder of the mirrored hearth's block definition.</param>
+  public static void DrawMirrored(MultiblockLayoutBuilder s) =>
+    Draw(s, true).MirrorX();
+
+  private static MultiblockLayoutBuilder Draw(
+    MultiblockLayoutBuilder s,
+    bool mirrored
+  ) =>
     s.Origin(-3, -2)
       .Core('H')
-      .Legend('H', IiexBlocks.FurnacePuddlinghearth.Any)
+      .Legend(
+        'H',
+        mirrored
+          ? IiexBlocks.FurnacePuddlinghearthmirror.Any
+          : IiexBlocks.FurnacePuddlinghearth.Any
+      )
       .Legend(
         'F',
-        IiexBlocks.FurnacePuddlingfirebox.WithSide(BlockFacing.NORTH)
+        mirrored
+          ? IiexBlocks.FurnacePuddlingfireboxmirror.WithSide(BlockFacing.NORTH)
+          : IiexBlocks.FurnacePuddlingfirebox.WithSide(BlockFacing.NORTH)
       )
-      .Legend('R', IiexBlocks.FurnacePuddlingroof.WithSide(BlockFacing.NORTH))
+      .Legend(
+        'R',
+        mirrored
+          ? IiexBlocks.FurnacePuddlingroofmirror.WithSide(BlockFacing.NORTH)
+          : IiexBlocks.FurnacePuddlingroof.WithSide(BlockFacing.NORTH)
+      )
       .Legend('f', ExCodes.Filler)
       .Legend('g', ExCodes.Filler)
       .Legend('h', ExCodes.Filler)

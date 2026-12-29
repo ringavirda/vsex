@@ -65,6 +65,14 @@ public class MegablockStandControlTests {
     ) => stand.Code.Path != path;
   }
 
+  private sealed class Only(params string[] paths) : Megablock {
+    public override bool StandAllowed(
+      IWorldAccessor world,
+      Block stand,
+      BlockSelection placing
+    ) => paths.Contains(stand.Code.Path);
+  }
+
   private sealed class Host : Block, IFillerInteractionTarget {
     public bool TakesHeldBlock(
       IWorldAccessor world,
@@ -380,6 +388,43 @@ public class MegablockStandControlTests {
     Assert.True(scene.Click());
 
     Assert.Equal("exlib:two-press-n", scene.Pictured);
+  }
+
+  // Fails when the sprint click does not ask the block which stands it allows.
+  [Fact]
+  public void A_sprint_click_does_nothing_where_the_site_takes_one_hand() {
+    var scene = new Scene(() => new Only("two-pressmirror-e"));
+    Assert.Equal("exlib:two-pressmirror-e", scene.Pictured);
+    scene.Keys.CtrlKey = true;
+
+    Assert.True(scene.Click());
+
+    Assert.Equal("exlib:two-pressmirror-e", scene.Pictured);
+  }
+
+  // Fails when the hand, or the sprint click, stops at the reflected stand the site refuses.
+  [Fact]
+  public void One_sprint_click_reaches_the_only_mirrored_stand_the_site_takes() {
+    var scene = new Scene(() => new Only("two-press-n", "two-pressmirror-e"));
+
+    Assert.Equal((0, true), Clicks(scene, "exlib:two-pressmirror-e"));
+
+    Perform(scene, (0, true));
+
+    Assert.Equal("exlib:two-pressmirror-e", scene.Pictured);
+  }
+
+  // Fails when the unturned placement never looks at the mirrored stands the site takes.
+  [Fact]
+  public void An_unturned_placement_puts_down_the_mirrored_stand_the_site_takes() {
+    var scene = new Scene(() => new Only("two-pressmirror-e"));
+
+    Assert.True(
+      scene.Rig.Place("north", Scene.Select(Cell, BlockFacing.UP)),
+      scene.Rig.FailureCode
+    );
+
+    Assert.Equal("exlib:two-pressmirror-e", scene.Rig.PlacedCode);
   }
 
   // Fails when the control reads Sprint for CtrlKey.

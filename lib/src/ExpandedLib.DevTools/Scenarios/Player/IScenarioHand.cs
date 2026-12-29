@@ -409,7 +409,7 @@ public static class ScenarioHands {
       return null;
     bool mirror = stands[to].Mirrored != stands[from].Mirrored;
     MegablockStand at = mirror
-      ? MegablockStands.Flipped(stands, stands[from])
+      ? MegablockStands.Flipped(stands, stands[from], Allowed)
       : stands[from];
     for (int turns = 0; turns < stands.Count; turns++) {
       if (at.Block == stands[to].Block)

@@ -1,6 +1,6 @@
 ---
 handbook: 12-puddlingfurnace
-read: "efd9127f53"
+read: "48b7dff05d"
 ---
 
 Your blast furnace gives you pig iron, and pig iron breaks under the hammer. The puddling furnace turns it into the iron you know from the bloomery, by the pig instead of by the lump. A coal fire at one end, a bath of molten iron that you stir by hand, and out come glowing balls for the helve to beat into blooms.
@@ -34,12 +34,12 @@ Your blast furnace gives you pig iron, and pig iron breaks under the hammer. The
 3. **Make the hearth.** Put the diagram in the vice bench, lay the cast sides on their shadow and work them with a hammer.
 
    ::pic{name=puddlingfurnace-03.webp alt="The vice bench window with the puddling furnace diagram and the cast hearth sides in the grid"}
-4. **Place it and show the outline.** Place the hearth, then hold sneak and sprint and right click it. The outline of the furnace rises round it, with only the foot of the chimney.
+4. **Place it and show the outline.** The firebox can stand left of the doors as you face them or right of them: with the hearth in your hand, sprint and right click swaps the ends, as it gives the other hand of the engine lathe. Place the hearth with sneak and right click, then hold sneak and sprint and right click it. The outline of the furnace rises round it, with only the foot of the chimney.
 
    :key[ctrl+shift+rightmouse]
 
    ::pic{name=puddlingfurnace-04.webp alt="The placed hearth with the outline of the firebox, the roof and the foot of the chimney round it"}
-5. **Make the other parts.** From the same diagram: :item[iiex:furnace-puddlingfirebox-n] from six bricks of one common kind and mortar, :item[iiex:furnace-puddlingroof-n] from planks, :item[iiex:furnace-puddlingtop-n] from its :item[iiex:cast-puddlingchimneytop], and :item[iiex:furnace-puddlingpull-n] from two casing plates. Set the firebox and the roof where the outline shows them.
+5. **Make the other parts.** From the same diagram: :item[iiex:furnace-puddlingfirebox-n] from six bricks of one common kind and mortar, :item[iiex:furnace-puddlingroof-n] from planks, :item[iiex:furnace-puddlingtop-n] from its :item[iiex:cast-puddlingchimneytop], and :item[iiex:furnace-puddlingpull-n] from two casing plates. Set the firebox and the roof where the outline shows them: there each takes the hearth's facing and hand by itself.
 
    ::pic{name=puddlingfurnace-05.webp alt="The firebox and the roof set where the outline shows them, not yet built"}
 6. **Build each part up in stages.** Hold the tool of a stage, keep its materials in your hotbar and right click the part. The roof's planks carry its brick until the last stage, when you strike them out with a crowbar. The hearth and the firebox are built in common brick, one kind to a part: 22 and 5 mortar for the hearth, 42 and 7 mortar for the firebox. Then line both: with a trowel in your main hand, right click the wall of the part once in the second block from the ground and once in the third, away from the doors and the firebox mouth. Each click lines one course, and the four take 37 refractory bricks and 5 mortar.
@@ -67,7 +67,7 @@ Your blast furnace gives you pig iron, and pig iron breaks under the hammer. The
     ::pic{name=puddlingfurnace-10.webp alt="The finished puddling furnace, cased in iron, with its tall chimney"}
 :::
 
-::schematic{code="iiex:furnace-puddlinghearth-n" views="plan" layers="0-9" title="The chimney of the puddling furnace" names="1=The hearth, the block you placed; 2=The firebox; 3=The roof; 4=The other blocks of the built parts, lay nothing; 5=The damper pull, bolted to the front of the foot; 7=The foot, one kind of common brick or a refractory one; 8=The same, lined by trowel; 9=The same, the floor, its top lined by trowel; 10=Common brick, fire brick or refractory brick, hooped or banded when its course is done" caption="The furnace from above, a plan for each of the first four courses, the firebox on the left and the chimney on the right. A blank cell is left open, but the middle of a ring takes a flue block."}
+::schematic{code="iiex:furnace-puddlinghearth-n" views="plan" layers="0-9" title="The chimney of the puddling furnace" names="1=The hearth, the block you placed; 2=The firebox; 3=The roof; 4=The other blocks of the built parts, lay nothing; 5=The damper pull, bolted to the front of the foot; 7=The foot, one kind of common brick or a refractory one; 8=The same, lined by trowel; 9=The same, the floor, its top lined by trowel; 10=Common brick, fire brick or refractory brick, hooped or banded when its course is done" caption="The furnace from above, a plan for each of the first four courses, the firebox on the left and the chimney on the right; with the ends swapped it is the mirror of this. A blank cell is left open, but the middle of a ring takes a flue block."}
 
 | Courses | Brick | Flue blocks | Thin hoops |
 |---|---|---|---|

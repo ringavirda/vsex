@@ -68,7 +68,9 @@ The furnace is eight blocks long, three deep and twelve to nineteen high, with t
 :::
 
 :::build
-Place the hearth first, then hold sneak and sprint and right click it: the outline of the furnace shows, with only the foot of the chimney. Set the firebox and the roof where the outline has them, facing the same way as the hearth, and build up all three. The hearth and the firebox are built in common brick, one kind to a part, and the roof in refractory brick.
+The firebox can stand at either end of the furnace, left of the doors as you face them or right of them. With the hearth in your hand, sprint and right click swaps the ends, as it gives the other hand of the engine lathe (the held item's help calls it Mirror), and sneak and right click places the hearth as shown. A firebox or roof set where the outline has it takes the hearth's facing and hand by itself.
+
+Place the hearth first, then hold sneak and sprint and right click it: the outline of the furnace shows, with only the foot of the chimney. Set the firebox and the roof where the outline has them, and build up all three. The hearth and the firebox are built in common brick, one kind to a part, and the roof in refractory brick.
 
 1. **Line the hearth and the firebox.** Both stand bare when their last stage is done, and the furnace takes no fire until they are lined. With a trowel in your main hand and refractory brick and mortar in your inventory, right click the wall of the part, away from the doors and the firebox mouth. One click lines one course:
 
@@ -129,6 +131,7 @@ The board beside the door is the heat board. It lists the whole work, marks the 
 ### Building it
 
 - :msg[game:placefailure-entityintersecting] You or an animal stand where it would go. Step aside.
+- :msg[game:placefailure-exlib-noorientation] A firebox or roof you turned or swapped in your hand does not fit beside the part already standing. Put it away, take it again and place it without turning it.
 - :msg[game:placefailure-iiex-hoopnothing] The course has a gap. Fill it, then hoop it.
 - :msg[game:placefailure-iiex-puddlingtop-low] Carry the flue higher, then set the top.
 - :msg[game:placefailure-iiex-puddlingtop-high] Take courses off the chimney, down to fourteen.

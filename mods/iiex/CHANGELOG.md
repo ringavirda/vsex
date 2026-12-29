@@ -14,6 +14,10 @@ removed from inventories and chests. For an old world, wait or start a new one.
 
 ## [Unreleased]
 
+### Added
+
+- The puddling furnace stands on either hand: sprint + right click turns the hearth, firebox or roof to the other, and the parts placed after it follow.
+
 ### Changed
 
 - A pipe or a machine reads a pressure under 1 atm in kPa, as `5.2 kPa`. Imperial reads psi as before.

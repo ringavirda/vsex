@@ -9,9 +9,12 @@ see the git history.
 
 ### Added
 
+- **A reflected layout and footprint** (ExpandedLib): `MultiblockLayoutBuilder.MirrorX` and `StructureFootprint.MirrorX` turn a structure and its filler cells into the other hand.
 - **The brick an empty cell is outlined in** (ExpandedLib): a structure's block may name it in its `multiblockOutlineVariant` attribute.
 
 ### Changed
+
+- **A two-handed block follows its site** (ExpandedLib): where `StandAllowed` takes no stand of the drawn hand, a placement puts down an allowed stand of the mirrored one, and sprint and right click goes only to a hand the site takes.
 
 - **Test folders of the templates** (ExpandedLib.Templates): the templates write tests into `Integration`, `Rules` and `Support`, and goldens into `Data/goldens`.
 - The test harness reads a mod's goldens from `tests/Data/goldens` when that folder exists, else from `tests/goldens`.

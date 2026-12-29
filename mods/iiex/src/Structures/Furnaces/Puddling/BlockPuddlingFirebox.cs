@@ -107,163 +107,166 @@ public partial class BlockPuddlingFirebox
       },
     ];
 
+  // The drawn hand alone; PuddlingMirrorDefinitions gives the mirrored one.
   public static IEnumerable<ExBlockDef> Definitions(string domain) =>
-    [
-      PartBrick.Textures(
-        ExBlockDef
-          .Create(
-            domain,
-            BlockFurnaceCoreBase.FurnaceCode,
-            "furnace/puddlingfirebox"
+    [Hand(domain, mirrored: false)];
+
+  /// <summary>The part's definition in one hand.</summary>
+  internal static ExBlockDef Hand(string domain, bool mirrored) {
+    string type = PuddlingFrame.TypeOf("puddlingfirebox", mirrored);
+    ExBlockDef def = ExBlockDef
+      .Create(domain, BlockFurnaceCoreBase.FurnaceCode, "furnace/" + type)
+      .Class<BlockPuddlingFirebox>()
+      .EntityClass<BlockEntityPuddlingFirebox>()
+      // The grate is declared first: the entity reads the first plain bed as the grate.
+      .EntityBehavior<BEBehaviorFuelBed>(
+        new JObject {
+          ["bedElement"] = BedElement,
+          ["layerPrefix"] = GrateLayerPrefix,
+          ["layers"] = 6,
+        }
+      )
+      .EntityBehavior<BEBehaviorSecondFuelBed>(
+        new JObject {
+          ["bedElement"] = BedElement,
+          ["layerPrefix"] = FireplaceLayerPrefix,
+          ["layers"] = 6,
+          ["capacity"] = FireplaceCapacity,
+        }
+      )
+      .Material(EnumBlockMaterial.Ceramic)
+      .MaxStackSize(1)
+      .HiddenInHand()
+      .Behavior("MultiblockStructure")
+      .Behavior("ExOrientable")
+      .BothHands("puddlingfirebox")
+      .Behavior("BlockEntityInteract")
+      .NoDrops()
+      .Construction(c =>
+        c.PaidTexture("common", $"{PartBrick.Key}-{{{PartBrick.Key}}}")
+          .PlacedKey(PartBrick.Key)
+          .Stage("base", _ => { })
+          .Stage("first-course", s => Courses(s, domain, 12, 2))
+          .Stage(
+            "grate",
+            s =>
+              s.Require(
+                  $"{domain}:castgratebar",
+                  4,
+                  $"{domain}:rcc-ingredient-fireboxgratebars"
+                )
+                .Require(
+                  $"{domain}:castplate-casing",
+                  3,
+                  $"{domain}:rcc-ingredient-fireboxcasing"
+                )
+                .Tool(StageTools.Hammer)
           )
-          .Class<BlockPuddlingFirebox>()
-          .EntityClass<BlockEntityPuddlingFirebox>()
-          // The grate is declared first: the entity reads the first plain bed as the grate.
-          .EntityBehavior<BEBehaviorFuelBed>(
-            new JObject
-            {
-              ["bedElement"] = BedElement,
-              ["layerPrefix"] = GrateLayerPrefix,
-              ["layers"] = 6,
-            }
+          .Stage("second-course", s => Courses(s, domain, 15, 2))
+          .Stage("third-course", s => Courses(s, domain, 2, 1))
+          .Stage("fourth-course", s => Courses(s, domain, 13, 2))
+          .Stage(
+            "irons",
+            s =>
+              s.Require(
+                  $"{domain}:castplate-casing",
+                  3,
+                  $"{domain}:rcc-ingredient-fireboxcasing"
+                )
+                .Require(
+                  $"{domain}:castbuckstay",
+                  1,
+                  $"{domain}:rcc-ingredient-fireboxbuckstay"
+                )
+                .Require(
+                  $"{domain}:bolt",
+                  BoltBundles.Of(12),
+                  $"{domain}:rcc-ingredient-bolt"
+                )
+                .Tool(StageTools.Wrench)
           )
-          .EntityBehavior<BEBehaviorSecondFuelBed>(
-            new JObject
-            {
-              ["bedElement"] = BedElement,
-              ["layerPrefix"] = FireplaceLayerPrefix,
-              ["layers"] = 6,
-              ["capacity"] = FireplaceCapacity,
-            }
-          )
-          .Material(EnumBlockMaterial.Ceramic)
-          .MaxStackSize(1)
-          .HiddenInHand()
-          .Behavior("MultiblockStructure")
-          .Behavior("ExOrientable")
-          .Behavior("BlockEntityInteract")
-          .NoDrops()
-          .Construction(c =>
-            c.PaidTexture("common", $"{PartBrick.Key}-{{{PartBrick.Key}}}")
-              .PlacedKey(PartBrick.Key)
-              .Stage("base", _ => { })
-              .Stage("first-course", s => Courses(s, domain, 12, 2))
-              .Stage(
-                "grate",
-                s =>
-                  s.Require(
-                      $"{domain}:castgratebar",
-                      4,
-                      $"{domain}:rcc-ingredient-fireboxgratebars"
-                    )
-                    .Require(
-                      $"{domain}:castplate-casing",
-                      3,
-                      $"{domain}:rcc-ingredient-fireboxcasing"
-                    )
-                    .Tool(StageTools.Hammer)
-              )
-              .Stage("second-course", s => Courses(s, domain, 15, 2))
-              .Stage("third-course", s => Courses(s, domain, 2, 1))
-              .Stage("fourth-course", s => Courses(s, domain, 13, 2))
-              .Stage(
-                "irons",
-                s =>
-                  s.Require(
-                      $"{domain}:castplate-casing",
-                      3,
-                      $"{domain}:rcc-ingredient-fireboxcasing"
-                    )
-                    .Require(
-                      $"{domain}:castbuckstay",
-                      1,
-                      $"{domain}:rcc-ingredient-fireboxbuckstay"
-                    )
-                    .Require(
-                      $"{domain}:bolt",
-                      BoltBundles.Of(12),
-                      $"{domain}:rcc-ingredient-bolt"
-                    )
-                    .Tool(StageTools.Wrench)
-              )
-          )
-          // `type` names the family member; every furnace part shares the code `iiex:furnace`.
-          .VariantGroup("type", "puddlingfirebox")
-          .SideVariant()
-          .Attribute("placed", new { front = "south", worked = true })
-          .ShapeByTypePerOrientation("iiex:furnace/puddlingfirebox", 0)
-          // The courses, irons and both beds are drawn by the block entity.
-          .ShapeSelectiveElements("Stage0/*")
-          .Attribute("heatGlow", BlockFirebox.BedHeatGlow)
-          .Texture("burned", "game:block/clay/vessel/sides/burned")
-          .Texture(BlockFirebox.FuelTexture, "game:block/coal/coke")
-          .Texture("bituminous", "game:block/coal/bituminous")
-          .Texture("anthracite", "game:block/coal/anthracite")
-          .Texture("charcoal", "game:block/coal/charcoal")
-          .RootKeyByType(
-            "creativeinventoryStacksByType",
-            "*-n",
-            CreativeStacks(domain)
-          )
-          .Attribute(
-            "handbook",
-            new JObject
-            {
-              ["page"] = "iiex-puddlingfurnace",
-              ["ignoreCreativeInvStacks"] = true,
-            }
-          )
-          .Layout("iiex:furnace/puddlingfirebox")
-          // Three cells across the front, three along the chamber, over three courses, the third with the
-          // mouth bay left open: the principal and 24 fillers.
-          .FillerOffsets(
-            StructureFootprint
-              .Layout(f =>
-                f.Origin(-1, -2)
-                  .Layer(
-                    0,
-                    """
-                    # # #
-                    # # #
-                    # 0 #
-                    """
-                  )
-                  .Layer(
-                    1,
-                    """
-                    # # #
-                    # # #
-                    # # #
-                    """
-                  )
-                  .Layer(
-                    2,
-                    """
-                    + + +
-                    + . .
-                    + + +
-                    """
-                  )
-              )
-              .Derive(
-                PuddlingFurnaceLayout.Draw,
-                "iiex:furnace-puddlingfirebox",
-                PuddlingFurnaceLayout.Parts
-              )
-          )
-          .Replaceable(400)
-          .Resistance(6f)
-          .LightAbsorption(0)
-          .SoundByTool(
-            EnumTool.Pickaxe,
-            "game:block/rock-hit-pickaxe",
-            "game:block/rock-break-pickaxe"
-          )
-          .SolidNonOpaque(),
-        // A stack naming no kind places PartBrick.Default.
-        bare: "tier1"
-      ),
-    ];
+      )
+      // `type` names the family member; every furnace part shares the code `iiex:furnace`.
+      .VariantGroup("type", type)
+      .SideVariant()
+      .Attribute("placed", new { front = "south", worked = true })
+      .ShapeByTypePerOrientation("iiex:furnace/" + type, 0)
+      // The courses, irons and both beds are drawn by the block entity.
+      .ShapeSelectiveElements("Stage0/*")
+      .Attribute("heatGlow", BlockFirebox.BedHeatGlow)
+      .Texture("burned", "game:block/clay/vessel/sides/burned")
+      .Texture(BlockFirebox.FuelTexture, "game:block/coal/coke")
+      .Texture("bituminous", "game:block/coal/bituminous")
+      .Texture("anthracite", "game:block/coal/anthracite")
+      .Texture("charcoal", "game:block/coal/charcoal");
+    if (!mirrored)
+      def.RootKeyByType(
+        "creativeinventoryStacksByType",
+        "*-n",
+        CreativeStacks(domain)
+      );
+    def.Attribute(
+      "handbook",
+      new JObject {
+        ["page"] = "iiex-puddlingfurnace",
+        ["ignoreCreativeInvStacks"] = true,
+      }
+    );
+    if (mirrored)
+      def.Handbook("furnace-puddlingfirebox-*");
+    return PartBrick.Textures(
+      def.Layout("iiex:furnace/" + type)
+        // Three cells across the front, three along the chamber, over three courses, the third with the
+        // mouth bay left open: the principal and 24 fillers.
+        .FillerOffsets(
+          StructureFootprint
+            .Layout(f =>
+              f.Origin(-1, -2)
+                .Layer(
+                  0,
+                  """
+                  # # #
+                  # # #
+                  # 0 #
+                  """
+                )
+                .Layer(
+                  1,
+                  """
+                  # # #
+                  # # #
+                  # # #
+                  """
+                )
+                .Layer(
+                  2,
+                  """
+                  + + +
+                  + . .
+                  + + +
+                  """
+                )
+            )
+            .Derive(
+              PuddlingFurnaceLayout.Draw,
+              "iiex:furnace-puddlingfirebox",
+              PuddlingFurnaceLayout.Parts
+            )
+            .InHand(mirrored)
+        )
+        .Replaceable(400)
+        .Resistance(6f)
+        .LightAbsorption(0)
+        .SoundByTool(
+          EnumTool.Pickaxe,
+          "game:block/rock-hit-pickaxe",
+          "game:block/rock-break-pickaxe"
+        )
+        .SolidNonOpaque(),
+      // A stack naming no kind places PartBrick.Default.
+      bare: "tier1"
+    );
+  }
 
   #endregion
 
@@ -334,7 +337,7 @@ public partial class BlockPuddlingFirebox
     renderinfo.ModelRef = ExMeshCache.GetOrCreateRef(
       capi,
       MeshGroup,
-      brick,
+      $"{Code.Path}|{brick}",
       () => BrickMesh(capi, brick)
     );
   }
@@ -486,6 +489,18 @@ public partial class BlockPuddlingFirebox
 
   #endregion
 
+  #region Placement
+
+  /// <summary>At its seat on another standing part of the furnace only that part's side and hand; elsewhere every
+  /// one.</summary>
+  public override bool StandAllowed(
+    IWorldAccessor world,
+    Block stand,
+    BlockSelection placing
+  ) => PuddlingSeats.Allows(world, stand, placing.Position);
+
+  #endregion
+
   #region Interaction
 
   bool IFillerInteractionTarget.AttachesHeldBlock(
@@ -499,7 +514,7 @@ public partial class BlockPuddlingFirebox
       held,
       principal,
       BlockPuddlingRoof.SeatFromFirebox,
-      StructureAngle,
+      PuddlingFrame.Of(this),
       clickedCell,
       face
     );

@@ -46,6 +46,7 @@ public class PuddlingAnchorTests {
           .DefinitionsOf(typeof(BlockStructureFiller), "exlib")
           .Single(),
         HearthDef(),
+        BlockPuddlingHearth.Hand("iiex", mirrored: true),
       }
     )
       foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
