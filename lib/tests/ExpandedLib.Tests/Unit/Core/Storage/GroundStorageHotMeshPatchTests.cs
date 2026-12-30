@@ -192,4 +192,29 @@ public class GroundStorageHotMeshPatchTests : IDisposable {
     scene.Queued[0]();
     Assert.NotSame(scene.DefaultRef, scene.Entity.MeshRefs[0]);
   }
+
+  // Fails when an upload that throws comes out of the build or of the queued task, which ends the client
+  // (mutant: no catch in Upload).
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_mesh_that_cannot_be_uploaded_leaves_the_default(bool queued) {
+    using var fixture = Patched();
+    var scene = new Scene(EnumGroundStorageLayout.SingleCenter);
+    var log = new RecordingLogger();
+    log.Expect(EnumLogType.Error, "state-raw");
+    scene.Api.Logger.Returns(log);
+    scene
+      .Api.Render.UploadMultiTextureMesh(Arg.Any<MeshData>())
+      .Returns(_ => throw new InvalidOperationException("broken mesh"));
+    if (queued)
+      RuntimeEnv.MainThreadId = Environment.CurrentManagedThreadId + 1;
+
+    scene.Build(scene.Hold(Piece(), "raw"));
+    Assert.Equal(queued ? 1 : 0, scene.Queued.Count);
+    scene.Queued.ForEach(task => task());
+
+    Assert.Same(scene.DefaultRef, scene.Entity.MeshRefs[0]);
+    Assert.Single(log.Errors, e => e.Contains("broken mesh"));
+  }
 }

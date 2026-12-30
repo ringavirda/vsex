@@ -89,6 +89,36 @@ public class BodySectionsPatchTests : IDisposable {
     Assert.True(Cuts());
   }
 
+  // Fails when a footprint that throws comes out of the tesselation, or is asked and logged at each redraw
+  // (mutants: no catch in CellsAt; the block not remembered after it).
+  [Fact]
+  public void A_footprint_that_throws_leaves_the_body_whole() {
+    BodySectionsPatch.Apply(_harmony, _world.World, _log);
+    var at = new BlockPos(0, 0, 0);
+    var block = TestBlocks.Configure(
+      new Above { Broken = true },
+      "test:broken",
+      302
+    );
+    block.DrawType = EnumDrawType.JSON;
+    _world.Place(at, block);
+    _world.Log.Expect(EnumLogType.Error, "test:broken");
+    var vars = (TCTCache)
+      RuntimeHelpers.GetUninitializedObject(typeof(TCTCache));
+    AccessTools.Field(typeof(TCTCache), "block").SetValue(vars, block);
+
+    for (int redraw = 0; redraw < 2; redraw++) {
+      Call("Begin", vars);
+      Assert.True(Cuts());
+      Call("End", new object?[] { null });
+    }
+
+    Assert.Single(
+      _world.Log.Errors,
+      e => e.Contains("test:broken") && e.Contains("broken footprint")
+    );
+  }
+
   private static object? Call(string name, params object?[] args) =>
     AccessTools.Method(typeof(BodySectionsPatch), name).Invoke(null, args);
 
@@ -106,6 +136,8 @@ public class BodySectionsPatchTests : IDisposable {
   }
 
   private sealed class Above : Block, IMegablockFootprint {
+    public bool Broken;
+
     public Block? PlacedBlock(
       IWorldAccessor world,
       IPlayer byPlayer,
@@ -115,7 +147,10 @@ public class BodySectionsPatchTests : IDisposable {
     public System.Collections.Generic.List<FillerCell> ReservedCellsAt(
       IWorldAccessor world,
       BlockPos pos
-    ) => [new(pos.UpCopy(), false, null)];
+    ) =>
+      Broken
+        ? throw new InvalidOperationException("broken footprint")
+        : [new(pos.UpCopy(), false, null)];
 
     public bool HasRoomAt(IWorldAccessor world, BlockPos pos) => true;
 

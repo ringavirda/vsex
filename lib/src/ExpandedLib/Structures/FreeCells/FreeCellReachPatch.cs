@@ -10,15 +10,15 @@ namespace ExpandedLib.Structures;
 
 /// <summary>Indexes a reaching structure in <see cref="FreeCellReach"/> when its principal's block entity
 /// initialises, and a block of a mod's domain that gives selection boxes past its cell when it is placed,
-/// exchanged or removed. A block entity class that overrides <c>Initialize</c> without calling the base
+/// exchanged or removed, each when <see cref="CellSplitBlocks"/> says. A block entity class that overrides <c>Initialize</c> without calling the base
 /// escapes it.</summary>
 [HarmonyPatch]
 internal static class FreeCellReachPatch {
   [HarmonyPatch(typeof(BlockEntity), nameof(BlockEntity.Initialize))]
   [HarmonyPostfix]
   public static void TrackPrincipal(BlockEntity __instance, ICoreAPI api) {
-    if (__instance.Pos != null && api?.World?.BlockAccessor is { } accessor)
-      FreeCellReach.Track(accessor, __instance.Pos);
+    if (__instance.Pos is { } pos && api?.World?.BlockAccessor is { } accessor)
+      CellSplitBlocks.Index(api, pos, accessor.GetBlock(pos), __instance);
   }
 
   [HarmonyPatch(typeof(Block), nameof(Block.OnBlockPlaced))]
@@ -29,7 +29,7 @@ internal static class FreeCellReachPatch {
     BlockPos blockPos
   ) {
     if (CellSplitBlocks.Gives(__instance))
-      FreeCellReach.Track(world.BlockAccessor, blockPos);
+      CellSplitBlocks.Track(world.Api, blockPos);
   }
 
   [HarmonyPatch(typeof(Block), nameof(Block.OnBlockRemoved))]
@@ -42,6 +42,9 @@ internal static class FreeCellReachPatch {
   [HarmonyPatch]
   internal static class Exchanged {
     private const string LibName = "VintagestoryLib";
+
+    // Each accessor of the game's library keeps its world here, not public.
+    private const string WorldField = "worldAccessor";
 
     /// <summary>The <c>ExchangeBlock(int, BlockPos)</c> each block accessor of the game's library declares
     /// itself.</summary>
@@ -69,8 +72,17 @@ internal static class FreeCellReachPatch {
 
     private static IEnumerable<MethodBase> TargetMethods() => Accessors();
 
-    internal static void Postfix(IBlockAccessor __instance, object[] __args) =>
-      CellSplitBlocks.Track(__instance, (BlockPos)__args[1]);
+    // Asked of the loaded world, not of the accessor: a world generation accessor exchanges on its own thread, in
+    // a column that is indexed when it loads.
+    internal static void Postfix(IBlockAccessor __instance, object[] __args) {
+      if (
+        AccessTools
+          .Field(__instance.GetType(), WorldField)
+          ?.GetValue(__instance)
+        is IWorldAccessor world
+      )
+        CellSplitBlocks.Track(world.Api, (BlockPos)__args[1]);
+    }
   }
 
   /// <summary>The overrides of <see cref="Names"/> in the loaded assemblies. They are other mods' code, so each
@@ -174,7 +186,7 @@ internal static class FreeCellReachPatch {
       if (__originalMethod.Name == nameof(Block.OnBlockRemoved))
         FreeCellReach.Forget(pos);
       else
-        FreeCellReach.Track(world.BlockAccessor, pos);
+        CellSplitBlocks.Track(world.Api, pos);
     }
   }
 }

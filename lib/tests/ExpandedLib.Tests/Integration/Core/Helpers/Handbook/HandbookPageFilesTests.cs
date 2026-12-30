@@ -118,6 +118,58 @@ public class HandbookPageFilesTests {
     Assert.Equal("Other", other.Text.TrimEnd());
   }
 
+  // The game lists every asset whose path starts with config/handbook, and each is a page of its own mod.
+  // Fails when a path outside the folder, or of another extension, is cut as a descriptor's.
+  [Theory]
+  [InlineData("config/handbook.json")]
+  [InlineData("config/handbook-x/01-intro.json")]
+  [InlineData("config/handbook/a.js")]
+  public void A_page_outside_the_folder_is_left_to_the_game(string path) {
+    var alien = new GuiHandbookTextPage {
+      pageCode = "alien",
+      Title = "title",
+      Text = "built",
+    };
+    _descriptors[new AssetLocation("alienmod", path)] = alien;
+    GuiHandbookTextPage page = Descriptor("01-intro", "othermod-intro");
+    Holds("handbook/en/01-intro.vtml", "Hello");
+    // The name config/handbook-x/01-intro.json has once a descriptor's folder is cut off it.
+    Holds("handbook/en/x/01-intro.vtml", "Alien", "alienmod");
+    Lists();
+    List<GuiHandbookPage> pages = [alien, page];
+
+    HandbookPageFiles.Fill(_capi, pages, "en");
+
+    Assert.Equal([alien, page], pages);
+    Assert.Equal("built", alien.Text);
+    Assert.Equal("Hello", page.Text.TrimEnd());
+  }
+
+  // Fails when a page file that cannot be read stops the pages after it (mutant: no catch).
+  [Fact]
+  public void A_page_file_that_cannot_be_read_leaves_the_rest() {
+    GuiHandbookTextPage bad = Descriptor("01-bad", "othermod-bad");
+    GuiHandbookTextPage page = Descriptor("02-intro", "othermod-intro");
+    IAsset asset = Substitute.For<IAsset>();
+    asset.ToText().Returns(_ => throw new System.IO.IOException("no bytes"));
+    _capi
+      .Assets.TryGet(
+        Arg.Is<AssetLocation>(l => l.Path == "handbook/en/01-bad.vtml"),
+        Arg.Any<bool>()
+      )
+      .Returns(asset);
+    Holds("handbook/en/02-intro.vtml", "Hello");
+    Lists();
+    var log = new RecordingLogger();
+    log.Expect(EnumLogType.Error, "othermod:config/handbook/01-bad.json");
+    _capi.Logger.Returns(log);
+
+    HandbookPageFiles.Fill(_capi, [bad, page], "en");
+
+    Assert.Equal("built", bad.Text);
+    Assert.Equal("Hello", page.Text.TrimEnd());
+  }
+
   [Fact]
   public void A_page_code_two_domains_give_keeps_the_first_and_is_reported() {
     // Listed in asset location order, as the game lists them; the descriptors are not.

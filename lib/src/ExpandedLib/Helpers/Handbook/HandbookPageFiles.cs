@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -18,6 +19,7 @@ internal static class HandbookPageFiles {
   internal const string FallbackLanguage = "en";
 
   private const string Descriptors = "config/handbook/";
+  private const string DescriptorType = ".json";
 
   // GuiHandbookTextPage.Init reads a shorter Text as a lang key.
   private const int LiteralLength = 255;
@@ -56,7 +58,9 @@ internal static class HandbookPageFiles {
 
   /// <summary>Gives each text page of <paramref name="pages"/> the content of its page file and
   /// composes it again. A page whose code another domain's descriptor gave first, in asset location
-  /// order, is logged as an error and taken out of <paramref name="pages"/>.</summary>
+  /// order, is logged as an error and taken out of <paramref name="pages"/>. A page of a file outside
+  /// <c>config/handbook/</c> is left as it is, as is one whose page file cannot be read or composed, which is
+  /// logged.</summary>
   /// <param name="capi">The client whose assets hold the descriptors and page files.</param>
   /// <param name="pages">The handbook's pages, those of <c>config/handbook</c> first among them
   /// and in asset location order.</param>
@@ -91,6 +95,13 @@ internal static class HandbookPageFiles {
       )
         continue;
 
+      // The game lists every asset whose path starts with config/handbook, config/handbook.json among them.
+      if (
+        !location.Path.StartsWith(Descriptors, StringComparison.Ordinal)
+        || !location.Path.EndsWith(DescriptorType, StringComparison.Ordinal)
+      )
+        continue;
+
       givers.TryAdd(descriptor.pageCode, location);
       AssetLocation first = givers[descriptor.pageCode];
       if (first.Domain != location.Domain) {
@@ -104,7 +115,7 @@ internal static class HandbookPageFiles {
         continue;
       }
 
-      string name = location.Path[Descriptors.Length..^".json".Length];
+      string name = location.Path[Descriptors.Length..^DescriptorType.Length];
       IAsset? file =
         capi.Assets.TryGet(Location(location.Domain, language, name))
         ?? capi.Assets.TryGet(
@@ -113,8 +124,18 @@ internal static class HandbookPageFiles {
       if (file == null)
         continue;
 
-      page.Text = Text(file.ToText()).PadRight(LiteralLength);
-      page.Init(capi);
+      string built = page.Text;
+      try {
+        page.Text = Text(file.ToText()).PadRight(LiteralLength);
+        page.Init(capi);
+      } catch (Exception e) {
+        page.Text = built;
+        capi.Logger.Error(
+          "The page file of {0} could not be shown; the page keeps the game's text. {1}",
+          location,
+          e
+        );
+      }
     }
   }
 }

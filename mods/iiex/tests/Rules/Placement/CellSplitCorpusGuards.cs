@@ -5,6 +5,7 @@ using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
@@ -43,6 +44,16 @@ public class CellSplitCorpusGuards(ITestOutputHelper output) {
       BlockLawGuards.Assemblies,
       BlockLawGuards.Prepare
     );
+    var tasks = new Queue<Action>();
+    world
+      .Api.Event.When(e =>
+        e.EnqueueMainThreadTask(Arg.Any<Action>(), Arg.Any<string>())
+      )
+      .Do(c => tasks.Enqueue(c.Arg<Action>()));
+    void RunTasks() {
+      while (tasks.TryDequeue(out Action? task))
+        task();
+    }
     var sites = new BlockLaws.Sites();
     var findings = new List<string>();
     var reaching = new SortedSet<string>(StringComparer.Ordinal);
@@ -59,6 +70,7 @@ public class CellSplitCorpusGuards(ITestOutputHelper output) {
         if (!plain.Place(judged: false))
           continue;
         cases++;
+        RunTasks();
         Judge(world, block, plain.At, true, reaching, findings);
         BlockLaws.EntityCase? built =
           InteractionLaw.Unplaceable(block) || block is not IFillerHost
@@ -66,6 +78,7 @@ public class CellSplitCorpusGuards(ITestOutputHelper output) {
             : BuiltStructure.Stand(world, block, sites.Next(), solid);
         if (built == null)
           continue;
+        RunTasks();
         foreach (BlockPos cell in InteractionLaw.Cells(world, built)) {
           cases++;
           Judge(

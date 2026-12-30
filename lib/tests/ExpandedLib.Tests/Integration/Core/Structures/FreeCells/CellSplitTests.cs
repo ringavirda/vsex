@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using ExpandedLib.Blocks;
+using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -160,9 +161,12 @@ public class CellSplitTests {
 
   private sealed class Holder : BlockEntity, IControlBoxSource {
     public readonly List<Cuboidf> Boxes = [];
+    public bool Broken;
 
     public IReadOnlyList<Cuboidf> ControlBoxesOf(string controlId) =>
-      controlId == "piece" ? Boxes : [];
+      Broken ? throw new System.InvalidOperationException("broken holder")
+      : controlId == "piece" ? Boxes
+      : [];
   }
 
   private const string Whole =
@@ -254,6 +258,32 @@ public class CellSplitTests {
 
     Assert.Equal([pos], FreeCellReach.OwnersOf(pos.AddCopy(2, 0, 0)));
     Assert.Empty(FreeCellReach.OwnersOf(pos.AddCopy(1, 0, 0)));
+    FreeCellReach.Forget(pos);
+  }
+
+  // Fails when a source that throws breaks the caller, or its structure is not asked again
+  // (mutant: no catch).
+  [Fact]
+  public void A_source_that_throws_is_asked_again() {
+    using var fixture = Patched();
+    using var world = new TestWorld();
+    (Bench _, Holder entity, BlockPos pos) = Standing(world, new(30600, 5, 0));
+    entity.Boxes.Add(Piece);
+    entity.Broken = true;
+    world.Log.Expect(EnumLogType.Warning, "broken holder");
+    world.Log.Expect(EnumLogType.Error, "broken holder");
+    ILogger? before = ExDefinitions.Logger;
+    ExDefinitions.Logger = world.Log;
+    try {
+      FreeCellReach.Refresh(world.Accessor, pos);
+    } finally {
+      ExDefinitions.Logger = before;
+    }
+
+    Assert.Empty(FreeCellReach.OwnersOf(pos.AddCopy(2, 0, 0)));
+    entity.Broken = false;
+    FreeCellReach.Track(world.Accessor, pos);
+    Assert.Equal([pos], FreeCellReach.OwnersOf(pos.AddCopy(2, 0, 0)));
     FreeCellReach.Forget(pos);
   }
 

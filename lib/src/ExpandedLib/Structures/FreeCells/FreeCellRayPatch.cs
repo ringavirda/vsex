@@ -78,9 +78,15 @@ internal static class FreeCellRayPatch {
   ) {
     IWorldIntersectionSupplier tester = test.bsTester;
     Block fluid = tester.blockAccessor.GetBlock(pos, BlockLayersAccess.Fluid);
-    Cuboidf[]? boxes = fluid.SideSolid.Any
-      ? fluid.GetSelectionBoxes(tester.blockAccessor, pos)
-      : tester.GetBlockIntersectionBoxes(pos);
+    Cuboidf[]? boxes = ControlBoxes.Guarded(
+      BlockIntersected(test),
+      pos,
+      () =>
+        fluid.SideSolid.Any
+          ? fluid.GetSelectionBoxes(tester.blockAccessor, pos)
+          : tester.GetBlockIntersectionBoxes(pos),
+      null
+    );
     int hit = test.hitOnSelectionBox;
     if (boxes == null || hit >= boxes.Length || boxes[hit] is not ReachBox)
       return;

@@ -1,10 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using HarmonyLib;
 using NSubstitute;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
 using Xunit;
 
 namespace ExpandedLib.Tests;
@@ -35,6 +39,16 @@ public class CellSplitAutoTests {
   private static void Place(TestWorld world, Block block, BlockPos pos) {
     world.Accessor.SetBlock(block.BlockId, pos);
     block.OnBlockPlaced(world.World, pos);
+    RunTasks(world);
+  }
+
+  // Every main thread task queued on the server so far; one run again finds nothing waiting.
+  private static void RunTasks(TestWorld world) {
+    foreach (
+      NSubstitute.Core.ICall call in world.Api.Event.ReceivedCalls().ToList()
+    )
+      if (call.GetMethodInfo().Name == nameof(IEventAPI.EnqueueMainThreadTask))
+        ((System.Action)call.GetArguments()[0]!)();
   }
 
   // Fails when placing a block that overrides its boxes does not index the cell its box reaches into.
@@ -122,11 +136,12 @@ public class CellSplitAutoTests {
     world.Register(capped);
     world.Accessor.SetBlock(capped.BlockId, at);
 
-    CellSplitBlocks.Track(world.Accessor, at);
+    CellSplitBlocks.Track(world.Api, at);
+    RunTasks(world);
     Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
 
     world.Accessor.SetBlock(0, at);
-    CellSplitBlocks.Track(world.Accessor, at);
+    CellSplitBlocks.Track(world.Api, at);
     Assert.Empty(FreeCellReach.OwnersOf(at.UpCopy()));
   }
 
@@ -155,9 +170,121 @@ public class CellSplitAutoTests {
     world.Accessor.SetBlock(capped.BlockId, at);
 
     int found = CellSplitBlocks.Scan(world.World, 1000, 2, 7, chunk);
+    RunTasks(world);
 
     Assert.Equal(1, found);
     Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
+    FreeCellReach.Forget(at);
+  }
+
+  private sealed class CappedHost : Block, IFillerHost {
+    public JsonObject? FillerOffsets => null;
+
+    public override Cuboidf[] GetSelectionBoxes(
+      IBlockAccessor blockAccessor,
+      BlockPos pos
+    ) => [new Cuboidf(0f, 0f, 0f, 1f, 1.5f, 1f)];
+  }
+
+  // Fails when a scanned block is asked inside the event, which the server raises before its accessor reads the
+  // column (mutants: Wait asks at once; Scan asks a filler host at once).
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_loaded_column_is_read_once_its_chunks_stand(bool host) {
+    using var world = new TestWorld();
+    Block block = Made(
+      host ? new CappedHost() : new Capped(),
+      "test:capped",
+      91
+    );
+    world.Register(block);
+    int size = Vintagestory.API.Config.GlobalConstants.ChunkSize;
+    BlockPos at = new(1010 * size + 5, size + 3, 7 * size + 4);
+    new CellSplitIndexing().StartServerSide(world.Api);
+
+    world.Api.Event.ChunkColumnLoaded += Raise.Event<ChunkColumnLoadedDelegate>(
+      new Vec2i(1010, 7),
+      new[] { ChunkOf(), ChunkOf(((3 * size + 4) * size + 5, block.BlockId)) }
+    );
+    Assert.Empty(FreeCellReach.OwnersOf(at.UpCopy()));
+    world.Accessor.SetBlock(block.BlockId, at);
+    RunTasks(world);
+
+    Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
+    FreeCellReach.Forget(at);
+  }
+
+  private sealed class Vast(Cuboidf box) : Block {
+    public override Cuboidf[] GetSelectionBoxes(
+      IBlockAccessor blockAccessor,
+      BlockPos pos
+    ) => [box, new Cuboidf(0f, 0f, 0f, 1f, 1.5f, 1f)];
+  }
+
+  // Fails when a box of any size is walked cell by cell (mutants: no limit in CellsOf; no check of a reversed or
+  // a NaN side, whose rows then never end).
+  [Theory]
+  [InlineData(0f, 513f, 1f, 1f)]
+  [InlineData(-600f, 0f, 1f, 1f)]
+  [InlineData(0f, 9f, 8f, 8f)]
+  [InlineData(0f, float.PositiveInfinity, 1f, 1f)]
+  [InlineData(float.NegativeInfinity, float.PositiveInfinity, 1f, 1f)]
+  [InlineData(
+    float.NegativeInfinity,
+    1f,
+    float.PositiveInfinity,
+    float.PositiveInfinity
+  )]
+  [InlineData(0f, float.PositiveInfinity, -3f, -3f)]
+  [InlineData(0f, float.PositiveInfinity, float.NaN, float.NaN)]
+  [InlineData(0f, float.PositiveInfinity, -3f, 1f)]
+  public void A_box_over_too_many_cells_is_left_to_its_own(
+    float x1,
+    float x2,
+    float y2,
+    float z2
+  ) {
+    using var fixture = Patched();
+    using var world = new TestWorld();
+    BlockPos at = new(33000, 5, 0);
+    Block vast = Made(
+      new Vast(new Cuboidf(x1, 0f, 0f, x2, y2, z2)),
+      "test:vast",
+      92
+    );
+    world.Register(vast);
+
+    Place(world, vast, at);
+
+    Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
+    Assert.Empty(FreeCellReach.OwnersOf(at.AddCopy(-1, 0, 0)));
+    Assert.Empty(FreeCellReach.OwnersOf(at.AddCopy(1, 0, 0)));
+    FreeCellReach.Forget(at);
+  }
+
+  // Fails when the limit takes a box of 512 cells (mutant: < for <=).
+  [Theory]
+  [InlineData(512f, 1f)]
+  [InlineData(8f, 8f)]
+  public void A_box_of_512_cells_is_served_to_its_end(float x2, float wide) {
+    using var fixture = Patched();
+    using var world = new TestWorld();
+    BlockPos at = new(34000, 5, 0);
+    Block vast = Made(
+      new Vast(new Cuboidf(0f, 0f, 0f, x2, wide, wide)),
+      "test:vast",
+      93
+    );
+    world.Register(vast);
+
+    Place(world, vast, at);
+
+    int far = (int)wide - 1;
+    Assert.Equal(
+      [at],
+      FreeCellReach.OwnersOf(at.AddCopy((int)x2 - 1, far, far))
+    );
     FreeCellReach.Forget(at);
   }
 
@@ -220,8 +347,14 @@ public class CellSplitAutoTests {
     world.Accessor.SetBlock(capped.BlockId, at);
     System.Reflection.Assembly.Load("VintagestoryLib");
 
-    Assert.NotEmpty(FreeCellReachPatch.Exchanged.Accessors());
-    FreeCellReachPatch.Exchanged.Postfix(world.Accessor, [capped.BlockId, at]);
+    System.Type type = FreeCellReachPatch
+      .Exchanged.Accessors()
+      .Select(m => m.DeclaringType!)
+      .First(t => t.Name == "BlockAccessorRelaxed");
+    var accessor = (IBlockAccessor)RuntimeHelpers.GetUninitializedObject(type);
+    AccessTools.Field(type, "worldAccessor").SetValue(accessor, world.World);
+    FreeCellReachPatch.Exchanged.Postfix(accessor, [capped.BlockId, at]);
+    RunTasks(world);
 
     Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
     FreeCellReach.Forget(at);

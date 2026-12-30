@@ -14,9 +14,7 @@ see the git history.
 
 ### Changed
 
-- **Recording is on where the dev tools mod is installed** (ExpandedLib.DevTools): every player may start `/exmod record`; `AllowPlayRecorder` false keeps it to players with `controlserver`. The mod's zip is a file of each exlib release.
 - **A two-handed block follows its site** (ExpandedLib): where `StandAllowed` takes no stand of the drawn hand, a placement puts down an allowed stand of the mirrored one, and sprint and right click goes only to a hand the site takes.
-
 - **Test folders of the templates** (ExpandedLib.Templates): the templates write tests into `Integration`, `Rules` and `Support`, and goldens into `Data/goldens`.
 - The test harness reads a mod's goldens from `tests/Data/goldens` when that folder exists, else from `tests/goldens`.
 - **Pressures under 1 atm** (ExpandedLib): in metric, `ExMeasure.Pressure` prints a pressure under 1 atm in kPa with one decimal, as `5.2 kPa`, and `PressureRange` prints both figures so when the limit is under 1 atm. From 1 atm on they print atm, and imperial prints psi, as before.
@@ -32,6 +30,18 @@ see the git history.
 - **Large machines and land claims** (ExpandedLib): a megablock is no longer placed with a part of its footprint in a claim where the player may not build; the right to use alone is not enough. The refusal names the owner, and the preview shows the claimed cells red.
 - **Pipes across a chunk edge** (ExpandedLib, ExpandedLib.Industry): steam or water used while the far part of a run was out of range no longer comes back when you return, and what the run gained meanwhile is kept. Two parts of a saved run that load apart each bring their own share.
 - **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".
+
+## [0.9.2] - 2026-12-30
+
+### Changed
+
+- **Recording is on where the dev tools mod is installed** (ExpandedLib.DevTools): every player may start `/exmod record`; `AllowPlayRecorder` false keeps it to players with `controlserver`. The mod's zip is a file of each exlib release.
+
+### Fixed
+
+- **Crash on opening the handbook** (ExpandedLib): with some mods installed the game crashed when a player opened the handbook, because exlib took a file of theirs for one of its own handbook pages. It leaves such files alone now, and a page it cannot read is named in the log and no longer stops the handbook.
+- **Crash beside a display block** (ExpandedLib): with Universal Display Lib installed the game crashed soon after joining a world, when a player looked at one of its blocks with an item in it, because exlib asked the block for its outline before the block had finished loading. It now waits until the block is ready, and if a block of another mod fails there, the log names it and the game goes on.
+- **Other mods' models and outlines** (ExpandedLib): a model of another mod that cannot be drawn on the ground no longer ends the game, and an outline of enormous size no longer stops it.
 
 ## [0.9.1] - 2026-12-29
 

@@ -341,25 +341,27 @@ public static class ControlBoxes {
     return found;
   }
 
+  // The most cells one box is served in, 8 x 8 x 8.
+  private const double MostCells = 512;
+
   /// <summary>The cells a box in blocks overlaps, as offsets from the cell its frame starts in; none for an
-  /// empty box.</summary>
+  /// empty box, nor for one over more than 512 cells or without end.</summary>
   internal static IEnumerable<Vec3i> CellsOf(Cuboidf box) {
-    for (
-      int x = (int)System.Math.Floor(box.X1);
-      x < System.Math.Ceiling(box.X2);
-      x++
+    double x = System.Math.Floor(box.X1);
+    double y = System.Math.Floor(box.Y1);
+    double z = System.Math.Floor(box.Z1);
+    double across = System.Math.Ceiling(box.X2) - x;
+    double up = System.Math.Ceiling(box.Y2) - y;
+    double along = System.Math.Ceiling(box.Z2) - z;
+    // A NaN edge fails every comparison, so it is refused too.
+    if (
+      !(across > 0 && up > 0 && along > 0 && across * up * along <= MostCells)
     )
-      for (
-        int y = (int)System.Math.Floor(box.Y1);
-        y < System.Math.Ceiling(box.Y2);
-        y++
-      )
-        for (
-          int z = (int)System.Math.Floor(box.Z1);
-          z < System.Math.Ceiling(box.Z2);
-          z++
-        )
-          yield return new Vec3i(x, y, z);
+      yield break;
+    for (int i = 0; i < across; i++)
+      for (int j = 0; j < up; j++)
+        for (int k = 0; k < along; k++)
+          yield return new Vec3i((int)x + i, (int)y + j, (int)z + k);
   }
 
   /// <summary>The cells of <paramref name="principal"/> that serve their own part of the extra boxes: its own

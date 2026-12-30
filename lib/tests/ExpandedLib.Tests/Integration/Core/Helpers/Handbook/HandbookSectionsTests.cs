@@ -382,6 +382,34 @@ public class HandbookSectionsTests : IDisposable {
     );
   }
 
+  private sealed class BrokenHelpBlock : Block, IHandbookOperatingHelp {
+    public HandbookControl[] GetHandbookOperatingHelp(ICoreClientAPI capi) =>
+      throw new InvalidOperationException("broken help");
+  }
+
+  // Fails when a section that throws takes the game's page with it (mutant: no catch).
+  [Fact]
+  public void A_section_that_throws_leaves_the_games_page() {
+    Block block = TestBlocks.Configure(
+      new BrokenHelpBlock(),
+      "stub:brokenhelp",
+      97
+    );
+    _world.Log.Expect(EnumLogType.Error, "stub:brokenhelp");
+    RichTextComponentBase[] built = [];
+    RichTextComponentBase[] page = built;
+
+    HandbookSectionsPatch.Postfix(
+      new DummySlot(new ItemStack(block)),
+      _world.ClientApi,
+      _ => true,
+      ref page
+    );
+
+    Assert.Same(built, page);
+    Assert.Single(_world.Log.Errors, e => e.Contains("broken help"));
+  }
+
   private sealed class RepeatedHelpBlock : Block, IHandbookOperatingHelp {
     public HandbookControl[] GetHandbookOperatingHelp(ICoreClientAPI capi) =>
       [
