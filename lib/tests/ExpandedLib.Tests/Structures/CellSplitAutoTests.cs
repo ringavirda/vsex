@@ -6,7 +6,9 @@ using ExpandedLib.Testing;
 using HarmonyLib;
 using NSubstitute;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
 using Xunit;
 
 namespace ExpandedLib.Tests;
@@ -172,6 +174,111 @@ public class CellSplitAutoTests {
 
     Assert.Equal(1, found);
     Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
+    FreeCellReach.Forget(at);
+  }
+
+  private sealed class CappedHost : Block, IFillerHost {
+    public JsonObject? FillerOffsets => null;
+
+    public override Cuboidf[] GetSelectionBoxes(
+      IBlockAccessor blockAccessor,
+      BlockPos pos
+    ) => [new Cuboidf(0f, 0f, 0f, 1f, 1.5f, 1f)];
+  }
+
+  // The server raises the event before its chunk table holds the column, so the accessor reads air until then.
+  // Fails when a scanned block is asked inside the event (mutants: Index never waits; a filler host is
+  // indexed at once).
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_loaded_column_is_read_once_its_chunks_stand(bool host) {
+    using var world = new TestWorld();
+    Block block = Made(
+      host ? new CappedHost() : new Capped(),
+      "test:capped",
+      91
+    );
+    world.Register(block);
+    int size = Vintagestory.API.Config.GlobalConstants.ChunkSize;
+    BlockPos at = new(1010 * size + 5, size + 3, 7 * size + 4);
+    new CellSplitIndexing().StartServerSide(world.Api);
+
+    world.Api.Event.ChunkColumnLoaded += Raise.Event<ChunkColumnLoadedDelegate>(
+      new Vec2i(1010, 7),
+      new[] { ChunkOf(), ChunkOf(((3 * size + 4) * size + 5, block.BlockId)) }
+    );
+    Assert.Empty(FreeCellReach.OwnersOf(at.UpCopy()));
+    world.Accessor.SetBlock(block.BlockId, at);
+    RunTasks(world);
+
+    Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
+    FreeCellReach.Forget(at);
+  }
+
+  private sealed class Vast(Cuboidf box) : Block {
+    public override Cuboidf[] GetSelectionBoxes(
+      IBlockAccessor blockAccessor,
+      BlockPos pos
+    ) => [box, new Cuboidf(0f, 0f, 0f, 1f, 1.5f, 1f)];
+  }
+
+  // Fails when a box of any size is walked cell by cell, or takes the block's other boxes with it
+  // (mutants: no limit in CellsOf; no check of a reversed or a NaN side, whose rows then never end).
+  [Theory]
+  [InlineData(0f, 513f, 1f)]
+  [InlineData(-600f, 0f, 1f)]
+  [InlineData(0f, 9f, 8f)]
+  [InlineData(0f, float.PositiveInfinity, 1f)]
+  [InlineData(float.NegativeInfinity, float.PositiveInfinity, 1f)]
+  [InlineData(float.NegativeInfinity, 1f, float.PositiveInfinity)]
+  [InlineData(0f, float.PositiveInfinity, -3f)]
+  [InlineData(0f, float.PositiveInfinity, float.NaN)]
+  public void A_box_over_too_many_cells_is_left_to_its_own(
+    float x1,
+    float x2,
+    float wide
+  ) {
+    using var fixture = Patched();
+    using var world = new TestWorld();
+    BlockPos at = new(33000, 5, 0);
+    Block vast = Made(
+      new Vast(new Cuboidf(x1, 0f, 0f, x2, wide, wide)),
+      "test:vast",
+      92
+    );
+    world.Register(vast);
+
+    Place(world, vast, at);
+
+    Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
+    Assert.Empty(FreeCellReach.OwnersOf(at.AddCopy(-1, 0, 0)));
+    Assert.Empty(FreeCellReach.OwnersOf(at.AddCopy(1, 0, 0)));
+    FreeCellReach.Forget(at);
+  }
+
+  // Fails when the limit takes a box of 512 cells (mutant: < for <=).
+  [Theory]
+  [InlineData(512f, 1f)]
+  [InlineData(8f, 8f)]
+  public void A_box_of_512_cells_is_served_to_its_end(float x2, float wide) {
+    using var fixture = Patched();
+    using var world = new TestWorld();
+    BlockPos at = new(34000, 5, 0);
+    Block vast = Made(
+      new Vast(new Cuboidf(0f, 0f, 0f, x2, wide, wide)),
+      "test:vast",
+      93
+    );
+    world.Register(vast);
+
+    Place(world, vast, at);
+
+    int far = (int)wide - 1;
+    Assert.Equal(
+      [at],
+      FreeCellReach.OwnersOf(at.AddCopy((int)x2 - 1, far, far))
+    );
     FreeCellReach.Forget(at);
   }
 

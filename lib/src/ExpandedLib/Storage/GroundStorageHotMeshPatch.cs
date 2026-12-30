@@ -95,6 +95,7 @@ internal static class GroundStorageHotMeshPatch {
     );
   }
 
+  // The mesh is made by the item's own mod, and an exception in a main thread task ends the client.
   private static void Upload(
     ICoreClientAPI capi,
     BlockEntityGroundStorage be,
@@ -103,8 +104,16 @@ internal static class GroundStorageHotMeshPatch {
     MeshData mesh,
     int index
   ) {
-    MultiTextureMeshRef meshRef = capi.Render.UploadMultiTextureMesh(mesh);
-    uploaded[key] = meshRef;
-    be.MeshRefs[index] = meshRef;
+    try {
+      MultiTextureMeshRef meshRef = capi.Render.UploadMultiTextureMesh(mesh);
+      uploaded[key] = meshRef;
+      be.MeshRefs[index] = meshRef;
+    } catch (System.Exception e) {
+      capi.Logger.Error(
+        "The mesh of {0} on the ground could not be uploaded; a hot piece keeps the default mesh. {1}",
+        key,
+        e
+      );
+    }
   }
 }

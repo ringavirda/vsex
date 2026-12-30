@@ -242,7 +242,20 @@ internal static class BodySections {
       .GetOrAdd(at.Copy(), _ => new Placed());
     if (placed.Block != block) {
       placed.ByContent.Clear();
-      placed.Cells =
+      placed.Cells = CellsAt(world, at, block);
+      placed.Block = block;
+    }
+    return placed.Cells.Count > 1 ? placed : null;
+  }
+
+  // The footprint may be another mod's code, and an exception of it would leave the rest of the chunk undrawn.
+  private static HashSet<Vec3i> CellsAt(
+    IWorldAccessor world,
+    BlockPos at,
+    Block block
+  ) {
+    try {
+      return
       [
         new(0, 0, 0),
         .. MegablockFootprint
@@ -254,9 +267,15 @@ internal static class BodySections {
             c.Pos.Z - at.Z
           )),
       ];
-      placed.Block = block;
+    } catch (Exception e) {
+      world.Logger.Error(
+        "The footprint of {0} at {1} could not be read, so its body is drawn whole and lit from one cell: {2}",
+        block.Code,
+        at,
+        e
+      );
+      return [new(0, 0, 0)];
     }
-    return placed.Cells.Count > 1 ? placed : null;
   }
 
   private static bool Quads(MeshData mesh) =>

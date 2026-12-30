@@ -14,8 +14,9 @@ namespace ExpandedLib.Structures;
 /// when one is placed, removed, changed or loads in a chunk. Blocks of the game's own domain are never
 /// judged.</summary>
 /// <remarks>A structure's principal and fillers, and a block whose entity is an <see cref="IControlBoxSource"/>,
-/// are indexed at once. Any other block runs its own mod's code to give its boxes, which may need an entity that
-/// has finished initialising, so it is asked by a main thread task queued then.</remarks>
+/// are indexed at once, but for one without an entity in a loading chunk. Any other block runs its own mod's code
+/// to give its boxes, which may need an entity that has finished initialising, so it is asked by a main thread task
+/// queued then.</remarks>
 internal static class CellSplitBlocks {
   private const string GameDomain = "game";
   private const float Margin = 1e-4f;
@@ -57,7 +58,8 @@ internal static class CellSplitBlocks {
 
   /// <summary>The cells <paramref name="box"/>, in blocks from its own cell's min corner, covers beyond a margin of
   /// 1e-4 block at each face, so a box that meets a face to within float error stays in its cell.</summary>
-  /// <returns>Offsets from the box's own cell; empty for a box thinner than the margin.</returns>
+  /// <returns>Offsets from the box's own cell; empty for a box thinner than the margin, and for one
+  /// <see cref="ControlBoxes.CellsOf"/> finds too large.</returns>
   internal static IEnumerable<Vec3i> Covered(Cuboidf box) =>
     ControlBoxes.CellsOf(
       new Cuboidf(
@@ -122,6 +124,10 @@ internal static class CellSplitBlocks {
       FreeCellReach.Track(api.World.BlockAccessor, pos);
       return;
     }
+    Wait(api, pos);
+  }
+
+  private static void Wait(ICoreAPI api, BlockPos pos) {
     HashSet<BlockPos> waiting = Waiting.GetOrCreateValue(api);
     lock (waiting) {
       bool queued = waiting.Count > 0;
@@ -146,13 +152,14 @@ internal static class CellSplitBlocks {
   }
 
   /// <summary>Indexes every block in <paramref name="chunk"/> that <see cref="Gives"/> boxes and has no
-  /// block entity, whose initialisation would index it.</summary>
+  /// block entity, whose initialisation would index it, by a queued task: the server names a chunk before its
+  /// block accessor reads it.</summary>
   /// <param name="world">Reads the registry and the blocks.</param>
   /// <param name="chunkX">The chunk's x index.</param>
   /// <param name="chunkY">The chunk's y index, dimension included.</param>
   /// <param name="chunkZ">The chunk's z index.</param>
   /// <param name="chunk">The loaded chunk.</param>
-  /// <returns>How many blocks were handed to <see cref="Index"/>.</returns>
+  /// <returns>How many blocks wait to be indexed.</returns>
   internal static int Scan(
     IWorldAccessor world,
     int chunkX,
@@ -178,7 +185,7 @@ internal static class CellSplitBlocks {
         chunkZ * size + i / size % size,
         y / BlockPos.DimensionBoundary
       );
-      Index(world.Api, pos, world.GetBlock(chunk.Data[i]), null);
+      Wait(world.Api, pos);
       found++;
     }
     return found;
