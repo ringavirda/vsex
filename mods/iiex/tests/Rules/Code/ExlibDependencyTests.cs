@@ -1,7 +1,7 @@
-using System;
 using System.IO;
 using System.Text.Json;
 using ExpandedLib.Testing;
+using Vintagestory.API.Config;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -33,7 +33,7 @@ public class ExlibDependencyTests {
       .GetString();
 
     Assert.True(
-      Version.Parse(floor!) <= Version.Parse(VersionOf(Modinfo("exlib"))!),
+      GameVersion.IsAtLeastVersion(VersionOf(Modinfo("exlib")), floor),
       $"iiex asks for exlib {floor}, above this tree's version."
     );
   }
