@@ -186,9 +186,8 @@ public class CellSplitAutoTests {
     ) => [new Cuboidf(0f, 0f, 0f, 1f, 1.5f, 1f)];
   }
 
-  // The server raises the event before its chunk table holds the column, so the accessor reads air until then.
-  // Fails when a scanned block is asked inside the event (mutants: Index never waits; a filler host is
-  // indexed at once).
+  // Fails when a scanned block is asked inside the event, which the server raises before its accessor reads the
+  // column (mutants: Wait asks at once; Scan asks a filler host at once).
   [Theory]
   [InlineData(false)]
   [InlineData(true)]
@@ -223,8 +222,8 @@ public class CellSplitAutoTests {
     ) => [box, new Cuboidf(0f, 0f, 0f, 1f, 1.5f, 1f)];
   }
 
-  // Fails when a box of any size is walked cell by cell, or takes the block's other boxes with it
-  // (mutants: no limit in CellsOf; no check of a reversed or a NaN side, whose rows then never end).
+  // Fails when a box of any size is walked cell by cell (mutants: no limit in CellsOf; no check of a reversed or
+  // a NaN side, whose rows then never end).
   [Theory]
   [InlineData(0f, 513f, 1f)]
   [InlineData(-600f, 0f, 1f)]

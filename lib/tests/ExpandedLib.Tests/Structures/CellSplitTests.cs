@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using ExpandedLib.Blocks;
+using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -269,8 +270,14 @@ public class CellSplitTests {
     (Bench _, Holder entity, BlockPos pos) = Standing(world, new(30600, 5, 0));
     entity.Boxes.Add(Piece);
     entity.Broken = true;
-
-    FreeCellReach.Refresh(world.Accessor, pos);
+    world.Log.Expect(EnumLogType.Warning, "broken holder");
+    ILogger? before = ExDefinitions.Logger;
+    ExDefinitions.Logger = world.Log;
+    try {
+      FreeCellReach.Refresh(world.Accessor, pos);
+    } finally {
+      ExDefinitions.Logger = before;
+    }
 
     Assert.Empty(FreeCellReach.OwnersOf(pos.AddCopy(2, 0, 0)));
     entity.Broken = false;
