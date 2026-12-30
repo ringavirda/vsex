@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using HarmonyLib;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -35,6 +37,16 @@ public class CellSplitAutoTests {
   private static void Place(TestWorld world, Block block, BlockPos pos) {
     world.Accessor.SetBlock(block.BlockId, pos);
     block.OnBlockPlaced(world.World, pos);
+    RunTasks(world);
+  }
+
+  // Every main thread task queued on the server so far; one run again finds nothing waiting.
+  private static void RunTasks(TestWorld world) {
+    foreach (
+      NSubstitute.Core.ICall call in world.Api.Event.ReceivedCalls().ToList()
+    )
+      if (call.GetMethodInfo().Name == nameof(IEventAPI.EnqueueMainThreadTask))
+        ((System.Action)call.GetArguments()[0]!)();
   }
 
   // Fails when placing a block that overrides its boxes does not index the cell its box reaches into.
@@ -122,11 +134,12 @@ public class CellSplitAutoTests {
     world.Register(capped);
     world.Accessor.SetBlock(capped.BlockId, at);
 
-    CellSplitBlocks.Track(world.Accessor, at);
+    CellSplitBlocks.Track(world.Api, at);
+    RunTasks(world);
     Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
 
     world.Accessor.SetBlock(0, at);
-    CellSplitBlocks.Track(world.Accessor, at);
+    CellSplitBlocks.Track(world.Api, at);
     Assert.Empty(FreeCellReach.OwnersOf(at.UpCopy()));
   }
 
@@ -155,6 +168,7 @@ public class CellSplitAutoTests {
     world.Accessor.SetBlock(capped.BlockId, at);
 
     int found = CellSplitBlocks.Scan(world.World, 1000, 2, 7, chunk);
+    RunTasks(world);
 
     Assert.Equal(1, found);
     Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
@@ -220,8 +234,14 @@ public class CellSplitAutoTests {
     world.Accessor.SetBlock(capped.BlockId, at);
     System.Reflection.Assembly.Load("VintagestoryLib");
 
-    Assert.NotEmpty(FreeCellReachPatch.Exchanged.Accessors());
-    FreeCellReachPatch.Exchanged.Postfix(world.Accessor, [capped.BlockId, at]);
+    System.Type type = FreeCellReachPatch
+      .Exchanged.Accessors()
+      .Select(m => m.DeclaringType!)
+      .First(t => t.Name == "BlockAccessorRelaxed");
+    var accessor = (IBlockAccessor)RuntimeHelpers.GetUninitializedObject(type);
+    AccessTools.Field(type, "worldAccessor").SetValue(accessor, world.World);
+    FreeCellReachPatch.Exchanged.Postfix(accessor, [capped.BlockId, at]);
+    RunTasks(world);
 
     Assert.Equal([at], FreeCellReach.OwnersOf(at.UpCopy()));
     FreeCellReach.Forget(at);

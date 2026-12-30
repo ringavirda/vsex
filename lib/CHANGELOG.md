@@ -5,6 +5,13 @@ All notable changes to this mod are documented here. The format is based on
 [Semantic Versioning](https://semver.org/). For changes before this file existed,
 see the git history.
 
+## [0.9.2] - 2026-12-30
+
+### Fixed
+
+- **Crash as the handbook loads** (ExpandedLib): with some mods installed the game crashed on joining a world, because exlib took a handbook page of theirs for one of its own kind. It leaves such pages alone now, and a page it cannot read is named in the log and no longer stops the handbook.
+- **Crash on looking at a display block** (ExpandedLib): the game crashed when a player looked at a block of Universal Display Lib, because exlib asked the block for its outline before the block had finished loading. It now waits until the block is ready, and if a block of another mod fails there, the log names it and the block goes on working.
+
 ## [0.9.1] - 2026-12-29
 
 ### Fixed

@@ -53,6 +53,7 @@ public class ExWorldStateTests {
       "the tesselation thread's pass, set as a cell starts and cleared in its finalizer",
     ["ExpandedLib.Structures.CellSplitBlocks.Judged"] = WeakByWorld,
     ["ExpandedLib.Structures.CellSplitBlocks.Ids"] = WeakByWorld,
+    ["ExpandedLib.Structures.CellSplitBlocks.Waiting"] = WeakByWorld,
     ["ExpandedLib.Structures.BlockLayouts.Read"] = WeakByWorld,
     ["ExpandedLib.Structures.BlockLayouts.Motions"] = WeakByWorld,
     ["ExpandedLib.Structures.StructureFillers.Parsed"] = WeakByWorld,

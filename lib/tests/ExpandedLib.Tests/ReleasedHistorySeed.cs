@@ -36,5 +36,6 @@ public static class ReleasedHistorySeed {
     ReleasedHistory.Register("exlib", "0.8.4", []);
     ReleasedHistory.Register("exlib", "0.9.0", []);
     ReleasedHistory.Register("exlib", "0.9.1", []);
+    ReleasedHistory.Register("exlib", "0.9.2", []);
   }
 }

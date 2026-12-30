@@ -13,6 +13,9 @@ namespace ExpandedLib.Structures;
 /// indexing of those blocks into <see cref="FreeCellReach"/> where no block entity initialises to do it:
 /// when one is placed, removed, changed or loads in a chunk. Blocks of the game's own domain are never
 /// judged.</summary>
+/// <remarks>A structure's principal and fillers, and a block whose entity is an <see cref="IControlBoxSource"/>,
+/// are indexed at once. Any other block runs its own mod's code to give its boxes, which may need an entity that
+/// has finished initialising, so it is asked by a main thread task queued then.</remarks>
 internal static class CellSplitBlocks {
   private const string GameDomain = "game";
   private const float Margin = 1e-4f;
@@ -20,6 +23,12 @@ internal static class CellSplitBlocks {
   private static readonly ConditionalWeakTable<Block, object> Judged = new();
   private static readonly ConditionalWeakTable<IWorldAccessor, int[]> Ids =
     new();
+
+  // The positions one queued task of each side will ask.
+  private static readonly ConditionalWeakTable<
+    ICoreAPI,
+    HashSet<BlockPos>
+  > Waiting = new();
   private static readonly object Yes = new();
   private static readonly object No = new();
 
@@ -82,13 +91,58 @@ internal static class CellSplitBlocks {
       FreeCellReach.Track(accessor, pos);
   }
 
-  /// <summary>Indexes <paramref name="pos"/> when the block there <see cref="Gives"/> boxes.</summary>
-  internal static void Track(IBlockAccessor accessor, BlockPos pos) {
+  /// <summary>Indexes <paramref name="pos"/> when the block there <see cref="Gives"/> boxes, and drops its index
+  /// when the cell is empty.</summary>
+  internal static void Track(ICoreAPI api, BlockPos pos) {
+    IBlockAccessor accessor = api.World.BlockAccessor;
     Block block = accessor.GetBlock(pos);
     if (Gives(block))
-      FreeCellReach.Track(accessor, pos);
+      Index(api, pos, block, accessor.GetBlockEntity(pos));
     else if (block.Id == 0)
       FreeCellReach.Forget(pos);
+  }
+
+  /// <summary>Indexes <paramref name="block"/> at <paramref name="pos"/>: at once, or by a queued task for a
+  /// block that runs its own mod's code. A position waiting already is not queued twice.</summary>
+  /// <param name="api">The side the block stands on.</param>
+  /// <param name="pos">The block's position, dimension included; copied when it waits.</param>
+  /// <param name="block">The block standing there.</param>
+  /// <param name="entity">Its block entity, or null.</param>
+  internal static void Index(
+    ICoreAPI api,
+    BlockPos pos,
+    Block block,
+    BlockEntity? entity
+  ) {
+    if (
+      !Gives(block)
+      || block is IFillerHost or BlockStructureFiller
+      || ControlBoxes.HasExtras(entity)
+    ) {
+      FreeCellReach.Track(api.World.BlockAccessor, pos);
+      return;
+    }
+    HashSet<BlockPos> waiting = Waiting.GetOrCreateValue(api);
+    lock (waiting) {
+      bool queued = waiting.Count > 0;
+      waiting.Add(pos.Copy());
+      if (queued)
+        return;
+    }
+    api.Event.EnqueueMainThreadTask(
+      () => AskWaiting(api, waiting),
+      "exlib-cellsplit"
+    );
+  }
+
+  private static void AskWaiting(ICoreAPI api, HashSet<BlockPos> waiting) {
+    BlockPos[] due;
+    lock (waiting) {
+      due = [.. waiting];
+      waiting.Clear();
+    }
+    foreach (BlockPos pos in due)
+      FreeCellReach.Track(api.World.BlockAccessor, pos);
   }
 
   /// <summary>Indexes every block in <paramref name="chunk"/> that <see cref="Gives"/> boxes and has no
@@ -98,7 +152,7 @@ internal static class CellSplitBlocks {
   /// <param name="chunkY">The chunk's y index, dimension included.</param>
   /// <param name="chunkZ">The chunk's z index.</param>
   /// <param name="chunk">The loaded chunk.</param>
-  /// <returns>How many blocks were handed to <see cref="FreeCellReach.Track"/>.</returns>
+  /// <returns>How many blocks were handed to <see cref="Index"/>.</returns>
   internal static int Scan(
     IWorldAccessor world,
     int chunkX,
@@ -124,7 +178,7 @@ internal static class CellSplitBlocks {
         chunkZ * size + i / size % size,
         y / BlockPos.DimensionBoundary
       );
-      FreeCellReach.Track(world.BlockAccessor, pos);
+      Index(world.Api, pos, world.GetBlock(chunk.Data[i]), null);
       found++;
     }
     return found;

@@ -21,7 +21,6 @@ internal sealed class CellSplitIndexing : ModSystem {
       if (reason == EnumChunkDirtyReason.NewlyLoaded)
         CellSplitBlocks.Scan(api.World, coord.X, coord.Y, coord.Z, chunk);
     };
-    api.Event.BlockChanged += (pos, _) =>
-      CellSplitBlocks.Track(api.World.BlockAccessor, pos);
+    api.Event.BlockChanged += (pos, _) => CellSplitBlocks.Track(api, pos);
   }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ExpandedLib.Catalogues;
 using HarmonyLib;
@@ -8,7 +9,8 @@ using Vintagestory.GameContent;
 namespace ExpandedLib.Helpers;
 
 /// <summary>Adds the generated process lists to an item's handbook page, joined to vanilla's own Created by and
-/// Ingredient for sections, then the generated sections of <see cref="HandbookSections"/>.</summary>
+/// Ingredient for sections, then the generated sections of <see cref="HandbookSections"/>. When one of them
+/// throws, the failure is logged and the page stays as the game made it.</summary>
 [HarmonyPatch(
   typeof(CollectibleBehaviorHandbookTextAndExtraInfo),
   nameof(CollectibleBehaviorHandbookTextAndExtraInfo.GetHandbookInfo)
@@ -24,7 +26,24 @@ internal static class HandbookSectionsPatch {
     if (collectible == null)
       return;
 
-    var page = new List<RichTextComponentBase>(__result);
+    try {
+      __result = WithSections(capi, collectible, openDetailPageFor, __result);
+    } catch (Exception e) {
+      capi.Logger.Error(
+        "The handbook sections of {0} could not be made: {1}",
+        collectible.Code,
+        e
+      );
+    }
+  }
+
+  private static RichTextComponentBase[] WithSections(
+    ICoreClientAPI capi,
+    CollectibleObject collectible,
+    ActionConsumable<string> openDetailPageFor,
+    RichTextComponentBase[] built
+  ) {
+    var page = new List<RichTextComponentBase>(built);
     foreach (
       HandbookSection list in HandbookSections.ProcessLists(capi, collectible)
     )
@@ -35,8 +54,7 @@ internal static class HandbookSectionsPatch {
       openDetailPageFor,
       page
     );
-    if (page.Count > __result.Length)
-      __result = [.. page];
+    return page.Count > built.Length ? [.. page] : built;
   }
 
   internal static string PageCode(ICoreClientAPI capi, ItemStack stack) =>

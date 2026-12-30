@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
 using ExpandedLib.Blocks;
+using ExpandedLib.Definitions;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -12,7 +13,8 @@ namespace ExpandedLib.Structures;
 /// fillers is placed or loads, on either side; an entry left by a structure that is gone answers nothing,
 /// since the carrying cell is read again at use. <see cref="OwnersOf"/> is safe from any thread.</summary>
 /// <remarks>A block of a mod's domain whose selection boxes reach past its cell is indexed without a call, when
-/// it is placed, loads, changes or is removed. What a structure gives at runtime is indexed when it changes, by a call: <see cref="Refresh"/> from
+/// it is placed, loads, changes or is removed (<see cref="CellSplitBlocks"/> says when it is asked). A block
+/// whose own code throws is left out, logged once per block code, and asked again the next time. What a structure gives at runtime is indexed when it changes, by a call: <see cref="Refresh"/> from
 /// the block entity that gives it, or <see cref="Track"/> for a structure whose generated tables or
 /// <see cref="IControlBoxSource"/> reach. A walk then reads only the reached cell's owners, never every
 /// source.</remarks>
@@ -36,6 +38,9 @@ public static class FreeCellReach {
       (BlockPos Owner, BlockPos Reached)[] Pairs
     )
   > Indexed = new();
+
+  // The codes of the blocks whose box code threw in this world.
+  private static readonly ConcurrentDictionary<string, byte> Reported = new();
 
   private static int _cells;
 
@@ -93,13 +98,27 @@ public static class FreeCellReach {
     )
       return;
     int angle = AngleOf(block);
-    List<(BlockPos Owner, BlockPos Reached)> found =
-    [
-      .. ControlBoxes.ReachesOf(block, principal),
-      .. ControlBoxes.ExtraReachesOf(block, entity, principal),
-    ];
+    List<(BlockPos Owner, BlockPos Reached)> found = [];
+    bool whole = true;
+    void Add(Block asked, System.Action<List<(BlockPos, BlockPos)>> into) {
+      var own = new List<(BlockPos, BlockPos)>();
+      try {
+        into(own);
+        found.AddRange(own);
+      } catch (System.Exception error) {
+        whole = false;
+        Failed(asked, principal, error);
+      }
+    }
+    Add(
+      block,
+      into => {
+        into.AddRange(ControlBoxes.ReachesOf(block, principal));
+        into.AddRange(ControlBoxes.ExtraReachesOf(block, entity, principal));
+      }
+    );
     if (scan) {
-      AddOverhangs(block, accessor, principal, found);
+      Add(block, into => AddOverhangs(block, accessor, principal, into));
       foreach (
         (BlockPos cell, bool overhangs) in ControlBoxes.RowCellsOf(
           block,
@@ -108,16 +127,32 @@ public static class FreeCellReach {
       ) {
         Block standing = accessor.GetBlock(cell);
         if (overhangs || standing is not BlockStructureFiller)
-          AddOverhangs(standing, accessor, cell, found);
+          Add(standing, into => AddOverhangs(standing, accessor, cell, into));
       }
     }
     (BlockPos Owner, BlockPos Reached)[] pairs = [.. found];
     lock (Gate) {
       Release(key);
-      Indexed[key] = (block.Id, angle, scan, pairs);
+      // Block id 0 stands for no block, so what threw is asked again.
+      Indexed[key] = (whole ? block.Id : 0, angle, scan, pairs);
       foreach ((BlockPos owner, BlockPos reached) in pairs)
         AddOwner(Key(reached), Key(owner));
     }
+  }
+
+  private static void Failed(
+    Block block,
+    BlockPos principal,
+    System.Exception error
+  ) {
+    string code = block.Code?.ToString() ?? "";
+    if (Reported.TryAdd(code, 0))
+      ExDefinitions.Logger?.Warning(
+        "[exlib] The selection boxes of {0} for {1} could not be read; what of them reaches past the cell does not answer the mouse. {2}",
+        code,
+        principal,
+        error
+      );
   }
 
   private static void AddOverhangs(
@@ -193,6 +228,7 @@ public static class FreeCellReach {
   internal static void ResetForWorld() {
     lock (Gate) {
       Indexed.Clear();
+      Reported.Clear();
       OwnersByCell.Clear();
       Volatile.Write(ref _cells, 0);
     }
