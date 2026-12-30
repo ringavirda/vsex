@@ -271,6 +271,7 @@ public class CellSplitTests {
     entity.Boxes.Add(Piece);
     entity.Broken = true;
     world.Log.Expect(EnumLogType.Warning, "broken holder");
+    world.Log.Expect(EnumLogType.Error, "broken holder");
     ILogger? before = ExDefinitions.Logger;
     ExDefinitions.Logger = world.Log;
     try {
