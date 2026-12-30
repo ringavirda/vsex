@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Text.Json;
 using ExpandedLib.Testing;
@@ -6,8 +7,9 @@ using Xunit;
 namespace IronIndustryExpanded.Tests;
 
 /// <summary>
-/// Ties modinfo.json's <c>exlib</c> dependency floor to the version in ExpandedLib's own
-/// <c>modinfo.json</c>, which the package rows of the build are read from.
+/// Holds modinfo.json's <c>exlib</c> dependency floor to at most the version in ExpandedLib's own
+/// <c>modinfo.json</c>, which the package rows of the build are read from. A published mod keeps the
+/// floor it was released with.
 /// </summary>
 public class ExlibDependencyTests {
   /// <summary>The <c>version</c> of a <c>modinfo.json</c>'s text, or null when it holds none; a
@@ -23,14 +25,17 @@ public class ExlibDependencyTests {
     File.ReadAllText(Path.Combine(RepoPaths.Src(mod), "modinfo.json"));
 
   [Fact]
-  public void The_exlib_floor_matches_the_ExpandedLib_version() {
+  public void The_exlib_floor_is_not_above_the_ExpandedLib_version() {
     using JsonDocument doc = JsonDocument.Parse(Modinfo("iiex"));
     string? floor = doc
       .RootElement.GetProperty("dependencies")
       .GetProperty("exlib")
       .GetString();
 
-    Assert.Equal(VersionOf(Modinfo("exlib")), floor);
+    Assert.True(
+      Version.Parse(floor!) <= Version.Parse(VersionOf(Modinfo("exlib"))!),
+      $"iiex asks for exlib {floor}, above this tree's version."
+    );
   }
 
   // Fails when VersionOf reads a dependency's floor or finds a version that is absent.
