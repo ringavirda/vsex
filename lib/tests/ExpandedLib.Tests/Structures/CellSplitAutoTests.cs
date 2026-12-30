@@ -225,24 +225,31 @@ public class CellSplitAutoTests {
   // Fails when a box of any size is walked cell by cell (mutants: no limit in CellsOf; no check of a reversed or
   // a NaN side, whose rows then never end).
   [Theory]
-  [InlineData(0f, 513f, 1f)]
-  [InlineData(-600f, 0f, 1f)]
-  [InlineData(0f, 9f, 8f)]
-  [InlineData(0f, float.PositiveInfinity, 1f)]
-  [InlineData(float.NegativeInfinity, float.PositiveInfinity, 1f)]
-  [InlineData(float.NegativeInfinity, 1f, float.PositiveInfinity)]
-  [InlineData(0f, float.PositiveInfinity, -3f)]
-  [InlineData(0f, float.PositiveInfinity, float.NaN)]
+  [InlineData(0f, 513f, 1f, 1f)]
+  [InlineData(-600f, 0f, 1f, 1f)]
+  [InlineData(0f, 9f, 8f, 8f)]
+  [InlineData(0f, float.PositiveInfinity, 1f, 1f)]
+  [InlineData(float.NegativeInfinity, float.PositiveInfinity, 1f, 1f)]
+  [InlineData(
+    float.NegativeInfinity,
+    1f,
+    float.PositiveInfinity,
+    float.PositiveInfinity
+  )]
+  [InlineData(0f, float.PositiveInfinity, -3f, -3f)]
+  [InlineData(0f, float.PositiveInfinity, float.NaN, float.NaN)]
+  [InlineData(0f, float.PositiveInfinity, -3f, 1f)]
   public void A_box_over_too_many_cells_is_left_to_its_own(
     float x1,
     float x2,
-    float wide
+    float y2,
+    float z2
   ) {
     using var fixture = Patched();
     using var world = new TestWorld();
     BlockPos at = new(33000, 5, 0);
     Block vast = Made(
-      new Vast(new Cuboidf(x1, 0f, 0f, x2, wide, wide)),
+      new Vast(new Cuboidf(x1, 0f, 0f, x2, y2, z2)),
       "test:vast",
       92
     );
