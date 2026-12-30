@@ -9,8 +9,9 @@ see the git history.
 
 ### Fixed
 
-- **Crash as the handbook loads** (ExpandedLib): with some mods installed the game crashed on joining a world, because exlib took a handbook page of theirs for one of its own kind. It leaves such pages alone now, and a page it cannot read is named in the log and no longer stops the handbook.
-- **Crash on looking at a display block** (ExpandedLib): the game crashed when a player looked at a block of Universal Display Lib, because exlib asked the block for its outline before the block had finished loading. It now waits until the block is ready, and if a block of another mod fails there, the log names it and the block goes on working.
+- **Crash on opening the handbook** (ExpandedLib): with some mods installed the game crashed when a player opened the handbook, because exlib took a file of theirs for one of its own handbook pages. It leaves such files alone now, and a page it cannot read is named in the log and no longer stops the handbook.
+- **Crash beside a display block** (ExpandedLib): with Universal Display Lib installed the game crashed soon after joining a world, when a player looked at one of its blocks with an item in it, because exlib asked the block for its outline before the block had finished loading. It now waits until the block is ready, and if a block of another mod fails there, the log names it and the game goes on.
+- **Other mods' models and outlines** (ExpandedLib): a model of another mod that cannot be drawn on the ground no longer ends the game, and an outline of enormous size no longer stops it.
 
 ## [0.9.1] - 2026-12-29
 
