@@ -14,7 +14,7 @@ Once your furnaces are running, pig iron is cheap, and you can cast a good part 
 :::
 
 :::have
-- :pic{name=castcolumn.webp alt="Two cast iron columns with a beam between them"} :item[iiex:castiron-column-round-shaft]
+- :pic{name=castcolumn.webp alt="Two cast iron columns carrying a beam"} :item[iiex:castiron-column-round-shaft]
 - :pic{item="iiex:castplate-casing"} :item[iiex:castplate-casing]
 - :pic{block="iiex:castiron-floor-fire"} :item[iiex:castiron-floor-fire]
 - :pic{block="iiex:castiron-beam-n"} :item[iiex:castiron-beam-n]

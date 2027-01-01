@@ -60,7 +60,7 @@ A casting could be spoiled before it had carried anything. Iron shrinks as it co
 
 He was angriest about columns. To save time, many foundries cast the heavy foot and its mouldings in one piece with the shaft, and such castings were found "to have separated at places where abrupt changes have occurred in the outline" (Bolland p. 85).
 
-![Two of our columns with a beam between them. Each length is a casting of its own, and the rings where they meet are bolted on.](images/castcolumn.webp)
+![Two of our columns carrying a beam. Each length is a casting of its own, and the rings where they meet are bolted on.](images/castcolumn.webp)
 
 Our [columns](/current/iiex/parts/column/) are put together from a foot, a head and as many plain lengths of shaft as you want, and the rings that join them are cast separately. They are hollow, with a wall about 3 cm thick, in the same proportion as a column of Bolland's (Bolland p. 84). But the foot and the head still have their mouldings cast on, so he wouldn't have been quite happy with them. In the game it does no harm, because a casting never bends or cracks as it cools.
 
