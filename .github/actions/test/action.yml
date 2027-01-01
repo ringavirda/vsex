@@ -20,6 +20,9 @@ runs:
         EXMOD_MEMORY_GB: 14
         EXMOD_MEMORY_FLOOR_GB: 1
       run: |
+        # A part of iiex's tests outgrows the heap a filtered run starts with on a desktop.
+        jq '.testMemory["IronIndustryExpanded.Tests"].filterStartGb = 12' exmod.json > "$RUNNER_TEMP/exmod.json"
+        cp "$RUNNER_TEMP/exmod.json" exmod.json
         heavy=$(jq -j '.heavyTests | keys_unsorted[] | "&FullyQualifiedName!~.\(.)."' exmod.json)
         bash scripts/exmod.sh test -Filter "($FILTER)$heavy" | tee "$RUNNER_TEMP/test.log"
         # exmod passes an assembly in which the filter matches nothing.
