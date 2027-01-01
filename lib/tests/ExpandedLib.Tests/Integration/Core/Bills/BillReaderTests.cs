@@ -28,6 +28,7 @@ public class BillReaderTests : IDisposable {
     BillSources.Register("exlib:construction", new ConstructionBillSource());
     BillSources.Register("exlib:process", new ProcessBillSource());
     CraftSequenceRegistry.Shared.Clear();
+    JobRegistry.Shared.Clear();
   }
 
   public void Dispose() {

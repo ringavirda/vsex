@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ExpandedLib.Catalogues;
 using ExpandedLib.Testing;
 using Xunit;
 
@@ -90,7 +91,10 @@ public class SetupStartPlayTests : IDisposable {
 
   public SetupStartPlayTests() => Directory.CreateDirectory(_folder);
 
-  public void Dispose() => Directory.Delete(_folder, recursive: true);
+  public void Dispose() {
+    JobRegistry.Shared.Clear();
+    Directory.Delete(_folder, recursive: true);
+  }
 
   private IReadOnlyList<string> Faults(params (string From, string To)[] plants) {
     string text = Good;
