@@ -1,0 +1,1 @@
+Cast iron is the metal most machine parts are made of. You melt it from pig iron and scrap in the cupola and pour it straight into the molds of the parts. These bits and ingots are what's left over, or what you keep for later.

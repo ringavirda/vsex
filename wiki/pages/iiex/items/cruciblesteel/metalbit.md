@@ -1,1 +1,3 @@
-Crucible Steel Bits are the ingot's melt-down chip, twenty to the ingot. Charged to a Cupola they come back as cast iron like any other scrap; only a direct smelt at twenty to one returns crucible steel. They are the recovery route for a piece that came out of the pot wrong.
+Crucible steel bits let you get the metal back when a piece goes wrong. If you cut up a half worked piece with a chisel in the hand grid, you get 20 bits, and 20 bits melt into one ingot.
+
+Don't put them in the cupola if you want to keep the steel, because everything you melt there comes out as cast iron.

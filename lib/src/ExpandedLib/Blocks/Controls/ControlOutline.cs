@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -40,11 +42,9 @@ public static class ControlOutline {
     AddCell(boxes, accessor, principalPos, hitPos, hitId);
     if (principal is IFillerHost host)
       foreach (
-        FillerCell cell in StructureFillers.FootprintCells(
-          host,
-          principalPos,
-          host.StructureAngle
-        )
+        FillerCell cell in StructureFillers
+          .FootprintCells(host, principalPos, host.StructureAngle)
+          .Concat(RefitCells.All(principal, principalPos).Select(c => c.Cell))
       )
         if (
           !cell.Pos.Equals(principalPos)
@@ -87,10 +87,12 @@ public static class ControlOutline {
       && BlockControls.Find(principal, hitId)?.Kind != BlockControls.PartKind
     )
       return Boxes(accessor, hitPos, hitId);
-    Cuboidf[]? own = accessor
-      .GetBlock(hitPos)
-      .GetSelectionBoxes(accessor, hitPos);
-    return own != null && hitIndex >= 0 && hitIndex < own.Length
+    Cuboidf[] own = ForeignAsk.SelectionBoxes(
+      accessor.GetBlock(hitPos),
+      accessor,
+      hitPos
+    );
+    return hitIndex >= 0 && hitIndex < own.Length
       ? [own[hitIndex].Clone()]
       : null;
   }
@@ -145,10 +147,12 @@ public static class ControlOutline {
     BlockPos hitPos,
     string? hitId
   ) {
-    Cuboidf[]? boxes = accessor
-      .GetBlock(cell)
-      .GetSelectionBoxes(accessor, cell);
-    foreach (Cuboidf box in boxes ?? []) {
+    Cuboidf[] boxes = ForeignAsk.SelectionBoxes(
+      accessor.GetBlock(cell),
+      accessor,
+      cell
+    );
+    foreach (Cuboidf box in boxes) {
       string? id = (box as CuboidfWithId)?.Id;
       if (id == hitId)
         into.Add(
@@ -183,7 +187,7 @@ public static class ControlOutline {
     IBlockAccessor accessor = api.World.BlockAccessor;
     BlockPos pos = SelectedPos(sel);
     float width = 1.6f * ClientSettings.Wireframethickness;
-    Vec4f color = block.GetSelectionColor(client, pos);
+    Vec4f color = ForeignAsk.SelectionColor(block, client, pos);
 
     Cuboidf[]? boxes = Boxes(
       accessor,
@@ -197,7 +201,7 @@ public static class ControlOutline {
       return;
     }
 
-    Cuboidf[] own = block.GetSelectionBoxes(accessor, pos);
+    Cuboidf[] own = ForeignAsk.SelectionBoxes(block, accessor, pos);
     bool partial = block.DoPartialSelection(api.World, pos);
     for (int i = 0; i < own.Length; i++) {
       if (partial)

@@ -2,7 +2,7 @@
 // sidebar, lang file and asset tree. Paths are relative to the tree root, which
 // EXWIKI_WORKSPACE overrides. A path leading `legacy/` lies under the checkout
 // of the previous mods that EXWIKI_LEGACY names; unset, those rows find nothing
-// and their sections are empty.
+// and their sections are empty. Only the modders 0.7 reference reads one.
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,8 +13,6 @@ interface SourceRow {
   section: Section;
   key: string;
   markdown: string;
-  // The folder whose `images/` the pages' image paths read, when it is not `markdown`.
-  images?: string;
   sidebar: string | null;
   // The mod's `lang/en.json`: the names and descriptions of every block and
   // item the catalogue reads.
@@ -29,9 +27,11 @@ interface SourceRow {
   modinfo?: string;
   // Where the release is downloaded from; null while it is not released.
   download?: string | null;
-  // The side of a release the row shows and the file listing the withheld code
-  // wildcards; null for a row that shows everything it ships.
-  release: { side: "current" | "later"; file: string } | null;
+  // The file listing the code wildcards the release withholds, which the row leaves out; absent on a row that shows
+  // everything it ships.
+  releases?: string;
+  // The route the key's pages answered at before, ending in `/`: every page and every old slug redirects from there.
+  former?: string;
   // The folders of the game's handbook: its sources (`<stem>.vtml`) and its page descriptors.
   handbook: { sources: string; descriptors: string } | null;
   // The draw.io file, the setup files folder and the recordings folder the
@@ -39,10 +39,10 @@ interface SourceRow {
   plants: { drawio: string | null; setups: string | null; recordings: string } | null;
 }
 
-const CURRENT_PLANTS = {
-  drawio: "legacy/docs/steelmaking.drawio",
+const PPEX_PLANTS = {
+  drawio: "wiki/drawings/ppex-setups.drawio",
   setups: null,
-  recordings: "legacy/tests/Integration.Tests/Setups/Recordings/1.22"
+  recordings: "mods/ppex/tests/EndToEnd/Recordings/1.22"
 };
 
 const DRAWINGS = "wiki/drawings";
@@ -62,7 +62,6 @@ const TABLE: SourceRow[] = [
     lang: null,
     dataDir: null,
     logo: "lib/moddb/exlib_logo_mini.jpg",
-    release: null,
     handbook: null,
     plants: null
   },
@@ -74,45 +73,41 @@ const TABLE: SourceRow[] = [
     lang: null,
     dataDir: null,
     logo: "lib/moddb/exlib_logo_mini.jpg",
-    release: null,
     handbook: null,
     plants: null
   },
   {
     section: "current",
     key: "smex",
-    markdown: "legacy/wiki/smex",
+    markdown: "wiki/pages/smex",
     sidebar: null,
-    lang: "legacy/smex/assets/smex/lang/en.json",
-    dataDir: "legacy/smex/assets/smex",
-    logo: "legacy/docs/smex/smex_logo_mini.jpg",
-    release: null,
+    lang: "mods/smex/assets/smex/lang/en.json",
+    dataDir: "mods/smex/assets/smex",
+    logo: "mods/smex/moddb/smex_logo_mini.jpg",
     handbook: null,
-    plants: CURRENT_PLANTS
+    plants: null
   },
   {
     section: "current",
     key: "ppex",
-    markdown: "legacy/wiki/ppex",
+    markdown: "wiki/pages/ppex",
     sidebar: null,
-    lang: "legacy/ppex/assets/ppex/lang/en.json",
-    dataDir: "legacy/ppex/assets/ppex",
-    logo: "legacy/docs/ppex/ppex_logo_mini.jpg",
-    release: null,
+    lang: "mods/ppex/assets/ppex/lang/en.json",
+    dataDir: "mods/ppex/assets/ppex",
+    logo: "mods/ppex/moddb/ppex_logo_mini.jpg",
     handbook: null,
-    plants: CURRENT_PLANTS
+    plants: PPEX_PLANTS
   },
   {
     section: "current",
     key: "exlib",
-    markdown: "legacy/wiki/exlib",
+    markdown: "wiki/pages/current/exlib",
     sidebar: null,
     lang: null,
     dataDir: null,
     logo: "lib/moddb/exlib_logo_mini.jpg",
-    release: null,
     handbook: null,
-    plants: CURRENT_PLANTS
+    plants: null
   },
   {
     section: "current",
@@ -124,7 +119,6 @@ const TABLE: SourceRow[] = [
     logo: "mods/bbm/moddb/bbm_logo_mini.jpg",
     modinfo: "mods/bbm/src/modinfo.json",
     download: "https://mods.vintagestory.at/bbm",
-    release: null,
     handbook: {
       sources: "mods/bbm/assets/bbm/handbook/en",
       descriptors: "mods/bbm/assets/bbm/config/handbook"
@@ -142,32 +136,16 @@ const TABLE: SourceRow[] = [
     logo: "mods/iiex/moddb/iiex_logo_mini.jpg",
     modinfo: "mods/iiex/src/modinfo.json",
     download: "https://mods.vintagestory.at/iiex",
-    release: { side: "current", file: RELEASES },
+    releases: RELEASES,
+    former: "/preview/iiex/",
     handbook: { sources: "mods/iiex/assets/iiex/handbook/en", descriptors: "mods/iiex/assets/iiex/config/handbook" },
     plants: {
       drawio: null,
       setups: "mods/iiex/tests/EndToEnd/live/setups",
       recordings: "mods/iiex/tests/EndToEnd/Recordings/1.22"
     }
-  },
-  {
-    section: "preview",
-    key: "iiex",
-    markdown: "wiki/pages/iiex-later",
-    images: "wiki/pages/iiex",
-    sidebar: null,
-    lang: "mods/iiex/assets/iiex/lang/en.json",
-    dataDir: "mods/iiex/assets/iiex",
-    docs: DESIGN,
-    logo: "mods/iiex/moddb/iiex_logo_mini.jpg",
-    release: { side: "later", file: RELEASES },
-    handbook: null,
-    plants: {
-      drawio: null,
-      setups: "mods/iiex/tests/EndToEnd/live/setups",
-      recordings: "mods/iiex/tests/EndToEnd/Recordings/1.22"
-    }
   }
+
 ];
 
 // The pages a section carries beside its keys: each top-level `.md` file of
@@ -182,7 +160,7 @@ interface SectionRow {
 }
 
 const SECTION_TABLE: SectionRow[] = [
-  { section: "current", markdown: "legacy/wiki", plants: CURRENT_PLANTS },
+  { section: "current", markdown: "wiki/pages/current", plants: null },
   { section: "preview", markdown: "wiki/pages/planned", planned: true, plants: null }
 ];
 
@@ -196,8 +174,8 @@ const SECTION_TABLE: SectionRow[] = [
 const DOMAIN_OWNERS: Record<string, string | { blocktypes: string[] }> = {
   iiex: "mods/iiex",
   bbm: "mods/bbm",
-  smex: "legacy/smex",
-  ppex: "legacy/ppex",
+  smex: "mods/smex",
+  ppex: "mods/ppex",
   exlib: {
     blocktypes: [
       "lib/tests/ExpandedLib.Tests/Data/goldens/exlib/blocktypes",
@@ -223,8 +201,6 @@ export interface ResolvedSource {
   section: Section;
   key: string;
   markdownDir: string;
-  // The folder whose `images/` the pages' image paths read.
-  imagesDir: string;
   sidebarPath: string | null;
   langPath: string | null;
   // Absolute path of the asset tree, or null for a key that ships no blocks
@@ -236,9 +212,10 @@ export interface ResolvedSource {
   // Absolute path of the mod's `modinfo.json`, or null.
   modinfoPath: string | null;
   download: string | null;
-  // The side of a release the key shows and the absolute path of the withheld
-  // code list, or null for a key that shows all it ships.
-  release: { side: "current" | "later"; file: string } | null;
+  // Absolute path of the withheld code list, or null for a key that shows all it ships.
+  releasesPath: string | null;
+  // The route the key's pages answered at before, ending in `/`, or null.
+  former: string | null;
   // Absolute paths of the handbook's sources and page descriptors, or null for a key with no guide.
   handbook: { sources: string; descriptors: string } | null;
   // Absolute paths of the draw.io file and recordings folder, or null.
@@ -356,7 +333,6 @@ export function resolveSources(root: string = workspaceRoot()): ResolvedSource[]
     section: row.section,
     key: row.key,
     markdownDir: absolute(root, row.markdown),
-    imagesDir: absolute(root, row.images ?? row.markdown),
     sidebarPath: row.sidebar !== null ? absolute(root, row.sidebar) : null,
     langPath: row.lang !== null ? absolute(root, row.lang) : null,
     dataDir: row.dataDir !== null ? absolute(root, row.dataDir) : null,
@@ -364,7 +340,8 @@ export function resolveSources(root: string = workspaceRoot()): ResolvedSource[]
     logoPath: row.logo !== null ? absolute(root, row.logo) : null,
     modinfoPath: row.modinfo !== undefined ? absolute(root, row.modinfo) : null,
     download: row.download ?? null,
-    release: row.release !== null ? { side: row.release.side, file: absolute(root, row.release.file) } : null,
+    releasesPath: row.releases !== undefined ? absolute(root, row.releases) : null,
+    former: row.former ?? null,
     handbook:
       row.handbook !== null
         ? { sources: absolute(root, row.handbook.sources), descriptors: absolute(root, row.handbook.descriptors) }

@@ -20,6 +20,36 @@ public partial class BodyKeyReadGuards {
     [
       "lib/src/ExpandedLib.DevTools/Recording/ServerRecording.cs: KeysHeld reads Sprint"
     ] = "a recording keeps every key held, the body's too",
+    [
+      "mods/ppex/src/BlockNetworkPipe/Blocks/BlockPressureValve.cs: a help line names sneak"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockNetworkMolten/Blocks/BlockMoltenBarrel.cs: a help line names sneak"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockNetworkMolten/Blocks/BlockMoltenCanalMoldPedestal.cs: a help line names sneak"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockNetworkMolten/Blocks/BlockMoltenCanalMoldPedestal.cs: a help line names sprint"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockNetworkMolten/Blocks/BlockMoltenCanalTap.cs: a help line names sneak"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockNetworkMolten/Blocks/BlockMoltenCanalTap.cs: a help line names sprint"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockStructures/Converter/Blocks/BlockConverterControl.cs: ResolveTarget reads Sneak"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockStructures/Converter/Blocks/BlockConverterControl.cs: ResolveTarget reads Sprint"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockStructures/Converter/Blocks/BlockConverterControl.cs: a help line names sneak"
+    ] = "a gesture of the published mod",
+    [
+      "mods/smex/src/BlockStructures/Converter/Blocks/BlockConverterControl.cs: a help line names sprint"
+    ] = "a gesture of the published mod",
   };
 
   private static readonly Dictionary<string, string> KnownFindings = new();

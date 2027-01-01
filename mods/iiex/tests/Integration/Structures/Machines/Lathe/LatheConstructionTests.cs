@@ -156,7 +156,7 @@ public class LatheConstructionTests : IClassFixture<IiexWorld> {
         ("iiex:turnedrod-iron", 1),
         ("iiex:pinion", 2),
         ("iiex:spurgear", 1),
-        ("iiex:shaftkey", 1),
+        ("@(iiex:shaftkey|iiex:smallsquarehalf)", 1),
       ],
       Bill(2)
     );
@@ -456,7 +456,7 @@ public class LatheConstructionTests : IClassFixture<IiexWorld> {
       Assert.Equal(1, Taken(spindle, "iiex:bolt"));
 
       JArray gears = Rcc(world, 2);
-      Assert.Equal(1, Taken(gears, "iiex:shaftkey"));
+      Assert.Equal(1, Taken(gears, "@(iiex:shaftkey|iiex:smallsquarehalf)"));
       Assert.DoesNotContain(gears, r => (string)r["code"]! == "iiex:bolt");
 
       Assert.Equal(1, Taken(Rcc(world, 3), "iiex:bolt"));

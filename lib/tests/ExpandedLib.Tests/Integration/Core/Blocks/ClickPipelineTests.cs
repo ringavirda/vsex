@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -53,6 +54,45 @@ public class ClickPipelineTests {
     scene.Click(PrincipalPos.Copy());
 
     Assert.Contains("behaviors", scene.Asked);
+  }
+
+  // Fails when a finished machine, or one with only an optional stage left, answers a click made with the plumb and
+  // square or a padlock (mutant: the pipeline does not ask HoldsProtection).
+  [Theory]
+  [InlineData(true, false, false)]
+  [InlineData(true, true, true)]
+  [InlineData(false, false, true)]
+  [InlineData(false, true, false)]
+  public void A_finished_machine_leaves_protection_to_the_item(
+    bool plumb,
+    bool direct,
+    bool optionalLeft
+  ) {
+    using var scene = new Scene(optionalLeft ? 1 : null, 3, optionalLeft) {
+      Taker = "early",
+    };
+    scene.Player.Hold(
+      new ItemStack(plumb ? new ItemPlumbAndSquare() : new ItemPadlock())
+    );
+
+    Assert.False(scene.Click(direct ? null : CellPos));
+
+    Assert.Empty(scene.Asked);
+  }
+
+  // Fails when an unfinished machine passes the click on (mutant: the pipeline does not ask IsFinished).
+  [Fact]
+  public void An_unfinished_machine_takes_the_click_of_a_plumb_and_square() {
+    using var scene = new Scene(built: 0);
+    scene.Player.Hold(
+      new ItemStack(
+        new ItemPlumbAndSquare { Code = new("game:plumbandsquare") }
+      )
+    );
+
+    Assert.True(scene.Click(CellPos));
+
+    Assert.Equal(1, scene.Construction.Construction.CurrentCompletedStage);
   }
 
   // Fails when a phase's Taken is dropped, or a later phase is still asked.
@@ -139,6 +179,35 @@ public class ClickPipelineTests {
 
     Assert.Equal(["early", "late", "behaviors"], scene.Asked);
     Assert.Equal(1, scene.Construction.CurrentCompletedStage);
+  }
+
+  // Fails when a paid stage spends the press (mutants: ControlPress.Take before the construction's or the refit's
+  // payment): the button kept down then pays no other.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void The_button_kept_down_pays_stage_after_stage(bool refit) {
+    using var scene = new Scene(refit ? null : 0, refit: refit);
+    if (refit) {
+      scene.Construction.MarkRefit("test:hood");
+      scene.Player.Hotbar[0].Itemstack = scene.Of("test:stick");
+      scene.Player.Hotbar[0].Itemstack!.Collectible.Durability = 10;
+      scene.Player.Hotbar[1].Itemstack = scene.Of("test:plate");
+      scene.Player.Hotbar[1].Itemstack!.StackSize = 2;
+    }
+
+    int starts = scene.Player.HoldButton(
+      new BlockSelection { Position = CellPos.Copy(), Face = BlockFacing.UP },
+      TestPlayer.RestartSeconds
+    );
+
+    Assert.Equal(2, starts);
+    Assert.Equal(
+      2,
+      refit
+        ? scene.Construction.RefitStagesBuilt("test:hood")
+        : scene.Construction.CurrentCompletedStage
+    );
   }
 
   // Fails when the last phase asks the behaviors again: one click then pays two stages.
@@ -247,6 +316,192 @@ public class ClickPipelineTests {
     scene.Constructs = true;
     Assert.True(scene.Click(CellPos));
     Assert.Equal(2, scene.Construction.CurrentCompletedStage);
+  }
+
+  // Fails when the pipeline never asks the marked refit, or gives it every click of the machine.
+  [Fact]
+  public void A_marked_refit_takes_the_click_with_its_tool_and_no_other() {
+    using var scene = new Scene(refit: true);
+    Assert.Null(scene.Construction.MarkRefit("test:hood").Code);
+
+    Assert.False(scene.Click(CellPos));
+    Assert.Equal(0, scene.Construction.RefitStagesBuilt("test:hood"));
+
+    scene.Player.Hotbar[0].Itemstack = scene.Stick;
+    scene.Player.Hotbar[1].Itemstack = scene.Plate;
+    scene.Taker = "body";
+    scene.Asked.Clear();
+    Assert.True(scene.Click(CellPos));
+    Assert.Equal(1, scene.Construction.RefitStagesBuilt("test:hood"));
+    Assert.DoesNotContain("body", scene.Asked);
+
+    // Begun and short of the plate: the click is the refit's still.
+    scene.Player.Hotbar[0].Itemstack = new ItemStack(
+      scene.World.GetItem(new AssetLocation("test:stick"))
+    );
+    Assert.True(scene.Click(CellPos));
+    Assert.Equal(1, scene.Construction.RefitStagesBuilt("test:hood"));
+    Assert.DoesNotContain("body", scene.Asked);
+  }
+
+  // Fails when a click with the diagram reaches the machine, leaves the press open, or the second one marks again.
+  [Fact]
+  public void The_diagram_marks_and_unmarks_and_spends_the_press() {
+    using var scene = new Scene(refit: true);
+    scene.Player.Hotbar[0].Itemstack = scene.Of("test:diagram");
+    scene.Taker = "early";
+
+    Assert.True(scene.Click(CellPos));
+    Assert.Equal("test:hood", scene.Construction.OpenRefit?.Name);
+    Assert.True(ControlPress.Holds(scene.Player.Player, PrincipalPos));
+    ControlPress.End(scene.Player.Player);
+
+    Assert.True(scene.Click(PrincipalPos));
+    Assert.Null(scene.Construction.OpenRefit);
+    Assert.Empty(scene.Asked);
+    Assert.Equal(1, scene.Player.Hotbar[0].Itemstack!.StackSize);
+    Assert.Equal(0, scene.Lines);
+  }
+
+  // Fails when a begun refit's diagram is refused or unmarks it, or a finished one says nothing.
+  [Fact]
+  public void The_diagram_of_a_begun_refit_leaves_the_click_to_the_machine() {
+    using var scene = new Scene(refit: true);
+    scene.Construction.MarkRefit("test:hood");
+    for (int stage = 1; stage <= 2; stage++) {
+      scene.Player.Hotbar[0].Itemstack = scene.Of("test:stick");
+      scene.Player.Hotbar[1].Itemstack = scene.Of("test:plate");
+      Assert.True(scene.Click(CellPos));
+      Assert.Equal(stage, scene.Construction.RefitStagesBuilt("test:hood"));
+      scene.Player.Hotbar[0].Itemstack = scene.Of("test:diagram");
+      Assert.Equal(stage == 2, scene.Click(CellPos));
+      Assert.Equal(stage - 1, scene.Lines);
+    }
+  }
+
+  // Fails when an unfinished machine takes the diagram as a building click.
+  [Fact]
+  public void The_diagram_at_an_unfinished_machine_is_refused() {
+    using var scene = new Scene(built: 0, refit: true);
+    scene.Player.Hotbar[0].Itemstack = scene.Of("test:diagram");
+    Assert.True(scene.Click(CellPos));
+    Assert.Equal(0, scene.Construction.CurrentCompletedStage);
+    Assert.Equal(1, scene.Lines);
+    Assert.Null(scene.Construction.OpenRefit);
+  }
+
+  // Fails when creative Ctrl with the diagram still in hand takes the mark off instead of paying.
+  [Fact]
+  public void Creative_ctrl_pays_a_marked_refit_with_the_diagram_in_hand() {
+    using var scene = new Scene(refit: true);
+    scene.Player.Hotbar[0].Itemstack = scene.Of("test:diagram");
+    Assert.True(scene.Click(CellPos));
+    scene.Player.GameMode = EnumGameMode.Creative;
+    scene.Player.Entity.Controls.CtrlKey = true;
+    Assert.True(scene.Click(CellPos));
+    Assert.Equal(1, scene.Construction.RefitStagesBuilt("test:hood"));
+  }
+
+  // Fails when another machine's diagram is refused before the machine's own click, or passes unanswered, or a
+  // diagram of no refit is answered.
+  [Theory]
+  [InlineData(null)]
+  [InlineData(0)]
+  public void The_diagram_of_another_machine_names_that_machine(int? built) {
+    using var scene = new Scene(built: built, refit: true);
+    Block other = TestBlocks.Configure(new Block(), "test:other-n", 7101);
+    other.BlockEntityBehaviors =
+    [
+      new BlockEntityBehaviorType
+      {
+        Name = nameof(ExRightClickConstructable),
+        properties = new JsonObject(
+          JToken.Parse("""{"refits":[{ "diagram": "test:foreign" }]}""")
+        ),
+      },
+    ];
+    scene.TestWorld.Register(other);
+    scene.TestWorld.RegisterItem("test:foreign");
+    scene.TestWorld.RegisterItem("test:plain");
+    scene.Player.Hotbar[0].Itemstack = scene.Of("test:foreign");
+
+    Assert.True(scene.Click(CellPos));
+    Assert.Equal(built == null, scene.Asked.Contains("second"));
+    object?[] sent = scene
+      .Player.ServerPlayer!.ReceivedCalls()
+      .Single(c =>
+        c.GetMethodInfo().Name == nameof(IServerPlayer.SendIngameError)
+      )
+      .GetArguments();
+    Assert.Equal("exlib-refit-wrong", sent[0]);
+    Assert.Contains(
+      "test:block-other-n",
+      Assert.Single((object[])sent[2]!).ToString()
+    );
+
+    if (built != null)
+      return;
+    scene.Taker = "second";
+    Assert.True(scene.Click(CellPos));
+    Assert.Equal(1, scene.Lines);
+    scene.Taker = null;
+    scene.Player.Hotbar[0].Itemstack = scene.Of("test:plain");
+    Assert.False(scene.Click(CellPos));
+  }
+
+  // Fails when the help is shown without the diagram, or says the same before and after the mark.
+  [Fact]
+  public void The_help_names_the_click_with_the_diagram() {
+    using var scene = new Scene(refit: true);
+    string? First() {
+      var handling = EnumHandling.PassThrough;
+      return scene
+        .Construction.GetPlacedBlockInteractionHelp(
+          scene.World,
+          new BlockSelection { Position = PrincipalPos },
+          scene.Player.Player,
+          ref handling
+        )
+        ?.FirstOrDefault()
+        ?.ActionLangCode;
+    }
+    Assert.Null(First());
+    scene.Player.Hotbar[0].Itemstack = scene.Of("test:diagram");
+    Assert.Equal("exlib:blockhelp-refit-mark", First());
+    scene.Construction.MarkRefit("test:hood");
+    Assert.Equal("exlib:blockhelp-refit-unmark", First());
+    scene.Player.Hotbar[0].Itemstack = null;
+    Assert.Equal("exlib:rcc-hold-tool", First());
+  }
+
+  // Fails when a held or unpayable refit takes the click before a control or a rule, or leaves it to the held
+  // item when none takes it.
+  [Theory]
+  [InlineData(true, "body")]
+  [InlineData(true, "second")]
+  [InlineData(true, null)]
+  [InlineData(false, "body")]
+  [InlineData(false, "second")]
+  [InlineData(false, null)]
+  public void A_refit_held_or_not_to_be_paid_is_asked_last(
+    bool held,
+    string? taker
+  ) {
+    using var scene = new Scene(refit: true);
+    scene.Construction.MarkRefit("test:hood");
+    scene.Player.Hotbar[0].Itemstack = scene.Stick;
+    if (held) {
+      scene.Entity.Held = "Stop the engine first";
+      scene.Player.Hotbar[1].Itemstack = scene.Plate;
+    }
+    scene.Taker = taker;
+
+    foreach (BlockPos cell in new[] { CellPos, PrincipalPos }) {
+      scene.Asked.Clear();
+      Assert.True(scene.Click(cell));
+      Assert.Contains(taker ?? "second", scene.Asked);
+      Assert.Equal(0, scene.Construction.RefitStagesBuilt("test:hood"));
+    }
   }
 
   // Fails when a finished construction passes the click on every block, not on a host alone.
@@ -442,7 +697,12 @@ public class ClickPipelineTests {
 
   #region Fixture
 
-  private sealed class StubBlockEntity : BlockEntity;
+  private sealed class StubBlockEntity : BlockEntity, IRefitHost {
+    public string? Held;
+
+    public string? RefitHeldBy(ExRefit refit, ExConstructionStage stage) =>
+      Held;
+  }
 
   private sealed class HostBlock(ClickPipeline clicks)
     : BlockFilledMegastructure,
@@ -470,7 +730,7 @@ public class ClickPipelineTests {
     public readonly TestWorld TestWorld = new();
     public readonly TestPlayer Player;
     public readonly HostBlock Block;
-    public readonly BlockEntity Entity;
+    public readonly StubBlockEntity Entity;
     public readonly ExRightClickConstructable Construction;
     public readonly List<string> Asked = [];
     public readonly ItemStack Brick = new(
@@ -479,6 +739,8 @@ public class ClickPipelineTests {
     public readonly ItemStack Stick = new(
       new Item { Code = new AssetLocation("test:stick"), ItemId = 7103 }
     );
+
+    public readonly ItemStack? Plate;
 
     /// <summary>The phase that answers Taken; every other passes.</summary>
     public string? Taker;
@@ -499,7 +761,12 @@ public class ClickPipelineTests {
     public BlockPos? RoutedCell;
 
     /// <param name="built">The index of the last stage built; null for every one.</param>
-    public Scene(int? built = null, int stages = 3, bool optionalLast = false) {
+    public Scene(
+      int? built = null,
+      int stages = 3,
+      bool optionalLast = false,
+      bool refit = false
+    ) {
       var clicks = new ClickPipeline();
       clicks
         .Before("early", _ => Ask("early"))
@@ -542,6 +809,19 @@ public class ClickPipelineTests {
           }
         );
       }
+      if (refit) {
+        TestWorld.RegisterItem("test:stick");
+        TestWorld.RegisterItem("test:diagram");
+        Plate = new ItemStack(TestWorld.RegisterItem("test:plate"));
+        steps.Refit(
+          "test:hood",
+          "smoke",
+          "test:diagram",
+          r =>
+            r.Stage(s => s.Tool("test:stick").Require("test:plate", 1))
+              .Stage(s => s.Tool("test:stick").Require("test:plate", 1))
+        );
+      }
       Construction.Initialize(TestWorld.Api, new JsonObject(steps.Build()));
       Construction.Construction.CurrentCompletedStage = built ?? stages - 1;
       TestWorld.PlaceFiller(CellPos, null, PrincipalPos);
@@ -550,6 +830,9 @@ public class ClickPipelineTests {
     }
 
     public IWorldAccessor World => TestWorld.World;
+
+    public ItemStack Of(string code) =>
+      new(World.GetItem(new AssetLocation(code)));
 
     public int Lines {
       get {

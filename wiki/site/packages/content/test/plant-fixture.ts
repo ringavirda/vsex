@@ -12,8 +12,8 @@ import { resolveSources } from "../src/sources.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const plantWorkspace = path.resolve(here, "fixtures/plant-workspace");
-export const drawioFile = path.join(plantWorkspace, "legacy/docs/steelmaking.drawio");
-export const recordingsDir = path.join(plantWorkspace, "legacy/tests/Integration.Tests/Setups/Recordings/1.22");
+export const drawioFile = path.join(plantWorkspace, "wiki/drawings/ppex-setups.drawio");
+export const recordingsDir = path.join(plantWorkspace, "mods/ppex/tests/EndToEnd/Recordings/1.22");
 
 export const readDrawingText = (): Promise<string> => readFile(drawioFile, "utf8");
 export const readRecordingText = (): Promise<string> => readFile(path.join(recordingsDir, "starter.json"), "utf8");

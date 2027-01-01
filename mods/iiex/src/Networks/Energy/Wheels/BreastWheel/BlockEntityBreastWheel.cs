@@ -79,7 +79,7 @@ public class BlockEntityBreastWheel
 
   // WheelRevs as CheckWater last marked it dirty, the client's copy.
   private float _sentRevs;
-  private float _sentLoad;
+  private MpDriveShare _sentShare;
   private float _sentSettle = float.NaN;
 
   private bool _pinionJoined;
@@ -270,9 +270,13 @@ public class BlockEntityBreastWheel
   /// NaN while the run has none to give, 0 with no port.</summary>
   public float SettleRevs { get; private set; } = float.NaN;
 
-  /// <summary>Torque (N*m) at the port that the whole run opposes the wheel's drive with: loads, journals and mesh
-  /// loss; 0 while the wheel is not built.</summary>
-  public float PortLoadNm { get; private set; }
+  /// <summary>Torque (N*m) at the port that this wheel bears of the run's load: all of it when nothing else drives the
+  /// run, else its part of <see cref="LineShare"/>; 0 while the wheel is not built or its water gives nothing.</summary>
+  public float PortLoadNm => LineShare.ShareNm;
+
+  /// <summary>How the wheel and the run's other drives share its load, at the port; none while the wheel is not
+  /// built.</summary>
+  public MpDriveShare LineShare { get; private set; }
 
   /// <summary>The most torque (N*m) the wheel gives at the port at its present water: the stall plateau.</summary>
   public float MostTorqueNm => DriveTorque(0f);
@@ -332,15 +336,21 @@ public class BlockEntityBreastWheel
       || MathF.Abs(revs - WheelRevs) > 0.02f * MathF.Max(revs, WheelRevs)
       || float.IsNaN(settle) != float.IsNaN(SettleRevs)
       || MathF.Abs(settle - SettleRevs) > 0.02f * MathF.Max(settle, SettleRevs)
-      || MathF.Abs(_sentLoad - PortLoadNm)
-        > 0.02f * MathF.Max(_sentLoad, PortLoadNm)
+      || _sentShare.Others != LineShare.Others
+      || _sentShare.Against != LineShare.Against
+      || Differs(_sentShare.ShareNm, LineShare.ShareNm)
+      || Differs(_sentShare.LoadNm, LineShare.LoadNm)
+      || Differs(_sentShare.MostNm, LineShare.MostNm)
     ) {
-      _sentLoad = PortLoadNm;
+      _sentShare = LineShare;
       _sentRevs = WheelRevs;
       _sentSettle = SettleRevs;
       MarkDirty();
     }
   }
+
+  private static bool Differs(float sent, float now) =>
+    MathF.Abs(sent - now) > 0.02f * MathF.Max(sent, now);
 
   private void ReadWater() {
     var wheel = (BlockBreastWheel)Block;
@@ -588,11 +598,14 @@ public class BlockEntityBreastWheel
     if (port == null) {
       WheelRevs = 0f;
       SettleRevs = 0f;
-      PortLoadNm = 0f;
+      LineShare = MpDriveShare.None;
       return;
     }
     MpRunReading run = port.ReadRun();
-    PortLoadNm = run.LoadNm;
+    LineShare = MpRun.ReadDrives(
+      port.NetworkSystem,
+      NodeKey.Centre(port.Blockentity.Pos)
+    );
     WheelRevs = WheelRevsAt(run.SpeedRadS);
     float settle = run.SettlingSpeedRadS;
     SettleRevs = float.IsFinite(settle) ? WheelRevsAt(settle) : float.NaN;
@@ -617,7 +630,11 @@ public class BlockEntityBreastWheel
     tree.SetInt("sharedWith", SharedWith);
     tree.SetFloat(BreastWheelClips.WheelRevsKey, WheelRevs);
     tree.SetFloat("settleRevs", SettleRevs);
-    tree.SetFloat("portLoad", PortLoadNm);
+    tree.SetFloat("portLoad", LineShare.ShareNm);
+    tree.SetFloat("lineLoad", LineShare.LoadNm);
+    tree.SetFloat("lineMost", LineShare.MostNm);
+    tree.SetInt("lineOthers", LineShare.Others);
+    tree.SetInt("lineAgainst", LineShare.Against);
     tree.SetFloat("portStrain", Strain);
     tree.SetString("tailWater", _tail ?? "");
     tree.SetBool("jammed", Jammed);
@@ -647,7 +664,13 @@ public class BlockEntityBreastWheel
     SharedWith = tree.GetInt("sharedWith");
     WheelRevs = tree.GetFloat(BreastWheelClips.WheelRevsKey);
     SettleRevs = tree.GetFloat("settleRevs", float.NaN);
-    PortLoadNm = tree.GetFloat("portLoad");
+    LineShare = new MpDriveShare(
+      tree.GetInt("lineOthers"),
+      tree.GetInt("lineAgainst"),
+      tree.GetFloat("portLoad"),
+      tree.GetFloat("lineLoad"),
+      tree.GetFloat("lineMost")
+    );
     Strain = tree.GetFloat("portStrain");
     _tail = tree.GetString("tailWater") is { Length: > 0 } tail ? tail : null;
     Jammed = tree.GetBool("jammed");
@@ -720,9 +743,11 @@ public class BlockEntityBreastWheel
     * Ratio;
 
   /// <summary>Water (m^3/s) the wheel takes: the streams the sluice lets on, up to what its breadth holds.</summary>
-  public float Flow =>
+  public float Flow => FlowAt(Sluice);
+
+  private float FlowAt(float sluice) =>
     MathF.Min(
-      Sluice * Streams * IiexValues.BreastWheelStreamFlow,
+      sluice * Streams * IiexValues.BreastWheelStreamFlow,
       Pick(
         IiexValues.BreastWheelNormalBreadth,
         IiexValues.BreastWheelLargeBreadth
@@ -768,9 +793,11 @@ public class BlockEntityBreastWheel
 
   // Twice the rated torque, but no more than the torque of buckets two-thirds full: the power of the water they
   // carry at the rated rim speed over the rated port speed.
-  private float StallTorque =>
+  private float StallTorque => StallTorqueAt(Flow);
+
+  private float StallTorqueAt(float flow) =>
     MathF.Min(
-      2f * DrivePower / RatedPortSpeed,
+      2f * PowerOf(flow) / RatedPortSpeed,
       PowerOf(
         BucketFillLimit
           * BucketArea
@@ -916,24 +943,67 @@ public class BlockEntityBreastWheel
         ExMeasure.Speed(SettleRevs * MathF.Tau),
         ExMeasure.Speed(settlePort)
       );
-    float most = MostTorqueNm;
-    if (PortLoadNm > most)
-      dsc.Lang(
-        "iiex:breastwheel-drive-overloaded",
-        MathF.Round(PortLoadNm),
-        MathF.Round(most)
-      );
-    else
-      dsc.Lang(
-        "iiex:breastwheel-drive",
-        ExMeasure.Power(DriveTorque(port) * port),
-        MathF.Round(PortLoadNm),
-        MathF.Round(most)
-      );
-    if (Flow > 0f && BucketsFull >= BucketFillLimit)
-      dsc.Lang("iiex:breastwheel-fill-overloaded");
-    else
+    bool spills = Flow > 0f && BucketsFull >= BucketFillLimit;
+    bool overloaded = DriveInfo(dsc, port, spills);
+    if (!spills)
       dsc.Lang("iiex:breastwheel-fill", MathF.Round(BucketsFull * 100f));
+    else if (
+      !overloaded
+      && RunSettling.Shows(port, settlePort)
+      && MathF.Abs(settlePort) > MathF.Abs(port)
+    )
+      dsc.Lang("iiex:breastwheel-fill-gathering");
+    else
+      dsc.Lang("iiex:breastwheel-fill-spills");
+  }
+
+  // The wheel's own power and part of the load, then the line's where another drive turns it too. Overloaded is said of
+  // all drives together, never of a helped or a dry wheel. Returns whether it was said; its advice is for spilling buckets.
+  private bool DriveInfo(StringBuilder dsc, float port, bool spills) {
+    MpDriveShare line = LineShare;
+    bool shared = line.Others > 0;
+    float most = MostTorqueNm;
+    bool lineOver = shared && line.LoadNm > line.MostNm;
+    bool wheelOver = !shared && most > 0f && line.LoadNm > most;
+    dsc.LangIf(Notch == 0, "iiex:breastwheel-shut");
+    if (lineOver)
+      dsc.Lang(
+        "iiex:breastwheel-line-overloaded",
+        MathF.Round(line.LoadNm),
+        MathF.Round(line.MostNm)
+      );
+    else {
+      if (wheelOver)
+        dsc.Lang(
+          "iiex:breastwheel-drive-overloaded",
+          MathF.Round(line.LoadNm),
+          MathF.Round(most)
+        );
+      else if (most > 0f)
+        dsc.Lang(
+          "iiex:breastwheel-drive",
+          ExMeasure.Power(DriveTorque(port) * port),
+          MathF.Round(line.ShareNm),
+          MathF.Round(most)
+        );
+      dsc.LangIf(
+        shared,
+        "iiex:breastwheel-line",
+        MathF.Round(line.LoadNm),
+        MathF.Round(line.MostNm)
+      );
+    }
+    bool overloaded = lineOver || wheelOver;
+    float atFullSluice =
+      (shared ? line.MostNm : most) + StallTorqueAt(FlowAt(1f)) - StallTorque;
+    if (overloaded && spills)
+      dsc.Lang(
+        atFullSluice >= line.LoadNm
+          ? "iiex:breastwheel-overloaded-open"
+          : "iiex:breastwheel-overloaded-full"
+      );
+    dsc.LangIf(line.Against > 0, "iiex:breastwheel-against");
+    return overloaded;
   }
 
   /// <summary>The wheel puts no load on its run beyond its standing torque.</summary>

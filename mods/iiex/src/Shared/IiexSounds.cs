@@ -55,6 +55,11 @@ internal static class IiexSounds {
   /// <summary>Vanilla's gravel, for laying and taking loose stock on a bed.</summary>
   public static readonly AssetLocation Gravel = new("game:sounds/block/gravel");
 
+  /// <summary>Vanilla's metal door, swung either way.</summary>
+  public static readonly AssetLocation MetalDoor = new(
+    "game:sounds/block/metaldoor"
+  );
+
   /// <summary>Vanilla's hopper, a piece tumbling down into it.</summary>
   public static readonly AssetLocation Tumble = new(
     "game:sounds/block/hoppertumble"

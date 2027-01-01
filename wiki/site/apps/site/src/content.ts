@@ -82,11 +82,11 @@ export function sectionNav(section: Section): NavNode[] | undefined {
 const SECTION_ORDER: Section[] = ["modders", "current", "preview"];
 
 // The order a section's keys are offered in: 0.9 before 0.7, the current
-// mods with the released one first, the preview mods alphabetically.
+// mods with the released one first.
 const KEY_ORDER: Record<Section, string[]> = {
   modders: ["0.9", "0.7"],
   current: ["iiex", "bbm", "smex", "ppex", "exlib"],
-  preview: ["iiex"],
+  preview: [],
   library: []
 };
 

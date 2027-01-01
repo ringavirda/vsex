@@ -4,4 +4,8 @@ gallery: variants
 gallery_made_by: "Drafted at the [[Drawing Table]] from 1 medium and 1 parchment."
 ---
 
-A Diagram is what the drawing table drafts from 1 medium (charcoal or any coal) and 1 parchment: the plan a recipe reads to choose which member of a family it builds, while the material in the same recipe decides what it is made of. A recipe for a plain block or item names it as its key and the diagram stays in the bench's slot; one for a multiblock structure core reads it as a plain ingredient and consumes it outright. See [[Diagrams and the drawing table]].
+A diagram is a drawing that tells the vice bench what you want to make, and you need one for nearly everything in this mod. You draw it at the drawing table, and each one costs 1 charcoal or coal and 1 parchment.
+
+You keep the diagram when you use it, so one of each is enough. It only decides what you make. The materials you lay on the bench decide what the thing is made of.
+
+If several machines need the same part, its pattern is on the diagram of each of them, so you can cut it from whichever you have. A few diagrams of older versions are part of another one now. If you still have one of those, it turns into the new diagram by itself. See [[Diagrams and the drawing table]].

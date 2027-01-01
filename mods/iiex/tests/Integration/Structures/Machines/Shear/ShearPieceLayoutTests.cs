@@ -28,71 +28,35 @@ public class ShearPieceLayoutTests {
       )
     )!;
 
-  // The highest point of an element and its children, in voxels of the shape's frame. A child lies in its parent's
-  // frame: its offset is from the parent's origin and turns with the parent about x.
-  private static float Top(
-    ShapeElement element,
-    float originY,
-    float originZ,
-    double parentTilt
-  ) {
-    double cos = System.Math.Cos(parentTilt);
-    double sin = System.Math.Sin(parentTilt);
-    float y = originY + (float)(element.From[1] * cos - element.From[2] * sin);
-    float z = originZ + (float)(element.From[1] * sin + element.From[2] * cos);
-    double tilt = parentTilt + element.RotationX * System.Math.PI / 180d;
-    cos = System.Math.Cos(tilt);
-    sin = System.Math.Sin(tilt);
-    float top = float.MinValue;
-    foreach (double cornerY in new[] { element.From[1], element.To[1] })
-      foreach (double cornerZ in new[] { element.From[2], element.To[2] }) {
-        double dy = cornerY - element.From[1];
-        double dz = cornerZ - element.From[2];
-        top = System.Math.Max(top, y + (float)(dy * cos - dz * sin));
-      }
-    foreach (ShapeElement child in element.Children ?? [])
-      top = System.Math.Max(top, Top(child, y, z, tilt));
-    return top;
-  }
-
-  // Fails when the seat lies below the edge of the fixed blade, which is the top of CutterBottom with its children and
-  // not of CutterBottom alone, or under the feed table's top (mutant: BladeBedY 8).
+  // Fails when the seat lies off the edge of the fixed blade or under the stock rest's top (mutant: BladeBedY 11).
   [Fact]
-  public void The_seat_lies_at_the_height_of_the_blade_edge_and_the_feed_table() {
+  public void The_seat_lies_at_the_height_of_the_blade_edge_and_the_stock_rest() {
     Shape shape = Shear();
-    float edge = Top(shape.GetElementByName("CutterBottom"), 0f, 0f, 0d);
-    ShapeElement carrier = shape.GetElementByName("Cube18");
-    float table = Top(
-      shape.GetElementByName("FeedTable"),
-      (float)carrier.From[1],
-      (float)carrier.From[2],
-      0d
-    );
+    float edge = (float)shape.GetElementByName("BladeBottomLand").To[1];
+    float rest = (float)shape.GetElementByName("RestBar").To[1];
 
-    Assert.Equal(9f, edge, 0.01f);
     Assert.Equal(edge, ShearPieceLayout.Seat.Y, 0.01f);
-    Assert.True(ShearPieceLayout.Seat.Y >= table - 0.01f);
+    Assert.Equal(rest, ShearPieceLayout.Seat.Y, 0.01f);
   }
 
   // Fails when the seat sits off the fixed blade: across the edge or beyond the nest's blades
-  // (mutants: BladeCentreZ 4; NestCentreX 8).
+  // (mutants: BladeCentreZ 14; NestCentreX -8).
   [Fact]
   public void The_held_piece_lies_across_the_fixed_blade_in_the_nest() {
-    ShapeElement bottom = Shear().GetElementByName("CutterBottom");
+    ShapeElement edge = Shear().GetElementByName("BladeBottomLand");
     WorkPiece piece = WorkPiece.Fresh(Stock.Bloom);
     ShearPiecePlacement seat = ShearPieceLayout.Seat;
 
-    Assert.True(seat.Z - piece.Length / 2f < (float)bottom.From[2]);
-    Assert.True(seat.Z + piece.Length / 2f > (float)bottom.To[2]);
+    Assert.InRange(seat.Z, (float)edge.From[2], (float)edge.To[2] + 0.02f);
     Assert.InRange(
       seat.X - piece.Width / 2f,
-      (float)bottom.From[0],
-      (float)bottom.From[0] + 24.5f
+      (float)edge.From[0],
+      (float)edge.To[0]
     );
     Assert.InRange(
       seat.X + piece.Width / 2f,
-      (float)bottom.From[0],
-      (float)bottom.From[0] + 24.5f
+      (float)edge.From[0],
+      (float)edge.To[0]
     );
   }
 

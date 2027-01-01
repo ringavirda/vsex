@@ -3,6 +3,7 @@ using ExpandedLib.Blocks;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Registries;
+using IronIndustryExpanded.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -59,7 +60,10 @@ public class BlockEntityChargingBoxPlaced : ExBlockEntity {
   private bool TakeLoadBack(IPlayer byPlayer) {
     if (Api!.Side != EnumAppSide.Server)
       return true;
-    if (ItemChargingBox.LoadOf(Api.World, _box) is null)
+    if (
+      ItemChargingBox.LoadOf(Api.World, _box) is null
+      || CellClaims.Barred(Api.World, byPlayer, Pos)
+    )
       return true;
     foreach (ItemStack back in ItemChargingBox.LoadsOf(Api.World, _box))
       Api.World.GiveOrDrop(byPlayer, back, Pos.ToVec3d().Add(0.5, 0.2, 0.5));
@@ -72,6 +76,8 @@ public class BlockEntityChargingBoxPlaced : ExBlockEntity {
 
   private bool TakeUp(IPlayer byPlayer) {
     if (Api!.Side != EnumAppSide.Server)
+      return true;
+    if (!CellClaims.MayTake(Api.World, byPlayer, Pos))
       return true;
     ItemStack box = _box!.Clone();
     Api.World.GiveOrDrop(byPlayer, box, Pos.ToVec3d().Add(0.5, 0.2, 0.5));

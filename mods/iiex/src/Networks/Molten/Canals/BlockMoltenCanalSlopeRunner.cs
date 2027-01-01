@@ -350,7 +350,9 @@ public partial class BlockMoltenCanalSlopeRunner
   ) {
     var spills = MoltenSpill.LiquidAt(world, CellPositions(pos));
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
-    MoltenSpill.Land(world, spills);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    MoltenSpill.Land(world, spills, byPlayer?.PlayerUID ?? "");
   }
 
   public override ItemStack[] GetDrops(

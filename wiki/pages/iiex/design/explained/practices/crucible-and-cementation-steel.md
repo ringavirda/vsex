@@ -1,169 +1,94 @@
 ---
 public: true
 mods: [iiex]
-stage: "Crucible steel"
-order: 500
+stage: "Steel"
+order: 1110
 covers: ["iiex:steelcrucible-*", "iiex:ingot-cruciblesteel", "iiex:furnace-cruciblecore-*", "iiex:furnace-cruciblehearth-*"]
 ---
 
 # Cementation and crucible steel
 
-Steel for edge tools was made in two long steps: bar iron was soaked in carbon in a sealed chest for more than a week, then
-broken up and melted in a clay pot. The game's crucible furnace is planned for Alpha 2, and the pot is in the
-[catalogue](/preview/iiex/blocks/steelcrucible/). This page follows the real work in order, then says
-what the game keeps of it.
+Wrought iron is tough, but a knife made of it goes blunt quickly, because there is almost no carbon in it. To make steel, a little carbon had to be put back, about one part in a hundred. Sheffield did this in two steps. First the bars were baked in charcoal for more than a week, which is called cementation. Later a second step was added, and the baked bars were melted in a clay pot, the crucible. The base game already has the first step, its stone coffin. The crucible furnace isn't in the mod yet; it is planned for alpha 2. This page is about why one step wasn't enough, and what our furnace will keep of the second.
 
-![A converting furnace still standing on Doncaster Street, Sheffield. The brick cone is a hollow chimney, open at the top; the chests, the fire and the arch stand inside its foot (Percy pp. 768-769).](images/explained-crucible-and-cementation-steel-furnace-photo.jpg)
+![A converting furnace that still stands on Doncaster Street in Sheffield. The brick cone is a hollow chimney, and the bars were baked in chests inside its foot.](images/explained-crucible-and-cementation-steel-furnace-photo.jpg)
 
-![A converting furnace cut lengthwise, Percy's Fig. 208 (Percy p. 769). The cone rises over everything. At its foot a chest holds its courses of bars and charcoal, with the fire-place b under it, the ash-pit c below that, and the short chimneys e along the arch.](images/explained-crucible-and-cementation-steel-converting-furnace.jpg)
+## Iron baked in charcoal
 
-![The same furnace cut across, Fig. 211 (Percy p. 771), labelled over the plate. The fire never touches the bars. Its gas climbs the flues round two chests a, turns under the arch d and leaves by the short chimneys e, so the iron cooks in sealed charcoal for days. The grey patch at the right is damage in the scan.](images/explained-crucible-and-cementation-steel-converting-section.jpg)
+Iron takes up carbon without melting, if it lies in charcoal at a red heat and no air gets to it. This was an old trade. Reaumur described it well in 1722, and the furnaces he drew were much like the ones Sheffield still used in Percy's time (Percy p. 768).
 
-![The casting-shop, Fig. 214 (Percy p. 831). Two rows of six melting holes stand along the walls, each row on one stack, with the annealing grate A and an open fire B beside them. The pot room, the mixing room and the coke shed take up the far end: a steel works was also a pottery.](images/explained-crucible-and-cementation-steel-shop-plan.jpg)
+The bars lay in a long chest of fire brick, in layers with charcoal between them, and the top was sealed (Percy pp. 769-770). The fire was outside. It burned under the chests, and its flues led the heat round them on all sides (Percy p. 768).
 
-![The same shop cut lengthwise, Fig. 215 (Percy p. 831), labelled over the plate. The furnace tops are level with the floor, so a man could stand over a hole and lift a pot straight up (Percy p. 836), and cellars lie beneath. Each hole had its own flue into a tall stack shared by its row.](images/explained-crucible-and-cementation-steel-melting-section.jpg)
+![A converting furnace cut across, from Percy's Fig. 211 (Percy p. 771), with our labels. The orange line is the way of the fire gas. It goes round the two chests a and out at the short chimneys e, and it never touches the bars.](images/explained-crucible-and-cementation-steel-converting-section.jpg)
 
-![The pot mould, Fig. 219 (Percy p. 833). Fireclay was driven into this iron case round a turned wooden plug, and a man made twenty pots a day, at about 8d each (Percy p. 835). Each lasted three meltings (Percy p. 836).](images/explained-crucible-and-cementation-steel-pot-mould.jpg)
-![Tongs, Fig. 222 (Percy p. 835): a plain pair, a pair for lifting the pot and a ring pair for teeming. A full pot came up out of the hole in the floor in "one good hoist" (Percy p. 836).](images/explained-crucible-and-cementation-steel-tongs.jpg)
+It took so long because the carbon creeps in from the surface, only about 3 mm in a day (Campbell p. 94). Steel for springs needed 7 days at a red heat, and steel that was going to be melted needed 9 to 10. Then the furnace cooled for several days more before a man could go in (Percy p. 771).
 
-The game's furnace is being redrawn, so this page shows no render of it.
+The stone coffin of the base game works in the same way. Iron and coke or charcoal lie in it in layers, under a lid, with the fire outside. It holds 16 ingots, and they need 160 hours of heat, which is between six and seven days.
 
-## Filling the chest
+## Blisters, and the slag inside
 
-Cementation was already old: Reaumur described it well in 1722, and the converting furnaces in his engravings are "similar
-in all essential respects" to those at Sheffield (Percy p. 768). The furnace is a fire-brick chest open at the top, inside an
-arched chamber, with a fire-place below and flues rising round the chest into the arch (Percy p. 768).
+The bars came out covered with hollow blisters, some as small as peas and some more than 2 cm across. That's where the name blister steel comes from. A bar that had been tough before was now "brittle, and may be easily broken across" (Percy p. 772). So the men broke every bar and sorted the pieces by how the break looked, because no two bars had taken up quite the same carbon (Percy pp. 771-772).
 
-The iron went in as flat bars about 3 in. broad, cut a little shorter than the chest to allow for expansion. A bed of ground
-charcoal went on the bottom, then a course of bars laid flat and nearly touching, then charcoal again, and so on to the top
-(Percy p. 769). The last and thicker layer of charcoal was plastered over with "wheelswarf", the silica and steel dust from
-grinding wheels, or with clay, to shut out the air (Percy pp. 769-770). Fresh charcoal was mixed measure for measure with old,
-because fresh alone "acts too finely" and the furnace had to run cooler (Percy p. 772).
+Sorting didn't help against the other fault. Wrought iron always has threads of slag in it, left from the [puddling](puddling.md), and baking doesn't remove them. In a rail or a bolt they do little harm. In a thin cutting edge they are weak places, and Campbell calls them "of fatal moment in the manufacture of edged tools" (Campbell p. 94).
 
-## Firing for a week and more
+One cure was the hammer. Pieces of blister steel were drawn out, piled on each other, welded together and drawn out again. That spread the slag and evened out the carbon. It was called shear steel, because the blades of the big shears for cutting woollen cloth were made of it (Percy p. 859). You can do this in the base game: a hot blister steel ingot is forged into shear steel on the anvil.
 
-The fire was kept "at glowing redness", and the length of the firing set the grade: "Steel for melting purposes requires from
-9 to 10 days, for shearing 8 days, and for spring temper 7 days" (Percy p. 771). Trial bars stuck out through plugged holes in
-the chest ends, and were drawn and broken to read the conversion by the fracture (Percy p. 771). The stoking had to be careful,
-on a white-ash coal that would not clinker (Percy p. 772).
+But the slag was still in there, only finer. To get rid of it, the steel had to be melted.
 
-Carbon crept into the bar at about 1/8 in. every 24 hours, saturating at about 1.5% and averaging about 1% (Campbell p. 94).
-After the fire was drawn the furnace cooled for several days, "during which a further degree of carburization occurs", and the
-man-holes were opened after three or four days (Percy p. 771). A heat therefore held the furnace for about a fortnight.
+## Huntsman's pot
 
-## Breaking and sorting the bars
+The man who managed it was Benjamin Huntsman, a clockmaker from Doncaster (Percy p. 829). He began to melt steel near Sheffield "about the year 1740" (Bauerman p. 356). Melting freed the steel from its slag (Campbell p. 94) and evened out the carbon, so the ingots had a "perfectly uniform composition throughout" (Percy p. 828).
 
-What came out was covered in hollow blisters and had changed character. A bar that had been tough was now "brittle, and may be
-easily broken across" (Percy p. 772). The men broke every bar and sorted them by the look of the fracture, because bars heated
-unevenly and those toward the middle of a large chest carburised less (Percy pp. 771-772).
+He kept his process "rigidly secret as long as possible". The story in Sheffield was that a rival came to his door dressed as a beggar on a snowy night, asked to warm himself, and saw how it was done. Percy tells it too, and says it may be a myth (Percy p. 829).
 
-The blisters left the old faults in place. Blister steel kept the slag seams of the wrought iron, and these were "of fatal
-moment in the manufacture of edged tools" (Campbell p. 94). There were two ways out. Shear steel took blister in 16 in. lengths,
-drawn out, piled and welded in a hollow coke fire, broken and rewelded for double shear (Percy p. 859). The other way was to
-melt it.
+## Why a pot, and not a cupola?
 
-## The pot
+A [cupola](../machines/cupola.md) melts far more metal with less trouble, but in it the metal drips through the burning coke. Cast iron can bear that. Steel can't, because it would take up carbon from the fuel and turn into something else. Percy says that cupolas "cannot be employed for the purpose", even with the purest charcoal (Percy p. 838).
 
-Huntsman, born in 1704 and dead in 1776, made his experiments at Handsworth (Percy p. 829); Bauerman puts the
-start at Sheffield about the year 1740 (Bauerman p. 356), and Percy says the later practice was substantially Huntsman's, except
-that two crucibles went into each furnace instead of one (Percy p. 830).
+In a pot with a lid the steel never touches the fuel. The pot was made of fire clay, and it stood in a small square pit full of burning coke. The top of the pit was level with the floor of the shop, and a loose cover of fire brick lay over it (Percy p. 830). A chimney about 12 m high pulled the air through (Bauerman p. 356), so no blower was needed. From a cellar underneath, people could reach the grate and the ashes.
 
-The furnace was a plain rectangular chamber, its top at floor level, its fuel coke (Percy pp. 830-832). The pots were what took
-the labour: Derbyshire and Stannington clays with ground old pot and coke dust, trodden barefoot for 8 to 10 hours, pressed in
-the mould of Fig. 219, and dried for 8 days (Percy pp. 834-835). Twenty-four pounds of clay made a pot for 28 lb of steel (Percy
-p. 835).
+![A shop for melting steel, from Percy's Fig. 215 (Percy p. 831), with our labels. The melting pits are along both walls, and their tops are level with the floor. The cellars are below, and the chimneys go up in the walls.](images/explained-crucible-and-cementation-steel-melting-section.jpg)
 
-## The heat
+The pits were in the floor because of the pots. A man stood over the hole with wet sacking round his legs, took hold of the pot with tongs and lifted it out with "one good hoist" (Percy p. 836).
 
-About twenty pots were "annealed, i.e. gradually heated to redness" mouth down on the grate overnight, then set upright on
-their stands in furnaces already burning (Percy p. 835). After about 20 minutes they took a charge of 30 to 40 lb of "broken up
-and assorted blister-steel", through a funnel of sheet iron, and a lid went on (Percy p. 835). The furnace was filled with coke,
-replenished after 3/4 hour, and after another 3/4 hour the foreman lifted a lid to judge the melt and added coke by eye (Percy
-p. 835). Manganese, where used, went in with the steel (Percy p. 835). A little glass gave a passive slag cover in later
-practice (Campbell p. 95).
+::shape{file="furnaces/crucible-furnace/furnace-cruciblehearth-proposed.json" views="iso" selective="Stage0/*,Stage1/*,Stage3/*,Stage4/*,Pots/*,Coke/*" title="Our drawing of the coming furnace, one side taken away: two holes, two pots in each with coke round them, the ash pits below."}
 
-The melt was held away from the fuel on purpose. "Cupola furnaces cannot be employed for the purpose", Percy wrote, because the
-metal "would be materially changed in composition by contact with solid carbonaceous matter" (Percy p. 838). Silicon and a
-little carbon came out of the pot walls instead, until the metal lay "quiet and 'dead'" and the pot was pulled (Campbell p. 95).
+Our furnace will be built like this. It will have two holes sunk in the floor with two pots in each, as in the Sheffield of Percy's day. Huntsman himself had put only one pot in a hole (Percy p. 830). Sheffield built its holes in rows of six, and if you want more steel in the game, you'll be able to build more furnaces.
 
-## Teeming, and the pot going back
+The cellar will be there too, for the air and the ashes. The chimney isn't in the drawing. We plan it 10 blocks high, so this furnace won't need steam or a water wheel either.
 
-The "puller out" wrapped his legs in wet sacking, stood over the hole and hoisted the pot into an 18 in. cast-iron box floored
-with coke dust, so that the hot pot would not touch iron and crack (Percy p. 836). The lid went onto the pot just emptied, and
-that one went straight back into the fire (Percy p. 836). The chief melter poured with the teeming tongs, keeping the stream
-off the sides of the mould, while a boy held back slag with a "flux stick" (Percy p. 836).
+## Waiting until the steel is quiet
 
-"A pot will last three meltings, but each time with a diminished charge: thus, in the 1st charging, it may receive 45 lbs, in
-the 2nd 40 lbs, and in the 3rd only 36 lbs" (Percy p. 836).
+Just after it has melted, the steel is still working in the pot, because rust, slag and a little air have gone in with it. The melters wanted ingots without blowholes, so they left the pot in the fire until the metal "lies quiet and 'dead'" (Campbell p. 95). Our steel will have to stand a little after it has melted, too.
 
-## Why it cost so much
+The only control will be the brick cover. While it is off, cold air gets in over the fire and the pots only warm up. With the cover on, the chimney pulls through the coke and the steel melts. You'll lift out each pot with tongs and pour it by hand.
 
-Every pound of this steel had been through two furnaces, ten days of fire, days of cooling and sorting by hand.
-The double process was called "expensive" even in 1907 (Campbell p. 94). Bessemer remembered cast steel at 50 to 60 pounds a
-ton (Bessemer pp. 174, 180), melted in crucibles of at most 60 lb (Bessemer p. 138), and each pot was gone after three heats
-(Percy p. 836). Its use was the edge: what it bought was a steel with "perfectly uniform composition throughout" (Percy p. 828).
+Clay doesn't last long in such heat. "A pot will last three meltings, but each time with a diminished charge" (Percy p. 836). The empty pot went straight back into the fire while it was still hot. We plan to keep both. Our pot will be made of fireclay and will be used up after three meltings, with a bit less steel in it each time.
 
-## What the game keeps
+## What it is worth
 
-The game's route is the same shape. Blister steel comes from the base game's stone coffin, which takes layers of coke or
-charcoal round the iron; a hot ingot forges into shear steel as it always did, and a cold one is crushed into
-chunks and bits for the pot, under a helve hammer on the anvil. Steel scrap goes in the pot too, alone or with the blister.
+This was dear steel. It had gone through two furnaces and more than a week of fire, and each melting gave only about 20 kg from a pot. Bauerman counts three to three and a half tons of coke for a ton of ingots (Bauerman p. 359). So it was used where the edge mattered, and other work was done with cheaper steel.
 
-The furnace is planned on the Sheffield one: two melting holes sunk level with the shop floor, two pots in each, a cellar below
-for the air and the ashes, and a brick chimney rising 10 blocks over the floor. Each hole is a fire of its own, and its fire-brick
-cover is the only control: off, the pots warm; on, the draught pulls full and the steel melts. The player fills the pots, lifts
-each one out with tongs, pours it by hand and puts it back red. See [vanilla against
-reality](../../foundations/vanilla-against-reality.md).
+We want the same choice in the game. An ingot of blister steel makes a whole ingot of shear steel on the anvil. In the pot about a tenth of it will be lost, and you'll spend coke and pots as well. For that, axes, knives and other tools with an edge will last about a third longer than ones of ordinary steel. Hammers and spears will gain so little that shear steel stays the better use for them.
 
-## Period basis, and what is the game's own
+Nothing else will depend on it. Where a machine needs a steel tool, the steel of the base game will do as well. The pot will also take steel scrap, so worn cutters can become good steel again.
 
-- Period: the sealed chest, the charcoal and the grading by fracture (Percy pp. 768-772). The base game's stone coffin keeps
-  the layering, and heats for 160 game hours.
-- Period: blister broken cold (Percy p. 772) and shear steel forged hot (Percy p. 859). The game forks one ingot on its heat.
-  That fork is the game's own rule; the books describe two trades, not one choice at an anvil.
-- Period: a coke fire outside a sealed pot (Percy pp. 830-835, 838), a pot of three meltings on a shrinking charge (Percy
-  p. 836), annealing before the full fire (Percy p. 835). The game's furnace keeps all of these.
-- Period: two pots to a hole, each hole with its own cover and flue (Percy p. 830, Bauerman p. 356). The game's furnace is two such
-  holes on one stack.
-- Period: the melt was held until the metal lay "quiet and 'dead'" (Campbell p. 95). The game's stands half a game hour after
-  melting, and a pot poured before that gives a fifth of its steel as bits.
-- The game's own: no glass goes in the charge.
-- The game's own: shutting the cover over a cold pot cracks it, and its charge falls into the ash pit to be picked up. Percy
-  anneals every pot and states no such penalty (Percy p. 835).
-- The game's own: how much longer crucible steel's tools last than vanilla steel's.
-- The game's own: 1600 C. Percy gives the cementation heat only as "glowing redness" (Percy p. 771) and no degrees for the melt
-  in the pages used here.
+## The real furnace and ours in figures
 
-## The numbers
+| | Real crucible furnaces | Ours, planned |
+|---|---|---|
+| **Pots in one hole** | two, Huntsman one (Percy p. 830) | two |
+| **Height of the chimney** | about 12 m (Bauerman p. 356) | 10 m |
+| **Meltings from one pot** | three (Percy p. 836) | three |
+| **Steel in the pot, each time** | 20, 18 and 16 kg (Percy p. 836) | 110, 100 and 90 units |
+| **Time for the first melting** | 4 to 6 hours (Bauerman p. 359) | 5 hours |
+| **Time for the next two** | 2 to 2.5 hours each (Bauerman p. 359) | 2.5 hours each |
 
-The steel line runs on game hours and 100 u ingots rather than the period's pounds (see [the scaling page](../../foundations/how-we-scale.md)).
-The coffin is the base game's; every other game value is planned.
+## What came after it
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Time in the coffin | 9 to 10 days for melting steel, 8 for shearing, 7 for spring (Percy p. 771) | Base game's own | 160 game hours of heat |
-| Pot life | Three meltings (Percy p. 836); four to six in America by 1907 (Campbell p. 95) | Percy at face value | 3 heats |
-| Charge per heat | 45, 40, 36 lb (Percy p. 836) | Percy's proportion on a 100 u ingot | 110, 100, 90 u |
-| Steel poured | Not given | Game's own loss, 10 u a heat | 100, 90, 80 u |
-| Pots to a furnace | Two to a hole (Percy p. 830) | Two holes on one stack | 4 |
-| Preheat | Overnight on the grate, about 20 minutes in the furnace (Percy p. 835) | Game's own | 1 game hour, cover off |
-| Melt | First heat 4 to 6 hours, later ones 2 to 2.5 (Bauerman p. 359) | At face value | 5 game hours, then 2.5 and 2.5 |
-| Standing after the melt | "a little time" (Campbell p. 95) | Game's own | Half a game hour |
-| Melt temperature | Not given | Game's own | 1600 C |
-| Crucible steel tool life | Not given | Game's own | Edge tools 1.35 times vanilla steel's, shock tools and weapons 1.12 |
-
-## Open, and what you can tell us
-
-The copy of Percy at hand is unreadable where it gives a furnace's charge in tons (Percy p. 771), so the page gives no tonnage
-for a heat. Percy gives no year for Huntsman's invention (Percy p. 829) and Bauerman only about 1740 (Bauerman p. 356). If you
-hold a clean copy, or a source that dates the first melt, we would like to read it.
+A pot can only be as big as a man can lift. For rails and plates people needed steel by the ton, and that came with the [Bessemer converter](../machines/bessemer-converter.md) and the [open-hearth furnace](../machines/open-hearth-furnace.md). The crucible kept its place for cutlery and tools. How the other kinds of iron and steel stand beside it is told in the [metal ladder](../materials/metal-ladder.md).
 
 ## Picture credits
 
-- Converting furnace, Doncaster Street, Sheffield: [Mick Knapton, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cementation_furnace,_Sheffield.jpg), CC BY-SA 3.0.
-- Converting furnace, longitudinal section: J. Percy, Metallurgy: Iron and Steel (1864), Fig. 208, p. 769.
-- Converting furnace, transverse section: Percy, Fig. 211, p. 771, labels added.
-- Ground plan of the casting-shop: Percy, Fig. 214, p. 831.
-- Casting-shop, longitudinal section: Percy, Fig. 215, p. 831, labels added.
-- Crucible mould: Percy, Fig. 219, p. 833, cropped.
-- Tongs: Percy, Fig. 222, p. 835, cropped.
+- [Converting furnace, Doncaster Street, Sheffield](https://commons.wikimedia.org/wiki/File:Cementation_furnace,_Sheffield.jpg): Mick Knapton, CC BY-SA 3.0.
+- Figs. 211 and 215: Percy, Metallurgy: Iron and Steel, pp. 771 and 831, [Library page](/library/metallurgyartex02percgoog/). The labels are ours.
+- The coming furnace: our own drawing.

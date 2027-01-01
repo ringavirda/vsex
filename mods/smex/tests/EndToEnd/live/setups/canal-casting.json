@@ -1,0 +1,1734 @@
+{
+  "setup": "canal-casting",
+  "description": "A granite canal with a branch is poured 1040 u of iron at 1540 C from its start, 40 u a second as a furnace tap gives it. Two pedestals fill a double ingot and a plate mold, a canal tap a helve hammer mold. What the molds leave sets in the canal and is chiselled out. Stand-ins: the molds come fired, and the pour is a call in place of the furnace.",
+  "mods": [
+    "ppex",
+    "smex"
+  ],
+  "load": [
+    "game:toolmold-*",
+    "game:ingot-iron",
+    "game:metalbit-iron"
+  ],
+  "game": "1.22",
+  "timeout": 2400,
+  "layout": {
+    "origin": [
+      0,
+      2
+    ],
+    "legend": {
+      "c": {
+        "run": "run",
+        "code": "smex:moltencanal-straight-granite-we",
+        "family": [
+          "smex:moltencanal-straight-granite-*",
+          "smex:moltencanal-bend-granite-*",
+          "smex:moltencanal-tjunction-granite-*"
+        ]
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "0": [
+        "occcco",
+        "  c o",
+        "  c",
+        "  o"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          5,
+          -1,
+          2
+        ],
+        "to": [
+          5,
+          -1,
+          2
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "start",
+        "code": "smex:moltencanal-start-granite-e",
+        "at": [
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "ped-ingot",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          2,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "ped-plate",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          4,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "tap",
+        "code": "smex:moltencanal-tap-w",
+        "at": [
+          5,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ped-ingot"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-doubleingot"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ped-plate"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-plate"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "with": {
+          "stack": "game:toolmold-fire-fired-helvehammer"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "keys": [
+          "ctrl"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ped-ingot"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ped-plate"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ped-ingot"
+        },
+        "member": "IsPouring",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ped-plate"
+        },
+        "member": "IsPouring",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsPouring",
+        "equals": true
+      }
+    }
+  ],
+  "seconds": 1350,
+  "during": [
+    {
+      "at": 0,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 2,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 3,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 4,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 5,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 6,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 7,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 8,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 9,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 10,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 11,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 12,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 13,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 14,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 15,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 16,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 17,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 18,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 19,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 20,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 21,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 22,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 23,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 24,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 25,
+      "step": {
+        "call": {
+          "at": {
+            "of": "start"
+          },
+          "method": "ReceiveLiquidMetal",
+          "args": [
+            {
+              "stack": "game:ingot-iron"
+            },
+            40,
+            1540
+          ]
+        }
+      }
+    },
+    {
+      "at": 50,
+      "step": {
+        "wait": {
+          "until": {
+            "sum": [
+              {
+                "at": [
+                  0,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  1,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  3,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  4,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  3
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  4
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  5
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  4,
+                  0,
+                  3
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  5,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": {
+                  "of": "ped-ingot"
+                },
+                "member": "MoldCurrentUnits"
+              },
+              {
+                "at": {
+                  "of": "ped-plate"
+                },
+                "member": "MoldCurrentUnits"
+              },
+              {
+                "at": {
+                  "of": "tap"
+                },
+                "member": "MoldCurrentUnits"
+              }
+            ],
+            "equals": 1040
+          },
+          "max": 2
+        }
+      }
+    },
+    {
+      "at": 1345,
+      "step": {
+        "wait": {
+          "until": {
+            "sum": [
+              {
+                "at": [
+                  0,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  1,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  3,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  4,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  3
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  4
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  5
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  4,
+                  0,
+                  3
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  5,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              }
+            ],
+            "equals": 0
+          },
+          "max": 2
+        }
+      }
+    },
+    {
+      "at": 1345,
+      "step": {
+        "expect": {
+          "code": "game:metalbit-iron",
+          "count": 84
+        }
+      }
+    },
+    {
+      "when": [
+        {
+          "at": {
+            "of": "ped-ingot"
+          },
+          "member": "MoldCurrentUnits",
+          "min": {
+            "at": {
+              "of": "ped-ingot"
+            },
+            "member": "MoldMaxUnits"
+          }
+        },
+        {
+          "at": {
+            "of": "ped-ingot"
+          },
+          "member": "IsMoldHardened()",
+          "equals": true
+        }
+      ],
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "ped-ingot"
+            },
+            "face": "u",
+            "keys": [
+              "sneak"
+            ],
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "smex:toolmold-fire-fired-doubleingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": {
+            "of": "ped-plate"
+          },
+          "member": "MoldCurrentUnits",
+          "min": {
+            "at": {
+              "of": "ped-plate"
+            },
+            "member": "MoldMaxUnits"
+          }
+        },
+        {
+          "at": {
+            "of": "ped-plate"
+          },
+          "member": "IsMoldHardened()",
+          "equals": true
+        }
+      ],
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "ped-plate"
+            },
+            "face": "u",
+            "keys": [
+              "sneak"
+            ],
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "smex:toolmold-fire-fired-plate",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            0,
+            0,
+            2
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            0,
+            0,
+            2
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              0,
+              0,
+              2
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            1,
+            0,
+            2
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            1,
+            0,
+            2
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              1,
+              0,
+              2
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            2,
+            0,
+            2
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            2,
+            0,
+            2
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              2,
+              0,
+              2
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            3,
+            0,
+            2
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            3,
+            0,
+            2
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              3,
+              0,
+              2
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            4,
+            0,
+            2
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            4,
+            0,
+            2
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              4,
+              0,
+              2
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            2,
+            0,
+            3
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            2,
+            0,
+            3
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              2,
+              0,
+              3
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            2,
+            0,
+            4
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            2,
+            0,
+            4
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              2,
+              0,
+              4
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            2,
+            0,
+            5
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            2,
+            0,
+            5
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              2,
+              0,
+              5
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            4,
+            0,
+            3
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            4,
+            0,
+            3
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              4,
+              0,
+              3
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": [
+            5,
+            0,
+            2
+          ],
+          "member": "Solidified",
+          "equals": true
+        },
+        {
+          "at": [
+            5,
+            0,
+            2
+          ],
+          "member": "IsHardened",
+          "equals": true
+        }
+      ],
+      "from": 60,
+      "steps": [
+        {
+          "interact": {
+            "at": [
+              5,
+              0,
+              2
+            ],
+            "with": {
+              "stack": "game:chisel-iron"
+            },
+            "offHand": {
+              "stack": "game:hammer-iron"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "runs": {},
+    "machines": {
+      "start": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "Solidified",
+                  "equals": true
+                },
+                "word": "set"
+              },
+              "open"
+            ]
+          },
+          "standing": {
+            "sum": [
+              {
+                "at": [
+                  0,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  1,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  3,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  4,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  3
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  4
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  2,
+                  0,
+                  5
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  4,
+                  0,
+                  3
+                ],
+                "member": "CellAmount"
+              },
+              {
+                "at": [
+                  5,
+                  0,
+                  2
+                ],
+                "member": "CellAmount"
+              }
+            ],
+            "unit": "u"
+          },
+          "temp": {
+            "member": "CellTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "ped-ingot": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "ped-ingot"
+                  },
+                  "member": "IsMold",
+                  "equals": true
+                },
+                "word": "mold"
+              },
+              "empty"
+            ]
+          },
+          "units": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "ped-plate": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "ped-plate"
+                  },
+                  "member": "IsMold",
+                  "equals": true
+                },
+                "word": "mold"
+              },
+              "empty"
+            ]
+          },
+          "units": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "tap": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "tap"
+                  },
+                  "member": "IsMold",
+                  "equals": true
+                },
+                "word": "mold"
+              },
+              "empty"
+            ]
+          },
+          "units": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "holds",
+      "says": "no canal cell stands over 100 u, the start over 200 u, a mold over its own fill",
+      "never": {
+        "any": [
+          {
+            "at": [
+              0,
+              0,
+              2
+            ],
+            "member": "CellAmount",
+            "min": 200.1
+          },
+          {
+            "at": [
+              1,
+              0,
+              2
+            ],
+            "member": "CellAmount",
+            "min": 100.1
+          },
+          {
+            "at": [
+              2,
+              0,
+              2
+            ],
+            "member": "CellAmount",
+            "min": 100.1
+          },
+          {
+            "at": [
+              3,
+              0,
+              2
+            ],
+            "member": "CellAmount",
+            "min": 100.1
+          },
+          {
+            "at": [
+              4,
+              0,
+              2
+            ],
+            "member": "CellAmount",
+            "min": 100.1
+          },
+          {
+            "at": [
+              2,
+              0,
+              3
+            ],
+            "member": "CellAmount",
+            "min": 100.1
+          },
+          {
+            "at": [
+              2,
+              0,
+              4
+            ],
+            "member": "CellAmount",
+            "min": 100.1
+          },
+          {
+            "series": "ped-ingot.units",
+            "min": 200.1
+          },
+          {
+            "series": "ped-plate.units",
+            "min": 200.1
+          },
+          {
+            "series": "tap.units",
+            "min": 200.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sets",
+      "says": "the iron is liquid down to 1482 C and set below",
+      "never": {
+        "any": [
+          {
+            "all": [
+              {
+                "at": [
+                  0,
+                  0,
+                  2
+                ],
+                "member": "Solidified",
+                "equals": true
+              },
+              {
+                "series": "start.temp",
+                "min": 1483
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "at": [
+                  0,
+                  0,
+                  2
+                ],
+                "member": "Solidified",
+                "equals": false
+              },
+              {
+                "series": "start.temp",
+                "min": 1,
+                "max": 1481
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hardens",
+      "says": "set iron is not hard above 0.3 of its melting point",
+      "never": {
+        "all": [
+          {
+            "at": [
+              0,
+              0,
+              2
+            ],
+            "member": "IsHardened",
+            "equals": true
+          },
+          {
+            "series": "start.temp",
+            "min": 446
+          }
+        ]
+      }
+    },
+    {
+      "id": "tap-mold",
+      "says": "the mold under the tap stands full",
+      "window": "steady",
+      "always": {
+        "series": "tap.units",
+        "equals": 200
+      }
+    },
+    {
+      "id": "pedestals",
+      "says": "both pedestals gave up their molds",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "ped-ingot.state",
+            "equals": "empty"
+          },
+          {
+            "series": "ped-plate.state",
+            "equals": "empty"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-Crucible Steel Plate is one plate that melts down into two ingots. Its own description already says what it buys: a cutting edge wants a plate uniform through its whole thickness, which is what the pot, not the anvil, delivers.
+A crucible steel plate can take the place of a steel plate when you make shear blades, a rivet die, a bolt die or nail cutters. If you don't need it any more, it melts back into two ingots.

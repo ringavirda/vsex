@@ -2,62 +2,110 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using ExpandedLib.Testing;
 using Mono.Cecil;
 
 namespace ExpandedLib.Tests.Released;
 
-/// <summary>Writes released-mods-use.txt from the binaries of released mods and of the library they were
-/// released against.</summary>
-internal static class ReleasedModsUse {
-  private const string Header = """
-    # What released mods use of exlib's assemblies. ReleasedModsContractTests resolves every line
-    # against the assemblies built here. Each line starts with the mods that use it.
-    #   type <name> <kind>
-    #   field|method <access> <static|instance> <type> <signature>
-    #   override <access> <declaring type> <signature>
-    #   derives <kind> <library type> <mod type>
-    #   abstract <library type> <signature>    every member a derived class had to supply
-    # Generated, never edited: run the ReleasedModsContractTests class with
-    #   EXLIB_RELEASED_LIB=<folder of the released exlib dlls>
-    #   EXLIB_RELEASED_MODS=<id version=path of the mod dll>;...
-
-    """;
-
+/// <summary>Writes a record of what released mods use of a library, from the binaries of the mods and of the
+/// library they were released against.</summary>
+/// <param name="library">What the names of the library's assemblies start with.</param>
+internal sealed class ReleasedModsUse(string library) {
   /// <summary>Rewrites <paramref name="file"/>.</summary>
-  /// <param name="libDir">Folder of the library dlls the mods were released against.</param>
-  /// <param name="mods"><c>id version=path</c> entries, separated by semicolons.</param>
-  /// <param name="gameDir">The game install the dlls resolve against.</param>
+  /// <param name="mods"><c>id version=mod dll=folder</c> entries, separated by semicolons; the folder holds
+  /// the library dlls that mod was released against, and more folders may follow for what those refer to.</param>
+  /// <param name="library">What the names of the library's assemblies start with.</param>
+  /// <param name="test">The test class that resolves the record.</param>
+  /// <param name="variable">The environment variable that class reads <paramref name="mods"/> from.</param>
   /// <param name="file">The record to write.</param>
   public static void Write(
-    string libDir,
     string mods,
-    string gameDir,
+    string library,
+    string test,
+    string variable,
+    string file
+  ) => new ReleasedModsUse(library).WriteRecord(mods, test, variable, file);
+
+  private string Header(string test, string variable) =>
+    $"""
+      # What released mods use of {library}'s assemblies. {test} resolves every line
+      # against the assemblies built here. Each line starts with the mods that use it.
+      #   type <name> <kind>
+      #   field|method <access> <static|instance> <type> <signature>
+      #   override <access> <declaring type> <signature>
+      #   derives <kind> <library type> <mod type>
+      #   abstract <library type> <signature>    every member a derived class had to supply
+      # Generated, never edited: run the {test} class with
+      #   {variable}=<id version=mod dll=folder of the {library} dlls it was released against>;...
+
+      """;
+
+  /// <summary>Every type and member of the library a mod's binary refers to, sets in an attribute, derives from,
+  /// overrides or has to supply, each once.</summary>
+  /// <param name="mod">The mod's dll.</param>
+  /// <param name="library">What the names of the library's assemblies start with.</param>
+  /// <param name="folders">The folders of the library's dlls and of what they refer to; the game's are
+  /// added.</param>
+  /// <param name="read">Turns a definition into the value returned, while its assembly is open.</param>
+  public static IReadOnlyList<T> Of<T>(
+    string mod,
+    string library,
+    string[] folders,
+    Func<IMemberDefinition, T> read
+  ) {
+    using DefaultAssemblyResolver resolver = Resolver(folders);
+    using var module = ModuleDefinition.ReadModule(
+      mod,
+      new ReaderParameters { AssemblyResolver = resolver }
+    );
+    return
+    [
+      .. new ReleasedModsUse(library)
+        .UsesOf(module)
+        .Select(u => u.Found)
+        .Distinct()
+        .Select(read),
+    ];
+  }
+
+  private static DefaultAssemblyResolver Resolver(IEnumerable<string> folders) {
+    string gameDir = VsAssemblyResolver.InstallPath!;
+    var resolver = new DefaultAssemblyResolver();
+    // The working folder, looked in first, may hold the library built here.
+    foreach (string dir in resolver.GetSearchDirectories())
+      resolver.RemoveSearchDirectory(dir);
+    foreach (
+      string dir in folders.Concat([
+        gameDir,
+        Path.Combine(gameDir, "Lib"),
+        Path.Combine(gameDir, "Mods"),
+      ])
+    )
+      resolver.AddSearchDirectory(dir);
+    return resolver;
+  }
+
+  private void WriteRecord(
+    string mods,
+    string test,
+    string variable,
     string file
   ) {
     var uses = new SortedDictionary<string, SortedSet<string>>(
       StringComparer.Ordinal
     );
-    string[][] released = [.. mods.Split(';').Select(m => m.Split('=', 2))];
+    string[][] released = [.. mods.Split(';').Select(m => m.Split('='))];
     foreach (string[] parts in released) {
       string id = parts[0].Split(' ')[0];
-      using var resolver = new DefaultAssemblyResolver();
-      foreach (
-        string dir in new[]
-        {
-          libDir,
-          gameDir,
-          Path.Combine(gameDir, "Lib"),
-          Path.Combine(gameDir, "Mods"),
-        }
-        // One mod may reference another.
-        .Concat(released.Select(m => Path.GetDirectoryName(m[1])!))
-      )
-        resolver.AddSearchDirectory(dir);
+      // One mod may reference another.
+      using DefaultAssemblyResolver resolver = Resolver(
+        parts[2..].Concat(released.Select(m => Path.GetDirectoryName(m[1])!))
+      );
       using var module = ModuleDefinition.ReadModule(
         parts[1],
         new ReaderParameters { AssemblyResolver = resolver }
       );
-      foreach (string use in UsesOf(module)) {
+      foreach (var (use, _) in UsesOf(module)) {
         if (!uses.TryGetValue(use, out SortedSet<string>? users))
           uses[use] = users = new(StringComparer.Ordinal);
         users.Add(id);
@@ -65,7 +113,7 @@ internal static class ReleasedModsUse {
     }
     File.WriteAllText(
       file,
-      Header
+      Header(test, variable)
         + $"# {string.Join(", ", released.Select(m => m[0]))}\n"
         + string.Concat(
           uses.Select(u => $"{string.Join(",", u.Value)} {u.Key}\n")
@@ -73,19 +121,21 @@ internal static class ReleasedModsUse {
     );
   }
 
-  private static bool IsLib(TypeDefinition type) =>
+  private bool IsLib(TypeDefinition type) =>
     type.Module.Assembly.Name.Name.StartsWith(
-      "exlib",
+      library,
       StringComparison.OrdinalIgnoreCase
     );
 
-  private static IEnumerable<string> UsesOf(ModuleDefinition module) {
+  private IEnumerable<(string Line, IMemberDefinition Found)> UsesOf(
+    ModuleDefinition module
+  ) {
     foreach (TypeReference reference in module.GetTypeReferences())
       if (
-        reference.Scope.Name.StartsWith("exlib", StringComparison.Ordinal)
+        reference.Scope.Name.StartsWith(library, StringComparison.Ordinal)
         && reference.Resolve() is { } type
       )
-        yield return $"type {Name(type)} {Kind(type)}";
+        yield return ($"type {Name(type)} {Kind(type)}", type);
 
     foreach (MemberReference reference in module.GetMemberReferences()) {
       if (reference.DeclaringType is ArrayType)
@@ -99,7 +149,7 @@ internal static class ReleasedModsUse {
         continue;
       TypeDefinition named = reference.DeclaringType.Resolve();
       TypeDefinition on = IsLib(named) ? named : found.DeclaringType;
-      yield return reference switch {
+      string line = reference switch {
         MethodReference method => Method(
           (MethodDefinition)found,
           on,
@@ -112,18 +162,21 @@ internal static class ReleasedModsUse {
         ),
         _ => throw new InvalidOperationException(reference.FullName),
       };
+      yield return (line, found);
     }
 
     foreach (TypeDefinition type in module.GetTypes()) {
-      foreach (string use in AttributeUses(type))
+      foreach (var use in AttributeUses(type))
         yield return use;
-      foreach (string use in Derivations(type))
+      foreach (var use in Derivations(type))
         yield return use;
     }
   }
 
   // Properties and fields set by name in an attribute have no member reference.
-  private static IEnumerable<string> AttributeUses(TypeDefinition type) {
+  private IEnumerable<(string Line, IMemberDefinition Found)> AttributeUses(
+    TypeDefinition type
+  ) {
     IEnumerable<ICustomAttributeProvider> carriers =
     [
       type,
@@ -141,22 +194,23 @@ internal static class ReleasedModsUse {
           .SelectMany(t => t.Properties)
           .First(p => p.Name == named.Name)
           .SetMethod;
-        yield return Method(setter, made, Signature(setter));
+        yield return (Method(setter, made, Signature(setter)), setter);
       }
       foreach (var named in attribute.Fields) {
         FieldDefinition field = Chain(made)
           .SelectMany(t => t.Fields)
           .First(f => f.Name == named.Name);
-        yield return Field(
-          field,
-          made,
-          $"{field.Name}:{Name(field.FieldType)}"
+        yield return (
+          Field(field, made, $"{field.Name}:{Name(field.FieldType)}"),
+          field
         );
       }
     }
   }
 
-  private static IEnumerable<string> Derivations(TypeDefinition type) {
+  private IEnumerable<(string Line, IMemberDefinition Found)> Derivations(
+    TypeDefinition type
+  ) {
     // Library bases and interfaces, each with the generic arguments the mod closed it with.
     var above =
       new Dictionary<TypeDefinition, Dictionary<GenericParameter, string>>();
@@ -183,20 +237,26 @@ internal static class ReleasedModsUse {
       Add(implemented.InterfaceType, []);
 
     foreach (var (parent, map) in above) {
-      yield return $"derives {Kind(parent)} {Name(parent)} {Name(type)}";
+      yield return (
+        $"derives {Kind(parent)} {Name(parent)} {Name(type)}",
+        parent
+      );
       foreach (MethodDefinition open in Open(parent))
-        yield return $"abstract {Name(parent)} {Signature(open)}";
+        yield return ($"abstract {Name(parent)} {Signature(open)}", open);
       foreach (MethodDefinition own in type.Methods.Where(m => m.IsVirtual))
         foreach (
           MethodDefinition under in parent.Methods.Where(m =>
             m.IsVirtual && Signature(m, map) == Signature(own)
           )
         )
-          yield return $"override {Access(under.IsPublic)} {Name(parent)} {Signature(under)}";
+          yield return (
+            $"override {Access(under.IsPublic)} {Name(parent)} {Signature(under)}",
+            under
+          );
     }
   }
 
-  private static IEnumerable<MethodDefinition> Open(TypeDefinition type) {
+  private IEnumerable<MethodDefinition> Open(TypeDefinition type) {
     if (type.IsInterface)
       return type.Methods.Where(m => m.IsAbstract && !m.IsStatic);
     var done = new HashSet<string>();

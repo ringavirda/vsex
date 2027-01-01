@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
+using ExpandedLib.Helpers;
 using ExpandedLib.Machines;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -470,7 +471,7 @@ public static class BillText {
       return block;
     ItemStack[] stacks = Stacks(world, block);
     if (stacks.Length > 0)
-      return stacks[0].GetName();
+      return ForeignAsk.NameOf(stacks[0]);
     LogUnmatched(world, station);
     return null;
   }
@@ -511,7 +512,9 @@ public static class BillText {
     System.Func<AssetLocation, bool> matches = Matcher(code);
     CollectibleObject[] all =
     [
-      .. world.Collectibles.Where(c => c?.Code != null && matches(c.Code)),
+      .. world.Collectibles.Where(c =>
+        c is { Code: not null, IsMissing: false } && matches(c.Code)
+      ),
     ];
     if (Array.Exists(all, IsHoldable))
       all = Array.FindAll(all, IsHoldable);
@@ -556,7 +559,7 @@ public static class BillText {
     string[] full =
     [
       .. Matches(world, code)
-        .Select(c => new ItemStack(c).GetName())
+        .Select(ForeignAsk.NameOf)
         .Distinct()
         .Order(StringComparer.Ordinal),
     ];

@@ -3654,6 +3654,7 @@ public class FastenerBenchTests {
     [
       new BlockBehaviorBlockEntityInteract(rig.Block),
     ];
+    rig.Block.CollectibleBehaviors = [.. rig.Block.BlockBehaviors];
     rig.Player.Hold(new ItemStack(rig.World.RegisterItem("game:stick")));
 
     Assert.False(

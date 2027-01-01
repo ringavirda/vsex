@@ -13,6 +13,7 @@ using IronIndustryExpanded.Networks.Molten.Canals;
 using IronIndustryExpanded.Networks.Molten.Ladles;
 using IronIndustryExpanded.Networks.Pipes.Fittings;
 using IronIndustryExpanded.Structures.Crafting.CastAnvil;
+using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
@@ -316,6 +317,53 @@ public class BlockLockTests {
     held.Collectible.OnHeldInteractStep(1f, slot, player.Entity, aim, null);
 
     Assert.Equal(pours, ((BlockEntityMoltenCanalStart)be).CellAmount > 0);
+  }
+
+  // Fails when reinforcement alone bars a pour, which the game's own mold takes from anyone (mutant: CrucibleLockPatch
+  // asks BlockLock.Bars as for an act that takes work away).
+  [Theory]
+  [InlineData(Owner)]
+  [InlineData("stranger")]
+  public void A_reinforced_shank_ladle_takes_a_crucible_from_anyone(string who) {
+    using var patches = new HarmonyFixture(
+      "iiextest.ladlepour",
+      typeof(IndustryModule).Assembly
+    );
+    var (world, block, be) = Canal(
+      BlockShankLadle.Definitions("iiex"),
+      "iiex:molten-shankladle-riveted-dried-n"
+    );
+    using var _ = world;
+    block.BlockBehaviors =
+    [
+      .. block.BlockBehaviors,
+      new BlockBehaviorReinforcable(block),
+    ];
+    Padlock(world, At, locked: false);
+    TestPlayer player = Player(world, who);
+    Item tongs = world.RegisterItem("game:tongs");
+    tongs.StorageFlags |= EnumItemStorageFlags.Offhand;
+    tongs.Attributes = new JsonObject(
+      JToken.Parse("""{ "heatResistant": true }""")
+    );
+    player.HoldOffHand(new ItemStack(tongs));
+
+    player.UseHeld(
+      At,
+      Vessel(world, "crucible"),
+      new Vec3d(0.5, 0.5, 0.5),
+      BlockFacing.UP,
+      false,
+      false,
+      1f
+    );
+
+    int poured = ((BlockEntityShankLadle)be).CurrentUnitAmount;
+    Assert.True(poured > 0, "the ladle took nothing");
+    Assert.Equal(
+      100 - poured,
+      player.ActiveSlot.Itemstack!.Attributes.GetInt("units")
+    );
   }
 
   // Fails when a refused ladle says nothing, or says again what the canal's own click has said (mutants: told always
@@ -651,9 +699,15 @@ public class BlockLockTests {
     Assert.Equal(refusal == null, cells[0].HasPlate);
   }
 
-  // Fails when the cast anvil asks the padlock: it bars no work there, as on the game's anvil.
-  [Fact]
-  public void A_stranger_still_takes_the_plate_off_a_locked_anvil() {
+  // Fails when the bare anvil gives its plate without asking the padlock (mutant: KeepsParts dropped before
+  // TakeBack).
+  [Theory]
+  [InlineData(Owner, false)]
+  [InlineData("stranger", true)]
+  public void Only_the_owner_takes_the_plate_off_a_locked_anvil(
+    string who,
+    bool stays
+  ) {
     using var shared = new IiexWorld();
     using var rig = new CastAnvilVerbTests(shared);
     TestWorld world = shared.World;
@@ -667,8 +721,8 @@ public class BlockLockTests {
     block.CollectibleBehaviors = [.. block.BlockBehaviors];
     Padlock(world, at);
 
-    Player(world, "stranger").Interact(at);
+    Player(world, who).Interact(at);
 
-    Assert.Null(anvil.Plate);
+    Assert.Equal(stays, anvil.Plate != null);
   }
 }

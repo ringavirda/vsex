@@ -11,7 +11,8 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>A padlock bars no work on the cast anvil, as on the game's own, and shows a stranger no line.</summary>
+/// <summary>A padlock bars no work on the cast anvil, as on the game's own, and shows a stranger no line for it; its plate
+/// and key are the owner's to take.</summary>
 [Collection(HarmonyCollection.Name)]
 public class CastAnvilLockTests {
   // Fails when the anvil's pipeline asks the padlock before its verbs.
@@ -69,8 +70,61 @@ public class CastAnvilLockTests {
       );
   }
 
-  private static TestPlayer Stranger(TestWorld world) {
-    TestPlayer player = world.Player("stranger");
+  // Fails when the bare anvil gives its key without asking the padlock (mutant: KeepsParts dropped before TakeBack).
+  [Theory]
+  [InlineData("owner", false)]
+  [InlineData("stranger", true)]
+  public void Only_the_owner_takes_the_key_off_a_locked_anvil(
+    string who,
+    bool stays
+  ) {
+    using var shared = new IiexWorld();
+    using var rig = new CastAnvilVerbTests(shared);
+    TestWorld world = shared.World;
+    BlockEntityCastAnvil anvil = rig.Place("bare");
+    TestPlayer smith = world.Player();
+    Assert.True(smith.Interact(anvil.Pos, rig.Plate(), sneak: true));
+    Assert.True(smith.Interact(anvil.Pos, rig.Key(), sneak: true));
+    Padlock(world, anvil);
+
+    Named(world, who).Interact(anvil.Pos);
+
+    Assert.Equal(stays, anvil.Key != null);
+    Assert.NotNull(anvil.Plate);
+  }
+
+  // Fails when the hold that knocks the key out starts without asking the padlock (mutant: KeepsParts dropped before
+  // BeginHold).
+  [Theory]
+  [InlineData("owner", "iiex:castanvil-bare")]
+  [InlineData("stranger", "iiex:castanvil-iron")]
+  public void Only_the_owner_knocks_the_key_out_of_a_locked_anvil(
+    string who,
+    string after
+  ) {
+    using var shared = new IiexWorld();
+    using var rig = new CastAnvilVerbTests(shared);
+    TestWorld world = shared.World;
+    BlockEntityCastAnvil anvil = rig.Place("iron");
+    Padlock(world, anvil);
+
+    Named(world, who)
+      .UseControl(
+        anvil.Pos,
+        BlockCastAnvil.KeyControl,
+        rig.Hammer(),
+        sneak: true,
+        seconds: 1.6f
+      );
+
+    Assert.Equal(after, world.Accessor.GetBlock(anvil.Pos).Code.ToString());
+  }
+
+  private static TestPlayer Stranger(TestWorld world) =>
+    Named(world, "stranger");
+
+  private static TestPlayer Named(TestWorld world, string name) {
+    TestPlayer player = world.Player(name);
     player.GameMode = EnumGameMode.Survival;
     // The substitute would otherwise answer a membership, and with it the owner's group.
     player
@@ -83,6 +137,7 @@ public class CastAnvilLockTests {
     world.RegisterClass("Lockable", typeof(BlockBehaviorLockable));
     world.StartModSystem<ModSystemBlockReinforcement>();
     anvil.Block.BlockBehaviors = [new BlockBehaviorLockable(anvil.Block)];
+    anvil.Block.CollectibleBehaviors = [.. anvil.Block.BlockBehaviors];
     BlockPos pos = anvil.Pos;
     byte[] data = SerializerUtil.Serialize(
       new Dictionary<int, BlockReinforcement> {

@@ -188,6 +188,20 @@ public class PackTrimTests(TrimmedStage stage) : IClassFixture<TrimmedStage> {
     Assert.Null(lang["craftstep-mpenergy-flywheellarge-1"]);
   }
 
+  // Fails when a key that code names by its constant or its head goes, or a withheld metal keeps its name
+  // (mutants: LangConstants answers nothing, `heads` left empty, Follows dropped).
+  [Theory]
+  [InlineData("en")]
+  [InlineData("ru")]
+  [InlineData("uk")]
+  public void A_key_that_code_names_or_completes_stays(string code) {
+    var lang = JObject.Parse(Text($"lang/{code}.json"));
+    Assert.NotNull(lang["sequenceboard-step"]);
+    Assert.NotNull(lang["smokestack-crowded-north"]);
+    Assert.NotNull(lang["smokestack-openend-west"]);
+    Assert.Null(lang["metal-cruciblesteel"]);
+  }
+
   // Fails when a marked lang key stays in a language, or a mark takes a key it does not match.
   [Theory]
   [InlineData("en")]

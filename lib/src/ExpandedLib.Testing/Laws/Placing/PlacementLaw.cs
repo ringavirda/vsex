@@ -210,7 +210,7 @@ public static class PlacementLaw {
       ?.FirstOrDefault();
     Item? fastener = spec.Laid
       ? null
-      : world.World.GetItem(new AssetLocation(spec.Fastener));
+      : world.World.GetItem(new AssetLocation(spec.FirstFastener));
     if (tool == null || (fastener == null && !spec.Laid)) {
       failure = $"{(tool == null ? spec.Tool : spec.Fastener)} is not loaded";
       return false;

@@ -3,6 +3,7 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 
 namespace IronIndustryExpanded.Networks.Pipes.Segments;
 
@@ -30,7 +31,10 @@ public class RivetedPipeDefinitions : IExBlockDefProvider {
     [
       .. BlockPipePassthrough
         .Passthroughs(domain, BlockPipe.RivetedTier)
-        .Select(d => d.HandAssembly("game:wrench-*", "iiex:bolt", 1)),
+        .Select(d =>
+          d.HandAssembly("game:wrench-*", "iiex:bolt", 1)
+            .Behavior<BlockBehaviorCoursePassthrough>()
+        ),
     ];
     return
     [

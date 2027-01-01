@@ -3,6 +3,7 @@ using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.CastIron.Railings;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -146,11 +147,7 @@ internal static class StairStore {
       return false;
     if (
       world.Side != EnumAppSide.Server
-      || !world.Claims.TryAccess(
-        byPlayer,
-        blockSel.Position,
-        EnumBlockAccessFlags.BuildOrBreak
-      )
+      || !CellClaims.MayTake(world, byPlayer, blockSel.Position)
     )
       return true;
     List<ItemStack>? returned = Take(

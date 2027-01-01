@@ -368,6 +368,152 @@ describe("a part page", () => {
   });
 });
 
+describe("the items' own texts on a joined page", () => {
+  const put = async (wiki: string, file: string, text: string): Promise<void> => {
+    await mkdir(path.dirname(path.join(wiki, file)), { recursive: true });
+    await writeFile(path.join(wiki, file), text);
+  };
+  const plain = (html: string): string => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const opening = (html: string): string => plain(html.slice(0, html.indexOf('<div class="states"')));
+  const panelText = (html: string, id: string): string => {
+    const from = html.indexOf(`<section class="state" data-state="${id}"`);
+    const next = html.indexOf('<section class="state"', from + 1);
+    return html.slice(from, next === -1 ? undefined : next);
+  };
+  const count = (html: string, text: string): number => plain(html).split(text).length - 1;
+
+  // Fails if a panel leaves its item's text out, or a page's own file no longer opens it.
+  it("opens with the page's own file and shows each item's text in its panel", async () => {
+    const built = await buildWith("owntext", async (wiki) => {
+      await put(wiki, "_generated/routes.json", ROUTES);
+      await put(wiki, "parts/fastening.md", "Both of these hold plates.\n");
+      await put(wiki, "items/rivet.md", "---\ntitle: Rivet\n---\n\nA rivet is hammered over.\n");
+      await put(wiki, "items/fastener.md", "A bolt is screwed in.\n");
+    });
+    expect(built.errors).toEqual([]);
+    const html = page(built, "parts/fastening");
+    expect(opening(html)).toContain("Both of these hold plates.");
+    expect(opening(html)).not.toContain("hammered over");
+    const rivet = panelText(html, "rivet");
+    expect(rivet).toContain("A rivet is hammered over.");
+    expect(rivet.indexOf("hammered over")).toBeGreaterThan(rivet.indexOf('<h2 id="rivet">'));
+    expect(rivet.indexOf("hammered over")).toBeLessThan(rivet.indexOf('class="graphbox"'));
+    expect(panelText(html, "fastener")).toContain("A bolt is screwed in.");
+    expect(built.warnings.filter((line) => line.includes("/items/") && line.includes("no page shows"))).toEqual([]);
+  });
+
+  // Fails if a panel repeats a paragraph of the opening, if a line break in it hides that it is the same, if a heading stays
+  // over nothing, or if a panel lacks a paragraph because an earlier panel has it.
+  it("leaves out of a panel what the opening says, and only that", async () => {
+    const built = await buildWith("oncetext", async (wiki) => {
+      await writeFile(
+        path.join(wiki, "_pages.md"),
+        TABLE.replace('blocks: ["iiex:canalbend*"]', 'blocks: ["iiex:canalbend*", "iiex:fluidpump-*"]').replace(
+          'blocks: ["iiex:beamengine-*", "iiex:fluidpump-*"]',
+          'blocks: ["iiex:beamengine-*"]'
+        )
+      );
+      await put(wiki, "parts/canal.md", "Metal runs in it.\n\nKeep it dry.\n");
+      await put(wiki, "blocks/canal/brick/bend.md", "Metal  runs\nin it.\n\nLay it with a trowel.\n\n## Care\n\nKeep it dry.\n");
+      await put(wiki, "blocks/engine/pump.md", "Lay it with\na trowel.\n\n## Care\n\nKeep it dry.\n\n## Use\n\nIt lifts water.\n");
+    });
+    expect(built.errors).toEqual([]);
+    const html = page(built, "parts/canal");
+    for (const text of ["Metal runs in it.", "Keep it dry."]) expect(count(html, text), text).toBe(1);
+    const pump = panelText(html, "canal-fluidpump");
+    expect(pump).toContain("It lifts water.");
+    expect(html).not.toContain(">Care<");
+    expect(plain(panelText(html, "canal"))).toContain("Lay it with a trowel.");
+    expect(plain(pump)).toContain("Lay it with a trowel.");
+  });
+
+  // Fails if the opening is the text of whichever item has one, or the headed parts of the leading item leave its panel.
+  it("opens with the leading item's text when the page has no file", async () => {
+    const both = await buildWith("leadtext", async (wiki) => {
+      await put(wiki, "items/rivet.md", "A rivet is hammered over.\n\n## Heating it\n\nWarm it first.\n");
+      await put(wiki, "items/fastener.md", "A bolt is screwed in.\n");
+    });
+    const html = page(both, "parts/fastening");
+    expect(opening(html)).toContain("A rivet is hammered over.");
+    expect(count(html, "A rivet is hammered over.")).toBe(1);
+    expect(panelText(html, "rivet")).toContain("Warm it first.");
+    expect(count(html, "Warm it first.")).toBe(1);
+    expect(panelText(html, "fastener")).toContain("A bolt is screwed in.");
+    const second = page(
+      await buildWith("nolead-text", async (wiki) => put(wiki, "items/fastener.md", "A bolt is screwed in.\n")),
+      "parts/fastening"
+    );
+    expect(opening(second).trim()).toBe("");
+    expect(panelText(second, "fastener")).toContain("A bolt is screwed in.");
+  });
+
+  // Fails if the headed parts of the only item of a page go into its panel.
+  it("keeps the headed parts after the panel on a page of one item", async () => {
+    const built = await buildWith("onetext", async (wiki) => put(wiki, "items/gear.md", "A gear turns.\n\n## Mesh\n\nTeeth must meet.\n"));
+    const html = page(built, "parts/gear");
+    expect(opening(html)).toContain("A gear turns.");
+    expect(html).toMatch(/<h2 id="mesh">/);
+    expect(count(html, "Teeth must meet.")).toBe(1);
+  });
+
+  // Fails if a heading of an item's text stands level with the panel's name, or the steps between headings are lost.
+  it("sets an item's headings below the panel's", async () => {
+    const built = await buildWith("headtext", async (wiki) => {
+      await put(wiki, "parts/fastening.md", "Both hold plates.\n");
+      await put(wiki, "items/rivet.md", "Text.\n\n## Heating\n\nWarm.\n\n### Fuel\n\nCoal.\n\n```\n## not a heading\n```\n");
+    });
+    const rivet = panelText(page(built, "parts/fastening"), "rivet");
+    expect(rivet).toMatch(/<h3 id="heating">/);
+    expect(rivet).toMatch(/<h4 id="fuel">/);
+    expect(rivet).toContain("## not a heading");
+    expect(rivet).not.toContain("### not a heading");
+  });
+
+  // Fails if an item's fault stays in its text, goes to another panel, or a fault of a state that is not the item's builds clean.
+  it("puts an item's faults where its panel shows them", async () => {
+    const built = await buildWith("wrongtext", async (wiki) => {
+      await put(wiki, "parts/fastening.md", "Both hold plates.\n\n:::wrong{state=rivet}\nFrom the page.\n:::\n");
+      await put(wiki, "items/rivet.md", "Text.\n\n:::wrong\nIt sheared.\n:::\n");
+      await put(wiki, "items/fastener.md", "Other.\n\n:::wrong{state=fastener}\nIt stripped.\n:::\n\n:::wrong{state=rivet}\nNot mine.\n:::\n");
+    });
+    const html = page(built, "parts/fastening");
+    const rivet = panelText(html, "rivet");
+    expect(rivet).toMatch(/What goes wrong<\/p>[^]*From the page\.[^]*It sheared\./);
+    expect(panelText(html, "fastener")).toMatch(/What goes wrong<\/p>[^]*It stripped\./);
+    expect(html).not.toContain(":::");
+    expect(built.errors).toEqual([expect.stringContaining("items/fastener.md: :::wrong names state rivet, which is not its panel on parts/fastening")]);
+  });
+
+  // Fails if a static ::shape in an item's text builds clean.
+  it("fails a static shape in an item's text", async () => {
+    const built = await buildWith("shapetext", async (wiki) => {
+      await put(wiki, "parts/fastening.md", "Both hold plates.\n");
+      await put(wiki, "items/fastener.md", 'Bolt.\n\n::shape{file="a/bolt.json" views="iso" title="The bolt"}\n');
+    });
+    expect(built.errors.filter((line) => line.includes("a static ::shape"))).toEqual([expect.stringContaining("items/fastener.md: a static ::shape")]);
+  });
+
+  // Fails if a text on a machine, station or tackle page is left out in silence, or one the page shows is named.
+  it("names a text that no page shows, with its page", async () => {
+    const built = await buildWith("losttext", async (wiki) => {
+      await put(wiki, "blocks/engine/beam.md", "The beam rocks.\n");
+      await put(wiki, "blocks/engine/pump.md", "---\ntitle: Pump\n---\n");
+      await put(wiki, "items/pattern.md", "A pattern is pressed in sand.\n");
+      await put(wiki, "items/diagram.md", "A diagram is read.\n");
+      await put(wiki, "items/gear.md", "A gear turns.\n");
+      await put(wiki, "items/rivet.md", "A rivet is hammered over.\n");
+      await put(wiki, "items/fastener.md", "A bolt is screwed in.\n");
+    });
+    expect(plain(page(built, "materials/tackle"))).toContain("A pattern is pressed in sand.");
+    expect(page(built, "materials/tackle")).not.toContain("A diagram is read.");
+    expect(built.warnings.filter((line) => line.includes("no page shows")).sort()).toEqual([
+      expect.stringMatching(/iiex\/blocks\/engine\/beam\.md: no page shows this text, the item is on .*iiex\/machines\/engines$/),
+      expect.stringContaining("iiex/blocks/furnace/core.md: no page shows this text"),
+      expect.stringMatching(/iiex\/items\/diagram\.md: no page shows this text, the item is on .*iiex\/materials\/tackle$/)
+    ]);
+  });
+});
+
 describe("a part page of several families", () => {
   const sections = (html: string): string[] => [...html.matchAll(/<section class="state" data-state="([^"]+)"/g)].map((m) => m[1]!);
 
@@ -427,7 +573,7 @@ describe("the state a part page opens on", () => {
       ]
     })
   );
-  const state = (id: string) => ({ id, name: id, figure: "", facts: [], description: "", wrong: "", recipes: "" });
+  const state = (id: string) => ({ id, name: id, figure: "", facts: [], description: "", text: "", wrong: "", recipes: "" });
   const context = { name: (code: string) => code, href: () => undefined, pic: () => undefined };
   const body = (order: string[]): string =>
     partBody({
@@ -727,7 +873,7 @@ describe("lists and blocks", () => {
   it("names the way of a use only where a thing is made two ways", () => {
     const html = partBody({
       kind: "part",
-      states: [{ id: "blank", name: "Blank", figure: "", facts: [], description: "", wrong: "", recipes: "" }],
+      states: [{ id: "blank", name: "Blank", figure: "", facts: [], description: "", text: "", wrong: "", recipes: "" }],
       routes: onward,
       stateOf: (code) => (blanks.has(code) ? "blank" : undefined),
       context: { name: (code) => (code === "iiex:press" ? "Press" : code), href: () => undefined, pic: () => undefined }
@@ -740,7 +886,7 @@ describe("lists and blocks", () => {
   it("lists uses that read alike once", () => {
     const html = partBody({
       kind: "part",
-      states: [{ id: "blank", name: "Blank", figure: "", facts: [], description: "", wrong: "", recipes: "" }],
+      states: [{ id: "blank", name: "Blank", figure: "", facts: [], description: "", text: "", wrong: "", recipes: "" }],
       routes: parseRoutes(
         JSON.stringify({
           steps: [
@@ -778,5 +924,12 @@ describe("lists and blocks", () => {
     expect(wrong.get("b")).toBe("Three.");
     expect(rest).not.toContain(":::");
     expect(rest).toContain("Middle.");
+  });
+
+  // Fails if a block without a state is taken from a page that has several, or left in the text of one.
+  it("takes a wrong block without a state only for the state it is told", () => {
+    const body = "Lead.\n\n:::wrong\nOne.\n:::\n";
+    expect(takeWrongBlocks(body).rest).toBe(body);
+    expect([...takeWrongBlocks(body, "a").wrong]).toEqual([["a", "One."]]);
   });
 });

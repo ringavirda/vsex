@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
+using ExpandedLib.Assembling;
+using ExpandedLib.Blocks;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Networks;
@@ -29,6 +31,13 @@ internal static partial class DrivePorts {
   /// <summary>Least distance, in blocks, of a lip's centre from the axis that gives it a direction.</summary>
   private const double Least = 1 / 128.0;
 
+  /// <summary>How far from the joint plane along the axis, in blocks, a key leaf's centre may lie: past a flush
+  /// port's key, 3 voxels in, and short of a hub's own.</summary>
+  private const double KeyReach = 3.25 / 16.0;
+
+  /// <summary>How far from the axis, in blocks, a key leaf's centre may lie.</summary>
+  private const double KeyRadius = 6 / 16.0;
+
   /// <summary>A shaft stood against a port of the structure at <paramref name="Origin"/>.</summary>
   /// <param name="Origin">The structure's principal cell.</param>
   /// <param name="Cell">The structure's cell holding the port.</param>
@@ -43,7 +52,7 @@ internal static partial class DrivePorts {
 
   /// <summary>Stands the shaft <paramref name="shafts"/> names for each port's axis in the empty cell beside
   /// each centre crossing of an "mpshaft" node of the structure at <paramref name="at"/> that leads out of
-  /// it.</summary>
+  /// it, the joint keyed on a shaft that records its joints.</summary>
   /// <param name="findings">Takes a line, keyed by <paramref name="key"/>, for a shaft code that names no
   /// block or a shaft that stands with no entity.</param>
   /// <returns>The ports a shaft stands against; a port whose cell beside is taken has none.</returns>
@@ -84,9 +93,16 @@ internal static partial class DrivePorts {
         }
         accessor.SetBlock(shaft.BlockId, beside);
         shaft.OnBlockPlaced(world.World, beside, new ItemStack(shaft));
-        if (world.GetBlockEntity(beside) is { } entity)
+        if (world.GetBlockEntity(beside) is { } entity) {
+          entity
+            .GetBehavior<BEBehaviorAssembled>()
+            ?.SetFree(face.Opposite, true);
+          foreach (BlockPos end in new[] { beside, cell })
+            (
+              world.GetBlockEntity(end) as BlockEntityNetworkNode
+            )?.OnNetworkUpdate(null);
           ports.Add(new Port(at.Copy(), cell.Copy(), face, entity));
-        else
+        } else
           findings.Add(
             $"{key}: the shaft {code} beside {face.Code} has no entity"
           );
@@ -138,6 +154,58 @@ internal static partial class DrivePorts {
       ? $"draws its {port.Face.Code} port's lip {Number(turn)} rad off the half its shaft leaves"
       : null;
   }
+
+  /// <summary>Counts the sides that draw a key at the keyed joint of <paramref name="port"/>: the machine twin, in its
+  /// drawing and its turning parts, and the shaft twin.</summary>
+  /// <param name="drawing">What the machine twin draws this frame; null when only its turning parts draw it.</param>
+  /// <param name="machine">The machine twin.</param>
+  /// <param name="shaft">The shaft twin.</param>
+  /// <returns>The finding: a key drawn by both sides or by neither. Null when one side draws it, or the shaft
+  /// records no key.</returns>
+  internal static string? JudgeKey(
+    TestWorld world,
+    DriveDrawing? drawing,
+    BlockEntity machine,
+    BlockEntity shaft,
+    Port port
+  ) {
+    if (!Keyed(port))
+      return null;
+    Vec3f normal = port.Face.Normalf;
+    double[] axis = [normal.X, normal.Y, normal.Z];
+    double[] centre =
+    [
+      port.Cell.X - port.Origin.X + 0.5 + axis[0] / 2,
+      port.Cell.Y - port.Origin.Y + 0.5 + axis[1] / 2,
+      port.Cell.Z - port.Origin.Z + 0.5 + axis[2] / 2,
+    ];
+    bool At(IEnumerable<(double[] Centre, double Volume)> leaves) =>
+      leaves.Any(leaf => {
+        double[] d =
+        [
+          leaf.Centre[0] - centre[0],
+          leaf.Centre[1] - centre[1],
+          leaf.Centre[2] - centre[2],
+        ];
+        double along = Dot(d, axis);
+        return Math.Abs(along) <= KeyReach
+          && Dot(d, d) - along * along <= KeyRadius * KeyRadius;
+      });
+    bool own =
+      drawing != null && At(Machine(drawing, drawing.DrawnBy, KeyName()))
+      || At(Shaft(world, machine, port.Origin, KeyName()));
+    bool beside = At(Shaft(world, shaft, port.Origin, KeyName()));
+    return own == beside
+      ? own
+        ? $"draws a second key at its {port.Face.Code} port beside its shaft's"
+        : $"has no key drawn at its {port.Face.Code} port, by it or by its shaft"
+      : null;
+  }
+
+  /// <summary>Whether the shaft at <paramref name="port"/> records the joint as keyed.</summary>
+  internal static bool Keyed(Port port) =>
+    port.Shaft.GetBehavior<BEBehaviorAssembled>()?.FreeAt(port.Face.Opposite)
+    == true;
 
   /// <summary>The angle about the port's axis of the lip half the machine draws at <paramref name="port"/> and of the
   /// half the shaft twin <paramref name="shaft"/> draws there, as <see cref="Judge"/> reads them.</summary>
@@ -199,11 +267,17 @@ internal static partial class DrivePorts {
   /// cell's corner and its volume in cubic voxels.</summary>
   private static IEnumerable<(double[] Centre, double Volume)> Machine(
     DriveDrawing machine,
-    string[]? drawnBy
+    string[]? drawnBy,
+    Regex? under = null
   ) {
     float[] joints = machine.Matrices;
     foreach (
-      (ShapeElement leaf, float[] rest) in Leaves(machine.Roots, drawnBy, true)
+      (ShapeElement leaf, float[] rest) in Leaves(
+        machine.Roots,
+        drawnBy,
+        true,
+        under
+      )
     ) {
       int joint = machine.Joint(leaf);
       float[] m = Mat4f.Create();
@@ -220,7 +294,8 @@ internal static partial class DrivePorts {
   private static IEnumerable<(double[] Centre, double Volume)> Shaft(
     TestWorld world,
     BlockEntity shaft,
-    BlockPos origin
+    BlockPos origin,
+    Regex? under = null
   ) {
     if (
       shaft.GetBehavior<BEBehaviorTurningParts>() is not { } turning
@@ -252,21 +327,24 @@ internal static partial class DrivePorts {
         (ShapeElement leaf, float[] rest) in Leaves(
           ExShapeElements.Pruned(shape, instance.Part.Elements).Elements,
           null,
-          true
+          true,
+          under
         )
       )
         yield return Placed(Mat4f.Mul(Mat4f.Create(), m, rest), leaf);
     }
   }
 
-  /// <summary>Each leaf the tesselator draws given <paramref name="drawnBy"/>, under an element named for a lap
-  /// half when <paramref name="lips"/>, with the product of the local transforms from its root down to it.
-  /// </summary>
+  /// <summary>Each leaf the tesselator draws given <paramref name="drawnBy"/>, with the product of the local
+  /// transforms from its root down to it. With <paramref name="lips"/>, only those under an element whose name
+  /// <paramref name="under"/> matches, a lap half's when it is null.</summary>
   internal static IEnumerable<(ShapeElement Leaf, float[] Chain)> Leaves(
     IEnumerable<ShapeElement?> roots,
     string[]? drawnBy,
-    bool lips
+    bool lips,
+    Regex? under = null
   ) {
+    under ??= LipName();
     var found = new List<(ShapeElement, float[])>();
     void Walk(
       ShapeElement element,
@@ -281,7 +359,7 @@ internal static partial class DrivePorts {
         parent,
         element.GetLocalTransformMatrix(0)
       );
-      lip = lip || LipName().IsMatch(element.Name ?? "");
+      lip = lip || under.IsMatch(element.Name ?? "");
       if (element.Children is { Length: > 0 } children)
         foreach (ShapeElement child in children)
           Walk(child, below ?? selected, rest, lip);
@@ -431,6 +509,9 @@ internal static partial class DrivePorts {
   internal static string Number(double value) =>
     value.ToString("0.###", CultureInfo.InvariantCulture);
 
-  [GeneratedRegex("Lip[NS]$")]
+  [GeneratedRegex("Lip[NS](?![a-z])")]
   private static partial Regex LipName();
+
+  [GeneratedRegex("(Key|Gib)(?![a-z])")]
+  private static partial Regex KeyName();
 }

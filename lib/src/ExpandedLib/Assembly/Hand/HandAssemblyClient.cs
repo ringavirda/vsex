@@ -301,7 +301,7 @@ internal sealed class HandAssemblyClient : IRenderer, IPlacingProjection {
     ShowHud(
       HandAssemblyHud.CapLine(
         (key, args) => Lang.Get(key, args),
-        cap?.GetName() ?? "",
+        ForeignAsk.NameOf(cap),
         _control.CapRefusal is { } refusal
           ? HandAssemblyServer.Line(null, refusal)
           : null,
@@ -322,7 +322,7 @@ internal sealed class HandAssemblyClient : IRenderer, IPlacingProjection {
     ShowHud(
       HandAssemblyHud.KeyLine(
         (text, args) => Lang.Get(text, args),
-        key?.GetName() ?? "",
+        ForeignAsk.NameOf(key),
         spec.PerJoint,
         HandAssemblyServer.FastenerName(
           _capi.World,
@@ -342,8 +342,8 @@ internal sealed class HandAssemblyClient : IRenderer, IPlacingProjection {
       HandAssemblyHud.FitLine(
         (key, args) => Lang.Get(key, args),
         plan != null
-          ? held?.GetName() ?? ""
-          : new ItemStack(_control.FitBlock!).GetName(),
+          ? ForeignAsk.NameOf(held)
+          : ForeignAsk.NameOf(_control.FitBlock!),
         plan?.Fasteners ?? spec.PerFit,
         HandAssemblyServer.FastenerName(
           _capi.World,
@@ -393,10 +393,13 @@ internal sealed class HandAssemblyClient : IRenderer, IPlacingProjection {
     foreach (BlockFacing arm in shown.Arms) {
       if (shown.OpenArms.Contains(arm))
         continue;
-      BlockPos across = target.Cell.AddCopy(arm);
-      joins.Add(
-        (world.GetBlock(across).GetPlacedBlockName(_capi.World, across), arm)
+      BlockPos across = HandAssemblyServer.JoinedCell(
+        world,
+        shown.Block,
+        target.Cell,
+        arm
       );
+      joins.Add((ForeignAsk.NameAt(_capi.World, across), arm));
     }
 
     int cost = shown.Joints * spec.PerJoint;
@@ -405,7 +408,7 @@ internal sealed class HandAssemblyClient : IRenderer, IPlacingProjection {
         (key, args) => Lang.Get(key, args),
         _control.Index + 1,
         _control.Count,
-        new ItemStack(shown.Block).GetName(),
+        ForeignAsk.NameOf(shown.Block),
         joins,
         shown.OpenArms,
         cost,

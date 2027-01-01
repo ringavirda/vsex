@@ -73,38 +73,45 @@
     },
     {
       "at": [0, 0, -2],
+      "attachFaces": "nd",
       "collision": [{"box": [0, 0, 0, 16, 16, 14]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 14]}]
     },
     {
       "at": [1, 0, -2],
+      "attachFaces": "ned",
       "collision": [{"box": [0, 0, 0, 16, 16, 14]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 14]}]
     },
     {
       "at": [0, 0, -1],
+      "attachFaces": "d",
       "collision": [{"box": [0, 0, -2, 16, 16, 16]}],
       "selection": [{"box": [0, 0, -2, 16, 16, 16]}],
       "controls": [{"id": "bed", "box": {"box": [0, 0, -2, 16, 16, 16]}}]
     },
     {
       "at": [1, 0, -1],
+      "attachFaces": "ed",
       "collision": [{"box": [0, 0, -2, 16, 16, 16]}],
       "selection": [{"box": [0, 0, -2, 16, 16, 16]}],
       "controls": [{"id": "bed", "box": {"box": [0, 0, -2, 16, 16, 16]}}]
     },
     {
       "at": [1, 0, 0],
+      "attachFaces": "esd",
       "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
     },
     {
       "at": [0, 1, -2],
+      "attachFaces": "n",
       "collision": [{"box": [0, 0, 0, 16, 16, 14]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 14]}]
     },
     {
       "at": [1, 1, -2],
+      "attachFaces": "ne",
       "collision": [{"box": [0, 0, 0, 16, 16, 14]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 14]}]
     },
@@ -122,6 +129,7 @@
     },
     {
       "at": [0, 1, 0],
+      "attachFaces": "s",
       "collision": [
         {"box": [0, 0, 0, 16, 3, 16]},
         {"box": [0, 3, 0, 2, 16, 16]},
@@ -150,6 +158,7 @@
     },
     {
       "at": [1, 1, 0],
+      "attachFaces": "es",
       "collision": [
         {"box": [0, 0, 0, 16, 16, 16]},
         {"box": [4, 9, 16, 13, 18, 19], "stage": "heat-board"}
@@ -164,16 +173,19 @@
     },
     {
       "at": [0, 2, -2],
+      "attachFaces": "nu",
       "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
     },
     {
       "at": [1, 2, -2],
+      "attachFaces": "neu",
       "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
     },
     {
       "at": [0, 2, 0],
+      "attachFaces": "s",
       "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
       "selection": [{"box": [0, 0, 0, 16, 16, 16]}],
       "doors": [
@@ -188,6 +200,7 @@
     },
     {
       "at": [1, 2, 0],
+      "attachFaces": "es",
       "collision": [
         {"box": [0, 0, 0, 16, 16, 16]},
         {"box": [13, -8, 16, 16, 16, 20], "stage": "door-irons"}
@@ -202,6 +215,7 @@
     },
     {
       "at": [0, 3, 0],
+      "attachFaces": "nswu",
       "collision": [{"box": [1, 0, 16, 15, 16, 20], "stage": "door-irons"}],
       "selection": [],
       "controls": [
@@ -213,6 +227,7 @@
     },
     {
       "at": [1, 3, 0],
+      "attachFaces": "nesu",
       "collision": [{"box": [-1, 0, 16, 16, 16, 20], "stage": "door-irons"}],
       "selection": [],
       "controls": [

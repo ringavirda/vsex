@@ -1,1 +1,1 @@
-Crucible Steel Hammer is a tier 5 smithing hammer with 3300 uses and 2.5 attack power. Like the rest of the family it has no recipe, although crucible steel is forgeable.
+There's no recipe for the crucible steel hammer yet, so you can only take it from the creative inventory. It lasts for 3300 uses and hits for 2.5 damage. Its tool tier is 5.

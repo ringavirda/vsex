@@ -234,8 +234,18 @@ class _Join:
             if at == (0, 0, 0):
                 if boxes:
                     a["principalCell"] = boxes
+                if "attachFaces" in cell:
+                    a["principalAttachFaces"] = cell["attachFaces"]
                 continue
             row = {"x": at[0], "y": at[1], "z": at[2], **boxes}
+            if "attachFaces" in cell:
+                beside = rows.get(at, {})
+                if "attachFaces" in beside or beside.get("allowAttach") is True:
+                    raise self.fail(
+                        f"cells {at}.attachFaces",
+                        "stands beside the attachFaces or allowAttach of the definition's fillerOffsets row",
+                    )
+                row["attachFaces"] = cell["attachFaces"]
             for key, value in rows.get(at, {}).items():
                 row.setdefault(key, value)
             fillers.append(row)

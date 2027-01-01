@@ -77,7 +77,11 @@ public class LiningActTests : IClassFixture<LiningActTests.Loaded> {
       100,
       2000
     );
-    Set(hearth, at);
+    World.Accessor.SetBlock(
+      Get(hearth).BlockId,
+      at,
+      new ItemStack(Get(hearth))
+    );
     return at;
   }
 
@@ -562,7 +566,7 @@ public class LiningActTests : IClassFixture<LiningActTests.Loaded> {
       .TriggerIngameError(
         c.Player.ActiveSlot.Itemstack!.Collectible,
         LiningAct.ShortCode,
-        "The lining takes 18 refractory bricks and 2 mortar"
+        "It takes 18 refractory bricks and 2 mortar to line this"
       );
   }
 
@@ -1023,7 +1027,7 @@ public class LiningActTests : IClassFixture<LiningActTests.Loaded> {
   // out of ItemBand, CourseIroning or BlockHoopedBrick.BrickAt; ItemHoop's `Kind: not Plain` test removed).
   [Theory]
   [InlineData("iiex:band", "bandedbrick-corner-cream")]
-  [InlineData("iiex:band-thin", "bandedbrick-thin")]
+  [InlineData("iiex:band-thin", "bandedbrick-step")]
   [InlineData("iiex:hoop", "hoopedbrick-corner-cream")]
   public void The_irons_take_a_plain_banded_brick(string iron, string worn) {
     BlockPos at = Blast().AddCopy(0, 20, 0);

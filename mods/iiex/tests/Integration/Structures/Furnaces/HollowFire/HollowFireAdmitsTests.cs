@@ -34,6 +34,7 @@ public class HollowFireAdmitsTests(IiexWorld shared) : IClassFixture<IiexWorld> 
   [InlineData("merchantbarhalf")]
   [InlineData("squarebarhalf")]
   [InlineData("smallsquare")]
+  [InlineData("smallsquarehalf")]
   [InlineData("headingrod")]
   public void A_rolled_product_is_admitted_at_its_size(string code) {
     var stack = new ItemStack(

@@ -15,9 +15,9 @@ DESCRIPTION = (
     "The gears, axles, tubs and quern on the take-off's face are placed after the block, as a player builds them; "
     "the far-first variant places them before it as the harness's order-independence check, which joins lines by connectivity, and only this case runs live. "
     "The speeds are the recording's, negative because the north wheel turns the main backward, under the take-off's 241 N*m at the main (the tubs' computed load): s2 3.88 rad/s at 45 s and steady (the flywheel's journals standing against the wheel), the line gears halving it to the shear's 1.94 (the far main turning the other way, so the shear reads positive), and the take-off holding its axle at 3.88 / 3 / 5 = 0.259 vanilla units. "
-    "Every casting is poured by the three setups it follows: the casing plates, the breast wheel's centres and shuttle, the flywheel's soles, the small gear blanks, the hand wheel and the coupling boxes by play-power-foundry-small; the beams, flywheel boss and spokes, the large gear blanks, the take-off's pit wheel, the three sole plates and the ring shrouds by play-power-foundry-floor; the shrouds, the take-off's standards, the flywheel's standards and the shear's sole plates and blade standards (two of each, one pair a frame) by play-power-foundry-long. "
+    "Every casting is poured by the three setups it follows: the casing plates, the breast wheel's centres and shuttle, the flywheel's soles, the small gear blanks, the hand wheel and the coupling boxes by play-power-foundry-small; the beams, flywheel boss and spokes, the large gear blanks, the take-off's pit wheel, the three sole plates and the ring shrouds by play-power-foundry-floor; the shrouds, the take-off's standards, the flywheel's standards and the shear's sole plates, blade standards, side frames and levers (two of each, one set a shear) by play-power-foundry-long. "
     "The one rivet the frames need beyond the three foundry setups' is smithed at an anvil from an iron ingot. "
-    "Stand-ins and grants: the vice parts, tools, cast shafts, shaft keys, bearings, bushes and the two line gears are granted; "
+    "Stand-ins and grants: the vice parts, tools, cast shafts, shaft keys, bearings, bushes, the two line gears and the lever of the shear's hand lever are granted; "
     "the spur gears and the pinions are drilled and then toothed at the vice from the extra large and small gear blanks poured; "
     "the breast wheel's rim stage pays a spur gear worked at the vice from a poured large gear blank, its sluice stage a handwheel and the flywheel's axle stage a flywheel boss, each worked at the vice from its casting; "
     "the take-off's standards and pit wheel are worked on the bench top and its two timber sockets at the vice, from poured castings, its three cogs are cut from oak planks at the bench, and the take-off is crafted at the bench from its diagram and the sole plates and stands north-facing on the main's east side, its other stages' bill paid by complete; "
@@ -25,7 +25,7 @@ DESCRIPTION = (
 )
 GATHERED = {
     "game:charcoal": 7, "game:paper-parchment": 7, "game:burnedbrick-cream": 60, "game:mortar": 16, "game:anvil-iron": 1, "game:ingot-iron": 1,
-    "game:rod-iron": 117, "game:metalplate-iron": 44, "game:metalnailsandstrips-iron": 40, "game:wrench-iron": 1,
+    "game:rod-iron": 98, "game:metalplate-iron": 44, "game:metalnailsandstrips-iron": 40, "game:wrench-iron": 1,
     "game:hammer-iron": 1, "game:chisel-iron": 1, "game:woodenaxle-ns": 1, "game:angledgears-nu": 1,
     "game:quern-granite": 1, "game:woodenaxle-we": 3, "game:angledgears-es": 1, "game:plank-*": 100, "game:stick": 60,
     "game:resin": 20, "game:supportbeam-*": 16, "game:log-placed-aged-ud": 6, "game:leather-normal-plain": 4,
@@ -41,6 +41,7 @@ GRANTS = [
     ("iiex:vicescrew", 1, "CL1"),
     ("iiex:vicespring", 1, "CL1"),
     ("iiex:trowel-iron", 1, "IG32t"),
+    ("iiex:lever", 1, "CL1"),
     ("iiex:castshaft", 18, "CL2"),
     ("iiex:shaftkey", 12, "SH1"),
     ("iiex:ingot-castiron", 18, "CL1"),
@@ -50,7 +51,7 @@ GRANTS = [
     ("game:saw-iron", 1, "CL1"),
     ("game:knife-generic-iron", 1, "CL1"),
     ("game:fat-rendered", 32, "CL1"),
-    ("iiex:bearing-plain", 9, "I4a"),
+    ("iiex:bearing-plain", 12, "I4a"),
     ("iiex:bush-brass", 15, "I4a"),
     ("iiex:linegear-11-main", 1, "LG1"),
     ("iiex:linegear-21-main", 1, "LG1"),
@@ -90,7 +91,7 @@ BENCH = [
     ("iiex:spurgear", 3, {}),
     ("iiex:handwheel", None, {}),
     ("iiex:flywheel-boss", None, {}),
-    ("iiex:turnedrod-iron", 3, {}),
+    ("iiex:turnedrod-iron", 6, {}),
     ("iiex:furnace-twintubblower-n", None, {}),
     ("iiex:mpenergy-takeoff-n", None, {}),
     ("iiex:forming-shear-n", 2, {}),

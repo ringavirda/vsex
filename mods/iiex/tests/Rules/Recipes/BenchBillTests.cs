@@ -2,12 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using ExpandedLib.Catalogues;
 using ExpandedLib.Definitions;
+using ExpandedLib.Machines;
 using ExpandedLib.Registries;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Recipes.Grid.Casting;
 using IronIndustryExpanded.Recipes.Grid.Furnaces;
 using IronIndustryExpanded.Recipes.Grid.Networks;
+using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
@@ -43,6 +46,37 @@ public class BenchBillTests(SharedIiex shared) {
     return bill;
   }
 
+  // Fails when a bench recipe of brick, stone, mortar and clay alone gets a sequence or takes a tool.
+  [Fact]
+  public void A_bill_of_masonry_alone_is_made_on_the_craft_button() {
+    string[] masonry = ["brick", "stone", "mortar", "clay-"];
+    string[] worked =
+    [
+      .. shared
+        .World.World.GridRecipes.Where(r =>
+          RecipeDiagram.Of(r) != null
+          && r.ResolvedIngredients.Where(i => i is { IsTool: false })
+            .All(i =>
+              masonry.Any(m =>
+                i!.Code!.Path.Contains(m, StringComparison.Ordinal)
+              )
+            )
+          && (
+            r.ResolvedIngredients.Any(i => i is { IsTool: true })
+            || CraftSequenceRegistry.Shared.Sequence(
+              BlockEntityWorkbench.Machine,
+              r.Name.ToString()
+            ) != null
+          )
+        )
+        .Select(r => r.Name.ToString())
+        .Distinct()
+        .Order(),
+    ];
+
+    Assert.True(worked.Length == 0, string.Join("; ", worked));
+  }
+
   // Fails when the coke oven door's grid drops an input or changes a count: 4 refractory bricks, 3 plates for the leaf, frame and
   // post, 2 rods for the lever and the eye with its hook, 8 nails for the post's six bolts and the hook's two, 2 chains.
   [Fact]
@@ -61,6 +95,7 @@ public class BenchBillTests(SharedIiex shared) {
         ["game:rod-*"] = 2,
         ["game:metalnailsandstrips-*"] = 8,
         ["iiex:chain-iron"] = 2,
+        ["game:mortar"] = 1,
       },
       bill
     );

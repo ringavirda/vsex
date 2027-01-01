@@ -25,8 +25,10 @@ nothing.
 
 `BlockMigrationModSystem` collects every `IBlockCodeMigration` and `IBlockRemoval` implementation
 into one table and applies it as chunk columns load - a chunk column being the stack of blocks the
-server streams in and out as players move. It rewrites matching stacks in container block entities
-and in the inventory a joining player carries, so a migrated block does not survive as a dead item
+server streams in and out as players move. A migration that reads the neighbours of a block has to
+allow for a column beside it that is not loaded yet: `GetChunkAtBlockPos` answers null there and the
+blocks read as air. The migrator rewrites matching stacks in container block entities and in the
+inventory a joining player carries, so a migrated block does not survive as a dead item
 in a chest. It matches on `Block.Code` rather than on the numeric id a world assigns, so renumbered
 ids and missing-block placeholders are both handled.
 
@@ -178,7 +180,8 @@ public class BlockEntityHealModSystem : ModSystem
 }
 ```
 
-It runs automatically (spawn-chunk sweep at `RunGame`, then on every `ChunkColumnLoaded`), and the
+It runs automatically (spawn-chunk sweep at `RunGame`, then on every column that streams in, once its
+last chunk section is loaded), and the
 **`/exmod heal`** command or the two methods above run a pass on demand. Its scope is restricted
 to
 types carrying `[BlockEntityRegister]`, so it never touches vanilla or foreign BEs. Recreated BEs
@@ -216,8 +219,9 @@ change.
 
 `ChunkColumnSweeperModSystem` is the walk both systems above are built on, and takes a subclass of
 your own: you supply the work table and the per-cell action, it supplies the startup sweep and the
-per-column pass. It sweeps every loaded column on every world load, which is what a migrator wants;
-a subclass whose work only needs doing once per column overrides `Version`:
+per-column pass. A pass runs when the whole column is loaded, so its cells can be read and set; the
+columns beside it may not be, and a cell there reads as air. It sweeps a column each time it loads; the
+migrator alone skips one it has swept in the session. A subclass whose work only needs doing once per column overrides `Version`:
 
 ```csharp
 protected override string? Version => "1";
@@ -227,8 +231,8 @@ Once set, a column that already carries this sweeper's marker for that version -
 `ExChunkData`, keyed by the sweeper's type name and the mod id - is skipped; bumping `Version`
 writes a new marker key, under which no column is marked yet, so every column is swept once more.
 The old version's marker is never removed and stays on every chunk for the life of the save.
-Leaving `Version` null or empty (the default) keeps today's behaviour exactly: every column, every
-load.
+With `Version` null or empty (the default) no column is marked. exlib 0.8.0 to 0.9.1 marked a column
+loaded after the start without a change to its blocks; raise `Version` to have those swept again.
 
 ## Related pages
 

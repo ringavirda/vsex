@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace ExpandedLib.Helpers;
 
@@ -53,6 +55,17 @@ internal static class ExWildcards {
         start = i + 1;
       }
     }
+  }
+
+  /// <summary>The whole codes <paramref name="code"/> names, in the order it lists them: itself, or each
+  /// alternative of an any-of <c>@(a|b)</c>. Empty for null and when any part of it is a pattern or holds a
+  /// <c>{key}</c>.</summary>
+  internal static IEnumerable<string> WholeCodes(string? code) {
+    if (code == null || code.Contains('*') || code.Contains('{'))
+      return [];
+    return code.StartsWith("@(") && code.EndsWith(')')
+      ? code[2..^1].Split('|').Select(Regex.Unescape)
+      : [code];
   }
 
   // One branch with no top-level |, expanded from its first expandable group on.

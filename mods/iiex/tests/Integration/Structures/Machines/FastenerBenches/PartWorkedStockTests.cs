@@ -128,7 +128,8 @@ public class PartWorkedStockTests {
       ["config/jobs/riveter/smallsquare-boltblank.json"] = "bench",
       ["config/jobs/riveter/stock-smallsquare-boltblank.json"] = "bench",
       ["config/jobs/shear/platebar-nailplate.json"] = "makes it",
-      ["config/jobs/shear/smallsquare-shaftkey.json"] = "taker: BlockShear",
+      ["config/jobs/shear/smallsquare-smallsquarehalf.json"] =
+        "taker: BlockShear",
       ["config/jobs/shear/stock-smallsquare-25-headingrod.json"] =
         "taker: BlockShear",
       ["config/jobs/shear/stock-squarebar-50-smallsquare.json"] = "makes it",

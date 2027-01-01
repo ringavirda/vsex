@@ -1612,16 +1612,29 @@ public class TunnelDoorTests {
     }
   }
 
-  // The smoke's box starts 0.4 of a block under the chimney's edge and ends below it.
+  // Under the plume the smoke's box runs from the stock's surface to the plume's start; the plume's is 0.4 of a block
+  // high. The faint air's starts 0.4 of a block under the edge and ends below it.
   private static void AssertInsideTheMouth(
     BlockPos top,
+    double surface,
     SimpleParticleProperties smoke
   ) {
-    Assert.Equal(top.Y - 0.4, smoke.MinPos.Y, 3);
-    Assert.InRange(smoke.AddPos.Y, 0, 0.399);
+    if (smoke.Color == ExParticles.AirTint) {
+      Assert.Equal(top.Y - 0.4, smoke.MinPos.Y, 3);
+      Assert.InRange(smoke.AddPos.Y, 0, 0.399);
+      return;
+    }
+    double start = top.Y - PlumeQuads.BoreDepth;
+    if (smoke.AddVelocity.X == 0f) {
+      Assert.Equal(surface, smoke.MinPos.Y, 3);
+      Assert.Equal(start, smoke.MinPos.Y + smoke.AddPos.Y, 3);
+    } else {
+      Assert.Equal(Math.Max(start, surface), smoke.MinPos.Y, 3);
+      Assert.Equal(0.4, smoke.AddPos.Y, 3);
+    }
   }
 
-  // Fails when the smoke starts at the chimney's edge or the stock (mutant: SmokeMin of ThroatMouths at top.Y).
+  // Fails when the smoke starts at another height than the stock's surface (mutant: Plume given a depth of 2.5).
   [Fact]
   public void Chimney_top_emits_only_while_blown_in() {
     var (core, rig, door) = Standing();
@@ -1638,7 +1651,7 @@ public class TunnelDoorTests {
     Assert.NotEmpty(burst);
     Assert.All(
       burst.Where(p => p.Color != ExParticles.GlowSpark),
-      p => AssertInsideTheMouth(top, p)
+      p => AssertInsideTheMouth(top, core.ThroatMouths()[0].Min.Y, p)
     );
     Assert.Equal(15, core.ChimneyTopY);
     Assert.Equal(9, new BlockEntityCupolaFurnace().ChimneyTopY);
@@ -1721,8 +1734,8 @@ public class TunnelDoorTests {
     return flame.MinQuantity + flame.AddQuantity;
   }
 
-  // Fails when a shut door throws a tongue or its smoke leaves the chimney's mouth (mutant: SmokeMin of ThroatMouths
-  // at top.Y).
+  // Fails when a shut door throws a tongue or its smoke leaves the chimney's mouth (mutant: Rim of ThroatMouths
+  // at top.Y + 1).
   [Fact]
   public void Doorway_tongue_only_while_open() {
     var (core, rig, door) = Standing();
@@ -1734,7 +1747,7 @@ public class TunnelDoorTests {
     core.EmitFlame();
     Assert.All(
       Spawned(rig).Where(p => p.Color != ExParticles.GlowSpark),
-      p => AssertInsideTheMouth(top, p)
+      p => AssertInsideTheMouth(top, core.ThroatMouths()[0].Min.Y, p)
     );
     int shut = Spawned(rig).Count;
 

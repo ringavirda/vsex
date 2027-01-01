@@ -6,80 +6,56 @@ order: 3
 
 # How we scale from the sources
 
-A period furnace's figures cannot go into the game as they stand, because the furnace a player already knows is itself far from the period, as [Vanilla against reality](vanilla-against-reality.md) sets out. The mod takes its proportions from the period books and its scale from the base game. This page is the method, the worked figures, and the numbers left alone on either side.
+The books this mod is built on are full of good numbers: how much iron a furnace made in a week, how much charcoal it burned, how much air it was blown. We couldn't simply copy them. The bloomery you start with is already far more generous than a real one, as [Vanilla against reality](vanilla-against-reality.md) shows, so a blast furnace with its true output would look poor beside it. This page is about how we got round that.
 
-## Reading the figures
+The figures from the books are turned into metric, and what a book doesn't state outright is worked out from what it does.
 
-A unit (u) means two things here, and each figure says which. A unit of mass is the item measure on [Scale and units](scale-and-units.md). A unit of make is a furnace's rate of output in u a game hour, and it is not a unit of mass. "Worked out" marks arithmetic on a book's figures, where the book does not state the result. "Proposed" marks a design the mod's code does not run yet.
+## Ratios instead of numbers
 
-## The rule
+What survives the move into the game is the ratio. A book can tell us how many times more iron a blast furnace made than a simple bloomery fire. If the game keeps that ratio, the step from one to the other is as big as it was, whatever scale the game itself is on.
 
-Each furnace's make, and its fuel for a given weight of iron, are its period ratio to one reference fire, multiplied onto the base game's bloomery. The period gives the ratios and vanilla gives the scale.
+So we needed one fire that is both in the books and in the game. In the game it is the vanilla bloomery. In the books it is the bloomery fire that Overman described in America around 1850.
 
-| | Anchor: the vanilla bloomery | Reference: Overman's blomary fire |
+| | Vanilla bloomery | Overman's fire |
 |---|---|---|
-| **Make** | 600 u over 10 game hours, 60 u an hour | 16.6 kg of iron an hour |
-| **Fuel** | 6 items for 600 u, 0.01 items a unit | 2.08 kg of charcoal a kg of iron |
+| **Iron made** | 600 units in 10 game hours, so 60 an hour | 16.6 kg an hour |
+| **Fuel burned** | 6 pieces for those 600 units | 2.08 kg of charcoal for each kg of iron |
 
-The bloomery's column is read from the game's code. The sources and the arithmetic of the fire's column are on [Vanilla against reality](vanilla-against-reality.md). The blast furnace's make and fuel are built on the two columns in this section and the next.
+What made 16.6 kg an hour in a book makes 60 units an hour in the game, and a furnace that burned half as much charcoal as Overman's fire for the same iron burns half as much as your bloomery. The old books decide how the furnaces compare with each other, and the base game decides how big the numbers are.
 
-The two columns give two factors, and air stays out of them: blast is kept in real litres a second and kilopascals, and the iron and fuel that a volume of air carries are the game's own factors.
+## The blast furnace as an example
 
-- **Make factor:** 60 u an hour over the fire's rate is 3.608 u of iron for each period kg of iron, taken on the rate before it is rounded to 16.6. A period rate in kg an hour times 3.608 is a game make in u an hour. Against the unit of mass at 0.70 kg that is 2.53 times the period's iron, which is the gap the bloomery shows on make.
-- **Fuel factor:** the bloomery's 0.01 items a unit stands for the fire's 2.08 kg a kg. A furnace that burns some fraction of the fire's fuel on the same weight of iron burns that fraction of 0.01.
+![The cold blast furnace in the game. With all the air it can use, it does the work of about six bloomeries.](images/coldblastfurnace.webp)
 
-## Worked examples
+The charcoal furnace that Overman describes made 16 to 18 tonnes of iron a week (Overman, p. 165). That is about six times his bloomery fire, and so our furnace, given all the air it can use, makes about as much as six vanilla bloomeries.
 
-### Make
-
-| Furnace and blast | Air | Make | Bloomeries of output |
+| The furnace burns | Air it can use | Iron in a game hour | Bloomeries it replaces |
 |---|---|---|---|
-| Blast furnace at its full need of air, charcoal | 472 L/s | 371 u an hour | 6.2 |
-| Blast furnace at its full need of air, coke | 620 L/s | 395 u an hour | 6.6 |
-| Blast furnace on a Watt blowing engine, coke | 979 L/s | 623 u an hour | 10.4 |
+| **Charcoal** | 472 L/s | 371 units | 6.2 |
+| **Coke** | 620 L/s | 395 units | 6.6 |
 
-The charcoal rows rest on Overman's charcoal stack, 16-18 tonnes a week, Overman, p. 165, blown at 1000-2000 cubic feet a minute, Overman, p. 401. The coke rows rest on Truran's Dowlais furnace, 25 tons of air a ton of pig, Truran, p. 78. Against the period, the furnace at its need on charcoal is 17.3 tonnes a week, inside Overman's 16-18.
+The iron follows the air, because the air is what burns the fuel. That is what makes the blower worth your attention. One tub blast machine turning ten times a minute gives 418 L/s, nine tenths of what the furnace can use on charcoal, while on coke the same machine leaves it a third short. The figures for coke rest on the Dowlais furnaces in Wales, which were blown 25 tons of air for each ton of iron (Truran, p. 78).
 
-### Fuel
+## Why does it burn so little fuel?
 
-| Fuel | Period figure | Share of the fire's fuel | Items a unit |
+Overman's blast furnace needed only 0.6 of the charcoal that his bloomery fire did for the same iron (Overman, p. 151 and p. 248), so ours needs 0.6 of what your bloomery does.
+
+| | In the books, for a kg of iron | Share of the bloomery's fuel | Pieces for 1,000 units of iron |
 |---|---|---|---|
-| Charcoal | 180 bushels a ton of pig, Overman, p. 151, against the fire's 300 | 0.60 | 0.00600 |
-| Coke | 45.3 cwt a ton of pig, Truran, p. 120, which is 2.265 kg a kg | 0.39 | 0.00388 |
+| **Bloomery** | 2.08 kg of charcoal | 1 | 10 |
+| **Blast furnace on charcoal** | 1.25 kg | 0.60 | 6 |
+| **Blast furnace on coke** | 2.27 kg (Truran, p. 120) | 0.39 | 3.9 |
 
-Coke comes out at 0.39 because it is counted in items: 2.265 kg is 1.09 times the fire's 2.08 kg by weight, worked out, and a coke item counts 2.81 charcoal items. Both fuels burn less for a unit of iron than the bloomery does.
+Coke looks like a contradiction here: by weight the real furnace burned more of it, and in the game it burns fewer pieces. That's because you handle fuel by the piece and not by the kilogram. We take all pieces to be the same size, and coke is much the denser of the two, so one piece of coke weighs as much as 2.8 pieces of charcoal.
 
-### Air for a kg of fuel
+We also left the two fuels as uneven as they were. With the same air, charcoal makes more iron than coke, and we didn't bend a number to make them equal.
 
-| Fuel | Air a kg of fuel | Fuel a kg of pig | From |
-|---|---|---|---|
-| Charcoal | 13.3 cubic metres | 1.246 kg | The stack's make and blast, Overman, p. 165, and Overman, p. 401, with 180 bushels a ton, Overman, p. 151, at the bushel of Overman, p. 117 |
-| Coke | 9.0 cubic metres | 2.265 kg | 25 tons of air a ton of pig, Truran, p. 78, with 45.3 cwt a ton, Truran, p. 120 |
+## What stays real
 
-Both air figures are worked out, each by pairing a book's blast with its own make and fuel.
+**Air** is real. The litres a second and the pressure in your blast pipe are the ones a real furnace had, so the pipes and blowers of the books fit it without any factor in between.
 
-## Kept as the period has it
+**Machines** have their real size, in blocks of a metre. The [water wheel](../explained/machines/water-wheel.md) shows best what follows from that: its power is simply the weight of the water in its buckets and the height they carry it down.
 
-| Number | How it stands |
-|---|---|
-| **Air** | Real litres a second and kilopascals, as above |
-| **Charcoal and coke pairs** | Each fuel keeps its own period pair of blast and make. On equal air charcoal is the faster fuel, and no figure is bent to equalise the two |
-| **Fuel item mass** | Proposed: a period bulk density on the coal pile's measure, so a charcoal item is 10 kg and a coke item 28.1 kg. The mod's code still counts 5.0 and 14.06 kg, the same 2.81 to one |
-| **Grates that heat no iron** | Proposed: boilers, kilns and coke ovens keep period figures, while every furnace that works iron burns by the fuel factor above |
-| **Machines** | Drawn at their period size to whole voxels |
-| **Stock forms and items** | Round game sizes, with the period figure as a check |
+**Fuel in a firebox** is weighed, because the grate of the puddling furnace is taken from real grates, and those were measured by the coal they burned in an hour. There a piece of charcoal counts as 19 kg, a piece of coke as 54 and a piece of coal as 96. Those weights are nearly twice what the size of the piece would give, and that is a choice made for play.
 
-## Kept as vanilla has it
-
-These numbers are the base game's and the mod leaves them alone. Each is set out on [Vanilla against reality](vanilla-against-reality.md), or on [Scale and units](scale-and-units.md) where it is a measure.
-
-- 5 u a nugget in the bloomery.
-- The bloomery's 6 fuel items and 10 game hours.
-- The coal pile's bake of 12 game hours, which the mod's coke oven also runs.
-- The vanilla helve hammer.
-- The 100 u ingot, and the rod and plate smithing plans.
-- The block rates of fired and refractory brick.
-
-## When the ladder picks the number
-
-The [rate of 2.5 u a voxel](scale-and-units.md) gives a candidate for a metal item's mass, and the final figure is the nearest one that divides through everything downstream. The drawn pig measures 156 voxels, which is 390 u by the rate, and ships as 75 u, the mass of 30 voxels, because 75 divides where 390 does not. A machined part rounds to the nearest 5 u.
+**What the base game already does** stays as it was. We don't touch the bloomery, the ingot and what is smithed from it, or the charcoal pit, because everything else is measured against them.

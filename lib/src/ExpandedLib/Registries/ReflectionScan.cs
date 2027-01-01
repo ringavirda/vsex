@@ -9,17 +9,20 @@ namespace ExpandedLib.Registries;
 /// <summary>Shared reflection helper for the attribute-driven registries.</summary>
 public static class ReflectionScan {
   /// <summary>Returns every concrete (non-abstract) class in <paramref name="asm"/>, tolerating a
-  /// partial load.</summary>
+  /// partial load, sorted by full name: an assembly holds its types in the order the building machine's
+  /// file system listed the sources.</summary>
   public static Type[] GetCandidateTypes(Assembly asm) {
+    Type?[] types;
     try {
-      return asm.GetTypes()
-        .Where(t => t is { IsClass: true, IsAbstract: false })
-        .ToArray();
+      types = asm.GetTypes();
     } catch (ReflectionTypeLoadException ex) {
-      return ex
-        .Types.Where(t => t is { IsClass: true, IsAbstract: false })
-        .ToArray()!;
+      types = ex.Types;
     }
+    return types
+      .OfType<Type>()
+      .Where(t => t is { IsClass: true, IsAbstract: false })
+      .OrderBy(t => t.FullName, StringComparer.Ordinal)
+      .ToArray();
   }
 
   /// <summary>Returns every concrete class across <paramref name="assemblies"/>, sorted by

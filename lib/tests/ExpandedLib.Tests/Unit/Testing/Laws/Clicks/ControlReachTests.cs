@@ -253,6 +253,45 @@ public class ControlReachTests {
     Assert.All(found, f => Assert.DoesNotContain("state placed", f));
   }
 
+  // Fails without the loop over the refit points, with `met` shared by every set of states, and with the cells composed
+  // without the key.
+  [Fact]
+  public void A_part_a_refit_covers_is_named_at_the_stage_that_covers_it() {
+    StageSpan From(int stage) => new(StagePoint.Of(0, stage), int.MaxValue);
+    var part = new ControlBox(
+      "gauge",
+      new Cuboidf(0.4f, 0.6f, 0.4f, 0.6f, 0.8f, 0.6f)
+    );
+    var peg = new ControlBox("peg", new Cuboidf(0f, 1f, 0f, 0.1f, 1.1f, 0.1f)) {
+      Span = From(1),
+    };
+    var hood = new ControlBox("hood", new Cuboidf(0f, 0.5f, 0f, 1f, 1f, 1f)) {
+      Span = From(2),
+    };
+
+    string[] found = Unreached(
+      Machine(
+        "refitted",
+        new CellBoxes([Slab], null, [part, peg, hood]),
+        Table(
+          ("gauge", BlockControls.PartKind, 0),
+          ("peg", "valve", StagePoint.Of(0, 1)),
+          ("hood", "valve", StagePoint.Of(0, 2))
+        )
+      )
+    );
+
+    Assert.Equal(4, found.Length);
+    Assert.All(
+      found,
+      f => {
+        Assert.Contains("control gauge", f);
+        Assert.Contains("in any state with refit 0 at stage 2", f);
+        Assert.Contains("hood in (1, 0, 0)", f);
+      }
+    );
+  }
+
   // Fails when one control's box lies over another's and the check does not name it.
   [Fact]
   public void A_control_enclosed_by_another_controls_box_is_named() {

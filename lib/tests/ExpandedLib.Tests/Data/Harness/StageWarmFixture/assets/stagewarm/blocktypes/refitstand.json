@@ -1,0 +1,38 @@
+{
+  "code": "refitstand",
+  "class": "Block",
+  "entityClass": "test-stagewarm",
+  "drawtype": "json",
+  "shape": { "base": "stand" },
+  "textures": { "all": { "base": "game:block/stone/rock/granite1" } },
+  "entityBehaviors": [
+    { "name": "Animatable" },
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [{ "addElements": ["foot"] }, { "addElements": ["mid"] }],
+        "refits": [
+          {
+            "name": "stagewarm:hood",
+            "slot": "smoke",
+            "diagram": "game:diagram-hood",
+            "stages": [
+              {
+                "addElements": ["top"],
+                "requireStacks": [
+                  { "type": "item", "code": "game:beam", "quantity": 1 }
+                ]
+              },
+              {
+                "removeElements": ["foot"],
+                "requireStacks": [
+                  { "type": "item", "code": "game:beam", "quantity": 1 }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

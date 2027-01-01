@@ -51,6 +51,20 @@ public class LangParityTests {
     return LangParity.Check(files.Path("plantedparity/lang"));
   }
 
+  // Fails when a plural block does not stand for its argument, or stands for another one (mutants: the union with
+  // the plural blocks dropped; the block's number not read).
+  [Theory]
+  [InlineData("{p0:Hallos|Hallo|# Hallos}", 0)]
+  [InlineData("{p1:Hallos|Hallo|# Hallos}", 1)]
+  public void A_plural_block_stands_for_its_own_argument(
+    string german,
+    int drifts
+  ) =>
+    Assert.Equal(
+      drifts,
+      PlantedParity($$"""{ "greeting": "{{german}}" }""").Count
+    );
+
   [Fact]
   [PlantedDefect(typeof(LangParity), nameof(LangParity.Check))]
   public void A_locale_missing_an_english_key_is_reported() {

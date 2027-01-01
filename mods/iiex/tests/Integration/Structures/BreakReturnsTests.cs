@@ -8,6 +8,7 @@ using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Networks.Energy.Shafts.Takeoff;
 using IronIndustryExpanded.Networks.Energy.Wheels.Flywheels;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 using IronIndustryExpanded.Structures;
 using IronIndustryExpanded.Structures.BeddingFloor;
 using IronIndustryExpanded.Structures.Furnaces;
@@ -131,6 +132,7 @@ public class BreakReturnsTests {
     "iiex:cast-rollingmill-apron",
     "iiex:cast-shaper-rocker",
     "iiex:cast-shaper-table",
+    "iiex:cast-shear-lever",
     "iiex:castbuckstay",
     "iiex:castcouplingbox",
     "iiex:castgratebar",
@@ -175,7 +177,7 @@ public class BreakReturnsTests {
     "iiex:rollingmill-screwbox",
     "iiex:rollingmill-screwkey",
     "iiex:rollingmill-standard",
-    "iiex:shaftkey",
+    "@(iiex:shaftkey|iiex:smallsquarehalf)",
     "iiex:shaper-ram",
     "iiex:shaper-saddle",
     "iiex:shaper-toolhead",
@@ -502,6 +504,40 @@ public class BreakReturnsTests {
 
     AssertBroken(rig.World, def, "iiex:furnace-hollowfire-n", completed);
   }
+
+  // Fails when a lining course of the ladle or a brick stage of the fire is laid without its mortar.
+  [Fact]
+  public void A_broken_ladle_and_hollow_fire_return_their_mortar_by_the_rule() {
+    Register();
+    ExBlockDef ladle = BlockLadle.Definitions(Domain).Single();
+    TestWorld world = LadleSupportTests.Stand();
+    StoreBrickTiers(world, LadleSupportTests.LadlePos, ladle);
+    world.Accessor.BreakBlock(
+      LadleSupportTests.LadlePos,
+      world.Player().Player
+    );
+    int last = DefinitionStages.Last(BlockLadle.Definitions);
+    Assert.Equal(3, Mortar(ladle, last));
+    AssertBroken(world, ladle, "iiex:molten-ladle-n", last);
+
+    ExBlockDef fire = BlockHollowFire.Definitions(Domain).Single();
+    last = DefinitionStages.Last(BlockHollowFire.Definitions);
+    var rig = HollowFireBlockTests.Stand(last);
+    RegisterPaid(rig.World, fire, last);
+    rig.World.RegisterItem("game:refractorybrick-fired-tier1");
+    StoreBrickTiers(rig.World, HollowFireBlockTests.Origin, fire);
+    rig.World.Accessor.BreakBlock(
+      HollowFireBlockTests.Origin,
+      rig.Player.Player
+    );
+    Assert.Equal(2, Mortar(fire, last));
+    AssertBroken(rig.World, fire, "iiex:furnace-hollowfire-n", last);
+  }
+
+  private static int Mortar(ExBlockDef def, int completed) =>
+    Paid(def, completed)
+      .Where(p => p.Code == "game:mortar")
+      .Sum(p => p.Quantity);
 
   internal static (
     TestWorld World,

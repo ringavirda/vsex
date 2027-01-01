@@ -26,6 +26,27 @@ export interface DrawnBox {
 
 export type MeshMode = "solid" | "ghost" | "off";
 
+/** A cell's faces as the Faces mode draws them: the letters offered and those among them turned on. */
+export interface CellFaces {
+  at: [number, number, number];
+  outer: string;
+  on: string;
+}
+
+const FACE_ON = 0xffd21f;
+const FACE_OFF = 0xc3cbdb;
+const FACE_MEANT = 0xffffff;
+
+/** The outward normal of each face letter. */
+const FACE_NORMALS: Record<string, [number, number, number]> = {
+  n: [0, 0, -1],
+  e: [1, 0, 0],
+  s: [0, 0, 1],
+  w: [-1, 0, 0],
+  u: [0, 1, 0],
+  d: [0, -1, 0],
+};
+
 /** What a click, not a drag, ended on. */
 export interface ClickHit {
   /** The nearest box under the cursor, null over none. */
@@ -45,6 +66,8 @@ export interface ViewportEvents {
   face(uid: string, face: Face, value: number): void;
   /** A drag of a move arrow ended on a whole-sixteenth shift. */
   move(uid: string, d: Step): void;
+  /** A click ended on a face square of the Faces mode. */
+  attach(at: [number, number, number], face: string): void;
   /** The cell under the cursor changed: the cell of the box or of the mesh surface it is over, null over neither. */
   cell(at: [number, number, number] | null): void;
   /** The camera turned. */
@@ -98,6 +121,7 @@ export class Viewport {
   private boxGroup = new THREE.Group();
   private ghostGroup = new THREE.Group();
   private handleGroup = new THREE.Group();
+  private faceGroup = new THREE.Group();
   private arrows = false;
   private cellGroup = new THREE.Group();
   private cells: [number, number, number][] = [];
@@ -105,6 +129,7 @@ export class Viewport {
   private meshMode: MeshMode = "solid";
   private hoverUid: string | null = null;
   private hoverCell: [number, number, number] | null = null;
+  private hoverFace: string | null = null;
   private marks: Marks = { chosen: null, set: [], mapHover: null };
   private handles: Handle[] = [];
   private selected: DrawnBox | null = null;
@@ -132,6 +157,7 @@ export class Viewport {
       this.boxGroup,
       this.ghostGroup,
       this.handleGroup,
+      this.faceGroup,
     );
     this.scene.add(new THREE.GridHelper(8, 8, 0x555b66, 0x333840));
     this.camera.position.set(4, 3.5, 5);
@@ -186,7 +212,8 @@ export class Viewport {
       if (!(o instanceof THREE.Mesh)) return;
       const m = o.material as THREE.MeshBasicMaterial;
       m.transparent = this.meshMode === "ghost";
-      m.opacity = this.meshMode === "ghost" ? 0.3 : 1;
+      const ghost = this.faceGroup.children.length ? 0.2 : 0.3;
+      m.opacity = this.meshMode === "ghost" ? ghost : 1;
       m.depthWrite = this.meshMode !== "ghost";
       m.needsUpdate = true;
     });
@@ -259,6 +286,40 @@ export class Viewport {
     this.showCells = show;
     this.setCellGroup();
     this.draw();
+  }
+
+  /** Draws a framed square on every offered face, the one under the pointer lit; an empty list takes them away. */
+  setFaces(cells: CellFaces[]): void {
+    this.faceGroup.clear();
+    for (const c of cells)
+      for (const l of c.outer)
+        this.faceGroup.add(faceSquare(c.at, l, c.on.includes(l)));
+    this.renderer.domElement.dataset.faces = String(
+      this.faceGroup.children.length,
+    );
+    this.lightFace();
+    this.applyMeshMode();
+  }
+
+  /** The face square the pointer is on, past what the cut hides; squares turned away from the camera are passed. */
+  private faceOnRay(): THREE.Object3D | null {
+    return (
+      this.ray
+        .intersectObjects(this.faceGroup.children, false)
+        .find((h) =>
+          this.renderer.clippingPlanes.every(
+            (c) => c.distanceToPoint(h.point) >= 0,
+          ),
+        )?.object ?? null
+    );
+  }
+
+  private lightFace(): void {
+    for (const s of this.faceGroup.children)
+      paintFace(s as THREE.Mesh, faceKey(s) === this.hoverFace);
+    const el = this.renderer.domElement;
+    el.dataset.hoverFace = this.hoverFace ?? "";
+    el.style.cursor = this.hoverFace ? "pointer" : "";
   }
 
   /** Marks the chosen cell, the chosen set and the cell the map's pointer is over. */
@@ -549,9 +610,15 @@ export class Viewport {
     const hit = this.boxHits(p)[0];
     const uid =
       (hit?.object.parent?.userData.uid as string | undefined) ?? null;
-    const cell = this.cellAtPoint(hit);
+    const face = this.faceOnRay();
+    const cell =
+      (face?.userData.at as [number, number, number] | undefined) ??
+      this.cellAtPoint(hit);
     const same = cell?.join(",") === this.hoverCell?.join(",");
-    if (uid === this.hoverUid && same) return;
+    const meant = face ? faceKey(face) : null;
+    if (uid === this.hoverUid && same && meant === this.hoverFace) return;
+    this.hoverFace = meant;
+    this.lightFace();
     this.hoverUid = uid;
     this.hoverCell = cell;
     this.fill();
@@ -584,6 +651,8 @@ export class Viewport {
   private onLeave = (): void => {
     if (this.drag || (this.hoverUid === null && this.hoverCell === null))
       return;
+    this.hoverFace = null;
+    this.lightFace();
     this.hoverUid = null;
     this.hoverCell = null;
     this.fill();
@@ -661,6 +730,13 @@ export class Viewport {
       this.downAt &&
       Math.hypot(p[0] - this.downAt[0], p[1] - this.downAt[1]) < 4
     ) {
+      this.aim(p);
+      const face = this.faceOnRay();
+      if (face) {
+        this.downAt = null;
+        this.events.attach(face.userData.at, face.userData.face);
+        return;
+      }
       const hits = this.boxHits(p);
       const under: string[] = [];
       for (const h of hits) {
@@ -856,4 +932,52 @@ function boxObject(d: DrawnBox, selected: boolean): THREE.Object3D {
   }
   g.add(...parts);
   return g;
+}
+
+function faceKey(square: THREE.Object3D): string {
+  return `${square.userData.at.join(",")}/${square.userData.face}`;
+}
+
+/** A square of side 0.8 with a band along its edge; both are seen from the front only, a thin line from either side. */
+function faceSquare(
+  at: [number, number, number],
+  face: string,
+  on: boolean,
+): THREE.Mesh {
+  const normal = new THREE.Vector3(...FACE_NORMALS[face]);
+  const flat = () =>
+    new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
+  const square = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8), flat());
+  square.position
+    .set(at[0] + 0.5, at[1] + 0.5, at[2] + 0.5)
+    .addScaledVector(normal, 0.505);
+  square.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+  const band = new THREE.Mesh(
+    new THREE.RingGeometry(0.4 * Math.SQRT2 - 0.06, 0.4 * Math.SQRT2, 4, 1),
+    flat(),
+  );
+  band.rotation.z = Math.PI / 4;
+  const line = new THREE.LineSegments(
+    new THREE.EdgesGeometry(square.geometry),
+    new THREE.LineBasicMaterial({ transparent: true, opacity: 0.2 }),
+  );
+  square.add(band, line);
+  square.renderOrder = 5;
+  band.renderOrder = 6;
+  line.renderOrder = 6;
+  square.userData = { at, face, on };
+  paintFace(square, false);
+  return square;
+}
+
+function paintFace(square: THREE.Mesh, meant: boolean): void {
+  const on = square.userData.on as boolean;
+  const [band, line] = square.children as [THREE.Mesh, THREE.LineSegments];
+  const fill = square.material as THREE.MeshBasicMaterial;
+  fill.color.set(on ? FACE_ON : FACE_OFF);
+  fill.opacity = meant ? 0.8 : on ? 0.3 : 0.12;
+  (band.material as THREE.MeshBasicMaterial).color.set(
+    meant ? FACE_MEANT : on ? FACE_ON : FACE_OFF,
+  );
+  (line.material as THREE.LineBasicMaterial).color.set(on ? FACE_ON : FACE_OFF);
 }

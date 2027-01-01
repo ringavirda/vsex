@@ -25,6 +25,7 @@ namespace IronIndustryExpanded.Tests;
 [GuardOf(typeof(SourceLaws), nameof(SourceLaws.InlineParticles))]
 [GuardOf(typeof(SourceLaws), nameof(SourceLaws.AbsolutePositions))]
 [GuardOf(typeof(SourceLaws), nameof(SourceLaws.SharedPathEdits))]
+[GuardOf(typeof(SourceLaws), nameof(SourceLaws.UnaskedBreaks))]
 public class SourceLawGuards(ITestOutputHelper output) {
   private static readonly Assembly[] OwnConfig = [typeof(IiexConfig).Assembly];
 
@@ -173,6 +174,10 @@ public class SourceLawGuards(ITestOutputHelper output) {
   [Fact]
   public void A_path_edit_is_made_on_a_fresh_location() =>
     Assert(SourceLaws.SharedPathEdits, new(), new());
+
+  [Fact]
+  public void A_block_gives_nothing_up_before_its_break_is_asked_about() =>
+    Assert(SourceLaws.UnaskedBreaks, new(), new());
 
   [Fact]
   public void A_saved_position_goes_through_SavedOffset() =>

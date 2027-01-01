@@ -1,115 +1,82 @@
 ---
 public: true
 mods: [iiex]
-stage: "Coke"
-order: 70
+stage: "Fuel, brick and chimneys"
+order: 340
 ---
 
 # Chimneys and draught
 
-A boiler or furnace of this period had no fan. Its air came through the fire because a tall column of hot gas stood at the end of
-the flues. The chimney was the engine that moved the air. How the game asks for one is in the
-[steam and boilers guide](/preview/iiex/mechanics/steam-and-boilers/) and the boiler it serves is on
-[its own page](cornish-boiler.md). This page is about the real chimney and how the game's follows it.
+A fire burns only as fast as it gets air. A blast furnace has a machine to blow the air in, but a puddling furnace or a boiler has none, and there the chimney does the work. It isn't only a way out for the smoke: it pulls the air through the fire. In the game the [puddling furnace](/current/iiex/machines/puddlingfurnace/) has such a chimney, and there's a larger one, the [smoke stack](/current/iiex/machines/smokestack/), that several fires can share. This page is about how a chimney pulls, why the real ones were built as they were, and what we made of that.
 
-![The chimney at Ellenroad with the engine in steam: a round brick shaft rising above the engine house, with iron bands at intervals up its height.](images/explained-smokestack-ellenroad.jpg)
-![A draught gauge from the same engine house, reading in inches of water. A chimney's whole output is a difference of pressure this small; the dial runs only to 2 in.](images/explained-smokestack-gauge.jpg)
+![The chimney at Ellenroad Mill, with the engine at work. The dark rings on the round brick shaft are iron bands.](images/explained-smokestack-ellenroad.jpg)
 
-![Two columns of the same height (Rankine pp. 285-289). "The excess of the weight of a vertical column of cool air outside the chimney" over the same column of hot gas within is all the force there is. For a 12 m stack, the height the game plans, at 288 C gas and 20 C air, that excess is about 65 Pa, the weight of a layer of water a quarter of an inch deep.](images/explained-smokestack-columns.png)
+## Hot gas is light
 
-The game has no drawing of this block of its own: the stack is built from the game's own bricks around a pipe intake, so
-there is no render to show here.
+Hot gas weighs less than the same amount of cold air. A chimney holds a tall column of hot gas, and outside it stands a column of cold air just as tall. The cold one is heavier, so it pushes in at the bottom, through the bars of the grate and the burning coal, and lifts the hot gas out at the top. As the gas goes up, "the cooler air eagerly hastens to fill" its place (Hawkins p. 296).
 
-## Why a tall stack pulls the fire
+That difference in weight is all the force there is, and it is very small. It was measured with a bent glass tube with water in it, by how far the chimney could move the water (Hawkins p. 297).
 
-Hawkins puts it in a paragraph: draught "is caused by the difference between the weight of the air outside and that inside the
-chimney". As the hot gas rises "the cooler air eagerly hastens to fill" its place, and comes in through the bars of the grate
-(Hawkins p. 296). Rankine gives the same thing as a rule. The height of the shaft and the temperature of its gas fix a head, the
-head fixes the speed against the resistance of grate and flue, and the speed and the area of the top fix the coal burned
-(Rankine pp. 285-289). A conical shaft counts by the area at its top (Rankine p. 287).
+![A draught gauge from the engine house at Ellenroad. The whole dial covers only two inches of water, about five centimetres.](images/explained-smokestack-gauge.jpg)
 
-Two consequences follow, and both shaped real chimneys. Height buys draught only slowly: "the draught power of chimneys is
-proportional to the square root of the height" (Hawkins p. 297), so doubling a stack does not double what it pulls. And height can be
-traded for area: "by making the chimney of large enough dimensions as compared with the grate", less heat need be spent on
-draught (Rankine p. 293).
+This is why your puddling furnace stays too cold with its damper shut, however much coal you give it.
 
-![Why a chimney should not be too hot, by Rankine's rule worked for a 12 m stack (Rankine p. 289). The pull, in red, goes on rising with the temperature of the gas. But hot gas is thin, and what the fire needs is weight of gas moved, in blue. That peaks where the gas is about twice as hot as the air in absolute degrees and "the density of the hot gas is one-half of that of the external air", 338 C with air at 20 C. Rankine's own example, with air at 50 F, is 604 F, "nearly, but not quite, sufficient to melt lead".](images/explained-smokestack-chart.png)
+## Height and heat
 
-Past that temperature more heat in the stack buys nothing, and "it is never advantageous to raise the temperature in the chimney
-above that limit" (Rankine p. 289). A chimney's draught is paid for in heat. Rankine puts the worst case at a quarter of the heat of
-combustion (Rankine pp. 292-293), and Wilson finds the gas really entering the chimney at 400 to 700 degrees F, carrying off seldom
-less than 25% (Wilson p. 258).
+There are two ways to make the pull stronger, a taller chimney or hotter gas, and both give less and less. The draught goes with "the square root of the height" (Hawkins p. 297), so a chimney of twice the height draws less than half as much again. That's a lot of brick for a little more air.
 
-A draught was also a fragile thing. Hawkins lists what starves one: too little area, too low a chimney, obstructions, and a chimney
-overtopped by buildings, hills or trees, and says the draught of a new chimney "is very often an uncertain thing until every-day trial
-demonstrates its action" (Hawkins p. 296). It was measured in inches of water, by the difference of level in the two legs of a U-shaped glass
-tube joined to the chimney (Hawkins p. 297). The dial above reads the same quantity. A cold chimney was a nuisance of its own, and on a new or idle plant Hawkins advises a small fire in the base of the chimney before the boiler fires, to heat it and drive out the moisture (Hawkins p. 37).
+With heat it even turns round. Hotter gas is lighter and rises faster, but it's also thinner, so less of it leaves with each cubic metre. W. J. M. Rankine worked out that the most goes up when the gas is a little over 300 degrees. That is "nearly, but not quite, sufficient to melt lead", and anything hotter is wasted (Rankine p. 289).
 
-## How tall, and what for
+The heat in the chimney has to be paid for in coal. In the worst case it took a quarter of all the fire gave (Rankine pp. 292-293).
 
-No book here gives a table of height against grate. Rankine gives the rule and leaves the sum to the engineer (Rankine pp. 285-289),
-Wilson gives no chimney height at all, and the figures that survive are examples. They run from a puddler's stack to a works' great shaft:
+You choose the height of the puddling furnace's chimney yourself, from seven courses of brick to fourteen, and the real rule is behind it. At seven the furnace works, but the iron melts more slowly. At nine it has its full heat in any weather. Past that the iron gets no hotter and the fire only burns more coal, so a taller chimney is for a taller hall, or for the look of it.
 
-- one puddling furnace: 30 ft above the ironwork, 36 ft in all, the flue 24 in square inside (Truran p. 207); or "from 30 to 50 feet
-  high, and about 20 inches square" (Bauerman p. 267);
-- a crucible furnace: "about 40 feet high, in order to command a strong draught" (Bauerman p. 356);
-- several flues led past boilers to one stack: 100 ft or more "in order to overcome the additional resistance" (Bauerman pp. 267-268);
-- boilers with 180 to 200 sq ft of grate at 15 lb of coal a sq ft an hour: 110 to 120 ft (Truran p. 117);
-- the puddling and reheating furnaces at Dowlais led under boilers: 150 ft and 12 ft square (Percy p. 692).
+## As tall as the fire needs
 
-![A puddling furnace's stack at Dowlais (Truran, Plate XLVIII, Figs. 275 to 279; description p. 207). Thin brick, held together by "more than two hundred separate pieces of wrought and cast-iron" against the expansion of heating and cooling: Truran says badly bound ones lean "at angles more or less dangerous" (Truran p. 207). The damper sits at the top, worked from the ground. Fig. 279 shows the other arrangement, the damper at the foot.](images/explained-smokestack-plate-truran.jpg)
+The old books have no table that says how tall to build, only the rule and what was done. A single puddling furnace had a chimney of 9 to 15 metres (Bauerman p. 267). When several furnaces sent their smoke past boilers into one chimney, it had to be 30 metres or more, because the long way through the flues held the gas back (Bauerman pp. 267-268). A large set of boilers needed about 35 metres (Truran p. 117), and at Dowlais there was a chimney of 46 (Percy p. 692).
 
-Because "the intense heat in the chimney destroys the lower courses in a comparatively short period", a stack of this kind carried a
-loose half-brick lining for its first 20 ft, which was pulled down and rebuilt without disturbing the stack (Truran p. 207). Where
-the draught was controlled mattered too. Hawkins wants it regulated below the grate, and the chimney damper kept wide open except
-when it must be shut (Hawkins p. 296). Truran warns that a damper at the foot, when shut, lets a column of cold air into the stack, which
-is then slow to recover (Truran p. 239), and that a stack gone cold has its drawing power "reduced to a minimum" (Truran p. 240).
+New chimneys sometimes disappointed. One that stood lower than the buildings, hills or trees around it drew badly, and Hawkins calls the draught of a new chimney "very often an uncertain thing" (Hawkins p. 296). We left the surroundings out, so a chimney of yours draws the same in a valley as on a hill.
 
-## Period basis, and what is the game's own
+## Thin brick and much iron
 
-- Period: the chimney is the fire's engine, its draught the weight of two columns (Rankine pp. 285-289, Hawkins p. 296). In the game a
-  fire with no chimney or smoke stack on its exhaust pipe has no draught, and is put out after 10 seconds.
-- Period: a stack's height and bore are worked out from the fire it serves (Rankine pp. 285-289). The plan is that the stack's height,
-  bore and gas temperature set what it can draw, by Rankine's rule, when it becomes the Cornish boiler's chimney.
-- Period: flues led past boilers needed a taller stack to overcome the added resistance (Bauerman pp. 267-268). The game plans the boiler's grate capped at what the stack will carry.
-- The game's own: the stack draws a fixed 48 L/s whatever its height, its gas or the weather. That figure is set to swallow the exhaust
-  of one hot blast furnace, and is not a period one.
-- The game's own: a vanilla chimney set on a pipe fitting does the job for small exhausts, at 16 L/s. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: a furnace's air factor is held at 0.747 of full air once its stack draws what the furnace needs, and a taller stack
-  adds no heat (Rankine p. 287 counts the friction that slows the gain).
-- The game's own: nothing here wears. A real stack lost its lower courses to heat and leaned if badly bound; the game's stands until a block
-  of it is broken.
+Brick that is heated and cooled again and again moves and cracks. The puddling furnaces had thin walls, only half a brick near the top, so the iron had to hold them together. William Truran counted "more than two hundred separate pieces of wrought and cast-iron" on one of them, and he says badly bound ones leaned "at angles more or less dangerous" (Truran p. 207).
 
-![The curve the game gives its furnaces, by courses of flue above the fire. It rises as the square root, as the books say draught does, and a friction term turns it down at 9 courses, where it reads 0.747. That is the game's way of saying a stack has a right height. The figures are the game's own.](images/explained-smokestack-game-curve.png)
+![A puddling furnace's chimney at Dowlais (Truran Plate XLVIII, Figs. 275 to 279). The square brick shaft on the right is held by iron straps, and the damper sits on its top.](images/explained-smokestack-plate-truran.jpg)
 
-## The numbers
+The inside burned away as well. The lowest part had a loose lining of its own, half a brick thick, that could be pulled down and built again while the chimney stood (Truran p. 207).
 
-"Planned" is the design for the stack as the Cornish boiler's chimney. Other values are what the game has. Period measures are converted at true size
-([scale and units](../../foundations/scale-and-units.md)); the draught rule is used as it stands, not scaled
-([the scaling page](../../foundations/how-we-scale.md)).
+Ours has the same three parts: a flue of refractory brick, a ring of common brick round its lower courses, and iron round every course of the ring. You choose between round hoops and square bands, and a course without its iron doesn't count. Two hundred pieces became one for each course. We left out the wear, so a finished chimney doesn't burn through or lean.
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Stack height | 30 to 50 ft for one furnace (Bauerman p. 267); 36 ft (Truran p. 207) | True size; the game's own choice of 12 blocks | 12 m |
-| Gas temperature | 400 to 700 F entering the chimney (Wilson p. 258) | The middle of that range | Planned 288 C |
-| Draught | Rankine's rule (Rankine pp. 285-289) | The rule at face value, air at 20 C | Planned 65 Pa; 108 Pa at 1000 C gas |
-| Stack's draw | Rankine's rule (Rankine pp. 285-289) | The rule at face value, with the stack's bore | Planned 3.8 m3/s of hot gas, 343 kg/h of coal on the Cornish grate |
-| Boiler's firing against that draw | 4 to 18 lb a sq ft of grate an hour (Wilson p. 272) | Grate area x period rate | Planned 134 kg/h open, 90 kg/h usual |
-| Stack's vent | None | The game's own, set to one hot blast furnace's exhaust | 48 L/s |
-| Vanilla chimney on a pipe | None | The game's own | 16 L/s |
-| Furnace draught at a full supply | Rankine's rule on the stack's height (Rankine pp. 285-289) | The rule at face value, held at the game's own ceiling | 0.747 of full air once the stack draws what the furnace needs |
-| Backed-up exhaust | None | The game's own | Fire snuffed at 0.8 atm after 10 s |
+## Why is the damper at the top?
 
-## Open, and what you can tell us
+A chimney can't be turned down by itself, so it needs a damper, an iron plate that closes the way. Some furnaces had it at the bottom, within a man's reach. But then the shaft above the closed plate fills with cold air, and when the damper is opened again, the chimney is slow to recover (Truran p. 239). A cold chimney has its power "reduced to a minimum" (Truran p. 240).
 
-The books here give the rule and a handful of examples, and no table of height against grate; Wilson's chapters on combustion, from
-Wilson p. 254, carry no draught figure at all. If you know a period source that sets out chimney height for a given boiler or grate, or
-measures the draught of a working mill chimney, we would like to read it.
+::shape{file="furnace/puddlingtop.json" views="iso" title="The top of our puddling chimney. The long lever tips on its post and lifts the square plate off the flue."}
+
+Truran's furnace has it on the top, with a lever and a chain that hangs down to the men (Truran p. 207), and ours is made after it. You pull a ring at the foot of the chimney, and the plate lifts high above you. The puddler needs it in the middle of his work: with the damper open the furnace is at its hottest, and once the iron comes together he shuts it, so that the iron doesn't burn away.
+
+## The puddling chimney in figures
+
+| | Real chimneys | Ours |
+|---|---|---|
+| **Height** | 11 m (Truran p. 207), 9 to 15 m (Bauerman p. 267) | 9 to 16 m, with 7 to 14 courses |
+| **Flue** | 61 cm square (Truran p. 207), about 51 cm (Bauerman p. 267) | 69 cm square |
+| **Iron round it** | "more than two hundred separate pieces" (Truran p. 207) | one hoop or band for each course of the ring |
+| **Damper** | on the top, with lever and chain (Truran p. 207) | the same |
+
+## One chimney for many fires
+
+Real works led the flues of several fires into one large chimney, and that is what our smoke stack is for.
+
+![Our drawing of the smoke stack, with a hollow fire joined to its side by a brick flue. The shaft is wide and banded below, and steps in to a narrow top.](images/explained-smokestack-planned.webp)
+
+It's a hollow shaft of brick, hooped or banded like the one you know, on a base with openings in its front and sides. [Hollow fire forges](/current/iiex/machines/hollowfire/) join it there through flues of brick, and it draws enough air through them to heat iron for the rolling mill without a blower. You choose the height again, from 8 courses to 16, and here it matters more, since every course adds to the pull. Each turn of the flues takes some of it away, and a flue with an open end doesn't draw at all. The number of fires doesn't grow with the height: one opening draws for three lit forges and the whole chimney for six.
+
+It has no damper of its own. Boilers will join it later, and each of them gets one instead, so you'll be able to hold back one fire and leave the others alone. Sharing will have its price too: a cold boiler with its damper left open will let cold air into the chimney, and the other boilers on it will burn lower. The first boiler planned for it is on the page about the [Cornish boiler](cornish-boiler.md).
 
 ## Picture credits
 
 - [The chimney and engine house at Ellenroad Mill](https://commons.wikimedia.org/wiki/File:The_chimney_and_engine_house_at_Ellenroad_Mill_in_September_2015.jpg): Tom Axford, CC BY-SA 4.0, cropped.
 - [Ellenroad Engine House, chimney draught gauge](https://commons.wikimedia.org/wiki/File:Ellenroad_Engine_House_-_chimney_draught_gauge_-_geograph.org.uk_-_7349778.jpg): Chris Allen, CC BY-SA 2.0, cropped.
 - Puddling furnace, Dowlais: Truran, The Iron Manufacture of Great Britain, Plate XLVIII, [Library page](/library/ironmanuf00trurrich/), cropped, with labels and the gas path added.
-- The two columns and the temperature chart: drawn for this page from Rankine pp. 285-289.
-- The course curve: drawn for this page from the game's own figures.
+- The game's chimney top: the shape the mod ships. The smoke stack: our own drawing.

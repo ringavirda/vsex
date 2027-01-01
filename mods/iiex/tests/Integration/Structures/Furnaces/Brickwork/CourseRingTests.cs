@@ -763,8 +763,8 @@ public class CourseRingTests {
 
       Assert.True(Iron("iiex:band-thin", ring[1]).Done);
 
-      Assert.Equal("iiex:bandedbrick-thin-red-n", CodeAt(ring[1]));
-      Assert.Equal("iiex:bandedbrick-thincorner-red-w", CodeAt(ring[0]));
+      Assert.Equal("iiex:bandedbrick-step-red-n", CodeAt(ring[1]));
+      Assert.Equal("iiex:bandedbrick-stepcorner-red-w", CodeAt(ring[0]));
     }
 
     [Fact]

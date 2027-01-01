@@ -247,6 +247,11 @@ public class StageDrawingGuards {
         is not JArray stages
       )
         continue;
+      stages =
+      [
+        .. stages,
+        .. stages.Parent!.Parent!.SelectTokens("refits[*].stages[*]"),
+      ];
       IEnumerable<JToken?> shapes =
         byType == null
           ? [json["shape"]]

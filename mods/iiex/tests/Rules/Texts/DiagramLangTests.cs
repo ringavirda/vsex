@@ -88,25 +88,20 @@ public partial class DiagramLangTests(SharedIiex shared) {
     Assert.True(missing.Count == 0, string.Join("\n", missing));
   }
 
-  // Fails when the Flask Diagram's pane stops naming the long flask's cope and drag diagrams in a locale (mutant: the
-  // sentence removed from diagramdesc-molten-smallflask, or a name there differing from the diagram's own).
-  [Fact]
-  public void The_flask_diagram_names_the_cope_and_drag_diagrams() {
-    var missing = new List<string>();
-    foreach (string locale in Locales) {
-      Dictionary<string, string> lang = Read(locale);
-      foreach (string part in new[] { "cope", "drag" })
-        if (
-          !lang["diagramdesc-molten-smallflask"]
-            .Contains(
-              lang["item-diagram-item-longflask" + part],
-              StringComparison.OrdinalIgnoreCase
-            )
-        )
-          missing.Add($"{locale}: {part}");
-    }
+  // Fails when the flask diagram's description leaves out one half of the long flask, whose patterns it holds.
+  [Theory]
+  [InlineData("en", "drag", "cope")]
+  [InlineData("ru", "нижней опоки", "верхней опоки")]
+  [InlineData("uk", "нижньої опоки", "верхньої опоки")]
+  public void The_flask_diagram_names_both_halves_of_the_long_flask(
+    string locale,
+    string drag,
+    string cope
+  ) {
+    string text = Read(locale)["diagramdesc-molten-smallflask"];
 
-    Assert.True(missing.Count == 0, string.Join("\n", missing));
+    Assert.Contains(drag, text, StringComparison.Ordinal);
+    Assert.Contains(cope, text, StringComparison.Ordinal);
   }
 
   // Fails when a description still names its pattern: a diagram text says what it is for, never the bill or pattern.

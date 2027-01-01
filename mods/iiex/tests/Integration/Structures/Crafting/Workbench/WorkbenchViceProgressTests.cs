@@ -4,9 +4,11 @@ using System.Text;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Crafting.Workbench;
+using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -249,6 +251,63 @@ public class WorkbenchViceProgressTests(
     p.Player.Hold(null);
     vice.Work(p, "iiex:handdrill-iron", null, 2.3f);
     Assert.Equal(2, p.Bench.SequenceStep);
+  }
+
+  // Fails when a second player touches the hold of the one at work (mutants: BeginWork, Work and EndWork each take any
+  // player), or is refused with the step's tool in hand and no word (mutant: the busy line not sent).
+  [Theory]
+  [InlineData(null)]
+  [InlineData("iiex:handdrill-iron")]
+  public void A_second_player_does_not_touch_the_hold(string? held) {
+    WorkbenchViceTests.Placed p = vice.Bench();
+    vice.Seat(p, vice.Stack("iiex:castshaft"));
+    vice.Swing(p, "iiex:file-iron", null, 4);
+    var second = TestPlayer.Create(shared.World, "second", "Second");
+    p.Player.Hold(vice.Stack("iiex:handdrill-iron"));
+    second.Hold(held == null ? null : vice.Stack(held));
+    Assert.True(p.Bench.BeginWork(p.Player.Player));
+    Assert.True(p.Bench.Work(1f, p.Player.Player));
+    float worked = p.Bench.StepWithin;
+
+    Assert.False(p.Bench.BeginWork(second.Player));
+    Assert.Equal(
+      held == null ? 0 : 1,
+      second
+        .Player.ReceivedCalls()
+        .Count(c =>
+          c.GetMethodInfo().Name == nameof(IServerPlayer.SendIngameError)
+        )
+    );
+    Assert.False(p.Bench.Work(2f, second.Player));
+    p.Bench.EndWork(second.Player);
+
+    Assert.Equal(worked, p.Bench.StepWithin);
+    Assert.True(p.Bench.Work(1.5f, p.Player.Player));
+    Assert.Equal(worked + 0.5f, p.Bench.StepWithin, 3);
+    Assert.Equal(1, p.Bench.SequenceStep);
+    p.Bench.EndWork(p.Player.Player);
+    Assert.Equal(held != null, p.Bench.BeginWork(second.Player));
+  }
+
+  // Fails when a player who left in the middle of a hold shuts the bench to the others (mutant: the last frame's age is
+  // not asked).
+  [Fact]
+  public void A_hold_nobody_keeps_up_leaves_the_bench_free() {
+    WorkbenchViceTests.Placed p = vice.Bench();
+    vice.Seat(p, vice.Stack("iiex:castshaft"));
+    vice.Swing(p, "iiex:file-iron", null, 4);
+    var second = TestPlayer.Create(shared.World, "second", "Second");
+    p.Player.Hold(vice.Stack("iiex:handdrill-iron"));
+    second.Hold(vice.Stack("iiex:handdrill-iron"));
+    Assert.True(p.Bench.BeginWork(p.Player.Player));
+    Assert.False(p.Bench.BeginWork(second.Player));
+
+    shared.World.AdvanceBlockEntityTime(
+      (int)BlockEntityWorkbench.HoldGapMs + 1000
+    );
+
+    Assert.True(p.Bench.BeginWork(second.Player));
+    Assert.False(p.Bench.Work(1f, p.Player.Player));
   }
 
   // Fails when the eyed blank is left in the output and the next route waits for a take-out (mutant: Continue

@@ -3,27 +3,24 @@ title: Screw Plate
 covers: ["iiex:screwplate-*"]
 ---
 
-A hand tool: a forged plate with three holes and a grip at each end, which cuts the thread on [[Bolt Blanks]] and on a [[Vice Screw Blank]]. Every
-bolt is cut with one, and making one takes no bolts, so it is where the chain starts.
+You need bolts for almost every machine, and the screw plate is what cuts the thread on them. You don't need any bolts to make the plate itself, so it's one of the first tools to forge.
 
-Held in the main hand over blanks in the off hand, it threads the blanks one after another for as long as right click is held, and each bolt or screw threaded costs it 4 points of durability. A bolt blank takes two seconds held; a vice screw blank takes about eight.
+Hold the plate in your main hand and [[bolt blanks]] in your off hand, then hold right click. It threads one bundle after another for as long as you hold, two seconds each, and gives you [[bolts and nuts]]. A [[vice screw blank]] works in the same way, but takes about eight seconds. You also need the plate in the vice, to cut the feed screw of the lathe and the shaping machine.
 
-| Plate | Forged from | Durability | Bolts it threads |
+Each bundle or screw costs the plate 4 points of durability:
+
+| Screw plate | You forge it from | Durability | Bundles of bolts |
 |---|---|---|---|
-| Screw Plate - Iron | 1 iron ingot | 100 | 25 |
-| Screw Plate - Meteoric Iron | 1 meteoric iron ingot | 120 | 30 |
-| Screw Plate - Steel | 1 steel ingot | 250 | 63 |
+| Iron screw plate | 1 iron ingot | 100 | 25 |
+| Meteoric iron screw plate | 1 meteoric iron ingot | 120 | 30 |
+| Steel screw plate | 1 steel ingot | 250 | 63 |
 
-## What it is spent on
-
-It is not spent. Hold it with [[Bolt Blanks]] in the off hand and hold right click: it gives [[Bolts and Nuts]] until
-the blanks or the plate run out. A [[Vice Screw Blank]] gives the vice screw the same way.
+Once you have a line shaft, the [bolt cutter](/current/iiex/machines/boltcutter/) can cut the threads for you.
 
 ## What goes wrong
 
-**The plate is gone.** It used its last point of durability and broke. Forge another before you run out: a hold
-over a stack of blanks stops when the plate breaks.
+**The plate is gone.** It broke when its durability ran out, and the threading stops there even if you have blanks left. Forge the next plate before you need it.
 
-**The blank stays in your hand.** The bolt cutter has begun it: finish it there.
+**The blank stays in your hand.** You've already started it in the bolt cutter, so finish it there.
 
-**The anvil does not offer the plan.** Only iron, meteoric iron and steel ingots make a plate.
+**The anvil doesn't offer it.** You can only forge a screw plate from iron, meteoric iron or steel.

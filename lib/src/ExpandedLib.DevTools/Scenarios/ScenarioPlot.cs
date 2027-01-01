@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 using System.Threading;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
@@ -134,6 +135,25 @@ internal sealed class ScenarioPlot(PlotBox box, int[] size) {
 
   /// <summary>Sets <see cref="Origin"/> to the one a checkpoint holds.</summary>
   public void At(BlockPos origin) => Origin = origin.Copy();
+
+  /// <summary>Whether a block entity stands in the plot at any height, as those of a case kept in an earlier
+  /// session do; call on the main thread once <see cref="Loaded"/>.</summary>
+  public bool BuiltOn(IWorldAccessor world) {
+    IBlockAccessor blocks = world.BlockAccessor;
+    int layers = blocks.MapSizeY / PlotAllocator.ColumnSize;
+    for (int x = box.MinColumnX; x <= box.MaxColumnX; x++)
+      for (int z = box.MinColumnZ; z <= box.MaxColumnZ; z++)
+        for (int y = 0; y < layers; y++)
+          if (
+            blocks.GetChunk(x, y, z)?.BlockEntities is { } standing
+            && standing.Keys.Any(at =>
+              Math.Abs(at.X - box.CenterX) <= size[0]
+              && Math.Abs(at.Z - box.CenterZ) <= size[2]
+            )
+          )
+            return true;
+    return false;
+  }
 
   /// <summary>Sets <see cref="Origin"/> from the loaded ground; call on the main thread once
   /// <see cref="Loaded"/>.</summary>

@@ -1,1 +1,3 @@
-8 sand plus 1 blue clay makes 8 Green Sand at the crafting grid, and the Small Flask rams it in once, permanently: nothing takes it back out again once the flask is loaded. See [[Molten metal and casting]] for what happens after the pattern goes in.
+Green sand is what you make a mold from when you cast iron parts. It's sand with some clay in it, damp enough to hold the shape of a pattern you press into it. You mix it in the hand grid, 8 from 8 sand and 1 blue clay.
+
+A flask is the box you pack with it. The small flask takes one green sand, and you only pack it once, because the sand stays inside from cast to cast. You can't take it out again, so mix as much as you have flasks to fill. The lid of the long flask, called the cope, is different: you need one more green sand for it each time you cast under it. You also need green sand for the cores that keep pipes and other parts hollow. See [[Molten metal and casting]].

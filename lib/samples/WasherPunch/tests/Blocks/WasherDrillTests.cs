@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Industry.Machining;
@@ -73,14 +74,17 @@ public class WasherDrillTests(LoadedWorld loaded) {
       .Drill.Inventory[BlockEntityMachineTool.WorkSlot]
       .Itemstack?.Collectible.Code.ToString();
 
+  // Runs the game seconds in the machine's own 250 ms ticks, the last one shorter; a held lever is
+  // refreshed before each.
   private static void Seconds(Rig rig, double seconds, bool held = true) {
-    if (held)
-      Click(rig, BlockWasherDrill.LeverBox);
     rig.World.Calendar.SpeedOfTime.Returns(60f);
     rig.World.Calendar.CalendarSpeedMul.Returns(0.5f);
-    rig.World.FireBlockEntityTicks(
-      (float)(seconds / MachineCut.GameSecondsPerRealSecond)
-    );
+    double left = seconds / MachineCut.GameSecondsPerRealSecond;
+    for (; left > 0; left -= 0.25) {
+      if (held)
+        Click(rig, BlockWasherDrill.LeverBox);
+      rig.World.FireBlockEntityTicks((float)Math.Min(left, 0.25));
+    }
   }
 
   private static void Click(Rig rig, int box) =>

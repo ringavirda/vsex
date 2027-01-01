@@ -80,6 +80,15 @@ public class ExConstructionIngredient : CraftingRecipeIngredient {
   /// <see cref="StoreWildCard"/>.</summary>
   public string? StoreAs;
 
+  /// <summary>Whether the material is used up by the work, as clay and mortar are: a refit's stage taken
+  /// back does not give it. A broken machine's drops do not ask it.</summary>
+  public bool Spent;
+
+  /// <summary>The one code the stage asked before it took an any-of, which a broken machine gives back for a
+  /// stage whose paid code was never stored; null gives nothing back for such a stage. Read on an any-of
+  /// alone.</summary>
+  public string? FormerCode;
+
   internal string? StoredKey => StoreAs ?? StoreWildCard;
 
   /// <summary>The one variant of <see cref="StoreWildCard"/> a stack must have, that of an earlier stage
@@ -132,6 +141,8 @@ public class ExConstructionIngredient : CraftingRecipeIngredient {
     if (cloneTo is ExConstructionIngredient ingredient) {
       ingredient.StoreWildCard = StoreWildCard;
       ingredient.StoreAs = StoreAs;
+      ingredient.Spent = Spent;
+      ingredient.FormerCode = FormerCode;
       ingredient.Bound = Bound;
     }
   }
@@ -174,6 +185,9 @@ public class ExRightClickConstruction {
   // The stage name read before a table was bound; null once a table has resolved it.
   private string? savedStageName;
 
+  // The stages a creative player built without paying.
+  private readonly HashSet<int> freeStages = [];
+
   /// <summary>Extra ingredients a stage bills beside its <see cref="ExConstructionStage.RequireStacks"/>,
   /// asked for the next stage on every payment, info and help; null or an empty answer bills nothing.
   /// A missing extra refuses the stage as a missing material does.</summary>
@@ -181,6 +195,10 @@ public class ExRightClickConstruction {
     ExConstructionStage,
     ExConstructionIngredient[]
   >? ExtraStacks;
+
+  /// <summary>What the last payment that took materials gave for <see cref="ExtraStacks"/>, one stack per slot
+  /// taken from; empty after a creative one.</summary>
+  internal List<ItemStack> PaidExtras { get; } = [];
 
   /// <summary>Binds the stage table and the api; a paid stage then plays no sound.</summary>
   /// <param name="stages">The stages, or null for none.</param>
@@ -291,7 +309,11 @@ public class ExRightClickConstruction {
       || (byEntity as EntityPlayer)?.Player is not { } player
     )
       return;
-    foreach (ItemStack stack in ResolveReturns(CurrentCompletedStage))
+    Give(player, ResolveReturns(CurrentCompletedStage));
+  }
+
+  private void Give(IPlayer player, IEnumerable<ItemStack> stacks) {
+    foreach (ItemStack stack in stacks)
       api.World.GiveOrDrop(
         player,
         stack,
@@ -346,28 +368,29 @@ public class ExRightClickConstruction {
       return false;
     ExConstructionStage stage = Stages[CurrentCompletedStage + 1];
     bool instant = CreativeInstant(byEntity);
-    if (!instant && stage.Tool != null) {
-      if (!HoldsTool(stage.Tool, handslot)) {
-        RefuseTool(byEntity, stage.Tool);
-        return false;
-      }
-      if (
-        WantsOffHand(stage, handslot.Itemstack.Collectible)
-        && !HoldsOffHand(stage.OffHandTool, byEntity)
-      ) {
-        RefuseOffHand(byEntity, stage.OffHandTool ?? HammerPattern);
-        return false;
-      }
-    }
+    if (!instant && !HoldsTools(stage, byEntity, handslot))
+      return false;
     if (!TryConsumeIngredients(byEntity, handslot, out List<ItemStack> taken))
       return false;
+    if (!instant)
+      WorkTool(stage, byEntity, handslot, taken);
+    BuildStage();
+    if (instant)
+      freeStages.Add(CurrentCompletedStage);
+    else
+      freeStages.Remove(CurrentCompletedStage);
+    GiveReturns(byEntity);
+    return true;
+  }
+
+  private void WorkTool(
+    ExConstructionStage stage,
+    EntityAgent byEntity,
+    ItemSlot handslot,
+    List<ItemStack> taken
+  ) {
     if (
-      !instant
-      && PaidSound(
-        stage,
-        handslot.Itemstack?.Collectible.Code.ToString(),
-        taken
-      )
+      PaidSound(stage, handslot.Itemstack?.Collectible.Code.ToString(), taken)
         is { } sound
       && positionForSound?.Invoke() is { } at
     )
@@ -379,11 +402,35 @@ public class ExRightClickConstruction {
         at.Z,
         (byEntity as EntityPlayer)?.Player
       );
-    if (!instant && stage.Tool != null && api.Side == EnumAppSide.Server)
+    if (stage.Tool != null && api.Side == EnumAppSide.Server)
       CraftToolWear.Apply(handslot, api.World.Rand);
-    BuildStage();
-    GiveReturns(byEntity);
-    return true;
+  }
+
+  /// <summary>Takes the last built stage back: wears and sounds its tool as the payment does, forgets the
+  /// variants no stage left stores, and gives its materials but the <see cref="ExConstructionIngredient.Spent"/>
+  /// ones to <paramref name="player"/>, what the inventory cannot take at the block; a creative player is
+  /// given nothing. The tools are not asked. On the client only the sound plays.</summary>
+  internal void TakeLastStage(IPlayer player) {
+    ExConstructionStage stage = Stages[CurrentCompletedStage];
+    WorkTool(stage, player.Entity, player.Entity.RightHandItemSlot, []);
+    if (api.Side != EnumAppSide.Server)
+      return;
+    List<ItemStack> parts =
+      player.WorldData.CurrentGameMode == EnumGameMode.Creative
+        ? []
+        : [.. PaidStacks(CurrentCompletedStage, false)];
+    CurrentCompletedStage--;
+    HashSet<string?> stored =
+    [
+      .. Stages
+        .Take(CurrentCompletedStage + 1)
+        .SelectMany(s => s.RequireStacks ?? [])
+        .Select(i => i.StoredKey),
+    ];
+    foreach (string key in StoredWildCards.Keys.ToArray())
+      if (!stored.Contains(key))
+        StoredWildCards.Remove(key);
+    Give(player, parts);
   }
 
   internal bool NextStageTakes(ItemStack held) {
@@ -404,6 +451,31 @@ public class ExRightClickConstruction {
       )
         return true;
     }
+    return false;
+  }
+
+  /// <summary>Whether the hands hold the tools <paramref name="stage"/> names; true when it names none. A
+  /// client player is told what is missing unless <paramref name="tells"/> is false.</summary>
+  internal bool HoldsTools(
+    ExConstructionStage stage,
+    EntityAgent byEntity,
+    ItemSlot handslot,
+    bool tells = true
+  ) {
+    if (stage.Tool == null)
+      return true;
+    if (!HoldsTool(stage.Tool, handslot)) {
+      if (tells)
+        RefuseTool(byEntity, stage.Tool);
+      return false;
+    }
+    if (
+      !WantsOffHand(stage, handslot.Itemstack.Collectible)
+      || HoldsOffHand(stage.OffHandTool, byEntity)
+    )
+      return true;
+    if (tells)
+      RefuseOffHand(byEntity, stage.OffHandTool ?? HammerPattern);
     return false;
   }
 
@@ -498,7 +570,7 @@ public class ExRightClickConstruction {
     if (Lang.HasTranslation(key))
       return Lang.Get(key);
     CollectibleObject[] tools = ConstructionHints.Tools(world, pattern);
-    return tools.Length == 0 ? pattern : new ItemStack(tools[0]).GetName();
+    return tools.Length == 0 ? pattern : ForeignAsk.NameOf(tools[0]);
   }
 
   // An ingredient not yet resolved has no match type, so its code decides.
@@ -510,12 +582,12 @@ public class ExRightClickConstruction {
     ExConstructionIngredient ing
   ) {
     if (!IsPattern(ing))
-      return ing.ResolvedItemStack.GetName();
+      return ForeignAsk.NameOf(ing.ResolvedItemStack);
     if (ing.Name != null && ing.Bound == null)
       return Lang.Get(ing.Name);
     CollectibleObject[] matching = ConstructionHints.Matching(world, ing);
     return matching.Length > 0
-      ? new ItemStack(matching[0]).GetName()
+      ? ForeignAsk.NameOf(matching[0])
       : ing.Code.ToString();
   }
 
@@ -527,7 +599,7 @@ public class ExRightClickConstruction {
       ing.Type == EnumItemClass.Block
         ? world.GetBlock(ing.Code)
         : world.GetItem(ing.Code);
-    return found == null ? ing.Code.ToString() : new ItemStack(found).GetName();
+    return found == null ? ing.Code.ToString() : ForeignAsk.NameOf(found);
   }
 
   /// <summary>Appends what the construction has reached and what its next stage wants: the stage
@@ -550,6 +622,11 @@ public class ExRightClickConstruction {
         wanted
       )
     );
+    AppendNextStage(world, dsc);
+  }
+
+  /// <summary>Appends what the next stage wants; nothing when it wants nothing. One must be left.</summary>
+  internal void AppendNextStage(IWorldAccessor world, StringBuilder dsc) {
     ExConstructionStage next = Stages[CurrentCompletedStage + 1];
     ExConstructionIngredient[] stacks = next.RequireStacks ?? [];
     ExConstructionIngredient[] keys = ExtraStacks?.Invoke(next) ?? [];
@@ -570,12 +647,37 @@ public class ExRightClickConstruction {
       dsc.Indented(
         ExlibLang.ConstructionInfoKey,
         key.Quantity,
-        ExactName(world, key)
+        IsPattern(key) ? IngredientName(world, key) : ExactName(world, key)
       );
     if (next.Tool != null)
       dsc.Indented(ExlibLang.ConstructionInfoTool, ToolKindName(next.Tool));
     if (OffHandName(api.World, next) is { } offHand)
       dsc.Indented(ExlibLang.ConstructionInfoOffhand, offHand);
+  }
+
+  /// <summary>Appends what every stage takes together, one line an item. A variant an earlier stage of the bill
+  /// is to choose is named by the first that fits.</summary>
+  internal void AppendBill(IWorldAccessor world, StringBuilder dsc) {
+    foreach (
+      IGrouping<string, ExConstructionIngredient> item in Stages
+        .SelectMany(s => s.RequireStacks ?? [])
+        .GroupBy(i => $"{i.Type}|{i.Code}")
+    ) {
+      ExConstructionIngredient ing = item.First().Clone();
+      ing.Fill(StoredWildCards);
+      ing.Code = ing.Code.CopyWithPath(
+        System.Text.RegularExpressions.Regex.Replace(
+          ing.Code.Path,
+          @"\{[^}]*\}",
+          "*"
+        )
+      );
+      dsc.Indented(
+        ExlibLang.ConstructionInfoStack,
+        item.Sum(i => i.Quantity),
+        IsPattern(ing) ? IngredientName(world, ing) : ExactName(world, ing)
+      );
+    }
   }
 
   // The off-hand tool a stage wants by kind name: its own, else the hammer of a chisel stage.
@@ -643,36 +745,8 @@ public class ExRightClickConstruction {
       return Array.Empty<ItemStack>();
 
     var list = new List<ItemStack>();
-    for (int i = 0; i <= CurrentCompletedStage; i++) {
-      var stage = Stages[i];
-      if (stage.RequireStacks == null)
-        continue;
-      foreach (var ingredient in stage.RequireStacks) {
-        var resolved = ingredient.Clone();
-        foreach (var wc in StoredWildCards)
-          resolved.FillPlaceHolder(wc.Key, wc.Value);
-        if (resolved.StoredKey != null) {
-          if (
-            !StoredWildCards.TryGetValue(resolved.StoredKey, out string? stored)
-          )
-            continue;
-          if (resolved.IsAnyOf)
-            resolved.Code = new AssetLocation(stored);
-          else
-            resolved.Code.Path = resolved.Code.Path.Replace("*", stored);
-        } else if (resolved.IsAnyOf)
-          continue;
-
-        if (
-          resolved.Resolve(
-            api.World,
-            $"Drop stack for construction stage {i} on {codeForErrorLogging}"
-          )
-          && resolved.ResolvedItemStack != null
-        )
-          list.Add(resolved.ResolvedItemStack.Clone());
-      }
-    }
+    for (int i = 0; i <= CurrentCompletedStage; i++)
+      list.AddRange(PaidStacks(i, true));
 
     for (int i = 1; i <= CurrentCompletedStage; i++)
       foreach (ItemStack given in ResolveReturns(i))
@@ -694,6 +768,43 @@ public class ExRightClickConstruction {
     return list.ToArray();
   }
 
+  // What the stage was paid with, whole; an any-of never stored is its FormerCode. Left out: one with none, an
+  // unresolved one, a wildcard never stored, every any-of of a stage built free.
+  private IEnumerable<ItemStack> PaidStacks(int stage, bool withSpent) {
+    foreach (var ingredient in Stages[stage].RequireStacks ?? []) {
+      if (ingredient.Spent && !withSpent)
+        continue;
+      if (ingredient.IsAnyOf && freeStages.Contains(stage))
+        continue;
+      var resolved = ingredient.Clone();
+      foreach (var wc in StoredWildCards)
+        resolved.FillPlaceHolder(wc.Key, wc.Value);
+      string? stored =
+        resolved.StoredKey == null
+          ? null
+          : StoredWildCards.GetValueOrDefault(resolved.StoredKey);
+      if (resolved.IsAnyOf) {
+        stored ??= resolved.FormerCode;
+        if (stored == null)
+          continue;
+        resolved.Code = new AssetLocation(stored);
+      } else if (resolved.StoredKey != null) {
+        if (stored == null)
+          continue;
+        resolved.Code.Path = resolved.Code.Path.Replace("*", stored);
+      }
+
+      if (
+        resolved.Resolve(
+          api.World,
+          $"Drop stack for construction stage {stage} on {codeForErrorLogging}"
+        )
+        && resolved.ResolvedItemStack != null
+      )
+        yield return resolved.ResolvedItemStack.Clone();
+    }
+  }
+
   internal bool HotbarPaysNextStage(IPlayer player) {
     if (CurrentCompletedStage >= Stages.Length - 1)
       return false;
@@ -711,6 +822,19 @@ public class ExRightClickConstruction {
         )
         .Short
         is null;
+  }
+
+  /// <summary><see cref="HotbarPaysNextStage"/>, with the off-hand tool the stage wants beside the tool
+  /// held. Whether the main hand holds the stage's tool is not asked.</summary>
+  internal bool HandsPayNextStage(IPlayer player) {
+    if (!HotbarPaysNextStage(player))
+      return false;
+    ExConstructionStage stage = Stages[CurrentCompletedStage + 1];
+    return CreativeInstant(player.Entity)
+      || stage.Tool == null
+      || player.Entity.RightHandItemSlot?.Itemstack is not { } tool
+      || !WantsOffHand(stage, tool.Collectible)
+      || HoldsOffHand(stage.OffHandTool, player.Entity);
   }
 
   // The stage's ingredients with the stored wildcards filled; null when one resolves to nothing.
@@ -798,9 +922,13 @@ public class ExRightClickConstruction {
       if (!creativeInstant || !IsPaid(wc.Key))
         StoredWildCards[wc.Key] = wc.Value;
 
-    foreach (var (slot, count) in allotment?.Takes ?? []) {
+    int own = stage.RequireStacks?.Length ?? 0;
+    PaidExtras.Clear();
+    foreach (var (slot, count, ingredient) in allotment?.Takes ?? []) {
       taken.Add(slot.Itemstack);
-      slot.TakeOut(count);
+      ItemStack paid = slot.TakeOut(count);
+      if (ingredient >= own)
+        PaidExtras.Add(paid);
       slot.MarkDirty();
     }
     return true;
@@ -874,8 +1002,9 @@ public class ExRightClickConstruction {
   }
 
   /// <summary>Writes the stored variants and the stage index to the keys the game's construction reads,
-  /// and the stage's name to <c>currentStageName</c>. The name is left out for a stage that has none;
-  /// with no stage table bound it is the name last read.</summary>
+  /// the stage's name to <c>currentStageName</c> and the indices of the stages built free in creative to
+  /// <c>freeStages</c>. The name is left out for a stage that has none; with no stage table bound it is
+  /// the name last read. <c>freeStages</c> is left out when there is none.</summary>
   /// <param name="tree">The tree written into.</param>
   public void ToTreeAttributes(ITreeAttribute tree) {
     var wildcards = new TreeAttribute();
@@ -889,10 +1018,14 @@ public class ExRightClickConstruction {
         : Stages.ElementAtOrDefault(CurrentCompletedStage)?.Name;
     if (name != null)
       tree.SetString("currentStageName", name);
+    if (freeStages.Count > 0)
+      tree["freeStages"] = new IntArrayAttribute([.. freeStages.Order()]);
+    else
+      tree.RemoveAttribute("freeStages");
   }
 
-  /// <summary>Reads the stored variants and the stage from the keys the game's construction writes, and
-  /// the stage's name from <c>currentStageName</c>. With a stage table bound, the stage of that name is
+  /// <summary>Reads the stored variants and the stage from the keys the game's construction writes, the
+  /// stages built free from <c>freeStages</c>, and the stage's name from <c>currentStageName</c>. With a stage table bound, the stage of that name is
   /// read; with no name, or one no stage has, the index is, one past the last as the last and one below 0
   /// as 0. Before <see cref="LateInit(ExConstructionStage[], ICoreAPI, Func{Vec3d}, string)"/> index and
   /// name are kept as read and resolved there.</summary>
@@ -903,6 +1036,9 @@ public class ExRightClickConstruction {
       foreach (var entry in wildcards)
         if (entry.Value is StringAttribute s)
           StoredWildCards[entry.Key] = s.value;
+    freeStages.Clear();
+    if (tree["freeStages"] is IntArrayAttribute free)
+      freeStages.UnionWith(free.value);
     CurrentCompletedStage = tree.GetInt("currentStage", 0);
     savedStageName = tree.GetString("currentStageName");
     ResolveStage();
@@ -1015,7 +1151,13 @@ public class ExRightClickConstruction {
     if (keys.Length > 0) {
       var fasteners = new List<ItemStack>();
       foreach (ExConstructionIngredient key in keys)
-        if (api.World.GetItem(key.Code) is { } item)
+        if (IsPattern(key))
+          fasteners.AddRange(
+            ConstructionHints
+              .Matching(api.World, key)
+              .Select(c => new ItemStack(c, key.Quantity))
+          );
+        else if (api.World.GetItem(key.Code) is { } item)
           fasteners.Add(new ItemStack(item, key.Quantity));
       ItemStack[] keyStacks = [.. fasteners];
       list.Add(

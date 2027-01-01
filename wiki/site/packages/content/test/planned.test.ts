@@ -25,9 +25,7 @@ beforeEach(async () => {
   brandDir = await mkdtemp(path.join(os.tmpdir(), "exwiki-brand-"));
   await put("wiki/pages/iiex/Home.md", "# Iron Industry\n\nIron.\n");
   await put("wiki/pages/iiex/Burden.md", "# Burden\n\n## The charge\n\nText.\n");
-  await put("wiki/pages/iiex-later/Home.md", "# Iron Industry\n\nLater.\n");
-  await put("wiki/pages/iiex-later/Coke.md", "# Coke oven\n\nText.\n");
-  await put("wiki/pages/iiex-later/_redirects.md", "---\nredirects:\n  Old-cupola: /current/iiex/Burden/\n---\n");
+  await put("wiki/pages/iiex/_redirects.md", "---\nredirects:\n  Old-cupola: /current/iiex/Burden/\n---\n");
   // `steam` sorts after `water` by file name and before it by order.
   await put(
     "wiki/pages/planned/water.md",
@@ -58,7 +56,7 @@ describe("planned mod pages", () => {
     ]);
   });
 
-  it("resolves links to another planned page and into the iiex wikis, following their redirects", async () => {
+  it("resolves links to another planned page and into the iiex wiki, following its redirects", async () => {
     await put(
       "wiki/pages/planned/water.md",
       mod(
@@ -66,7 +64,7 @@ describe("planned mod pages", () => {
         20,
         "Water mechanics",
         "[steam](zteam.md) [charge](../iiex/Burden.md#the-charge) [home](../iiex/Home.md) " +
-          "[coke](../iiex/Coke.md) [cupola](../iiex/Old-cupola.md)"
+          "[cupola](../iiex/Old-cupola.md)"
       )
     );
     const { result, html } = await run();
@@ -74,7 +72,6 @@ describe("planned mod pages", () => {
     expect(html).toContain('<a href="/preview/planned/steam/">steam</a>');
     expect(html).toContain('<a href="/current/iiex/Burden/#the-charge">charge</a>');
     expect(html).toContain('<a href="/current/iiex/">home</a>');
-    expect(html).toContain('<a href="/preview/iiex/Coke/">coke</a>');
     expect(html).toContain('<a href="/current/iiex/Burden/">cupola</a>');
     expect(result.warnings.filter((warning) => warning.startsWith("broken wiki link"))).toEqual([]);
   });
@@ -118,20 +115,22 @@ describe("planned mod pages", () => {
     expect(preview.pages.map((page) => page.slug)).toEqual(["planned/steam", "planned/water"]);
   });
 
-  // Fails if a current page's broken link only warns, or a preview page's or an old mod's fails the build.
-  it("fails the build on a current page's broken link only", async () => {
+  // Fails if a wiki page's broken link only warns, or the 0.7 reference's fails the build.
+  it("fails the build on a broken link everywhere but in the 0.7 reference", async () => {
     await put("wiki/pages/iiex/Burden.md", "# Burden\n\n## The charge\n\nSee [[Nowhere]].\n");
-    await put("wiki/pages/iiex-later/Coke.md", "# Coke oven\n\nSee [[Elsewhere]].\n");
-    await put("legacy/wiki/smex/Home.md", "# Steelmaking\n\nSee [gone](Gone).\n");
-    await put("legacy/wiki/smex/Old.md", "# Old\n\nSee [gone](Gone).\n");
+    await put("wiki/pages/smex/Home.md", "# Steelmaking\n\nSee [gone](Gone).\n");
+    await put("wiki/pages/smex/Old.md", "# Old\n\nSee [gone](Gone).\n");
+    await put("legacy/docs/wiki/Home.md", "# Reference\n\nSee [gone](Gone).\n");
     const result = await build({ workspace, outDir, brandDir });
     const broken = (lines: string[]): string[] => lines.filter((line) => line.startsWith("broken wiki link")).sort();
 
-    expect(broken(result.errors)).toEqual(['broken wiki link to "Nowhere" in current/iiex (on "Burden")']);
-    expect(broken(result.warnings)).toEqual([
-      'broken wiki link to "Elsewhere" in preview/iiex (on "Coke oven")',
+    expect(broken(result.errors)).toEqual([
       'broken wiki link to "Gone" in current/smex (on "Old")',
-      'broken wiki link to "Gone" in current/smex (on "Steelmaking")'
+      'broken wiki link to "Gone" in current/smex (on "Steelmaking")',
+      'broken wiki link to "Nowhere" in current/iiex (on "Burden")'
+    ]);
+    expect(broken(result.warnings)).toEqual([
+      'broken wiki link to "Gone" in modders/0.7 (on "Reference")'
     ]);
   });
 });

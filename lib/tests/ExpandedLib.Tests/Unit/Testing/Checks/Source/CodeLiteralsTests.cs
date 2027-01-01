@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Testing;
+using Newtonsoft.Json.Linq;
 using Xunit;
 
 namespace ExpandedLib.Tests;
@@ -19,7 +20,17 @@ public class CodeLiteralsTests {
   private sealed class Gadget : IExBlockDefProvider {
     public static IEnumerable<ExBlockDef> Definitions(string domain) =>
       domain == Domain
-        ? [ExBlockDef.Create(domain, "gadget").VariantGroup("side", "n", "s")]
+        ?
+        [
+          ExBlockDef.Create(domain, "gadget").VariantGroup("side", "n", "s"),
+          ExBlockDef.Create(domain, "hood").VariantGroup("side", "n", "s"),
+          ExBlockDef
+            .Create(domain, "machine")
+            .EntityBehavior(
+              "ExRightClickConstructable",
+              JObject.Parse($$"""{"refits": [{"name": "{{domain}}:hood"}]}""")
+            ),
+        ]
         : [];
   }
 
@@ -44,6 +55,11 @@ public class CodeLiteralsTests {
       finding
     );
   }
+
+  // Fails when the name of a refit is read as the block of the same code.
+  [Fact]
+  public void The_name_of_a_refit_is_no_block_code() =>
+    Assert.Empty(Scan("var refit = \"plantedliterals:hood\";"));
 
   [Fact]
   public void Literals_naming_a_variant_or_a_wildcard_pass() {

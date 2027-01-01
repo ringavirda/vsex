@@ -182,6 +182,41 @@ public class BlastMainTests {
     );
   }
 
+  // Fails with the pool filled to the blower's ceiling over the settled gauge (5.07 kPa), with the offer cut by the
+  // hold, or with the settle's age ignored (2 kPa once the furnace has stopped drawing).
+  [Fact]
+  public void A_blow_into_a_settled_main_offers_its_air_and_leaves_its_gauge() {
+    var (w, main) = Main();
+    Blow(main, 200f);
+    float settled = 1f + 2f / BlastOperatingPoint.AtmosphereKPa;
+    main.SettleThroughflow(200f, settled, w.Accessor);
+    BlastMain.RecordSettle(main, 2f, w.World.ElapsedMilliseconds);
+    double offered = main.OfferedTotalLitres;
+
+    Assert.Equal(0f, Blow(main, 20f), 3);
+
+    Assert.Equal(settled, main.State!.Pressure, 5);
+    Assert.Equal(1.05f, main.OfferCeiling, 5);
+    Assert.Equal(20.0, main.OfferedTotalLitres - offered, 3);
+
+    w.FireBlockEntityTicks(2.001f);
+    Blow(main, 20f);
+    Assert.Equal(1.05f, main.State.Pressure, 5);
+  }
+
+  // Fails with the held pool left at its old warmth.
+  [Fact]
+  public void A_blow_into_a_settled_main_still_brings_its_warmth() {
+    var (w, main) = Main();
+    Blow(main, 200f);
+    main.SettleThroughflow(200f, 1.01f, w.Accessor);
+    BlastMain.RecordSettle(main, 1.01325f, w.World.ElapsedMilliseconds);
+
+    BlastMain.Blow(main, Blower, West, 200f, 1f, 300f, 1.05f);
+
+    Assert.True(main.State!.Temperature > 25f);
+  }
+
   // Fails with the server world not asked (the call throws on the missing world).
   [Fact]
   public void A_main_with_no_server_world_takes_no_blow() {

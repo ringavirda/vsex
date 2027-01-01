@@ -55,7 +55,7 @@ public class CupolaInfoTests {
 
     string info = Info(rig);
 
-    Assert.Contains("No coke at the tuyeres", info);
+    Assert.Contains("No fuel at the tuyeres", info);
     Assert.DoesNotContain("Blast Furnace", info);
   }
 

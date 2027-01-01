@@ -296,7 +296,8 @@ public static class StructureFootprint {
   private static bool FacesAlongX(string? face) =>
     face is "e" or "w" or "east" or "west";
 
-  private const string AttachLetters = "neswud";
+  /// <summary>Every face letter, in the order a mirrored cell lists them.</summary>
+  internal const string AttachLetters = "neswud";
 
   /// <summary>Column offsets from the centre out: <c>0, +1, -1, +2, -2, ...</c> up to <paramref name="halfWidth"/>.</summary>
   private static IEnumerable<int> ColumnsCentreOut(int halfWidth) {

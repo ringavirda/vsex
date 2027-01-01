@@ -34,7 +34,8 @@ namespace ExpandedLib.Testing;
 /// nothing throws, no cell of the structure is left standing, and the drops are the block's: what its block behaviours and its resolved <c>drops</c> yield, as the
 /// game's own <see cref="Block.GetDrops"/> combines them (its <c>drops</c> alone when its class
 /// overrides that method), plus stage 0's materials and what every paid stage took, at the
-/// configured salvage ratio.</remarks>
+/// configured salvage ratio. A refit's stages follow the base's, each paid on a finished structure of its own that
+/// holds the refits it needs, and the drops gain what they took.</remarks>
 public static class StructureBreaks {
   /// <summary>How a player pays a construction stage.</summary>
   public enum Payment {
@@ -68,8 +69,8 @@ public static class StructureBreaks {
   /// spawned them: the block's drops, its block entity's contents, or its construction
   /// refund.</summary>
   /// <param name="Code">The variant broken.</param>
-  /// <param name="Stage">The construction stage it was built to; null for a structure without
-  /// stages.</param>
+  /// <param name="Stage">The construction stage it was built to, or the stage of <see cref="Refit"/>; null for a
+  /// structure without stages.</param>
   /// <param name="Cell">The cell it was broken from: -1 the principal, else the index of a filler
   /// cell, ordered by X, then Y, then Z.</param>
   /// <param name="Stacks">Every stack spawned from the break on, those of a break that threw
@@ -82,7 +83,34 @@ public static class StructureBreaks {
     int Cell,
     IReadOnlyList<ItemStack> Stacks,
     Payment? Paid
-  );
+  ) {
+    /// <summary>The name of the refit <see cref="Stage"/> is one of, the base being finished; null for a base
+    /// stage.</summary>
+    public string? Refit { get; init; }
+  }
+
+  /// <summary>One point a structure is built to: a stage of its base build, or of a refit of the finished one.</summary>
+  /// <param name="Refit">The refit's name, or null for a base stage.</param>
+  /// <param name="Stage">From 0 for the base and from 1 for a refit.</param>
+  /// <param name="Top">One past the last stage of the base or the refit.</param>
+  private readonly record struct BuildPoint(string? Refit, int Stage, int Top);
+
+  /// <summary>The points a structure is broken at, in the order <see cref="BreakSample.TakesStage"/> numbers them.</summary>
+  private static BuildPoint[] PointsOf(
+    int stages,
+    IEnumerable<(string Name, int Stages)> refits
+  ) {
+    int top = Math.Max(stages, 1);
+    return
+    [
+      .. Enumerable.Range(0, top).Select(i => new BuildPoint(null, i, top)),
+      .. refits.SelectMany(r =>
+        Enumerable
+          .Range(1, r.Stages)
+          .Select(i => new BuildPoint(r.Name, i, r.Stages + 1))
+      ),
+    ];
+  }
 
   private static readonly BlockPos At = new(64, 64, 64);
 
@@ -300,8 +328,8 @@ public static class StructureBreaks {
 
   /// <summary>The most breaks a code-first <see cref="Run(IEnumerable{ExBlockDef}, IReadOnlyList{Assembly}, Action{TestWorld}?, int, BreakSample?)"/>
   /// under <paramref name="sample"/> counts for <paramref name="def"/>, read from the definition alone: every
-  /// variant at every stage it declares and the sample takes, each with the most filler cells any of its
-  /// <c>fillerOffsets</c> lists.</summary>
+  /// variant at every stage it and its refits declare and the sample takes, each with the most filler cells any of its
+  /// <c>fillerOffsets</c> lists, and a refit's with every cell a refit adds besides.</summary>
   /// <remarks>A run counts fewer where a stage stands with fewer cells or a cell has no selection box.</remarks>
   /// <param name="def">The definition.</param>
   /// <param name="sample">Which breaks are covered; every break when null.</param>
@@ -316,19 +344,27 @@ public static class StructureBreaks {
     sample ??= BreakSample.Whole;
     if (!InScope(def) || !sample.Takes($"{def.Domain}:{def.Code}"))
       return 0;
-    JObject json = DefinitionLayouts.Resolved(def);
+    var layouts = new List<BlockLayouts.Tables>();
+    JObject json = DefinitionLayouts.Resolved(def.ToJson(), layouts);
     int cells = MostFillerCells(json);
-    int top = Math.Max(StagesDeclared(json), 1);
+    int added = layouts
+      .Select(t => t.RefitOwners.Count)
+      .DefaultIfEmpty(0)
+      .Max();
+    BuildPoint[] points = PointsDeclared(json);
     int bound = 0;
     int variants = DefinitionCodes.Expand(def).Count();
     for (int at = 0; at < variants; at++) {
       Coverage coverage = sample.CoverageOf(at == 0);
-      for (int built = 0; built < top; built++)
-        if (sample.TakesStage(def, built))
+      for (int i = 0; i < points.Length; i++)
+        if (sample.TakesStage(def, i))
           foreach (
-            (Payment? _, bool principalOnly) in PaymentsAt(coverage, built, top)
+            (Payment? _, bool principalOnly) in PaymentsAt(coverage, points[i])
           )
-            bound += principalOnly ? 1 : cells + 1;
+            bound +=
+              principalOnly ? 1
+              : points[i].Refit == null ? cells + 1
+              : cells + added + 1;
     }
     return bound;
   }
@@ -340,7 +376,7 @@ public static class StructureBreaks {
   /// <param name="sample">Which breaks are covered; a part it already gives <paramref name="def"/> is
   /// replaced.</param>
   /// <param name="cap">The most cases a part may hold, 1 or more.</param>
-  /// <returns>1 when the whole definition fits; its stage count, one stage a part, when one stage alone
+  /// <returns>1 when the whole definition fits; its stage count, its refits' included, one stage a part, when one stage alone
   /// passes <paramref name="cap"/>.</returns>
   /// <exception cref="ArgumentNullException"><paramref name="def"/> or <paramref name="sample"/> is
   /// null.</exception>
@@ -352,7 +388,7 @@ public static class StructureBreaks {
     ArgumentNullException.ThrowIfNull(def);
     ArgumentNullException.ThrowIfNull(sample);
     ArgumentOutOfRangeException.ThrowIfLessThan(cap, 1);
-    int top = Math.Max(StagesDeclared(def.ToJson()), 1);
+    int top = PointsDeclared(def.ToJson()).Length;
     for (int of = 1; of < top; of++)
       if (
         Enumerable
@@ -374,8 +410,15 @@ public static class StructureBreaks {
       .Select(offsets => (offsets as JArray)?.Count ?? 0)
       .Max();
 
-  private static int StagesDeclared(JObject json) =>
-    (RccProperties(json)?["stages"] as JArray)?.Count ?? 0;
+  private static BuildPoint[] PointsDeclared(JObject json) {
+    JToken? build = RccProperties(json);
+    return PointsOf(
+      (build?["stages"] as JArray)?.Count ?? 0,
+      (build?["refits"] as JArray ?? []).Select(r =>
+        ((string)r["name"]!, ((JArray)r["stages"]!).Count)
+      )
+    );
+  }
 
   private static string TypeOf(Block block) =>
     $"{block.Code.Domain}:{block.CodeWithoutParts(block.Variant.Count)}";
@@ -497,10 +540,10 @@ public static class StructureBreaks {
   }
 
   /// <summary>Breaks the variant <paramref name="code"/> as <paramref name="coverage"/> asks at each
-  /// stage <paramref name="takesStage"/> takes, each stage past 0 paid in a <see cref="Payment"/>, the stage count taken from the structure
+  /// stage <paramref name="takesStage"/> takes, each stage past 0 paid in a <see cref="Payment"/>, the stages taken from the structure
   /// stood up at the first <paramref name="stand"/> site and each break at a fresh one, whose own
   /// filler count bounds the cells broken at its stage and payment.</summary>
-  /// <returns>The stage count and the most filler cells a structure stood up with.</returns>
+  /// <returns>The stage count, the refits' included, and the most filler cells a structure stood up with.</returns>
   private static Shape BreakVariant(
     string code,
     bool declaresStages,
@@ -509,19 +552,20 @@ public static class StructureBreaks {
     Tally tally,
     Coverage coverage
   ) {
-    int stages = StageCount(stand(), code, declaresStages, tally.Failures);
-    if (stages < 0)
+    if (
+      StagesStood(stand(), code, declaresStages, tally.Failures)
+      is not { } stood
+    )
       return default;
-    int top = Math.Max(stages, 1);
+    BuildPoint[] points = PointsOf(stood.Base, stood.Refits);
     int mostCells = 0;
-    for (int built = 0; built < top; built++) {
-      if (!takesStage(built))
+    for (int i = 0; i < points.Length; i++) {
+      if (!takesStage(i))
         continue;
       foreach (
         (Payment? payment, bool principalOnly) in PaymentsAt(
           coverage,
-          built,
-          top
+          points[i]
         )
       ) {
         int cells = 0;
@@ -529,7 +573,7 @@ public static class StructureBreaks {
           string? failure = BreakOnce(
             stand(),
             code,
-            stages == 0 ? null : built,
+            stood.Base == 0 ? null : points[i],
             payment,
             cell,
             principalOnly,
@@ -551,17 +595,16 @@ public static class StructureBreaks {
         }
       }
     }
-    return new Shape(stages, mostCells);
+    return new Shape(stood.Base == 0 ? 0 : points.Length, mostCells);
   }
 
-  /// <summary>The payments <paramref name="coverage"/> breaks stage <paramref name="built"/> of
-  /// <paramref name="top"/> in, null for stage 0, each with whether only the principal is broken; none
-  /// when it skips the stage.</summary>
+  /// <summary>The payments <paramref name="coverage"/> breaks <paramref name="point"/> in, null for stage 0,
+  /// each with whether only the principal is broken; none when it skips the stage.</summary>
   private static IEnumerable<(Payment? Payment, bool PrincipalOnly)> PaymentsAt(
     Coverage coverage,
-    int built,
-    int top
+    BuildPoint point
   ) {
+    (_, int built, int top) = point;
     if (coverage == Coverage.Principal && built != 0 && built != top - 1)
       yield break;
     Payment?[] payments =
@@ -579,9 +622,9 @@ public static class StructureBreaks {
       );
   }
 
-  /// <summary>The number of construction stages the variant at <paramref name="site"/> stands up
-  /// with (0 when it declares none), or -1 after recording why it could not be stood up.</summary>
-  private static int StageCount(
+  /// <summary>The construction stages the variant at <paramref name="site"/> stands up with (0 when it declares
+  /// none) and those of each refit, or null after recording why it could not be stood up.</summary>
+  private static (int Base, (string Name, int Stages)[] Refits)? StagesStood(
     Site site,
     string code,
     bool declaresStages,
@@ -591,16 +634,19 @@ public static class StructureBreaks {
       Block block = site.Block();
       Place(site.World, site.At, block);
       if (Construction(site.World, site.At) is { } behavior)
-        return Rcc(behavior).Stages.Length;
+        return (
+          Rcc(behavior).Stages.Length,
+          [.. behavior.Refits.Select(r => (r.Name, r.Stages.Length))]
+        );
       if (!declaresStages)
-        return 0;
+        return (0, []);
       failures.Add(
         $"{code} declares construction stages but stands up without them"
       );
-      return -1;
+      return null;
     } catch (Exception e) {
       failures.Add($"{code} could not be stood up: {Describe(e)}");
-      return -1;
+      return null;
     }
   }
 
@@ -628,7 +674,7 @@ public static class StructureBreaks {
   ) => (ExRightClickConstruction)ReflectionHelpers.GetField(behavior, "rcc")!;
 
   /// <summary>Stands the variant <paramref name="code"/> up at <paramref name="site"/>, which no earlier break used, pays it to
-  /// stage <paramref name="built"/> (null for a structure without stages) in
+  /// <paramref name="built"/> (null for a structure without stages) in
   /// <paramref name="payment"/>, breaks it from <paramref name="cell"/> (-1 the principal, else a
   /// filler cell's index) and adds what the break spawned to <paramref name="spawned"/>.</summary>
   /// <param name="principalOnly">The run visits no filler cell, so a principal with no selection box at
@@ -641,7 +687,7 @@ public static class StructureBreaks {
   private static string? BreakOnce(
     Site site,
     string code,
-    int? built,
+    BuildPoint? built,
     Payment? payment,
     int cell,
     bool principalOnly,
@@ -672,7 +718,7 @@ public static class StructureBreaks {
   private static string? BreakAs(
     Site site,
     string code,
-    int? built,
+    BuildPoint? built,
     Payment? payment,
     int cell,
     bool principalOnly,
@@ -688,8 +734,11 @@ public static class StructureBreaks {
     BlockPos at = site.At;
     string where = cell < 0 ? "the principal" : $"filler cell {cell}";
     string stage =
-      (built is { } k0 ? $" at stage {k0}" : "")
-      + (payment is { } how ? " " + Describe(how) : "");
+      (
+        built is not { } point ? ""
+        : point.Refit is { } name ? $" at refit {name} stage {point.Stage}"
+        : $" at stage {point.Stage}"
+      ) + (payment is { } how ? " " + Describe(how) : "");
     Block block;
     BlockPos[] fillers;
     var expected = new Dictionary<string, (float Low, float High)>();
@@ -700,16 +749,31 @@ public static class StructureBreaks {
       Place(world, at, block);
       fillers = FillersAt(world, at);
       fillerCount = fillers.Length;
-      if (built is { } k && Construction(world, at) is { } behavior)
-        Pay(
-          world,
-          at,
-          block,
-          behavior,
-          k,
-          payment ?? Payment.Survival,
-          expected
-        );
+      if (built is { } to && Construction(world, at) is { } behavior) {
+        if (to.Refit is { } refit) {
+          PayRefit(
+            world,
+            at,
+            block,
+            behavior,
+            behavior.Refits.First(r => r.Name == refit),
+            to.Stage,
+            payment ?? Payment.Survival,
+            expected
+          );
+          fillers = FillersAt(world, at);
+          fillerCount = fillers.Length;
+        } else
+          Pay(
+            world,
+            at,
+            block,
+            behavior,
+            to.Stage,
+            payment ?? Payment.Survival,
+            expected
+          );
+      }
       AddOwnDrops(world, at, block, player.Player, expected);
     } catch (Exception e) {
       noMoreCells = true;
@@ -733,7 +797,11 @@ public static class StructureBreaks {
     } catch (Exception e) {
       return $"{code}{stage} broken from {where} threw {Describe(e)}";
     } finally {
-      spawned.Add(new Spawn(code, built, cell, [.. world.Drops], payment));
+      spawned.Add(
+        new Spawn(code, built?.Stage, cell, [.. world.Drops], payment) {
+          Refit = built?.Refit,
+        }
+      );
     }
 
     var standing = fillers
@@ -872,8 +940,91 @@ public static class StructureBreaks {
     Payment payment,
     Dictionary<string, (float Low, float High)> expected,
     Action<int, TestPlayer>? click = null
+  ) =>
+    PayStages(
+      world,
+      at,
+      block,
+      behavior,
+      Rcc(behavior),
+      null,
+      built,
+      payment,
+      expected,
+      click
+    );
+
+  /// <summary>Pays the whole base build, every refit <paramref name="refit"/> needs and marks it, each paid in creative
+  /// with Ctrl held, then pays its stages 1 to <paramref name="built"/> as <see cref="Pay"/> pays the base's.</summary>
+  /// <param name="built">The refit's last stage to pay; 0 only marks it.</param>
+  /// <param name="payment">How the refit's own stages are paid.</param>
+  /// <param name="expected">Gains what breaking the block refunds, the base and the needed refits included.</param>
+  /// <param name="click">As in <see cref="Pay"/>, for the refit's own stages.</param>
+  /// <exception cref="InvalidOperationException">A refit cannot be marked, or as in <see cref="Pay"/>.</exception>
+  internal static void PayRefit(
+    TestWorld world,
+    BlockPos at,
+    Block block,
+    ExRightClickConstructable behavior,
+    ExRefit refit,
+    int built,
+    Payment payment,
+    Dictionary<string, (float Low, float High)> expected,
+    Action<int, TestPlayer>? click = null
   ) {
-    ExRightClickConstruction rcc = Rcc(behavior);
+    if (refit.Need is { } need) {
+      ExRefit first = behavior.Refits.First(r => r.Name == need);
+      PayRefit(
+        world,
+        at,
+        block,
+        behavior,
+        first,
+        first.Stages.Length,
+        Payment.CreativeWithCtrl,
+        expected
+      );
+    } else
+      Pay(
+        world,
+        at,
+        block,
+        behavior,
+        Rcc(behavior).Stages.Length - 1,
+        Payment.CreativeWithCtrl,
+        expected
+      );
+    if (behavior.MarkRefit(refit.Name).Code is { } refused)
+      throw new InvalidOperationException(
+        $"{block.Code} refit {refit.Name} could not be marked: {refused}"
+      );
+    PayStages(
+      world,
+      at,
+      block,
+      behavior,
+      behavior.RefitConstruction(refit.Name),
+      refit.Name,
+      built,
+      payment,
+      expected,
+      click
+    );
+  }
+
+  private static void PayStages(
+    TestWorld world,
+    BlockPos at,
+    Block block,
+    ExRightClickConstructable behavior,
+    ExRightClickConstruction rcc,
+    string? refit,
+    int built,
+    Payment payment,
+    Dictionary<string, (float Low, float High)> expected,
+    Action<int, TestPlayer>? click
+  ) {
+    string of = refit == null ? "" : $" refit {refit}";
     TestPlayer payer = world.Player("payer");
     payer.GameMode =
       payment == Payment.Survival
@@ -883,6 +1034,8 @@ public static class StructureBreaks {
     var paid = new List<(string Code, EnumItemClass Type, int Quantity)>();
     int turn = 0;
     for (int i = 1; i <= built; i++) {
+      // A click is a refit's only with its stage's tool or, for a stage with none, a material in hand.
+      int slot = refit != null && rcc.Stages[i].Tool == null ? 0 : FirstOffered;
       Offer[] offers = Offers(
         world,
         rcc.Stages[i],
@@ -912,18 +1065,21 @@ public static class StructureBreaks {
             Resolvable(world, code, next.Type);
 
       if (payment != Payment.CreativeWithCtrl)
-        OfferMixed(world, behavior, rcc, payer, offers, i, at);
+        OfferMixed(world, behavior, rcc, payer, offers, i, at, slot);
 
-      Fill(payer.Hotbar, offers.Select(o => (o.Code, o.Type, o.Quantity)));
+      Fill(
+        payer.Hotbar,
+        offers.Select(o => (o.Code, o.Type, o.Quantity)),
+        slot
+      );
       int[] before = [.. payer.Hotbar.Select(s => s.StackSize)];
-      Interact(world, behavior, payer, at, click);
+      Interact(world, behavior, rcc, payer, at, click);
       if (rcc.CurrentCompletedStage != i)
         throw new InvalidOperationException(
-          $"{block.Code} stage {i} was not {Describe(payment)}"
+          $"{block.Code}{of} stage {i} was not {Describe(payment)}"
         );
       for (int j = 0; j < offers.Length; j++) {
-        int taken =
-          before[j + FirstOffered] - payer.Hotbar[j + FirstOffered].StackSize;
+        int taken = before[j + slot] - payer.Hotbar[j + slot].StackSize;
         if (CraftWalk.AnyOf(offers[j].Pattern) != null) {
           if (
             offers[j].Store is { } stored
@@ -1155,7 +1311,8 @@ public static class StructureBreaks {
     TestPlayer payer,
     Offer[] offers,
     int index,
-    BlockPos at
+    BlockPos at,
+    int slot
   ) {
     foreach (
       IGrouping<string, Offer> storing in offers
@@ -1178,8 +1335,8 @@ public static class StructureBreaks {
           stacks.Add((offer.In(other), offer.Type, 1));
           stacks.Add((offer.Code, offer.Type, offer.Quantity - 1));
         }
-      Fill(payer.Hotbar, stacks);
-      Interact(world, behavior, payer, at);
+      Fill(payer.Hotbar, stacks, slot);
+      Interact(world, behavior, rcc, payer, at);
       Fill(payer.Hotbar, []);
       if (rcc.CurrentCompletedStage >= index)
         throw new InvalidOperationException(
@@ -1201,19 +1358,20 @@ public static class StructureBreaks {
   private const int FirstOffered = 1;
 
   /// <summary>Empties <paramref name="hotbar"/> and puts each of <paramref name="stacks"/> in the
-  /// next slot from <see cref="FirstOffered"/>, in order, leaving the active slot for a tool.</summary>
+  /// next slot from <paramref name="first"/>, in order; the default leaves the active slot for a tool.</summary>
   /// <exception cref="InvalidOperationException">More stacks than slots.</exception>
   private static void Fill(
     InventoryGeneric hotbar,
-    IEnumerable<(string Code, EnumItemClass Type, int Quantity)> stacks
+    IEnumerable<(string Code, EnumItemClass Type, int Quantity)> stacks,
+    int first = FirstOffered
   ) {
     foreach (ItemSlot slot in hotbar)
       slot.Itemstack = null;
-    int next = FirstOffered;
+    int next = first;
     foreach ((string code, EnumItemClass type, int quantity) in stacks) {
       if (next >= hotbar.Count)
         throw new InvalidOperationException(
-          $"a stage asks for more than the {hotbar.Count - FirstOffered} hotbar slots past the hand"
+          $"a stage asks for more than the {hotbar.Count - first} hotbar slots it can fill"
         );
       var location = new AssetLocation(code);
       hotbar[next++].Itemstack =
@@ -1226,11 +1384,11 @@ public static class StructureBreaks {
   private static void Interact(
     TestWorld world,
     ExRightClickConstructable behavior,
+    ExRightClickConstruction rcc,
     TestPlayer payer,
     BlockPos at,
     Action<int, TestPlayer>? click = null
   ) {
-    ExRightClickConstruction rcc = Rcc(behavior);
     var selection = new BlockSelection { Position = at.Copy() };
     EnumHandling handling = EnumHandling.PassThrough;
     int stage = rcc.CurrentCompletedStage + 1;

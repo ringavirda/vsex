@@ -36,7 +36,7 @@ public class StackRuleTests {
   private static readonly RuleFamily[] RuleFamilies =
   [
     new(
-      "^(cast|bored-|assembly-|bellyhelve-|bevelgear$|breastwheel|couplingbox$|feedscrew$|flywheel|gearblank|handwheel$|lathe-|drillpress-|linegearblank-|pinion$|shaper-|rollingmill-|shaped-|slidebar-|spurgear$|takeoff-|transmission-|turnedrod-|anvilface$|anvilkey$|brace|bushblank$|bush$|canalplate$|canalplateforged$|cylinderblank$|helve|trowelblade$|vice|headingrod$|merchant|smallsquare$|squarebar$|squarebarhalf$|gear$|hoop|pulley|spentthreaddie$|roll-|pipecap-cast$|pig$|metalchunk-|metallump-|metalbit-decarburizediron$|blisterchunk$)",
+      "^(cast|bored-|assembly-|bellyhelve-|bevelgear$|breastwheel|couplingbox$|feedscrew$|flywheel|gearblank|handwheel$|lathe-|drillpress-|linegearblank-|pinion$|shaper-|rollingmill-|shaped-|slidebar-|spurgear$|takeoff-|transmission-|turnedrod-|anvilface$|anvilkey$|brace|bushblank$|bush$|canalplate$|canalplateforged$|cylinderblank$|helve|trowelblade$|vice|headingrod$|merchant|smallsquare$|smallsquarehalf$|squarebar$|squarebarhalf$|gear$|hoop|pulley|spentthreaddie$|roll-|pipecap-cast$|pig$|metalchunk-|metallump-|metalbit-decarburizediron$|blisterchunk$)",
       16,
       100
     ),

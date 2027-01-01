@@ -41,7 +41,7 @@ public partial class BlockHeatingFurnaceCore
         .MultiblockLayout(s =>
           s.Origin(-6, -2)
             .Core('C')
-            .Legend('#', VanillaCodes.Refractory)
+            .Legend('#', IiexCodes.RefractoryBrick)
             .Legend('F', IiexBlocks.FurnaceFirebox.Any)
             .Legend('-', VanillaCodes.FireSlab(BlockFacing.UP))
             .Legend('i', VanillaCodes.FireSlab(BlockFacing.SOUTH))

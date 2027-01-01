@@ -18,7 +18,7 @@ public class ShaperCrankItemDefinitions : IExItemDefProvider {
     + 2 * PlainBearingItemDefinitions.BushUnits;
 
   public static IEnumerable<ExItemDef> Definitions(string domain) =>
-    [
+    LooseKits.Hidden([
       ExItemDef
         .Create(domain, CrankSetCode, $"machined/{CrankSetCode}")
         .Shape($"{domain}:item/{CrankSetCode}")
@@ -27,5 +27,5 @@ public class ShaperCrankItemDefinitions : IExItemDefProvider {
         .Attribute("materialUnits", CrankSetUnits)
         .Views(ItemViewKind.Lump)
         .CreativeCommon("*"),
-    ];
+    ]);
 }

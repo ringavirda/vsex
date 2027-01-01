@@ -28,9 +28,12 @@ The text is the game's VTML markup, written as it is, with no escaping. The star
 `handbook/en/09-sandcasting.vtml`:
 
 ```html
-In <strong>sand casting</strong>, iron runs into a hollow in damp sand and sets there. It gives you pigs, the bars that
-the cupola and the puddling furnace work up, and the cast parts of machines. Before it you need <a
-href="handbook://iiex-blastfurnace">The Cold Blast Furnace</a> for the iron and a canal to bring it, from <a
+You can pour copper and bronze into clay molds, but liquid iron would shatter a clay tool mold, and there's no clay
+mold for a machine part anyway. That's why you need <strong>sand casting</strong> for iron: you press a shape into
+damp sand, pour iron into it and take the part out when it has set. You'll use it in two ways. A sand bed gives you
+pigs, plain bars of iron that you melt again in the cupola or the puddling furnace. A flask, which is a box of sand,
+gives you finished shapes, and that's how you get your machine parts. For both you need iron from <a
+href="handbook://iiex-blastfurnace">The Cold Blast Furnace</a> and a canal to bring it, from <a
 href="handbook://iiex-moltencanals">Molten Metal: Canals, Taps and Ladles</a>.
 ```
 
@@ -39,7 +42,7 @@ href="handbook://iiex-moltencanals">Molten Metal: Canals, Taps and Ladles</a>.
 - The page shows the file of the player's language, else the `en` file. A descriptor with neither keeps the
   text the game built from it.
 - A run of line breaks, tabs and spaces is one space, so only the markup breaks a line: write `<br><br>`
-  between paragraphs. A non-breaking space is kept.
+  between paragraphs. A blank beside a `<br>` is dropped, and a non-breaking space is kept.
 - Pages are listed in the order of the descriptors' asset locations; a number at the start of the file name,
   as in `09-sandcasting`, orders one mod's pages.
 - A page code belongs to one domain. When two domains give the same code, the page of the first in asset

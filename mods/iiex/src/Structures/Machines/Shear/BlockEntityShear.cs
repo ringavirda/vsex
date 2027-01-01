@@ -30,18 +30,22 @@ using Vintagestory.API.MathTools;
 namespace IronIndustryExpanded.Structures.Machines.Shear;
 
 /// <summary>
-/// Block entity for the crop shear, a mechanical-energy consumer. A stroke is one bite: stock at
-/// a named stage goes in, one product leaves and the remainder stays stock at the same stage. A job whose output is
-/// stock parts the whole piece in that bite.
+/// Block entity for the crop shear, a mechanical-energy consumer. A piece laid rests until the clutch lever is pulled;
+/// the eccentric then makes one turn, which is one cut: stock at a named stage goes in, one product leaves and the remainder stays stock
+/// at the same stage. A job whose output is stock parts the whole piece in that bite.
 /// </summary>
 [BlockEntityRegister]
-public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
+public class BlockEntityShear
+  : BlockEntityMpBench,
+    IRenderer,
+    IMotionSource,
+    IControlStates {
   #region Inventory
 
   /// <summary>The fitted blade set - the tooling whose temper gates which jobs the shear will take.</summary>
   public const int BladeSlot = 0;
 
-  /// <summary>The piece under the blades, held only for the duration of a stroke.</summary>
+  /// <summary>The piece in the jaw, from the time it is laid until it is cut or taken out.</summary>
   public const int PieceSlot = 1;
 
   public override string InventoryClassName => "shear";
@@ -75,17 +79,17 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
   // The shaft's drawn speed in rad/s, from the angle's steps between frames; the client holds no run.
   private float _drawnSpeed;
 
-  /// <summary>The piece under the blades; null when none is held.</summary>
+  /// <summary>The piece in the jaw, resting or being cut; null when none is held.</summary>
   public ItemStack? HeldPiece => _piece;
 
   /// <summary>The products <paramref name="stack"/> still yields under the blades: its job's count less the crops taken.</summary>
   /// <returns>0 when no job takes the stack.</returns>
   public int ProductsLeft(ItemStack stack) =>
-    JobFor(stack) is { } job
+    Entered(stack) is { } piece && JobFor(piece) is { } job
       ? Math.Max(
         1,
         job.Count
-          - (job.Stage == null ? 0 : WorkPiece.FromStack(stack)?.Cropped ?? 0)
+          - (job.Stage == null ? 0 : WorkPiece.FromStack(piece)?.Cropped ?? 0)
       )
       : 0;
 
@@ -104,7 +108,7 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
       return _carried;
     _carriedKey = key;
     _carried = [];
-    if (ShearPieceMesh.Of(capi, stack) is not { } mesh)
+    if (ShearPieceMesh.Of(capi, Entered(stack)!) is not { } mesh)
       return _carried;
     ShearPiecePlacement at = ShearPieceLayout.SeatOf(
       Block is BlockShear { IsMirrored: true }
@@ -115,7 +119,7 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
       {
         WorkItem = true,
         Place = () => place,
-        Glow = () => new MotionGlow(0) { WorkTempC = _tempC },
+        Glow = () => new MotionGlow(0) { WorkTempC = PieceTempC },
       },
     ];
   }
@@ -159,10 +163,13 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
       new MotionSetup {
         State = DrawnMotion,
         Hidden = HiddenElements,
+        Sourced = TurningPaths,
         Attachments = PieceAttachments,
       }
     );
     _motion.WarmStages();
+    if (ClutchIn)
+      SwingLever(0f);
     if (api.Side == EnumAppSide.Server && ShaftFitted) {
       _shaftJoined = true;
       RebuildRun();
@@ -216,78 +223,139 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
 
   #region The stroke
 
-  /// <summary>One turn of the shear's slow shaft: 4 pi of its input shaft.</summary>
-  public const float StrokeAngleRad = 4f * MathF.PI;
+  /// <summary>One turn of the eccentric: 8 pi of the shear's input shaft.</summary>
+  public const float StrokeAngleRad = CrankRatio * MathF.Tau;
 
   /// <summary>The drawn blade travel at the stock, in voxels.</summary>
-  public const float BladeTravelVx = 2.7f;
+  public const float BladeTravelVx = 1.5f;
 
-  /// <summary>Input-shaft radians per radian of the crank the blade rides.</summary>
-  public const float CrankRatio = 2f;
+  /// <summary>Input-shaft radians per radian of the eccentric that lifts the lever.</summary>
+  public const float CrankRatio = 4f;
+
+  // The turn of the eccentric, in input-shaft radians, that is left once the cut has ended.
+  private const float ReturnRad = StrokeAngleRad / 2f;
 
   protected override float StrokeRad => StrokeAngleRad;
 
-  protected override float CutEndRad => StrokeAngleRad;
+  /// <summary>The loose wheel's phase on the server, radians 0 to 2 pi: a function of the run's angle alone, so it
+  /// turns whenever the run turns and stands when the run stands.</summary>
+  public float Wheel =>
+    ShearCrank.WheelPhase(DrawnAngleRad, DrawSign, CrankRatio);
 
-  /// <summary>The crank's phase on the server, radians 0 to 2 pi: the swing's place in its turn, a function of the
-  /// run's angle alone, so it turns whenever the run turns, stroke or not, and stands when the run stands.</summary>
-  public float Crank => ShearCrank.Phase(DrawnAngleRad, DrawSign, CrankRatio);
+  // The clutch tooth the eccentric is caught on, 0 to 3; -1 with the clutch out, and for a piece whose tooth is not
+  // chosen yet.
+  [Persist("shearTooth")]
+  private int _tooth = -1;
 
-  // The piece was fed with the blade already closing on it, so the close the crank next reaches is not its cut.
-  [Persist("shearSkip")]
-  private bool _skipClose;
+  /// <summary>The clutch tooth the eccentric is caught on or waits for, 0 to 3; -1 while none is chosen.</summary>
+  public int Tooth => _tooth;
 
-  // The drawn angle less the radians turned that the stroke counts its crank at. The two part when a slipping coupling
-  // locks and the shear takes the angle of the run it joins; unset after a reload.
-  private double? _strokeOffset;
+  /// <summary>Whether the clutch is in: from the pull of its lever until the blade lever is down again.</summary>
+  public bool ClutchIn => IsStroking;
 
-  // Radians by which two sums of the same steps may part by rounding.
-  private const double OffsetTolerance = 1e-3;
+  /// <summary>How far the hand lever of the clutch is pulled: 0 out, 1 in. The same on the server and the
+  /// client.</summary>
+  public float LeverPose => ClutchIn ? 1f : 0f;
 
-  private double AngleOffset => DrawnAngleRad - TurnedRad;
+  /// <summary>The clutch's hand lever is Hidden while the clutch is in: it neither selects nor collides.</summary>
+  /// <param name="controlId">A control of the shear's layout.</param>
+  /// <returns>Null for every other control and with the clutch out.</returns>
+  public ControlState? StateOf(string controlId) =>
+    controlId == BlockShear.ClutchControl && ClutchIn
+      ? ControlState.Hidden
+      : null;
 
-  // The crank's phase at the last stroke tick; unset after a reload, when the first tick only notes it.
-  private float? _stepPhase;
+  /// <summary>The eccentric's phase on the server, radians 0 to 2 pi; 0 at rest and until the tooth comes.</summary>
+  public float Eccentric =>
+    ClutchIn && _tooth >= 0
+      ? ShearCrank.Phase(TurnedNow(Wheel, TurnsForward), TurnsForward)
+      : 0f;
 
-  // Whether the drawn crank's phase is rising with the run as it turns (true at rest).
+  // Radians the eccentric has turned by the radians left, below zero while the tooth is on its way.
+  private float TurnedLeft => (StrokeAngleRad - Remaining) / CrankRatio;
+
+  private float TurnedNow(float wheel, bool forward) =>
+    ShearCrank.Turned(wheel, _tooth, forward, TurnedLeft);
+
+  // The radians the node had turned, and the wheel's sense, at the last stroke tick; unset after a reload.
+  private double? _countedAt;
+  private bool? _ranForward;
+
+  // Radians of the eccentric by which the wheel's place and the radians counted may part by rounding.
+  private const float PlaceTolerance = 0.02f;
+
+  // Whether the drawn wheel's phase is rising with the run as it turns (true at rest).
   internal bool TurnsForward => DrawnSpeedRadS * DrawSign >= 0f;
 
-  /// <summary>The input shaft's radians to the drawn blade's bottom, in the sense the drawn crank turns now. The
-  /// stroke ends in the tick the crank's phase passes the bottom in either sense. A cut under way when the run's angle
-  /// jumps goes on by the radians turned; short of its cut, the stroke is armed again from the crank's new place.</summary>
+  /// <inheritdoc/>
+  protected override bool TurnedToRest =>
+    _tooth >= 0
+    && _countedAt is { } at
+    && NetworkSystem?.GetNetworkAt(NodeKey.Centre(RunPos)) != null
+    && TurnedRad != at;
+
+  /// <summary>The input shaft's radians until the lever is down again. The crop is committed in the tick the
+  /// eccentric passes half its turn. When the run's angle jumps, a cut under way goes on by the radians turned; a
+  /// stroke short of its cut, and one whose run has turned about, waits for the next tooth.</summary>
   protected override float StrokeLeft(float dt) {
-    double offset = _strokeOffset ??= AngleOffset;
-    float now = ShearCrank.Phase(TurnedRad + offset, DrawSign, CrankRatio);
-    float prev = _stepPhase ?? now;
-    _stepPhase = now;
-    bool forward = TurnsForward;
-    bool crossed = forward
-      ? ShearCrank.Crossed(prev, now)
-      : ShearCrank.Crossed(now, prev);
-    if (crossed && !_skipClose)
-      return 0f;
-    if (crossed)
-      _skipClose = false;
-    float ahead = ShearCrank.InputToClose(now, CrankRatio, forward);
-    if (_skipClose)
-      ahead += MathF.Tau * CrankRatio;
+    // A run at rest shows no sense: the last step's stands.
+    bool forward = Speed > 0f ? TurnsForward : _ranForward ?? true;
+    bool reversed = _ranForward is { } ran && ran != forward;
     if (
-      Math.Abs(AngleOffset - offset) > OffsetTolerance
-      && ahead > StrokeCut.Arc(_gauge, BladeTravelVx, CrankRatio)
+      _tooth < 0
+      || (reversed && (_piece != null || Remaining > StrokeAngleRad))
     ) {
-      ArmStroke();
+      CatchTooth();
       return Remaining;
     }
-    return ahead;
+    double turned = TurnedRad;
+    float before = reversed ? StrokeAngleRad - Remaining : Remaining;
+    float left = before - (float)Math.Abs(turned - (_countedAt ?? turned));
+    _countedAt = turned;
+    _ranForward = forward;
+    if (_piece != null && left <= ReturnRad) {
+      CompleteCut();
+      return left;
+    }
+    float at = (StrokeAngleRad - left) / CrankRatio;
+    float wheel = Wheel;
+    if (
+      Math.Abs(ShearCrank.Turned(wheel, _tooth, forward, at) - at)
+      <= PlaceTolerance
+    )
+      return left;
+    if (
+      left > StrokeAngleRad
+      || (
+        _piece != null
+        && left > ReturnRad + StrokeCut.Arc(_gauge, BladeTravelVx, CrankRatio)
+      )
+    ) {
+      CatchTooth();
+      return Remaining;
+    }
+    _tooth = ShearCrank.ToothAt(wheel, at, forward);
+    return left;
   }
 
-  // The last stroke ended in a cut, not in a piece taken out from under the blades.
-  [Persist("shearCut")]
-  private bool _cutDone;
+  // Throws the clutch in on the tooth the wheel brings round next.
+  private void CatchTooth() {
+    (int tooth, float rad) = ShearCrank.NextTooth(Wheel, TurnsForward);
+    _tooth = tooth;
+    _countedAt = TurnedRad;
+    _ranForward = TurnsForward;
+    BeginStroke(StrokeAngleRad + rad * CrankRatio);
+  }
 
-  // Heat of the piece under the blades; the cold multiplier is applied to this.
+  // Heat of the piece as the clutch went in; the cold multiplier is applied to this.
   [Persist("shearTempC")]
   private float _tempC;
+
+  // Degrees C: a resting piece cools on, one being cut keeps the heat its cut started at.
+  private float PieceTempC =>
+    !IsStroking && _piece is { } piece && Api != null
+      ? piece.Collectible.GetTemperature(Api.World, piece)
+      : _tempC;
 
   /// <summary>Side (vx) of the square section a whole-item job's piece is cut across when it names no stock form.</summary>
   public const float WholeItemSectionVx = 1f;
@@ -300,35 +368,27 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
   [Persist("shearWidth")]
   private float _width;
 
-  // Strokes of the job in hand, and those already made on the held piece; 1 and 0 while no job runs.
-  [Persist("shearStrokesOf")]
-  private int _strokesOf = 1;
-
-  [Persist("shearStrokesDone")]
-  private int _strokesDone;
-
-  // The piece is held between strokes with no stroke under way, until the next click arms the next.
-  [Persist("shearWaiting")]
-  private bool _waiting;
-
-  /// <summary>Whether a piece is held between two strokes of its crop: the shear runs free and the next click on the
-  /// nest arms the next stroke.</summary>
-  public bool IsWaiting => _waiting;
-
   /// <summary>Whether a stroke is under way on a turning run, so it ends by itself.</summary>
   public bool StrokeRuns => IsStroking && Speed > 0f;
 
-  /// <summary>Strokes the held piece's crop takes, at least one.</summary>
-  public int StrokesOf => Math.Max(1, _strokesOf);
+  /// <summary>Whether a piece is under the blades with the clutch in and its cut still to be made.</summary>
+  public bool IsCutting => IsStroking && _piece != null;
 
-  /// <summary>Strokes already made on the held piece; the stroke under way is the next.</summary>
-  public int StrokesDone => _strokesDone;
+  /// <summary>Whether the shaft stands with a piece under the blades and the stroke begun.</summary>
+  public bool IsStalled => IsCutting && Speed <= 0f && StrokeMoved;
 
-  /// <summary>Energy (J) of the stroke under way: the cut's, <see cref="IiexConfig.ShearHotStrength"/> over the
-  /// piece's section and depth times the cold factor for its heat, over the job's strokes. Zero when no stroke is
-  /// under way.</summary>
+  /// <summary>Whether a piece lies in the jaw with the clutch out.</summary>
+  public bool IsResting => !IsStroking && _piece != null;
+
+  /// <summary>Seconds to the end of the cut at the shaft's present speed; zero with no cut ahead and when the shaft is
+  /// at rest.</summary>
+  public float SecondsToCut =>
+    IsCutting && Speed > 0f ? Math.Max(0f, Remaining - ReturnRad) / Speed : 0f;
+
+  /// <summary>Energy (J) of the cut ahead: <see cref="IiexConfig.ShearHotStrength"/> over the piece's section and
+  /// depth times the cold factor for its heat. Zero when no piece is to be cut.</summary>
   public float CutEnergyJ =>
-    IsStroking
+    IsCutting
       ? ShearFeed.CutEnergy(
         IiexValues.ShearHotStrength,
         _width,
@@ -338,12 +398,12 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
           IiexValues.RollingTempC,
           IiexValues.ShearColdMultiplier
         )
-      ) / StrokesOf
+      )
       : 0f;
 
   // Whether the piece under the blades is below rolling heat, so its cut costs the cold factor.
   private bool PieceIsCold =>
-    IsStroking
+    IsCutting
     && ShearFeed.ColdFactor(
       _tempC,
       IiexValues.RollingTempC,
@@ -361,7 +421,7 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
 
   /// <inheritdoc/>
   protected override void WatchRun() {
-    bool slips = IsStroking && RunBeltSlips();
+    bool slips = IsCutting && RunBeltSlips();
     if (slips == _beltSlips)
       return;
     _beltSlips = slips;
@@ -443,100 +503,99 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
       ? new ItemStack(item).GetName()
       : code.ToShortString();
 
-  /// <summary>Offers <paramref name="stack"/> to the blades; feedstock with no crop of its own is cut as the
-  /// stock item it enters as, when that has one.</summary>
-  public ShearDecision TryCrop(ItemStack? stack) {
-    if (!IsConstructed || IsStroking || _waiting)
+  // Feedstock with no crop of its own as the stock item it enters as, when that has one; else the stack itself.
+  private ItemStack? Entered(ItemStack? stack) =>
+    Api != null
+    && JobFor(stack) == null
+    && WorkPiece.Admit(Api.World, stack) is { } admitted
+    && JobFor(admitted) != null
+      ? admitted
+      : stack;
+
+  /// <summary>Lays one piece of <paramref name="stack"/> in the jaw, where it rests until <see cref="PullLever"/>.
+  /// Feedstock with no crop of its own is taken when the stock item it enters as has one.</summary>
+  /// <param name="stack">The stack offered; left as it is.</param>
+  /// <returns>The verdict; <see cref="ShearVerdict.Busy"/> while a piece is held or a stroke is under way.</returns>
+  public ShearDecision TryLay(ItemStack? stack) {
+    if (!IsConstructed || IsStroking || _piece != null)
       return new ShearDecision(ShearVerdict.Busy, null);
 
-    if (
-      Api != null
-      && JobFor(stack) == null
-      && WorkPiece.Admit(Api.World, stack) is { } admitted
-      && JobFor(admitted) != null
-    )
-      stack = admitted;
-
-    float tempC =
-      stack != null && Api != null
-        ? stack.Collectible.GetTemperature(Api.World, stack)
-        : 0f;
-
+    ItemStack? entered = Entered(stack);
     ShearDecision decision = ShearFeed.Decide(
       HasBlades,
       BladeTier,
-      JobFor(stack),
-      WorkPiece.FromStack(stack)
+      JobFor(entered),
+      WorkPiece.FromStack(entered)
     );
     if (!decision.Accepted || stack == null)
       return decision;
 
-    // Not tallied yet; committed in CompleteStroke.
     _piece = stack.Clone();
     _piece.StackSize = 1;
-    _tempC = tempC;
-    WorkPiece? piece = WorkPiece.FromStack(stack);
-    StockForm? form =
-      piece?.Form
-      ?? (
-        StockFormRegistry.Shared.TryGet(
-          stack.Collectible.Code.Path,
-          out StockForm? named
-        )
-          ? named
-          : null
-      );
-    _gauge = piece?.Thickness ?? form?.BaseThickness ?? WholeItemSectionVx;
-    _width = piece?.Width ?? form?.BaseWidth ?? WholeItemSectionVx;
-    _strokesOf = Math.Max(1, decision.Job?.Strokes ?? 1);
-    _strokesDone = 0;
-    _cutDone = false;
-    ArmStroke();
     MarkDirty(true);
     return decision;
   }
 
-  // Arms a stroke from the crank's present phase to the cut it next reaches.
-  private void ArmStroke() {
-    float arc = StrokeCut.Arc(_gauge, BladeTravelVx, CrankRatio);
-    _strokeOffset = AngleOffset;
-    _stepPhase = Crank;
-    float toCut = ShearCrank.InputToCut(
-      Crank,
-      arc / CrankRatio,
-      CrankRatio,
-      TurnsForward
-    );
-    _skipClose =
-      toCut > ShearCrank.InputToClose(Crank, CrankRatio, TurnsForward);
-    BeginStroke(toCut);
-  }
+  /// <summary>Pulls the clutch lever: the clutch takes hold at the wheel's next tooth for one turn of the eccentric,
+  /// which cuts the piece in the jaw or, with none there, nothing. On a shaft at rest it waits for the shaft to
+  /// turn.</summary>
+  /// <returns><see cref="ShearVerdict.Ok"/> when the clutch went in, <see cref="ShearVerdict.NoBladeSet"/> without
+  /// blades, <see cref="ShearVerdict.Busy"/> unbuilt or with the clutch in already.</returns>
+  public ShearVerdict PullLever() {
+    if (!IsConstructed || IsStroking)
+      return ShearVerdict.Busy;
+    if (!HasBlades)
+      return ShearVerdict.NoBladeSet;
 
-  /// <summary>Arms the next stroke of the piece held between strokes.</summary>
-  /// <returns>False when no piece waits.</returns>
-  public bool BeginNextStroke() {
-    if (!_waiting || _piece == null)
-      return false;
-    _waiting = false;
-    ArmStroke();
-    MarkDirty(true);
-    return true;
-  }
-
-  /// <summary>The cut itself: the crop is committed here and nowhere else.</summary>
-  protected override void CompleteStroke() {
-    if (_piece != null && _strokesDone + 1 < StrokesOf) {
-      _strokesDone++;
-      _waiting = true;
-      MarkDirty(true);
-      return;
+    if (Entered(_piece) is { } stack) {
+      _piece = stack;
+      _tempC =
+        Api != null ? stack.Collectible.GetTemperature(Api.World, stack) : 0f;
+      WorkPiece? piece = WorkPiece.FromStack(stack);
+      StockForm? form =
+        piece?.Form
+        ?? (
+          StockFormRegistry.Shared.TryGet(
+            stack.Collectible.Code.Path,
+            out StockForm? named
+          )
+            ? named
+            : null
+        );
+      _gauge = piece?.Thickness ?? form?.BaseThickness ?? WholeItemSectionVx;
+      _width = piece?.Width ?? form?.BaseWidth ?? WholeItemSectionVx;
     }
-    _strokesDone = 0;
-    _cutDone = true;
+    CatchTooth();
+    SoundLever();
+    MarkDirty(true);
+    return ShearVerdict.Ok;
+  }
+
+  /// <summary>The lever is down again: the clutch comes out.</summary>
+  protected override void CompleteStroke() {
+    _tooth = -1;
+    SoundLever();
+    MarkDirty(true);
+  }
+
+  // The coke oven door's open for the lever pulled, its close for the lever back.
+  private void SoundLever() {
+    if (Api is { Side: EnumAppSide.Server } api)
+      ExSounds.PlayAt(
+        api.World,
+        (Block as BlockShear)?.LeverCell(Pos) ?? Pos,
+        ClutchIn ? ExSounds.CokeOvenDoorOpen : ExSounds.CokeOvenDoorClose,
+        range: LineSounds.OneShotRange,
+        volume: LineSounds.ShearLeverVolume
+      );
+  }
+
+  // The crop is committed here and nowhere else.
+  private void CompleteCut() {
     ItemStack? input = _piece;
     _piece = null;
 
-    // Re-resolved rather than carried from TryCrop.
+    // Re-resolved rather than carried from TryLay.
     StrokeJob? job = JobFor(input);
     if (input == null || job == null || Api == null) {
       Eject(input);
@@ -614,15 +673,17 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
       ? new Vec3d(nest.X + 0.5, Pos.Y + ShearPieceLayout.DropY, nest.Z + 0.5)
       : base.DropAt;
 
-  /// <summary>Takes a piece out from under the blades, unchanged. Returns null when nothing is stuck.</summary>
-  public ItemStack? ReleaseStuckPiece() {
-    if (!IsStroking && !_waiting)
+  /// <summary>Takes the piece out of the jaw, resting or under the blades, and lets the lever down. Returns null when no piece
+  /// is held.</summary>
+  public ItemStack? ReleasePiece() {
+    if (_piece is not { } piece)
       return null;
-    ItemStack? piece = _piece;
     _piece = null;
-    _strokesDone = 0;
-    _waiting = false;
+    _tooth = -1;
+    bool pulled = ClutchIn;
     AbandonStroke();
+    if (pulled)
+      SoundLever();
     MarkDirty(true);
     return piece;
   }
@@ -640,16 +701,19 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
   /// <inheritdoc/>
   public void Dispose() { }
 
-  // Drawn crank phase, the last frame's.
-  private float _drawCrank;
+  // The drawn phase of the eccentric, the last frame's, and the run's angle it was drawn at.
+  private float _drawPhase;
   private double _lastRunAngle;
   private bool _drawn;
 
-  // The cut under way has already clanked, so its later sync does not clank again.
+  // The turn under way has already clanked; cleared with the lever down.
   private bool _clanked;
 
-  /// <summary>Draws the blade at the crank's phase from the run's angle and clanks when the drawn crank passes the
-  /// close with a piece held.</summary>
+  // A piece was in the jaw during the turn under way: it leaves at the cut, which may be synced before it is drawn.
+  private bool _loaded;
+
+  /// <summary>Draws the gears and the lever from the run's angle and clanks when the drawn eccentric passes the end of
+  /// the cut.</summary>
   public void OnRenderFrame(float deltaTime, EnumRenderStage stage) {
     if (Api == null)
       return;
@@ -665,7 +729,7 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
       1f
     );
     _rumble.Update(Api, Pos, ShearPieceLayout.LoopOn(_drawnSpeed));
-    DrawCrank(Api.World, angle);
+    DrawTrain(Api.World, angle, _turning.SpeedRadS(0));
   }
 
   private static readonly MotionState Rest = new([]);
@@ -673,39 +737,119 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
   /// <summary>Rest: no box of the shear moves.</summary>
   public MotionState? Motion => Rest;
 
-  // What DrawnMotion answers, filled in place so a frame allocates nothing: main thread, read before the next call.
-  private readonly MotionClip[] _clips = new MotionClip[1];
-  private MotionState? _drawnState;
+  // The parts that turn whenever the shaft does; the clip leaves them alone.
+  internal static readonly string[] TurningPaths =
+  [
+    "ShaftGroup/Shaft",
+    "MiddleGroup/MiddleShaft",
+    "WheelGroup/ThirdWheel",
+  ];
 
-  /// <summary>The clip drawn: <c>cycle</c> at the drawn crank's phase. One instance, filled again by each
-  /// call.</summary>
-  internal MotionState DrawnMotion() {
-    _clips[0] = new MotionClip("cycle", ShearCrank.Frame(_drawCrank));
-    return _drawnState ??= new MotionState(_clips);
-  }
+  private static readonly string[] TurningNames =
+  [
+    "Shaft",
+    "MiddleShaft",
+    "ThirdWheel",
+  ];
 
-  /// <summary>Sets the drawn crank to the phase of the run's absolute angle, whichever angles were drawn before; the
-  /// crank turns with the shaft's sense on the block's side. The first call only notes the angle for the clank.</summary>
-  /// <param name="world">The client's world, for the clank.</param>
-  /// <param name="nodeAngleRad">The input node's signed, unwrapped angle, radians.</param>
-  public void DrawCrank(IWorldAccessor world, double nodeAngleRad) {
-    float prev = _drawCrank;
-    bool stepped = _drawn;
-    float turn = (float)(nodeAngleRad - _lastRunAngle) * DrawSign;
-    _drawCrank = ShearCrank.Phase(nodeAngleRad, DrawSign, CrankRatio);
-    _lastRunAngle = nodeAngleRad;
-    _drawn = true;
-    bool crossed =
-      turn >= 0f
-        ? ShearCrank.Crossed(prev, _drawCrank)
-        : ShearCrank.Crossed(_drawCrank, prev);
-    if (stepped && IsStroking && !_clanked && crossed) {
-      _clanked = true;
-      PlayCut(world, Pos);
+  // Turns of each part of TurningNames per turn of the input shaft: two pairs of 12 into 24.
+  private static readonly double[] TurningRatios = [1.0, -0.5, 0.25];
+
+  internal const string HandLever = "HandLever";
+
+  // Degrees the hand lever leans about its shaft when pulled. In the clip it stands still: it turns back what the fork
+  // it hangs on turns.
+  internal const float LeverThrowDeg = -17f;
+
+  /// <summary>Seconds the drawn hand lever takes from out to in.</summary>
+  internal const float LeverPullSeconds = 0.25f;
+
+  /// <summary>Seconds the drawn hand lever takes from in to out.</summary>
+  internal const float LeverReturnSeconds = 0.4f;
+
+  // A play the shape has no clip for: it times the lever's swing, which DrawnMotion turns by an offset.
+  private const string LeverSwing = "leverswing";
+
+  private void SwingLever(float seconds) =>
+    _motion.MoveTo(LeverSwing, LeverPose, seconds);
+
+  // How far the hand lever is drawn pulled, 0 out to 1 in, slow at both ends of its swing.
+  private float LeverDrawn {
+    get {
+      float way = _motion.Played(LeverSwing) ?? LeverPose;
+      return way * way * (3f - 2f * way);
     }
   }
 
-  /// <summary>+1 where the drawn crank turns with the run, -1 where it turns against it: the sense of a vanilla axle on
+  // What DrawnMotion answers, filled in place so a frame allocates nothing: main thread, read before the next call.
+  private readonly MotionClip[] _clips = new MotionClip[1];
+  private readonly MotionOffset[] _turns = new MotionOffset[
+    TurningNames.Length + 1
+  ];
+  private MotionState? _drawnState;
+
+  /// <summary>The motion drawn: <c>cycle</c> at the eccentric's phase, the gears and shafts at the run's angle and the
+  /// clutch's hand lever on its swing to <see cref="LeverPose"/>. One instance, filled again by each call.</summary>
+  internal MotionState DrawnMotion() {
+    _clips[0] = new MotionClip("cycle", ShearCrank.Frame(_drawPhase));
+    // The mirrored hand's shape turns the other way for the same shaft.
+    int sign = DrawSign * (Block is BlockShear { IsMirrored: true } ? -1 : 1);
+    for (int i = 0; i < TurningNames.Length; i++)
+      _turns[i] = new MotionOffset(
+        TurningNames[i],
+        new Vector3(
+          0f,
+          0f,
+          (float)
+            double.RadiansToDegrees(
+              DrivePose.Wrap(_lastRunAngle * sign * TurningRatios[i])
+            )
+        ),
+        Vector3.Zero
+      );
+    _turns[^1] = new MotionOffset(
+      HandLever,
+      new Vector3(LeverThrowDeg * LeverDrawn, 0f, 0f),
+      Vector3.Zero
+    );
+    return _drawnState ??= new MotionState(_clips, _turns);
+  }
+
+  /// <summary>Sets the drawn wheel and eccentric from the run's absolute angle, whichever angles were drawn before. The
+  /// eccentric starts when the drawn wheel brings the tooth round and rests once its turn is made.</summary>
+  /// <param name="world">The client's world, for the clank.</param>
+  /// <param name="nodeAngleRad">The input node's signed, unwrapped angle, radians.</param>
+  /// <param name="speedRadS">The input node's speed, rad/s, signed; 0 at rest.</param>
+  public void DrawTrain(
+    IWorldAccessor world,
+    double nodeAngleRad,
+    float speedRadS
+  ) {
+    float turned = 0f;
+    bool forward = true;
+    if (ClutchIn && _tooth >= 0) {
+      float wheel = ShearCrank.WheelPhase(nodeAngleRad, DrawSign, CrankRatio);
+      forward =
+        speedRadS != 0f
+          ? speedRadS * DrawSign > 0f
+          : Off(wheel, true) <= Off(wheel, false);
+      turned = TurnedNow(wheel, forward);
+    }
+    bool closed = turned >= ShearCrank.CloseRad;
+    _loaded = _piece != null || (_loaded && ClutchIn);
+    if (_drawn && closed && !_clanked && _loaded)
+      PlayCut(world, Pos);
+    _clanked = closed || (_clanked && turned > 0f);
+    _drawPhase = ShearCrank.Phase(turned, forward);
+    _lastRunAngle = nodeAngleRad;
+    _drawn = true;
+  }
+
+  // How far the wheel's place, read in a sense, lies from the radians counted: a run at rest shows no sense.
+  private float Off(float wheel, bool forward) =>
+    Math.Abs(TurnedNow(wheel, forward) - TurnedLeft);
+
+  /// <summary>+1 where the drawn wheel turns with the run, -1 where it turns against it: the sense of a vanilla axle on
   /// the face the shaft's positive end points to, the opposite for the mirrored hand, whose clip turns the shaft the
   /// other way.</summary>
   protected virtual int DrawSign =>
@@ -719,31 +863,16 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
   public static void PlayCut(IWorldAccessor world, BlockPos at) =>
     ExSounds.PlayLocal(world, at, ExSounds.HeavyMetalHit, 0.5f, 16f);
 
-  /// <summary>Takes a sync from the server on a client: a cut the server finished before the drawn crank reached the
-  /// close clanks now.</summary>
-  /// <param name="world">The client's world.</param>
-  /// <param name="remainingBefore">The stroke's radians left before the sync.</param>
-  public void Synced(IWorldAccessor world, float remainingBefore) {
-    if (!IsStroking && remainingBefore > 0f) {
-      if (!_clanked && _cutDone)
-        PlayCut(world, Pos);
-      _clanked = false;
-    } else if (IsStroking && remainingBefore <= 0f)
-      _clanked = false;
-  }
-
   public override void FromTreeAttributes(
     ITreeAttribute tree,
     IWorldAccessor worldForResolving
   ) {
-    float before = Remaining;
-    int doneBefore = _strokesDone;
+    bool was = ClutchIn;
     base.FromTreeAttributes(tree, worldForResolving);
     if (Api?.Side != EnumAppSide.Client)
       return;
-    if (_strokesDone != doneBefore)
-      _clanked = false;
-    Synced(Api.World, before);
+    if (was != ClutchIn)
+      SwingLever(ClutchIn ? LeverPullSeconds : LeverReturnSeconds);
     _motion.Refresh();
   }
 
@@ -753,11 +882,11 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
 
   /// <summary>
   /// Fits <paramref name="blades"/> to the nest, returning the previous set through
-  /// <paramref name="previous"/>. Refused mid-stroke and for anything but a blade set.
+  /// <paramref name="previous"/>. Refused with a piece in the jaw, mid-stroke and for anything but a blade set.
   /// </summary>
   public bool TryFitBlades(ItemStack? blades, out ItemStack? previous) {
     previous = null;
-    if (!IsConstructed || IsStroking || _waiting)
+    if (!IsConstructed || IsStroking || _piece != null)
       return false;
     if (blades != null && !ShearBladeItemDefinitions.IsBladeSet(blades))
       return false;
@@ -775,7 +904,7 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
   /// <summary>The shear's draw off the run (N*m), read at its principal, its one node on the run: the cut's torque
   /// for the share of the tick that lies in the cut, nothing elsewhere or when idle.</summary>
   public override float LoadTorque(float speed) {
-    if (!IsStroking)
+    if (!IsCutting)
       return 0f;
     float arc = StrokeCut.Arc(_gauge, BladeTravelVx, CrankRatio);
     return StrokeCut.Torque(CutEnergyJ, arc) * CutShareNow(speed, arc);
@@ -794,7 +923,8 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
     AppendStatus(dsc);
   }
 
-  /// <summary>Appends the shear's own lines to <paramref name="dsc"/>: the blades once built, and the stroke or its stall.</summary>
+  /// <summary>Appends the shear's own lines to <paramref name="dsc"/>: the blades once built, the piece at rest, and the
+  /// stroke, its wait for the shaft or its stall.</summary>
   public void AppendStatus(StringBuilder dsc) {
     if (IsConstructed)
       dsc.AppendLine(
@@ -802,38 +932,40 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
           ? Lang.Get("iiex:shear-blades-fitted", BladeTier)
           : Lang.Get("iiex:shear-blades-none")
       );
-    if (_waiting) {
-      dsc.AppendLine(Lang.Get("iiex:shear-waiting", _strokesDone, StrokesOf));
-      AppendCuts(dsc);
+    if (_piece is not { } piece) {
+      if (IsStroking && Speed <= 0f)
+        dsc.AppendLine(Lang.Get("iiex:shear-lever-waits"));
       return;
     }
-    if (!IsStroking)
-      return;
+    if (IsResting)
+      dsc.AppendLine(Lang.Get("iiex:shear-piece-rests", piece.GetName()));
     AppendCuts(dsc);
+    string heat = Lang.Get("iiex:shear-piece-heat", PieceTempC.ToString("0"));
+    if (IsResting) {
+      dsc.AppendLine(heat);
+      return;
+    }
     float arc = StrokeCut.Arc(_gauge, BladeTravelVx, CrankRatio);
     dsc.AppendLine(
-      Lang.Get("iiex:shear-cut-draw", StrokeCut.Torque(CutEnergyJ, arc) / 1000f)
+      Lang.Get(
+        "iiex:shear-cut-draw",
+        MathF.Round(StrokeCut.Torque(CutEnergyJ, arc))
+      )
     );
-    dsc.AppendLine(Lang.Get("iiex:shear-piece-heat", _tempC.ToString("0")));
+    dsc.AppendLine(heat);
     dsc.AppendLine(
       Speed > 0f
-        ? StrokesOf > 1
-          ? Lang.Get(
-            "iiex:shear-stroking-of",
-            _strokesDone + 1,
-            StrokesOf,
-            SecondsLeft.ToString("0.0")
-          )
-          : Lang.Get("iiex:shear-stroking", SecondsLeft.ToString("0.0"))
-        : Lang.Get(StalledLine)
+        ? Lang.Get("iiex:shear-stroking", SecondsToCut.ToString("0.0"))
+        : Lang.Get(IsStalled ? StalledLine : "iiex:shear-cut-waits")
     );
   }
 
   // How many of its cuts the held piece has had, for a piece that is cropped in steps.
   private void AppendCuts(StringBuilder dsc) {
+    ItemStack? stack = Entered(_piece);
     if (
-      JobFor(_piece) is not { Stage: not null } job
-      || WorkPiece.FromStack(_piece) is not { } piece
+      JobFor(stack) is not { Stage: not null } job
+      || WorkPiece.FromStack(stack) is not { } piece
     )
       return;
     dsc.AppendLine(
@@ -845,8 +977,8 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
     );
   }
 
-  // The line a stalled stroke shows: the slipping belt, else the piece's cold (naming the flywheel when no heater
-  // takes the piece), else the plain stall.
+  // The line a stalled stroke shows: the slipping belt, else the piece's cold (saying so when no heater takes
+  // the piece), else the plain stall.
   private string StalledLine =>
     _beltSlips ? IiexLang.StrokeHeldBelt
     : !PieceIsCold ? IiexLang.StrokeHeld
@@ -858,10 +990,9 @@ public class BlockEntityShear : BlockEntityMpBench, IRenderer, IMotionSource {
   #endregion
 
   public override void OnBlockBroken(IPlayer? byPlayer = null) {
-    // The blades and any piece mid-stroke come back with the block.
+    // The blades and any piece in the jaw come back with the block.
     Eject(_blades);
     Eject(_piece);
-    _waiting = false;
     _blades = null;
     _piece = null;
     base.OnBlockBroken(byPlayer);

@@ -5,6 +5,7 @@ using ExpandedLib.Definitions;
 using ExpandedLib.Industry;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using NSubstitute;
 using Vintagestory.API.Common;
@@ -51,11 +52,25 @@ public class HollowFireBlockTests {
       foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
         world.DefineBlock(def, variant);
 
+    return Stand(world, Origin, BlockFacing.SOUTH, completed);
+  }
+
+  /// <summary>A fire placed in <paramref name="world"/>, its leaves to <paramref name="front"/>.</summary>
+  internal static Rig Stand(
+    TestWorld world,
+    BlockPos origin,
+    BlockFacing front,
+    int? completed = null
+  ) {
     var block = (BlockHollowFire)
       world.World.GetBlock(new AssetLocation("iiex:furnace-hollowfire-n"));
     TestPlayer player = world.Player();
     player.Entity.LocalEyePos.Returns(new Vec3d());
-    player.Entity.Pos.SetPos(Origin.X + 0.5, Origin.Y + 0.5, Origin.Z + 4.5);
+    player.Entity.Pos.SetPos(
+      origin.X + 0.5 + 4 * front.Normali.X,
+      origin.Y + 0.5,
+      origin.Z + 0.5 + 4 * front.Normali.Z
+    );
     string failure = "";
     Assert.True(
       block.TryPlaceBlock(
@@ -63,7 +78,7 @@ public class HollowFireBlockTests {
         player.Player,
         new ItemStack(block),
         new BlockSelection {
-          Position = Origin.Copy(),
+          Position = origin.Copy(),
           Face = BlockFacing.UP,
           HitPosition = new Vec3d(0.5, 1, 0.5),
         },
@@ -71,7 +86,7 @@ public class HollowFireBlockTests {
       ),
       failure
     );
-    var fire = (BlockEntityHollowFire)world.GetBlockEntity(Origin)!;
+    var fire = (BlockEntityHollowFire)world.GetBlockEntity(origin)!;
     (
       (ExRightClickConstruction)
         ReflectionHelpers.GetField(
@@ -82,7 +97,7 @@ public class HollowFireBlockTests {
       completed ?? DefinitionStages.Last(BlockHollowFire.Definitions);
     return new Rig(
       world,
-      (BlockHollowFire)world.GetBlock(Origin),
+      (BlockHollowFire)world.GetBlock(origin),
       fire,
       player
     );
@@ -114,15 +129,27 @@ public class HollowFireBlockTests {
     Assert.False(IsFiller(rig, Origin.AddCopy(0, 3, 0)));
   }
 
-  internal static bool Click(Rig rig, string box, bool holding = false) {
+  internal static bool Click(
+    Rig rig,
+    string box,
+    bool holding = false,
+    ItemStack? held = null
+  ) {
     rig.Player.ActiveSlot.Itemstack = holding
-      ? new ItemStack(rig.World.RegisterItem("game:stick"), 1)
-      : null;
+      ? new ItemStack(
+        rig.World.World.GetItem(new AssetLocation("game:stick"))
+          ?? rig.World.RegisterItem("game:stick"),
+        1
+      )
+      : held;
     return ((IFillerInteractionTarget)rig.Block).OnFillerInteractStart(
       rig.World.World,
       rig.Player.Player,
-      new BlockSelection { Position = Origin.Copy(), SelectionBoxId = box },
-      Origin.AddCopy(-1, 1, 1)
+      new BlockSelection {
+        Position = rig.Fire.Pos.Copy(),
+        SelectionBoxId = box,
+      },
+      rig.Fire.Pos.AddCopy(-1, 1, 1)
     );
   }
 
@@ -157,9 +184,9 @@ public class HollowFireBlockTests {
     Assert.False(rig.Fire.EastLifted);
   }
 
-  private static string[] LeafHelp(Rig rig, string box) {
+  internal static string[] LeafHelp(Rig rig, string box) {
     var sel = new BlockSelection {
-      Position = Origin.Copy(),
+      Position = rig.Fire.Pos.Copy(),
       SelectionBoxId = box,
     };
     rig.Player.Player.CurrentBlockSelection.Returns(sel);
@@ -173,6 +200,41 @@ public class HollowFireBlockTests {
         )
         .Select(wi => wi.ActionLangCode),
     ];
+  }
+
+  // Fails when an empty hand does not open the shut cleaning door or shut it by the open leaf (mutant: Worked without
+  // CleanLeafControl), when either swing is silent, or when the open leaf hints another act than shutting.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void The_cleaning_door_is_opened_and_shut_by_its_leaf(bool flued) {
+    Rig rig = Stand();
+    if (flued)
+      new HollowFireSite(rig).Pay(HollowFireSite.Tools.Length);
+    Assert.Equal(flued, rig.Fire.HasFlue);
+    int Swung() =>
+      rig
+        .World.World.ReceivedCalls()
+        .Count(c =>
+          c.GetMethodInfo().Name == "PlaySoundAt"
+          && IiexSounds.MetalDoor.Equals(c.GetArguments()[0])
+        );
+    Assert.Equal(
+      ["iiex:blockhelp-hollowfire-unstop"],
+      LeafHelp(rig, "stopping")
+    );
+
+    Assert.True(Click(rig, "stopping"));
+    Assert.True(rig.Fire.StoppingOut);
+    Assert.Equal(1, Swung());
+    Assert.Equal(
+      ["iiex:blockhelp-hollowfire-stop"],
+      LeafHelp(rig, "cleanleaf")
+    );
+
+    Assert.True(Click(rig, "cleanleaf"));
+    Assert.False(rig.Fire.StoppingOut);
+    Assert.Equal(2, Swung());
   }
 
   [Fact]

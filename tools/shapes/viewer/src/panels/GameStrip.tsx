@@ -1,10 +1,20 @@
-import type { ControlInfo, ControlState, RefitSlot } from "../api";
-import { effectiveState, formsOf } from "../state";
+import type { ControlInfo, ControlState, RefitSlot, Upgrade } from "../api";
+import {
+  type Built,
+  type Upgraded,
+  barred,
+  effectiveState,
+  formsOf,
+  reached,
+  stageLabel,
+} from "../state";
 
 interface Props {
   controls: ControlInfo[];
   stages: number;
   stage: number;
+  /** Each stage's name by its index, the refits' stages after the last base one. */
+  stageNames: string[];
   chosen: Record<string, ControlState>;
   /** Controls with no box in any cell. */
   red: string[];
@@ -12,6 +22,14 @@ interface Props {
   noOpenPose: string[];
   /** Cells holding a box of each control. */
   cellsOf: Record<string, number>;
+  /** The stages built, the refits' included. */
+  built: Built;
+  upgrades: Upgrade[];
+  on: Upgraded;
+  /** The refit whose boxes the edits go to, null for the base build. */
+  editing: string | null;
+  /** Sets a refit to a stage and makes it the edited one; null takes it off. */
+  onUpgrade(refit: Upgrade, stage: string | null): void;
   onStage(stage: number): void;
   onState(id: string, state: ControlState): void;
   onForm(form: ControlInfo): void;
@@ -29,6 +47,8 @@ const PLAIN_STATES: ControlState[] = ["Shown", "Hidden"];
 /** The stage and the state of each control, which the view and the composed boxes follow. */
 export function GameStrip(p: Props) {
   const last = p.stages - 1;
+  const short = (stage: number) =>
+    stageLabel(p.stageNames, stage).split("/").at(-1);
   return (
     <div id="strip">
       <div className="stagerow">
@@ -54,16 +74,53 @@ export function GameStrip(p: Props) {
           Reset states
         </button>
       </div>
+      {p.upgrades.map((u) => {
+        const early = p.stage < p.finishedStage;
+        const why = early
+          ? `stands on stage ${p.finishedStage}`
+          : barred(p.upgrades, p.on, u);
+        return (
+          <div
+            key={u.name}
+            className={`upgraderow${why ? " forced" : ""}`}
+            data-upgrade={u.name}
+          >
+            <b>{u.name}</b>
+            <span className="seg">
+              {[null, ...u.stages.map((s) => s.name)].map((s) => (
+                <button
+                  key={s ?? "off"}
+                  data-upgrade-stage={s ?? `${u.name}/off`}
+                  disabled={why !== null}
+                  className={(p.on[u.name] ?? null) === s ? "on" : ""}
+                  onClick={() => p.onUpgrade(u, s)}
+                >
+                  {s ? s.slice(u.name.length + 1) : "off"}
+                </button>
+              ))}
+            </span>
+            <span className="muted small">
+              {why ??
+                (p.editing === u.name
+                  ? "edits go to its boxes only"
+                  : p.on[u.name]
+                    ? "shown; press its stage to edit it"
+                    : `slot ${u.slot}`)}
+            </span>
+          </div>
+        );
+      })}
       <div className="ctlrows">
         {p.controls.map((c) => {
           if (c.form)
             return formsOf(p.controls, c)[0] === c ? (
               <FormRow key={c.id} {...p} place={c.form.of} />
             ) : null;
-          const forced = c.stage > p.stage;
-          const now = effectiveState(c, p.stage, p.chosen);
+          const forced = !reached(p.built, c.stage);
+          const now = effectiveState(c, p.built, p.chosen);
           const warns: [string, string][] = [];
-          if (forced) warns.push(["muted", `hidden until stage ${c.stage}`]);
+          if (forced)
+            warns.push(["muted", `hidden until stage ${short(c.stage)}`]);
           if (p.red.includes(c.id)) warns.push(["red", "no box"]);
           if (!forced && p.noOpenPose.includes(c.id))
             warns.push(["amber", "no open pose: Open draws shut"]);
@@ -85,7 +142,8 @@ export function GameStrip(p: Props) {
                   <b title={c.words ?? ""}>{c.id}</b>{" "}
                   <span className="muted small">
                     {c.kind}
-                    {c.within ? `, inside ${c.within}` : ""}, st {c.stage}
+                    {c.within ? `, inside ${c.within}` : ""}, st{" "}
+                    {short(c.stage)}
                   </span>
                 </span>
                 <span className="seg">
@@ -156,7 +214,7 @@ export function GameStrip(p: Props) {
 function FormRow(p: Props & { place: string }) {
   const forms = p.controls.filter((c) => c.form?.of === p.place);
   const now = forms.find(
-    (c) => effectiveState(c, p.stage, p.chosen) === "Shown",
+    (c) => effectiveState(c, p.built, p.chosen) === "Shown",
   );
   const bare = forms.filter((c) => p.red.includes(c.id));
   return (
@@ -171,7 +229,7 @@ function FormRow(p: Props & { place: string }) {
               key={c.id}
               data-form={c.id}
               title={c.words ?? ""}
-              disabled={c.stage > p.stage}
+              disabled={!reached(p.built, c.stage)}
               className={now === c ? "on" : ""}
               onClick={() => p.onForm(c)}
             >

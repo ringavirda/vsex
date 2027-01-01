@@ -63,9 +63,6 @@ public abstract class BEBehaviorProductionMachine(BlockEntity blockentity)
     }
   }
 
-  // Upper bound on a single production dt, as a multiple of the tick interval.
-  private const float MaxCatchupTickMultiple = 2f;
-
   #region Game time
 
   // Calendar time (game hours) of the last simulated tick; -1 on a fresh machine. A Replay machine's cursor lives in its fast-forward member once registered.
@@ -113,7 +110,7 @@ public abstract class BEBehaviorProductionMachine(BlockEntity blockentity)
     FastForwardModes.PredatesReplay(GetType())
     || FastForwardModes.PredatesReplay(Blockentity.GetType());
 
-  /// <summary>Calendar time, in game hours, the tick now running covers. On a Replay machine the call's <c>dt</c> over 120, live and in a replay. On an Off machine the hours since the previous tick, at most <see cref="MaxGameHoursPerTick"/>; a tick split by <see cref="GameStepHours"/> shows each call's share. 0 on an Off machine's first tick, when the calendar moved back, and outside a tick. On a Loaded machine the call's <c>dt</c>, clamped only for an assembly compiled against an exlib older than 0.9.0, times the calendar's <c>SpeedOfTime * CalendarSpeedMul</c>, over 3600.</summary>
+  /// <summary>Calendar time, in game hours, the tick now running covers. On a Replay machine the call's <c>dt</c> over 120, live and in a replay. On an Off machine the hours since the previous tick, at most <see cref="MaxGameHoursPerTick"/>; a tick split by <see cref="GameStepHours"/> shows each call's share. 0 on an Off machine's first tick, when the calendar moved back, and outside a tick. On a Loaded machine the call's <c>dt</c>, at most twice the tick's interval, times the calendar's <c>SpeedOfTime * CalendarSpeedMul</c>, over 3600.</summary>
   public double TickGameHours { get; private set; }
 
   /// <summary>Longest slice, in game hours, one <see cref="OnProductionTick"/> call is handed on an Off machine; a longer span runs as several calls. 0, the default, hands the whole span to one call. Read on an Off machine only.</summary>
@@ -252,8 +249,7 @@ public abstract class BEBehaviorProductionMachine(BlockEntity blockentity)
   }
 
   private void RunLoadedTick(float dt) {
-    if (PredatesReplay)
-      dt = ClampTick(dt);
+    dt = ClampTick(dt);
     IGameCalendar? calendar = Blockentity.Api?.World?.Calendar;
     TickGameHours =
       calendar == null
@@ -308,7 +304,7 @@ public abstract class BEBehaviorProductionMachine(BlockEntity blockentity)
   }
 
   private float ClampTick(float dt) =>
-    GameMath.Min(dt, ProductionTickMs / 1000f * MaxCatchupTickMultiple);
+    FastForward.TickSeconds(dt, ProductionTickMs);
 
   private void RunOneTick(float dt) => RunGated(ClampTick(dt));
 

@@ -58,6 +58,7 @@ public static class LayoutLoader {
     "controls",
     "doors",
     "reach",
+    "attachFaces",
   ];
   internal static readonly string[] ReachKeys =
   [
@@ -222,7 +223,7 @@ public static class LayoutLoader {
       foreach (JObject row in cellRows.Cast<JObject>()) {
         Known(row, CellKeys, "a cell");
         var at = Triple(row, "at");
-        cells.Add(at, Body(row, at));
+        cells.Add(at, Body(row, at) with { AttachFaces = Faces(row) });
       }
       return new LayoutAsset(
         file,
@@ -375,8 +376,17 @@ public static class LayoutLoader {
       var collision = BoxList(obj, "collision");
       var selection = BoxList(obj, "selection");
       var particle = BoxList(obj, "particle");
-      if (emptied && (collision?.Count > 0 || selection?.Count > 0))
-        throw Fail(obj, "emptied", "cell has collision or selection boxes");
+      if (
+        emptied
+        && (collision ?? [])
+          .Concat(selection ?? [])
+          .Any(b => b.Stage == null || BlockLayouts.RefitOf(b.Stage) == null)
+      )
+        throw Fail(
+          obj,
+          "emptied",
+          "cell has a collision or selection box that starts at no refit's stage"
+        );
 
       var controls = new List<LayoutCellControl>();
       foreach (JToken node in Rows(obj, "controls")) {
@@ -466,6 +476,26 @@ public static class LayoutLoader {
         doors,
         reaches
       );
+    }
+
+    private string? Faces(JObject cell) {
+      const string key = "attachFaces";
+      if (cell[key] == null)
+        return null;
+      if (cell[key] is not JValue { Type: JTokenType.String } value)
+        throw Fail(cell, key, "must be a string of face letters");
+      string letters = (string)value!;
+      for (int i = 0; i < letters.Length; i++) {
+        if (!StructureFootprint.AttachLetters.Contains(letters[i]))
+          throw Fail(
+            cell,
+            key,
+            $"'{letters[i]}' is not a face letter, one of '{StructureFootprint.AttachLetters}'"
+          );
+        if (letters.IndexOf(letters[i]) < i)
+          throw Fail(cell, key, $"'{letters[i]}' is listed twice");
+      }
+      return letters;
     }
 
     private IReadOnlyList<LayoutBox>? BoxList(JObject owner, string key) {

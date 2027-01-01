@@ -1,63 +1,104 @@
-When a machine stands still, look at it: its block info nearly always names the cause. This page goes through the works
-from the blower to the rolling mill. For a part that is not finished, see <a href="handbook://iiex-building">Building
-in Stages</a>.
-<br><br> A large machine is not placed while you or an animal stand in the space it takes: step aside. <br><br>
-At the tub blast machine, <i>Idle: no axle turning</i> means the vanilla axle has stopped or is not joined. If the
-machine blows and the furnace gets nothing, follow the pipe. <i>Leaking</i> means an end is open: cap it or join it. A
-pipe that reads <i>Empty</i> lies beyond a break. See <a href="handbook://iiex-airsupply">Air Supply</a>.
+If a furnace or a machine stops, look at it first, because its block info nearly always tells you why. Then find the
+message here to see what's behind it and what to do. The page goes through your workshop in order, from the blower to
+the rolling mill. If a part isn't finished yet, see <a href="handbook://iiex-building">Building in Stages</a> instead.
 <br><br>
-The blast furnace does not light while it reads <i>Structure incomplete</i>. Hold <hk>ctrl</hk> and <hk>shift</hk> and
-<hk>rightmouse</hk> the hearth to see which blocks are missing, and look for a course without a band. <i>No coke at the
-tuyeres.</i> asks for more fuel. In a lit furnace, <i>Starved for air</i> means the blower turns too slowly or the pipe
-leaks. <i>Burden at the tuyeres: dig it out from the top with a shovel</i> means no fuel lies under the burden: dig,
-then charge fuel first. After <i>Out: the pool has reached the tuyeres</i>, drain the hearth before you light it. See <a
-href="handbook://iiex-blastfurnace">The Cold Blast Furnace</a>.
+If a large machine can't be placed at all, you or an animal may be standing where it goes. Step aside and try again.
 <br><br>
-The cupola stops in the same ways. <i>No metal in the melting block: charge a metal box</i> is its own. If its iron
-waits because the ladle under the iron tap is full, set an empty one there, or the fire goes out. See <a
-href="handbook://iiex-cupola">The Cupola</a>.
+<strong>The tub blast machine</strong><br>
+- <i>Idle: no axle turning</i>: the vanilla axle has stopped or isn't joined to the machine, so check it.<br>
+- <i>Blocked: nothing takes the air from the pipe</i>: the machine turns, but the pipe is full and the air has nowhere
+to go. Open the valve to the furnace, check that the pipe reaches the tuyeres, and finish the furnace if it's
+incomplete.<br>
+- The machine blows but the furnace gets nothing: the air is lost on the way, so follow the pipe. If it says
+<i>Leaking</i>, one end is open, and you need to cap it or join it. If it says <i>Empty</i>, there's a gap somewhere
+before that pipe.<br>
+For more, see <a href="handbook://iiex-airsupply">Air Supply</a>.
 <br><br>
-In a canal, the usual stop is metal that has set: hold <hk>rightmouse</hk> on it with a crowbar. If a furnace tap is
-open and nothing runs, <i>No canal, ladle or ladle support under the tap</i> means nothing stands under the spout to
-take the metal. A new shank ladle takes no metal until you dry it in a firepit. A ladle on standards may read <i>Too
-cold to pour: the metal is under its melting point</i>: run fresh hot metal in while the bath is still liquid, and break
-it out with the crowbar once it has set. See <a href="handbook://iiex-moltencanals">Molten Metal: Canals, Taps and
-Ladles</a>.
+<strong>The blast furnace</strong><br>
+- <i>Structure incomplete</i>: the furnace won't light because some blocks are missing. To see which, hold <hk>ctrl</hk>
+and <hk>shift</hk> and press <hk>rightmouse</hk> on the hearth, and look for a course without a band or a lining.<br>
+- <i>No fuel at the tuyeres</i>: there isn't enough fuel at the bottom, so add more.<br>
+- <i>Starved for air</i>: the furnace is lit, but the blower turns too slowly or the pipe leaks. Speed the blower up or
+find the leak.<br>
+- <i>Burden at the tuyeres: dig it out from the top with a shovel</i>: there's no fuel under the burden. Once you've dug
+it out, charge fuel first.<br>
+- <i>Out: the pool has reached the tuyeres</i>: the hearth is too full, so drain it before you light the furnace
+again.<br>
+For more, see <a href="handbook://iiex-blastfurnace">The Cold Blast Furnace</a>.
 <br><br>
-A flask spoils the whole cast if the iron comes in colder than the pattern asks: shorten the canal. <i>Cold shut: the
-feed stopped part way, so pieces of this cast will be scrap.</i> means the iron gave out: gather more first. <i>Wrong
-metal for this pattern: the whole cast will be scrap.</i> means the pattern does not take what was poured: shake it out
-for the bits, and pour the metal its tooltip names. A green core needs a day to dry. See <a
-href="handbook://iiex-sandcasting">Sand Casting: Patterns, Flasks and Cores</a>.
+<strong>The cupola</strong><br>
+It stops for the same reasons as the blast furnace, and for two of its own:<br>
+- <i>No metal in the melting block: charge a metal box</i>: you've charged fuel, but there's nothing to melt yet, so add
+a box of metal.<br>
+- The iron isn't running because the ladle under the tap is full: put an empty one there, or the fire goes out.<br>
+For more, see <a href="handbook://iiex-cupola">The Cupola</a>.
 <br><br>
-The puddling furnace does not light until every casing cell is fitted. If the iron is too stiff to gather, the chamber
-is too cold: open the damper, shut the main door, and add coal. After <i>The bath has set solid</i>, draw the balls that
-are ready, then break the bath out through the main door with a chisel, the hammer in your off hand. See <a href="handbook://iiex-puddlingfurnace">The Puddling
-Furnace</a>.
+<strong>Canals and ladles</strong><br>
+- A canal is blocked: metal has usually set in it. Hold <hk>rightmouse</hk> on it with a crowbar to clear it.<br>
+- <i>No canal, ladle or ladle support under the tap</i>: the furnace tap is open but nothing runs, because the metal has
+nowhere to go. Put one of the three under it.<br>
+- A new shank ladle can't be filled: it's still wet, so you need to dry it in a firepit first.<br>
+- <i>Too cold to pour: the metal is under its melting point</i>: the metal in a standing ladle has cooled. While the
+rest is still liquid, you can save it by running fresh hot metal in. Once it has set, you have to break it out with the
+crowbar.<br>
+For more, see <a href="handbook://iiex-moltencanals">Molten Metal: Canals, Taps and Ladles</a>.
 <br><br>
-When the line shaft stands still, begin at the breast wheel. The sluice of a new wheel is shut: <hk>rightmouse</hk> its
-handwheel to open it. <i>No running water at the intake</i> means the head race is dry or misses the trough, and <i>Tail
-race blocked</i> means the outflow must be dug free. If the wheel is overloaded with its sluice under half, open it to
-half or more; past that, take a machine off the line. A shaft that reads <i>Sheared</i> carried more than its rating for
-too long: break it out, set a
-new one and lighten the load. See <a href="handbook://iiex-powerline">The Breast Wheel and Line Shaft</a>. A belt that
-slips has too much load: take a machine off it or fit larger pulleys, as <a href="handbook://iiex-belts">Belts,
-Pulleys and Line Gears</a> tells.
+<strong>Sand casting</strong><br>
+- The whole casting is spoiled: the iron was colder than the pattern needs when it reached the flask. Make the canal
+shorter, so it cools less on the way.<br>
+- <i>Cold shut: the metal stopped partway, so unfilled pieces will be scrap.</i>: the iron ran out, so collect more
+before the next pour.<br>
+- <i>Wrong metal for this pattern: the whole cast will be scrap.</i>: the pattern doesn't take that metal. Shake the
+casting out to get the bits back, and pour a metal that the pattern's tooltip names.<br>
+- The flask won't take a core: a green core needs a day to dry first.<br>
+For more, see <a href="handbook://iiex-sandcasting">Sand Casting: Patterns, Flasks and Cores</a>.
 <br><br>
-On the lathe and the other machine tools, <i>No drive</i> sends you back along the line, and <i>No tool fitted</i> asks
-for a cutter. <i>Chips bed full</i> is cured with an empty hand on the bed. See <a href="handbook://iiex-lathe">The
-Engine Lathe</a>. The belly helve strikes only with its prop knocked out, and not while the shaft runs too fast: gear
-a fast line down. See <a href="handbook://iiex-bellyhelve">The Belly Helve</a>. If the heading machine stops,
-empty its bin, or free a cold piece with a wrench. See <a href="handbook://iiex-fastenerbenches">The Nail Machine,
-Heading Machine and Bolt Cutter</a>.
+<strong>The puddling furnace</strong><br>
+- It won't light: some part of the casing isn't fitted yet, so finish it first.<br>
+- The iron is too stiff to gather: the furnace is too cold, so open the damper, shut the main door and add coal.<br>
+- <i>The bath has set solid</i>: take out the balls that are ready, then break the iron out through the main door with a
+chisel, with a hammer in your off hand.<br>
+For more, see <a href="handbook://iiex-puddlingfurnace">The Puddling Furnace</a>.
 <br><br>
-A hollow fire that stays too cold lacks air. At <i>Main joined, blast valve shut</i>, <hk>rightmouse</hk> the valve to
-open it. At <i>No blast</i>, pump the bellows or look at the pipe. See <a href="handbook://iiex-hollowfire">The Hollow
-Fire Forge</a>.
+<strong>The wheel, the shafts and the belts</strong><br>
+If the whole line stands still, start at the breast wheel:<br>
+- A new wheel doesn't turn: its sluice is still shut, so press <hk>rightmouse</hk> on the handwheel over the trough to
+open it.<br>
+- <i>No running water at the intake</i>: the channel is dry or misses the trough, so check that the water gets all the
+way to it.<br>
+- <i>Tail race blocked</i>: the water can't get away, so dig out the place where it leaves.<br>
+- The wheel is overloaded: if the sluice is less than half open, open it to half or more. If that doesn't help, take a
+machine off the line.<br>
+- <i>Sheared</i>: this shaft carried more than its rating for too long. Break it out, put in a new one and lighten the
+load, or the new one goes the same way.<br>
+- A belt slips: it carries too much, so take a machine off it or fit larger pulleys.<br>
+For more, see <a href="handbook://iiex-powerline">The Breast Wheel and Line Shaft</a>, and for the belts <a
+href="handbook://iiex-belts">Belts, Pulleys and Line Gears</a>.
 <br><br>
-If the rolling mill reads <i>Jammed: the stand's load is more than the drive gives</i>, <hk>ctrl</hk> and
-<hk>rightmouse</hk> the screw to get the piece back, and heat it again. At <i>Top roll raised</i>, <hk>rightmouse</hk>
-the screw to bring the roll down. A wrench frees a piece stuck in the shear. See <a
-href="handbook://iiex-formingshop">The Rolling Mill and Shear</a>.
+<strong>Lathe, helve and heading machine</strong><br>
+The first two messages are the same on the lathe and the other machine tools:<br>
+- <i>No drive</i>: the shaft isn't turning, so follow the line back to see where it stops.<br>
+- <i>No tool fitted</i>: there's no cutter or bit in the machine, so you need to fit one.<br>
+- <i>Chips bed full</i>: the lathe has no more room for cuttings, so press <hk>rightmouse</hk> on the bed with an empty
+hand to take them. See <a href="handbook://iiex-lathe">The Engine Lathe</a>.<br>
+- The belly helve doesn't strike: either its prop is still in and you have to knock it out, or the shaft runs too fast
+and you have to gear the line down. See <a href="handbook://iiex-bellyhelve">The Belly Helve</a>.<br>
+- The heading machine has stopped: its bin is full and you have to empty it, or a piece has gone cold in it and you have
+to free it with a wrench. See <a href="handbook://iiex-fastenerbenches">The Nail Machine, Heading Machine and Bolt
+Cutter</a>.
+<br><br>
+<strong>The hollow fire forge</strong><br>
+If the forge stays too cold, it needs more air. The block info says where it gets lost:<br>
+- <i>Main joined, blast valve shut</i>: the pipe is fine, but the valve is shut. Press <hk>rightmouse</hk> on it to open
+it.<br>
+- <i>No blast</i>: no air is coming in at all, so pump the bellows or check the pipe.<br>
+For more, see <a href="handbook://iiex-hollowfire">The Hollow Fire Forge</a>.
+<br><br>
+<strong>The rolling mill and the shear</strong><br>
+- <i>Jammed: the rolls need more than the shaft gives</i>: press <hk>ctrl</hk> + <hk>rightmouse</hk> on the screw to get
+the piece back, and heat it again, because hot iron is easier to roll.<br>
+- <i>Top roll raised</i>: the roll doesn't touch the piece, so press <hk>rightmouse</hk> on the screw to lower it.<br>
+- A piece is stuck in the shear: press <hk>rightmouse</hk> on the shear with a wrench to free it.<br>
+For more, see <a href="handbook://iiex-formingshop">The Rolling Mill and Shear</a>.
 <br><br>
 Back to <a href="handbook://iiex-ironworking">Iron Industry Expanded</a>.

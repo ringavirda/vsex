@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+using ExpandedLib.Bills;
 using ExpandedLib.Blocks;
 using ExpandedLib.Catalogues;
 using Vintagestory.API.Client;
@@ -62,6 +63,7 @@ internal static class HandbookSections {
   ) {
     var sections = new List<HandbookSection>();
     if (collectible is not Block block) {
+      Add(sections, RefitBill(capi, collectible));
       Add(sections, HandbookBill.Section(capi.World, collectible));
       return sections;
     }
@@ -71,6 +73,7 @@ internal static class HandbookSections {
     Add(sections, MpLinks?.Invoke(capi, block));
     Add(sections, HandbookStructures.PartOf(capi, block));
     Add(sections, BuiltInPlace(capi.World, block));
+    Add(sections, Refits(capi.World, block));
     Add(sections, HandbookBill.Section(capi.World, block));
     return sections;
   }
@@ -118,7 +121,7 @@ internal static class HandbookSections {
     foreach (ProcessListEntry entry in entries) {
       ItemStack[] stacks =
       [
-        .. entry.Codes.Select(c => StackOf(capi.World, c)).OfType<ItemStack>(),
+        .. entry.Codes.SelectMany(c => BillText.Stacks(capi.World, c)),
       ];
       lines.Add([new StackPart(stacks, entry.Head)]);
       foreach (string detail in entry.Details)
@@ -154,26 +157,38 @@ internal static class HandbookSections {
     if (stages == null)
       return null;
 
+    IEnumerable<(string, ExConstructionStage)> rows = stages
+      .Skip(1)
+      .Select(
+        (stage, i) =>
+          (
+            stage.Optional
+              ? Lang.Get(ExlibLang.HandbookBuiltinplaceOptional)
+              : Lang.Get(ExlibLang.HandbookBuiltinplaceStage, i + 1),
+            stage
+          )
+      );
+    return StageBill(world, rows) is { } lines
+      ? new HandbookSection(ExlibLang.HandbookBuiltinplace, [.. lines])
+      : null;
+  }
+
+  // One row a stage behind its label, then the total; null when no stage takes anything.
+  private static List<HandbookPart[]>? StageBill(
+    IWorldAccessor world,
+    IEnumerable<(string Label, ExConstructionStage Stage)> stages
+  ) {
     var lines = new List<HandbookPart[]>();
     var totals =
       new List<(string Key, ItemStack[] Stacks, string Name, int Quantity)>();
     bool anyTakes = false;
-    for (int i = 1; i < stages.Length; i++) {
-      var parts = new List<HandbookPart>
-      {
-        new TextPart(
-          (
-            stages[i].Optional
-              ? Lang.Get(ExlibLang.HandbookBuiltinplaceOptional)
-              : Lang.Get(ExlibLang.HandbookBuiltinplaceStage, i)
-          ) + ": "
-        ),
-      };
+    foreach ((string label, ExConstructionStage stage) in stages) {
+      var parts = new List<HandbookPart> { new TextPart(label + ": ") };
       var items = new List<HandbookPart>();
-      foreach (ExConstructionIngredient ing in stages[i].RequireStacks ?? []) {
+      foreach (ExConstructionIngredient ing in stage.RequireStacks ?? []) {
         (string key, ItemStack[] stacks, string name) = Material(world, ing);
         items.Add(MaterialPart(stacks, ing.Quantity, name));
-        if (stages[i].Optional)
+        if (stage.Optional)
           continue;
         int at = totals.FindIndex(t => t.Key == key);
         if (at < 0)
@@ -183,17 +198,17 @@ internal static class HandbookSections {
             Quantity = totals[at].Quantity + ing.Quantity,
           };
       }
-      if (stages[i].Tool != null)
+      if (stage.Tool != null)
         items.Add(
           new TextPart(
             Lang.Get(
                 ExlibLang.ConstructionInfoTool,
-                ExRightClickConstruction.ToolKindName(world, stages[i].Tool!)
+                ExRightClickConstruction.ToolKindName(world, stage.Tool!)
               )
               .Trim()
           )
         );
-      if (ExRightClickConstruction.OffHandName(world, stages[i]) is { } offHand)
+      if (ExRightClickConstruction.OffHandName(world, stage) is { } offHand)
         items.Add(
           new TextPart(
             Lang.Get(ExlibLang.ConstructionInfoOffhand, offHand).Trim()
@@ -220,7 +235,68 @@ internal static class HandbookSections {
       );
       lines.Add([.. parts]);
     }
-    return new HandbookSection(ExlibLang.HandbookBuiltinplace, [.. lines]);
+    return lines;
+  }
+
+  /// <summary>The refits a machine takes, one line each: the diagram with the refit's name. A refit whose diagram the
+  /// running release withholds has no line. Null for a block with no line.</summary>
+  internal static HandbookSection? Refits(IWorldAccessor world, Block block) {
+    ExRefit[] refits = RefitLists.Shipped(block);
+    return refits.Length == 0
+      ? null
+      : new HandbookSection(
+        ExlibLang.HandbookRefits,
+        [
+          .. refits.Select(r =>
+            new HandbookPart[]
+            {
+              StackOf(world, r.Diagram) is { } diagram
+                ? new StackPart([diagram], r.DisplayName)
+                : new TextPart(r.DisplayName),
+            }
+          ),
+        ]
+      );
+  }
+
+  /// <summary>The refits a diagram marks, each once for the machines that share its bill: a line with the refit's
+  /// name and the machines, then a row a stage with its tools and the total. Null for an item that marks
+  /// none.</summary>
+  internal static HandbookSection? RefitBill(
+    ICoreAPI api,
+    CollectibleObject diagram
+  ) {
+    string code = diagram.Code?.ToString() ?? "";
+    if (!RefitCatalogue.Of(api).TryGetValue(code, out Block[]? machines))
+      return null;
+    var lines = new List<HandbookPart[]>();
+    foreach (
+      var alike in machines
+        .SelectMany(b =>
+          RefitLists
+            .Of(b)
+            .Where(r => r.Diagram == code)
+            .Select(r => (Refit: r, Machine: b))
+        )
+        .GroupBy(x => RefitLists.BillOf(x.Refit))
+    ) {
+      ExRefit refit = alike.First().Refit;
+      string names = RefitCatalogue.Names(
+        alike.Select(x => x.Machine),
+        Lang.CurrentLocale
+      );
+      lines.Add([new TextPart($"{refit.DisplayName} ({names})")]);
+      lines.AddRange(
+        StageBill(
+          api.World,
+          refit.Stages.Select(
+            (stage, i) =>
+              (Lang.Get(ExlibLang.HandbookBuiltinplaceStage, i + 1), stage)
+          )
+        ) ?? []
+      );
+    }
+    return new HandbookSection(ExlibLang.HandbookRefitbill, [.. lines]);
   }
 
   private static (string Key, ItemStack[] Stacks, string Name) Material(
@@ -266,13 +342,18 @@ internal static class HandbookSections {
   private static IEnumerable<HandbookPart> Separated(
     IEnumerable<HandbookPart> items
   ) {
-    bool first = true;
+    HandbookPart? held = null;
     foreach (HandbookPart item in items) {
-      if (!first)
-        yield return new TextPart(", ");
-      first = false;
-      yield return item;
+      if (held != null)
+        yield return held switch {
+          StackPart stack => stack with { Text = stack.Text + ", " },
+          TextPart text => text with { Text = text.Text + ", " },
+          _ => held,
+        };
+      held = item;
     }
+    if (held != null)
+      yield return held;
   }
 
   /// <summary>One line per interaction of each control of the block's
@@ -298,7 +379,11 @@ internal static class HandbookSections {
       lines.Add([
         new StackPart(
           [made],
-          Lang.Get(ExlibLang.HandbookMakesLine, made.GetName(), piece.GetName())
+          Lang.Get(
+            ExlibLang.HandbookMakesLine,
+            ForeignAsk.NameOf(made),
+            ForeignAsk.NameOf(piece)
+          )
         ),
       ]);
     }

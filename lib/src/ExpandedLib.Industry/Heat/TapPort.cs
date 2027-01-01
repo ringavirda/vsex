@@ -102,6 +102,10 @@ public sealed class TapPort {
   /// <summary>Whether the hole is stopped with its plug.</summary>
   public bool IsPlugged { get; private set; } = true;
 
+  /// <summary>The uid of the player who broke the plug out, saved with the hole; empty while it is plugged and when
+  /// nobody is known to have opened it.</summary>
+  public string OpenedByUid { get; private set; } = "";
+
   /// <summary>Whether the last pour moved more than 0 units.</summary>
   public bool Pouring => _stream.Pouring;
 
@@ -143,10 +147,16 @@ public sealed class TapPort {
   /// <summary>Stops the hole or breaks its plug out, and syncs the host (see <see cref="RedrawOnPlug"/>);
   /// plugging ends the pour.
   /// Server side.</summary>
-  public void SetPlugged(bool plugged) {
+  public void SetPlugged(bool plugged) => SetPlugged(plugged, "");
+
+  /// <summary><see cref="SetPlugged(bool)"/> by a player, kept as <see cref="OpenedByUid"/>.</summary>
+  /// <param name="plugged">True to stop the hole, false to break its plug out.</param>
+  /// <param name="byUid">The acting player's uid; empty for nobody. A hole already as asked keeps its opener.</param>
+  public void SetPlugged(bool plugged, string byUid) {
     if (IsPlugged == plugged)
       return;
     IsPlugged = plugged;
+    OpenedByUid = plugged ? "" : byUid;
     if (plugged)
       EndPour();
     _host.MarkDirty(RedrawOnPlug);
@@ -156,9 +166,9 @@ public sealed class TapPort {
 
   #region Serialization
 
-  /// <summary>Declares the plug's and the stream's tree keys on the host's state: <c>plugged</c>,
+  /// <summary>Declares the plug's and the stream's tree keys on the host's state: <c>plugged</c>, <c>openedBy</c>,
   /// <c>streamPouring</c>, <c>streamMetal</c> and <c>streamTemperature</c>. A tree without the plug's key loads
-  /// plugged.</summary>
+  /// plugged; <c>openedBy</c> is absent while <see cref="OpenedByUid"/> is empty.</summary>
   /// <param name="state">The host's state.</param>
   /// <param name="keyPrefix">Put before each key (its first letter raised) for a host of several holes; empty
   /// keeps the plain keys.</param>
@@ -169,6 +179,11 @@ public sealed class TapPort {
       plugged,
       tree => tree.SetBool(plugged, IsPlugged),
       (tree, world) => IsPlugged = tree.GetBool(plugged, true)
+    );
+    state.String(
+      MoltenStream.Key(keyPrefix, "openedBy"),
+      () => OpenedByUid.Length > 0 ? OpenedByUid : null,
+      v => OpenedByUid = v ?? ""
     );
   }
 

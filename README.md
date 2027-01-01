@@ -8,6 +8,8 @@ built on and the tools that build them, in one tree.
 | `lib/` | Expanded Library (`exlib`): the framework mod, its NuGet packages, templates and samples | [lib/README.md](lib/README.md) |
 | `mods/iiex/` | Iron Industry Expanded (`iiex`): a 19th century ironworks, in alpha | [mods/iiex/README.md](mods/iiex/README.md) |
 | `mods/bbm/` | Bagge Blower (`bbm`): a blowing machine for iiex, and the example mod of the library | [mods/bbm/README.md](mods/bbm/README.md) |
+| `mods/ppex/` | Pipes and Power Expanded (`ppex`): pipes, boilers and steam engines | [mods/ppex/README.md](mods/ppex/README.md) |
+| `mods/smex/` | Steelmaking Expanded (`smex`): the hot blast furnace and the Bessemer converter, on ppex | [mods/smex/README.md](mods/smex/README.md) |
 | `tools/exmod/` | `exmod`, the one command line for this repository | [tools/exmod/README.md](tools/exmod/README.md) |
 | `tools/shapes/` | the shape tool: renders shapes and layouts with no game running | [tools/shapes/README.md](tools/shapes/README.md) |
 | `tools/verify/`, `tools/assets/` | `exlib-verify`, the asset checker, and the asset store it reads | |

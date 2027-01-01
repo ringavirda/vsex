@@ -18,51 +18,6 @@ public class ShearHandsTests {
   private const string Drawn = "shear";
   private const string Mirror = "shearmirror";
 
-  // Fails when the mirrored hand takes stock at the drawn hand's cells (mutant: NestOffset or FarEndOffset left at the
-  // drawn hand's sign), or its job is not found.
-  [Theory]
-  [InlineData(Drawn, -1)]
-  [InlineData(Drawn, -2)]
-  [InlineData(Mirror, 1)]
-  [InlineData(Mirror, 2)]
-  public void Either_hand_cuts_stock_offered_at_the_nest_and_the_far_end(
-    string hand,
-    int x
-  ) {
-    var (world, shear, pos) = ShearStationTests.Shear(
-      ShearStationTests.Registry(),
-      hand: hand
-    );
-    using (world) {
-      shear.TryFitBlades(ShearStationTests.Blades(world, 1), out _);
-      ShearStationTests.Turning(world, pos);
-      var block = (BlockShear)world.GetBlock(pos);
-      TestPlayer player = world.Player();
-      player.Hold(ShearStationTests.Stock(world));
-      bool Offer(int at) =>
-        ((IFillerInteractionTarget)block).OnFillerInteractStart(
-          world.World,
-          player.Player,
-          new BlockSelection { Position = pos },
-          pos.AddCopy(at, 0, 0)
-        );
-
-      Offer(-x);
-      Assert.False(shear.IsStroking);
-      Offer(x);
-      Assert.True(shear.IsStroking);
-      Assert.Equal(pos.AddCopy(Math.Sign(x), 0, 0), block.NestCell(pos));
-
-      for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
-        ShearStationTests.Roll(shear, 0.25f);
-      Assert.False(shear.IsStroking);
-      Assert.Contains(
-        world.Drops,
-        d => d.Collectible.Code.ToString() == "iiex:squarebar"
-      );
-    }
-  }
-
   private static JObject Cycle(string hand) =>
     JObject.Parse(
       File.ReadAllText(
@@ -86,8 +41,7 @@ public class ShearHandsTests {
       .First(z => z != null && (frame == 0 || z != 0f))
     ?? 0f;
 
-  // Fails when the mirrored hand's crank keeps the drawn hand's sign, its shaft then drawn against the line's (mutant:
-  // DrawSign without IsMirrored).
+  // Fails when the mirrored hand's shaft is drawn against the line's (mutant: DrawSign without IsMirrored).
   [Theory]
   [InlineData("ns", 0.4f)]
   [InlineData("ns", -0.4f)]
@@ -103,33 +57,33 @@ public class ShearHandsTests {
         hand: hand
       );
       using (world) {
-        shear.DrawCrank(world.World, angle);
-        float frame = ShearCrank.Frame(
-          (float)ReflectionHelpers.GetField(shear, "_drawCrank")!
-        );
-        if (frame > ShearCrank.Frames / 2f)
-          frame -= ShearCrank.Frames;
-        return MathF.Sign(Turned(hand, "Shaft", 1)) * frame;
+        shear.DrawTrain(world.World, angle, MathF.Sign(angle));
+        float turn = shear
+          .DrawnMotion()
+          .Offsets.Single(o => o.Element == "Shaft")
+          .Degrees.Z;
+        return turn > 180f ? turn - 360f : turn;
       }
     }
 
     float drawn = ShownTurn(Drawn);
 
-    Assert.True(MathF.Abs(drawn) > 1f);
+    Assert.Equal(
+      float.RadiansToDegrees(MathF.Abs(angle)),
+      MathF.Abs(drawn),
+      0.01f
+    );
     Assert.Equal(drawn, ShownTurn(Mirror), 0.001f);
   }
 
-  // Fails when the mirrored clip closes the blade the other way or at another frame than the crank counts as the close.
+  // Fails when the mirrored clip closes the blade the other way or at another frame than the eccentric's half turn.
   [Fact]
   public void Either_hands_blade_is_lowest_at_the_close() {
-    float close = Turned(Drawn, "CutterMass", ShearCrank.CloseFrame);
+    int frame = (int)ShearCrank.Frame(ShearCrank.CloseRad);
+    float close = Turned(Drawn, "CutterMass", frame);
 
     Assert.True(close > 10f);
-    Assert.Equal(
-      -close,
-      Turned(Mirror, "CutterMass", ShearCrank.CloseFrame),
-      0.001f
-    );
+    Assert.Equal(-close, Turned(Mirror, "CutterMass", frame), 0.001f);
   }
 
   // Fails when a stage of the mirrored hand asks for another part or count, or draws other elements.

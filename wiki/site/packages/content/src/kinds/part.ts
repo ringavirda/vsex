@@ -35,6 +35,8 @@ export interface PartState {
   facts: PartFact[];
   // What the game says the thing is; empty when it says nothing.
   description: string;
+  // Markdown of the writer's text of this state alone, its headings below level 2; empty when the page shows it elsewhere.
+  text: string;
   // Markdown of what goes wrong with this state, empty when none is written.
   wrong: string;
   // HTML of the recipes that make the state, shown only where the routes know no step of it.
@@ -132,6 +134,7 @@ function panel(
     state.figure,
     `<div><h2 id="${escapeHtml(state.id)}">${escapeHtml(state.name)}</h2><dl class="facts">${facts}</dl></div></div>`,
     state.description === "" ? "" : `<p class="statelead">${escapeHtml(state.description)}</p>`,
+    state.text,
     graph,
     columns.length === 0 ? "" : `<div class="cols">\n\n${columns.join("\n\n")}\n\n</div>`,
     input.states.length < 2

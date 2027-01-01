@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Helpers;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -19,14 +20,15 @@ internal static class ConstructionPayment {
   ) => hotbar.OrderBy(slot => slot == held ? 0 : 1);
 
   /// <summary>What a stage would take from the hotbar, and what keeps it from being paid.</summary>
-  /// <param name="Takes">The count taken from each slot; a slot may appear once per ingredient.</param>
+  /// <param name="Takes">The count taken from each slot and the index of the ingredient it pays; a slot may
+  /// appear once per ingredient.</param>
   /// <param name="Stored">The variant paid under each stored key; an any-of's is the collectible code.</param>
   /// <param name="Short">The first ingredient, in listed order, that <paramref name="Takes"/> does not cover,
   /// by its index, with the count still needed; null when the stage is paid in full.</param>
   /// <param name="Mixed">A stored key that only two variants together would cover, with those two; null when
   /// there is none.</param>
   internal sealed record Allotment(
-    IReadOnlyList<(ItemSlot Slot, int Count)> Takes,
+    IReadOnlyList<(ItemSlot Slot, int Count, int Ingredient)> Takes,
     IReadOnlyDictionary<string, string> Stored,
     (int Ingredient, int Quantity)? Short,
     (string Key, string First, string Second)? Mixed
@@ -45,7 +47,7 @@ internal static class ConstructionPayment {
   ) {
     List<ItemSlot> slots = [.. hotbar.Where(s => !s.Empty)];
     int[] left = [.. slots.Select(s => s.Itemstack.StackSize)];
-    var takes = new List<(ItemSlot, int)>();
+    var takes = new List<(ItemSlot, int, int)>();
     var stored = new Dictionary<string, string>();
     (int Ingredient, int Quantity)? missing = null;
     (string, string, string)? mixed = null;
@@ -105,7 +107,7 @@ internal static class ConstructionPayment {
         int num = System.Math.Min(need, left[i]);
         if (num <= 0)
           break;
-        takes.Add((slots[i], num));
+        takes.Add((slots[i], num, k));
         left[i] -= num;
         need -= num;
       }
@@ -164,7 +166,7 @@ internal static class ConstructionPayment {
       var code = new AssetLocation(variant);
       CollectibleObject? paid =
         (CollectibleObject?)world.GetItem(code) ?? world.GetBlock(code);
-      return paid == null ? variant : new ItemStack(paid).GetName();
+      return paid == null ? variant : ForeignAsk.NameOf(paid);
     }
     // The game words a wood or metal as material-, a rock as rock-, and has none for a refractory tier.
     foreach (

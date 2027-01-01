@@ -5,6 +5,7 @@ import path from "node:path";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkDirective from "remark-directive";
+import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
@@ -177,6 +178,7 @@ describe("the guide's blocks", () => {
     const errors: string[] = [];
     const file = await unified()
       .use(remarkParse)
+      .use(remarkGfm)
       .use(remarkDirective)
       .use(guideDirectives, { errors, page: "guide/x", ...(wrong === undefined ? {} : { wrong }) })
       .use(remarkRehype, { allowDangerousHtml: true })
@@ -236,6 +238,52 @@ describe("the guide's blocks", () => {
     const result = await render(":::need\n- a\n:::\n\n:::have\n- b\n:::\n");
     expect(result.html.match(/class="need"/g)).toHaveLength(1);
     expect(result.html).toContain('class="pair"');
+  });
+
+  const TABLE = "| Part | How many | Where made | What for |\n|---|---|---|---|\n| Plate | 93 | Floor flask | |\n";
+
+  // Fails if a table in :::need stays a prose table, a group stays a heading of the page or the box stays two columns.
+  it("sets a table in :::need as the rows of a list with its groups and remarks", async () => {
+    const result = await render(`:::need\n### Hearth\n\n${TABLE}\nStart early.\n\n### Roof\n\n${TABLE}:::\n\n:::have\n- b\n:::\n`);
+    expect(result.errors).toEqual([]);
+    expect(result.html).toContain('<div class="need tabled">');
+    expect(result.html).toContain('<p class="need-group">Hearth</p>');
+    expect(result.html).toContain('<p class="need-note">Start early.</p>');
+    expect(result.html.match(/<table class="need-list">/g)).toHaveLength(1);
+    expect(result.html.match(/<table class="need-list unnamed">/g)).toHaveLength(1);
+    expect(result.html).not.toContain("<h3");
+  });
+
+  // Fails if a plain list in :::need takes the table's box.
+  it("keeps a plain :::need as a list", async () => {
+    const result = await render(":::need\n- a\n:::\n");
+    expect(result.html).toContain('<div class="need">');
+    expect(result.html).not.toContain("need-list");
+  });
+
+  // Fails if a cell loses the column name a narrow screen shows, or an empty one gets it.
+  it("names the column of each filled cell after the number", async () => {
+    const result = await render(`:::need\n${TABLE}:::\n`);
+    expect(result.html).toContain('<td data-label="Where made">Floor flask</td>');
+    expect(result.html).not.toContain('data-label="What for"');
+    expect(result.html).not.toContain('data-label="How many"');
+  });
+
+  // Fails if a group cannot leave out what for.
+  it("takes a :::need table without its last column", async () => {
+    const result = await render(":::need\n| Part | How many | Where made |\n|---|---|---|\n| Plate | 93 | Floor flask |\n:::\n");
+    expect(result.errors).toEqual([]);
+  });
+
+  // Fails if a table in :::need with a column too few, too many, of another name or short in one row passes.
+  it.each([
+    "| Part | How many |\n|---|---|\n| Plate | 93 |",
+    "| Part | How many | Where made | What for | Note |\n|---|---|---|---|---|\n| Plate | 93 | Anvil | Roof | - |",
+    "| Part | How many | What for |\n|---|---|---|\n| Plate | 93 | Roof |",
+    "| Part | How many | Where made | What for |\n|---|---|---|---|\n| Plate | 93 | Anvil |"
+  ])("makes a :::need table of other columns an error: %s", async (table) => {
+    const result = await render(`:::need\n${table}\n:::\n`);
+    expect(result.errors).toEqual(["guide/x: a table in :::need has the columns Part, How many, Where made, What for, the last one if needed"]);
   });
 
   // Fails if a step list loses its own first number, so a second list counts on from the first.

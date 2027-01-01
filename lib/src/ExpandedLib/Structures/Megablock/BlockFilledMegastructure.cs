@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ExpandedLib.Assembling;
 using ExpandedLib.Blocks;
+using ExpandedLib.Helpers;
 using ExpandedLib.Registries;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -73,17 +74,68 @@ public class BlockFilledMegastructure
 
   /// <summary>Answers a click on the principal's own cell: through <see cref="IClickPipelineHost.Clicks"/>
   /// for a block that is one, else as any block does. A host also swallows a Ctrl click with an art-pigment item
-  /// held that the pipeline passed, so the cell gets no decor.</summary>
+  /// held that the pipeline passed, so the cell gets no decor. A click with a held block that nothing takes is kept
+  /// from a face the layout's <c>attachFaces</c> of the cell leave out.</summary>
   /// <returns>True when the click was taken, refused or swallowed; false leaves it to the held item.</returns>
   public override bool OnBlockInteractStart(
     IWorldAccessor world,
     IPlayer byPlayer,
     BlockSelection blockSel
   ) =>
-    this is IClickPipelineHost host
-      ? host.Clicks.Run(world, byPlayer, blockSel, null)
-        || BlockStructureFiller.HoldsArtPigment(byPlayer)
-      : base.OnBlockInteractStart(world, byPlayer, blockSel);
+    (
+      this is IClickPipelineHost host
+        ? host.Clicks.Run(world, byPlayer, blockSel, null)
+          || BlockStructureFiller.HoldsArtPigment(byPlayer)
+        : base.OnBlockInteractStart(world, byPlayer, blockSel)
+    ) || KeepsOff(world, byPlayer, blockSel);
+
+  private bool KeepsOff(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockSelection blockSel
+  ) =>
+    byPlayer.InventoryManager?.ActiveHotbarSlot?.Itemstack
+      is { Block: { } held, Collectible: not BlockLiquidContainerBase }
+    && OwnFaces is { } letters
+    && !letters.Contains(blockSel.Face.Code[0])
+    && !(
+      this is IFillerInteractionTarget attacher
+      && attacher.AttachesHeldBlock(
+        world,
+        held,
+        blockSel.Position,
+        blockSel.Position,
+        blockSel.Face
+      )
+    )
+    && BlockStructureFiller.Swallows(this, world, byPlayer, held, blockSel);
+
+  // The letters the layout lists for the principal's own cell, turned with the block; null for none.
+  private string? OwnFaces =>
+    BlockLayouts.PrincipalAttachFaces(this) is { } north
+      ? ExOrientation.RotateFaceLetters(north, StructureAngle)
+      : null;
+
+  /// <summary>Whether a block that needs a support stands on a face of the principal's own cell.</summary>
+  /// <returns>With <c>attachFaces</c> on the cell in the layout, whether they list the face and the cell's collision
+  /// boxes cover it whole; without, as any block answers.</returns>
+  public override bool CanAttachBlockAt(
+    IBlockAccessor blockAccessor,
+    Block block,
+    BlockPos pos,
+    BlockFacing blockFace,
+    Cuboidi? attachmentArea = null
+  ) =>
+    OwnFaces is { } letters
+      ? letters.Contains(blockFace.Code[0])
+        && FillerFaces.Covers(GetCollisionBoxes(blockAccessor, pos), blockFace)
+      : base.CanAttachBlockAt(
+        blockAccessor,
+        block,
+        pos,
+        blockFace,
+        attachmentArea
+      );
 
   #region Press
 
@@ -211,10 +263,11 @@ public class BlockFilledMegastructure
     StructureFillers.FootprintCells((IFillerHost)this, pos, StructureAngle);
 
   /// <summary>The footprint cells a principal at <paramref name="pos"/> takes in
-  /// <paramref name="world"/>: unless overridden, the whole footprint and the
-  /// <see cref="IClaimedCells.ClaimedCells"/> of the block entity there. <see cref="HasRoom"/> checks
-  /// them, <see cref="OnBlockPlaced"/> fills them, and <see cref="OnBlockRemoved"/> clears those of them
-  /// still linked to this principal.</summary>
+  /// <paramref name="world"/>: unless overridden, the whole footprint, the
+  /// <see cref="IClaimedCells.ClaimedCells"/> of the block entity there and the cells of its refits.</summary>
+  /// <remarks>A refit's cells count once it is begun, and each port is open or shut as the refits leave it.
+  /// <see cref="HasRoom"/> checks the cells, <see cref="OnBlockPlaced"/> fills them, and
+  /// <see cref="OnBlockRemoved"/> clears those of them still linked to this principal.</remarks>
   protected virtual List<FillerCell> ReservedCells(
     IWorldAccessor world,
     BlockPos pos
@@ -222,7 +275,7 @@ public class BlockFilledMegastructure
     List<FillerCell> cells = FootprintCells(pos);
     if (world.BlockAccessor.GetBlockEntity(pos) is IClaimedCells claimed)
       cells.AddRange(claimed.ClaimedCells);
-    return cells;
+    return RefitCells.Stand(world, this, pos, cells);
   }
 
   /// <summary><see cref="ReservedCells"/> for the aiming preview and the harness that places this block by the

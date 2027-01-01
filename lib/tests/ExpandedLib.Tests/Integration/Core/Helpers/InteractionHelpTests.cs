@@ -1,25 +1,45 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Runtime.CompilerServices;
+using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Testing;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.Client.NoObf;
 using Xunit;
 
 namespace ExpandedLib.Tests;
 
 /// <summary>The interaction help is composed again for the held item as a player changes it.</summary>
+[Collection("WorldState")]
 public class InteractionHelpTests {
   // Stands for the game's help HUD, which the mod system finds by its type's name.
-  private sealed class HudElementInteractionHelp(ICoreClientAPI capi)
-    : GuiDialog(capi) {
+  private sealed class HudElementInteractionHelp : GuiDialog {
     public int Composed;
+    public Block? Aimed;
+
+    // Named as the game's, which the mod system reads by its name.
+    private readonly DrawWorldInteractionUtil wiUtil;
+
+    public HudElementInteractionHelp(ICoreClientAPI capi)
+      : base(capi) {
+      Lines = new DlgComposers(this);
+      wiUtil = new DrawWorldInteractionUtil(capi, Lines, "-placedBlock");
+      Lines["worldInteractionHelp-placedBlock"] = (GuiComposer)
+        RuntimeHelpers.GetUninitializedObject(typeof(GuiComposer));
+    }
+
+    public DlgComposers Lines { get; }
 
     public override string ToggleKeyCombinationCode => null!;
 
-    private void ComposeBlockWorldInteractionHelp() => Composed++;
+    private void ComposeBlockWorldInteractionHelp() {
+      Composed++;
+      Aimed?.GetPlacedBlockInteractionHelp(null!, null!, null!);
+    }
   }
 
   private static Item Tool(ICoreAPI api, string path, int id) {
@@ -77,6 +97,13 @@ public class InteractionHelpTests {
     Assert.NotNull(compose);
     Assert.Same(hud, compose.Target);
     Assert.Equal("ComposeBlockWorldInteractionHelp", compose.Method.Name);
+    Assert.Equal(
+      typeof(DrawWorldInteractionUtil),
+      game.GetField(
+        "wiUtil",
+        BindingFlags.NonPublic | BindingFlags.Instance
+      )?.FieldType
+    );
   }
 
   // Fails when AfterActiveSlotChanged is not hooked, or a second report of one change composes again.
@@ -142,5 +169,48 @@ public class InteractionHelpTests {
     rig.Select(1);
 
     Assert.Equal(0, rig.Hud.Composed);
+  }
+
+  // Fails when the help of a block that throws comes out of the slot event, which ends the client: the handlers
+  // after it are not reached. The game asks on a new aim only, so an exception for one held item alone is met here.
+  [Fact]
+  public void A_block_whose_help_throws_is_logged_and_the_event_goes_on() {
+    ILogger? before = ExDefinitions.Logger;
+    var log = new RecordingLogger();
+    log.Expect(EnumLogType.Error, "othermod:help");
+    ExDefinitions.Logger = log;
+    ForeignAsk.ResetForWorld();
+    try {
+      var rig = new Rig();
+      rig.Hud.Aimed = TestBlocks.Configure(
+        new ForeignAskTests.HostileBlock(),
+        "othermod:help",
+        95
+      );
+      rig.Api.World.Player.CurrentBlockSelection.Returns(
+        new BlockSelection { Block = rig.Hud.Aimed }
+      );
+      rig.Api.World.Player.CurrentEntitySelection.Returns(
+        (EntitySelection)null!
+      );
+      int after = 0;
+      rig.Api.Event.AfterActiveSlotChanged += _ => after++;
+
+      rig.Select(1);
+      rig.Select(0);
+
+      Assert.Equal(2, rig.Hud.Composed);
+      Assert.Equal(2, after);
+      Assert.False(
+        rig.Hud.Lines.ContainsKey("worldInteractionHelp-placedBlock")
+      );
+      Assert.Single(
+        log.Errors,
+        e => e.Contains("The interaction help of othermod:help")
+      );
+    } finally {
+      ExDefinitions.Logger = before;
+      ForeignAsk.ResetForWorld();
+    }
   }
 }

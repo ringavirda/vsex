@@ -556,7 +556,7 @@ internal static class HandAssemblyPlay {
         ctx,
         world,
         player,
-        spec.Fastener,
+        spec.FirstFastener,
         cost - ExCarried.Count(player, spec.Fastener)
       );
   }

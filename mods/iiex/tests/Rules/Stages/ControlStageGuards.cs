@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
+using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using Newtonsoft.Json.Linq;
 using Xunit;
@@ -11,21 +12,35 @@ namespace IronIndustryExpanded.Tests;
 /// hidden on the finished machine.</summary>
 public class ControlStageGuards {
   /// <summary>One line per control of <paramref name="def"/> whose stage is not below its construction's stage
-  /// count, as <c>code control: stage s of n</c>; empty when the block has no controls or no construction.</summary>
+  /// count, or whose refit stage no refit has, as <c>code control: stage s of n</c>; empty when the block has no controls or no construction.</summary>
   public static List<string> Findings(JObject def) {
-    JToken? stages = def["entityBehaviors"]
+    JToken? construction = def["entityBehaviors"]
       ?.FirstOrDefault(b => (string?)b["name"] == "ExRightClickConstructable")
-      ?["properties"]?["stages"];
+      ?["properties"];
     if (
-      stages is not JArray list
+      construction?["stages"] is not JArray list
       || def["attributes"]?["controls"] is not JArray controls
     )
       return [];
 
+    int[] refits =
+    [
+      .. (construction["refits"] ?? new JArray()).Select(r =>
+        ((JArray)r["stages"]!).Count
+      ),
+    ];
+    bool Has(int stage) =>
+      StagePoint.IsRefit(stage)
+        ? Enumerable
+          .Range(0, refits.Length)
+          .Any(r =>
+            stage > StagePoint.Of(r, 0) && stage <= StagePoint.Of(r, refits[r])
+          )
+        : stage < list.Count;
     return
     [
       .. controls
-        .Where(c => ((int?)c["stage"] ?? 0) >= list.Count)
+        .Where(c => !Has((int?)c["stage"] ?? 0))
         .Select(c =>
           $"{(string?)def["code"]} {(string?)c["id"]}: stage {(int?)c["stage"]} of {list.Count}"
         ),
@@ -48,12 +63,18 @@ public class ControlStageGuards {
     Assert.True(wrong.Count == 0, string.Join("\n", wrong));
   }
 
-  // Fails when Findings passes a stage equal to the stage count, flags the last stage, or reads a block with no
-  // construction.
+  // Fails when Findings passes a stage equal to the stage count or past a refit's last, flags the last stage of
+  // either, or reads a block with no construction.
   [Fact]
   [PlantedDefect(typeof(ControlStageGuards), nameof(Findings))]
   public void A_control_past_the_last_stage_is_refused() {
     JObject Def(int stageCount, params int[] controlStages) =>
+      Refitted(stageCount, [], controlStages);
+    JObject Refitted(
+      int stageCount,
+      int[] refitStages,
+      params int[] controlStages
+    ) =>
       new() {
         ["code"] = "m",
         ["entityBehaviors"] = new JArray(
@@ -62,6 +83,13 @@ public class ControlStageGuards {
             ["properties"] = new JObject {
               ["stages"] = new JArray(
                 Enumerable.Range(0, stageCount).Select(_ => new JObject())
+              ),
+              ["refits"] = new JArray(
+                refitStages.Select(n => new JObject {
+                  ["stages"] = new JArray(
+                    Enumerable.Range(0, n).Select(_ => new JObject())
+                  ),
+                })
               ),
             },
           }
@@ -78,6 +106,10 @@ public class ControlStageGuards {
     Assert.Equal(
       ["m c1: stage 3 of 3", "m c2: stage 4 of 3"],
       Findings(Def(3, 2, 3, 4))
+    );
+    Assert.Equal(
+      ["m c2: stage 260 of 3", "m c4: stage 514 of 3", "m c5: stage 769 of 3"],
+      Findings(Refitted(3, [3, 1], 257, 259, 260, 513, 514, 769))
     );
     Assert.Empty(
       Findings(

@@ -101,6 +101,55 @@ public partial class BlockPuddlingHearth
     PuddlingCourse.Redraw(world, blockPos, this);
   }
 
+  /// <summary>Sets the hearth; ironed courses it makes one keep one iron and drop the others, see
+  /// <see cref="PaidIron"/>.</summary>
+  public override bool DoPlaceBlock(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockSelection blockSel,
+    ItemStack byItemStack
+  ) =>
+    PaidIron.Place(
+      world,
+      blockSel.Position,
+      byPlayer,
+      () => base.DoPlaceBlock(world, byPlayer, blockSel, byItemStack),
+      PuddlingCourse.Cells(blockSel.Position, this)
+    );
+
+  /// <summary>Breaks the hearth; a course over it that falls apart keeps one iron, see <see cref="PaidIron"/>.</summary>
+  public override void OnBlockBroken(
+    IWorldAccessor world,
+    BlockPos pos,
+    IPlayer? byPlayer,
+    float dropQuantityMultiplier = 1f
+  ) =>
+    PaidIron.Break(
+      world,
+      pos,
+      byPlayer,
+      () => base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier),
+      PuddlingCourse.Cells(pos, this)
+    );
+
+  /// <summary>As <see cref="OnBlockBroken"/>, in a blast.</summary>
+  public override void OnBlockExploded(
+    IWorldAccessor world,
+    BlockPos pos,
+    BlockPos explosionCenter,
+    EnumBlastType blastType,
+    string ignitedByPlayerUid
+  ) {
+    PaidIron.Explode(world, pos, PuddlingCourse.Cells(pos, this));
+    base.OnBlockExploded(
+      world,
+      pos,
+      explosionCenter,
+      blastType,
+      ignitedByPlayerUid
+    );
+  }
+
   /// <summary>Redraws the ring over the hearth as a ring with no hearth under it.</summary>
   public override void OnBlockRemoved(IWorldAccessor world, BlockPos pos) {
     base.OnBlockRemoved(world, pos);
@@ -330,7 +379,7 @@ public partial class BlockPuddlingHearth
                 .Layer(
                   2,
                   """
-                  + +
+                  # #
                   . .
                   # #
                   """
@@ -340,14 +389,9 @@ public partial class BlockPuddlingHearth
                   """
                   . .
                   . .
-                  + +
+                  # #
                   """
                 )
-            )
-            .Derive(
-              PuddlingFurnaceLayout.Draw,
-              "iiex:furnace-puddlinghearth",
-              PuddlingFurnaceLayout.Parts
             )
             .InHand(mirrored)
         )
@@ -443,6 +487,7 @@ public partial class BlockPuddlingHearth
     AssetLocation? held = click.Held?.Collectible?.Code;
     if (
       Furnace(click) is not { IsConstructed: false }
+      || click.PaysStage
       || !(
         Holds(held, FettleItemDefinitions.Code)
         || Holds(held, ItemPig.Code)
@@ -484,7 +529,7 @@ public partial class BlockPuddlingHearth
         return ClickAnswer.Refused("iiex-tap-plugneedsrabble");
       if (furnace.BreakOutRefusal() is { } refusal)
         return ClickAnswer.Refused(refusal);
-      furnace.SetPlugged(false);
+      furnace.SetPlugged(false, byPlayer.PlayerUID);
       FurnaceTapVerbs.RefundPlugClay(world, byPlayer, clicked);
       ExSounds.PlayAt(world, clicked, ExSounds.StoneCrush, byPlayer);
       return ClickAnswer.Taken;

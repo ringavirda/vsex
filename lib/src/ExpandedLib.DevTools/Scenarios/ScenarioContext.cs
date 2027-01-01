@@ -192,6 +192,11 @@ internal sealed class ScenarioContext(
     Touched.Add(local.Copy());
   }
 
+  /// <summary>Has the neighbours of the plot-local cell told of its change, on the server's next tick; the block
+  /// accessor's own set tells none.</summary>
+  public void TellNeighbours(BlockPos local) =>
+    world.BlockAccessor.TriggerNeighbourBlockUpdate(setup.Absolute(local));
+
   // As a player's placement joins: WasPlaced with a null face searches only the horizontals, and an
   // angled gear ignores it.
   private void Join(BlockMPBase power, BlockPos at) {

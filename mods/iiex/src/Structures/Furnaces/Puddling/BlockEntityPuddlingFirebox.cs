@@ -274,8 +274,10 @@ public class BlockEntityPuddlingFirebox
   private (string Elements, Shape Shape)? _heatShape;
 
   float? IGlowsWithHeat.HeatOf(string path) =>
-    BedLit && path.StartsWith("Coke/", StringComparison.Ordinal)
-      ? Furnace?.InternalTemperature
+    BedLit
+    && path.StartsWith("Coke/", StringComparison.Ordinal)
+    && Furnace is { } furnace
+      ? HeatGlow.Burning(furnace.InternalTemperature)
       : null;
 
   private void Snapshot() {

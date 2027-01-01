@@ -141,7 +141,7 @@ public class HollowFireFitTests {
 
   // Fails when the refusal of a locale leaves out a family the fire takes.
   [Theory]
-  [InlineData("iiex:headingrod", "stock", "прокат", "прокат")]
+  [InlineData("iiex:headingrod", "bars", "полосы", "смуги")]
   [InlineData("game:ingot-iron", "ingots", "слитки", "злитки")]
   [InlineData("game:metalplate-iron", "plates", "пластины", "пластини")]
   [InlineData("game:ironbloom", "blooms", "блюмы", "блюми")]
@@ -150,7 +150,7 @@ public class HollowFireFitTests {
     "game:anvilface-iron",
     "anvil faces",
     "плиты наковальни",
-    "ковадлові плити"
+    "плити ковадла"
   )]
   [InlineData("game:workitem-iron", "work items", "поковки", "поковки")]
   public void The_refusal_names_what_the_fire_takes(

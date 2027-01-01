@@ -48,6 +48,14 @@ public class DeadKeyTests {
       .SelectMany(place => new[] { place + "X", place + "Y", place + "Z" }),
   ];
 
+  // Read by every construction, written only once a refit of the block is marked.
+  private const string Refits = "refits";
+
+  // Read by every construction, written only while a stage stands built free.
+  private const string FreeStages = "freeStages";
+
+  private static readonly string[] WrittenOnDemand = [Refits, FreeStages];
+
   private static readonly Dictionary<string, string> Pinned = new() {
     ["BlockEntityAxleWall unread g"] = ClientOnly,
     ["BlockEntityAxleWall unread turnDirFromFacing"] = ClientOnly,
@@ -94,6 +102,8 @@ public class DeadKeyTests {
     ["BlockEntityShaper unread inventory/qslots"] = Slots,
     ["BlockEntityShear unread inventory/qslots"] = Slots,
     ["BlockEntityShear unwritten shearRemaining"] = ShearStroke,
+    ["BlockEntitySmokeStackIntake unwritten draught"] =
+      "written only while the stack draws",
     ["BlockEntityStructureFiller unwritten cboxes"] =
       "written only with collision boxes",
     ["BlockEntityStructureFiller unwritten hostedBehaviors"] =
@@ -128,12 +138,20 @@ public class DeadKeyTests {
       OldPlaces.FirstOrDefault(old => key.EndsWith(" unwritten " + old));
     string[] unpinned =
     [
-      .. found.Except(Pinned.Keys).Where(key => OldPlace(key) == null),
+      .. found
+        .Except(Pinned.Keys)
+        .Where(key =>
+          OldPlace(key) == null
+          && !WrittenOnDemand.Any(k => key.EndsWith(" unwritten " + k))
+        ),
     ];
     string[] gone =
     [
       .. Pinned.Keys.Except(found),
       .. OldPlaces.Except(found.Select(OldPlace)),
+      .. WrittenOnDemand.Where(r =>
+        !found.Any(key => key.EndsWith(" unwritten " + r))
+      ),
     ];
     Assert.True(
       unpinned.Length == 0 && gone.Length == 0,

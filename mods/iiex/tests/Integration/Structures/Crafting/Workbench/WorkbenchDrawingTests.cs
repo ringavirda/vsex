@@ -902,6 +902,9 @@ public class WorkbenchTopTests(WorkbenchTopTests.BenchWorld shared)
 
   private const string Straight = "iiex:molten canal (straight, fire brick)";
 
+  // One hammer step, and a product of more than one.
+  private const string Piping = "iiex:piping (straight)";
+
   private const string Frame = "iiex:lathe (from diagram)";
 
   private static readonly string[] FrameUsed =
@@ -2434,7 +2437,7 @@ public class WorkbenchTopTests(WorkbenchTopTests.BenchWorld shared)
     TestPlayer holder = TestPlayer.Create(world);
     SeeAs(holder);
     try {
-      var (server, twin, _) = StandLaid();
+      var (server, twin, _) = StandLaid(recipe: Recipe(Piping), layout: Piping);
       var client = (BlockEntityWorkbench)twin.Twin;
       twin.Sync();
       Assert.True(Drawn(twin) > 0);
@@ -2459,10 +2462,11 @@ public class WorkbenchTopTests(WorkbenchTopTests.BenchWorld shared)
         .Select(s => s.Itemstack),
     ];
 
+  private GridRecipe Recipe(string recipe) =>
+    shared.World.World.GridRecipes.First(r => r.Name.ToString() == recipe);
+
   private ItemStack Product(string recipe) =>
-    shared
-      .World.World.GridRecipes.Single(r => r.Name.ToString() == recipe)
-      .Output.ResolvedItemStack;
+    Recipe(recipe).Output.ResolvedItemStack;
 
   // Fails when a finished one-step craft leaves its products in the output slot: the player gets nothing.
   [Fact]
@@ -2471,8 +2475,8 @@ public class WorkbenchTopTests(WorkbenchTopTests.BenchWorld shared)
     TestPlayer holder = TestPlayer.Create(world);
     SeeAs(holder);
     try {
-      var (server, _, _) = StandLaid();
-      ItemStack made = Product(Straight);
+      var (server, _, _) = StandLaid(recipe: Recipe(Piping), layout: Piping);
+      ItemStack made = Product(Piping);
 
       holder.Interact(server.Pos, Hammer(world), seconds: 2.2f);
 
@@ -2494,13 +2498,13 @@ public class WorkbenchTopTests(WorkbenchTopTests.BenchWorld shared)
     TestPlayer holder = TestPlayer.Create(world);
     SeeAs(holder);
     try {
-      var (server, twin, _) = StandLaid();
+      var (server, twin, _) = StandLaid(recipe: Recipe(Piping), layout: Piping);
       twin.Sync();
       Item stick = world.World.GetItem(new AssetLocation("game:stick"));
       Item rod = world.World.GetItem(new AssetLocation("game:rod-iron"));
       for (int i = 0; i < holder.Hotbar.Count; i++)
         holder.Hotbar[i].Itemstack = new ItemStack(i % 2 == 0 ? stick : rod, 1);
-      ItemStack made = Product(Straight);
+      ItemStack made = Product(Piping);
 
       holder.Interact(server.Pos, Hammer(world), seconds: 2.2f);
 

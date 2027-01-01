@@ -44,11 +44,11 @@ public sealed class ProcessTextExportTests {
       ((JObject)built["items"]!).Properties().Select(p => p.Name)
     );
     Assert.Equal(
-      "worked, into a plate",
+      "worked, into 1x plate",
       (string?)built["items"]!["t:blank"]!["ingredientFor"]![0]!["head"]
     );
     Assert.Equal(
-      "a second plate, worked",
+      "1x second plate, worked",
       (string?)built["items"]!["t:blank"]!["createdBy"]![0]!["head"]
     );
   }
@@ -105,7 +105,7 @@ public sealed class ProcessTextExportTests {
 
       File.WriteAllText(
         path,
-        File.ReadAllText(path).Replace("into a plate", "into a sheet")
+        File.ReadAllText(path).Replace("into 1x plate", "into a sheet")
       );
 
       Assert.Contains("differs", ProcessTextExport.Compare(path, built));

@@ -427,6 +427,8 @@ public class WikiRoutesGuards(
         2
       )
     );
+    values[nameof(LedgerBook.MaxChoices)] = LedgerBook.MaxChoices;
+    values[nameof(LedgerBook.MaxHeads)] = LedgerBook.MaxHeads;
     values[nameof(LedgerBook.MaxCount)] = LedgerBook.MaxCount;
     values[nameof(LedgerBook.MaxOpen)] = LedgerBook.MaxOpen;
     return new JObject {

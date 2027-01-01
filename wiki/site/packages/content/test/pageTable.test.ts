@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,7 @@ let temp: string;
 
 interface Built {
   current: PageIndex;
-  later: PageIndex;
+  former: Record<string, string>;
   errors: string[];
 }
 
@@ -77,8 +77,6 @@ async function buildTable(name: string, table: string, drawings = ""): Promise<B
     await writeFile(path.join(workspace, "wiki/drawings/items/rod-proposed.json"), "{}");
   }
   await writeFile(path.join(docs, "iiex/_generated/releases.json"), JSON.stringify({ later: [] }));
-  await mkdir(path.join(docs, "iiex-later"), { recursive: true });
-  await writeFile(path.join(docs, "iiex-later/Home.md"), "# Coming next\n\nWhat the release leaves out.\n");
   await mkdir(path.join(docs, "iiex/design"), { recursive: true });
   await writeFile(path.join(docs, "iiex/design/pig.md"), "---\npublic: true\nmods: [iiex]\n---\n# Pig\n\nPig iron is cast.\n");
   resetRenderCacheForTest();
@@ -95,7 +93,7 @@ async function buildTable(name: string, table: string, drawings = ""): Promise<B
   resetRenderCacheForTest();
   return {
     current: (await readBuilt(path.join(outDir, "current", "iiex", "index.json"))) as PageIndex,
-    later: (await readBuilt(path.join(outDir, "preview", "iiex", "index.json"))) as PageIndex,
+    former: JSON.parse(await readFile(path.join(outDir, "current", "iiex", "former.json"), "utf8")) as Record<string, string>,
     errors: result.errors
   };
 }
@@ -168,20 +166,18 @@ describe("a page table", () => {
     expect(good.current.pages.map((page) => page.slug)).toContain("notation");
   });
 
-  // Fails if the old family and structure slugs do not lead to the page and state that hold the family.
-  it("sends the old addresses of the later side to the page and state of the table", () => {
-    const redirects = good.later.redirects ?? {};
-    expect(redirects["items/rivet"]).toBe("/current/iiex/parts/fastening/#rivet");
-    expect(redirects["items/fastener"]).toBe("/current/iiex/parts/fastening/#fastener");
-    expect(redirects["blocks/furnace/core"]).toBe("/current/iiex/machines/furnace/");
-    expect(redirects["structures/core"]).toBe("/current/iiex/machines/furnace/");
+  // Fails if the old family and structure slugs do not lead from the former route to the page and state that hold the family.
+  it("sends the old addresses of the former route to the page and state of the table", () => {
+    expect(good.former["/preview/iiex/items/rivet/"]).toBe("/current/iiex/parts/fastening/#rivet");
+    expect(good.former["/preview/iiex/items/fastener/"]).toBe("/current/iiex/parts/fastening/#fastener");
+    expect(good.former["/preview/iiex/blocks/furnace/core/"]).toBe("/current/iiex/machines/furnace/");
+    expect(good.former["/preview/iiex/structures/core/"]).toBe("/current/iiex/machines/furnace/");
   });
 
-  // Fails if the later side builds the design pages again instead of answering for the current side's.
-  it("builds the design pages under the current side only", () => {
+  // Fails if the design pages are not built, or their former address is lost.
+  it("builds the design pages and answers for their former address", () => {
     expect(good.current.pages.map((page) => page.slug)).toContain("design/pig");
-    expect(good.later.pages.map((page) => page.slug)).not.toContain("design/pig");
-    expect(good.later.redirects?.["design/pig"]).toBe("/current/iiex/design/pig/");
+    expect(good.former["/preview/iiex/design/pig/"]).toBe("/current/iiex/design/pig/");
   });
 
   // Fails if a family left off the table builds clean.

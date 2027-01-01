@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
+using ExpandedLib.Shapes.Checks;
 using Newtonsoft.Json.Linq;
 
 namespace ExpandedLib.Shapes.Ops.Boxes;
@@ -70,13 +71,10 @@ public static class LayoutDoc {
         (c, i) => ReadCell((JObject)c, Stage, $"/cells/{i}", sources)
       ),
     ];
-    cells.Sort(
-      (a, b) =>
-        (a.X, a.Y, a.Z) == (0, 0, 0) ? -1
-        : (b.X, b.Y, b.Z) == (0, 0, 0) ? 1
-        : 0
-    );
-    ImmutableList<Cell> doc = [.. cells];
+    ImmutableList<Cell> doc =
+    [
+      .. cells.OrderBy(c => (c.X, c.Y, c.Z) == (0, 0, 0) ? 0 : 1),
+    ];
     return new BoxDoc(
       sheet?.Code ?? "",
       sheet?.ReadOnly != null,
@@ -118,11 +116,11 @@ public static class LayoutDoc {
       y = (int)cell["at"]![1]!,
       z = (int)cell["at"]![2]!;
     bool emptied = (bool?)cell["emptied"] ?? false;
-    List<Entry> collision = emptied ? [] : Entries(cell["collision"], stage);
+    List<Entry> collision = Entries(cell["collision"], stage);
     if (cell["collision"] == null && !emptied)
       collision = [new Entry(Cube, 0, null, false)];
     List<Entry>? selection =
-      cell["selection"] == null && !emptied
+      cell["selection"] == null && !(emptied && cell["collision"] == null)
         ? null
         : Entries(cell["selection"], stage);
 
@@ -263,15 +261,25 @@ public static class LayoutDoc {
       y,
       z,
       (bool?)cell["pinned"] ?? false,
-      selection == null && !emptied,
+      selection == null,
       [.. boxes],
       collides.ToImmutable(),
-      next
+      next,
+      (string?)cell["attachFaces"]
     );
   }
 
   private static DocBox Probe(Entry e) =>
     new("", BoxKind.Selection, e.Box, null, null, e.Stage, e.Until);
+
+  /// <summary>Whether every box of <paramref name="c"/> starts at a refit's stage, so that the cell can stand
+  /// emptied.</summary>
+  /// <param name="c">The cell.</param>
+  /// <param name="stages">The stage names of the layout file.</param>
+  internal static bool OfRefits(Cell c, IReadOnlyList<string> stages) =>
+    c.Boxes.All(b =>
+      b.Stage > 0 && DefinitionLayouts.RefitOf(stages[b.Stage]) != null
+    );
 
   /// <summary>The layout file's entry for a cell, from the cell's boxes.</summary>
   /// <param name="c">The cell.</param>
@@ -296,8 +304,10 @@ public static class LayoutDoc {
     }
 
     bool empty = c.Boxes.Count == 0;
+    bool held = (bool?)was?["emptied"] == true && OfRefits(c, stages);
+    PutFaces(o, c.AttachFaces);
     Put("pinned", c.Pinned ? true : null);
-    Put("emptied", empty ? true : null);
+    Put("emptied", empty || held ? true : null);
     List<DocBox> body =
     [
       .. c.Boxes.Where(b => b.Kind is BoxKind.Body or BoxKind.Collision),
@@ -370,6 +380,15 @@ public static class LayoutDoc {
     }
     Put("doors", doors);
     return o;
+  }
+
+  /// <summary>Puts a cell's face letters into its layout file entry, or takes the key out for null; the rest of
+  /// the entry stays as it is.</summary>
+  public static void PutFaces(JObject entry, string? faces) {
+    if (faces == null)
+      entry.Remove("attachFaces");
+    else
+      entry["attachFaces"] = faces;
   }
 
   private static JObject Written(DocBox b, IReadOnlyList<string> stages) {

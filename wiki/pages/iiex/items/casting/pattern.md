@@ -4,4 +4,8 @@ gallery: variants
 gallery_group: type
 ---
 
-A Pattern is the casting line's equivalent of a diagram, carved rather than drafted: a diagram, a knife and pattern boards make one; every pattern is the same shellacked pine, whatever wood the boards came from. It carries what to cast - the casting station reads it off the held stack rather than naming a shape itself - and it wears a point of its own 24-use durability each time it rams an impression. Its tooltip names the metals it takes and the temperature they must be poured at; another metal gives only its own bits. They include ingot mold, casing plate, ladle bowl, shell, the flywheel standard and sole, boss and spoke, billets, blooms, slab, shaft, small gear blank, large gear blank, roller blanks and frame. See [[Diagrams and the drawing table]] and [[Molten metal and casting]].
+A pattern is a wooden copy of a part. You press it into the sand of a flask, and it leaves the shape that you fill with metal. You cut it at the vice bench from a diagram and pattern boards, with a knife. It doesn't matter which wood the boards are.
+
+Its tooltip tells you which metals you can pour and how hot they have to be. If you pour another metal, you only get bits. A pattern wears a little each time you press it, and it lasts for 240 presses.
+
+There are patterns for nearly every cast part, like the casing plate, the ladle bowl, shafts, gear blanks, roller blanks and the parts of the flywheel. See [[Diagrams and the drawing table]] and [[Molten metal and casting]].

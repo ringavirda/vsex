@@ -1,9 +1,5 @@
-Cast piping is the stronger of the mod's two tiers, bursting only above 4.5 atm against
-riveted's 2.5, and it clears more volume per second too.
+Cast pipe carries the air from your blower to your furnaces. For air it works no better than riveted pipe, because it's meant for steam, which comes in a later version. You can join the two kinds in one run. To lay a piece, you need a wrench and two bundles of bolts and nuts.
 
-Under the Cast Pipe Diagram two straight castings, laid in a row with one empty square between them,
-make two segments.
-
-::shape{file="pipe/cast/straight.json" views="iso" title="The cast straight"}
+The straight is the piece you'll use most. You finish it at the vice bench two at a time, by laying two castings in a row with one empty square between them.
 
 See [[Pipe networks and pressure]].

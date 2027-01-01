@@ -1,4 +1,5 @@
-The turn in riveted piping, the lighter of the mod's two tiers: it bursts above
-2.5 atm, which caps the whole run it sits in no matter how strong the rest of that run is built.
+Riveted pipe carries the air from your blower to your furnaces, and it's all you need for that. There's also cast pipe, but that one is meant for steam, which comes in a later version. You can join the two kinds in one run. To lay a piece, you need a wrench and one bundle of bolts and nuts, where cast pipe takes two.
+
+The bend takes the pipe round a corner.
 
 See [[Pipe networks and pressure]].

@@ -56,15 +56,6 @@ describe("SectionHome", () => {
     expect(document.title).toBe("Current mods - exmods wiki");
   });
 
-  it("notes that preview mods are in development", () => {
-    setIndexesForTest([indexWithHome("preview", "iiex")]);
-    const router = createMemoryRouter(routes, { initialEntries: ["/preview/"] });
-    render(<RouterProvider router={router} />);
-
-    expect(screen.getByRole("link", { name: "iiex" })).toBeInTheDocument();
-    expect(screen.getByText(/in development/i)).toBeInTheDocument();
-  });
-
   it("lists the modders versions with 0.9 first", () => {
     setIndexesForTest([indexWithHome("modders", "0.7"), indexWithHome("modders", "0.9")]);
     const router = createMemoryRouter(routes, { initialEntries: ["/modders/"] });

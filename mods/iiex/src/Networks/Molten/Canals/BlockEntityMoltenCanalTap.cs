@@ -216,6 +216,10 @@ public class BlockEntityMoltenCanalTap
   [Persist("spillYield")]
   public float SpillYield { get; set; } = IndustryValues.MoltenSpillYield;
 
+  /// <summary>The uid of the player who left the tap over the bare floor: who last lifted what stood on it, or else
+  /// who laid it. A fire its stream starts is laid to him; empty when nobody is known.</summary>
+  public string LeftOpenByUid { get; set; } = "";
+
   private PuddleRenderer? _spillRenderer;
   private int _drawnSpillLevel;
 
@@ -900,7 +904,8 @@ public class BlockEntityMoltenCanalTap
       CellMetalType,
       CellTemperature,
       Math.Min((int)DrainSpeed, CellAmount),
-      ref _lastDrainSoundMs
+      ref _lastDrainSoundMs,
+      LeftOpenByUid
     );
     if (landed > 0)
       DrainMetal(landed);
@@ -929,7 +934,7 @@ public class BlockEntityMoltenCanalTap
     if (started) {
       SpillYield = MoltenSpill.YieldOf(floor);
       if (floor == SpillFloor.Burnt)
-        MoltenSpill.Ignite(Api.World, [Pos]);
+        MoltenSpill.Ignite(Api.World, [Pos], LeftOpenByUid);
     }
     PlayDrainSound();
     MarkDirty();
@@ -957,6 +962,11 @@ public class BlockEntityMoltenCanalTap
 
   protected override void DeclareState(ExBlockState state) {
     _stream.Declare(state);
+    state.String(
+      "leftOpenBy",
+      () => LeftOpenByUid.Length > 0 ? LeftOpenByUid : null,
+      v => LeftOpenByUid = v ?? ""
+    );
     // Content stacks are written unconditionally, even when null, unlike ExBlockState.Stack.
     state.Tree(
       "tapContent",

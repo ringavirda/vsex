@@ -22,6 +22,13 @@ The packages and the zip on the releases page are built for the current game ver
 .NET 10). None of the packages carries the game's own assemblies; your project
 references `VintagestoryAPI.dll` and friends from a game install, the way every mod does.
 
+Because of that, exlib does not let a server open a world on another game version than the one it was
+built for: a build for 1.22 runs on every 1.22 patch, but on 1.23 the server stops before the world is
+loaded. Otherwise the game would throw out the block entities of every mod whose code does not load and
+save the world without them. It stops the same way beside Pipes and Power Expanded below 0.7.1 or
+Steelmaking Expanded below 0.10.1. A dedicated server writes the reason to its log as `[Fatal]`, and in
+single player the game shows it on the screen.
+
 ## Adding exlib to an existing mod
 
 Four edits, then a build.
@@ -30,8 +37,8 @@ Four edits, then a build.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="ExpandedLib" Version="0.9.2" ExcludeAssets="runtime" />
-  <PackageReference Include="ExpandedLib.Industry" Version="0.9.2" ExcludeAssets="runtime" />
+  <PackageReference Include="ExpandedLib" Version="0.10.0" ExcludeAssets="runtime" />
+  <PackageReference Include="ExpandedLib.Industry" Version="0.10.0" ExcludeAssets="runtime" />
 </ItemGroup>
 ```
 
@@ -65,7 +72,7 @@ resolves the game install for you, from the `VINTAGE_STORY` environment variable
   "version": "1.0.0",
   "dependencies": {
     "game": "1.22.0",
-    "exlib": "0.9.2"
+    "exlib": "0.10.0"
   }
 }
 ```
@@ -108,7 +115,7 @@ Reference the harness from a separate test project, never from the mod itself:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="ExpandedLib.Testing" Version="0.9.2" />
+  <PackageReference Include="ExpandedLib.Testing" Version="0.10.0" />
   <ProjectReference Include="../src/YourMod.csproj" />
 </ItemGroup>
 ```

@@ -44,11 +44,11 @@ public static class BlastMain {
   internal static readonly ConditionalWeakTable<PipeNetwork, Ledger> Ledgers =
     new();
 
-  /// <summary>Blows <paramref name="litres"/> of air from a producer into <paramref name="main"/> and records
-  /// what the main counted of it, headroom or none, as the producer's offer (<see cref="RecordOffer"/>). A ceiling
-  /// of 1 atm fills the pool to 1 atm and records a stopped producer. While it pushes, an <paramref name="inlet"/>
-  /// whose block is no <see cref="BlockNetworkNode"/>, as a footprint cell's member is, shows a pipe's gas leak and
-  /// sound on each of its connector faces that opens on air.</summary>
+  /// <summary>Blows <paramref name="litres"/> of air from a producer into <paramref name="main"/> and records what the
+  /// main counted of it, headroom or none, as its offer (<see cref="RecordOffer"/>). A ceiling of 1 atm fills the pool to
+  /// 1 atm and records a stopped producer. A main a consumer settled within twice <paramref name="seconds"/>, 2 s at the
+  /// least, fills to the settled gauge at most. An <paramref name="inlet"/> whose block is no
+  /// <see cref="BlockNetworkNode"/> shows a pipe's gas leak on each connector face that opens on air.</summary>
   /// <param name="main">The main blown into.</param>
   /// <param name="producer">The producer's position, its key on the main.</param>
   /// <param name="inlet">The node of <paramref name="main"/> the producer blows into.</param>
@@ -79,12 +79,17 @@ public static class BlastMain {
     double offered = main.OfferedTotalLitres;
     float before = main.State?.Volume ?? 0f;
     if (litres > 0f) {
-      main.TryProduceGas(
+      main.ProduceGas(
         litres,
         temperature,
         "Air",
         world.BlockAccessor,
-        maxOutputPressure: ceilingAtm
+        ceilingAtm,
+        bypassLeakCap: false,
+        SettledKPa(main, world.ElapsedMilliseconds, Math.Max(2f * seconds, 2f))
+          is { } gauge
+          ? 1f + gauge / BlastOperatingPoint.AtmosphereKPa
+          : null
       );
       LeakOpenInlet(world, inlet, main.NetworkType);
     }
@@ -214,12 +219,19 @@ public static class BlastMain {
     float poolGaugeKPa,
     long nowMs,
     float maxAgeSeconds
+  ) => SettledKPa(net, nowMs, maxAgeSeconds) ?? poolGaugeKPa;
+
+  // The gauge a consumer last settled the main at, null when none settled it within maxAgeSeconds.
+  private static float? SettledKPa(
+    PipeNetwork net,
+    long nowMs,
+    float maxAgeSeconds
   ) =>
     Ledgers.TryGetValue(net, out Ledger? ledger)
     && ledger.SettledAtMs is { } settledAt
     && nowMs - settledAt <= maxAgeSeconds * 1000f
       ? ledger.SettledGaugeKPa
-      : poolGaugeKPa;
+      : null;
 
   /// <summary>The gauge in kPa a producer blows against on <paramref name="main"/> now:
   /// <see cref="BackPressureKPa"/> at the clock of the main's server world over the main's own pool; the pool's

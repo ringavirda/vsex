@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addBox, faceName, setDoes, setFace } from "./ops";
+import { addBox, faceName, setDoes, setFace, setUntil } from "./ops";
 
 describe("op payloads", () => {
   it("names the min face of an axis x1, y1, z1 and the max face x2, y2, z2", () => {
@@ -41,5 +41,17 @@ describe("op payloads", () => {
       setDoes("0,0,0/1", true, true, false, { control: "d", leaf: "shut" })
         .args,
     ).toMatchObject({ control: "d", leaf: "shut", particles: false });
+  });
+
+  // Fails when the stage or the null of a box that stays is left out of the arguments.
+  it("sends the stage a box is gone from, null for one that stays", () => {
+    expect(setUntil("0,0,0/1", 3)).toEqual({
+      op: "setUntil",
+      args: { uid: "0,0,0/1", until: 3 },
+    });
+    expect(setUntil("0,0,0/1", null).args).toEqual({
+      uid: "0,0,0/1",
+      until: null,
+    });
   });
 });

@@ -91,6 +91,7 @@ public class BlockBuildMaterialGuards {
     ("slag/pathstairs", [EnumBlockMaterial.Gravel]),
     ("slag/*", Stone),
     ("slagheap", Stone),
+    ("smokestack/*", Masonry),
     ("steamcondenser", Iron),
     ("steelcrucible", Masonry),
     ("storage/*", Timber),

@@ -52,7 +52,7 @@ pigs, 120 chunks or 600 bits against about half its height in fuel.
 
 Charge a bed of coke through the charging door, then metal. The board at the door and the door's block info name the
 box due: a coke box while the bed is under 4 items of coke, a metal box otherwise. The board names no box while the
-metal on the bed is more than the bed can melt, and while a called coke box stands over metal until it has come down
+metal on the bed is more than the bed can melt, and while a called fuel box stands over metal until it has come down
 into the bed; the block info says to let the shaft run down, or that the coke has to come down first. No box is
 refused. Coke standing above the lowest 3000 units of the column burns off at twelve times the bed's rate and melts
 nothing, and the block info says the bed is too deep while it does.

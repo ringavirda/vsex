@@ -64,6 +64,9 @@ internal static class LineSounds {
   /// <summary>Volume of the helve's prop set or knocked out.</summary>
   public const float HelvePropVolume = 0.7f;
 
+  /// <summary>Volume of the shear's hand lever pulled or come back.</summary>
+  public const float ShearLeverVolume = 0.5f;
+
   /// <summary>Blocks within which the one-shots of the power train carry.</summary>
   public const float OneShotRange = 16f;
 

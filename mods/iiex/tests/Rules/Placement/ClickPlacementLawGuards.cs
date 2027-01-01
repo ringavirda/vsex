@@ -60,6 +60,9 @@ public class ClickPlacementLawGuards(ITestOutputHelper output) {
       "one cell; its rotation follows the neighbouring axle and its refusal depends on that rotation",
     ["iiex BlockLadleSupport"] =
       "never placed in a cell: a click on a ladle attaches it",
+    ["iiex BlockSmokeStackIntake"] =
+      "one cell; turns its front to the flue or opening it is set against, else to the player, and is set after "
+      + "its CanPlaceBlock",
     ["twintubblower BlockTwinTubBlower"] =
       "turns by the player's look alone and sets that variant, taking no orientation from the "
       + "network",

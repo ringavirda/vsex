@@ -59,9 +59,49 @@ public class PaidTextureDrawTests {
       .GetBlockEntity(Here)!
       .GetBehavior<ExRightClickConstructable>();
     server.Construction.StoredWildCards["brick"] = variant;
+    Sync(world);
+  }
+
+  private static void Sync(TestWorld world) {
+    ExRightClickConstructable server = world
+      .GetBlockEntity(Here)!
+      .GetBehavior<ExRightClickConstructable>();
     var tree = new TreeAttribute();
     server.Blockentity.ToTreeAttributes(tree);
     Twin(world).Blockentity.FromTreeAttributes(tree, world.ClientApi.World);
+  }
+
+  // Fails when PaidTextures.Of reads the base build's keys alone, or a refit's key replaces the base's.
+  [Fact]
+  public void A_refits_stored_key_draws_where_the_base_build_stored_none() {
+    using TestWorld world = Stand(2);
+    Item brown = world.RegisterItem("game:burnedbrick-brown");
+    ExRightClickConstructable server = world
+      .GetBlockEntity(Here)!
+      .GetBehavior<ExRightClickConstructable>();
+    Assert.Null(server.MarkRefit("constructfixture:lining").Code);
+    TestPlayer payer = world.Player("refitter");
+    payer.GameMode = EnumGameMode.Creative;
+    payer.CtrlHeld = true;
+    // A creative payment with an empty hotbar stores no key.
+    payer.Hotbar[0].Itemstack = new ItemStack(brown);
+    var handling = EnumHandling.PassThrough;
+    server.OnBlockInteractStart(
+      world.World,
+      payer.Player,
+      new BlockSelection { Position = Here },
+      ref handling
+    );
+    Assert.Equal(
+      ExRefitState.Complete,
+      server.RefitStateOf("constructfixture:lining")
+    );
+    Assert.Contains("all-red", DrawnCell.Of(world, Here).TextureKeys);
+
+    server.Construction.StoredWildCards.Remove("brick");
+    Sync(world);
+
+    Assert.Contains("all-brown", DrawnCell.Of(world, Here).TextureKeys);
   }
 
   // Fails when PaidTextureSourceOver passes textureCode through unchanged.

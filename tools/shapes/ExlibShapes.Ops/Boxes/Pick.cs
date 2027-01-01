@@ -25,17 +25,21 @@ public static class Pick {
   /// <param name="state">The state of each control.</param>
   /// <param name="origin">The ray origin in blocks, structure space: the principal cell's min corner is 0,0,0.</param>
   /// <param name="direction">The ray direction; need not be unit, not zero.</param>
-  /// <param name="stage">The construction stage shown, as for <see cref="Compose.Of"/>.</param>
+  /// <param name="stage">The stages built, as for <see cref="Compose.Of"/>.</param>
   public static PickResult At(
     BoxDoc doc,
     Func<string, ControlState> state,
     double[] origin,
     double[] direction,
-    int stage = int.MaxValue
+    Built? stage = null
   ) {
     var hits = new List<(string Uid, double T)>();
     IReadOnlyDictionary<string, string> within = Compose.Within(doc);
-    foreach (Cell cell in doc.Cells.Select(c => Compose.AtStage(c, stage)))
+    foreach (
+      Cell cell in doc.Cells.Select(c =>
+        Compose.AtStage(c, stage ?? int.MaxValue)
+      )
+    )
       foreach (DocBox b in Candidates(cell, state, within))
         if (Hit(cell, b, origin, direction) is { } t)
           hits.Add((b.Uid, t));

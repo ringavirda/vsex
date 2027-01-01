@@ -143,6 +143,43 @@ public class MegablockFramesTests {
     );
   }
 
+  // Fails when a cell whose boxes all start at a refit's stage counts only those boxes (mutant: the stage test dropped),
+  // or one that keeps a box of its own counts whole (mutant: Any for All).
+  [Theory]
+  [InlineData(false, true)]
+  [InlineData(true, false)]
+  [PlantedDefect(typeof(MegablockFrames), nameof(MegablockFrames.Misfit))]
+  public void A_cell_with_only_a_refits_boxes_counts_whole(
+    bool ownBox,
+    bool fits
+  ) {
+    using var files = new PlantedFiles();
+    string shape = files.Write("shapes/long.json", Shape);
+    JObject Sliver(int stage) =>
+      new() {
+        ["x1"] = 0,
+        ["y1"] = 0,
+        ["z1"] = 0,
+        ["x2"] = 0.25,
+        ["y2"] = 1,
+        ["z2"] = 1,
+        ["stage"] = stage,
+      };
+    JObject cell = Cell(1);
+    cell["collisionBoxes"] = ownBox
+      ? new JArray(Sliver(1), Sliver(StagePoint.Of(0, 1)))
+      : new JArray(Sliver(StagePoint.Of(0, 1)));
+
+    string? misfit = MegablockFrames.Misfit(
+      shape,
+      0,
+      new Declared(cell, Cell(2)),
+      0
+    );
+
+    Assert.Equal(fits, misfit == null);
+  }
+
   // Fails when an entry's max is ignored: the 16-voxel reach passes at 16 and fails at 15.5.
   [Fact]
   [PlantedDefect(typeof(MegablockFrames), nameof(MegablockFrames.Misfit))]
@@ -405,6 +442,50 @@ public class MegablockFramesTests {
         new Declared(Cell(1, farHalf)),
         angle
       )
+    );
+  }
+
+  // Fails when a door's shut leaf is not a declared box (mutant: the doors left out of DeclaredBoxes), keeps its north
+  // frame while the footprint turns, or when the open leaf counts in its place.
+  [Theory]
+  [PlantedDefect(typeof(MegablockFrames), nameof(MegablockFrames.Misfit))]
+  [InlineData("shut", 0, true)]
+  [InlineData("shut", 90, true)]
+  [InlineData("open", 0, false)]
+  public void A_shut_door_leaf_is_a_declared_box(
+    string state,
+    int angle,
+    bool fits
+  ) {
+    using var files = new PlantedFiles();
+    string shape = files.Write(
+      "shapes/end.json",
+      """
+      { "elements": [ { "name": "end", "from": [24, 0, 0], "to": [32, 24, 16] } ] }
+      """
+    );
+    JObject Part(double from, double to, double top) =>
+      new() {
+        ["x1"] = from,
+        ["y1"] = 0,
+        ["z1"] = 0,
+        ["x2"] = to,
+        ["y2"] = top,
+        ["z2"] = 1,
+      };
+    JObject cell = Cell(1, Part(0, 0.1, 1));
+    var door = new JObject {
+      ["control"] = "lid",
+      ["shut"] = new JArray(),
+      ["open"] = new JArray(),
+      ["opening"] = new JArray(),
+    };
+    door[state] = new JArray(Part(0.5, 1, 1.5));
+    cell["doors"] = new JArray(door);
+
+    Assert.Equal(
+      fits,
+      MegablockFrames.Misfit(shape, angle, new Declared(cell), angle) == null
     );
   }
 

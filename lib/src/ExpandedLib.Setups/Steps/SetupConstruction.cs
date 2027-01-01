@@ -34,6 +34,43 @@ internal static class SetupConstruction {
     return (int)to;
   }
 
+  /// <summary>The number of stages of <paramref name="refit"/> that <paramref name="to"/> asks to be
+  /// paid.</summary>
+  /// <param name="to">0 for the mark alone, a number of stages, a stage's name, or "all", true or null for
+  /// every stage.</param>
+  /// <param name="refit">The refit the stages are of.</param>
+  /// <exception cref="SetupFileException">The refit has no such stage.</exception>
+  public static int Target(JToken? to, ExRefit refit) {
+    int named =
+      to?.Type == JTokenType.String
+        ? Array.FindIndex(refit.Stages, s => s.Name == (string?)to)
+        : -1;
+    if (named >= 0)
+      return named + 1;
+    try {
+      return Target(to, refit.Stages.Length + 1);
+    } catch (SetupFileException) {
+      throw new SetupFileException(
+        $"\"to\" {to} is not a stage of the refit {refit.Name}: 0 to {refit.Stages.Length}, or {string.Join(", ", refit.Stages.Select(s => s.Name))}."
+      );
+    }
+  }
+
+  /// <summary>The refit a <c>refit</c> key names.</summary>
+  /// <param name="name">The refit's full name, <c>domain:name</c>.</param>
+  /// <param name="refits">The refits the block declares; empty for a block with none.</param>
+  /// <param name="block">The block and cell, as the message names them.</param>
+  /// <exception cref="SetupFileException">The block declares no such refit.</exception>
+  public static ExRefit Refit(
+    string name,
+    IReadOnlyList<ExRefit> refits,
+    string block
+  ) =>
+    refits.FirstOrDefault(r => r.Name == name)
+    ?? throw new SetupFileException(
+      $"{block} has no refit {name}; its refits are {(refits.Count == 0 ? "none" : string.Join(", ", refits.Select(r => r.Name)))}."
+    );
+
   /// <summary>Fails a stage index asked of a block that has no construction.</summary>
   /// <param name="to">The step's <c>to</c>, or null.</param>
   /// <param name="has">Whether the block carries a construction.</param>
@@ -176,7 +213,7 @@ internal static class SetupConstruction {
       [
         .. HandAssemblyMachineKeys
           .OwedAt(world, principal)
-          .GroupBy(j => j.Spec.Fastener)
+          .GroupBy(j => j.Spec.FirstFastener)
           .Select(g => new ItemStack(
             world.GetItem(new AssetLocation(g.Key))
               ?? throw new SetupFileException(

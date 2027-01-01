@@ -26,6 +26,16 @@ internal static class ConstructionWalk {
     }
   }
 
+  /// <summary>As <see cref="SetupConstruction.Target(JToken?, ExRefit)"/>.</summary>
+  /// <exception cref="StepFailure">The refit has no such stage.</exception>
+  public static int Target(JToken? to, ExRefit refit) {
+    try {
+      return SetupConstruction.Target(to, refit);
+    } catch (SetupFileException e) {
+      throw new StepFailure(e.Message, Suspect.Scenario, e);
+    }
+  }
+
   /// <summary>The variant each stored wildcard key is supplied in.</summary>
   /// <exception cref="StepFailure">The token is not an object of strings.</exception>
   public static Dictionary<string, string> Materials(JToken? token) {
@@ -153,40 +163,110 @@ internal static class ConstructionWalk {
     JToken? materials,
     StepReport report
   ) {
+    ConstructAt construct = Clicker(ctx);
+    return Walk(ctx, cell, behavior, to, materials, report, construct);
+  }
+
+  private static ConstructAt Clicker(ScenarioContext ctx) {
     ScenarioPlayer player =
       ctx.Player
       ?? throw new StepFailure(
         "\"complete\" of a construction needs the scenario player.",
         Suspect.Scenario
       );
-    return Walk(
-      ctx,
-      cell,
-      behavior,
-      to,
-      materials,
-      report,
-      ctx.Construct
-        ?? (
-          (
-            BlockPos at,
-            IReadOnlyList<ItemStack> supply,
-            ItemStack? tool,
-            ItemStack? offHand,
-            out string left,
-            out ItemStack? toolLeft
-          ) =>
-            player.Construct(
-              at,
-              BlockFacing.SOUTH,
-              supply,
-              tool,
-              offHand,
-              out left,
-              out toolLeft
-            )
-        )
-    );
+    return ctx.Construct
+      ?? (
+        (
+          BlockPos at,
+          IReadOnlyList<ItemStack> supply,
+          ItemStack? tool,
+          ItemStack? offHand,
+          out string left,
+          out ItemStack? toolLeft
+        ) =>
+          player.Construct(
+            at,
+            BlockFacing.SOUTH,
+            supply,
+            tool,
+            offHand,
+            out left,
+            out toolLeft
+          )
+      );
+  }
+
+  /// <summary>Marks <paramref name="refit"/> of the finished machine at plot-local <paramref name="cell"/>
+  /// with a click of its diagram, unless it is marked, then draws its stages up to
+  /// <paramref name="target"/> from the pack and builds them, one right-click per stage, yielding once after
+  /// each click.</summary>
+  /// <param name="target">The number of stages to pay, 0 for the mark alone.</param>
+  /// <exception cref="StepFailure">There is no scenario player, the pack or the loaded items lack the diagram
+  /// or a stage's supply, the machine does not take the mark, or a click does not build its stage.</exception>
+  public static IEnumerable<bool> WalkRefit(
+    ScenarioContext ctx,
+    BlockPos cell,
+    ExRightClickConstructable behavior,
+    ExRefit refit,
+    int target,
+    JToken? materials,
+    StepReport report
+  ) {
+    ConstructAt construct = Clicker(ctx);
+    string what = $"refit {refit.Name} of {FailureDetail.Cell(cell)}";
+    if (behavior.RefitStateOf(refit.Name) == ExRefitState.None) {
+      Mark(ctx, cell, behavior, refit, what, construct);
+      string marked = $"marked refit {refit.Name}";
+      report.Value =
+        report.Value == null ? marked : report.Value + "; " + marked;
+      yield return true;
+    }
+    ExRightClickConstruction rcc = behavior.RefitConstruction(refit.Name);
+    Dictionary<string, string> wanted = Materials(materials);
+    PackLedger.DrawStages(ctx, rcc, cell, target, wanted);
+    foreach (
+      bool wait in WalkStages(
+        ctx,
+        cell,
+        rcc,
+        what,
+        target,
+        wanted,
+        report,
+        construct
+      )
+    )
+      yield return wait;
+  }
+
+  private static void Mark(
+    ScenarioContext ctx,
+    BlockPos cell,
+    ExRightClickConstructable behavior,
+    ExRefit refit,
+    string what,
+    ConstructAt construct
+  ) {
+    BlockPos click =
+      SetupConstruction.ClickCell(
+        ctx.World.BlockAccessor,
+        ctx.Setup.Absolute(cell)
+      )
+      ?? throw new StepFailure(
+        $"{what} cannot be marked: no cell has a selection box.",
+        Suspect.Scenario
+      );
+    ItemStack? diagram = PackLedger.Tool(ctx, what, refit.Diagram);
+    string? refused = behavior
+      .RefitRefusal(refit.Name, ctx.Player?.Player)
+      .Code;
+    ctx.Touched.Add(cell.Copy());
+    construct(click, [], diagram, null, out _, out ItemStack? left);
+    PackLedger.Give(ctx, left);
+    if (behavior.RefitStateOf(refit.Name) == ExRefitState.None)
+      throw new StepFailure(
+        $"{what} was not marked: {refused ?? $"the click with {refit.Diagram} did nothing"}."
+      );
   }
 
   internal static IEnumerable<bool> Walk(
@@ -197,10 +277,29 @@ internal static class ConstructionWalk {
     JToken? materials,
     StepReport report,
     ConstructAt construct
+  ) =>
+    WalkStages(
+      ctx,
+      cell,
+      behavior.Construction,
+      FailureDetail.Cell(cell),
+      Target(to, behavior.Construction.Stages.Length),
+      Materials(materials),
+      report,
+      construct
+    );
+
+  // Pays the stages left of rcc, the base's or a refit's; "what" names it in a failure.
+  private static IEnumerable<bool> WalkStages(
+    ScenarioContext ctx,
+    BlockPos cell,
+    ExRightClickConstruction rcc,
+    string what,
+    int target,
+    Dictionary<string, string> wanted,
+    StepReport report,
+    ConstructAt construct
   ) {
-    ExRightClickConstruction rcc = behavior.Construction;
-    int target = Target(to, rcc.Stages.Length);
-    Dictionary<string, string> wanted = Materials(materials);
     BlockPos at = ctx.Setup.Absolute(cell);
     ctx.Touched.Add(cell.Copy());
     var built = new List<string>();
@@ -209,7 +308,7 @@ internal static class ConstructionWalk {
       BlockPos click =
         SetupConstruction.ClickCell(ctx.World.BlockAccessor, at)
         ?? throw new StepFailure(
-          $"stage {stage} of {FailureDetail.Cell(cell)} cannot be paid: no cell of it has a selection box at stage {rcc.CurrentCompletedStage}.",
+          $"stage {stage} of {what} cannot be paid: no cell of it has a selection box at stage {rcc.CurrentCompletedStage}.",
           Suspect.Scenario
         );
       List<ItemStack> supply = Supply(ctx.World, rcc, stage, wanted);
@@ -231,7 +330,7 @@ internal static class ConstructionWalk {
         ctx,
         rcc,
         stage,
-        $"stage {stage} of {FailureDetail.Cell(cell)}",
+        $"stage {stage} of {what}",
         supply,
         (stacks, tool, offHand) => {
           bool answered = construct(

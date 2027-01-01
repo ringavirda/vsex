@@ -1,45 +1,73 @@
-A line of shafts runs straight. To turn a corner, or to drive a second line beside the first, you fit gears or pulleys
-on its shafts. Before it you need a turning line from <a href="handbook://iiex-powerline">The Breast Wheel and Line
-Shaft</a>, with <a href="handbook://item-iiex:shaftkey">shaft keys</a> to spare. All the wheels of this page are cast
-from one diagram, the gear blank diagram, and in cast iron only, from the cupola.
+Taking shafts to every machine can get very expensive, especially when the machines stand away from the line and on
+different levels. You have to cast each shaft in cast iron and finish it, and then it also takes a little of the
+line's pull through friction. If you connect a machine through gears, it can carry a far greater load, but that costs
+you even more: a pair of line gears of the same size takes three times as much iron as a pair of small pulleys, you
+have to cut teeth on each gear, and you lose 2% of the pull where they mesh.<br>
+That's why it's often easier to connect a machine to the line with a <strong>belt</strong>, which runs between two
+parallel pulleys. It reaches eight blocks to the side, up or down without any shafts in between, and the belt itself
+doesn't take anything from the line.<br>
+The belt gets its turning from a line that already runs, and you can read how to build one in <a
+href="handbook://iiex-powerline">The Breast Wheel and Line Shaft</a>. For every wheel on this page you'll also need a
+<a href="handbook://item-iiex:shaftkey">shaft key</a>, which holds it on the shaft. The patterns for all these wheels
+are on one diagram, the shaft and gear blank diagram. Pig iron won't do for them, so you have to pour them in cast iron from the
+cupola.
 <br><br>
-A corner takes two <a href="handbook://item-iiex:bevelgear">cast iron bevel gears</a>. Cast the bevel gear blanks in
-the floor flask. In the vice, bore each one, then turn it and cut its teeth with a chisel, a hammer in the off hand. Then hold a gear in your main hand and a hammer
-in the off hand, aim at the shaft where the line is to turn, and <hk>shift</hk> and <hk>rightmouse</hk>. This first gear
-sits on the line itself, and the shaft must rest on a support or stand next to one that does. Now lay the new line away
-from the side of that shaft, at right angles to it. Aim the second gear at the side where the new line comes in, and fit
-it the same way. Each gear takes one shaft key. The line may also run on straight past the corner.
+<strong>The pulleys</strong><br>
+For a belt you need two <strong>pulleys</strong>: one on the line that already turns, and one on the shaft that will
+drive the machine. That shaft is your second line, even if it's only a couple of shafts long, and it has to run
+parallel to the first. Pulleys come in two sizes. The size decides how fast the second line turns and how much the
+belt can pull, so before you cast them, read about speed, pull and load further down.<br>
+- The <a href="handbook://item-iiex:pulley-1-main">size 1 pulley</a> is one block across. You can cast it whole in the
+floor flask.<br>
+- The <a href="handbook://item-iiex:pulley-2-main">size 2 pulley</a> is two blocks across, so you have to cast it in
+two halves, in the long flask with its cope, and then bolt them together at the vice bench.<br>
+Before you can fit a pulley, you need to drill and file the hole for the shaft in it at the vice bench. Then take the
+pulley in your main hand and a hammer in your off hand, aim at the shaft, and press <hk>shift</hk> +
+<hk>rightmouse</hk>. That uses up one key.<br>
+Only a shaft that hangs free between supports will do. If you see <i>There is a support here: fit the pulley where the
+shaft hangs free</i>, try the next shaft along the line. For a size 2 pulley you also need to clear the eight blocks
+round the shaft, because the pulley fills them.
 <br><br>
-<i>Fit the through gear on the main shaft before a branch gear.</i> means the gear on the line is still missing. <i>A
-branch gear needs a cast-iron shaft reaching into the junction from that side.</i> means the new line does not touch the
-corner yet.
+<strong>Stringing the belt</strong><br>
+Once there's a pulley on both lines, you only need to join them with a <a href="handbook://item-iiex:belt">belt</a>.
+You can cut one from two pieces of leather with a knife at the vice bench. Then press <hk>rightmouse</hk> with the
+belt on the first pulley, and after that on the second. The second line will turn the same way as the first. If you
+need it to turn the other way, press <hk>shift</hk> + <hk>rightmouse</hk> on the second pulley, and the belt will be
+crossed.<br>
+If you can't string the belt, check how you've laid the lines. They have to be parallel and no more than eight blocks
+apart, and the pulleys have to face each other with nothing between them.
 <br><br>
-A second line that runs beside the first takes its drive from a <strong>belt</strong> between two pulleys. A <a
-href="handbook://item-iiex:pulley-1-main">size 1 pulley</a> is one block across and is cast whole in the floor flask.
-A <a href="handbook://item-iiex:pulley-2-main">size 2 pulley</a> is two blocks across; its halves are cast in the long
-flask under the cope and bolted together at the vice bench. Work the eye of each at the vice bench, then fit it to a
-shaft with the hammer and a key, as you fit a gear. The shaft must hang free: <i>The shaft is carried by a support here:
-fit the pulley on a free cell of the run.</i> A size 2 pulley also needs the eight blocks round its shaft clear.
+<strong>Speed and pull</strong><br>
+With pulleys of different sizes you can trade speed for pull. If a small pulley drives a large one, the second line
+gets half the speed but twice the pull. If a large one drives a small one, it's the other way round: twice the speed
+and half the pull.
 <br><br>
-Cut the <a href="handbook://item-iiex:belt">belt</a> from two pieces of leather with a knife at the vice bench. With
-the belt in hand, <hk>rightmouse</hk> the first pulley and then the second. <hk>shift</hk> and <hk>rightmouse</hk> on
-the second strings the belt crossed, and the second line then turns the other way. The two lines must be parallel and no
-more than five blocks apart, and the pulleys must face each other with nothing between them. To take the belt off, <hk>shift</hk> and <hk>rightmouse</hk> a pulley with an empty hand. A belt is for benches, machine tools and the shear: it is too weak to drive a belly helve, which wants line gears.
+<strong>Load and belt wear</strong><br>
+When the load is too great, the belt slips, and slipping wears it out until it snaps. In the block info of the pulley
+you can see whether the belt is holding or slipping, and how worn it is. The machine itself can tell you too:
+<i>Stalled mid-stroke: the belt is slipping</i>. If that happens, take a machine off the line or fit larger pulleys:
+two size 2 pulleys can pull far more than a pair with a size 1 in it.
 <br><br>
-A small pulley that drives a large one gives half the speed and twice the pull; a large one that drives a small one
-gives twice the speed and half the pull. A belt carries only so much before it slips, and two size 2 pulleys hold far
-more than a pair with a size 1 in it. The block info of a pulley shows whether the belt is holding or slipping, and how
-worn it is. A slipping belt wears until it snaps. <i>Stalled mid-stroke: the belt is slipping</i> on a machine means the
-same: take a machine off the line or fit larger pulleys.
+<strong>Taking off the belt and the pulleys</strong><br>
+To take the belt off, press <hk>shift</hk> + <hk>rightmouse</hk> on a pulley with an empty hand. If a pulley ended up
+in the wrong place, hold a crowbar in your main hand and press <hk>shift</hk> + <hk>rightmouse</hk> on it to take it
+off the shaft.
 <br><br>
-<strong>Line gears</strong> join two parallel lines that lie right next to each other, and they do not slip. Cast them
-in the floor flask, then drill and cut them on top of the vice bench. Two <a
-href="handbook://item-iiex:linegear-16-main">L16 line gears</a>, one on each line, turn both at the same speed. An <a
-href="handbook://item-iiex:linegear-21-main">L21</a> that drives an <a
-href="handbook://item-iiex:linegear-11-main">L11</a> nearly doubles the speed, and the other way round nearly halves it. The second
-line always turns against the first. Fit them with the hammer and a key, on a shaft with a support at it or beside it,
-and fit the L11 before its L21. An L21 also needs the blocks round its shaft clear.
-<br><br>
-A crowbar in the main hand, with <hk>shift</hk> and <hk>rightmouse</hk>, takes any of these wheels off its shaft.
+<strong>When a belt isn't enough: line gears</strong><br>
+A belt is strong enough for benches and machine tools, but with the shear it slips on almost every cut, and a belly
+helve is too heavy for it. You can put the shear right on the main line, and then you don't have to join anything. If
+a heavy machine needs a second line, though, you can use <strong>line gears</strong>, which don't slip.<br>
+For line gears you need to lay the two lines right next to each other. The second line will then always turn the
+opposite way to the first.<br>
+Which gears you need depends on the speed you want:<br>
+- <strong>The same speed:</strong> put an <a href="handbook://item-iiex:linegear-16-main">L16 line gear</a> on each of
+the two lines.<br>
+- <strong>Nearly twice the speed:</strong> put an <a href="handbook://item-iiex:linegear-21-main">L21</a> on the first
+line and an <a href="handbook://item-iiex:linegear-11-main">L11</a> on the second.<br>
+- <strong>About half the speed:</strong> use the same two gears the other way round.<br>
+You can cast line gears in the floor flask, and then you need to drill them and cut their teeth on top of the vice
+bench. They go on like pulleys, with a hammer and a key, but only on a shaft that has a support at it or next to it.
+If you're fitting an L21 and an L11, start with the L11, and for the L21 clear the blocks round the shaft too. You can
+take a line gear off with a crowbar, just like a pulley.
 <br><br>
 Next: <a href="handbook://iiex-bellyhelve">The Belly Helve</a>.

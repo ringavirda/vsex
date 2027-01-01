@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using ExpandedLib.Helpers;
+using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using Mono.Cecil;
@@ -33,21 +34,25 @@ public class OlderFillerHostTests {
     private const string ModName = "compiledmod";
 
     private static readonly ConcurrentDictionary<
-      (Type Base, string Exlib),
+      (Type Base, string Exlib, bool Published),
       Type
     > Types = [];
 
-    /// <summary>A new block of a type derived from <paramref name="baseType"/> that adds <see cref="IFillerHost"/>, in an assembly that references exlib at <paramref name="exlib"/>.</summary>
-    public static Machine New(Type baseType, string exlib) =>
+    /// <summary>A new block of a type derived from <paramref name="baseType"/> that adds <see cref="IFillerHost"/>, in an assembly that references exlib at <paramref name="exlib"/>, marked with <see cref="ExPublishedSaveKeysAttribute"/> when <paramref name="published"/>.</summary>
+    public static Machine New(
+      Type baseType,
+      string exlib,
+      bool published = false
+    ) =>
       (Machine)
         Activator.CreateInstance(
           Types.GetOrAdd(
-            (baseType, exlib),
-            static key => Write(key.Base, key.Exlib)
+            (baseType, exlib, published),
+            static key => Write(key.Base, key.Exlib, key.Published)
           )
         )!;
 
-    private static Type Write(Type baseType, string exlib) {
+    private static Type Write(Type baseType, string exlib, bool published) {
       using var assembly = AssemblyDefinition.CreateAssembly(
         new AssemblyNameDefinition(ModName, new Version(1, 0, 0, 0)),
         ModName,
@@ -56,6 +61,16 @@ public class OlderFillerHostTests {
       ModuleDefinition module = assembly.MainModule;
       var reference = new AssemblyNameReference("exlib", new Version(exlib));
       module.AssemblyReferences.Add(reference);
+      if (published)
+        assembly.CustomAttributes.Add(
+          new CustomAttribute(
+            module.ImportReference(
+              typeof(ExPublishedSaveKeysAttribute).GetConstructor(
+                Type.EmptyTypes
+              )!
+            )
+          )
+        );
 
       var type = new TypeDefinition(
         ModName,
@@ -356,6 +371,19 @@ public class OlderFillerHostTests {
       pass.Run();
     }
 
+    /// <summary>Puts the machine of <see cref="Implements"/>, compiled against 0.9.0, in the place of this one.</summary>
+    public void Rebuild(string rows, bool published) {
+      Machine rebuilt = TestBlocks.Configure(
+        CompiledAgainst.New(typeof(Implements), Current, published),
+        $"test:rebuilt-{Block.Variant["side"]}",
+        702,
+        ("side", Block.Variant["side"])
+      );
+      rebuilt.Footprint = rows;
+      World.Register(rebuilt);
+      World.Place(At, rebuilt);
+    }
+
     // Opens the world with the same machine compiled against 0.9.0, whose pass knew no older host.
     public void OpenOnCurrent() {
       World.Place(At, _asCurrent);
@@ -555,6 +583,46 @@ public class OlderFillerHostTests {
     Assert.Equal(rig.At, rig.Filler(Far).Principal);
     Assert.Single(rig.Filler(Far).Behaviors.OfType<HostedBehavior>());
     Assert.Contains("2 of its 5", Assert.Single(rig.Lines(LaidAgain)));
+  }
+
+  [Theory]
+  [InlineData("north", 180, Rows)]
+  [InlineData("east", 90, Rows)]
+  [InlineData("north", 180, OneSided)]
+  public void A_machine_whose_mod_was_built_again_since_gets_its_cells_back(
+    string side,
+    int turn,
+    string rows
+  ) {
+    using var whole = new Rig(typeof(OwnStructureAngle), side, turn, rows);
+    whole.Rebuild(rows, published: true);
+    whole.Open();
+    using var rig = new Rig(typeof(OwnStructureAngle), side, turn, rows);
+    rig.OpenOnCurrent();
+    Assert.True(rig.IsAir(Far));
+    rig.Rebuild(rows, published: true);
+
+    rig.Open();
+
+    Assert.Equal(whole.Cells(), rig.Cells());
+    Assert.Equal(rig.At, rig.Filler(Far).Principal);
+    Assert.Empty(whole.Lines(LaidAgain));
+    Assert.Single(rig.Lines(LaidAgain));
+  }
+
+  [Fact]
+  public void A_machine_of_a_mod_with_no_older_saves_is_left_without_its_cells() {
+    using var rig = new Rig(typeof(OwnStructureAngle));
+    rig.OpenOnCurrent();
+    rig.Rebuild(Rows, published: false);
+
+    rig.Open();
+
+    Assert.True(rig.IsAir(Far));
+    Assert.Equal(
+      2,
+      rig.Lines("is gone; left as it is").Count(l => l.Contains("rebuilt"))
+    );
   }
 
   [Fact]

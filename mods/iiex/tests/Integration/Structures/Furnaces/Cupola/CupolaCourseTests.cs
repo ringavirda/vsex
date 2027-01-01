@@ -719,6 +719,64 @@ public class CupolaCourseTests {
     Assert.Equal(2, cupola.Held(Hoop));
   }
 
+  // Holds the player off one other cell of the course, and off nothing else.
+  private static void ClaimBeside(Cupola cupola, int course) {
+    BlockPos at = cupola.Cell(course);
+    BlockPos far = CourseIrons
+      .At(cupola.World.Accessor, at)!
+      .Course(at)
+      .First(p => !p.Equals(at));
+    cupola
+      .World.World.Claims.TryAccess(
+        Arg.Any<IPlayer>(),
+        Arg.Any<BlockPos>(),
+        EnumBlockAccessFlags.BuildOrBreak
+      )
+      .Returns(c => !c.Arg<BlockPos>().Equals(far));
+  }
+
+  // Fails when an iron on a part asks the claim of the clicked cell alone (mutant: MayChange without the course of
+  // CourseIrons.At).
+  [Theory]
+  [InlineData(1, Hoop)]
+  [InlineData(1, Band)]
+  [InlineData(5, Hoop)]
+  [InlineData(7, ThinHoop)]
+  public void A_part_course_that_reaches_into_a_claim_takes_no_iron(
+    int course,
+    string code
+  ) {
+    Cupola cupola = Stocked();
+    ClaimBeside(cupola, course);
+
+    cupola.Click(course, code);
+
+    Assert.Equal(CourseIron.None, cupola.Worn(cupola.Cell(course)));
+    Assert.Equal(2, cupola.Held(code));
+    Assert.Equal(30, cupola.Owned(RedBrick));
+  }
+
+  // Fails when the crowbar on a part asks the claim of the clicked cell alone (mutants: MayChange without the course
+  // of CourseIrons.At; MayChange out of BrickUnhoop.Start and Stop).
+  [Theory]
+  [InlineData(1, Hoop)]
+  [InlineData(5, Hoop)]
+  [InlineData(7, ThinHoop)]
+  public void A_part_course_that_reaches_into_a_claim_keeps_its_iron(
+    int course,
+    string code
+  ) {
+    Cupola cupola = Stand();
+    CourseIron iron = CourseIrons.Of(cupola.Item(code));
+    cupola.Put(course, iron);
+    ClaimBeside(cupola, course);
+
+    cupola.Crowbar(course);
+
+    Assert.Equal(iron, cupola.Worn(cupola.Cell(course)));
+    Assert.Equal(0, cupola.Held(code));
+  }
+
   // Fails when a client sets the iron or pays it (mutant: the server guard dropped).
   [Fact]
   public void A_client_changes_nothing() {

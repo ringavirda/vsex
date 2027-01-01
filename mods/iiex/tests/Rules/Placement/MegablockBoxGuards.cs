@@ -38,7 +38,7 @@ namespace IronIndustryExpanded.Tests;
 /// keeps one control, a part that gives a reading keeps an instrument, a part that is neither has no box, no cell
 /// carries a selection box with no id, and no control's box covers another control's face in any state of the
 /// block's door leaves. The rows are in <c>megablock-boxes.json</c>.</summary>
-public class MegablockBoxGuards {
+public partial class MegablockBoxGuards {
   private sealed record Part(
     string Name,
     string Role,
@@ -524,6 +524,34 @@ public class MegablockBoxGuards {
 
   private const int DrawnCubes = 64;
 
+  /// <summary>A drawn point in the plan's north frame, moved 0.001 voxel towards its element's middle so that a
+  /// point on a face counts to the voxel inside it.</summary>
+  private static float[] InPlan(
+    float[] point,
+    float[] middle,
+    int turn,
+    int[] anchor
+  ) {
+    float[] p =
+    [
+      .. point.Select((v, i) => v + 1e-3f * Math.Sign(middle[i] - v)),
+    ];
+    float x = p[0] - 8,
+      z = p[2] - 8;
+    (float rx, float rz) = turn switch {
+      90 => (z, -x),
+      180 => (-x, -z),
+      270 => (-z, x),
+      _ => (x, z),
+    };
+    return
+    [
+      rx + 8 - 16 * anchor[0],
+      p[1] - 16 * anchor[1],
+      rz + 8 - 16 * anchor[2],
+    ];
+  }
+
   /// <summary>The first construction stage from which each cell draws, in the plan's north frame.</summary>
   /// <param name="elements">The shape's elements with their surfaces sampled at half a voxel.</param>
   /// <param name="turn">The plan frame's turn about the principal's centre: 0, 90, 180 or 270.</param>
@@ -553,24 +581,7 @@ public class MegablockBoxGuards {
       if (stage < 0)
         continue;
       foreach (float[] point in e.Points) {
-        float[] p =
-        [
-          .. point.Select((v, i) => v + 1e-3f * Math.Sign(e.Middle[i] - v)),
-        ];
-        float x = p[0] - 8,
-          z = p[2] - 8;
-        (float rx, float rz) = turn switch {
-          90 => (z, -x),
-          180 => (-x, -z),
-          270 => (-z, x),
-          _ => (x, z),
-        };
-        float[] at =
-        [
-          rx + 8 - 16 * anchor[0],
-          p[1] - 16 * anchor[1],
-          rz + 8 - 16 * anchor[2],
-        ];
+        float[] at = InPlan(point, e.Middle, turn, anchor);
         int[] cube = [.. at.Select(v => (int)Math.Floor(v * 2))];
         var cell = (
           (int)Math.Floor(at[0] / 16),
@@ -1260,6 +1271,12 @@ public class MegablockBoxGuards {
     FindingLists.Assert(
       found,
       new Dictionary<string, string> {
+        ["BlockHollowFire:hollowfire (-1, 2, 0)"] =
+          "the drawing's side ties and front plate stand over the roof, where no box is without a flue",
+        ["BlockHollowFire:hollowfire (0, 2, 1)"] =
+          "the drawing's side ties and front plate stand over the roof, where no box is without a flue",
+        ["BlockHollowFire:hollowfire (1, 2, 0)"] =
+          "the drawing's side ties and front plate stand over the roof, where no box is without a flue",
         ["BlockHollowFire:hollowfire (-1, 2, 1)"] =
           "the drawing's side ties and front plate stand over the roof, where no box is without a flue",
         ["BlockHollowFire:hollowfire (1, 2, 1)"] =

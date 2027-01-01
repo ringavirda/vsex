@@ -4,12 +4,16 @@ covers: ["iiex:seamore-*", "iiex:crackedore-*", "iiex:looseore-*"]
 order: 0
 ---
 
-Vanilla iron ore lies in level discs one block thick, buried in the rock and mostly found one at a time. A blast
-furnace eats far more than that, so the mod adds two large bodies of iron ore: the **ironstone seam**, a sloping sheet that
-can come up to the grass, and **massive hematite**, a small rich lens hidden in limestone. Vanilla's own iron ore is
-left as it was, and either kind will feed a furnace.
+Vanilla iron ore lies in flat discs, one block thick and usually far apart. A blast furnace needs far more ore than that. So the mod adds two large kinds of iron deposit:
 
-![An ironstone seam, drawn block for block from a generated world with the ground over one corner taken away. The orange sheet is the ore, coloured to stand out: it comes up to the soil at the back and slopes down into the rock; under the rest of the ground it runs on unseen. The dark stones on the grass are loose ironstone, drawn larger than they are. The trees and the person are for scale.](images/ore-seam-cutaway.webp)
+- The **ironstone seam** is a sloping sheet of ore that can come up to the grass.
+- **Massive hematite** is a small, rich deposit hidden in limestone.
+
+![A block of each, ironstone on the left and massive hematite on the right.](images/ore-blocks.webp)
+
+The mod doesn't change vanilla's own iron ore, and you can use any of them in a furnace.
+
+![An ironstone seam, drawn block for block from a generated world with the ground over one corner taken away. The orange sheet is the ore, colored to stand out: it comes up to the soil at the back and slopes down into the rock; under the rest of the ground it runs on unseen. The dark stones on the grass are loose ironstone, drawn larger than they are. The trees and the person are for scale.](images/ore-seam-cutaway.webp)
 
 | | Ironstone seam | Massive hematite |
 |---|---|---|
@@ -22,15 +26,13 @@ left as it was, and either kind will feed a furnace.
 | Depth | from the surface down | 12 to 40 blocks under the surface |
 | Iron | the lean ore | twice the iron of ironstone |
 
-The lengths are the size a seam is drawn at. It exists only where the rock is one that carries it, so most seams are cut
-into pieces, some of them small, and the deep end often stops at the rock below.
+These are the sizes that a seam starts out with. The ore only appears where there's the right kind of rock, so most seams are cut into pieces, and some pieces are small. The deep end often stops where the rock below begins.
 
 ## What the ore looks like
 
-Ironstone is a dark brown block speckled with rust orange and a few darker marks. It is darker than claystone, sandstone and
-conglomerate, and browner than grey shale; against conglomerate the difference is smallest, so look for the rust flecks. Massive
-hematite is a very dark red, knobbed all over with rounded lumps and dotted with a few pale specks. The whole block is that
-colour, where vanilla's hematite shows as patches of ore on a face of plain rock.
+Ironstone is a dark brown block with rust-orange flecks and a few darker marks. It's darker than claystone, sandstone and conglomerate, and browner than grey shale. It's hardest to spot in conglomerate, so look for the rust flecks.
+
+Massive hematite is a very dark red with round lumps all over it and a few pale specks. The whole block is that color. Vanilla's hematite looks different, because it's patches of ore on plain rock. Ours is drawn after a real ore called kidney ore, which you can see on the [design page on iron ore](/current/iiex/design/explained/materials/iron-ore/).
 
 ![Ironstone in claystone, shale, sandstone and conglomerate: four cuts of ground with grass on top. In each the brown band two blocks thick, stepping down a block, is the ore.](images/ore-in-rock.webp)
 
@@ -40,9 +42,7 @@ colour, where vanilla's hematite shows as patches of ore on a face of plain rock
 
 ## Finding ironstone
 
-Walk low ground in claystone, shale, sandstone or conglomerate and look for **Loose ironstone**, dark brown stones scattered on the
-ground. They lie only where the seam is less than about 10 blocks down, in a belt along the line where it reaches the
-surface, and they thicken towards that line. Right-click one to pick it up: it is a lump of ore.
+Walk low ground in claystone, shale, sandstone or conglomerate and look for **Loose ironstone**, dark brown stones lying on the ground. You only find them where the seam is less than about 10 blocks down. They lie in a strip along the line where the seam comes up to the surface, and there are more of them the closer you get to that line. Right click one to pick it up. It's a lump of ore.
 
 ![Loose ironstone on a bank by the water: dark brown stones flecked with rust, the seam close under the ground.](images/oreseams-02.webp)
 
@@ -50,53 +50,37 @@ surface, and they thicken towards that line. Right-click one to pick it up: it i
 
 ![The same seam cut down its slope, true to scale. Loose ironstone lies over the shallow end; farther down the grass shows nothing, though the seam is still under it. The long dashed line is 48 blocks under the ground, as deep as a density reading looks.](images/ore-seam-section.svg)
 
-The top edge of a seam is set by height, not by the ground above it. In a world of the default height, with the sea at 110, it
-lies between about y 108 and y 137. Low country cuts across it and shows it. Under high ground the
-same seam is there with nothing to see on top. Most loose ironstone therefore lies between a few blocks under sea level and 10 blocks
-above it, on ground lower than the country around.
+The top edge of a seam is always at about the same height, whatever the ground above it does. In a world of the default height, with the sea at 110, it's between about y 108 and y 137. Where the land is low, it cuts through the seam and you can see it. Under high ground there can be a seam too, but nothing shows on top. So you find most loose ironstone between a few blocks below sea level and 10 blocks above it, on ground that's lower than the country around it.
 
-Seams are large and far apart. In two worlds measured at the Normal setting, 4 by 4 km of each, the nearest ironstone was about a
-kilometre from an average spot, and more than 2 km from one spot in ten. Several pieces of seam often lie
-close together, so search around the first one before travelling on.
+Seams are large and far apart. We measured two worlds at the Normal setting, 4 by 4 km of each. From an average spot, the nearest ironstone was about a kilometre away. From one spot in ten, it was more than 2 km away. There are often several pieces of seam close together, so search around the first one before you travel on.
 
-In shale the first few blocks at the surface may have weathered to vanilla's poor or medium limonite. The strip is deepest in hot, dry country
-and missing in cold, wet country. Dig under it and the ironstone begins.
+In shale, the first few blocks at the surface may be vanilla's poor or medium limonite, because the ore there has weathered. This layer is deepest in hot, dry country, and there's none in cold, wet country. Dig through it and you reach the ironstone.
 
 ## Finding massive hematite
 
-It is much the rarer of the two: the same two worlds held one lens between them. Nothing on the surface gives it away. Take readings with the prospecting pick over limestone, then sink a shaft where the
-reading is best. It starts 12 to 40 blocks down.
+This is much rarer. The same two worlds had only one deposit between them. Nothing on the surface shows you where it is. Take readings with the prospecting pick over limestone, then dig a shaft where the reading is best. The ore starts 12 to 40 blocks down.
 
 ![A massive hematite lens in limestone, cut through the middle. This one is 26 blocks down and the ground above gives no sign of it.](images/ore-seam-lens.svg)
 
 ## Reading the prospecting pick
 
-A density reading names the two as **Ironstone** and **Massive hematite**. Vanilla's *Hematite* and *Limonite* on the same list are
-its own small discs.
+On a density reading, the two are called **Ironstone** and **Massive hematite**. *Hematite* and *Limonite* on the same list are vanilla's own small discs.
 
-- The reading looks at the top 48 blocks under the surface, wherever in the column the samples were dug.
-- The word tells how likely a seam is in this area and how much of those 48 blocks is rock that can carry one. It does not say that a
-  seam lies under your feet, and a seam can run on under a place that reads *Very poor*.
-- With none of the right rock in the top 48 blocks, the seam is not named at all.
+- The reading covers the top 48 blocks under the surface, however deep you took your samples.
+- The word tells you how likely a seam is in this area, and how much of those 48 blocks is the right kind of rock. It doesn't mean that there's a seam right under you. There can also be a seam under a place that says *Very poor*.
+- If none of the top 48 blocks is the right kind of rock, the reading doesn't name the seam at all.
 
-Node search counts the ore blocks close to the pick, and a seam is the largest thing it will ever meet: beside one it
-usually reports huge amounts of *Ironstone* or *Massive hematite*. How far it looks is a setting of the base game: 6 blocks
-each way in the Standard playstyle, 8 in Exploration, and off in Wilderness Survival.
+A node search counts the ore blocks close to the pick. Beside a seam it usually shows huge amounts of *Ironstone* or *Massive hematite*, because nothing else in the game is that large. How far it searches is a setting of the base game: 6 blocks each way in the Standard playstyle, 8 in Exploration, and off in Wilderness Survival.
 
 ## Mining a seam
 
-Both ores need a bronze pickaxe or better.
+You need a bronze pickaxe or better for both ores.
 
-Start where the seam shows and follow it down. It falls 2 to 4 blocks for every 10 you go, so a stair cut in the ore itself
-stays in the ore. It also rolls gently up and down, by up to 7 blocks: when it leaves the face, look a few blocks above and
-below before giving it up.
+Start where you can see the seam and follow it down. It drops 2 to 4 blocks for every 10 you go, so if you cut a stair in the ore, you stay in the ore. It also rises and falls gently, by up to 7 blocks. If you lose it, look a few blocks above and below before you give up.
 
 A block gives 1.25 lumps on average.
 
-With the base game's cave-ins switched on, as they are in Wilderness Survival, a seam roof is unstable. Ore with open space
-under it may come down when a block beside it is dug, and the further it is from a solid pillar the likelier that is. It
-lands as **Cracked ironstone** or **Cracked massive hematite**, which gives the same lumps. Leave pillars or set support
-beams, as in any mine.
+In a world with cave-ins, like Wilderness Survival, the roof of a seam can fall. If there's open space under a block of ore, it may come down when you dig a block beside it. The further it is from a solid pillar, the more likely that is. It lands as **Cracked ironstone** or **Cracked massive hematite**, which gives you the same lumps. Leave pillars or put up support beams, as in any mine.
 
 ## What the ore gives
 
@@ -106,14 +90,13 @@ beams, as in any mine.
 | Iron in a bloomery | 30 units | 60 units |
 | Iron in a blast furnace | 51 units | 102 units |
 
-For the bloomery, strike the lump with a hammer in the crafting grid for nuggets, or crush it. For the blast furnace, crush it in a
-pulverizer, with the caps that crush iron nuggets, and lay it with lime on the [[Bedding Floor]]; see [[Ore handling and burden]].
+For the bloomery, hit the lump with a hammer in the hand grid to get nuggets, or crush it. For the blast furnace, crush it in a pulverizer, with the caps that can crush iron nuggets. Then lay it with lime on the [[Bedding Floor]]. See [[Ore handling and burden]].
 
-Both ores go into either furnace raw. Roasting ironstone for a better yield belongs to a later version, with the calcining kiln.
+You don't have to roast either ore first. In a later version you'll be able to roast ironstone in a kiln to get more iron out of it.
 
 ## The world setting
 
-**Iron ore seams** is chosen when a world is created, and cannot be changed later.
+You choose **Iron ore seams** when you create a world, and you can't change it later.
 
 | Setting | Seams |
 |---|---|
@@ -122,12 +105,10 @@ Both ores go into either furnace raw. Roasting ironstone for a better yield belo
 | Normal | the default |
 | Rich | twice as many |
 
-It changes how many seams there are, not their size, and leaves vanilla's iron alone.
+This changes how many seams there are, but not how big they are. Vanilla's iron stays the same.
 
-Seams are laid only when land is first generated. In a world older than the mod, travel to country nobody has visited. Land
-already explored never gets one. A world made before the mod was added counts as Normal.
+Seams only appear when land is generated for the first time. If your world is older than the mod, travel to a place that nobody has visited. Land that's already explored never gets a seam. A world you made before you added the mod counts as Normal.
 
 ## Other deposits
 
-The two on this page are the only seams in the released mod. Coal seams are planned for the second alpha; until
-then coal is found as in the base game.
+These two are the only seams in the released mod. Coal seams are planned for the second alpha. Until then you find coal as in the base game.

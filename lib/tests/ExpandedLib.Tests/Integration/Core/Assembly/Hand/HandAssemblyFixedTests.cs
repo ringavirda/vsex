@@ -242,6 +242,55 @@ public class HandAssemblyFixedTests {
     Assert.Equal(0, scene.World.GetBlock(Cell).Id);
   }
 
+  // Fails when a take-off passes over a behaviour or the entity (mutants: AskBroken without the loop; without the
+  // entity), one that prevents the break keeps the rest from it, or the piece comes back twice.
+  [Theory]
+  [InlineData(nameof(EnumHandling.PassThrough))]
+  [InlineData(nameof(EnumHandling.PreventDefault))]
+  [InlineData(nameof(EnumHandling.PreventSubsequent))]
+  public void A_take_off_tells_the_behaviours_of_a_break(string answer) {
+    var scene = new TakeOffScene(Scene.StandingPlain());
+    Block part = scene.PlainPart;
+    part.Drops = [new BlockDropItemStack(new ItemStack(part))];
+    List<string> told = [];
+    part.BlockBehaviors =
+    [
+      .. part.BlockBehaviors,
+      new BreakHeard(
+        part,
+        "first",
+        System.Enum.Parse<EnumHandling>(answer),
+        told
+      ),
+      new BreakHeard(part, "second", EnumHandling.PassThrough, told),
+    ];
+    part.CollectibleBehaviors = [.. part.BlockBehaviors];
+    var entity = new BlockEntityAssembled();
+    entity.Behaviors.Add(
+      new EntityBreakHeard(entity, scene.World.Accessor, told)
+    );
+    scene.World.Place(Cell, part, entity);
+    scene.World.World.ClearReceivedCalls();
+
+    Assert.Null(scene.TakeOff(Cell));
+
+    string player = scene.Player.Player.PlayerUID;
+    Assert.Equal(
+      [
+        $"first test:plain {player}",
+        $"second test:plain {player}",
+        $"entity test:plain {player}",
+      ],
+      told
+    );
+    Assert.Equal(1, scene.PlainPieces);
+    Assert.DoesNotContain(
+      scene.World.World.ReceivedCalls(),
+      c => c.GetMethodInfo().Name == nameof(IWorldAccessor.SpawnItemEntity)
+    );
+    Assert.Equal(0, scene.World.GetBlock(Cell).Id);
+  }
+
   // Fails when a cracked piece is returned with its fasteners.
   [Fact]
   public void A_cracked_piece_comes_off_as_its_fasteners_alone() {
@@ -653,6 +702,35 @@ public class HandAssemblyFixedTests {
   }
 
   #endregion
+
+  private sealed class BreakHeard(
+    Block block,
+    string name,
+    EnumHandling answer,
+    List<string> told
+  ) : BlockBehavior(block) {
+    public override void OnBlockBroken(
+      IWorldAccessor world,
+      BlockPos pos,
+      IPlayer byPlayer,
+      float dropQuantityMultiplier,
+      ref EnumHandling handling
+    ) {
+      handling = answer;
+      told.Add(
+        $"{name} {world.BlockAccessor.GetBlock(pos).Code} {byPlayer.PlayerUID}"
+      );
+    }
+  }
+
+  private sealed class EntityBreakHeard(
+    BlockEntity be,
+    IBlockAccessor blocks,
+    List<string> told
+  ) : BlockEntityBehavior(be) {
+    public override void OnBlockBroken(IPlayer? byPlayer = null) =>
+      told.Add($"entity {blocks.GetBlock(Cell).Code} {byPlayer?.PlayerUID}");
+  }
 
   private static TakeOffScene TwoPieces() {
     var scene = new TakeOffScene(Scene.Standing(["ns"]));

@@ -11,6 +11,7 @@ WORKDIR /src
 COPY --from=tree Directory.Packages.props global.json versions.json /src/
 COPY --from=tree tools/Directory.Build.props tools/Directory.Build.targets /src/tools/
 COPY --from=tree tools/assets/ExlibAssets/ExlibAssets.csproj tools/assets/ExlibAssets/*.cs /src/tools/assets/ExlibAssets/
+COPY --from=tree tools/assets/ExlibAssets/Edits/*.cs /src/tools/assets/ExlibAssets/Edits/
 # Directory.Packages.props reads exlib's version from its modinfo.
 COPY --from=tree lib/src/ExpandedLib/modinfo.json /src/lib/src/ExpandedLib/
 COPY --from=tree lib/build/schemas/layout.1.json /src/lib/build/schemas/

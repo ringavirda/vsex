@@ -1,1 +1,1 @@
-Crucible Steel Axe is the family's top tier: 3300 uses, tier 5, 2.5 attack power, chopping wood, plants and leaves at speed 9.0. Crucible steel is forgeable (see [[Iron and its grades]]), but no smithing recipe makes this axe, so it is a creative-only item.
+There's no recipe for the crucible steel axe yet, so you can only take it from the creative inventory. It lasts for 3300 uses, chops wood, plants and leaves at speed 9, and hits for 2.5 damage. Its tool tier is 5.

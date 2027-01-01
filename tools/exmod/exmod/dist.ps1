@@ -95,14 +95,30 @@ function Get-ModHistory($Mod) {
   return @{ Versions = $versions; Absent = @($listed | Where-Object { -not (Test-Path -LiteralPath $_) }) }
 }
 
-# The newest released changelog heading of $Mod, below the version core $Below when given; $null when none.
+# The newest released changelog heading of $Mod, below the version core $Below when given; $null when none. A
+# -dev version is never released.
 function Get-LastReleased($Mod, [version]$Below = $null) {
   $entry = Get-ModEntry $Mod.Folder
   $first = if ($entry.PSObject.Properties['firstVersion']) { [version]$entry.firstVersion } else { $null }
   foreach ($v in Get-ChangelogVersions $Mod.Changelog) {
+    if ($v -match '-dev\b') { continue }
     $core = [version]($v -replace '-.*$')
     if ($first -and $core -lt $first) { continue }
     if ($Below -and $core -ge $Below) { continue }
+    return $v
+  }
+  return $null
+}
+
+# The newest version of $Mod a release tag names, from its firstVersion on; $null when none, as in a clone without tags.
+function Get-LastTagged($Mod) {
+  $entry = Get-ModEntry $Mod.Folder
+  $first = if ($entry.PSObject.Properties['firstVersion']) { [version]$entry.firstVersion } else { $null }
+  $prefix = if ($Mod.Area) { "$($Mod.Area)/v" } else { 'v' }
+  foreach ($tag in @(git -C $RepoRoot -c versionsort.suffix=- tag --list "${prefix}[0-9]*" --sort=-v:refname 2>$null)) {
+    $v = $tag.Substring($prefix.Length)
+    if ($v -notmatch '^\d+\.\d+\.\d+(-|$)') { continue }
+    if ($first -and [version]($v -replace '-.*$') -lt $first) { continue }
     return $v
   }
   return $null
@@ -114,13 +130,13 @@ function Test-ModReleased($Mod) {
 }
 
 # Why the history of $Mod cannot vouch for its releases, or $null: a listed file is not there, no version
-# is recorded, or the last released one or one of $Packed is not.
+# is recorded, or the last released one of its changelog or tags or one of $Packed is not.
 function Get-HistoryFault($Mod, [string[]]$Packed = @()) {
   if (-not (Test-ModReleased $Mod)) { return $null }
   $history = Get-ModHistory $Mod
   if ($history.Absent) { return "no history file at $($history.Absent -join ', ')" }
   if ($history.Versions.Count -eq 0) { return "no history records a version of $($Mod.ModId)" }
-  $missing = @(@(Get-LastReleased $Mod) + $Packed | Where-Object { $_ -and -not $history.Versions.Contains($_) } |
+  $missing = @(@(Get-LastReleased $Mod) + @(Get-LastTagged $Mod) + $Packed | Where-Object { $_ -and -not $history.Versions.Contains($_) } |
       Select-Object -Unique)
   if ($missing) { return "not in its history: $($missing -join ', ')" }
   return $null
@@ -150,16 +166,17 @@ function Assert-PreviousVersionsRecorded([string[]]$Folders) {
 }
 
 # Writes the released snapshot a record's `releaseSnapshot`, $Spec, describes: its tests, filtered by `filter`,
-# run with the variable `env` set to the file's name and write <folder>/<name>.json. The name is the
-# packed versions; a file that exists is never overwritten, and a copy equal to the last one is dropped.
+# run with the variable `env` set to the file's name and write <folder>/<name>.json, and may write files of the
+# same name in folders beneath it. The name is the packed versions; a file that exists is never overwritten, and
+# a copy equal to the last one of its folder is dropped.
 function Add-ReleaseSnapshot([string[]]$Versions, $Spec) {
   if (-not $Spec) { return }
   $folder = Join-Path $RepoRoot $spec.folder
   $base = ($Versions | ForEach-Object { $_ -replace ' ', '-' }) -join '_'
   $name = $base
-  $last = $null
-  for ($n = 2; Test-Path -LiteralPath (Join-Path $folder "$name.json"); $n++) {
-    $last = Join-Path $folder "$name.json"
+  $earlier = @()
+  for ($n = 2; Get-ChildItem $folder -Recurse -File -Filter "$name.json" -ErrorAction SilentlyContinue; $n++) {
+    $earlier = @("$name.json") + $earlier
     $name = "$base.$n"
   }
   $file = Join-Path $folder "$name.json"
@@ -173,8 +190,12 @@ function Add-ReleaseSnapshot([string[]]$Versions, $Spec) {
     foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key, $saved[$key]) }
   }
   if (-not (Test-Path -LiteralPath $file)) { throw "The tests wrote no released snapshot at $file." }
-  if ($last -and (Get-FileHash -LiteralPath $last).Hash -eq (Get-FileHash -LiteralPath $file).Hash) {
-    Remove-Item -LiteralPath $file
+  foreach ($written in @(Get-ChildItem $folder -Recurse -File -Filter "$name.json")) {
+    $last = $earlier | ForEach-Object { Join-Path $written.DirectoryName $_ } |
+      Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if ($last -and (Get-FileHash -LiteralPath $last).Hash -eq (Get-FileHash -LiteralPath $written.FullName).Hash) {
+      Remove-Item -LiteralPath $written.FullName
+    }
   }
 }
 
@@ -308,11 +329,12 @@ mod's modinfo, LICENSE.txt and NOTICE.txt. A pack that leaves the dev tools mod 
 of its assemblies, in the folder fails; the developer bundle holds ExpandedLib.Setups.dll.
 
 Assets are taken from the publish output rather than from the source tree, so what the csproj
-filters out stays out.
+filters out stays out. A mod, or the developer bundle, with a file that holds the path of the repository or of
+the user's home folder is refused, naming the file and the path.
 
 A pack in the Release configuration of a repository whose exmod.json names `shippedCodes` adds the
 packed versions' codes to that list (see `exmod shippedcodes`) and, with `releaseSnapshot`, writes a snapshot of
-their codes and saved keys. It is refused while the version before one it packs is in no history (the
+their codes and saved keys, and what else its tests record of a release. It is refused while the version before one it packs is in no history (the
 preview before a numbered prerelease, else the last release in the changelog below it), or a version the
 last pack left in the same folder is not in the list. -Playtest records too: its worlds are players' worlds.
 A mod whose entry in `mods` has `shippedCodes` and `releaseSnapshot` of its own is recorded in those alone.
@@ -414,11 +436,11 @@ function Get-ChangelogVersion([string]$Path) {
   return @(Get-ChangelogVersions $Path) | Select-Object -First 1
 }
 
-# Every released heading of the changelog, in file order.
+# Every released heading of the changelog, in file order; "## [x.y.z] - Unreleased" is not one.
 function Get-ChangelogVersions([string]$Path) {
   if (-not (Test-Path $Path)) { return }
   foreach ($line in Get-Content $Path) {
-    $m = [regex]::Match($line, '^##\s*\[(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\]')
+    $m = [regex]::Match($line, '^##\s*\[(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\](?!\s*-\s*Unreleased\b)')
     if ($m.Success) { $m.Groups[1].Value }
   }
 }
@@ -662,8 +684,9 @@ What it checks:
                    (lib/v<version> for exlib, iiex/v<version> for iiex) and v<version> when that is the
                    repository root; tools/v<version> and shapes/v<version> for -Mod tools and -Mod shapes
   shipped          each mod's history (the `shippedCodes` files and the files its exmod.json entry lists
-                   under `history`) holds its last released version, the newest changelog heading not
-                   below `firstVersion`, and every version zipped in dist/Releases. Fails when a listed
+                   under `history`) holds its last released version, the newest changelog heading and the
+                   newest release tag not below `firstVersion`, and every version zipped in dist/Releases.
+                   A heading that says Unreleased and a -dev version are not released. Fails when a listed
                    file is not there or no version is recorded; an entry with `released: false` passes
   archives         dist/Releases holds each mod at its version
   dev tools        fails when exmod.json's mods name exlibdev, or a zip in dist/Releases is that mod or

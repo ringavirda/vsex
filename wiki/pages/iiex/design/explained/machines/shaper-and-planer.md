@@ -2,142 +2,100 @@
 public: true
 mods: [iiex]
 stage: "The machine shop"
-order: 320
+order: 840
 covers: ["iiex:shaper", "iiex:planer"]
 ---
 
 # Shaping and planing machines
 
-Both machines make a flat surface the same way: a single-point tool is drawn along the metal in a straight line, moved over a
-little, and drawn along again. They differ in what moves. In the shaper the tool travels and the work waits. In the planer the
-work travels and the tool waits. How to run them belongs to the [shaft power guide](/preview/iiex/mechanics/shaft-power/), and
-they are listed in the catalogue as the [shaper](/preview/iiex/blocks/forming/shaper/) and the
-[planer](/preview/iiex/blocks/forming/planer/). This page is about the real machines and why a shop kept one of each. Their place
-among the other tools is on [the machine shop](../practices/the-machine-shop.md).
+A lathe makes things round, but a machine needs flat faces, slots and teeth as well. For those the tool has to go in a straight line instead. Workshops had two machines that did it, a small one for short pieces and a large one for long pieces. In the game the small one is the [shaping machine](/current/iiex/machines/shaper/), or shaper, which cuts the teeth of your gears. The large one, the planing machine, isn't in the mod yet; it is planned for the next alpha. This page is about where the two came from and why a shop wanted both.
 
-![A Sellers 9 in shaping machine of 1895 (Sellers 1895 p. 175, Plate 100). Two work tables stand either side of a saddle, and the tool bar moves back and forth across them, 9 in at most. The cone pulley at the left takes the belt. On the floor lie the index head and centres for work that has to be turned to the next face.](images/explained-shaper-and-planer-shaper-sellers.jpg)
-![A Sellers 36 in by 36 in planing machine (Sellers 1895 p. 189, Plate 110), to plane work 10 ft long. The bed is the long casting; the table on it carries the work under the cross-head between the two uprights. Almost the whole machine is there to keep that one table straight.](images/explained-shaper-and-planer-planer-sellers.jpg)
+::shape{file="forming/shaper.json" views="iso" title="The shaper in the game. The long block on top is the ram, which carries the tool back and forth over the table in front."}
 
-::shape{file="machine-tools/shaper/machine-mp-megablock-shaper-proposed.json" views="iso" title="The game's shaper: the ram across the top with its tool slide, the work table under it, and the bull wheel and rocker that drive the ram from the shaft."}
+## The chisel and the file
 
-The planer is planned for Alpha 2, after first steam, and is being redrawn, so this page shows no render of it.
+Before there were such machines, a flat face was made by hand. A man chipped the metal down with a hammer and a chisel and then filed it until it was flat. Even in shops that already had a planing machine for the big parts, many of the small ones "still continued to be executed by hand labour, in which the chisel and the file were the chief instruments employed" (Nasmyth p. 415).
 
-## What moves, and why
+James Nasmyth, an engineer near Manchester, watched his men do that and thought about the time it cost. They had to stop, look, check and start again, and he put the loss at a sixth of the working day or more (Nasmyth pp. 415-416). In 1836 he built a small planing machine for these parts, which he called the Steam Arm. The tool went back and forth on an arm, and once the piece was set up, "any attentive lad" could look after it (Nasmyth p. 415). It is an early shaper.
 
-A straight, true surface needs a straight, true motion, and the part that makes the motion has to be guided along its whole
-travel. That is the reason there are two machines.
+![Nasmyth's shaping machine. The slide at the top carries the tool over the small table in front, and this one is turned by hand.](images/explained-shaper-and-planer-nasmyth-photo.jpg)
 
-![A pillar shaper, labelled from Rose's letters (Rose Plate LXIX, Fig. 1496, described p. 389). The ram carries the tool across the work held in the vise; at the end of each back stroke the table moves over a little, so the next forward stroke takes a new strip. Everything that cuts is overhung from the frame, which is what limits it.](images/explained-shaper-and-planer-shaper-labelled.jpg)
+The same thing happens to you in the game. You can cut a gear's teeth with the chisel and the file at the [vice bench](vice-bench.md), and you have to for your first ones, because a shaper has gears in it itself. But you stand there for every tooth.
 
-Rose gives the shaper's office as dressing "such surfaces as can be most conveniently cut by a tool moving across the work in a
-straight line" (Rose p. 389). Its limit is in its own construction. The slide leaves its guides on each stroke, so the longer
-the stroke, the less the tool is held, and its use stops at "about 18 inches, and in small machines not to exceed 12 inches"
-(Rose p. 397). Sellers's shapers of 1895 have strokes of 9, 12 and 16 in (Sellers 1895 pp. 175-177). Niles sold one with 24 in
-and called it the heaviest and most powerful built in the country (Niles p. 113).
+## A machine that works alone
 
-![The planer the other way about, labelled over Rose's own printed names (Rose Fig. 1558, p. 403). The work bolts to the table, and the table runs on the bed under a tool held still on the cross slide; the tool moves over between strokes. The stops on the edge of the table throw the belts at each end, so the length of stroke is set by where the stops are clamped.](images/explained-shaper-and-planer-planer-labelled.jpg)
+That is what you gain from the shaper: you don't have to stay. When the machine was listed in the catalogue of the Great Exhibition in 1851, it was called "self-acting", and this is what the word meant. The ram strokes for as long as the belt runs, and after each stroke the machine moves the work over a little, so that the tool finds fresh metal.
 
-A planer's table is guided along the whole of its bed, so length costs only more casting. Nothing hangs out. Sellers listed
-machines to plane 36 in by 36 in with a table of 5 ft at the shortest (Sellers 1895 p. 188), and sizes went on up to 120 in. The
-price is the setting up, and the time: a heavy table has to be started and stopped at each end, and all of it has to go back
-again before the next cut.
+![A shaper with its parts named (Rose Plate LXIX, Fig. 1496, described p. 389). After each back stroke the table moves over a little.](images/explained-shaper-and-planer-shaper-labelled.jpg)
 
-For a short piece the shaper is the better machine. Sellers calls it "more economical than the planing machine on pieces for
-which it is adapted", for the ease of setting the work and the quickness of the machine (Sellers 1895 p. 174). Rose adds that it
-can be faster on the same piece, because a stepped pulley lets its speed suit the work, "whereas in a planing machine the
-cutting speed of the tool is the same for all sizes of work, and all kinds of metal" (Rose p. 398). For a long piece nothing
-replaces the planer. And for work too heavy even for its table the idea was turned around: Sellers built planers for stationary
-work, "to move the planing machine instead of the work" (Sellers 1895 p. 200).
+::shape{file="forming/shaper.json" views="iso" selective="ItemBed/*,WorkPart/*" title="The ram and the table of ours, with the frame between them taken away. The tool hangs at the front of the ram."}
+
+Ours works in the same way. You fit a cutter, put a piece on the table and go. The [drilling machine](drilling-and-boring.md) and the [lathe](lathe.md) stop when you let go of them, but the shaper goes on until the piece is done, as long as the shaft turns. We made it so because the real one did.
+
+It isn't quicker than you are with the file. The iron cut away is the same, and at its proper speed the machine needs about as long for a gear as you do. It just doesn't need you.
 
 ## The stroke that does nothing
 
-A single-point tool cuts one way only. Half the machine's travel is spent coming back, and much of the design of both machines
-goes into shortening that half.
+The tool cuts only on its way forward. On the way back it does nothing, so half of the machine's time would be lost. Nobody could get rid of the back stroke, but it could be made shorter.
 
-![Rose's vibrating link, labelled (Rose Fig. 1550, p. 400). A pin on the gear wheel slides in a slot in the link. While the pin is above the wheel's centre the link swings slowly, and the slide makes its cutting stroke. While it is below, the pin is nearer the link's pivot, the top of the link swings faster, and the slide comes back quickly. Moving the pin along its slot changes the length of the stroke. The game's shaper draws a rocker and link of this kind.](images/explained-shaper-and-planer-quick-return.jpg)
+Rose shows how. A gear wheel carries a pin, and the pin slides in a slot in a swinging arm, the rocker. While the pin is far from the arm's lower end, the arm swings slowly and strongly, and that is the cut. Half a turn later the pin is close to that end, and the same turning wheel throws the arm back fast (Rose p. 400).
 
-On a shaper the quick return usually came from linkage, and Whitworth's quick-return motion was "the most general" form (Rose
-p. 399). A belt could return it faster still (Rose p. 389): one rack-driven shaper Rose describes came back 40% quicker than it
-cut (Rose p. 398). On a planer the return came from the belts: an
-open belt and a crossed belt from the overhead shaft, and the countershaft pulley for the back traverse made larger than the one
-for the cutting stroke (Rose p. 403). Sellers rated one machine at 18 ft a minute cutting and 72 ft a minute returning
-(Sellers 1895 p. 187). The makers would not go much past that. Sellers limited their reverse to three or four times the cutting
-speed, on belt-shifted machines (Sellers 1895 p. 188), since time is needed at each end to shift the belt and start the table.
+![The swinging arm in Rose (Rose p. 400, Fig. 1550). The pin A goes round with the wheel, and the arm carries the slide S at its top.](images/explained-shaper-and-planer-quick-return.jpg)
 
-The tool has to be kept off the work on the way back. On one shaper Rose moves the feed to the end of the return stroke, "so as
-to preserve the edge of the tool" (Rose p. 398), and on the planer the feed waits for the reversal so that the tool does not
-rub the side of the cut (Rose p. 403). The judges' report that Sellers reprints praises "the arrangement which raises the cutting instrument
-from the work during the return of the planing table" (Sellers 1895 p. 186).
+::shape{file="forming/shaper.json" views="west" selective="Base/Standard/Cube4/BullWheel/*,Base/Standard/Cube4/Shaft2/*,Base/Standard/Cube4/CrankBoss/*,Base/Standard/Cube4/FulcrumPin/*,Base/Standard/Cube4/Rocker/*,WorkPart/*" title="The same parts in ours, which stand inside the frame. The arm swings on the pin at the bottom and pushes the ram at its top, and the big wheel moves it."}
 
-## Where the shaper came from
+If you watch the ram in the game, you'll see it: it goes out slowly and comes back quicker, 1.4 times as fast. We took that from Rose, who describes a real one whose way back was 40% quicker than its cut (Rose p. 398).
 
-![Nasmyth's shaping machine (Gilbert, The Machine Tool Collection, 1966, Plate 24). A handle turns the large wheel, the slide above works the tool, and the small table in front holds the work.](images/explained-shaper-and-planer-nasmyth-photo.jpg)
-![Nasmyth's own drawing of 1836 (Nasmyth p. 416). A crank on the large wheel drives the slide at A; the table T carries the flat work. The small sketch at the right is his apparatus for curved work.](images/explained-shaper-and-planer-nasmyth-drawing.jpg)
+## One tooth at a time
 
-In Nasmyth's account the planer came first. He writes that the "first child" of his great lathe was a planing machine 3 ft long by 1 ft 8 in wide
-(Nasmyth p. 179), and that the planer was chiefly for the larger parts: a great many of the small ones "still continued to be
-executed by hand labour, in which the chisel and the file were the chief instruments employed" (Nasmyth p. 415). He put the time
-lost to the workman stopping, checking and starting again at not less than one-sixth of the working hours (Nasmyth pp. 415-416).
-His answer in 1836 was the machine he called the Steam Arm, a small "modification" of the planer for detail parts, which would "rival the hand work of the most skilful mechanic" and could be left to "any attentive lad" (Nasmyth p. 415).
+Real shapers cut flat faces and slots for keys, and with a plate that turned the work by exact steps they could also go round a piece side by side (Rose p. 397). The teeth of gears were cut on machines of their own, with a turning cutter (Rose pp. 34, 36).
 
-So the shaper grew out of the planer, for work the planer was too clumsy to set up for, and it took over the small flats, the
-keyways in shafts, and work indexed round by a worm and division plate (Rose p. 397; Sellers 1895 p. 174). Sellers warns that it
-was "a difficult machine to build correctly", since the tool's path must be a perfect plane made out of two separate motions
-(Sellers 1895 p. 174). And Rose, writing later, says it had lost ground: its position was "not as important as was the case a
-few years ago, because of the advent of the milling machine" (Rose p. 389).
+We gave the teeth to the shaper. This is a choice made for play, because it means one machine less to build before you have your gears. But the shaper does it with a real part, the plate that turns the work. Each stroke cuts one gap, and then the gear turns by one tooth. A spur gear has 24 teeth and takes 24 strokes, and you can count them as they appear.
 
-## Period basis, and what is the game's own
+## Why not one machine for everything?
 
-- Period: the shaper took short flats and keyways, the planer the long and heavy faces (Rose pp. 389, 397; Sellers 1895 p. 174).
-  The game keeps the split: small flats, keyways and teeth at the shaper, and long slides and seating faces at
-  the planned planer. The planer's first work is the slide bar, planed from an iron rod, that the crosshead of a horizontal engine runs on.
-- Period: both machines cut on one stroke and returned faster (Rose pp. 398, 403; Sellers 1895 p. 187). The game drives its
-  shaper through a bull wheel, a crank pin and a rocker, and plans its planer through an open and a crossed belt, with two
-  fast pulleys between two loose ones. A lever shifts the belts to start and stop the table, and stops on the table's edge throw it at
-  each end of the stroke. The shaper's ram comes back 1.4 times as fast as it cuts, and the planned table 2.3 times.
-- Period: the hand route was the chisel and the file (Nasmyth p. 415). The game keeps it. Each part but the slide bar has a route at the bench that
-  stays open as the early route, and the machine is meant to be quicker and cheaper in cutter wear. The first machine tools have to
-  be built by hand, since a gear needs the shaper and the shaper needs gears.
-- Period: teeth were cut on gear-cutting engines with revolving or rack-form cutters (Rose pp. 34, 36). The game's own: the shaper cuts every
-  gear's teeth, one machine instead of another, with the worm index Rose gives it for dividing work (Rose p. 397).
-- Period: a separate slotting machine, planing vertically (Sellers 1895 p. 200), was sold beside the shaper (Niles p. 115). The game's own: the shaper stands in for it and cuts the keyway in an eye.
-- The game's own: what a planer takes off comes away as cuttings for remelting. The books at hand give the machines' speeds but not what became of the swarf.
-- The game's own: no job models the tool lifting on the return (Sellers 1895 p. 186) or the wear of the bed's ways (Rose
-  p. 415). The planer and its jobs are planned for Alpha 2.
+The shaper has a weakness in its shape. The ram sticks out of the frame further and further as it goes, with nothing under it, and the further it reaches, the less firmly the tool is held. Rose drew the line at about 46 cm (Rose p. 397).
 
-## The numbers
+The planing machine turns the idea round. The tool stands still on a heavy bridge, and the work is bolted to a table that runs under it. The table lies on its bed along the whole way, so nothing sticks out, and a longer machine only needs a longer bed. Sellers says which is for what. On the pieces that suit it, the shaper is "more economical than the planing machine" (Sellers 1895 p. 174), because the work is quickly set up. For a long face nothing replaced the planer.
 
-Drawn at true size at a metre to the block ([scale and units](../../foundations/scale-and-units.md)). Their speeds and power do not use the
-furnaces' fuel factor ([the scaling page](../../foundations/how-we-scale.md)). "Planned" marks a value that is not yet in the game.
+![A planing machine with its parts named (Rose p. 403, Fig. 1558). The table carries the work under the tool, which hangs from the cross slide between two uprights.](images/explained-shaper-and-planer-planer-labelled.jpg)
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Shaper stroke | 9, 12, 16 in (Sellers 1895 pp. 175-177); 18 in limit (Rose p. 397); 24 in, the heaviest (Niles p. 113) | Whole voxels at true size, the largest of the catalogues | 10 voxels, 0.62 m (24.6 in) |
-| Shaper table rise | 21 in (Niles p. 113) | Whole voxels at true size | Planned about 8.5 voxels, 0.53 m (21 in) |
-| Shaper table | None printed by Rose; 11 in table to bar on the Sellers 9 in (Sellers 1895 p. 175) | The game's own | 10 x 10 x 10 voxels, 0.62 m a side |
-| Shaper return | 40% quicker than the cut (Rose p. 398) | Read as 1.4 x the cutting speed, 0.583 of the time cutting | 1.4 times the cutting speed |
-| Shaper power | Derived from the planer's cut and the return above | Energy to cut over time cutting | 570 W |
-| Planer height under the tool | 36 in (Sellers 1895 p. 188) | Whole voxels at true size | Planned 14.6 voxels, 0.91 m (36 in); drawn 5.7 |
-| Planer table length | 5 ft shortest for a 36 in machine (Sellers 1895 p. 188); 6 to 16 ft in the 26 to 38 in class (Niles p. 91) | The game's own choice of 10 ft | Planned 48.7 voxels, 3.04 m; drawn 41.1 |
-| Planer stroke | 10 ft of work on the 36 in (Sellers 1895 p. 189) | Whole voxels, short of the table | Planned 41 voxels, 2.56 m; drawn 34.4 |
-| Planer width | 36 in (Sellers 1895 p. 188) | The machine's frame at true size | 16 voxels between the housings, 1.0 m |
-| Planer return | 18 ft a minute cut, 72 return (Sellers 1895 p. 187) | The size of the two belt drums | Planned 2.3 times the cutting speed |
-| Planer power | Feed and depth of cut not printed | Energy to cut over time cutting, feed and depth the game's own | Planned 780 W |
-| Energy to cut wrought iron, reciprocating | .0520 hp (Rose p. 273) | Converted to joules a kilogram | 307,800 J/kg |
+::shape{file="machine-tools/planer/machine-mp-megablock-planer-proposed.json" views="iso" title="Our drawing of the coming machine. The table on the long bed runs under the tool, and the drums for the belts stand at its side."}
 
-## Open, and what you can tell us
+## A table that turns back by itself
 
-The books at hand name no inventor of the planer, and they give no date for the first one: Nasmyth's account is one workshop's. It is also open how far the shaper's
-history is one line from Nasmyth, since Rose describes the machine only as he found it. And the
-game's shaper cuts gear teeth, where the books have a separate machine for it. If you know a source on who first planed iron by
-machine, or on any shop that really did cut its teeth at a shaper before gear engines were common, we would like to read it.
+A planer's table is heavy, and so is the work on it, but it has to stop and turn back at both ends of every stroke. The usual way was with two belts, one of them crossed so that it runs the other way. Stops on the edge of the table push a lever at each end, and the lever shifts the belts over: one lets go and the other takes hold (Rose p. 403). The belt for the way back runs on a larger pulley, so the empty stroke is the quicker one here too. Sellers gave one machine a table that went back four times as fast as it cut (Sellers 1895 p. 187).
+
+::shape{file="machine-tools/planer/machine-mp-megablock-planer-proposed.json" views="iso" selective="Root/MovingBed/*,Root/Wheel/*,Root/PulleyTrain/*,Root/ToolSupport/*,Root/Shifter/*" title="The table and its drive in our drawing, with the bed and the bridge taken away. The drums for the two belts are at the left, and gears under the table push it along. The belts aren't drawn."}
+
+Ours will do it with two belts and stops as well, so once it is started you will see the table turn round by itself. In front of it stands the bridge with the tool, which can be set higher or lower for the piece on the table.
+
+::shape{file="machine-tools/planer/machine-mp-megablock-planer-proposed.json" views="iso" selective="Root/CrossHead/*,Root/MovableTurret/*,Root/UprightN/*,Root/UprightS/*" title="The bridge in our drawing. The beam across it carries the tool, and the two screws in the uprights raise and lower the beam."}
+
+The planer's first work will be the slide bar, the straight rail that guides the end of an engine's piston rod. You will also be able to make one by hand in the vice, so no engine will have to wait until you have a planer. It will only spare you the filing.
+
+## What ours asks and leaves out
+
+The shaper takes its power from a line of iron shafts, and it needs a steel cutter, the same one the lathe uses. The cutter wears a little with each piece. A gear has to be drilled before it comes here, and that is why the guide puts [both machines](/current/iiex/guide/machinetools/) in one chapter.
+
+We left out the setting up. On a real shaper you'd choose how long the stroke is, how deep the cut and how far the table moves over. In the game the machine knows all that from the piece. You can't break a tool on a hard spot either.
+
+## The real shapers and ours in figures
+
+| | Real shapers | Ours |
+|---|---|---|
+| **Length of the stroke** | 23, 30 and 41 cm (Sellers 1895 pp. 175-177), 61 cm on the heaviest (Niles p. 113) | 62 cm |
+| **Speed of the back stroke** | 1.4 times the cutting speed (Rose p. 398) | 1.4 times |
+| **Teeth of gears** | cut on another machine (Rose pp. 34, 36) | cut here, one at each stroke |
+
+Ours is as large as the largest, although Rose would have called that stroke too long.
+
+## After the shaper
+
+With drilled and toothed gears you can build the [lathe](lathe.md), the third of the machine tools. The planer will come later, once the first steam engine runs. The shaper itself lost much of its place in real workshops when the milling machine came, which cuts with a turning cutter and wastes no stroke (Rose p. 389).
 
 ## Picture credits
 
-- 9 in shaping machine, Plate 100: Sellers 1895 p. 175, [Library page](/library/WilliamSellersAndCoMachineToolsCatalogue1895/), cropped, its plate number masked.
-- 36 in by 36 in planing machine, Plate 110: Sellers 1895 p. 189, [Library page](/library/WilliamSellersAndCoMachineToolsCatalogue1895/), cropped.
-- Fig. 1496, Plate LXIX, labelled for this page: Rose, Modern Machine-Shop Practice, [Library page](/library/modernmachinesho01roseuoft/).
-- Fig. 1558 and Fig. 1550, labelled for this page: Rose p. 403 and Rose p. 400, [Library page](/library/modernmachinesho01roseuoft/).
 - [Nasmyth's shaping machine, Plate 24](https://commons.wikimedia.org/wiki/File:Machine_Tool_Collection_Gilbert_1966_Plate_24.jpg): K. R. Gilbert, The Machine Tool Collection (1966), public domain, cropped.
-- Nasmyth's drawing, 1836: James Nasmyth, Engineer: An Autobiography, Nasmyth p. 416, [Library page](/library/jamesnasmythengi00nasmiala/).
-- The game's shaper: the mod's own drawing.
+- Figs. 1496, 1550 and 1558: Rose, Modern Machine-Shop Practice, pp. 400 and 403 and Plate LXIX, [Library page](/library/modernmachinesho01roseuoft/). Labelled for this site.
+- The game's shaper: the shape the mod ships. The planing machine: our drawing.

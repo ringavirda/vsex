@@ -778,7 +778,8 @@ filler cells or carries `ExRightClickConstructable` stages, the way a survival p
 server. Each break gets a fresh `TestWorld` holding the mod's registered classes, the variant stood up
 through `DefineBlock` and placed through its own `OnBlockPlaced`. Variants may break on several threads (`maxDegreeOfParallelism`, 1 by default); the result keeps the serial order. A structure with stages is broken
 from every cell at every stage, partly built or complete; its fillers stand from placement, so a
-player can break it from any of them. Each stage is paid the way a player pays it, through the
+player can break it from any of them. A refit is broken at each of its stages on a finished structure that holds the
+refits it needs, from the cells it adds too, and gives back what the base and the refits took. Each stage is paid the way a player pays it, through the
 block's own interaction and exlib's `ExRightClickConstruction`, three times over: in survival, in
 creative with sprint held, which construction charges nothing and records as `wood` oak, `metal` iron and any other key of an ingredient with `allowedVariants` as its first
 allowed variant, and in creative without sprint, which pays from the hotbar. A wildcard ingredient is paid in its next

@@ -7,6 +7,7 @@ using ExpandedLib.Motion;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
 
 namespace ExpandedLib.Structures;
 
@@ -19,7 +20,8 @@ namespace ExpandedLib.Structures;
 /// the definition keeps only <c>fillerOffsets</c> rows of a position and what the cell does:
 /// <c>behaviors</c>, <c>allowAttach</c>, <c>attachFaces</c>, <c>portFace</c> and <c>portNetwork</c>. A block
 /// whose layout fails its check logs the file and field once and then has no filler cell, principal row or
-/// control: it stands on its vanilla box.</remarks>
+/// control: it stands on its vanilla box. A cell's <c>attachFaces</c> stand in the layout or in the definition's row,
+/// never in both; the principal's own cell has them in the layout alone.</remarks>
 public static class BlockLayouts {
   /// <summary>What a layout and the definition beside it give together.</summary>
   /// <param name="Asset">Null when the check failed.</param>
@@ -32,6 +34,15 @@ public static class BlockLayouts {
     IReadOnlyList<BlockControl> Controls,
     LayoutException? Failure = null
   ) {
+    /// <summary>The rows of the cells the refits add, no part of <see cref="Fillers"/>; null for none.</summary>
+    internal JsonObject? RefitRows { get; init; }
+
+    /// <summary>The names of the refits that add each of <see cref="RefitRows"/>, row for row.</summary>
+    internal IReadOnlyList<string[]> RefitOwners { get; init; } = [];
+
+    /// <summary>The <c>attachFaces</c> of the principal's own cell, null for none.</summary>
+    internal string? PrincipalFaces { get; init; }
+
     internal readonly JsonObject? FillerNode =
       Fillers == null ? null : new JsonObject(Fillers);
   }
@@ -98,6 +109,21 @@ public static class BlockLayouts {
       ? tables.FillerNode
       : block.Attributes?["fillerOffsets"];
 
+  /// <summary>The rows of the cells the refits of <paramref name="block"/> add and the refits that add each;
+  /// null and empty without a layout or with none.</summary>
+  internal static (JsonObject? Rows, IReadOnlyList<string[]> Owners) RefitCells(
+    Block block
+  ) =>
+    TablesOf(block) is { } tables
+      ? (tables.RefitRows, tables.RefitOwners)
+      : (null, []);
+
+  /// <summary>The refit of a layout's stage name <c>domain:refit/stage</c>, or null for a base stage's.</summary>
+  internal static string? RefitOf(string stage) =>
+    stage.Contains(':') && stage.LastIndexOf('/') is > 0 and int at
+      ? stage[..at]
+      : null;
+
   /// <summary>The boxes of the block's own cell, or null when it keeps its vanilla boxes.</summary>
   public static CellBoxes? PrincipalCell(Block block) {
     if (TablesOf(block) is { } tables)
@@ -105,6 +131,14 @@ public static class BlockLayouts {
     JsonObject? node = block.Attributes?["principalCell"];
     return node != null && node.Exists ? CellBoxes.Read(node) : null;
   }
+
+  /// <summary>The faces of the block's own cell another block may be placed against with a plain right click, from
+  /// the <c>attachFaces</c> of cell <c>[0, 0, 0]</c> of its layout.</summary>
+  /// <param name="block">The principal's block.</param>
+  /// <returns>Letters from <c>neswud</c> in the north frame, not turned with the block; empty when no face takes one.
+  /// Null when the cell lists none or the block has no layout: the block then takes others as any block does.</returns>
+  public static string? PrincipalAttachFaces(Block block) =>
+    TablesOf(block)?.PrincipalFaces;
 
   /// <summary>The block's control table; empty without one. <see cref="BlockControls.Of"/> holds it per
   /// block.</summary>
@@ -125,11 +159,30 @@ public static class BlockLayouts {
     if (stages == null || Of(block) is not { } layout)
       return stages;
     foreach (ExConstructionStage stage in stages)
-      if (layout.Stages.FirstOrDefault(s => s.Name == stage.Name) is { } drawn) {
-        stage.AddElements = [.. drawn.Elements];
-        stage.RemoveElements = drawn.Removes?.ToArray();
-      }
+      Fill(layout, stage, stage.Name);
     return stages;
+  }
+
+  /// <summary>As <see cref="FillStages"/> for the stages of each refit, which the layout names
+  /// <c>domain:refit/stage</c>.</summary>
+  /// <returns><paramref name="refits"/>, their stages changed in place.</returns>
+  internal static ExRefit[] FillRefits(Block block, ExRefit[] refits) {
+    if (Of(block) is { } layout)
+      foreach (ExRefit refit in refits)
+        foreach (ExConstructionStage stage in refit.Stages)
+          Fill(layout, stage, $"{refit.Name}/{stage.Name}");
+    return refits;
+  }
+
+  private static void Fill(
+    LayoutAsset layout,
+    ExConstructionStage stage,
+    string? name
+  ) {
+    if (layout.Stages.FirstOrDefault(s => s.Name == name) is not { } drawn)
+      return;
+    stage.AddElements = [.. drawn.Elements];
+    stage.RemoveElements = drawn.Removes?.ToArray();
   }
 
   /// <summary>Why the block's layout failed, or null.</summary>
@@ -143,7 +196,11 @@ public static class BlockLayouts {
         block,
         static b => {
           try {
-            return Resolve((JObject)b.Attributes.Token, StagesOf(b));
+            return Resolve(
+              (JObject)b.Attributes.Token,
+              RowsOf(b, "stages"),
+              RowsOf(b, "refits")
+            );
           } catch (LayoutException failure) {
             LayoutTexts.Log(b, failure);
             return Failed(failure);
@@ -154,10 +211,10 @@ public static class BlockLayouts {
   private static Tables Failed(LayoutException failure) =>
     new(null, null, null, [], failure);
 
-  private static JArray? StagesOf(Block block) =>
+  private static JArray? RowsOf(Block block, string property) =>
     block
       .BlockEntityBehaviors?.FirstOrDefault(b => b.Name == Construction)
-      ?.properties?["stages"].Token as JArray;
+      ?.properties?[property].Token as JArray;
 
   #endregion
 
@@ -174,9 +231,14 @@ public static class BlockLayouts {
   /// definition's rows.</summary>
   /// <param name="attributes">A block's attributes, with a <c>layout</c>.</param>
   /// <param name="stages">The <c>stages</c> of the block's construction, or null.</param>
+  /// <param name="refits">The <c>refits</c> beside them, or null.</param>
   /// <exception cref="LayoutException">The file is missing or fails <see cref="LayoutLoader.Parse"/>, or the
   /// definition holds what the layout does.</exception>
-  internal static Tables Resolve(JObject attributes, JArray? stages) {
+  internal static Tables Resolve(
+    JObject attributes,
+    JArray? stages,
+    JArray? refits = null
+  ) {
     string reference = ReferenceOf(attributes)!;
     AssetLocation location = LayoutLoader.Locate(reference);
     string file = location.ToString();
@@ -190,7 +252,7 @@ public static class BlockLayouts {
     Dictionary<(int X, int Y, int Z), JObject> rows = RowsOf(attributes, file);
     var context = new LayoutContext(
       rows.Keys.ToHashSet(),
-      StageNames(stages, file)
+      [.. StageNames(stages, file), .. RefitStageNames(refits, file)]
     );
     LayoutAsset layout = LayoutLoader.Parse(
       LayoutTexts.Read(location)
@@ -202,26 +264,148 @@ public static class BlockLayouts {
       file,
       context
     );
+    foreach (var (at, row) in rows)
+      if (
+        layout.Cells[at].AttachFaces != null
+        && (row["attachFaces"] != null || (bool?)row["allowAttach"] == true)
+      )
+        throw new LayoutException(
+          file,
+          $"cells {at}.attachFaces",
+          "stands beside the attachFaces or allowAttach of the definition's fillerOffsets row"
+        );
     IReadOnlyDictionary<(int X, int Y, int Z), CellBoxes> boxes =
       layout.ToCellBoxes();
-    var fillers = new JArray(
-      layout
-        .Cells.Keys.Where(at => at != (0, 0, 0))
-        .Select(at =>
-          Merged(at, boxes.GetValueOrDefault(at), rows.GetValueOrDefault(at))
+    List<((int X, int Y, int Z) At, string[] Owners)> added = Added(
+      layout,
+      boxes,
+      refits
+    );
+    HashSet<(int X, int Y, int Z)> theirs = [.. added.Select(a => a.At)];
+    CheckPorts(rows, theirs, refits, file);
+    JArray Rows(IEnumerable<(int X, int Y, int Z)> cells) =>
+      new(
+        cells.Select(at =>
+          Merged(
+            at,
+            boxes.GetValueOrDefault(at),
+            layout.Cells[at].AttachFaces,
+            rows.GetValueOrDefault(at)
+          )
         )
+      );
+    JArray fillers = Rows(
+      layout.Cells.Keys.Where(at => at != (0, 0, 0) && !theirs.Contains(at))
     );
     return new Tables(
       layout,
       fillers.Count > 0 ? fillers : null,
       boxes.GetValueOrDefault((0, 0, 0)),
       layout.ToControls()
-    );
+    ) {
+      RefitRows =
+        added.Count > 0 ? new JsonObject(Rows(added.Select(a => a.At))) : null,
+      RefitOwners = [.. added.Select(a => a.Owners)],
+      PrincipalFaces = layout.Cells.GetValueOrDefault((0, 0, 0))?.AttachFaces,
+    };
+  }
+
+  // The cells not emptied whose every box starts at a stage of a refit, with the refits whose stages those are.
+  private static List<((int X, int Y, int Z) At, string[] Owners)> Added(
+    LayoutAsset layout,
+    IReadOnlyDictionary<(int X, int Y, int Z), CellBoxes> boxes,
+    JArray? refits
+  ) {
+    var added = new List<((int X, int Y, int Z) At, string[] Owners)>();
+    if (refits is not { Count: > 0 })
+      return added;
+    IReadOnlyList<BlockControl> controls = layout.ToControls();
+    foreach ((int X, int Y, int Z) at in layout.Cells.Keys) {
+      if (
+        at == (0, 0, 0)
+        || layout.Cells[at].Emptied
+        || boxes.GetValueOrDefault(at) is not { } cell
+      )
+        continue;
+      int[] starts =
+      [
+        .. cell.Starts(),
+        .. (cell.Doors ?? []).Select(d =>
+          controls.FirstOrDefault(c => c.Id == d.Control)?.Stage ?? 0
+        ),
+      ];
+      if (starts.Length == 0 || !starts.All(StagePoint.IsRefit))
+        continue;
+      JToken[] owners =
+      [
+        .. starts
+          .Select(StagePoint.RefitOf)
+          .Distinct()
+          .Order()
+          .Select(i => refits[i]),
+      ];
+      foreach (JToken a in owners)
+        foreach (JToken b in owners)
+          if (
+            (string?)a["slot"] != (string?)b["slot"]
+            && (string?)a["need"] != (string?)b["name"]
+            && (string?)b["need"] != (string?)a["name"]
+          )
+            throw new LayoutException(
+              layout.File,
+              $"cells {at}",
+              $"is taken by '{a["name"]}' and '{b["name"]}', refits of two slots"
+            );
+      added.Add((at, [.. owners.Select(o => (string)o["name"]!)]));
+    }
+    return added;
+  }
+
+  // Every cell a refit names a port of has one, and the refit's own cell opens without being named.
+  private static void CheckPorts(
+    Dictionary<(int X, int Y, int Z), JObject> rows,
+    HashSet<(int X, int Y, int Z)> added,
+    JArray? refits,
+    string file
+  ) {
+    foreach (JToken refit in refits ?? [])
+      foreach (string key in (string[])[ExRefit.OpensKey, ExRefit.ClosesKey])
+        foreach (JToken cell in refit[key] ?? new JArray()) {
+          var at = ((int)cell["x"]!, (int)cell["y"]!, (int)cell["z"]!);
+          string? wrong =
+            rows.GetValueOrDefault(at) is not { } row
+            || (row["portFace"] == null && row["behaviors"] == null)
+              ? "has no port in the definition's fillerOffsets"
+            : key == ExRefit.OpensKey && added.Contains(at)
+              ? "is a cell a refit adds, whose port opens unnamed"
+            : null;
+          if (wrong != null)
+            throw new LayoutException(
+              file,
+              $"refit '{refit["name"]}' {key}",
+              $"cell {at} {wrong}"
+            );
+        }
+  }
+
+  private static List<string> RefitStageNames(JArray? refits, string file) {
+    var names = new List<string>();
+    foreach (JToken refit in refits ?? [])
+      foreach (
+        string name in StageNames(
+          refit["stages"] as JArray,
+          file,
+          $"refit '{refit["name"]}'"
+        )
+      )
+        names.Add($"{refit["name"]}/{name}");
+    return names;
   }
 
   private static JObject Merged(
     (int X, int Y, int Z) at,
     CellBoxes? boxes,
+    string? faces,
     JObject? row
   ) {
     var merged = new JObject {
@@ -230,6 +414,8 @@ public static class BlockLayouts {
       ["z"] = at.Z,
     };
     boxes?.WriteTo(merged);
+    if (faces != null)
+      merged["attachFaces"] = faces;
     foreach (JProperty property in row?.Properties() ?? [])
       merged[property.Name] ??= property.Value.DeepClone();
     return merged;
@@ -277,10 +463,14 @@ public static class BlockLayouts {
     return rows;
   }
 
-  private static List<string> StageNames(JArray? stages, string file) {
+  private static List<string> StageNames(
+    JArray? stages,
+    string file,
+    string of = Construction
+  ) {
     var names = new List<string>();
     for (int i = 0; i < (stages?.Count ?? 0); i++) {
-      string field = $"{Construction}.stages[{i}]";
+      string field = $"{of}.stages[{i}]";
       foreach (string key in (string[])["addElements", "removeElements"])
         if (stages![i][key] != null)
           throw new LayoutException(

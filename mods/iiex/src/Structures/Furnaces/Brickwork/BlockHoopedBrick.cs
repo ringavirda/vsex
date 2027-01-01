@@ -18,7 +18,7 @@ namespace IronIndustryExpanded.Structures.Furnaces.Brickwork;
 /// <summary>
 /// A brick of the hooped family, with no block entity. Its kind and side follow its place in an
 /// <see cref="ICourseRingOwner"/>'s ring, else the hooped and banded bricks beside it; the lined kind stays
-/// as placed. It drops the plain brick it is made of, the lined kind a tier 1 refractory brick too.
+/// as placed, a stepped or tapered one too outside a ring. It drops the plain brick it is made of, the lined kind a tier 1 refractory brick too.
 /// </summary>
 [BlockRegister]
 public class BlockHoopedBrick : Block, ICrowbarVerb, IClickPipelineHost {
@@ -218,11 +218,18 @@ public class BlockHoopedBrick : Block, ICrowbarVerb, IClickPipelineHost {
 
   /// <summary>Exchanges this block for the brick of the kind and side its place in an owner's ring gives, else its neighbours pick; server only.</summary>
   internal void Settle(IWorldAccessor world, BlockPos pos) {
-    if (world.Side != EnumAppSide.Server || !HoopedBrick.IsPicked(Kind))
+    bool joint = HoopedBrick.JoinKinds.Contains(Kind);
+    if (
+      world.Side != EnumAppSide.Server
+      || !(joint || HoopedBrick.IsPicked(Kind))
+    )
       return;
     bool thin = HoopedBrick.IsThin(Kind);
+    CourseRing? ring = CourseRing.Owned(world.BlockAccessor, pos);
+    if (ring == null ? joint : thin && CourseJoins.Draw(world, pos))
+      return;
     (string kind, string side) =
-      CourseRing.Owned(world.BlockAccessor, pos)?.Wears(pos, thin)
+      ring?.Wears(pos, thin)
       ?? Pick(
         world.BlockAccessor,
         pos,
@@ -304,6 +311,38 @@ public class BlockHoopedBrick : Block, ICrowbarVerb, IClickPipelineHost {
     Kind == HoopedBrick.LinedFace
       ? [BaseStack(world), BlockBandedBrick.LiningDrop(world, 1)]
       : [BaseStack(world)];
+
+  /// <summary>Breaks the brick; its course keeps one iron or drops it, see <see cref="PaidIron"/>.</summary>
+  public override void OnBlockBroken(
+    IWorldAccessor world,
+    BlockPos pos,
+    IPlayer? byPlayer,
+    float dropQuantityMultiplier = 1f
+  ) =>
+    PaidIron.Break(
+      world,
+      pos,
+      byPlayer,
+      () => base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier)
+    );
+
+  /// <summary>Takes the brick in a blast; its course keeps one iron or drops it on the next tick.</summary>
+  public override void OnBlockExploded(
+    IWorldAccessor world,
+    BlockPos pos,
+    BlockPos explosionCenter,
+    EnumBlastType blastType,
+    string ignitedByPlayerUid
+  ) {
+    PaidIron.Explode(world, pos);
+    base.OnBlockExploded(
+      world,
+      pos,
+      explosionCenter,
+      blastType,
+      ignitedByPlayerUid
+    );
+  }
 
   /// <summary>The first stack of <see cref="GetDrops"/>.</summary>
   public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos) =>

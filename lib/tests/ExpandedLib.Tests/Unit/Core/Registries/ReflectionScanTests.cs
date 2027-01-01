@@ -29,6 +29,20 @@ public class ReflectionScanTests {
     return api;
   }
 
+  // Fails when the types come as the assembly holds them, an order that differs between building machines.
+  [Fact]
+  public void The_types_of_an_assembly_come_by_full_name() {
+    string[] names =
+    [
+      .. ReflectionScan
+        .GetCandidateTypes(typeof(ReflectionScanTests).Assembly)
+        .Select(t => t.FullName!),
+    ];
+
+    Assert.Contains(typeof(Thing).FullName, names);
+    Assert.Equal(names.Order(StringComparer.Ordinal), names);
+  }
+
   [Fact]
   public void Activates_an_assignable_type() {
     bool ok = ReflectionScan.TryActivate<IThing>(

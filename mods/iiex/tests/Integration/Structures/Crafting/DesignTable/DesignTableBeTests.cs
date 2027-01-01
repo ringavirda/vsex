@@ -328,6 +328,25 @@ public class DesignTableBeTests {
       .OpenInventory(Arg.Any<IInventory>());
   }
 
+  // Fails when the table keeps, saves and sends on whatever text a client asks for (mutant: SelectedType set before the
+  // code is known to be a diagram).
+  [Fact]
+  public void Draft_packet_with_no_diagram_leaves_the_selection() {
+    var world = new TestWorld();
+    Diagram(world, Shear);
+    var table = Table(world, new BlockPos(0, 1, 0));
+    var player = AccessPlayer(world, granted: true);
+    table.OnReceivedClientPacket(player, 1002, SerializerUtil.Serialize(Shear));
+
+    table.OnReceivedClientPacket(
+      player,
+      1002,
+      SerializerUtil.Serialize(new string('x', 5000))
+    );
+
+    Assert.Equal(Shear, table.SelectedType);
+  }
+
   [Fact]
   public void Draft_packet_drafts_the_requested_diagram() {
     var world = new TestWorld();

@@ -359,7 +359,7 @@ public class HollowFireMainTests {
       main.Second(1000f, gauge, tick: true);
 
     Assert.Equal(
-      CokeBurnPerHour(MaxBlast) * 10 * TickHours,
+      CokeBurnPerHour(MaxBlast, false) * 10 * TickHours,
       before - rig.Fire.Coke,
       0.003f
     );

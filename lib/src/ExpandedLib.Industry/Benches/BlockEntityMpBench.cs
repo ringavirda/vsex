@@ -106,7 +106,8 @@ public abstract class BlockEntityMpBench
   }
 
   /// <summary>Starts a stroke that has <paramref name="rad"/> of input shaft left; only arms the stroke.</summary>
-  /// <param name="rad">Radians of input shaft to the stroke's end, above zero and at most <see cref="StrokeRad"/>.</param>
+  /// <param name="rad">Radians of input shaft to the stroke's end, above zero. More than <see cref="StrokeRad"/> for a
+  /// bench whose tooling waits for the drive before its stroke begins.</param>
   protected void BeginStroke(float rad) {
     SetRemaining(rad);
     _alignToStrike = false;
@@ -138,7 +139,8 @@ public abstract class BlockEntityMpBench
   protected void AbandonStroke() => _remaining = 0f;
 
   /// <summary>Advances the stroke by the shaft's |speed| x <paramref name="dt"/> radians; a stopped run or a bench
-  /// that is not <see cref="Held"/> holds the tooling in place.</summary>
+  /// that is not <see cref="Held"/> holds the tooling in place. A run at rest advances it once more while
+  /// <see cref="TurnedToRest"/>.</summary>
   /// <param name="dt">Seconds since the last advance, zero or more.</param>
   /// <returns>True when the stroke completed on this advance.</returns>
   public bool AdvanceStroke(float dt) {
@@ -147,7 +149,7 @@ public abstract class BlockEntityMpBench
       SyncStop();
       WatchRun();
     }
-    if (!IsStroking || Speed <= 0f)
+    if (!IsStroking || (Speed <= 0f && !TurnedToRest))
       return false;
     if (!Held) {
       SetRemaining(_remaining);
@@ -178,8 +180,13 @@ public abstract class BlockEntityMpBench
       SetRemaining(toStrike);
   }
 
+  /// <summary>Whether a run now at rest turned the node in the step it stopped in, by radians <see cref="StrokeLeft"/>
+  /// has yet to count. Always false for a bench that counts speed by time.</summary>
+  protected virtual bool TurnedToRest => false;
+
   /// <summary>The radians of input shaft left in the stroke after a tick of <paramref name="dt"/> seconds with the
-  /// run turning; zero or less ends it. Called only while a stroke is under way and the run is turning.</summary>
+  /// run turning; zero or less ends it. Called only while a stroke is under way and the run is turning or
+  /// <see cref="TurnedToRest"/>.</summary>
   /// <param name="dt">Seconds since the last advance, above zero.</param>
   protected virtual float StrokeLeft(float dt) => _remaining - Speed * dt;
 

@@ -19,7 +19,7 @@ public static class FurnaceCasing {
   /// <summary>The state of a cell holding every iron its kind draws and a tie-rod among them.</summary>
   public const string RodFit = "rod";
 
-  /// <summary>Every fit state, in the order the irons are given.</summary>
+  /// <summary>Every fit state, in the order the irons are given. Saves hold a fit by its place here.</summary>
   public static readonly string[] Fits = [PlatesFit, StayFit, RodFit];
 
   /// <summary>The group a drawing keeps its buckstay length in.</summary>

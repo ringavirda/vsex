@@ -16,10 +16,10 @@ const NARROW = 390;
 
 const PAGES = {
   landing: "/",
-  modHome: "/preview/iiex/",
   currentHome: "/current/iiex/",
-  blockCard: "/preview/iiex/blocks/furnace/chargedoor/",
-  design: "/preview/iiex/design/foundations/scale-and-units/",
+  partPage: "/current/iiex/parts/shaft/",
+  cardPage: "/current/smex/blocks/blastfurnace/hopperbell/",
+  design: "/current/iiex/design/foundations/scale-and-units/",
   library: "/library/",
   book: "/library/manufactureofiro00overrich/",
   note: "/library/notes/bessemer-book/"
@@ -200,33 +200,38 @@ for (const engine of engines) {
     });
 
     describe("search", () => {
-      it("opens a block page from a result", () =>
+      it("opens a part page from a result", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.modHome);
-          await search(r, "heating furnace core");
-          await r.page
-            .locator('.search-title[href$="/preview/iiex/blocks/furnace/heatingcore/"]')
-            .first()
-            .click();
-          await r.page.waitForURL("**/preview/iiex/blocks/furnace/heatingcore/");
+          await open(r, PAGES.currentHome);
+          await search(r, "belt");
+          await r.page.locator('.search-title[href$="/current/iiex/parts/belt/"]').first().click();
+          await r.page.waitForURL("**/current/iiex/parts/belt/");
         }));
 
-      it("shows its results above a page with tabs and a sticky card", () =>
+      it("shows its results above a page with tabs", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.blockCard);
-          assert.ok(await r.page.locator(".wiki-card").isVisible());
+          await open(r, PAGES.partPage);
           assert.ok(await r.page.locator(".key-tabs").isVisible());
-          const results = await search(r, "heating core");
+          const results = await search(r, "belt");
           assert.deepEqual(await covered(r.page, ".site-search"), []);
           assert.deepEqual(await overlapped(r.page, ".search-drawer"), []);
           await results.first().click();
-          await r.page.waitForURL((url) => url.pathname !== PAGES.blockCard);
+          await r.page.waitForURL((url) => url.pathname !== PAGES.partPage);
+        }));
+
+      it("shows its results above a page with a sticky card", () =>
+        session(WIDE, async (r) => {
+          await open(r, PAGES.cardPage);
+          assert.ok(await r.page.locator(".wiki-card").isVisible());
+          await search(r, "furnace");
+          assert.deepEqual(await covered(r.page, ".site-search"), []);
+          assert.deepEqual(await overlapped(r.page, ".search-drawer"), []);
         }));
 
       // What a search from the mod's home answers first.
       const FIRST = {
         "blast furnace": "guide/blastfurnace",
-        "No coke at the tuyeres": "guide/faults/#msg-no-coke-at-the-tuyere",
+        "No fuel at the tuyeres": "guide/faults/#msg-no-fuel-at-the-tuyere",
         shaft: "guide/powerline",
         belt: "parts/belt",
         burden: "guide/orehandling"
@@ -262,13 +267,13 @@ for (const engine of engines) {
       it("quotes a fault's message and opens the page at its entry", () =>
         session(WIDE, async (r) => {
           await open(r, PAGES.currentHome);
-          await answers(r, "No coke at the tuyeres");
+          await answers(r, "No fuel at the tuyeres");
           const hit = r.page.locator(".search-result").first();
-          assert.equal(await hit.locator("p mark").textContent(), "No coke at the tuyeres.");
+          assert.equal(await hit.locator("p mark").textContent(), "No fuel at the tuyeres");
           await hit.locator(".search-title").click();
-          await r.page.waitForURL("**/guide/faults/#msg-no-coke-at-the-tuyere");
+          await r.page.waitForURL("**/guide/faults/#msg-no-fuel-at-the-tuyere");
           await r.page.waitForFunction(() => {
-            const box = document.getElementById("msg-no-coke-at-the-tuyere")?.getBoundingClientRect();
+            const box = document.getElementById("msg-no-fuel-at-the-tuyere")?.getBoundingClientRect();
             return box !== undefined && box.top > -1 && box.top < window.innerHeight;
           }, undefined, { timeout: 5000 });
         }));
@@ -288,12 +293,22 @@ for (const engine of engines) {
     describe("the layout", () => {
       const GUIDE = "/current/iiex/guide/blastfurnace/";
 
-      it("fits the guide's sidebar on a 1080px screen", () =>
+      it("gives the guide's sidebar the look of the design one", () =>
         session(WIDE, async (r) => {
-          await r.page.setViewportSize({ width: WIDE, height: 1080 });
+          const look = () =>
+            r.page.locator(".sidebar").evaluate((el) => {
+              const of = (query, names) => names.map((name) => getComputedStyle(el.querySelector(query))[name]);
+              return [
+                ...of("input", ["height", "marginBottom"]),
+                ...of(".sidebar-group", ["marginBottom"]),
+                ...of(".sidebar-group-title", ["fontSize", "marginBottom"]),
+                ...of("li a", ["fontSize", "lineHeight", "paddingTop"])
+              ];
+            });
           await open(r, GUIDE);
-          const bottom = await r.page.locator(".guide-sidebar").evaluate((el) => el.getBoundingClientRect().bottom);
-          assert.ok(bottom <= 1080, `the sidebar ends at ${bottom}px`);
+          const guide = await look();
+          await open(r, "/current/iiex/design/explained/machines/lathe/");
+          assert.deepEqual(guide, await look());
         }));
 
       const PHONE_PAGES = ["/current/iiex/machines/lathe/", GUIDE, "/current/iiex/guide/faults/"];
@@ -345,7 +360,7 @@ for (const engine of engines) {
       it("puts the opened contents and a page's card below the toggle's line on a phone", () =>
         session(NARROW, async (r) => {
           const box = (selector) => r.page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().toJSON());
-          await open(r, PAGES.blockCard);
+          await open(r, PAGES.cardPage);
           const toggle = await box(".contents-toggle");
           const card = await box(".wiki-card");
           assert.ok(card.top >= toggle.bottom, `the card starts at ${card.top}, the toggle ends at ${toggle.bottom}`);
@@ -520,6 +535,18 @@ for (const engine of engines) {
           await r.page.waitForURL(`${base}/`);
         }));
 
+      for (const width of [390, 700, 1440])
+        it(`keeps its buttons at the right edge at ${width}px`, () =>
+          session(width, async (r) => {
+            await open(r, PAGES.currentHome);
+            const gap = await r.page.evaluate(() => {
+              const bar = document.querySelector(".site-header-bar");
+              const edge = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight);
+              return edge - document.querySelector(".site-header-controls").getBoundingClientRect().right;
+            });
+            assert.ok(Math.abs(gap) < 1, `the buttons end ${gap}px before the edge`);
+          }));
+
       it("toggles the theme", () =>
         session(WIDE, async (r) => {
           await open(r, PAGES.landing);
@@ -573,7 +600,7 @@ for (const engine of engines) {
       // Fails with the Library entry removed from the header's links.
       it("is reached from the header link, current on its pages", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.modHome);
+          await open(r, PAGES.currentHome);
           const link = r.page.locator(".site-nav").getByRole("link", { name: "Library", exact: true });
           await link.click();
           await r.page.waitForURL(`${base}/library/`);
@@ -584,7 +611,7 @@ for (const engine of engines) {
 
       it("narrow: is reached from the menu", () =>
         session(NARROW, async (r) => {
-          await open(r, PAGES.modHome);
+          await open(r, PAGES.currentHome);
           await r.page.getByRole("button", { name: "Menu" }).click();
           await r.page
             .locator(".site-nav-mobile")
@@ -597,15 +624,15 @@ for (const engine of engines) {
     describe("the sidebar", () => {
       it("filters while typing and clears on Escape", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.modHome);
+          await open(r, PAGES.partPage);
           const sidebar = r.page.getByRole("navigation", { name: "Wiki pages" });
           const filter = sidebar.getByRole("searchbox");
           const links = sidebar.getByRole("link");
-          const target = links.filter({ hasText: "Heating furnace core" });
+          const target = links.filter({ hasText: "Lathe headstock" });
           const before = await links.count();
           assert.equal(await target.count(), 0);
           await filter.click();
-          await filter.pressSequentially("furnace core");
+          await filter.pressSequentially("headstock");
           await target.first().waitFor();
           assert.ok((await links.count()) < 10);
           await filter.press("Escape");
@@ -616,9 +643,9 @@ for (const engine of engines) {
 
       it("opens a group and follows its link", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.modHome);
+          await open(r, PAGES.partPage);
           const sidebar = r.page.getByRole("navigation", { name: "Wiki pages" });
-          const group = sidebar.getByRole("button", { name: "Structures", exact: true });
+          const group = sidebar.getByRole("button", { name: "Lathe", exact: true });
           assert.equal(await group.getAttribute("aria-expanded"), "false");
           await group.click();
           assert.equal(await group.getAttribute("aria-expanded"), "true");
@@ -632,8 +659,8 @@ for (const engine of engines) {
     describe("a block page", () => {
       it("enlarges its picture and closes it again", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.blockCard);
-          await r.page.locator(".wiki-body figure img").first().click();
+          await open(r, PAGES.partPage);
+          await r.page.locator(".wiki-body figure img").filter({ visible: true }).first().click();
           const dialog = r.page.getByRole("dialog");
           await dialog.waitFor();
           await dialog.getByRole("button", { name: "Close" }).click();
@@ -659,7 +686,7 @@ for (const engine of engines) {
       }
 
       for (const width of [WIDE, NARROW]) {
-        for (const kind of ["modHome", "blockCard"]) {
+        for (const kind of ["currentHome", "partPage", "cardPage"]) {
           it(`${kind} at ${width}px has every search result clickable`, () =>
             session(width, async (r) => {
               await open(r, PAGES[kind]);
@@ -673,7 +700,7 @@ for (const engine of engines) {
 
       it("narrow: the menu opens and its links are clickable", () =>
         session(NARROW, async (r) => {
-          await open(r, PAGES.modHome);
+          await open(r, PAGES.currentHome);
           const toggle = r.page.getByRole("button", { name: "Menu" });
           await toggle.click();
           assert.equal(await toggle.getAttribute("aria-expanded"), "true");
@@ -742,13 +769,13 @@ for (const engine of engines) {
 
       it("reaches the search box, the tabs and the sidebar links with a visible outline", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.modHome);
+          await open(r, PAGES.partPage);
           await reach(r, [".site-search input", ".key-tabs a", '[aria-label="Wiki pages"] a']);
         }));
 
       it("closes the search results on Escape", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.modHome);
+          await open(r, PAGES.currentHome);
           await search(r, "furnace");
           const drawer = r.page.locator(".search-drawer");
           assert.ok(await drawer.isVisible());
@@ -780,8 +807,8 @@ for (const engine of engines) {
 
       it("closes the lightbox on Escape", () =>
         session(WIDE, async (r) => {
-          await open(r, PAGES.blockCard);
-          await r.page.locator(".wiki-body figure img").first().click();
+          await open(r, PAGES.partPage);
+          await r.page.locator(".wiki-body figure img").filter({ visible: true }).first().click();
           const dialog = r.page.getByRole("dialog");
           await dialog.waitFor();
           await r.page.keyboard.press("Escape");

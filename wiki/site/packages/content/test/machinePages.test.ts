@@ -234,7 +234,7 @@ beforeAll(async () => {
     async (wiki) => {
       await writeFile(path.join(wiki, "_generated/routes.json"), ROUTES);
       await writeFile(path.join(wiki, "machines/pump.md"), "Takes `iiex:gear-iron`.\n\n## Planned\n\nMore.\n");
-      const older = path.join(workspaceOf(wiki), "legacy/wiki/smex/mechanics");
+      const older = path.join(workspaceOf(wiki), "wiki/pages/smex/mechanics");
       await mkdir(older, { recursive: true });
       await writeFile(path.join(older, "heat.md"), "# Heat\n\nTakes `smex:gear`.\n");
     },

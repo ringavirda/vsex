@@ -7,7 +7,7 @@ using Xunit;
 namespace ExpandedLib.Tests;
 
 /// <summary>A click on a moving control must lie in its box at the server's pose; a hold on it is latched
-/// on its box id, kept while the aim or packet stays on the control, and relatched across cells.</summary>
+/// on its box id, kept while the aim stays on the machine or the packet on the control, and relatched across cells.</summary>
 [Collection("WorldState")]
 public class ControlHoldTests {
   private static string? Stored(PartScene scene) =>
@@ -385,25 +385,60 @@ public class ControlHoldTests {
     );
   }
 
-  // Fails when the client keeps on any other id without the pick ray passing the control.
-  [Fact]
-  public void The_client_drops_an_aim_on_another_control_off_the_ray() {
-    using var scene = new PartScene();
+  private static bool ClientKeeps(
+    PartScene scene,
+    string latch,
+    BlockSelection aim
+  ) {
     IWorldAccessor client = scene.Client();
-    Latch(scene, 0, "turret");
-    scene.Player.Player.CurrentBlockSelection.Returns(
-      scene.Sel(2, "tailstock")
+    Latch(scene, 0, latch);
+    scene.Player.Player.CurrentBlockSelection.Returns(aim);
+    return ControlHold.Keeps(
+      scene.Block,
+      client,
+      PartScene.PrincipalPos,
+      scene.Player.Player,
+      aim
     );
+  }
+
+  // Fails when a hold on a moving control ends with the aim left behind on the machine (mutant: the OnStructure arm
+  // of Keeps dropped).
+  [Theory]
+  [InlineData("tailstock")]
+  [InlineData("bed")]
+  [InlineData(null)]
+  public void The_client_keeps_a_moving_control_with_the_aim_anywhere_on_the_machine(
+    string? aimed
+  ) {
+    using var scene = new PartScene();
+
+    Assert.True(ClientKeeps(scene, "turret", scene.Sel(2, aimed)));
+  }
+
+  // Fails when an aim off the machine keeps a moving control's hold (mutant: the OnStructure test dropped).
+  [Fact]
+  public void The_client_drops_a_moving_control_with_the_aim_off_the_machine() {
+    using var scene = new PartScene();
 
     Assert.False(
-      ControlHold.Keeps(
-        scene.Block,
-        client,
-        PartScene.PrincipalPos,
-        scene.Player.Player,
-        scene.Sel(2, "tailstock")
+      ClientKeeps(
+        scene,
+        "turret",
+        new BlockSelection {
+          Position = new BlockPos(40, 5, 40),
+          SelectionBoxId = "tailstock",
+        }
       )
     );
+  }
+
+  // Fails when a fixed control is held with the aim elsewhere on the machine (mutant: the Carries test dropped).
+  [Fact]
+  public void The_client_drops_a_fixed_control_with_the_aim_on_another() {
+    using var scene = new PartScene();
+
+    Assert.False(ClientKeeps(scene, "bed", scene.Sel(2, "tailstock")));
   }
 
   #endregion

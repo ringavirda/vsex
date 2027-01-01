@@ -99,15 +99,15 @@ describe("Landing", () => {
 
   it("shows the mascot whole in the hero and leads each door to the mod's home", () => {
     setIndexesForTest([
-      indexWith("preview", "iiex", { pages: 0, mechanics: 0, structures: 0, megablocks: 0, blocks: 0, items: 0 })
+      indexWith("current", "iiex", { pages: 0, mechanics: 0, structures: 0, megablocks: 0, blocks: 0, items: 0 })
     ]);
     const router = createMemoryRouter(routes, { initialEntries: ["/"] });
     render(<RouterProvider router={router} />);
 
     const main = within(screen.getByRole("main"));
     expect(main.getByRole("img", { name: /mascot/i })).toHaveAttribute("src", "/brand/mascot.webp");
-    expect(main.getByRole("link", { name: "Open the mod's guide" })).toHaveAttribute("href", "/preview/iiex/");
-    expect(main.getByRole("link", { name: "Browse by kind" })).toHaveAttribute("href", "/preview/iiex/");
+    expect(main.getByRole("link", { name: "Open the mod's guide" })).toHaveAttribute("href", "/current/iiex/");
+    expect(main.getByRole("link", { name: "Browse by kind" })).toHaveAttribute("href", "/current/iiex/");
     expect(main.getByRole("link", { name: /^Library/ })).toHaveAttribute("href", "/library/");
   });
 

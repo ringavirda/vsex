@@ -1,149 +1,95 @@
 ---
 public: true
 mods: [iiex]
-stage: "Coke"
-order: 50
+stage: "Fuel, brick and chimneys"
+order: 320
 covers: ["iiex:furnace-cokeovencore-*", "iiex:furnace-cokechargedoor-*"]
 ---
 
 # Beehive coke oven
 
-A beehive oven is a brick dome with a door at the front and a hole in the crown. Coal goes in through the hole, is lit,
-and burns off everything but its carbon. The game's own oven is planned for Alpha 2; until then coke comes from the base
-game's oven, as the [coke and fuel guide](/preview/iiex/mechanics/coke-and-fuel/) says. This page is about the real oven and how
-the planned one follows it.
+Coal straight from the mine is a bad fuel for a tall furnace. It has to be baked first, until its gas and tar are gone and a hard coke is left, and why a furnace wants that is told in [fuels](../materials/fuels.md). The beehive oven was the common way to do it: a low dome of brick in which the coal is baked by the burning of its own gas. It isn't in the mod yet; it is planned for the next alpha, and until then you bake coke in the oven of the base game. This page is about how the real one worked and how ours will follow it.
 
-![What is left of a beehive oven in Britain: the arched door in its stone front, and behind it on the grass the round brick collar of the charging hole in the crown. The earth over the dome is part of the oven.](images/explained-coke-oven-crown.jpg)
-![A bank of ruined ovens at Hastings, Colorado, built in a row against the ground. The domes have fallen in or silted up and the door arches remain.](images/explained-coke-oven-bank.jpg)
+::shape{file="furnaces/coke-oven/furnace-megablock-cokeoven-square-proposed.json" views="iso,south" title="Our drawing of the coming oven: the iron lid on the flat roof, and in front the iron door with its draught holes, hung on a chain."}
 
-![An early oven near Newcastle-upon-Tyne, the first form Fulton shows (Fulton p. 148, Fig. 2): a square block of brick around a round chamber, with one door for drawing and air and a port in the crown for gas. The name comes from the shape of the inside, like the old dome-shaped hive (Fulton p. 148).](images/explained-coke-oven-newcastle.jpg)
+## From a heap to a dome
 
-![A Pittsburgh oven of about 1850 (Overman p. 124, Fig. 36), cut through front to back, with the charge lying on the hearth and the round hole in the crown. Hook b holds the iron bar that keeps the temporary bricking in the door from being pushed out by the swelling coal. The bank of earth at the right is the hill it was built against, so coal could be carted onto the top (Overman p. 124).](images/explained-coke-oven-pittsburgh.jpg)
+At first coal was coked like charcoal, in a long heap in the open. The heap burned as long as gas came out of it. When "the white flames" stopped, it was covered closely with coke dust and left to cool (Overman p. 122). It cost no building, but small coal was apt to burn on the outside while the inside stayed raw (Overman p. 122).
 
-![English ovens in a row (Overman p. 126, Fig. 37). Each front door is balanced on a lever in an iron frame, and the brick filling of the door is pierced with draught holes. A sliding wrought-iron door in a cast frame covers the hole in the crown. Smoke from the two left-hand crowns shows them working. These held two to three tons of coal (Overman p. 126).](images/explained-coke-oven-english.jpg)
+Under a roof of brick less was lost. Overman reckoned that the same coal gave twelve per cent more coke in an oven than in a heap (Overman p. 132). The name came from the inside, which looked like the old dome-shaped beehive (Fulton p. 148). The first ovens were small, and in a century and a half they grew until they were about four metres across (Fulton p. 148).
 
-The game's oven is being redrawn, so this page shows no render of it.
+![An oven in section (Fulton p. 152, Fig. 7 (a)). A dome of brick on a tiled floor, packed round with earth. The port is at the top, under the rails; the door with its cast-iron frame is on the right.](images/explained-coke-oven-section.jpg)
 
-## How the real one worked, and why it was built so
+Coal goes in through the port at the top, and later the smoke leaves by it. The air comes in at the door, and when the baking is done, the coke is taken out there.
 
-Coal straight from the ground is a poor fuel for a tall furnace: it softens and swells as it heats (Fulton p. 196) and gives off
-gas and tar (Fulton pp. 158, 200-202). Coking drives that off first and leaves a hard, porous fuel, about 87% fixed carbon at
-Connellsville (Fulton p. 158). The trade names three ways of doing it: heaps in the open, the partly closed beehive, and the retort with air almost entirely excluded (Fulton p. 145).
+::shape{file="furnaces/coke-oven/furnace-megablock-cokeoven-square-proposed.json" views="west" selective="Hearth/*,Top/*,Walls/East/*,Walls/Back/*,Walls/FrontTop/*,Charge/*" title="With one side wall left out, the same way round as Fig. 7 (a): the door on the right, the charge of coal on the floor and the arch of the chamber over it."}
 
-The oldest way was a long heap fired through flues and covered with dust once "the white flames" stopped (Overman p. 122, Fulton
-p. 146). The dome keeps the same idea and adds a roof that holds heat. Overman's ovens gave 12% more coke than his heaps (Overman
-pp. 130-132). Fulton could not say whether the plan came from the coking mound or the charcoal kiln (Fulton p. 148). It then grew
-for a century and a half, to 12 to 13 ft across with a dome 7 to 8 ft over the floor (Fulton p. 148).
+Ours will have the same parts in the same places. From outside it will be a square block with a flat roof, so that you can walk up to the port and tip your coal in. On the real ovens a wagon ran on those rails and dropped the coal through the port.
 
-![An oven of the Wharton works in Pennsylvania in section, with its measurements (Fulton p. 152, Fig. 7 (a)). Six feet of radius, the dome of brick set on edge, the charging port in the crown under the rails that carried the coal larry, the cast-iron door frame at the right. The earth and rubble around the dome are more than fill: the ground behind the oven stores its heat (Fulton p. 373).](images/explained-coke-oven-section.jpg)
+## The coal is its own fuel
 
-Everything in the shape serves the heat. The crown is the part that lasts or fails: clay brick stood from two months to three or four
-years, and silica brick twelve to fifteen (Fulton p. 192). The floor stood on a subfloor of red brick laid "to store heat" against black ends
-(Fulton p. 155). Ovens stood in banks along rising ground, where the neighbours and the hill kept each other warm and only the
-front ran cool (Fulton pp. 150, 182, 373-375).
+Nothing is burned under a beehive oven. Hot coal gives off gas, the gas burns in the space under the dome, and the dome throws the heat back on the coal. So the coal cokes from the top, and the baking works its way down through the bed until it reaches the floor (Fulton p. 158).
 
-## How it was really worked
+![A 48-hour charge (Fulton p. 159, Fig. 10). The coal lies flat on the floor under the dome, and air comes in over the door, on the left. The lines through the charge mark how deep it had coked by each hour in the table beside it.](images/explained-coke-oven-charge.jpg)
 
-The next charge went in as soon as the last was drawn, while the oven was still hot. Overman's oven "needs no kindling" after its first and
-second heats, and he gives the rule: "the hotter the oven, the better the coke" (Overman p. 125). Fulton measured it. An oven
-sealed at door and port right after drawing lit its new charge in 8 minutes against 32, and finished 8 hours sooner (Fulton pp. 193-194).
+This is why the air was let in above the coal and not through it. The door was even made higher over the years, so that the air came in over the bed and wasted less of it (Fulton p. 148).
 
-Coal was tipped through the crown from a larry on rails over the ovens (Fulton pp. 157, 362-363). The
-door was then bricked up with the air let in above the charge (Fulton pp. 148, 159).
+It is also why the time mattered so much. If the heat hadn't reached the floor, the pieces came out with "black ends", coal that was only half coked (Fulton p. 180). Coke that was done long before it was drawn suffered too: in ovens that were given less coal, it was ready ten to twelve hours too early and came out spongy and brittle (Fulton p. 196).
 
-![A 48-hour charge in section at Connellsville (Fulton p. 159, Fig. 10), with the table of its progress at the side. The arrow marks the air coming in over the bricked door, above the coal. Coal charged 23 in. deep swells to a best height of 31 1/2 in., and settles to 21 in. of coke when watered. The table gives the depth coked at each hour, 3 1/4 in. at two hours and the whole 23 in. after about 33 hours.](images/explained-coke-oven-charge.jpg)
+Our charge will coke from the top down too. If you open the oven early, you'll find raw coal under the coke, and it can go into the next bake.
 
-The coking starts at the top and goes down: "The process of fusing and coking begins on the top surface of the charge of coal,
-and goes down through the mass" (Fulton p. 158). That is why the door was set above the charge. The air burns the gas off the top
-and the heat works down. The gas rising through the hot coke leaves the silvery glaze prized on the best coke (Fulton p. 158).
+## Knowing when to shut it
 
-The air had to be judged. Most gas comes off early, "requiring the most ample supply of air, say up to the twenty-fourth hour;
-after this the supply of air should be gradually diminished until the flaming ceases, when the oven should be entirely closed
-until drawn" (Fulton p. 193). Too much air cools the oven and burns coke, and too little heat leaves black ends (Fulton p. 193).
+Most of the gas comes off early, so the oven needs the most air then. Later there is less to burn, and too much air cools the oven. Fulton's rule was to give plenty for the first day and then less and less "until the flaming ceases, when the oven should be entirely closed until drawn" (Fulton p. 193).
 
-![How the coked zone moves down, as a share of the charge against a share of the time. Fulton's 72-hour coke is fast at first and slowest after the 28th hour (Fulton p. 192). The 48-hour charge goes down more evenly (Fulton p. 159). The game plans a single curve of about half the depth in the first third of the bake, close to the 72-hour line, and is drawn here as two straight pieces.](images/explained-coke-oven-front.png)
+![English ovens in a row (Overman p. 126, Fig. 37). Each door is pierced with holes and slides in an iron frame; the third from the left is raised. Smoke rises from the two ovens on the left.](images/explained-coke-oven-english.jpg)
 
-The time was what the depth allowed. Fulton's ovens took 5 net tons at 23 in. for 48-hour coke and 6 net tons at 26.5 in. for 72-hour
-coke (Fulton p. 158). Overman's Pittsburgh oven took 75 to 80 bushels about twelve inches deep and was done in 10 to 12 hours, then stood closed 8
-to 10 hours to cool (Overman p. 125). A charge cut short burned off "10 to 12 hours before the time of drawing" and made spongy
-coke (Fulton p. 196). Drawn "just as soon as the top is well coked", the oven gave "large black ends", and left until the bottom was done
-the top "is ashed over" (Fulton pp. 180-182).
+We took the door of ours from these English ovens. Theirs was wrought iron filled with brick, a lever balanced its weight, and the draught holes in it let the air through to the burning coal (Overman p. 126). Ours will hang on a chain instead of a lever.
 
-Drawing was by hand: "When the oven is burned off the coke is watered in the oven and then drawn by hand" (Fulton p. 175), the costliest
-labour of the plant at 18 of 36.2 cents a ton (Fulton p. 346). Watering in the oven left 1 to 3% water in the coke (Fulton p. 147).
-Overman had called quenching "a bad habit; it injures the coke, makes it rotten" and drew his coke hot with bars and scrapers
-(Overman pp. 125, 130).
+You'll shut our oven in one go, not little by little: the lid goes down, and the holes in the door are stopped with fire clay. The smoke at the port will tell you when. It will start thick and black, turn grey, and at last give way to a clear flame that sinks. If you shut the oven while it still smokes, it cools and the coking stops, but no coal is lost. If you leave it open after the flame has gone, the air has only the coke left to burn.
 
-What the beehive threw away was the gas.
-"More than 50 per cent. of the combustible gases escape from the tunnel head of the oven unconsumed", accounting for
-"the immense volume of black smoke always arising from coke ovens" (Fulton p. 307). It made no
-tar, ammonia or benzol to sell, and at most its waste heat raised steam at the pit, as at Browney and Pratt (Fulton pp. 167-172).
-The retort ovens that saved those by-products yielded 70 to 73% to the beehive's 63 to 66% (Fulton pp. 348-349), and still the
-beehive's coke smelted better: 0.956 lb a pound of Bessemer pig against 1.028 for Semet-Solvay retort coke (Fulton p. 343).
+## An oven that never gets cold
 
-## Why furnaces wanted coke
+A cold oven had to be lit with wood by the door. After the first two bakes the floor and the walls were hot enough to set fire to the new coal by themselves. The coke got better as well, and Overman puts it in one line: "the hotter the oven, the better the coke" (Overman p. 125).
 
-A blast furnace is a tall column of charge with the fuel holding up the ore above it. The fuel has to stay whole under that
-weight while the blast passes through it. Charcoal "from its softness of body ... could only be used in the old-time forges and low
-furnaces with feeble blast" (Fulton p. 328), while anthracite and coke bear the highest furnace (Fulton p. 328). A furnace coke was judged by hardness of body,
-full cell structure, purity, uniform quality and coherence in handling (Fulton p. 330), with black ends and breeze as the faults
-a furnace pays for (Fulton p. 334). Connellsville beehive coke was 44% body and 56% cells (Fulton p. 332).
+In one test an oven was closed as soon as it was empty and kept so for five hours, while its neighbour stood open for about two, as was usual. With the same coal the closed one caught fire after 8 minutes and the open one after 32, and the closed one finished eight hours sooner (Fulton pp. 193-194).
 
-Why the game's furnaces take coke and not coal is in [fuels](../materials/fuels.md).
+Much of the building was there to hold that heat. Under the floor tiles lay a bed of red brick "to store heat" (Fulton p. 155). The best place for a row of ovens was against rising ground, because the earth behind them worked as "a storage battery for heat" (Fulton p. 373). The English ovens stood in a line because it "keeps the heat together, and saves masonry" (Overman pp. 125-126).
 
-## Period basis, and what is the game's own
+Coal tipped into an oven of ours that is still hot will catch by itself, and only a cold one will need a torch. Ovens built in a row will share the wall between them, so each one after the first will need nearly a quarter less brick, and a hot neighbour will keep an oven warm for longer.
 
-Everything here is planned, not built.
+## Drawing the coke, hot or cold
 
-- Period: a square block of brick round a domed chamber (Fulton p. 148), charged through a port in the crown and drawn at a
-  door (Fulton pp. 157, 175). The game's oven is 5 blocks square and 4 high, with a flat roof to stand on, a dome over a chamber
-  3 blocks square, a lidded port in the roof and an iron door in front.
-- Period: the air was worked by hand, let in while the coal flamed and shut off when the flame ended (Fulton p. 193). The game's
-  oven stands open while the coal flames, with the lid up and the draught holes in the door clear, and is shut when the smoke
-  clears: lid down, holes stopped with fire clay. Shut too early it cools and the coking stops; left open too long the coke burns.
-  The base game's chamber works the other way, coking only while its door is shut.
-- Period: coking runs from the top down, and drawing early leaves raw coal under the coke (Fulton pp. 158, 180-182). The game's
-  does the same, and the raw coal goes back into the next bake.
-- Period: coke was watered in the oven and drawn at once, or left shut until it was cold (Fulton p. 175, Overman pp. 125, 130). The
-  game allows either.
-- Period: a hot oven lights its next charge (Overman p. 125, Fulton pp. 193-194). In the game coal that covers the floor of a chamber
-  over 600 C catches by itself, and a cold oven is lit at the door with a torch or firestarter.
-- Period: ovens stood in rows and kept each other warm (Fulton pp. 150, 373-375). Ovens built side by side in the game share a
-  wall, which saves about a fifth of the brick, and a hot neighbour slows the cooling.
-- Period: the oven kept no by-products (Fulton p. 307). The game's makes coke only, no tar, gas or ammonia.
-- The game's own: the bake and the yield are the base game's, and so is the coke. See
-  [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: one closing stands for the slow closing of the draught holes, and there are no breeze and no black ends beyond
-  the raw coal.
-- The game's own: only bituminous coal is accepted. The base game would also coke lignite.
+When the bake is over, the oven is full of red-hot coke. At the Pittsburgh ovens that Overman describes, the port was closed and the oven stood for eight to ten hours. Then the coke was broken out with crowbars and long scrapers (Overman p. 125). In Fulton's time, fifty years later, it was put out with water inside the oven and then drawn by hand (Fulton p. 175).
 
-## The numbers
+They didn't agree about the water. Overman called sprinkling red-hot coke "a bad habit", because it "injures the coke, makes it rotten" (Overman p. 130), while Fulton had nothing against it if it was done with care and inside the oven (Fulton p. 167).
 
-The bake and the yield keep the base game's values as they stand ([how we scale](../../foundations/how-we-scale.md)), and the chamber is at true size in
-blocks ([scale and units](../../foundations/scale-and-units.md)). Every game value is planned.
+In ours you'll be able to do either. A few buckets of water will let you dig the coke out at once and fill the oven again while it is hot. You can also leave it shut until it has cooled, but then it will have to be lit again.
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Chamber across | 12 to 13 ft, about 3.7 to 4 m (Fulton p. 148); 10 ft square, 3 m (Overman p. 124) | Whole blocks | 3 blocks |
-| Crown over the floor | 7 to 8 ft, 2.1 to 2.4 m (Fulton p. 148) | True size | 37 voxels, 2.3 m |
-| Charge depth | 23 to 26.5 in. (Fulton p. 158), 12 in. (Overman p. 125) | True size, a little over the deepest | 12 voxels, 0.75 m |
-| Charge | 5 to 6 net tons (Fulton p. 158), 2 to 3 tons (Overman p. 126) | The volume of the charge | 108 coal, nine charging boxes |
-| Bake | 48 to 72 hours (Fulton p. 158), 10 to 12 hours (Overman p. 125) | The base game's value kept | 12 game hours over 600 C |
-| Coke yield | 63 to 66% (Fulton p. 348), 75% (Overman pp. 130-132) | The base game's rate kept | 0.75, so 81 coke from 108 coal |
-| Coking curve | Half the depth in about a third of the time, 72-hour coke (Fulton p. 192) | Curve taken from Table V | About half the depth in the first third |
-| Heat to catch by itself | None given | The game's own | 600 C |
-| Cooling, shut | Hot ovens light faster (Fulton pp. 193-194) | The game's own | 120 C a game hour alone, less beside a hot oven |
+## What we leave out
 
-## Open, and what you can tell us
+Even in a well-run beehive oven, more than half of the gas went out at the top unburned, and this was where "the immense volume of black smoke always arising from coke ovens" came from (Fulton p. 307). Closed ovens were built later that caught the gas and made tar and ammonia from it. The beehive did nothing of the kind, and ours will give only coke.
 
-The books at hand do not date the first beehive or settle its origin: Fulton calls it unclear whether the dome came from the coking
-mound or the charcoal kiln (Fulton p. 148). They also disagree on quenching, watered in the oven (Fulton p. 175) against "a bad habit"
-(Overman p. 130). If you know a source on either, we would like to read it.
+Real ovens were lined with fire brick (Overman p. 126). Ours will be common brick all through. By the rule we use for all our furnaces that is good enough here, because no air is blown into the oven and neither melted metal nor slag touches its walls.
+
+## The real oven and ours in figures
+
+| | Real ovens | Ours, planned |
+|---|---|---|
+| **Width of the chamber** | 3 m (Overman p. 124), 3.7 to 4 m (Fulton p. 148) | 3 m |
+| **Height of the dome over the floor** | 2.1 to 2.4 m (Fulton p. 148) | 2.3 m |
+| **Depth of the coal** | 30 cm (Overman p. 125), 58 to 67 cm (Fulton p. 158) | 75 cm |
+| **Time to bake it** | 10 to 12 hours (Overman p. 125), 48 or 72 hours (Fulton p. 158) | 12 hours |
+| **Coke from a hundred parts of coal** | 63 to 66 (Fulton p. 348), 75 in England (Overman p. 130) | 75 |
+
+Overman's coal lay only half as deep as Fulton's, so it was done much sooner. Ours will lie deeper than either and still take only Overman's time, because we keep the hours of the base game.
+
+## What the oven is for
+
+The same coal will give the same coke as in the base game's oven. What ours will save you is work, because it bakes far more coal with one lighting and one shutting, and so an ironworks can live on coal and leave its woods standing. It won't make the [blast furnace](blast-furnace.md) faster, because coke needs more air than charcoal does. The coal seams to feed it are planned for the same alpha.
 
 ## Picture credits
 
-- [Beehive coke oven](https://commons.wikimedia.org/wiki/File:Beehive_coke_oven_-_geograph.org.uk_-_1182895.jpg): Helen Wilkinson, CC BY-SA 2.0, cropped.
-- [Beehive coke ovens in Hastings, Colorado](https://commons.wikimedia.org/wiki/File:Beehive_coke_ovens_in_Hastings,_Colorado.JPG): Jeffrey Beall, CC BY 4.0, cropped.
-- Fig. 2 (Fulton p. 148), Fig. 7 (a) (a plate facing Fulton p. 152) and Fig. 10 (Fulton p. 159): Fulton, Coke, [Library page](/library/coketreatiseonma00fultuoft/).
-- Figs. 36 and 37: Overman, The Manufacture of Iron, pp. 124 and 126, [Library page](/library/manufactureofiro00overrich/).
-- The coking front: drawn for this page from Fulton p. 192 (Table V) and p. 159 (Fig. 10).
+- Fig. 7 (a) (a plate facing Fulton p. 152) and Fig. 10 (Fulton p. 159): Fulton, Coke, [Library page](/library/coketreatiseonma00fultuoft/).
+- Fig. 37: Overman, The Manufacture of Iron, p. 126, [Library page](/library/manufactureofiro00overrich/).
+- The drawing of the coming oven: our own.

@@ -278,11 +278,15 @@ public class HandbookSectionGuards(IiexWorld shared) : IClassFixture<IiexWorld> 
 
   // Fails when the hollow fire's coke heap is dropped from the controls its handbook page lists.
   [Fact]
-  public void The_hollow_fire_lists_its_coke_heap_with_the_coke_and_light_lines() {
+  public void The_hollow_fire_lists_its_coke_heap_with_the_coke_light_and_rake_lines() {
     HandbookControl fuel = Controls()
       .First(c => c.NameLangCode == "iiex:handbook-control-hollowfire-fuel");
     Assert.Equal(
-      ["iiex:blockhelp-hollowfire-coke", "iiex:blockhelp-hollowfire-light"],
+      [
+        "iiex:blockhelp-hollowfire-coke",
+        "iiex:blockhelp-hollowfire-light",
+        "iiex:blockhelp-hollowfire-rake",
+      ],
       fuel.Interactions.Select(i => i.ActionLangCode)
     );
   }

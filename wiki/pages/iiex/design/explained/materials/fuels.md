@@ -1,133 +1,91 @@
 ---
 public: true
 mods: [iiex]
-stage: "Coke"
-order: 60
+stage: "Fuel, brick and chimneys"
+order: 310
 covers: ["iiex:furnace-firebox-*"]
 ---
 
 # Fuels
 
-A furnace's fuel does two jobs at once. It has to give heat, and it has to stand in the fire in a shape that lets air through.
-The fuels of the period differ in what they carry with them and how they stand up. How to
-make and charge them in the game is in the [coke and fuel guide](/preview/iiex/mechanics/coke-and-fuel/). This page is about what each one
-is and why it goes where it goes.
+Fuel makes heat, but in a furnace that is only half of its work. Air has to get through it as well, so it must lie in firm lumps and keep that shape while it burns. And whatever else is in it can end up in the iron. This page is about how the people of the period dealt with that, first with charcoal, then with coal and coke, and why the furnaces in the game don't all burn the same things. Which fuel goes where, and how much of it, is in the guide under [coke and fuel](/current/iiex/mechanics/coke-and-fuel/).
 
-![Bituminous coal: layered, bright and full of what the fire must drive off. Raw, it contains a normal amount of volatile matter (Johnson, Principles p. 185), its tar obstructs a furnace's gas passages (Johnson, Principles pp. 185-186), and in the fire it swells, because it is too close-grained for its gases to escape (Overman p. 103).](images/explained-fuels-bituminous.jpg)
-![Anthracite: the same coal after the earth has distilled it. Its volatile matter has gone "under conditions of heat and pressure", and the pressure "closed up the cells", so it is "the most close-grained of any variety of coal" (Johnson, Principles pp. 183-184).](images/explained-fuels-anthracite.jpg)
+## Getting the harm out of it
 
-## Four fuels, and what each is good for
+Wood and coal are not pure carbon. They hold water, hydrogen and oxygen too, and Overman says that this harms iron in any furnace, and most of all in the blast furnace (Overman p. 103). The cure was to char the fuel first. If you light a chip of wood and push the flame down into a narrow tube, the gas burns off at the mouth, and where no air gets in, a black coal is left (Overman p. 103). That coal is nearly all carbon.
 
-Wood and coal both hold water, hydrogen and oxygen as well as carbon, and those harm the iron, most of all in the blast
-furnace. Charring gets rid of them (Overman p. 103). Coke is to coal what charcoal is to wood.
+Charring for an ironworks did the same thing with a whole stack of wood. It was covered with dust and leaves, lit from inside and left to char in its own heat, with only a few holes for the smoke (Overman pp. 105-106).
 
-![Making charcoal in heaps (Overman p. 106, Fig. 26). A stack of 20 to 50 cords of wood, covered in leaves and dust, is lit at the bottom of the centre and left to char by its own heat with the air shut out (Overman pp. 105-106). The vents let the smoke go. The cover sinks after three or four days, and four or five more cool the kiln before the coal is raked out at the foot (Overman p. 106).](images/explained-fuels-charcoal-heap.jpg)
+![A charcoal heap at work (Overman p. 106, Fig. 26). The smoke comes out of holes in the cover. Where the heap was too cold at the foot, the collier opened more holes there to draw the fire down.](images/explained-fuels-charcoal-heap.jpg)
 
-![A charcoal pile stacked and left uncovered at Stuebing, under a shelter. The wood stands on end, with a ladder up the side as Overman describes (Overman p. 107). Dust and leaves would hide all of this.](images/explained-fuels-stacked-pile.jpg)
+You make charcoal in the pit of the base game, which works on the same idea: a covered fire that can't get enough air to burn the wood away. So we left it as it is.
 
-**Charcoal** is close to pure, and Johnson calls it "almost an ideal furnace fuel": a few hundredths of 1% of sulphur against about 1% in
-coke, and about 1% of ash against about 10% (Johnson, Principles p. 183). Its ash is largely lime and alkalis, so it helps flux the ore
-instead of adding silica to be fluxed. It is so porous that it burns fast for its hearth. It costs less fuel a ton of iron
-than coke does, in spite of holding only about 69% fixed carbon (Johnson, Principles p. 183). Its faults are that it comes from
-forests, and that it is weak: it "could only be used in the old-time forges and low furnaces with feeble blast" (Fulton p. 328).
-Charcoal furnaces were always small, and Johnson doubts it could have stood the conditions of a large one (Johnson, Principles p. 183).
+## Clean but soft
 
-**Anthracite** was the principal American blast furnace fuel until about 1860 (Johnson, Principles p. 184), and it is simple: hard enough not to fall into slack, and low in hydrogen. Overman in 1851 called good anthracite
-"undoubtedly the most perfect of all fuels for the manufacture of iron" (Overman p. 99). Johnson in 1918 lists what went
-wrong (Johnson, Principles pp. 184-185). With no cells it shows little surface and burns slowly, so the furnace's output is small; it
-spalls in the heat and chokes the gas passages; its density leaves the charge heavy. It also needed less than 5% of ash to be of
-any use in a blast furnace (Overman p. 99).
+Johnson calls charcoal "almost an ideal furnace fuel" (Johnson Principles p. 183). It has next to no sulphur, only about a tenth of the ash of coke, and that ash even helps to melt the waste in the ore. It is full of pores, so it burns fast.
 
-**Raw coal** is what remains cheap and plentiful, and the blast furnace is the one place it fails: it is not porous, it burns
-slowly, and its tar blocks the gas (Johnson, Principles pp. 185-186). Dry coals with little tar were used raw (Johnson, Principles p. 185),
-and the rest went where the fuel never touches the metal. That is the point of the [reverberatory furnace](../machines/reverberatory-furnace.md).
+What it lacks is strength. In a tall furnace the fuel at the bottom carries everything above it, and when it is crushed, the gaps close and the air can't get through. Charcoal was so soft that it "could only be used in the old-time forges and low furnaces with feeble blast" (Fulton p. 328). It also needed forests, and wood was hard to come by, so charcoal furnaces always stayed small (Johnson Principles p. 183).
 
-![A Pittsburgh coke oven in section (Overman p. 124, Fig. 36): a low brick dome built into a hillside so that carts can tip coal in through the top, its charge of coal lying on the floor. The doorway a, two feet wide, is walled up with brick and clay, and the hooks b, b hold an iron bar that braces the temporary brick. Openings left in that brickwork regulate the fire until "the fire has penetrated through the mass of coal" (Overman p. 124).](images/explained-fuels-pittsburgh-oven.jpg)
+Our [blast furnace](../machines/blast-furnace.md) has the size of such a charcoal furnace, so charcoal is at home in it. It doesn't get crushed in the game, but there is less in it: a piece of charcoal has a little more than a quarter of the carbon of a piece of coke. That is because it is so light. We count it at 19.2 kg and coke at 53.9 kg, and only about 69% of charcoal is carbon that stays to burn in the fire (Johnson Principles p. 183).
 
-![Beehive oven remains in Britain: the arched door of one oven in the bank and, on the hill above, the ring that held its charging hole. Banks of these ovens stood along rising ground, the earth behind them storing heat (Fulton pp. 150, 373-375).](images/explained-fuels-beehive.jpg)
+## Coal straight from the mine
 
-**Coke** gave the furnace what none of the others did: strength with cells. Coal is baked until the gas has gone and a hard
-sponge of carbon is left. A furnace coke wants hardness of body, full cell structure, purity, uniform quality and coherence
-in handling (Fulton p. 330), and good coke was not crushed by the charge above it (Johnson, Principles p. 170). Fulton names anthracite and
-coke together as the fuels that bear the highest furnace (Fulton p. 328); with anthracite held back by its slow burning, coke won the tall furnaces.
+Coal was cheap and there was plenty of it, so furnacemen tried to use it as it was. In a blast furnace this went badly with most coals. They have few pores and burn slowly, and when they get hot they give off tar. Even a little tar was enough to block the way for the gas, and the charge then hung in the furnace instead of sinking (Johnson Principles p. 185).
 
-![Fulton's 48-hour charge in a Connellsville beehive oven, drawn as it stands (Fulton p. 159, Fig. 10). The coal, 23 inches deep, is coked from the top down: 3 1/2 inches after 2 hours, 12 3/4 after 21, the floor at about 33 hours. Air comes in over the bricked-up door and burns the gas above the charge, and the heat that bakes the coal is that burning gas. The coal swells to 31 1/2 inches, and shrinks to 21 when watered.](images/explained-fuels-coking-fig10.jpg)
+Anthracite seemed to be the way out. It is a very hard coal that has lost its gas and tar in the ground, under heat and pressure (Johnson Principles pp. 183-184). In 1851 Overman thought it "undoubtedly the most perfect of all fuels for the manufacture of iron" (Overman p. 99), and until about 1860 it was the main fuel of American blast furnaces (Johnson Principles p. 184). Then its faults told. The pressure that made it hard had closed its pores, so it burned slowly and a furnace made little iron with it. It also split in the heat, and the splinters filled the gaps that the air needed (Johnson Principles pp. 184-185).
 
-A beehive oven gives up some of the coal to heat the rest. Its yield is 63 to 66% (Fulton p. 348), against about 79% in a closed crucible (Fulton p.
-163). The oven is covered more fully on [the beehive coke oven](../machines/coke-oven.md).
+In ours neither of them goes into a blast furnace or a cupola. For the tarry coals that is what happened. For anthracite it is stricter than the real thing, because it was the main fuel of a whole country's furnaces for a time.
 
-## What a fuel bed does to a fire
+## Strong and full of holes
 
-Fuel in a furnace is not a heap of energy. It is a porous layer through which air has to find its way, and everything a fireman did
-was aimed at keeping that layer even.
+Coke is to coal what charcoal is to wood. The coal is baked until its gas and tar have burnt off, and what stays behind is a hard grey sponge of carbon. Fulton asked two things of a furnace fuel above all: a hard body and a full structure of cells (Fulton p. 330). Charcoal has the cells and anthracite is hard, but coke has both. It could stand under a tall charge and still let the air through, and so it took over.
 
-![Proper firing (Hawkins p. 26, Fig. 1). Air rises under the bars and through the fuel, shown by the arrows. An even depth gives "a uniform generation of gas throughout the charge, and a uniform temperature in the flues" (Hawkins p. 26). Half the coal heaped at the door and the bridge end left bare wastes air and fuel (Hawkins p. 27).](images/explained-fuels-fuel-bed.jpg)
+![Coal turning into coke in a beehive oven, a low brick dome (Fulton p. 159, Fig. 10). The lines show how the baking works its way down from the top, and it takes about 33 hours to reach the floor. A bed of coal 58 cm deep swells to 80 cm and shrinks to 53 cm when it is put out with water.](images/explained-fuels-coking-fig10.jpg)
 
-A boiler fire was kept 3 to 5 inches deep (Hawkins p. 27). Coke asks for more than coal does. A pound of coal takes 9 to 10 lb of air and a pound of coke 12 to
-13, so the draught must be stronger, and the bed is burned more slowly: 9 1/2 lb of coke an hour to a square foot of grate, where
-14 1/2 lb of coal could be burned (Hawkins pp. 28-29). Having little hydrogen, coke has no quick flame and the fire is more even
-(Hawkins p. 29). Its advantage over raw coal is that otherwise useless slack can be mixed into it when it is made (Hawkins p. 29).
+The baking has its price, because part of the coal burns to heat the rest. A well-run beehive oven gave 66 parts of coke for a hundred parts of coal (Fulton p. 348). In the game you bake coke in the oven of the base game, which gives three pieces for four of bituminous coal, so it is a little kinder. Ovens of our own are planned for the next alpha, and the real ones are described on the page about [the beehive coke oven](../machines/coke-oven.md).
 
-A shaft furnace is the same idea stood on end. The fuel and ore go in separate layers, a coke layer about 2 feet thick in a furnace of 22
-by 90 feet (Johnson, Principles p. 287), and the blast passes only through the gaps between the lumps, about a quarter of the hearth area
-(Johnson, Principles p. 118). A fuel that crumbles or swells closes those gaps, which is why a shaft furnace asks for strength and cells before it asks for heat.
+## A fire that never touches the iron
 
-The game keeps the two beds apart: a shaft holds its fuel in courses under the charge, and a reverberatory or boiler holds it on bars.
-Each [firebox](/preview/iiex/blocks/furnace/firebox/) shows its fuel in up to six courses, and that is how much is left.
+There was another way to use cheap coal. If the fuel burns in a room of its own and only the flame goes over the metal, its tar can't block anything and its ash stays behind. This is how the [puddling furnace](../machines/reverberatory-furnace.md) works. The coal lies on iron bars, and the air comes up between them.
 
-## Period basis, and what is the game's own
+![A coal fire on bars, here under a steam boiler (Hawkins p. 26, Fig. 1). The coal lies at an even depth from the door on the right to the low wall on the left, so that the heat is even too. The space under the bars is where the air comes in.](images/explained-fuels-fuel-bed.jpg)
 
-- Period: charcoal in small furnaces and hearths, anthracite and then coke in the tall ones, raw coal where a furnace could use it
-  and otherwise where the flame alone reaches the metal (Johnson, Principles pp. 183-186, Fulton p. 328). The game follows the
-  charcoal and coke of this, and the reverberatory furnaces and boilers burn raw coal and anthracite on a bed.
-- The game's own: a shaft furnace takes only coke and charcoal and refuses anthracite and raw coal at its door, though anthracite ran
-  American blast furnaces until about 1860 and dry coal was used raw (Johnson, Principles pp. 184-185).
-- Period: charcoal could not bear a tall column (Johnson, Principles p. 183). The cold blast furnace takes charcoal
-  and runs cooler and shorter on it, because a course of charcoal carries much less carbon than a
-  course of coke of the same height.
-- The game's own: any item that burns at 1000 C or more may lie on a bed, whatever it is. There is no rule about what kind of thing it is, so
-  a fuel from another mod is taken as it comes. The floor is not a period figure.
-- The game's own: lignite lies on a bed and a boiler burns it, more slowly, but a puddling furnace refuses it for
-  want of heat. Overman disagrees (see the last section).
-- The game's own: each bed holds one kind of fuel, and the heat a bed gives does not depend on its depth or evenness. A real
-  fire had to be spread and raked; the game's is laid in whole courses.
-- The game's own: ash is not modelled, sulphur does not enter the iron, and no fuel spalls or chokes a furnace.
-- The game's own: coke comes from an oven and charcoal from the base game's pit. See
-  [vanilla against reality](../../foundations/vanilla-against-reality.md).
+The fire had to be tended with care. Where the bars lay bare, too much air came through and the fuel burned badly (Hawkins p. 27). Coke needed more draught than coal, about 12 to 13 parts of air to one of fuel against 9 to 10, and less of it could be burned on the same bars in an hour (Hawkins pp. 28-29).
 
-## The numbers
+In the game this room is the firebox of the [puddling furnace](/current/iiex/machines/puddlingfurnace/). You don't have to rake it, because the fuel you add always spreads evenly over the whole fire.
 
-Fuel is priced by the [scaling page](../../foundations/how-we-scale.md) and measured on [scale and units](../../foundations/scale-and-units.md). "Planned" is the rating in design; values
-without that word are what the game has now.
+## Why do our furnaces count fuel in two ways?
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Burn figures: temperature, seconds an item | None; the books give heat by analysis | The base game's own numbers, kept | Coke 1340 C, 40 s; charcoal 1300 C, 40 s; anthracite 1200 C, 196 s; bituminous 1200 C, 84 s; lignite 1100 C, 77 s |
-| Lowest fuel a bed takes | None | The game's own | 1000 C, which shuts out contaminated coal at 900 C |
-| Carbon of an item, against coke | 69% fixed carbon in charcoal (Johnson, Principles p. 183); 88% for coke is the design's own estimate | Item mass x fixed carbon | Charcoal is 0.28 of coke |
-| Mass of an item | Hardwood charcoal 15 to 16 lb a bushel of 2675 cu in (Overman p. 117) | 160 kg/m3 from that bushel, coke at 450 kg/m3 the design's own estimate, an item 1/16 of a cubic metre | Planned charcoal 10 kg, coke 28.1 kg |
-| Fuel a unit of iron | Charcoal 180 bushels a ton of pig (Overman p. 151); coke 45.3 cwt a ton (Truran p. 120) | Share of the bloomery's fuel, by the [scaling page](../../foundations/how-we-scale.md) | Charcoal 0.00600 items a unit, coke 0.00388 |
-| Coke from coal | 63 to 66% (Fulton p. 348) | The base game's rate, kept | 75% |
-| Baking a charge | 48 or 72 hours (Fulton p. 158) | The base game's time, kept | 12 game hours |
-| Charcoal from wood | 40 bushels a cord (Overman p. 117) | The base game's pit, unchanged | As the base game |
-| Bed of a furnace firebox | 3 to 5 inches on a boiler grate (Hawkins p. 27) | The game's own, six courses of 2 units a cell | 12 units a cell |
-| Burning down | Coal 14 1/2 lb, coke 9 1/2 lb an hour a sq ft of grate (Hawkins p. 29) | The game's own | The stack's draw in kilograms an hour, from firebox: the crucible furnace's 12 units of coke last 5.5 game hours |
-| Boiler on poor coal | None used | The game's own | Lignite burns at a 9% lower rate |
+A blast furnace uses up its fuel to make the iron: the carbon takes the oxygen out of the ore. So in the blast furnace, and in the cupola too, what counts is how much carbon a piece holds. Coke is the measure, and charcoal comes to 0.28 of it.
 
-## Open, and what you can tell us
+In a puddling furnace the iron only gets the flame. What counts there is how hot the fuel burns, and the Firebox takes anything that reaches 1000 C. That lets in coke, charcoal, anthracite and most coals, and also a fuel from another mod if it burns hot enough. Firewood and peat stay out.
 
-Overman writes that some lignites are "a good fuel in the puddling furnace, as well as in re-heating and sheet ovens" (Overman p. 100),
-and the game's reverberatory furnaces refuse it. The books at hand do not say how widely lignite was puddled with, or
-which works did it. The two books on anthracite also disagree across nearly seventy years, as the section above shows, and neither gives a comparison on
-the same furnace. If you know a record of a puddling furnace on lignite, or of a furnace that ran on anthracite and coke in turn, we would
-like to read it.
+Lignite, the soft brown coal, is the exception. It reaches 1100 C, but the puddling furnace still refuses it. We hold it to be too wet and too full of ash for the heat that puddling needs. Overman would not have agreed with us in every case, because he writes that some kinds of lignite are "a good fuel in the puddling furnace" (Overman p. 100).
+
+How fast the fire burns is decided by the chimney and not by the fuel. It draws the same weight of any fuel through the fire in an hour, about 95 kg with the damper open. A piece of coal is much heavier than a piece of charcoal, and that is why a Firebox full of coal lasts about a day and one full of charcoal only about four hours.
+
+## Real fuels and ours in figures
+
+The real grates are given for one square metre of bars. Ours is for the whole fire of a puddling furnace, so the columns are to be compared from fuel to fuel and not straight across.
+
+| | Real fuels | Ours |
+|---|---|---|
+| **Carbon in charcoal** | about 69% of its weight (Johnson Principles p. 183) | 0.28 of a piece of coke |
+| **Coal burned in an hour** | 71 kg on a square metre (Hawkins p. 29) | about 95 kg, 1 piece |
+| **Coke burned in an hour** | 46 kg on a square metre (Hawkins p. 29) | about 95 kg, 1.8 pieces |
+| **Coke from a hundred parts of coal** | 66 (Fulton p. 348) | 75, in the base game's oven |
+| **Time to bake it** | 48 or 72 hours (Fulton p. 158) | 12 hours, in the base game's oven |
+
+On real bars coke burned a third slower than coal. Ours burns the same weight of both, so coke doesn't last longer in it as it did in a real fire.
+
+We left out what fuel does to the metal. Sulphur doesn't get into your iron, whichever fuel you burn, and no fuel chokes a furnace.
+
+## What comes after it
+
+Coal seams are planned for the next alpha together with the coke ovens. What a furnace went through for each ton of iron is on the page about [ore and fuel per ton](../numbers/ore-and-fuel-per-ton.md).
 
 ## Picture credits
 
-- [Bituminous coal, Ferron Sandstone Member, Bronco Mine, Utah](https://commons.wikimedia.org/wiki/File:Bituminous_coal_(Ferron_Sandstone_Member,_Mancos_Shale,_Upper_Cretaceous;_Bronco_Mine,_Emery_County,_Utah,_USA)_13.jpg): James St. John, CC BY 2.0, cropped.
-- [Anthracite coal, GeoDIL number 897](https://commons.wikimedia.org/wiki/File:Anthracite_coal_(GeoDIL_number_-_897).jpg): Darla Sondrol, CC0, cropped.
-- [Kohlenmeiler, Stuebing](https://commons.wikimedia.org/wiki/File:Kohlenmeiler_St%C3%BCbing_01.jpg): Liuthalas, CC BY-SA 4.0, cropped.
-- [Beehive coke oven](https://commons.wikimedia.org/wiki/File:Beehive_coke_oven_-_geograph.org.uk_-_1182895.jpg): Helen Wilkinson, CC BY-SA 2.0.
-- Figs. 26 and 36: Overman, The Manufacture of Iron, pp. 106 and 124, [Library page](/library/manufactureofiro00overrich/).
+- Fig. 26: Overman, The Manufacture of Iron, p. 106, [Library page](/library/manufactureofiro00overrich/).
 - Fig. 10: Fulton p. 159, [Library page](/library/coketreatiseonma00fultuoft/).
 - Fig. 1: Hawkins, Maxims and Instructions for the Boiler Room, p. 26, [Library page](/library/maximsinstructio00hawk/).

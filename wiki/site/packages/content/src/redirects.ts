@@ -60,17 +60,19 @@ export function movedStub(target: string, title: string): string {
 /**
  * Writes the stub of every old route a key still answers for under `distDir`:
  * `/<section>/<key>/Home/`, which sends to the key's index, and each page the
- * key folded into another.
+ * key folded into another; and one for every route of `former`.
  *
  * @param distDir The site's output directory.
  * @param indexes The keys' indexes.
- * @returns The routes written, in index order.
+ * @param former Old whole route to whole route, for the keys that moved.
+ * @returns The routes written, in index order, those of `former` last.
  */
 export async function writeMovedStubs(
   distDir: string,
   indexes: (Pick<PageIndex, "section" | "key" | "title" | "redirects"> & {
     pages: Pick<PageIndex["pages"][number], "slug" | "title">[];
-  })[]
+  })[],
+  former: Record<string, string> = {}
 ): Promise<string[]> {
   const written: string[] = [];
   const titleAt = (to: string): string | null => {
@@ -98,17 +100,22 @@ export async function writeMovedStubs(
       await write(from, to, title ?? index.title);
     }
   }
+  for (const [from, to] of Object.entries(former)) await write(from, to, titleAt(to) ?? to);
   return written;
 }
 
 /**
- * Reads a key's hand-written redirects: the frontmatter `redirects` map of its
- * `_redirects.md`, an old slug to the whole route that answers now.
+ * Reads a key's hand-written redirects from the frontmatter of its
+ * `_redirects.md`: an old slug to the whole route that answers now.
  *
  * @param file Absolute path of the file.
+ * @param field The map to read: `redirects` for the key's own route, `former` for the route it had before.
  * @returns The map; empty when the file is missing or names none.
  */
-export async function readHandRedirects(file: string): Promise<Record<string, string>> {
+export async function readHandRedirects(
+  file: string,
+  field: "redirects" | "former" = "redirects"
+): Promise<Record<string, string>> {
   let raw: string;
   try {
     raw = await readFile(file, "utf8");
@@ -117,37 +124,40 @@ export async function readHandRedirects(file: string): Promise<Record<string, st
   }
   const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(raw)?.[1];
   const data: unknown = block === undefined ? null : parseYaml(block);
-  const map = data !== null && typeof data === "object" ? (data as Record<string, unknown>)["redirects"] : null;
+  const map = data !== null && typeof data === "object" ? (data as Record<string, unknown>)[field] : null;
   if (map === null || typeof map !== "object") return {};
   return Object.fromEntries(Object.entries(map).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
 }
 
+/** The file beside a moved key's index that holds its {@link formerRedirects}. */
+export const FORMER_FILE = "former.json";
+
 /**
- * The redirects of a key's later side to its current side: every page the
- * current index has that the later index has not, at the same slug, the old
- * slugs the current side's page table moved, and the hand-written ones, which
- * win over a generated one.
+ * The redirects of the route a key's pages answered at before: every page of the key, at the same slug, and the
+ * old slugs in `moved`, which win over a page. `Home` goes to the key's index.
  *
- * @param later The later key's index; its `pages` hold what it answers for itself.
- * @param current The current key's index of the same mod.
- * @param hand The key's hand-written redirects, old slug to whole route.
- * @param moved The old slug of each family page to the whole route of the page of the
- *   table that holds it, optionally ending in `#state`; a slug the later side has a page for is left out.
- * @returns Old slug to whole route, in slug order.
+ * @param former The former route, ending in `/`.
+ * @param index The key's index.
+ * @param moved Old slug to whole route, optionally ending in `#id`.
+ * @returns Old whole route to whole route, in route order; the former route itself goes where `Home` goes.
  */
-export function laterRedirects(
-  later: { pages: { slug: string }[] },
-  current: Pick<PageIndex, "section" | "key"> & { pages: { slug: string }[] },
-  hand: Record<string, string>,
-  moved: Record<string, string> = {}
+export function formerRedirects(
+  former: string,
+  index: Pick<PageIndex, "section" | "key"> & { pages: { slug: string }[] },
+  moved: Record<string, string>
 ): Record<string, string> {
-  const own = new Set(later.pages.map((page) => page.slug));
-  const found: Record<string, string> = Object.fromEntries(Object.entries(moved).filter(([slug]) => !own.has(slug)));
-  for (const page of current.pages) {
-    if (page.slug === "Home" || own.has(page.slug)) continue;
-    found[page.slug] = `/${current.section}/${current.key}/${page.slug}/`;
-  }
-  return Object.fromEntries(Object.entries({ ...found, ...hand }).sort(([a], [b]) => a.localeCompare(b)));
+  const home = `/${index.section}/${index.key}/`;
+  const slugs = {
+    Home: home,
+    ...Object.fromEntries(index.pages.filter((page) => page.slug !== "Home").map((page) => [page.slug, `${home}${page.slug}/`])),
+    ...moved
+  };
+  return Object.fromEntries(
+    [["", slugs.Home] as const, ...Object.entries(slugs).sort(([a], [b]) => a.localeCompare(b))].map(([slug, to]) => [
+      slug === "" ? former : `${former}${slug}/`,
+      to
+    ])
+  );
 }
 
 /**

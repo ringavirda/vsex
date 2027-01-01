@@ -74,6 +74,8 @@ public sealed record DocBox(
 /// <param name="Boxes">The cell's boxes in insertion order.</param>
 /// <param name="OpenCollides">Per door control, whether its open leaves still collide.</param>
 /// <param name="Next">The number the next box of this cell takes in its uid.</param>
+/// <param name="AttachFaces">The layout file's <c>attachFaces</c> of the cell, letters of <c>neswud</c> in the north
+/// frame; null when the cell has no such key.</param>
 public sealed record Cell(
   int X,
   int Y,
@@ -82,7 +84,8 @@ public sealed record Cell(
   bool SelectionNull,
   ImmutableList<DocBox> Boxes,
   ImmutableDictionary<string, bool> OpenCollides,
-  int Next
+  int Next,
+  string? AttachFaces = null
 );
 
 /// <summary>A control the code declares.</summary>

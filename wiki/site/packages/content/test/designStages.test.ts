@@ -26,4 +26,19 @@ describe("designNav stages", () => {
       "design/explained/practices/coking"
     ]);
   });
+
+  // Fails if `joined` is left out: the ladder would then stand in a second Foundations group.
+  it("adds a page whose stage names a folder's group to that group, after the folder's own", () => {
+    const nav = designNav([
+      page("design/explained/materials/ladder", "Foundations", 5),
+      page("design/explained/materials/ore", "Ore", 10),
+      page("design/foundations/scale", null, 9)
+    ]);
+
+    expect(nav.map((group) => group.title)).toEqual(["Foundations", "Ore"]);
+    expect(nav[0]?.children.map((node) => node.slug)).toEqual([
+      "design/foundations/scale",
+      "design/explained/materials/ladder"
+    ]);
+  });
 });

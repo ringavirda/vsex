@@ -70,7 +70,7 @@ jobs:
       - name: Test
         uses: ./.github/actions/test
         with:
-          filter: FullyQualifiedName!~IronIndustryExpanded.&FullyQualifiedName!~BaggeBlower.&FullyQualifiedName!~ExpandedLib.Shapes.&FullyQualifiedName!~ExpandedLib.Assets.&FullyQualifiedName!~ExpandedLib.Verify.
+          filter: FullyQualifiedName!~IronIndustryExpanded.&FullyQualifiedName!~BaggeBlower.&FullyQualifiedName!~PipesAndPowerExpanded.&FullyQualifiedName!~SteelmakingExpanded.&FullyQualifiedName!~ExpandedLib.Shapes.&FullyQualifiedName!~ExpandedLib.Assets.&FullyQualifiedName!~ExpandedLib.Verify.
           assemblies: '(ExpandedLib|TwinTubBlower|BurdenMaker|RivetedPipes|SmokeStack|SashWeights|WasherPunch|MinThermometer|LeverShear|BrassSconce|BoxStove)\.Tests'
 
   smoke:

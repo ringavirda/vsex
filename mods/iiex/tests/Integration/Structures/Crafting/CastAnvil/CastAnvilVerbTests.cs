@@ -101,7 +101,7 @@ public class CastAnvilVerbTests(IiexWorld shared)
 
   internal ItemStack Key() => Part(AnvilFace.KeyCode);
 
-  private ItemStack Hammer() =>
+  internal ItemStack Hammer() =>
     new(
       new Item {
         Code = new AssetLocation("game:hammer-iron"),

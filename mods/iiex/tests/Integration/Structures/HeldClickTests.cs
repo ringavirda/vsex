@@ -227,7 +227,10 @@ public class HeldClickTests(IiexWorld shared) : IClassFixture<IiexWorld> {
         var (world, shear, pos) = ShearStationTests.Shear();
         shear.TryFitBlades(ShearStationTests.Blades(world, 1), out _);
         TestPlayer player = world.Player();
-        var aim = new BlockSelection { Position = pos.Copy() };
+        var aim = new BlockSelection {
+          Position = pos.Copy(),
+          SelectionBoxId = "blades",
+        };
         int Take() {
           player.Hold(null);
           return player.HoldButton(aim, HoldSeconds, sneak: true);

@@ -100,6 +100,21 @@ def ground(textures, panel, width, seed):
     return canvas.resize((width, canvas.height // SCALE), Image.LANCZOS)
 
 
+def cubes(textures, blocks, edge=150):
+    """The named ore blocks standing side by side in iso, on a clear ground."""
+    cx, cy, pad = edge * SCALE * math.cos(math.radians(30)), edge * SCALE / 2, 10 * SCALE
+    high = edge * SCALE
+    canvas = Image.new("RGBA", (round((2 * cx + 2 * pad) * len(blocks)), round(2 * cy + high + 2 * pad)))
+    for i, block in enumerate(blocks):
+        rng = random.Random(i + 1)
+        left = pad + i * 2 * (cx + pad)
+        top, front, side = (textures.face(block, None, up, rng) for up in (True, False, False))
+        quad(canvas, top, (left + cx, pad), (cx, cy), (-cx, cy), TOP)
+        quad(canvas, front, (left, pad + cy), (cx, cy), (0, high), FRONT)
+        quad(canvas, side, (left + cx, pad + 2 * cy), (cx, -cy), (0, high), SIDE)
+    return canvas.resize((canvas.width // SCALE, canvas.height // SCALE), Image.LANCZOS)
+
+
 def font(size):
     for name in FONTS:
         try:
@@ -134,6 +149,8 @@ def main():
             labelled(ground(textures, p, WIDTH // 2, i + 1), p["name"]) for i, p in enumerate(panels)
         ]
         grid(cells).convert("RGB").save(outdir / f"{name}.webp", quality=88, method=6)
+    for name, blocks in scenes["blocks"].items():
+        cubes(textures, blocks).save(outdir / f"{name}.webp", quality=90, method=6)
     faces = [
         labelled(textures.face(block, rock, False, random.Random(1)).resize((384, 384), Image.NEAREST), label)
         for label, block, rock in scenes["faces"]

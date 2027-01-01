@@ -1,1 +1,3 @@
-Pig Iron Bits are the nugget-scale chip a Pig Iron Ingot shatters into; twenty of them smelt back into one ingot. A Sand Casting Bed pour that does not fill a whole chunk casts them too, 5 units each, and they are the same item wherever they come from. They remelt in a Cupola like any other pig-iron scrap.
+Pig iron bits are the smallest pieces of pig iron, 5 units each. You get them from a sand casting bed when the iron left in a channel or a row isn't enough for a whole chunk, and when you shatter a pig iron ingot.
+
+Put them in the cupola with your other scrap, or melt 20 of them into one ingot.

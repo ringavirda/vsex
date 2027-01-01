@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Networks;
 using ExpandedLib.Testing;
@@ -9,7 +10,7 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The shear's server crank against the crank a client draws, behind a run with reversing junctions.</summary>
+/// <summary>The shear's loose wheel on the server against the one a client draws, behind a run with reversing junctions.</summary>
 public class ShearSenseTests {
   public static IEnumerable<object[]> Runs() {
     foreach (string orientation in new[] { "ns", "we" })
@@ -19,8 +20,14 @@ public class ShearSenseTests {
             yield return [orientation, junctions, sense, positive];
   }
 
-  private static float DrawnCrank(BlockEntityShear shear) =>
-    (float)ReflectionHelpers.GetField(shear, "_drawCrank")!;
+  // The phase the loose wheel is drawn at on a shear of the drawn hand, radians.
+  private static float DrawnWheel(BlockEntityShear shear) =>
+    float.DegreesToRadians(
+      shear
+        .DrawnMotion()
+        .Offsets.Single(o => o.Element == "ThirdWheel")
+        .Degrees.Z
+    );
 
   private static float Apart(float a, float b) {
     float d = (a - b) % MathF.Tau;
@@ -31,10 +38,10 @@ public class ShearSenseTests {
     );
   }
 
-  // Fails when the server's crank phase or its turning sense is taken from the solved angle and speed: behind one reversing junction the stroke ends at a close the client does not draw.
+  // Fails when the server's wheel phase or its turning sense is taken from the solved angle and speed: behind one reversing junction the piece is caught on a tooth the client does not draw.
   [Theory]
   [MemberData(nameof(Runs))]
-  public void The_server_crank_is_the_crank_the_client_draws(
+  public void The_server_wheel_is_the_wheel_the_client_draws(
     string orientation,
     int junctions,
     int sense,
@@ -56,13 +63,13 @@ public class ShearSenseTests {
       line.Tick();
       double after = line.ClientAngle(shear);
 
-      shear.DrawCrank(world.World, before);
-      float drawnBefore = DrawnCrank(shear);
-      shear.DrawCrank(world.World, after);
-      float drawnAfter = DrawnCrank(shear);
+      shear.DrawTrain(world.World, before, 0f);
+      float drawnBefore = DrawnWheel(shear);
+      shear.DrawTrain(world.World, after, 0f);
+      float drawnAfter = DrawnWheel(shear);
 
       Assert.True(Apart(drawnBefore, drawnAfter) > 0f);
-      Assert.True(Apart(shear.Crank, drawnAfter) < 1e-3f);
+      Assert.True(Apart(shear.Wheel, drawnAfter) < 1e-3f);
       float turn = (drawnAfter - drawnBefore) % MathF.Tau;
       bool drawnForward = turn > 0f ? turn < MathF.PI : turn < -MathF.PI;
       Assert.Equal(drawnForward, shear.TurnsForward);

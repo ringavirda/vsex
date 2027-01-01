@@ -1,0 +1,1 @@
+With a file you smooth a casting until it fits, and you need one for nearly every casting you finish at the [[vice bench]]. You smith the blade at the anvil from an iron or steel ingot and put it on a stick in the hand grid.

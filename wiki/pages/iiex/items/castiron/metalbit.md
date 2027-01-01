@@ -1,1 +1,3 @@
-Cast Iron Bits smelt twenty to the ingot, and they remelt in a Cupola alongside pigs and chunks at the tier's flat rate. They are what breaking a mold under a cooling pour drops, not what melting a finished cast part gives - melting a cast iron ingot only ever recasts it into more ingots.
+Cast iron bits are what you get back when you break cast iron out of a canal, or break a mold before the metal in it has set. Each one holds 5 units, so 20 of them melt into one ingot.
+
+Don't throw them away. You can put them in the cupola together with pigs, chunks and other scrap, and they become cast iron again.

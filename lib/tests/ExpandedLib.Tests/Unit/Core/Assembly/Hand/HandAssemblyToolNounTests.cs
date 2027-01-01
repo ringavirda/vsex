@@ -68,19 +68,19 @@ public class HandAssemblyToolNounTests : IDisposable {
 
   // Fails when a key refusal has no sentence in a shipped language.
   [Theory]
-  [InlineData("en", HandAssemblyServer.Keyed, "That joint is already keyed.")]
-  [InlineData("ru", HandAssemblyServer.Keyed, "Этот стык уже скреплён.")]
-  [InlineData("uk", HandAssemblyServer.Keyed, "Цей стик уже скріплено.")]
-  [InlineData("en", HandAssemblyServer.NoJoint, "No joint to key there.")]
+  [InlineData("en", HandAssemblyServer.Keyed, "That joint is already keyed")]
+  [InlineData("ru", HandAssemblyServer.Keyed, "Этот стык уже скреплён")]
+  [InlineData("uk", HandAssemblyServer.Keyed, "Цей стик уже заклинено")]
+  [InlineData("en", HandAssemblyServer.NoJoint, "No joint to key there")]
   [InlineData(
     "ru",
     HandAssemblyServer.NoJoint,
-    "Здесь нет стыка, чтобы скрепить."
+    "Здесь нет стыка, который можно скрепить"
   )]
   [InlineData(
     "uk",
     HandAssemblyServer.NoJoint,
-    "Тут немає стику, щоб скріпити."
+    "Тут немає стику, щоб забити клин"
   )]
   public void KeyRefusals_ReadInEveryShippedLanguage(
     string locale,
@@ -94,9 +94,9 @@ public class HandAssemblyToolNounTests : IDisposable {
 
   // Fails when the noun is the name of the first matching item, a metal and all.
   [Theory]
-  [InlineData("en", "Needs a wrench in the off hand.")]
-  [InlineData("ru", "Во второй руке нужно держать: гаечный ключ.")]
-  [InlineData("uk", "У другій руці треба тримати: гайковий ключ.")]
+  [InlineData("en", "Needs a wrench in the off hand")]
+  [InlineData("ru", "В левой руке нужно держать: гаечный ключ")]
+  [InlineData("uk", "У лівій руці потрібно тримати: гайковий ключ")]
   public void ToolNoun_WrenchPatternReadsWrench(string locale, string sentence) {
     UseShippedLang(locale);
     var scene = Scene.Standing(["ns"]);
@@ -131,9 +131,9 @@ public class HandAssemblyToolNounTests : IDisposable {
 
   // Fails when the trowel has no entry in a shipped lang, or an agreeing line leaves the feminine noun in the wrong case.
   [Theory]
-  [InlineData("en", "Needs a trowel in the off hand.")]
-  [InlineData("ru", "Во второй руке нужно держать: кельма.")]
-  [InlineData("uk", "У другій руці треба тримати: кельма.")]
+  [InlineData("en", "Needs a trowel in the off hand")]
+  [InlineData("ru", "В левой руке нужно держать: кельма")]
+  [InlineData("uk", "У лівій руці потрібно тримати: кельма")]
   public void ToolNoun_TrowelPatternReadsTrowelInTheToolLine(
     string locale,
     string sentence
@@ -221,7 +221,7 @@ public class HandAssemblyToolNounTests : IDisposable {
       call =>
         call.GetMethodInfo().Name == "SendIngameError"
         && (string)call.GetArguments()[1]!
-          == "Во второй руке нужно держать: гаечный ключ."
+          == "В левой руке нужно держать: гаечный ключ"
     );
   }
 }

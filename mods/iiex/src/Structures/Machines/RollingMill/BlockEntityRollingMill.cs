@@ -239,6 +239,12 @@ public class BlockEntityRollingMill
   [Persist("rmTemp")]
   private float _tempC; // degrees Celsius
 
+  // The heat the clients were last sent; they word the load and draw the glow from it.
+  private float _sentTempC;
+
+  // Change of heat in C that is sent to the clients.
+  private const float HeatSyncC = 10f;
+
   [Persist("rmRemaining")]
   private float _remaining; // stock still to draw through, in block-space units
 
@@ -272,7 +278,7 @@ public class BlockEntityRollingMill
   [Persist("rmStalled")]
   private bool _stalled;
 
-  // Whether the run offered the stand torque when it stalled, so the jam is the load and not a missing drive.
+  // Whether anything drove the run when the stand stalled, so the jam is the load and not a missing drive.
   [Persist("rmStallDriven")]
   private bool _stallDriven;
 
@@ -290,7 +296,7 @@ public class BlockEntityRollingMill
   private void OnPassTick(float dt) {
     SyncDrive();
     MpRunReading run = _membership.ReadRun();
-    AdvancePass(dt, MathF.Abs(run.SpeedRadS), run.AvailableTorqueNm);
+    AdvancePass(dt, MathF.Abs(run.SpeedRadS), run.DriveNm);
   }
 
   /// <summary>The display names of the stock forms the fitted roll set bites and a route is loaded for, comma
@@ -312,6 +318,13 @@ public class BlockEntityRollingMill
 
   /// <summary>Whether the pass is jammed: the run could not carry the load and stopped.</summary>
   public bool IsStalled => _stalled;
+
+  /// <summary>The refusal code for a click the piece under the rolls stands in the way of: the pass is turning, jammed by
+  /// its load, or stopped with no drive.</summary>
+  public string BusyCode =>
+    !_stalled ? "iiex-rollingmill-busy"
+    : _stallDriven ? "iiex-rollingmill-jammed"
+    : "iiex-rollingmill-jammed-nodrive";
 
   /// <summary>Whether the rolls rumble: stock is under them and the run carries it.</summary>
   public bool RumbleOn => IsRolling && !_stalled;
@@ -358,7 +371,7 @@ public class BlockEntityRollingMill
     _rollRadius = rollRadius;
     _draft = draft;
     _width = width;
-    _tempC = tempC;
+    _tempC = _sentTempC = tempC;
     _remaining = length;
     _length = length;
     _grooveX = grooveX;
@@ -1150,10 +1163,10 @@ public class BlockEntityRollingMill
   /// </summary>
   /// <param name="dt">Seconds since the last advance.</param>
   /// <param name="speed">Roll speed in rad/s, zero or more.</param>
-  /// <param name="availableNm">Torque in N*m the rest of the run offers the stand; above zero a stall is told as the
+  /// <param name="driveNm">Torque in N*m the run is driven with before any load; above zero a stall is told as the
   /// stand's load, at zero as no drive.</param>
   /// <returns>True when the pass completed on this advance.</returns>
-  public bool AdvancePass(float dt, float speed, float availableNm = 0f) {
+  public bool AdvancePass(float dt, float speed, float driveNm = 0f) {
     if (!IsRolling)
       return false;
 
@@ -1164,11 +1177,15 @@ public class BlockEntityRollingMill
       IiexValues.RollingCoolRate * PieceAreaOverVolume,
       dt
     );
+    if (MathF.Abs(_tempC - _sentTempC) >= HeatSyncC) {
+      _sentTempC = _tempC;
+      MarkDirty(false);
+    }
 
     // No progress with the drive stopped; the pass halts, unapplied.
     float travelled = speed * _rollRadius * dt;
     if (travelled <= 0f) {
-      bool driven = availableNm > 0f;
+      bool driven = driveNm > 0f;
       if (!_stalled || _stallDriven != driven) {
         _stalled = true;
         _stallDriven = driven;
@@ -1225,7 +1242,7 @@ public class BlockEntityRollingMill
         )
       );
       dsc.AppendLine(
-        Lang.Get("iiex:rollingmill-info-load", StandTorque / 1000f)
+        Lang.Get("iiex:rollingmill-info-load", MathF.Round(StandTorque))
       );
       foreach (string line in PassEndPreview(rolling))
         dsc.AppendLine(line);

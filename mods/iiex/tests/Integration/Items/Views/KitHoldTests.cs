@@ -16,8 +16,9 @@ public class KitHoldTests(SharedIiex shared) {
 
   // Fails when a casting is of the bulk or plate kind, or the pattern of the kind its box gives.
   [Theory]
-  [InlineData("iiex:cast-breastwheellarge-shuttle")]
-  [InlineData("iiex:pattern-casthollowfirefront")]
+  [InlineData("iiex:cast-breastwheellarge-beam")]
+  [InlineData("iiex:cast-hollowfire-upright")]
+  [InlineData("iiex:pattern-casthollowfireupright")]
   public void A_long_kit_is_held_clear_of_the_floor(string code) {
     GateReading[] floor =
     [
@@ -29,7 +30,6 @@ public class KitHoldTests(SharedIiex shared) {
 
   // Fails when a board pattern is shown as the long tool its box gives, whose slot view is the spear's close-up.
   [Theory]
-  [InlineData("iiex:pattern-castlongflaskcopewest")]
   [InlineData("iiex:pattern-castbreastwheellargemiddlering")]
   [InlineData("iiex:pattern-casthollowfireupright")]
   public void A_board_pattern_lies_whole_in_its_slot(string code) {

@@ -15,7 +15,7 @@ import { WikiFrame } from "../components/WikiFrame.js";
 import { SECTION_META } from "../sectionMeta.js";
 import { activeTab, hasKindTabs, sidebarOrder } from "../navOrder.js";
 import { GuideBar } from "../components/GuideBar.js";
-import { pageHref, tabHref } from "../pageHref.js";
+import { tabHref } from "../pageHref.js";
 import { useDocumentTitle } from "../useDocumentTitle.js";
 import { NotFound } from "./NotFound.js";
 
@@ -82,7 +82,6 @@ export function Wiki({ section }: WikiProps) {
 
   const versions =
     section === "modders" ? keys("modders").filter((version) => pageOf("modders", version, slug) !== undefined) : [];
-  const withheld = section === "preview" && index("current", key)?.releases !== undefined;
   const kindLabel = KIND_LABEL[page.kind];
   const kindTab = hasKindTabs(pageIndex) ? activeTab(pageIndex, slug) : undefined;
   const crumbs: Crumb[] = [
@@ -140,11 +139,6 @@ export function Wiki({ section }: WikiProps) {
         )}
         {page.kind === "guide" && <GuideBar index={pageIndex} slug={slug} />}
         <h1>{page.title}</h1>
-        {withheld && (
-          <p className="later-line">
-            {STRINGS.later.line} <Link to={pageHref("current", key, "Roadmap")}>{STRINGS.later.link}</Link>
-          </p>
-        )}
         {page.version !== undefined && <p className="page-version">as of {page.version}</p>}
         <Article html={slug === FAULTS_SLUG ? anchorMessages(html) : html} source={page.source} comments={page.kind === "design"} />
         {wide && page.card !== undefined && page.card.groups.length > 0 && (

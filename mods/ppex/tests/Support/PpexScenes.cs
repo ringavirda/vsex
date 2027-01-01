@@ -1,0 +1,134 @@
+using ExpandedLib.Industry.Pipes;
+using ExpandedLib.Testing;
+using PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities;
+using PipesAndPowerExpanded.BlockNetworkPipe.Blocks;
+using PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntities;
+using PipesAndPowerExpanded.BlockStructures.Boiler.Blocks;
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+using BlockPipe = PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe;
+using BoilerState = PipesAndPowerExpanded.BlockStructures.Boiler.BlockEntityBoiler.BoilerState;
+
+namespace PipesAndPowerExpanded.Tests;
+
+/// <summary>
+/// ppex-specific building blocks for <see cref="Scene"/> integration tests: a pipe-diagram legend and
+/// a boiler fixture. These hold the mod knowledge (which glyph is which oriented pipe, how a boiler is
+/// stood up) so the scenario tests read as layouts + assertions.
+/// </summary>
+internal static class PpexScenes {
+  /// <summary>A cap block that seals a pipe end so a run can pressurise instead of leaking.</summary>
+  public static Block Cap(int id = 99) =>
+    TestBlocks.Configure(new Block(), "game:rock", id);
+
+  /// <summary>A fireclay pipe outlet open on top, the cell a chimney stands on.</summary>
+  public static BlockPipeOutlet UpOutlet(int id) {
+    var block = TestBlocks.Configure(
+      new BlockPipeOutlet(),
+      "ppex:pipe-outlet-fire-u",
+      id,
+      ("type", "outlet"),
+      ("brick", "fire"),
+      ("orientation", "u")
+    );
+    ReflectionHelpers.SetProperty(block, "Type", "outlet");
+    ReflectionHelpers.SetProperty(block, "Orientation", "u");
+    return block;
+  }
+
+  /// <summary>The code <see cref="Chimney"/> places: vanilla's red clay brick chimney, shipped on
+  /// 1.20, 1.21 and 1.22.</summary>
+  public const string ChimneyCode = "game:claybrickchimney-four-red-ns";
+
+  /// <summary>A vanilla chimney block, <see cref="ChimneyCode"/>.</summary>
+  public static Block Chimney(int id) =>
+    TestBlocks.Configure(new Block(), ChimneyCode, id);
+
+  /// <summary>One shared oriented pipe block (the engine reuses a single instance across a run).</summary>
+  public static BlockPipe Pipe(string orientation, int id) =>
+    PipeTestWorld.MakePipe(orientation: orientation, id: id);
+
+  /// <summary>
+  /// Registers a pipe-network diagram legend on <paramref name="scene"/>:
+  /// <c>=</c> west-east pipe, <c>|</c> north-south pipe, <c>I</c> vertical (up-down) pipe,
+  /// <c>#</c> a sealing cap. Each glyph shares one oriented block instance, as the game does.
+  /// </summary>
+  public static SceneDiagram PipeLegend(Scene scene) {
+    var we = Pipe("we", 1);
+    var ns = Pipe("ns", 2);
+    var ud = Pipe("ud", 3);
+    var cap = Cap();
+
+    BlockEntityPipe Be(BlockPos p, BlockPipe block) =>
+      new() { Pos = p.Copy(), Block = block };
+
+    return new SceneDiagram()
+      .On('=', p => scene.Node(p, we, Be(p, we), "pipe"))
+      .On('|', p => scene.Node(p, ns, Be(p, ns), "pipe"))
+      .On('I', p => scene.Node(p, ud, Be(p, ud), "pipe"))
+      .On('#', p => scene.Block(p, cap));
+  }
+}
+
+/// <summary>
+/// A constructed, fired Cornish boiler placed into a shared <see cref="Scene"/> - the integration-test
+/// counterpart of <see cref="BoilerRig"/> (which owns its own world). It registers the real production
+/// tick (so <see cref="Scene.Step"/> drives it) and exposes the operating state for setup/assertions.
+/// </summary>
+internal sealed class BoilerFixture {
+  public readonly BlockEntityBoilerCornish Be;
+  public readonly BlockBoilerCornish Block;
+
+  public BoilerFixture(
+    Scene scene,
+    BlockPos pos,
+    int blockId = 10,
+    int coalId = 11
+  ) {
+    Block = TestBlocks.Configure(
+      new BlockBoilerCornish(),
+      "ppex:boilercornish-north",
+      blockId,
+      ("side", "north")
+    );
+    SaveFixtures.ShippedFastForward(
+      Block,
+      "ppex/assets/ppex/blocktypes/boiler/cornish.json"
+    );
+    Be = new BlockEntityBoilerCornish { Pos = pos.Copy(), Block = Block };
+
+    SaveFixtures.ShippedBehaviors(
+      Block,
+      "ppex/assets/ppex/blocktypes/boiler/cornish.json"
+    );
+    // Complete before Initialize: AutoStartProduction reads StructureComplete to register the tick.
+    ReflectionHelpers.SetProperty(Be, "StructureComplete", true);
+    SaveFixtures.Stand(scene.World, pos, Block, Be);
+    BoilerFakes.ForceConstructed(Be);
+
+    // Attached, not initialized: the pile holds its fire without burning down, and a snuff can
+    // play its sound through the world.
+    var fuelPos = Block.FuelWorldPos(pos);
+    var pile = BoilerFakes.BurningPile(fuelPos);
+    scene.World.Place(
+      fuelPos,
+      TestBlocks.Configure(new Block(), "game:coalpile", coalId),
+      pile
+    );
+    scene.World.Attach(pile);
+  }
+
+  public BoilerFixture Prime(BoilerState state, float water, float steam) {
+    ReflectionHelpers.SetField(Be, "_state", state);
+    ReflectionHelpers.SetField(Be, "_waterVolume", water);
+    ReflectionHelpers.SetField(Be, "_steamVolume", steam);
+    return this;
+  }
+
+  public float SteamVolume =>
+    (float)ReflectionHelpers.GetField(Be, "_steamVolume")!;
+
+  /// <summary>World cell of the steam pipe that attaches above the outlet connector.</summary>
+  public BlockPos SteamPipeAttachPos =>
+    Block.SteamPipeWorldPos(Be.Pos).UpCopy();
+}

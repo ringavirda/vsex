@@ -34,6 +34,7 @@ public sealed class CrucibleFillerLockTests : IDisposable {
     var block = TestBlocks.Configure(new Block(), "exlibtest:sink", 40);
     var lockable = new BlockBehaviorLockable(block);
     block.BlockBehaviors = [lockable];
+    block.CollectibleBehaviors = [.. block.BlockBehaviors];
     block.CollectibleBehaviors = [lockable];
     _world.Place(Principal, block, _sink);
     _world.Attach(_sink);
@@ -108,6 +109,7 @@ public sealed class CrucibleFillerLockTests : IDisposable {
     Padlock(locked);
     if (!lockable)
       _sink.Block.BlockBehaviors = [];
+    _sink.Block.CollectibleBehaviors = [.. _sink.Block.BlockBehaviors];
 
     Assert.True(Step(Pourer("stranger"), Crucible(), 0));
 

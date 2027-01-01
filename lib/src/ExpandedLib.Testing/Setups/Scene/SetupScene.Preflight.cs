@@ -135,7 +135,12 @@ public sealed partial class SetupScene {
               );
               Stand(entry.Id, pos, laid);
               if ((string?)entry.Body["complete"] == "all")
-                CompleteAt(where, laid, pos);
+                CompleteAt(
+                  where,
+                  laid,
+                  pos,
+                  refit: (string?)entry.Body["refit"]
+                );
             }
             break;
           case LayoutEntryKind.Run:
@@ -175,7 +180,13 @@ public sealed partial class SetupScene {
               _ids.TryGetValue((string)step.Body["of"]!, out BlockPos? at)
               && _blocks.TryGetValue((at.X, at.Y, at.Z), out Block? done)
             )
-              CompleteAt(step.Path, done, at, step.Body);
+              CompleteAt(
+                step.Path,
+                done,
+                at,
+                step.Body,
+                (string?)step.Body["refit"]
+              );
             break;
           case "insert":
             Note(() =>
@@ -255,7 +266,7 @@ public sealed partial class SetupScene {
         return;
       Stand(step.Id, at, placed);
       if ((string?)step.Body["complete"] == "all")
-        CompleteAt(step.Path, placed, at);
+        CompleteAt(step.Path, placed, at, refit: (string?)step.Body["refit"]);
     }
 
     private void Fill(SetupStep step) {
@@ -281,8 +292,28 @@ public sealed partial class SetupScene {
       string where,
       Block block,
       BlockPos at,
-      JToken? body = null
+      JToken? body = null,
+      string? refit = null
     ) {
+      if (refit != null) {
+        CompleteAt(
+          where,
+          block,
+          at,
+          body?["materials"] is { } materials
+            ? new JObject { ["materials"] = materials }
+            : null
+        );
+        if (
+          _starts
+          && scene
+            .World.NewBlockEntityFor(block)
+            ?.GetBehavior<ExRightClickConstructable>()
+            is { } refitted
+        )
+          RefitStages(where, block, refitted, at, body, refit);
+        return;
+      }
       if (SetupPlacers.For(block.Code.ToString()) != null)
         return;
       BlockEntity? be = scene.World.NewBlockEntityFor(block);

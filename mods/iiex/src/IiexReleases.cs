@@ -73,6 +73,7 @@ using Vintagestory.API.Util;
   "lang/chargedoor-state",
   "lang/chargelid-state",
   "lang/boiler-*",
+  "lang/flue-boilers",
   "lang/firebox-lit",
   "lang/firebox-burning",
   "lang/blockhelp-boiler-*",
@@ -226,6 +227,9 @@ public class IiexReleases : IExBlockDefDecorator, IExItemDefDecorator {
     "caststock-bloom",
     "caststock-slab",
   ];
+
+  /// <summary>Whether the shipped release has a boiler, which is release <c>later</c>.</summary>
+  internal static bool ShipsBoilers => ExReleases.Ships(Domain, Later);
 
   /// <inheritdoc />
   public void Decorate(ExBlockDef def) {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using ExpandedLib.Blocks;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
@@ -45,8 +46,8 @@ public static class StageWildcardsCheck {
     return new CheckResult("StageWildcards", domain, errors);
   }
 
-  /// <summary>One block type carrying construction stages.</summary>
-  /// <param name="Code">The block type's code, domain-qualified.</param>
+  /// <summary>One stage table of a block type: its construction or one of its refits.</summary>
+  /// <param name="Code">The block type's code, domain-qualified, a refit's name after it.</param>
   /// <param name="Groups">The names of the block type's own variant groups.</param>
   /// <param name="Stages">The stage table, stage 0 first.</param>
   /// <param name="Placed">The keys the placement stores, from <c>placedKeys</c>.</param>
@@ -57,21 +58,27 @@ public static class StageWildcardsCheck {
     IReadOnlyList<string> Placed
   );
 
-  /// <summary>Every block type in <paramref name="domain"/> with an
-  /// <c>ExRightClickConstructable</c> stage table. A JSON blocktype whose code a definition
-  /// declares is not read; definitions that share a code are each read.</summary>
+  /// <summary>Every <c>ExRightClickConstructable</c> stage table of the block types in <paramref name="domain"/>,
+  /// each refit after its block as a table of its own.</summary>
+  /// <remarks>A refit's stage 0 is the mark and takes nothing; it reads no placed key. A JSON blocktype whose code a
+  /// definition declares is not read; definitions that share a code are each read.</remarks>
   internal static IEnumerable<Construction> Constructions(
     ICheckSource source,
     string domain
   ) {
-    foreach (JObject type in TypesOf(source, domain))
+    foreach (JObject type in TypesOf(source, domain)) {
+      string code = $"{domain}:{(string?)type["code"]}";
+      string[] groups = [.. GroupsOf(type).Select(g => g.Name)];
       if (StagesOf(type) is { } stages)
+        yield return new Construction(code, groups, stages, PlacedOf(type));
+      foreach ((string name, JArray paid) in RefitLists.Of(PropertiesOf(type)))
         yield return new Construction(
-          $"{domain}:{(string?)type["code"]}",
-          [.. GroupsOf(type).Select(g => g.Name)],
-          stages,
-          PlacedOf(type)
+          $"{code} refit {name}",
+          groups,
+          [new JObject(), .. paid],
+          []
         );
+    }
   }
 
   // A JSON blocktype of a definition's code is that definition's injected asset.
@@ -90,13 +97,13 @@ public static class StageWildcardsCheck {
         yield return json;
   }
 
-  private static string[] PlacedOf(JObject type) {
-    if (type["entityBehaviors"] is JArray behaviors)
-      foreach (JToken b in behaviors)
-        if ((string?)b["name"] == "ExRightClickConstructable")
-          return Strings(b["properties"]?["placedKeys"]) ?? [];
-    return [];
-  }
+  private static JToken? PropertiesOf(JObject type) =>
+    (type["entityBehaviors"] as JArray)
+      ?.FirstOrDefault(b => (string?)b["name"] == "ExRightClickConstructable")
+      ?["properties"];
+
+  private static string[] PlacedOf(JObject type) =>
+    Strings(PropertiesOf(type)?["placedKeys"]) ?? [];
 
   private static JArray? StagesOf(JObject type) {
     if (type["entityBehaviors"] is not JArray behaviors)

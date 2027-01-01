@@ -1,0 +1,106 @@
+<Project>
+  <!-- A project below the repo's root auto-inherits Directory.Build.props/.targets; opted out
+       (ImportDirectoryBuildProps/Targets=false, and the explicit Sdk.props/Sdk.targets split that
+       lets the props half take effect) so the explicit import below is the only source, not a
+       second copy layered on top of the automatic one. -->
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="../../../Directory.Build.props" />
+
+  <PropertyGroup>
+    <TargetFramework>$(CurrentGameTfm)</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- A Harmony patch laid at run time must reach callers that are already hot: with tiered PGO a
+         re-jitted caller inlines a virtual target behind a guard on its most frequent receiver type
+         and the patch never runs for that type (LatePatchTests). -->
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Private=true, same as a family mod's own tests project: the vstest discoverer probes a test assembly's direct
+         references on disk BEFORE the harness's assembly resolver can run, and a reference missing
+         from the output folder makes discovery silently report zero tests rather than fail. -->
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GamePath)/VintagestoryAPI.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(GamePath)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(GamePath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GamePath)/Lib/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- ReleasedModsUse reads a released mod's references from its binary. -->
+    <Reference Include="Mono.Cecil">
+      <HintPath>$(GamePath)/Lib/Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GamePath)/Lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="NSubstitute" />
+  </ItemGroup>
+
+  <!-- Dual mode, same switch as the mod's own project: source mode ProjectReferences exlib and the
+       harness straight from the checkout, package mode takes them from NuGet. The harness's
+       reference stays plain (no ExcludeAssets) in both branches - a test project loads exlib.dll
+       and ExpandedLib.Testing.dll at test time, unlike the mod project which never ships either. -->
+  <ItemGroup Condition="'$(ExlibRoot)' != ''">
+    <ProjectReference Include="$(ExlibRoot)src\ExpandedLib\ExpandedLib.csproj" />
+    <ProjectReference Include="$(ExlibRoot)src\ExpandedLib.Industry\ExpandedLib.Industry.csproj" />
+    <ProjectReference Include="$(ExlibRoot)src\ExpandedLib.Testing\ExpandedLib.Testing.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ExlibRoot)' == ''">
+    <PackageReference Include="ExpandedLib" />
+    <PackageReference Include="ExpandedLib.Industry" />
+    <PackageReference Include="ExpandedLib.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\SteelmakingExpanded.csproj" />
+    <ProjectReference Include="..\..\ppex\src\PipesAndPowerExpanded.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile
+      Include="..\..\ppex\tests\Support\*.cs"
+      Exclude="..\..\ppex\tests\Support\ModuleInit.cs"
+      Link="Support\Ppex\%(Filename)%(Extension)"
+    />
+    <Compile
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Rules\Released\ReleasedModsUse.cs;..\..\..\lib\tests\ExpandedLib.Tests\Rules\Released\ReleasedModsCheck.cs;..\..\..\lib\tests\ExpandedLib.Tests\Rules\Released\ModFloor.cs"
+      Link="Support\Released\%(Filename)%(Extension)"
+    />
+    <Using Include="PipesAndPowerExpanded.Tests" />
+  </ItemGroup>
+  <!-- Explicit import: GamePath (used above via HintPath) lives in ExpandedLib.targets,
+       imported after the project body - the Directory.Build.props import above only carries
+       ExpandedLib.props (the props half), and this project sits outside src/, so the
+       auto-imported Directory.Build.targets never reaches it either. Source mode only
+       ($(ExlibRoot) != ''): in package mode the ExpandedLib PackageReference above pulls the same
+       file in automatically, and importing both ways would double it up. -->
+  <Import
+    Project="../../../lib/build/ExpandedLib.targets"
+    Condition="'$(ExlibRoot)' != ''"
+  />
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

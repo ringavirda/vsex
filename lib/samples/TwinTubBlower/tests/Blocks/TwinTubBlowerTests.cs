@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
@@ -550,6 +551,35 @@ public class TwinTubBlowerTests {
     loaded.FromTreeAttributes(tree, blower.Api.World);
 
     Assert.Equal(3.5f, ReflectionHelpers.GetField(loaded, "_lastSpeed"));
+  }
+
+  // Fails when the block info leaves the main out: a full pipe nothing draws on then reads as blowing.
+  [Theory]
+  [InlineData(0f, 0f, "twintubblower:blower-info-idle")]
+  [InlineData(1.5f, 0f, "twintubblower:blower-info-blocked")]
+  [InlineData(1.5f, 50f, "twintubblower:blower-info-blowing")]
+  public void The_block_info_says_what_the_blower_does_with_its_air(
+    float speed,
+    float drawn,
+    string key
+  ) {
+    var (world, net, blower) = Rig();
+    foreach (BlockFacing face in BlockFacing.ALLFACES)
+      world.Place(
+        blower.Pos.AddCopy(face),
+        TestBlocks.Configure(new Block(), "game:rock-granite", 10)
+      );
+    for (int i = 0; i < 4; i++) {
+      net.TryConsumeGas(drawn, world.Accessor);
+      blower.ProduceAir(TwinTubBlowerValues.TwinTubBlowerMaxSpeed, 1f);
+      world.Tick();
+    }
+    ReflectionHelpers.SetField(blower, "_lastSpeed", speed);
+    var info = new StringBuilder();
+
+    blower.GetBlockInfo(world.Player().Player, info);
+
+    Assert.Contains(key, info.ToString());
   }
 
   [Fact]

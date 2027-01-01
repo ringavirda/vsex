@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using ExpandedLib.Networks;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -60,6 +61,11 @@ internal static class SetupDigits {
 internal sealed class SetupRecording {
   /// <summary>Largest file <see cref="Save"/> writes, in bytes.</summary>
   public const int MaxBytes = 1024 * 1024;
+
+  // The version of exlib in the header of a recording.
+  private static readonly Regex ExlibVersion = new(
+    """(?<=^\{[^\n]*"mods":\{"exlib":")[^"]*"""
+  );
 
   private readonly string _setup;
   private readonly string _game;
@@ -347,10 +353,13 @@ internal sealed class SetupRecording {
   /// <summary>
   /// Every line of <paramref name="recorded"/> that differs from the same line of
   /// <paramref name="committed"/>, one entry each naming the line and the text around the first
-  /// differing character; empty when the two texts are equal.
+  /// differing character; empty when the two texts are equal. The version of exlib in the header is not
+  /// compared.
   /// </summary>
   public static List<string> Differences(string committed, string recorded) {
     var differences = new List<string>();
+    committed = ExlibVersion.Replace(committed, "");
+    recorded = ExlibVersion.Replace(recorded, "");
     if (committed == recorded)
       return differences;
     string[] was = committed.Split('\n');

@@ -1,6 +1,6 @@
 {
   "setup": "free-belt",
-  "description": "The play-power plant (breast wheel on its rapid stream, coupling, flywheel, cast main) with a belt drive to a second cast main parallel to the first, 3 cells over and 4 up (5.0 blocks), in the one plane across the axis, carrying a crop shear. At the vice bench two size 1 pulleys are bored from granted cast blanks, and a belt is cut; the pulleys are fitted to the two mains by fit and the belt strung by a use on each. A hot iron plate on the shear starts its stroke and, once the crank brings the blade to the plate and the drive pulley carries the cut's load, the belt carries it: the shear turns at the drive main's speed, the belt does not slip and does not wear past its idle figure. A second plate is fed cold: its cut draws 400 N*m, past the 390 N*m grip of a size 1 pair, so the belt slips, the shear stands still, the belt wears and the drive main keeps turning. One game day under advance wears the belt through: it snaps and the shear stands. A second belt (granted) is strung; a granite block set in its path drops it (the pulleys read bare). The variants: dropped (harness only, the live player does not pick up a drop) breaks the block and strings the belt again from the pack, which holds no other belt, so the dropped item came back to it; reach (the far pulley 9 blocks off), plane (one cell along the axis) and blocked (a block already on the path) leave the belt unspent in the hand and the pulleys bare; crossbelt strings a belt first between two more mains whose path crosses the pair's and the pair's belt is refused. size2 fits size 2 pulleys (1.3 kN*m grip): the cold cut passes. halved fits a size 1 on the drive and a size 2 on the far main: the shear turns at half the drive speed and the cold cut passes; halved-slips raises the cold multiplier to 4.5 (900 N*m on the driven shaft, 450 at the drive pulley, past the small pulley's 390 grip though under the size 2 grip) and the belt slips. size2, halved and halved-slips feed the plate cold and let the stroke run from the click, up to two turns of the crank before the blade meets it. Grants: the cast pulley blanks (castpulley-1 x4, castpulley-2-half x6), the belt cut at the bench is crafted and one more belt is granted, bolts, the vice, the files and calipers, the plant's parts as in play-power, and one granite block gathered. The harness has no pickup of the shear's cuttings, so the cut is read from the stroke and the belt, not the nail plates. The live runner runs the main case. The shear's hot strength is set to 1,000 J a vx^3 in config (the shipped 40,000 puts the hot plate bar's cut at 10 kJ over a 1.24 rad arc, 8.1 kN*m, past the 390 N*m grip of a size 1 pair and the 1.3 kN*m of a size 2 pair: no belt carries the shear on the shipped figure, so these belt stories are told on a lighter cut), so the cut draws the 200 N*m hot and 400 N*m cold the belt figures here are set against. Granite blocks under the shaft line stand the run. In reach, plane and crossbelt each moved or added pulley shaft is held by one more main shaft beside it on its axis, standing on a granite block.",
+  "description": "The play-power plant (breast wheel on its rapid stream, coupling, flywheel, cast main) with a belt drive to a second cast main parallel to the first, 3 cells over and 4 up (5.0 blocks), in the one plane across the axis, carrying a crop shear. At the vice bench two size 1 pulleys are bored from granted cast blanks, and a belt is cut; the pulleys are fitted to the two mains by fit and the belt strung by a use on each. A hot iron plate on the shear starts its stroke and, once the crank brings the blade to the plate and the drive pulley carries the cut's load, the belt carries it: the shear turns at the drive main's speed, the belt does not slip and does not wear past its idle figure. A second plate is fed cold, once the first stroke is over: its cut draws 400 N*m, past the 390 N*m grip of a size 1 pair, so the belt slips, the shear stands still, the belt wears and the drive main keeps turning. One game day under advance wears the belt through: it snaps and the shear stands. The wrench frees the plate left stuck under the blades, a second belt (granted) is strung and a granite block set in its path drops it (the pulleys read bare). The variants: dropped (harness only, the live player does not pick up a drop) breaks the block and strings the belt again from the pack, which holds no other belt, so the dropped item came back to it; reach (the far pulley 9 blocks off), plane (one cell along the axis) and blocked (a block already on the path) leave the belt unspent in the hand and the pulleys bare; crossbelt strings a belt first between two more mains whose path crosses the pair's and the pair's belt is refused. size2 fits size 2 pulleys (1.3 kN*m grip): the cold cut passes. halved fits a size 1 on the drive and a size 2 on the far main: the shear turns at half the drive speed and the cold cut passes; halved-slips raises the cold multiplier to 4.5 (900 N*m on the driven shaft, 450 at the drive pulley, past the small pulley's 390 grip though under the size 2 grip) and the belt slips. size2, halved and halved-slips feed the plate cold and let the stroke run from the click, up to two and a half turns of the input shaft before the blade meets it. Grants: the cast pulley blanks (castpulley-1 x4, castpulley-2-half x6), the belt cut at the bench is crafted and one more belt is granted, bolts, the vice, the files and calipers, the plant's parts as in play-power, and one granite block gathered. The harness has no pickup of the shear's cuttings, so the cut is read from the stroke and the belt, not the nail plates. The live runner runs the main case. The shear's hot strength is set to 2,700 J a vx^3 in config (the shipped 10,500 puts the hot plate bar's cut at 2.6 kJ over a 3.36 rad arc, 780 N*m hot and 1.56 kN*m cold: a size 2 pair's 1.3 kN*m grip carries only the hot one and a size 1 pair's 390 N*m neither, so these belt stories are told on a lighter cut), so the cut draws the 200 N*m hot and 400 N*m cold the belt figures here are set against. Granite blocks under the shaft line stand the run. In reach, plane and crossbelt each moved or added pulley shaft is held by one more main shaft beside it on its axis, standing on a granite block.",
   "load": [
     "game:wrench-iron",
     "game:saw-iron",
@@ -10,7 +10,7 @@
   ],
   "config": {
     "iiex": {
-      "ShearHotStrength": 1000
+      "ShearHotStrength": 2700
     }
   },
   "mods": [
@@ -427,7 +427,7 @@
       }
     }
   ],
-  "seconds": 70,
+  "seconds": 78,
   "during": [
     {
       "at": 1,
@@ -543,16 +543,30 @@
             "at": {
               "of": "shear",
               "cell": [
-                -1,
+                -2,
                 0,
                 0
               ]
             },
+            "control": "nest",
             "with": {
               "stack": "iiex:platebar",
               "temperature": 1100
             },
             "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "shear",
+              "cell": [
+                -1,
+                1,
+                0
+              ]
+            },
+            "control": "clutch"
           }
         },
         {
@@ -624,22 +638,50 @@
       ]
     },
     {
-      "at": 35,
+      "at": 41,
       "steps": [
+        {
+          "wait": {
+            "until": [
+              {
+                "at": {
+                  "of": "shear"
+                },
+                "member": "IsStroking",
+                "equals": false
+              }
+            ],
+            "max": 5
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "shear",
+              "cell": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "control": "nest",
+            "with": {
+              "stack": "iiex:platebar"
+            },
+            "returns": true
+          }
+        },
         {
           "interact": {
             "at": {
               "of": "shear",
               "cell": [
                 -1,
-                0,
+                1,
                 0
               ]
             },
-            "with": {
-              "stack": "iiex:platebar"
-            },
-            "returns": true
+            "control": "clutch"
           }
         },
         {
@@ -659,7 +701,7 @@
       ]
     },
     {
-      "at": 45,
+      "at": 53,
       "steps": [
         {
           "expect": {
@@ -713,7 +755,7 @@
       ]
     },
     {
-      "at": 46,
+      "at": 54,
       "steps": [
         {
           "advance": {
@@ -723,7 +765,7 @@
       ]
     },
     {
-      "at": 54,
+      "at": 62,
       "steps": [
         {
           "expect": {
@@ -767,22 +809,37 @@
       ]
     },
     {
-      "at": 55,
+      "at": 63,
       "steps": [
         {
-          "set": {
+          "interact": {
+            "at": {
+              "of": "shear",
+              "cell": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "with": {
+              "stack": "game:wrench-iron"
+            },
+            "returns": true
+          }
+        },
+        {
+          "expect": {
             "at": {
               "of": "shear"
             },
-            "member": {
-              "_remaining": 0
-            }
+            "member": "IsStroking",
+            "equals": false
           }
         }
       ]
     },
     {
-      "at": 56,
+      "at": 64,
       "steps": [
         {
           "use": {
@@ -808,7 +865,7 @@
       ]
     },
     {
-      "at": 60,
+      "at": 68,
       "steps": [
         {
           "expect": {
@@ -851,7 +908,7 @@
       ]
     },
     {
-      "at": 61,
+      "at": 69,
       "steps": [
         {
           "place": {
@@ -867,7 +924,7 @@
       ]
     },
     {
-      "at": 63,
+      "at": 71,
       "steps": [
         {
           "expect": {
@@ -900,7 +957,7 @@
       ]
     },
     {
-      "at": 64,
+      "at": 72,
       "steps": [
         {
           "break": {
@@ -978,9 +1035,9 @@
       "game:wrench-iron": 1,
       "game:hammer-iron": 1,
       "game:chisel-iron": 1,
-      "game:rod-iron": 5,
-      "game:metalplate-iron": 7,
-      "game:metalplate-steel": 2,
+      "game:rod-iron": 3,
+      "game:metalplate-iron": 5,
+      "game:metalplate-steel": 1,
       "game:knife-generic-iron": 1,
       "game:leather-normal-plain": 2,
       "game:plank-*": 10,
@@ -989,7 +1046,7 @@
     "grants": [
       {
         "code": "iiex:bolt",
-        "count": 22,
+        "count": 23,
         "until": "CL1"
       },
       {
@@ -1034,7 +1091,7 @@
       },
       {
         "code": "iiex:spurgear",
-        "count": 3,
+        "count": 4,
         "until": "POUR-MACH"
       },
       {
@@ -1059,22 +1116,32 @@
       },
       {
         "code": "iiex:bearing-plain",
-        "count": 4,
+        "count": 7,
         "until": "I4a"
       },
       {
         "code": "iiex:turnedrod-iron",
-        "count": 1,
+        "count": 2,
         "until": "CL1"
       },
       {
         "code": "iiex:pinion",
-        "count": 1,
+        "count": 2,
         "until": "POUR-MACH"
       },
       {
         "code": "game:fat-rendered",
         "count": 3,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-shear-lever",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:lever",
+        "count": 1,
         "until": "CL1"
       }
     ]
@@ -1082,7 +1149,7 @@
   "timeout": 6000,
   "variants": {
     "dropped": {
-      "seconds": 75,
+      "seconds": 83,
       "during": [
         {
           "at": 1,
@@ -1198,16 +1265,30 @@
                 "at": {
                   "of": "shear",
                   "cell": [
-                    -1,
+                    -2,
                     0,
                     0
                   ]
                 },
+                "control": "nest",
                 "with": {
                   "stack": "iiex:platebar",
                   "temperature": 1100
                 },
                 "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    1,
+                    0
+                  ]
+                },
+                "control": "clutch"
               }
             },
             {
@@ -1279,22 +1360,50 @@
           ]
         },
         {
-          "at": 35,
+          "at": 41,
           "steps": [
+            {
+              "wait": {
+                "until": [
+                  {
+                    "at": {
+                      "of": "shear"
+                    },
+                    "member": "IsStroking",
+                    "equals": false
+                  }
+                ],
+                "max": 5
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -2,
+                    0,
+                    0
+                  ]
+                },
+                "control": "nest",
+                "with": {
+                  "stack": "iiex:platebar"
+                },
+                "returns": true
+              }
+            },
             {
               "interact": {
                 "at": {
                   "of": "shear",
                   "cell": [
                     -1,
-                    0,
+                    1,
                     0
                   ]
                 },
-                "with": {
-                  "stack": "iiex:platebar"
-                },
-                "returns": true
+                "control": "clutch"
               }
             },
             {
@@ -1314,7 +1423,7 @@
           ]
         },
         {
-          "at": 45,
+          "at": 53,
           "steps": [
             {
               "expect": {
@@ -1368,7 +1477,7 @@
           ]
         },
         {
-          "at": 46,
+          "at": 54,
           "steps": [
             {
               "advance": {
@@ -1378,7 +1487,7 @@
           ]
         },
         {
-          "at": 54,
+          "at": 62,
           "steps": [
             {
               "expect": {
@@ -1422,22 +1531,37 @@
           ]
         },
         {
-          "at": 55,
+          "at": 63,
           "steps": [
             {
-              "set": {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    0,
+                    0
+                  ]
+                },
+                "with": {
+                  "stack": "game:wrench-iron"
+                },
+                "returns": true
+              }
+            },
+            {
+              "expect": {
                 "at": {
                   "of": "shear"
                 },
-                "member": {
-                  "_remaining": 0
-                }
+                "member": "IsStroking",
+                "equals": false
               }
             }
           ]
         },
         {
-          "at": 56,
+          "at": 64,
           "steps": [
             {
               "use": {
@@ -1463,7 +1587,7 @@
           ]
         },
         {
-          "at": 60,
+          "at": 68,
           "steps": [
             {
               "expect": {
@@ -1506,7 +1630,7 @@
           ]
         },
         {
-          "at": 61,
+          "at": 69,
           "steps": [
             {
               "place": {
@@ -1522,7 +1646,7 @@
           ]
         },
         {
-          "at": 63,
+          "at": 71,
           "steps": [
             {
               "expect": {
@@ -1555,7 +1679,7 @@
           ]
         },
         {
-          "at": 64,
+          "at": 72,
           "steps": [
             {
               "break": {
@@ -1568,7 +1692,7 @@
           ]
         },
         {
-          "at": 66,
+          "at": 74,
           "steps": [
             {
               "use": {
@@ -1594,7 +1718,7 @@
           ]
         },
         {
-          "at": 70,
+          "at": 78,
           "steps": [
             {
               "expect": {
@@ -2280,16 +2404,30 @@
                 "at": {
                   "of": "shear",
                   "cell": [
-                    -1,
+                    -2,
                     0,
                     0
                   ]
                 },
+                "control": "nest",
                 "with": {
                   "stack": "iiex:platebar",
                   "temperature": 20
                 },
                 "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    1,
+                    0
+                  ]
+                },
+                "control": "clutch"
               }
             },
             {
@@ -2376,6 +2514,20 @@
         {
           "at": 43,
           "steps": [
+            {
+              "wait": {
+                "until": [
+                  {
+                    "at": {
+                      "of": "shear"
+                    },
+                    "member": "IsStroking",
+                    "equals": false
+                  }
+                ],
+                "max": 5
+              }
+            },
             {
               "expect": {
                 "at": {
@@ -2506,16 +2658,30 @@
                 "at": {
                   "of": "shear",
                   "cell": [
-                    -1,
+                    -2,
                     0,
                     0
                   ]
                 },
+                "control": "nest",
                 "with": {
                   "stack": "iiex:platebar",
                   "temperature": 20
                 },
                 "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    1,
+                    0
+                  ]
+                },
+                "control": "clutch"
               }
             },
             {
@@ -2737,16 +2903,30 @@
                 "at": {
                   "of": "shear",
                   "cell": [
-                    -1,
+                    -2,
                     0,
                     0
                   ]
                 },
+                "control": "nest",
                 "with": {
                   "stack": "iiex:platebar",
                   "temperature": 20
                 },
                 "returns": true
+              }
+            },
+            {
+              "interact": {
+                "at": {
+                  "of": "shear",
+                  "cell": [
+                    -1,
+                    1,
+                    0
+                  ]
+                },
+                "control": "clutch"
               }
             },
             {

@@ -1,0 +1,1 @@
+The spindle is the shaft that turns the drill on the [drilling machine](/current/iiex/machines/drillingpress/). You make the whole set at the [[vice bench]] from a turned rod and two brass bushes, with the drilling machine's diagram in the bench. You need one for the machine.

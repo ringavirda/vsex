@@ -77,6 +77,23 @@ internal sealed class SetupStep(
 
 /// <summary>Parses steps.</summary>
 internal static class SetupSteps {
+  /// <summary>Checks the <c>refit</c> of <paramref name="o"/>, which has one.</summary>
+  /// <param name="o">A <c>place</c>, a <c>complete</c> or a layout's block entry.</param>
+  /// <param name="where">Where <paramref name="o"/> stands in the file.</param>
+  /// <param name="placed">Whether it names a block it places, whose <c>refit</c> goes with
+  /// <c>complete</c>.</param>
+  /// <exception cref="SetupFileException">The refit is no text, or a placed block's stands without
+  /// <c>complete</c>.</exception>
+  internal static void ValidateRefit(
+    JObject o,
+    SetupJson.Where where,
+    bool placed
+  ) {
+    SetupJson.String(o["refit"], where.In("refit"));
+    if (placed && o["complete"] == null)
+      throw where.In("refit").Fail("goes with \"complete\".");
+  }
+
   private static readonly Dictionary<string, string[]> Keys = new() {
     ["place"] =
     [
@@ -86,13 +103,14 @@ internal static class SetupSteps {
       "by",
       "facing",
       "complete",
+      "refit",
       "materials",
       "tree",
       "face",
       "arms",
       "turn",
     ],
-    ["complete"] = ["of", "to", "materials"],
+    ["complete"] = ["of", "refit", "to", "materials"],
     ["run"] = ["id", "code", "from", "via", "to", "family", "open"],
     ["paste"] = ["file", "at", "angle", "origin"],
     ["power"] = ["at", "face", "network", "speed", "torque"],
@@ -180,7 +198,7 @@ internal static class SetupSteps {
       "iteminfo",
       "held",
     ],
-    ["fill"] = ["id", "code", "from", "to"],
+    ["fill"] = ["id", "code", "from", "to", "update"],
     ["dig"] = ["id", "at", "from", "to"],
     ["window"] = ["at", "open", "put", "take", "press", "close"],
     ["ignite"] = ["at", "seconds", "with", "keys", "face", "control"],
@@ -321,6 +339,8 @@ internal static class SetupSteps {
     }
     if (kind == "craft")
       ValidateCraft(o, at);
+    if (kind == "fill" && o["update"] != null)
+      SetupJson.Bool(o["update"], at.In("update"));
     if (kind is "interact" or "use" && o["keep"] != null)
       SetupJson.Bool(o["keep"], at.In("keep"));
     if (kind is "use" or "fit" or "takeoff" && o["hit"] != null)
@@ -367,16 +387,23 @@ internal static class SetupSteps {
       references.Placement(SetupJson.String(o["of"], at.In("of")), at.In("of"));
     if (kind == "expect" && o["of"] != null)
       references.Placement(SetupJson.String(o["of"], at.In("of")), at.In("of"));
+    if (kind is "place" or "complete" && o["refit"] != null)
+      ValidateRefit(o, at, kind == "place");
     if (
       kind == "complete"
       && o["to"] is { } stage
       && stage is not JValue { Type: JTokenType.Integer }
       && !(
         stage is JValue { Type: JTokenType.String } name
-        && (string?)name == "all"
+        && ((string?)name == "all" || o["refit"] != null)
       )
     )
-      throw at.In("to").Fail("takes \"all\" or a whole number.");
+      throw at.In("to")
+        .Fail(
+          o["refit"] == null
+            ? "takes \"all\" or a whole number."
+            : "takes \"all\", a whole number or the name of a stage of the refit."
+        );
     foreach (string key in new[] { "at", "from", "to", "same" })
       if (o[key] != null && !(kind == "complete" && key == "to"))
         references.Position(

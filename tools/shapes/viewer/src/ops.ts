@@ -39,6 +39,12 @@ export const setDoes = (
   args: { uid, collides, selects, particles, ...role },
 });
 
+/** Sets the first stage the box is gone at, by index in `stageNames`; null for a box that stays. */
+export const setUntil = (uid: string, until: number | null): OpRequest => ({
+  op: "setUntil",
+  args: { uid, until },
+});
+
 export const setDoorFlag = (uid: string, openCollides: boolean): OpRequest => ({
   op: "setDoorFlag",
   args: { uid, openCollides },
@@ -47,6 +53,12 @@ export const setDoorFlag = (uid: string, openCollides: boolean): OpRequest => ({
 export const unpin = (cell: number[]): OpRequest => ({
   op: "unpin",
   args: { cell },
+});
+
+/** Turns one outer face of a cell on or off; `face` is a letter of `neswud`. */
+export const toggleAttach = (cell: number[], face: string): OpRequest => ({
+  op: "toggleAttach",
+  args: { cell, face },
 });
 
 export function addBox(

@@ -403,7 +403,8 @@ public class IronIndustryExpandedModSystem : ModSystem {
           slot,
           api.World,
           player,
-          MoltenSpill.FeetCell(api.World, player.Entity.Pos)
+          MoltenSpill.FeetCell(api.World, player.Entity.Pos),
+          player.PlayerUID
         );
   }
 
@@ -464,7 +465,8 @@ public class IronIndustryExpandedModSystem : ModSystem {
       hotbar[ev.FromSlot],
       api.World,
       player,
-      MoltenSpill.FeetCell(api.World, player.Entity.Pos)
+      MoltenSpill.FeetCell(api.World, player.Entity.Pos),
+      player.PlayerUID
     );
   }
 

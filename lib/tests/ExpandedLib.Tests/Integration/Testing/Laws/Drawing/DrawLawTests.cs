@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
@@ -19,6 +20,31 @@ namespace ExpandedLib.Tests;
 /// the tesselator drops or cannot find; entities that throw or override a call their draw type
 /// never makes; and the variants the law keeps apart or counts once.</summary>
 public class DrawLawTests {
+  private const string RefitLayout = """
+    {
+      "schema": 1,
+      "stages": [
+        { "name": "placed", "elements": [] },
+        { "name": "walls", "elements": [] },
+        { "name": "test:hood/sheets", "elements": [] },
+        { "name": "test:hood/collar", "elements": [] }
+      ],
+      "cells": [
+        { "at": [0, 0, 0], "collision": [{ "box": [0, 0, 0, 16, 16, 16] }] },
+        { "at": [1, 0, 0], "collision": [{ "box": [0, 0, 0, 16, 16, 16] }] },
+        { "at": [0, 0, 1], "collision": [{ "box": [0, 0, 0, 16, 16, 16], "stage": "test:hood/sheets" }] }
+      ]
+    }
+    """;
+
+  static DrawLawTests() {
+    System.Func<AssetLocation, string?>? repository = LayoutTexts.Fallback;
+    LayoutTexts.Fallback = at =>
+      at.ToString() == "test:layouts/drawrefit.json"
+        ? RefitLayout
+        : repository?.Invoke(at);
+  }
+
   private static readonly string DrawFixtures = Path.Combine(
     RepoPaths.Root,
     "lib",
@@ -47,6 +73,7 @@ public class DrawLawTests {
     world.RegisterClass("test-nan", typeof(PoolsNaN));
     world.RegisterClass("test-drawsformed", typeof(DrawsFormed));
     world.RegisterClass("test-formsplain", typeof(FormsPlainly));
+    world.RegisterClass("test-refitted", typeof(DrawsItsRefit));
     world.RegisterClass("test-armed", typeof(ArmedMachine));
     world.RegisterClass("test-armalone", typeof(ArmAlone));
     world.RegisterClass("test-armcarrying", typeof(ArmCarrying));
@@ -112,6 +139,68 @@ public class DrawLawTests {
       law.Findings
     );
     Assert.Equal(4, law.Cases);
+  }
+
+  // Fails when the law pays no refit, stops at its first stage, or judges a refit without the cell it adds.
+  [Fact]
+  [PlantedDefect(typeof(DrawLaw), nameof(DrawLaw.Run))]
+  public void A_refit_drawn_outside_the_cells_at_its_second_stage_is_a_finding() {
+    BlockLaws.Law law = Run(
+      Drawn("refitted")
+        .Class("ExFilledMegastructure")
+        .Layout("test:drawrefit")
+        .EntityClass("test-refitted")
+        .Construction(c =>
+          c.Stage("placed", s => s.Require("game:stick", 1))
+            .Stage("walls", s => s.Require("game:plank-oak", 1))
+            .Refit(
+              "test:hood",
+              "smoke",
+              "test:diagram-hood",
+              r =>
+                r.Stage("sheets", s => s.Require("game:plank-oak", 1))
+                  .Stage("collar", s => s.Require("game:plank-oak", 2))
+            )
+        )
+    );
+
+    Assert.StartsWith(
+      "test:refitted refit test:hood stage 2 draws 2 of 4 vertices outside its footprint, up to 1 blocks beyond, ",
+      Assert.Single(law.Findings)
+    );
+    Assert.Equal(4, law.Cases);
+  }
+
+  // Fails when two variants that differ in their refits alone are drawn as one.
+  [Fact]
+  [PlantedDefect(typeof(DrawLaw), nameof(DrawLaw.Run))]
+  public void Variants_differing_only_in_refits_are_both_drawn() {
+    static object Built(int stages) =>
+      ExBlockDef
+        .Create("test", "row")
+        .Construction(c =>
+          c.Stage(s => s.Require("game:stick", 1))
+            .Refit(
+              "test:hood",
+              "smoke",
+              "test:diagram-hood",
+              r => {
+                for (int i = 0; i < stages; i++)
+                  r.Stage(s => s.Require("game:plank-oak", 1));
+              }
+            )
+        )
+        .ToJson()["entityBehaviors"]!;
+    BlockLaws.Law law = Run(
+      Drawn("either")
+        .VariantGroup("color", "red", "blue")
+        .EntityClass("test-inside")
+        .RootKeyByType("entityBehaviorsByType", "*-red", Built(1))
+        .RootKeyByType("entityBehaviorsByType", "*-blue", Built(2))
+    );
+
+    Assert.Empty(law.Findings);
+    Assert.Equal(2 + 3, law.Cases);
   }
 
   // Fails when the footprint check is skipped, or the tolerance grows to a block.
@@ -447,6 +536,23 @@ public class DrawLawTests {
         Slab(tessThreadTesselator, 8, 16)
           .Rotate(new Vec3f(0, 0, 0), 0, GameMath.PIHALF, 0)
       );
+      return true;
+    }
+  }
+
+  /// <summary>Draws in the cell its refit adds, and a cell past it once the refit is whole.</summary>
+  private sealed class DrawsItsRefit : BlockEntity {
+    public override bool OnTesselation(
+      ITerrainMeshPool mesher,
+      ITesselatorAPI tessThreadTesselator
+    ) {
+      MeshData mesh = Slab(tessThreadTesselator, 0, 16);
+      mesh.Translate(
+        0,
+        0,
+        GetBehavior<ExRightClickConstructable>().RefitStagesBuilt("test:hood")
+      );
+      mesher.AddMeshData(mesh);
       return true;
     }
   }

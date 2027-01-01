@@ -2,144 +2,104 @@
 public: true
 mods: [iiex]
 stage: "The machine shop"
-order: 310
+order: 820
 covers: ["iiex:lathe"]
 ---
 
 # Engine lathe
 
-A lathe spins the work and holds a cutting tool still against it. Everything else follows from wanting that tool held
-steadily, moved truly and driven slowly enough to cut iron. The machine and its parts are in the
-[catalogue](/preview/iiex/blocks/forming/lathe/), and the shafts that drive it in the [shaft power guide](/preview/iiex/mechanics/shaft-power/).
-This page is about the real one and how the game's follows it.
+A roll, a bush or a screw only works if it is truly round, and neither a casting nor a forging comes out that way. The lathe makes it round by turning the piece against a tool that stays still. In the game it is the [engine lathe](/current/iiex/machines/lathe/), the machine you need before you can have a rolling mill. This page is about how the real lathe got its shape, and which of its ideas ours kept.
 
-![The oldest form, still in use when Rose wrote (Rose p. 119, Fig. 448): cones b, b between two trees carry the work a, a rope round the work runs from a sapling overhead to the treadle c, and the turner holds a chisel on the rest d. The treadle turns the work one way, the sapling pulls it back, so the tool cuts on half of the strokes only.](images/explained-lathe-pole-fig448.jpg)
+::shape{file="forming/lathe.json" views="iso" selective="Base/*,GearGroup/*,SpindleGroup/*,TurretGroup/*" title="The lathe in the game. The gears and the spindle that turns the work are at the near end, and the tailstock with its handwheel stands further along the bed."}
 
-![Sellers's 20-inch lathe of the 1870s, labelled (Sellers 1877 p. 127, Fig. 64). Work runs between the live centre, which turns, and the dead centre, which does not. The hands have left the tool: it is clamped in the rest, and the carriage is driven along the bed by gearing.](images/explained-lathe-sellers-labelled.jpg)
+## Work held between two points
 
-![Maudslay's screw-cutting lathe of about 1800. The long screw between the two square bars moves the tool's slide along them.](images/explained-lathe-maudslay.jpg)
+A round piece is easiest to turn if it hangs between two points and nothing else touches it. The oldest lathes needed little more than that. Two trees held the points, a rope ran round the work from a young tree above to a treadle below, and the turner pressed a chisel against the piece. The treadle spun the work one way and the tree pulled it back, so the tool could only cut half of the time (Rose p. 119).
 
-![A treadle lathe of about 1814, its pulley of wood and its bed a timber beam, with a plain rest for a tool held in the hands.](images/explained-lathe-treadle-1814.jpg)
-![A Whitworth lathe of about 1860, the maker's name cast in the bed: the stepped cone with its belt, gears behind and at the end of the headstock, a large face plate, and chips in the tray.](images/explained-lathe-whitworth.jpg)
+![A pole lathe, still in use when Rose wrote (Rose p. 119, Fig. 448). The work a hangs between the points b, and the turner rests his chisel on the board d.](images/explained-lathe-pole-fig448.jpg)
 
-::shape{file="forming/lathe.json" views="iso" title="The game's lathe in its drawing: bed and pedestal legs, the headstock with its gears, the tailstock and handwheel, and the turret that carries the cutter."}
+An iron lathe keeps the two points and makes everything round them stiff. The headstock carries the spindle, the thick shaft that turns the work. The tailstock carries the other point, which only holds. Both stand on a heavy bed, because the two points have to stay in line wherever the tailstock is clamped (Rose p. 119). If they don't, the piece comes out as a cone. William Sellers, who built machine tools in Philadelphia, put the whole duty in one sentence: a good lathe "must turn a true circle, it must turn a true cylinder, and it must, when facing off, produce a true plane surface" (Sellers 1877 p. 113).
 
-## What a lathe has to do
+![A lathe of the 1870s with its parts named (Sellers 1877 p. 127, Fig. 64). The headstock is on the left and the tailstock on the right.](images/explained-lathe-sellers-labelled.jpg)
 
-Sellers states the job in a sentence: a good lathe "must turn a true circle, it must turn a true cylinder, and it must,
-when facing off, produce a true plane surface" (Sellers 1877 p. 113). A screw-cutting lathe must add a true thread to
-those. Each of the machine's main parts answers one of those demands.
+The lathe above is a fairly light one that stands on legs. Ours is a heavy lathe, so its bed lies on the floor, as it does on the large lathe below that we took the size from.
 
-The bed, or shears, keeps the two centres in line wherever the tailstock is clamped (Rose p. 119). The live spindle,
-carried in the headstock, is the part that sets the circle, and it carries the drive. Sellers made his flat on top, and
-remarks that the V form had long been the favourite in America while the flat top was the rule in England
-(Sellers 1877 p. 114).
+![The large lathe that ours takes its size from (Sellers 1895 p. 113, Plate 61). The bed lies on the floor, and gears drive the face plate.](images/explained-lathe-sellers-48in.jpg)
 
-![A headstock opened up (Rose p. 145, Figs. 516 and 517). The spindle runs in two bearings, the front one made large for rigidity. The cone gives five speeds from the belt, the back gear on the shaft behind five more, and an extra pinion driving teeth cut on the face plate's edge five more (Rose p. 144).](images/explained-lathe-headstock-rose.jpg)
+::shape{file="forming/lathe.json" views="north" selective="Base/*,SpindleGroup/*,GearGroup/*" title="Ours from the same side, with the tool and its slide taken away. The spindle is on the left, the tailstock in the middle, and their two points face each other over the bed."}
 
-A wide piece wants a slower spindle than a narrow one to keep the same speed at the tool. So the stepped cone gives a set of speeds from one belt, and the back gear gives a second, slower set (Rose
-pp. 119, 144). On the 48-inch lathe of Sellers's 1895 catalogue the back gear reduces 7 1/2 to 1 and the triple gear
-45 1/2 to 1 (Sellers 1895 p. 113).
+Both of the real lathes carry stepped pulleys on the spindle, because a belt came down to them from a shaft under the ceiling. In the game the pulleys sit on the shafts, and the lathe is joined to the end of a shaft, so there are only gears in its headstock.
 
-![The tool's end of the machine, in section (Rose p. 146, Fig. 521). The saddle runs on the bed. On it the cross slide moves the tool in and out, and on that the top slide of the compound rest carries the tool post. Two hand cranks set the cut, and the bevel pinions P and wheel A with the gears below take the feed from the rod to either the carriage or the cross screw, so the tool walks along the work by itself.](images/explained-lathe-carriage-rose.jpg)
+You use both points when you mount something long. A rod, a screw or a roll goes to the tailstock first, which moves until it fits the length of the piece. A short piece, such as a bush, is held by the spindle alone.
 
-## What it took to get the tool out of the hand
+## The tool taken out of the hand
 
-On a hand lathe the turner holds the tool on a rest and his skill sets the cut (Rose p. 119). Moving the tool on slides is
-what let a machine make something truer than the man using it. Rose's classification of the trade's lathes runs along that
-line: the hand lathe, the back-geared lathe, the self-acting or engine lathe whose rest is driven along the cut, and the
-screw-cutting lathe with a lead screw (Rose p. 119).
+On a hand lathe the turner held the tool on a rest, and the work was as true as his hand (Rose p. 119). A long roll could hardly be made that way. So the tool was clamped to a slide instead, and the slide ran along the bed. The bed was straight, and now the cut was straight as well, whoever stood at the machine.
 
-The lead screw needed a true screw to begin with, and that is the part of the story Nasmyth watched. In 1829 he went to work
-as Maudslay's private assistant and his first job was on a machine for "generating" original screws: a knife-edged steel
-instrument, set at an angle against a revolving bar of soft steel or brass, wound a spiral groove into it, and a pointed tool
-in a slide deepened the groove (Nasmyth pp. 138-140). From that came the guide screw, and from one guide screw and a set of
-change wheels, screws of every pitch. Nasmyth gives a five-foot screw of two inches diameter with fifty threads to the inch,
-and a nut twelve inches long holding six hundred threads (Nasmyth p. 140).
+Rose sorts the lathes of his trade by this one thing. First comes the hand lathe, and further on the engine lathe, which carries the tool along the work by its own gearing (Rose p. 119).
 
-## Why it came first
+::shape{file="forming/lathe.json" views="iso" selective="TurretGroup/*" title="The tool and its slide in ours, with the rest of the machine taken away. The tool sits on top of the block at the right, and the long rod and the toothed bar run the whole length of the bed."}
 
-Both Rose and Sellers call the lathe the oldest machine tool (Rose p. 119, Sellers 1877 p. 113). Rose gives the reasons it
-stayed the most important: it cuts continuously where a planer or shaper cuts on one stroke of two, and it can bore, drill
-and ream as well as turn, and some planing work too (Rose p. 119). He says a turner was held able to run any other machine
-in the shop, while a man who had learned only those would be "altogether inefficient if put to operate a lathe" (Rose
-p. 119). Cylinders too were bored on lathes built for the job (Rose p. 219).
+Ours has the slide and the gears that drive it, but the tool moves only while you hold it. The hold stands for the hand wheels a turner kept his hands on. If you let go, the cut stops where it is, and you can go on from there later. You also see the shape appear as the tool passes: a grooved roll gets its grooves one after another, because the tool follows the same steps along the piece that you'll find on the finished roll.
 
-A lathe also makes the parts of other machines. Sellers made every steel spindle for his other lathes on his own 20-inch
-lathe (Sellers 1877 p. 127), and a shop with one lathe could turn the shafts and screws of the next machine. The books at
-hand do not trace which tool followed which in any given shop.
+## One screw makes the next
 
-![A full-sized engine lathe, from Sellers's catalogue of 1895 (Sellers 1895 p. 113, Plate 61). It swings 48 inches over the bed and 38 1/4 over the slide rest, on a 32-inch cone with a 5-inch belt and triple gearing. The game's lathe takes its size from this one.](images/explained-lathe-sellers-48in.jpg)
+To cut a thread, the tool has to move along by exactly the same amount at every turn of the work. A long screw beside the bed can do that. But then the thread is only as good as that long screw, and somebody has to make the first one without a machine.
 
-## How a lathe is sized
+Henry Maudslay's workshop in London had an answer to that. When James Nasmyth came there in 1829, his first job was at a machine for "generating" original screws. A knife edge, set at a slant against a turning bar of soft steel or brass, wound a fine groove round it, and a pointed tool then deepened the groove (Nasmyth pp. 138-140). From one good screw made like that, and a set of wheels to change the gearing, screws of every other pitch could be cut.
 
-A lathe's size is the diameter it can swing clear of the bed. The height of the centres above the bed is half of that, so
-Rose's 28-inch lathe is the same size as a 14-inch-centres lathe (Rose p. 120). The work between centres must clear the
-rest, so the swing over the rest is less: 38 1/4 inches over the rest on the 48-inch (Sellers 1895 p. 113). Beds came in lengths, and
-the length between centres is the bed less the two heads (Rose p. 120).
+![Maudslay's screw-cutting lathe of about 1800. The long screw between the two bars moves the slide that carries the tool.](images/explained-lathe-maudslay.jpg)
 
-## What the game does with it
+We kept the problem and left out the arithmetic. The first feed screw is cut by hand at the [vice bench](vice-bench.md), slowly, and once the lathe stands it cuts the big screws of the rolling mill. There are no wheels to change and no pitch to choose, because one thread does for every screw in the game.
 
-The lathe is the second machine tool the game opens, after the shaper, and it turns what the player cannot make well by hand:
-journals on shafts, roll sets for the mill, pistons, brass bushes, rods, feed screws, and the bores of keyed eyes on pulleys
-and couplings. A blank goes in the chuck window and
-is shown mounted, the player holds the turret and the lathe cuts while he does, the piece turns with the spindle and the turret travels the length of the cut, and the turned piece replaces it. The
-cutter wears and is changed by hand; it is the shared cutter of four machine tools. A spent cutter is an item no machine
-accepts, and a chisel with it in the crafting grid gives the metal left in it as bits. See
-[machine-tool sizes](../numbers/machine-tool-sizes.md) and [why the numbers are what they are](/preview/iiex/mechanics/why-the-numbers/).
+## Slow and strong
 
-The bootstrap is the period problem in small: the first lathe needs a turned shaft, turned rods and brass bushes before any
-lathe exists. In the game those come from hand routes at the bench, slower and costlier, so the line can start at all. See [line shafting](line-shafting.md) for the drive.
+A wide piece moves past the tool much faster than a thin one when both turn at the same speed. If the iron runs past too fast, the tool can't stand it. So a lathe for large work has to turn slowly, and with a lot of force. A belt on stepped pulleys gave the turner a few speeds to choose from, and gears behind the spindle, the back gear, gave him a second and slower set (Rose pp. 119, 144). On a big lathe of 1895 the back gear alone made the spindle seven and a half times slower (Sellers 1895 p. 113).
 
-The brass bush starts as a cast slug: the player pours it in the small flask from a crucible of brass, and the lathe turns and bores it, or the vice does by hand.
+![A Whitworth lathe of about 1860. The belt runs on the stepped pulley, and the gears stand at the left end.](images/explained-lathe-whitworth.jpg)
 
-## Period basis, and what is the game's own
+::shape{file="forming/lathe.json" views="iso" selective="GearGroup/*,SpindleGroup/Shaft4/*,SpindleGroup/Bush1/*,SpindleGroup/Bush2/*,Base/Head/*" title="The gears of ours, with the bed taken away. Your shaft comes in at the bottom right, turns the big wheel, and a small gear behind that wheel turns the spindle. The brass rings are the bushes the spindle runs in."}
 
-- Period: the lathe is the oldest machine tool, and it could bore, drill and ream as well as turn (Rose p. 119, Sellers 1877
-  p. 113). The game keeps that breadth: its lathe does a long list of jobs across turning, boring eyes on the
-  faceplate, and cutting screws.
-- Period: a large engine lathe was sized by swing, with its centres at half the swing, its bed by a table (Rose p. 120,
-  Sellers 1895 p. 128). The game builds the 48-inch at true size on a long bed.
-- Period: the tool was clamped, and the machine fed it along (Rose pp. 119, 146). The game's player holds the turret and the lathe cuts
-  while he does: the hold stands for the hand wheels, and the tailstock's handwheel is a second hold point. The control is one fixed band along the front, wider than the turret's longest travel, and the turret moves along the cut while it is held. The tailstock slides to the piece when it is mounted and back when the piece is taken out, and the piece turns with the spindle.
-- The game's own: a job whose motion differs gets its own drawn motion for the turret and the tailstock, and nothing works the travel out from the numbers of the job.
-- Period: rolls had lathes of their own and screws were cut on the lathe (Sellers 1895 p. 131, Sellers 1877 p. 127), and
-  cylinders were bored on lathes built for them (Rose pp. 219-220). The game's cylinders are planned bored and faced at the boring machine alone, their outsides left as cast.
-- The game's own: the shaper opens before the lathe. Gears are the bottleneck of the bootstrap, and a spur gear needs the
-  shaper and the drill press, so the order follows the game's chain and does not follow the history of the tools.
-- The game's own: no change wheels and no thread pitch. A feed screw is one job, the screw plate and file its early route.
-- The game's own: the job's time is the energy of the metal removed over the machine's cut power, a single figure for the
-  machine, with no cutting speeds, feeds or back gear to choose. The base game has no lathe; see [vanilla against reality](../../foundations/vanilla-against-reality.md).
+Ours has the gears and no stepped pulley. It takes your iron shaft as it comes, and the gears are always in, so there is no speed for you to set. This makes it a machine for heavy work, which is what the mill's rolls are.
 
-## The numbers
+## The first of the machine tools
 
-The lathe takes a period machine at its true size, and period figures for the work (see [the scaling
-page](../../foundations/how-we-scale.md) and [scale and units](../../foundations/scale-and-units.md)). "Planned" is in design and not yet in play.
+Rose and Sellers both call the lathe the oldest machine tool (Rose p. 119, Sellers 1877 p. 113). It also did the most. It cuts all the time where a planing machine cuts on one stroke of two, and it can bore and drill as well as turn. A man who could run a lathe was held able to run anything else in the shop, while one who had learned only the others would be "altogether inefficient if put to operate a lathe" (Rose p. 119).
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Swing over the bed | 48 in, 38 1/4 in over the rest (Sellers 1895 p. 113) | True size | 48 in (1.22 m) |
-| Bed, centres | Bed 17 ft 0 3/4 in, 8 ft 10 in between centres (Sellers 1895 p. 128) | Bed rounded to five standard sections; the reach between centres is the drawn 45 voxels (2.81 m) | About 80 voxels (5.0 m), 45 voxels between centres |
-| Height of centres | Half the swing, 24 in over the bed (Rose p. 120) | True size | Planned about 1.1 m above the floor; drawn at 1.6 m |
-| Spindle | 6 1/4 in on a 48-in lathe (Niles p. 74) | Whole voxels at true size | Planned 2.5 voxels across; 4 voxels today |
-| Turning energy, cast iron | Hartig's rate for the lathe, .0314 hp per lb of cuttings an hour (Rose p. 273) | Converted at 5.918 MJ/kg per hp/(lb/h) | 185,800 J/kg |
-| Turning energy, wrought iron | Hartig's rate, .0327 hp per lb an hour (Rose p. 273) | The same | 193,500 J/kg |
-| Power at the cut | A cast iron cut at 45 ft/min, feed 30 to the inch (Rose p. 294), the 1/8 in depth inferred | Energy per second of that cut | 822 W |
+In the game the lathe comes last of the first three, after the [drilling machine](drilling-and-boring.md) and the [shaper](shaper-and-planer.md). This is our own order. The lathe runs on gears, a gear has to be drilled and then have its teeth cut, and those are the two machines that do it.
 
-## Open, and what you can tell us
+The lathe still needs a few round parts of its own before there is a lathe to make them. Real workshops were in the same trouble, and the way out was the same: turned rods, bushes and feed screws can all be made by hand in the vice. It takes you longer, but it means that you are never stuck.
 
-The size is taken from Sellers's 1895 catalogue, and that is later than the iron stage the machine belongs to. British
-catalogues of the 1850s and 1860s (Whitworth, Nasmyth) were looked for and not found as scans. The books at hand give a 12-inch English lathe (Rose p. 147) and
-American and English tools of the 1870s to 1890s, and they say nothing of how large an ordinary shop's main lathe was around 1850. If you
-know a source with sizes for that period, we would like to read it.
+When Nasmyth set up on his own in 1831, he had the castings of one good lathe from Maudslay's works, and he turned its parts on his father's foot lathe. "Its first child was a planing machine", and with those two he went on to boring and drilling machines (Nasmyth pp. 178-179).
+
+## What ours asks and leaves out
+
+The lathe takes its power from a line of iron shafts, and it needs a steel cutter, which wears down with each piece. That is the same cutter the shaper uses. How to put the machine up and turn your first piece is in the guide's chapter on [the lathe](/current/iiex/guide/lathe/).
+
+How long a cut takes isn't a number we picked for each piece. We took the work it needs to cut away a kilogram of iron from measurements Rose prints (Rose p. 273), and the power of the lathe from a cut he describes (Rose p. 294). How deep that cut went he doesn't say, so the depth is our own guess. A piece that loses more metal takes longer, and we shorten all of these times by the same rule, since nobody wants to stand at a roll for an hour.
+
+What we left out is most of the turner's skill. You can't spoil a piece, set the cut too deep or grind the tool wrong. The lathe in the game doesn't drill either, although real ones did.
+
+## The real lathe and ours in figures
+
+The real figures are from William Sellers's catalogue of 1895. That is later than the iron works of the game, which stand nearer to 1850, but we found no catalogue of that time with sizes in it.
+
+| | Sellers's large lathe | Ours |
+|---|---|---|
+| **Widest piece over the bed** | 1.22 m (Sellers 1895 p. 113) | 1.22 m |
+| **Longest piece between the points** | 2.69 m (Sellers 1895 p. 128) | 2.81 m |
+| **Length of the bed** | 5.20 m (Sellers 1895 p. 128) | 5 m, five castings of a metre each |
+| **Speeds** | several, by belt and gears (Sellers 1895 p. 113) | one, set by your shaft |
+
+## After the lathe
+
+The rolls you turn go into the [rolling mill](rolling-mill.md), and that is what the lathe opens up in this version. When steam comes, it will have parts of the first engine to turn as well. The engine's cylinder is too large a hole for it, so that gets a machine of its own, the [boring machine](drilling-and-boring.md).
 
 ## Picture credits
 
 - Fig. 448: Rose, Modern Machine-Shop Practice, p. 119, [Library page](/library/modernmachinesho01roseuoft/).
-- Figs. 516 and 517, and Fig. 521: Rose, Modern Machine-Shop Practice, pp. 145 and 146, [Library page](/library/modernmachinesho01roseuoft/).
-- Fig. 64: Sellers, A Treatise on Machine Tools, p. 127, [Library page](/library/ATreatiseOnMachineTools1877/), labelled for this site.
+- Fig. 64: Sellers, A Treatise on Machine Tools, p. 127, [Library page](/library/ATreatiseOnMachineTools1877/). Labelled for this site.
 - Plate 61: Sellers, Machine Tools for Working Metal (1895), p. 113, [Library page](/library/WilliamSellersAndCoMachineToolsCatalogue1895/).
 - [Maudslay's screw-cutting lathe, Plate 10](https://commons.wikimedia.org/wiki/File:Machine_Tool_Collection_Gilbert_1966_Plate_10.jpg): Gilbert, The Machine Tool Collection (1966), public domain, cropped.
-- [Treadle lathe, c1814](https://commons.wikimedia.org/wiki/File:2015_Museum_of_London_23.jpg): RichardAsh1981, CC BY-SA 2.0, cropped.
 - [Drehbank 1860](https://commons.wikimedia.org/wiki/File:Drehbank_1860_01.jpg): Huhu Uet, CC BY 3.0, cropped.
-- The game's lathe: the mod's drawing.
+- The game's lathe: the shape the mod ships.

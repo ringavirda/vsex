@@ -147,6 +147,38 @@ public class LayoutRulesTwinTests : IDisposable {
         "base"
       },
       {
+        "emptied with a base stage's box",
+        Layout(
+          """{"at": [0, 0, 0], "emptied": true, "selection": [{"box": [0, 0, 0, 16, 8, 16], "stage": "base"}]}"""
+        ),
+        "",
+        "base"
+      },
+      {
+        "face letters",
+        Layout(Cell("[0, 0, 0]", ", \"attachFaces\": \"nu\"")),
+        "",
+        "base"
+      },
+      {
+        "unknown face letter",
+        Layout(Cell("[0, 0, 0]", ", \"attachFaces\": \"nx\"")),
+        "",
+        "base"
+      },
+      {
+        "face letter twice",
+        Layout(Cell("[0, 0, 0]", ", \"attachFaces\": \"nn\"")),
+        "",
+        "base"
+      },
+      {
+        "face letters as a number",
+        Layout(Cell("[0, 0, 0]", ", \"attachFaces\": 3")),
+        "",
+        "base"
+      },
+      {
         "emptied with boxes",
         Layout(
           """{"at": [0, 0, 0], "emptied": true, "collision": [{"box": [0, 0, 0, 16, 8, 16]}]}"""

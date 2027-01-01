@@ -1,1 +1,1 @@
-Crucible Steel Nails and Strips melt down four to the ingot; no recipe reads them by name. Spend the plain cast iron or vanilla kind instead and save the crucible heat for a tool.
+There's nothing to make from crucible steel nails and strips yet, so use iron ones where a recipe needs them. If you have some, four of them melt back into one ingot.

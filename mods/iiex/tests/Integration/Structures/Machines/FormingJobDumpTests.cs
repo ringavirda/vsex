@@ -14,8 +14,8 @@ using IronIndustryExpanded.Structures.Machines.RollingMill;
 using IronIndustryExpanded.Structures.Machines.Shear;
 using IronIndustryExpanded.Structures.Machines.Stock;
 using IronIndustryExpanded.Text.Sources;
-using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -51,10 +51,12 @@ public class FormingJobDumpTests(SharedIiex shared) {
   public void The_forming_machines_jobs_text_and_bills_match_the_golden() {
     TestWorld world = shared.World;
     var source = new ShippedSource(world);
-    Dictionary<string, string> lang = Lang();
+    ProcessEdge[] edges = [.. source.Edges()];
 
     string[] jobs = Sorted(source.Jobs());
-    string[] text = Sorted(source.Edges().Select(e => Row(e, lang)));
+    string[] text;
+    using (RealLang.Use("en"))
+      text = Sorted(edges.Select(Row));
     string[] bill = Sorted(source.Bill().Select(Row));
     string[] help = [.. source.Help()];
     Premise.NotEmpty(jobs, "forming jobs");
@@ -93,39 +95,17 @@ public class FormingJobDumpTests(SharedIiex shared) {
   private static string Short(string machine) =>
     machine[(machine.IndexOf(':') + 1)..];
 
-  private static Dictionary<string, string> Lang() {
-    var lang = new Dictionary<string, string>();
-    foreach (string domain in new[] { "exlib", "iiex" })
-      foreach (
-        JProperty p in JObject
-          .Parse(
-            File.ReadAllText(
-              Path.Combine(RepoPaths.Assets(domain), "lang", "en.json")
-            )
-          )
-          .Properties()
-      )
-        lang[p.Name.Contains(':') ? p.Name : domain + ":" + p.Name] = (string)
-          p.Value!;
-    return lang;
+  private static string Say(string key, params object[] args) {
+    Assert.True(Lang.HasTranslation(key, false), $"no English for '{key}'");
+    return Lang.Get(key, args);
   }
 
-  private static string Say(
-    Dictionary<string, string> lang,
-    string key,
-    params object[] args
-  ) {
-    Assert.True(lang.ContainsKey(key), $"no English for '{key}'");
-    return string.Format(CultureInfo.InvariantCulture, lang[key], args);
-  }
-
-  private static string Row(ProcessEdge edge, Dictionary<string, string> lang) {
+  private static string Row(ProcessEdge edge) {
     string text = "-";
     if (edge.Process.Length > 0) {
-      text = Say(lang, edge.Process, edge.Input, edge.Output);
+      text = Say(edge.Process, edge.Input, edge.Output);
       foreach (ProcessDetail detail in edge.Details)
         text += Say(
-          lang,
           detail.Key,
           [
             .. detail.Args.Select(a =>
@@ -141,8 +121,8 @@ public class FormingJobDumpTests(SharedIiex shared) {
       $"{edge.Input} x{edge.InputCount}",
       $"{edge.Output} x{edge.OutputCount}",
       text,
-      edge.Station == null ? "-" : Say(lang, edge.Station),
-      edge.Action == null ? "-" : Say(lang, edge.Action, edge.ActionArgs ?? []),
+      edge.Station == null ? "-" : Say(edge.Station),
+      edge.Action == null ? "-" : Say(edge.Action, edge.ActionArgs ?? []),
       edge.HandbookOnly ? "handbook-only" : "shown"
     );
   }

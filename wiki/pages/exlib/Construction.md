@@ -49,6 +49,7 @@ public ItemStack[] GetConstructionDrops(float ratio, Random rand);   // dismantl
 public ItemStack[] GetWreckDrops(float ratio, Random rand);          // destruction: every stack at `ratio` (0..1)
 public WorldInteraction[]? GetConstructionInteractionHelp();         // next-stage build-material hover help
 public WorldInteraction[]? GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer, ref EnumHandling handling);
+public WorldInteraction? GetDiagramInteractionHelp(IPlayer player);  // the click that marks or unmarks the refit of the held diagram; null for none
 public bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling);
 public bool OnBlockInteractStep(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling);
 public void OnBlockInteractStop(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling);
@@ -271,6 +272,10 @@ list the same codes in the same order, and `StageWildcardsCheck` reports any oth
 refuses a payment that mixes two codes of one any-of ingredient, as it does for a wildcard, and tells the player to
 build it from one material. A creative player holding sprint pays nothing and stores nothing.
 
+A stage with no stored code gives nothing back for the any-of. When a stage that asked one code alone becomes an any-of,
+write that code as the ingredient's `formerCode`, in code `ConstructionStage.Formerly(code)` after the `RequireAnyOf`: a
+machine paid before the change then gives it back.
+
 `ConstructionStage.RequireAnyOf` writes the entry from a list of codes, `*` standing for any run of characters, and
 `ConstructionStage.AnyOfCode` composes the expression alone for a hand-written entry:
 
@@ -287,6 +292,91 @@ set, the def's `perJoint` of its `fastener`, for each fixed shaft end that the m
 stage's own materials, and records each on its shaft end. A creative player is billed nothing and the ends record free. The key shows
 in "Next stage needs" and in the interaction help of the stage, and a stage the player cannot pay in full is not built. In code the
 builder is `ConstructionStage.OpensPorts()`. Joints keyed any other way are described in [Block Networks](Block-Networks#placing-a-part-by-hand).
+
+## Refits
+
+When players should be able to add something to a machine that already stands finished, such as a hood over a
+hearth, give it a refit: a further set of parts with its own stages and bill. A refit is declared beside the `stages`, in the list `refits`, and is paid stage
+by stage as a build is:
+
+```csharp
+.Construction(c =>
+  c.Stage(s => s.AddElements("Bed"))
+    .Stage(s => s.AddElements("Frame", "Lid").Require("mymod:beam", 2))
+    .Refit("mymod:hood", "smoke", "mymod:diagram-hood", r =>
+      r.ComesOff()
+        .Stage(s => s.RemoveElements("Lid").AddElements("Hood").Require("mymod:plate", 3).Tool("game:wrench-*"))
+        .Stage(s => s.AddElements("Collar").Require("mymod:plate", 1))))
+```
+
+| Key of a `refits` entry | Builder | What it is |
+|---|---|---|
+| `name` | `Refit(name, ...)` | the full name, `domain:name`: the save keeps the refit under it, the player reads the lang entry `domain:refit-name` |
+| `slot` | `Refit(..., slot, ...)` | the slot of the machine it takes; a slot holds one refit |
+| `diagram` | `Refit(..., diagram, ...)` | the item code of the diagram that marks it; while the running release withholds that item, no bill, material text or handbook page names the refit |
+| `need` | `Needs(refit)` | a refit declared before it that has to be complete first |
+| `comesOff` | `ComesOff()` | whether it comes off once complete |
+| `stages` | `Stage(...)` | its stages, at least one; the first is stage 1, there is no placed stage |
+
+`ExRightClickConstructable` answers for them, each member taking the refit's name:
+
+* `RefitStateOf` is `None`, `Marked`, `Begun` or `Complete`, `None` also until the block entity is initialised, and `RefitStagesBuilt` counts the stages paid.
+* `MarkRefit` marks one and answers `ClickAnswer.Taken`, or changes nothing and answers `ClickAnswer.Refused` with the code and arguments of
+  its line: the machine is not finished, another refit is marked or begun, the slot is taken, the need is not complete, the machine is
+  broken down, a cell the refit adds is not free, or the machine or such a cell lies in a claim the given player may not build in. A click handler
+  returns the answer as it is, and the line reaches the player in their own language. `RefitRefusal` gives the refusal without marking,
+  `ClickAnswer.Pass` when there is none. `UnmarkRefit` takes the mark off while nothing is paid.
+* On an `IClickPipelineHost` a right-click with the `diagram` item marks the refit, a second one takes the mark off while nothing is paid, and
+  the diagram is not spent. The padlock is asked before it, the `Before` rules after it. A diagram for another machine is refused with that
+  machine's name when nothing else takes the click.
+* With the diagram in hand and the finished machine aimed at, the client draws the elements the refit adds, washed pale, and tints the cells it adds:
+  red where something stands. The parts are red while the mark would be refused. The block info lists the whole bill until a refit is marked.
+* `ExRefit.MachinesFor(api, diagram)` lists the machines a diagram's refits are for, one block a machine whatever its sides. The handbook names a
+  machine's refits on its page, except one whose diagram the running release withholds.
+* `Refits` lists those declared and `OpenRefit` is the one marked or begun, never more than one.
+
+A marked refit leaves the machine working. A click is the refit's when the hand holds the tool of its next stage, or a material of a
+stage that names no tool; any other click stays the machine's. On an `IClickPipelineHost` the controls and rules are asked before such a click
+too while the machine holds the work, or while the refit is only marked and the hotbar or the off hand lacks what its first stage takes: the refusal
+shows when none of them takes the click. From the first stage paid to the last, `IsReadyToProduce` is false, with
+`gatesProduction` false too. If players must stop the machine before they work on a refit, implement `IRefitHost` on its block entity:
+`RefitHeldBy(refit, stage)` returns the sentence that refuses the payment or the taking back of a stage, or null, and `RefitNeedsMending`, false by
+default, refuses the mark, the payment and the taking back while the machine is broken down.
+
+On an `IClickPipelineHost` a sneaking right-click takes the last paid stage back, one a press. The hand holds the tool the stage was paid with, the off hand
+its second tool, or the hand is empty for a stage that names no tool; the tool wears as in the payment.
+
+* A begun refit always comes back. A complete one does only with `ComesOff()`, and not while a complete refit needs it. When its first stage is
+  taken back the refit is no longer marked, and its cells and ports are the machine's as before.
+* The stage's materials go to the player whole, and what does not fit falls at the machine. A material required with `spent: true` (JSON `"spent": true`), such as
+  clay or mortar, is not given. A creative player is given nothing.
+* The player must be allowed to build at the machine and at every cell the refit adds. The controls and rules are asked first when the refit is complete or the
+  machine holds the work.
+
+`IsComplete`, `StageCount` and `CurrentCompletedStage` mean the base build alone. Elements are added and removed base first, then refit by
+refit in the order declared, whatever the order they were built in. So two refits of different slots may not name the same element,
+or one inside the other's, unless one needs the other, and a block that breaks this, or any rule of the table, throws when its entity initialises. Give each stage of a refit a
+tool or a material, because one with neither throws too. It cannot be `optional`, open ports or give stacks back.
+
+A block with a [layout](Multiblock-Structures) names a refit's stages in the layout file as `domain:refit/stage`, such as `mymod:hood/sheets`, so
+each stage of the refit needs a name. Under `stages` they hold its elements, and a box or control starts (`stage`) or ends (`until`) at one.
+
+* A cell whose every box starts at a refit's stage is that refit's own, unless it is marked `emptied`. The first payment fills all of them, or takes nothing and says there is
+  no room when something stands in one. A machine without the refit does not hold them, and breaking the machine clears them.
+* A cell the machine holds anyway may take boxes of a refit too. The same new cell in refits of two slots fails the check, unless one needs the other.
+* A port on a refit's own cell opens when the last stage is paid. `OpensPortAt(x, y, z)` keeps the port of a standing cell shut until then, and
+  `ClosesPortAt(x, y, z)` shuts one: the cell's `portFace` and its hosted behaviours, all together. JSON has `opensPortsAt` and `closesPortsAt`, lists of
+  `{ "x", "y", "z" }`. A port on the machine's own cell is asked in code through `RefitStateOf`.
+* A block has at most 5 refits and a refit at most 15 stages.
+
+The save holds one entry a refit under `refits`: the last stage built, 0 when only marked, and the wildcards its own stages stored. A
+`{key}` in a refit's stage reads those and not the base build's, and `paidTextures` reads the base build's first, then each refit's for a key not stored before it. With no refit
+marked the key is not written. An entry no declared refit has is kept, written back and logged. The drops of a broken machine give the materials
+of each refit's paid stages after those of the base build, by the same salvage rule.
+
+A refit's bill is not part of the machine's: the craft walk gets an edge for it under `domain:refit-name`, with the source `refit` and
+the diagram kept, one for all the blocks that declare it alike. Its material lines add the detail `processtext-building-refit`, whose
+argument `lang:<key>` a `ProcessDetail` reads as the text of that lang key, here the refit's name.
 
 ## Stages that have gone
 
@@ -378,7 +468,7 @@ attribute of that name and fills the `paidTextures` templates. A stack naming no
 exlib's production tick asks every publisher of `IProductionReadiness` on a block entity - the block
 entity itself and each of its behaviours - whether work may run (see
 [Production Machines](Production-Machines)). `ExRightClickConstructable` is one: `IsReadyToProduce`
-is `IsComplete` and `StopsProductionWhenNotReady` is `true`, so a host that carries the behaviour
+is `IsComplete` with no [refit](#refits) half built and `StopsProductionWhenNotReady` is `true`, so a host that carries the behaviour
 and a production tick waits for the build with no gate written by hand.
 
 ```jsonc
@@ -394,7 +484,8 @@ A machine that must keep ticking while unfinished (rendering a break, holding a 
 .Construction(c => c.Stage(s => s.AddElements("frame")).GatesProduction(false))
 ```
 
-With the opt-out, `IsReadyToProduce` is always `true` and `StopsProductionWhenNotReady` is `false` -
+With the opt-out, `IsReadyToProduce` is `true` and `StopsProductionWhenNotReady` is `false`, except while a refit is begun and
+not complete -
 the behaviour publishes nothing that blocks or stops the tick, while `IsComplete` still answers
 whatever else reads it directly (rendering, `GetBlockInfo`).
 

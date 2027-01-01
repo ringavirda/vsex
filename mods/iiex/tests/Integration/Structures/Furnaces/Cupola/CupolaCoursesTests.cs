@@ -412,10 +412,10 @@ public class CupolaCoursesTests {
     Assert.Equal([0, 1], Held(site, door));
   }
 
-  // Fails when a claim laid over a standing part stops its shutter, changes what the crowbar or the break gives back,
-  // or leaves a cell.
+  // Fails when a claim laid over a standing part stops its shutter, changes what the break gives back or leaves a
+  // cell, or lets a stranger's crowbar take the cap.
   [Fact]
-  public void A_claim_over_a_standing_part_changes_nothing() {
+  public void A_claim_over_a_standing_part_stops_the_crowbar_alone() {
     Dictionary<string, int> free = Broken(true, 2, true);
     Dictionary<string, int> claimed = Broken(true, 2, true, claim: true);
 
@@ -433,8 +433,7 @@ public class CupolaCoursesTests {
     Assert.True(door.CapStands);
     Empty(site);
     Pry(site);
-    Assert.False(door.IsCapped);
-    Assert.True(Free(site, site.CapCell));
+    Assert.True(door.IsCapped);
   }
 
   private static IEnumerable<BlockPos> Cells(BlockEntityTunnelDoor door) =>
@@ -815,7 +814,7 @@ public class CupolaCoursesTests {
     }
 
     static double SmokeY(BlockEntityShaftFurnace.ThroatMouth mouth) =>
-      mouth.Vent?.Mouth.Y ?? mouth.SmokeMin!.Y;
+      mouth.Vent?.Mouth.Y ?? mouth.Rim!.Y;
 
     // Under a cap the fastest quad over its life in the client, else the middle one over the life it is given.
     static double Climb(BlockEntityShaftFurnace.ThroatMouth mouth) =>

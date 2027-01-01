@@ -35,7 +35,8 @@ export const TYPES = {
  * @param text Contents of the conf file.
  * @returns `headers`: each `location /prefix/` block's `add_header` pairs, keyed by prefix;
  *   `errorPage`: the `error_page 404` target; `redirects`: each `location ~ regex` block that only
- *   returns a redirect, in file order.
+ *   returns a redirect, in file order; `fallbacks`: for each `location /prefix/` whose `try_files`
+ *   ends in a named location that only returns a redirect, that prefix, status and target.
  */
 export function parseConf(text) {
   const headers = {};
@@ -50,13 +51,26 @@ export function parseConf(text) {
   const redirects = [
     ...text.matchAll(/location\s+~\s+(\S+)\s*\{\s*return\s+(30\d)\s+(\S+);\s*\}/g)
   ].map((m) => ({ pattern: new RegExp(m[1]), status: Number(m[2]), target: m[3] }));
-  return { headers, errorPage, redirects };
+  const named = new Map(
+    [...text.matchAll(/location\s+(@\w+)\s*\{\s*return\s+(30\d)\s+(\S+);\s*\}/g)].map((m) => [
+      m[1],
+      { status: Number(m[2]), target: m[3] }
+    ])
+  );
+  const fallbacks = [];
+  for (const block of text.matchAll(/location\s+(\/\S*)\s*\{([^}]*)\}/g)) {
+    const name = /try_files\s[^;]*\s(@\w+);/.exec(block[2])?.[1];
+    const redirect = named.get(name);
+    if (redirect !== undefined) fallbacks.push({ prefix: block[1], ...redirect });
+  }
+  return { headers, errorPage, redirects, fallbacks };
 }
 
 /**
  * What the production server answers for `url`: a redirect of the conf, else the file, else the directory's
  * index.html, else the 404 page with status 404 (`try_files $uri $uri/index.html =404`
- * and `error_page 404`; a directory with no index.html is a 403). The query is ignored, and
+ * and `error_page 404`; a directory with no index.html is a 403). Under the prefix of a fallback,
+ * a path with neither file nor index.html is its redirect instead. The query is ignored, and
  * a redirect drops it.
  *
  * @param root Directory served.
@@ -80,6 +94,20 @@ export function resolveRequest(root, url, conf) {
   }
   let file = join(root, path);
   if (!file.startsWith(root) || path.includes("\0")) file = "";
+  const fallback = conf.fallbacks.find((f) => path.startsWith(f.prefix));
+  if (fallback !== undefined) {
+    const found =
+      file !== "" &&
+      existsSync(file) &&
+      (!statSync(file).isDirectory() || existsSync(join(file, "index.html")));
+    if (!found)
+      return {
+        status: fallback.status,
+        file: "",
+        headers: { location: fallback.target },
+        path
+      };
+  }
   let status = 200;
   if (file !== "" && existsSync(file) && statSync(file).isDirectory()) {
     file = join(file, "index.html");

@@ -1,11 +1,13 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Numerics;
 using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Benches;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Industry.MechanicalPower;
+using ExpandedLib.Motion;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -20,20 +22,22 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The shear's crank: where a fed piece is cut in its turn, that it turns with the run, and the clank at the
-/// close.</summary>
+/// <summary>The shear's stop motion: the tooth a piece laid waits for, the one turn of the eccentric that cuts it, the
+/// drawn train and the clank at the end of the cut.</summary>
 public partial class ShearStationTests {
   private static (TestWorld World, BlockEntityShear Shear, BlockPos Pos) Bladed(
-    float crank
+    float wheel,
+    float speed = 1f
   ) {
     (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
     shear.TryFitBlades(Blades(world, 1), out _);
-    Turning(world, pos, angle: crank * BlockEntityShear.CrankRatio);
+    Turning(world, pos, speed, angle: wheel * BlockEntityShear.CrankRatio);
     return (world, shear, pos);
   }
 
-  private static float ToClose(float crank) =>
-    (ShearCrank.CloseRad - crank + MathF.Tau) * BlockEntityShear.CrankRatio;
+  // Input-shaft radians from the click to the lever down again, for a tooth `wheel` radians of the loose wheel away.
+  private static float FromTooth(float wheel) =>
+    BlockEntityShear.StrokeAngleRad + wheel * BlockEntityShear.CrankRatio;
 
   private static IWorldAccessor ClientWorld() {
     var world = Substitute.For<IWorldAccessor>();
@@ -51,103 +55,98 @@ public partial class ShearStationTests {
         ),
     ];
 
-  // Fails when the way to the cut and the way to the close are rounded apart, so that a stroke armed short of the cut
-  // waits a whole crank turn (mutant: the way to the cut worked out in floats of its own).
+  // Fails when a piece waits for another tooth than the one the wheel brings round next, by the way it turns (mutants:
+  // NextTooth always forward; Teeth 2).
   [Theory]
-  [InlineData(true)]
-  [InlineData(false)]
-  public void A_crank_outside_the_cut_reaches_it_at_the_next_close(bool forward) {
-    const float arc = 0.4f;
-    const float ratio = BlockEntityShear.CrankRatio;
-    int inside = 0;
-    for (int i = 0; i < 6283; i++) {
-      float phase = i / 1000f;
-      float left = forward
-        ? ShearCrank.CloseRad - phase
-        : phase - ShearCrank.CloseRad;
-      float toClose = ShearCrank.InputToClose(phase, ratio, forward);
-      float toCut = ShearCrank.InputToCut(phase, arc, ratio, forward);
-      if (left > 0f && left < arc) {
-        inside++;
-        Assert.Equal(toClose + MathF.Tau * ratio, toCut, 3);
-      } else
-        Assert.Equal(toClose, toCut);
-    }
-    Assert.InRange(inside, 398, 401);
-  }
-
-  // Fails when a piece fed on the upswing is cut at a fixed turn after the press, not at the next close.
-  [Fact]
-  public void A_piece_fed_on_the_upswing_is_cut_at_the_next_close() {
-    (TestWorld world, BlockEntityShear shear, _) = Bladed(
-      ShearCrank.CloseRad + 0.5f
-    );
+  [InlineData(0f, 1f, 0, 0f)]
+  [InlineData(0.5f, 1f, 1, MathF.PI / 2f - 0.5f)]
+  [InlineData(6f, 1f, 0, MathF.Tau - 6f)]
+  [InlineData(0.5f, -1f, 0, 0.5f)]
+  [InlineData(6f, -1f, 3, 6f - 1.5f * MathF.PI)]
+  public void A_piece_laid_waits_for_the_next_tooth(
+    float wheel,
+    float speed,
+    int tooth,
+    float away
+  ) {
+    (TestWorld world, BlockEntityShear shear, _) = Bladed(wheel, speed);
+    Assert.Equal(-1, shear.Tooth);
 
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
 
-    float expected = ToClose(ShearCrank.CloseRad + 0.5f);
-    Assert.Equal(expected, shear.Remaining, 3);
-    Advance(shear, expected - 0.5f);
-    Assert.True(shear.IsStroking);
-    Assert.Empty(world.Drops);
-    for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
+    Assert.Equal(tooth, shear.Tooth);
+    Assert.Equal(FromTooth(away), shear.Remaining, 3);
+    Assert.Equal(0f, shear.Eccentric, 3);
+  }
+
+  // Fails when the eccentric starts before its tooth has come, the product drops elsewhere than at half its turn
+  // (mutant: ReturnRad 0), or the shear takes a piece before the lever is down.
+  [Fact]
+  public void A_piece_is_cut_at_half_the_eccentrics_turn_and_the_next_waits_for_the_lever() {
+    (TestWorld world, BlockEntityShear shear, _) = Bladed(0.5f);
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+
+    Advance(shear, (MathF.PI / 2f - 0.5f) * BlockEntityShear.CrankRatio - 0.3f);
+    Assert.Equal(0f, shear.Eccentric);
+    Advance(shear, 1f);
+    Assert.InRange(shear.Eccentric, 0.1f, 0.3f);
+    for (int tick = 0; tick < 240 && shear.IsCutting; tick++) {
+      Assert.Empty(world.Drops);
       Roll(shear, 0.25f);
-    Assert.False(shear.IsStroking);
+    }
+
     Assert.NotEmpty(world.Drops);
-  }
-
-  // Fails when a piece fed inside the cut arc is cut at the first close, which the blade is already closing on.
-  [Fact]
-  public void A_piece_fed_inside_the_arc_waits_for_the_next() {
-    float arcCrank =
-      StrokeCut.Arc(
-        1.0f,
-        BlockEntityShear.BladeTravelVx,
-        BlockEntityShear.CrankRatio
-      ) / BlockEntityShear.CrankRatio;
-    float crank = ShearCrank.CloseRad - arcCrank / 2f;
-    (TestWorld world, BlockEntityShear shear, _) = Bladed(crank);
-
-    Assert.True(shear.TryCrop(Stock(world)).Accepted);
-
-    Assert.Equal(ToClose(crank), shear.Remaining, 3);
-    float firstClose =
-      (ShearCrank.CloseRad - crank) * BlockEntityShear.CrankRatio;
-    Advance(shear, firstClose + 0.5f);
-    Assert.True(shear.IsStroking);
-    Assert.Empty(world.Drops);
-  }
-
-  // Fails when a stroke short of its cut goes on from where the crank stood before the run's angle jumped (mutant: the
-  // re-arm dropped).
-  [Fact]
-  public void A_stroke_short_of_its_cut_is_armed_again_after_a_jump() {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(
-      ShearCrank.CloseRad - 2f
+    int dropped = world.Drops.Count;
+    Assert.InRange(
+      shear.Remaining,
+      BlockEntityShear.StrokeAngleRad / 2f - 0.26f,
+      BlockEntityShear.StrokeAngleRad / 2f
     );
+    Assert.Equal(ShearVerdict.Busy, shear.TryCrop(Stock(world)).Verdict);
+    Advance(shear, BlockEntityShear.StrokeAngleRad / 2f - 0.5f);
+    Assert.True(shear.IsStroking);
+    Advance(shear, 0.75f);
+    Assert.False(shear.IsStroking);
+    Assert.Equal(-1, shear.Tooth);
+    Assert.Equal(0f, shear.Eccentric);
+    Assert.Equal(dropped, world.Drops.Count);
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
-    Assert.Equal(2f * BlockEntityShear.CrankRatio, shear.Remaining, 3);
+  }
 
-    Jump(world, -0.5 * BlockEntityShear.CrankRatio, pos);
+  // Fails when a stroke short of its cut goes on from where the wheel stood before the run's angle jumped (mutant: the
+  // second CatchTooth of StrokeLeft dropped).
+  [Fact]
+  public void A_stroke_short_of_its_cut_waits_for_a_tooth_again_after_a_jump() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0.5f);
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+
+    Jump(world, -0.2 * BlockEntityShear.CrankRatio, pos);
     shear.AdvanceStroke(0.25f);
 
-    Assert.Equal(2.5f * BlockEntityShear.CrankRatio, shear.Remaining, 3);
+    Assert.Equal(1, shear.Tooth);
+    Assert.Equal(FromTooth(MathF.PI / 2f - 0.3f), shear.Remaining, 3);
   }
 
-  // Fails when a cut under way is armed again after a jump (mutant: the re-arm not held to strokes short of their cut).
+  // Fails when a cut under way waits for a tooth again after a jump (mutant: the re-catch not held to strokes short of
+  // their cut), or the eccentric jumps with the wheel (mutant: ToothAt not called).
   [Fact]
   public void A_stroke_in_its_cut_goes_on_by_the_turn_after_a_jump() {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(
-      ShearCrank.CloseRad - 2f
-    );
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f);
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
     IntoCut(shear, 1f);
+    Assert.True(shear.IsCutting);
     float left = shear.Remaining;
+    float eccentric = shear.Eccentric;
 
-    Jump(world, 0.5 * BlockEntityShear.CrankRatio, pos);
+    Jump(world, 1.2 * BlockEntityShear.CrankRatio, pos);
     shear.AdvanceStroke(0.25f);
 
     Assert.Equal(left, shear.Remaining, 3);
+    Assert.InRange(
+      CircularGap(eccentric, shear.Eccentric),
+      0d,
+      ShearCrank.ToothRad / 2f
+    );
   }
 
   private static readonly double[] NodeAngles = [0d, 0.7, -1.3, 3d, 7.9, -13d];
@@ -157,10 +156,10 @@ public partial class ShearStationTests {
     return Math.Min(Math.Abs(gap), 2 * Math.PI - Math.Abs(gap));
   }
 
-  // Fails when the server's crank is not the phase of the run's absolute angle, at each orientation and at negative
-  // angles and angles above a turn (mutant: Crank adds the angle's change since it last read, from phase 0).
+  // Fails when the server's wheel is not the phase of the run's absolute angle, at each orientation and at negative
+  // angles and angles above a turn (mutant: Wheel adds the angle's change since it last read, from phase 0).
   [Fact]
-  public void The_server_crank_is_the_phase_of_the_nodes_angle_on_every_orientation() {
+  public void The_server_wheel_is_the_phase_of_the_nodes_angle_on_every_orientation() {
     foreach (string orientation in new[] { "ns", "we" })
       foreach (double node in NodeAngles) {
         (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
@@ -172,53 +171,78 @@ public partial class ShearStationTests {
         );
 
         Assert.InRange(
-          CircularGap(shear.Crank, sign * node / BlockEntityShear.CrankRatio),
+          CircularGap(shear.Wheel, sign * node / BlockEntityShear.CrankRatio),
           0d,
           0.001d
         );
-        Assert.InRange(shear.Crank, 0f, MathF.Tau - 1e-6f);
+        Assert.InRange(shear.Wheel, 0f, MathF.Tau - 1e-6f);
       }
   }
 
-  // Fails when the drawn crank depends on the angles drawn before (mutant: DrawCrank adds the turn since the last
-  // angle to the drawn crank).
-  [Fact]
-  public void The_drawn_crank_is_the_same_by_a_walk_to_the_angle_and_by_a_reload() {
-    foreach (string orientation in new[] { "ns", "we" }) {
-      (_, BlockEntityShear walked, _) = Shear(orientation: orientation);
-      (_, BlockEntityShear reloaded, _) = Shear(orientation: orientation);
-      IWorldAccessor client = ClientWorld();
-      foreach (double node in new[] { 0.2, 1.0, 5.0, 2.0, -3.0, 9.5 })
-        walked.DrawCrank(client, node);
-
-      reloaded.DrawCrank(client, 9.5);
-
-      Assert.Equal(DrawnCrank(reloaded), DrawnCrank(walked), 3);
-      Assert.InRange(
-        CircularGap(
-          DrawnCrank(walked),
-          MPAnim.FaceSign(((BlockShear)reloaded.Block).ShaftPositiveEnd)
-            * 9.5
-            / BlockEntityShear.CrankRatio
-        ),
-        0d,
-        0.001d
+  // Fails when the drawn eccentric depends on the angles drawn before, with the clutch out or in (mutant: DrawTrain adds
+  // the turn since the last angle to the drawn phase).
+  [Theory]
+  [InlineData("ns")]
+  [InlineData("we")]
+  public void The_drawn_eccentric_is_the_same_by_a_walk_to_the_angle_and_by_a_reload(
+    string orientation
+  ) {
+    IWorldAccessor client = ClientWorld();
+    BlockEntityShear Caught(double? drawnBefore = null) {
+      (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
+        Registry(),
+        orientation: orientation
       );
+      shear.TryFitBlades(Blades(world, 1), out _);
+      Turning(world, pos);
+      if (drawnBefore is { } node)
+        shear.DrawTrain(client, node, 1f);
+      Assert.True(shear.TryCrop(Stock(world)).Accepted);
+      Assert.Equal(0, shear.Tooth);
+      return shear;
     }
+    BlockEntityShear walked = Caught(3.0);
+    BlockEntityShear reloaded = Caught();
+    foreach (double node in new[] { 0.2, 1.0, 5.0, 2.0, 7.9, 9.5 })
+      walked.DrawTrain(client, node, 1f);
+
+    reloaded.DrawTrain(client, 9.5, 1f);
+
+    Assert.Equal(Drawn(reloaded), Drawn(walked), 3);
+    Assert.InRange(
+      CircularGap(
+        Drawn(walked),
+        MPAnim.FaceSign(((BlockShear)reloaded.Block).ShaftPositiveEnd)
+          * 9.5
+          / BlockEntityShear.CrankRatio
+      ),
+      0d,
+      0.001d
+    );
   }
 
-  // Fails when the drawn crank turns forward on a run turning backwards.
-  [Fact]
-  public void A_reversed_run_draws_the_crank_reversed() {
-    (_, BlockEntityShear shear, _) = Bladed(1f);
+  // Fails when the eccentric is drawn turning forward on a run turning backward, or a run that stopped in a backward
+  // stroke draws it on the other side of its turn (mutant: `forward` true at speed 0).
+  [Theory]
+  [InlineData(1f)]
+  [InlineData(-1f)]
+  public void The_eccentric_is_drawn_turning_with_the_run_and_stands_when_it_stops(
+    float speed
+  ) {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f, speed);
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
     IWorldAccessor client = ClientWorld();
 
-    shear.DrawCrank(client, 0d);
-    shear.DrawCrank(client, -0.25 * BlockEntityShear.CrankRatio);
+    shear.DrawTrain(client, speed * 0.25 * BlockEntityShear.CrankRatio, speed);
+    Assert.Equal(speed > 0f ? 0.25f : MathF.Tau - 0.25f, Drawn(shear), 3);
 
-    Assert.Equal(MathF.Tau - 0.25f, DrawnCrank(shear), 3);
-    shear.DrawCrank(client, 0d);
-    Assert.Equal(0f, DrawnCrank(shear), 3);
+    Advance(shear, BlockEntityShear.CrankRatio);
+    double angle = MpRun.Read(world.Networks, NodeKey.Centre(pos)).AngleRad;
+    shear.DrawTrain(client, angle, speed);
+    Assert.Equal(speed > 0f ? 1f : MathF.Tau - 1f, Drawn(shear), 3);
+    Assert.Equal(shear.Eccentric, Drawn(shear), 3);
+    shear.DrawTrain(client, angle, 0f);
+    Assert.Equal(speed > 0f ? 1f : MathF.Tau - 1f, Drawn(shear), 3);
   }
 
   // Fails when the shaft's positive end is read as another face than south on the ns shear.
@@ -232,13 +256,13 @@ public partial class ShearStationTests {
     );
   }
 
-  private static float DrawnCrank(BlockEntityShear shear) =>
-    (float)ReflectionHelpers.GetField(shear, "_drawCrank")!;
+  private static float Drawn(BlockEntityShear shear) =>
+    (float)ReflectionHelpers.GetField(shear, "_drawPhase")!;
 
-  // Fails when the close sits at another frame than the one the shipped clip draws the moving blade lowest at
-  // (mutant: ShearCrank.CloseFrame 44, where the blades stand open).
+  // Fails when the cut ends where the shipped clip draws the moving blade above its lowest (mutant: ShearCrank.CloseRad
+  // 2.8). The tail lies loose on the eccentric: the clip is lowest a frame past half the turn, by under 0.02 voxels.
   [Fact]
-  public void The_blade_closes_at_the_frame_the_clip_draws_it_lowest() {
+  public void The_blade_closes_where_the_clip_draws_it_lowest() {
     Shape shape = JsonConvert.DeserializeObject<Shape>(
       File.ReadAllText(
         Path.Combine(
@@ -251,37 +275,47 @@ public partial class ShearStationTests {
     )!;
     Animation cycle = shape.Animations.Single(a => a.Code == "cycle");
 
-    AnimationKeyFrame lowest = cycle
-      .KeyFrames.Where(k => k.Elements.ContainsKey("CutterMass"))
-      .MinBy(k => TopBladeHeight(shape, k))!;
+    float lowest = cycle.KeyFrames.Min(k => TopBladeHeight(shape, k));
+    float close = TopBladeHeight(
+      shape,
+      cycle.KeyFrames.Single(k =>
+        k.Frame == (int)MathF.Round(ShearCrank.Frame(ShearCrank.CloseRad))
+      )
+    );
 
     Assert.Equal(ShearCrank.Frames, cycle.QuantityFrames);
-    Assert.Equal(lowest.Frame, ShearCrank.CloseFrame);
-    Assert.Equal(
-      ShearCrank.CloseFrame,
-      ShearCrank.Frame(ShearCrank.CloseRad),
-      3
-    );
+    Assert.InRange(16f * (close - lowest), 0f, 0.02f);
+  }
+
+  // The elements from the root of `level` down to `name`; empty when it is not under it.
+  private static ShapeElement[] PathTo(ShapeElement[]? level, string name) {
+    foreach (ShapeElement element in level ?? []) {
+      if (element.Name == name)
+        return [element];
+      if (PathTo(element.Children, name) is { Length: > 0 } rest)
+        return [element, .. rest];
+    }
+    return [];
   }
 
   // The height of the middle of the moving blade's lower edge with the clip held at the keyframe, in blocks.
   private static float TopBladeHeight(Shape shape, AnimationKeyFrame at) {
     float[] m = Mat4f.Create();
-    ShapeElement[] level = shape.Elements;
-    ShapeElement element = null!;
-    foreach (string name in new[] { "CutterGroup", "CutterMass", "CutterTop" }) {
-      element = level.Single(e => e.Name == name);
+    ShapeElement[] path = PathTo(shape.Elements, "BladeTopLand");
+    foreach (ShapeElement element in path) {
       var pose = new ElementPose();
-      if (at.Elements.TryGetValue(name, out AnimationKeyFrameElement? key))
+      if (
+        at.Elements.TryGetValue(element.Name, out AnimationKeyFrameElement? key)
+      )
         pose.degZ = (float)(key.RotationZ ?? 0);
       m = Mat4f.Mul(
         Mat4f.Create(),
         m,
         element.GetLocalTransformMatrix(0, null, pose)
       );
-      level = element.Children ?? [];
     }
-    float middle = (float)(element.To[0] - element.From[0]) / 32f;
+    ShapeElement blade = path[^1];
+    float middle = (float)(blade.To[0] - blade.From[0]) / 32f;
     return Mat4f.MulWithVec4(m, [middle, 0f, 0f, 1f])[1];
   }
 
@@ -310,11 +344,13 @@ public partial class ShearStationTests {
 
     Assert.True(client.IsStroking);
     Assert.Equal(shear.Remaining, client.SecondsLeft, 3);
+    Assert.Equal(BlockEntityShear.StrokeAngleRad / 2f, client.SecondsToCut, 3);
 
     Stopped(world, pos);
     Sync(world, shear, client);
     Assert.True(client.IsStroking);
     Assert.Equal(0f, client.SecondsLeft);
+    Assert.Equal(0f, client.SecondsToCut);
   }
 
   // Fails when a run that stops under a piece sends nothing, leaving a client on the last turning speed (mutant:
@@ -354,159 +390,292 @@ public partial class ShearStationTests {
     }
   }
 
-  // Fails when the drawn crank passing the close with a piece held does not sound the clank.
+  private static double AngleAt(TestWorld world, BlockPos pos) =>
+    MpRun.Read(world.Networks, NodeKey.Centre(pos)).AngleRad;
+
+  // Fails when the drawn close does not clank, clanks again on the way down, or the next piece makes none (mutant:
+  // _clanked never cleared). The server has cut the piece before the client draws the close.
   [Fact]
-  public void A_cutting_close_clanks_once() {
-    (TestWorld world, BlockEntityShear shear, _) = Bladed(
-      ShearCrank.CloseRad - 0.1f
-    );
-    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+  public void Every_cut_clanks_once_as_the_drawn_blade_closes() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f);
     IWorldAccessor client = ClientWorld();
+    for (int cut = 1; cut <= 2; cut++) {
+      Assert.True(shear.TryCrop(Stock(world)).Accepted);
+      while (shear.Remaining > BlockEntityShear.StrokeAngleRad / 2f + 0.5f)
+        Roll(shear, 0.25f);
+      shear.DrawTrain(client, AngleAt(world, pos), 1f);
+      Assert.Equal(cut - 1, Sounds(client).Length);
+      while (shear.IsCutting)
+        Roll(shear, 0.25f);
+      Assert.Equal(cut - 1, Sounds(client).Length);
 
-    double at = (ShearCrank.CloseRad - 0.1f) * BlockEntityShear.CrankRatio;
-    shear.DrawCrank(client, at);
-    shear.DrawCrank(client, at + 0.1);
-    Assert.Empty(Sounds(client));
-    shear.DrawCrank(client, at + 0.5);
-    shear.DrawCrank(client, at + 1);
-
-    string[] sounds = Sounds(client);
-    Assert.Single(sounds);
-    Assert.Contains(ExSounds.HeavyMetalHit.ToString(), sounds[0]);
+      while (shear.IsStroking) {
+        Roll(shear, 0.25f);
+        shear.DrawTrain(client, AngleAt(world, pos), 1f);
+        Assert.Equal(cut, Sounds(client).Length);
+      }
+    }
+    Assert.Contains(ExSounds.HeavyMetalHit.ToString(), Sounds(client)[0]);
   }
 
-  // Fails when the clank is made on every close and not only a cutting one.
+  // Fails when a pull on an empty jaw sounds a cut (mutant: _loaded not asked).
   [Fact]
-  public void An_empty_swing_is_silent() {
-    (_, BlockEntityShear shear, _) = Bladed(ShearCrank.CloseRad - 0.1f);
+  public void An_empty_turn_makes_no_clank() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f);
     IWorldAccessor client = ClientWorld();
-
-    double at = (ShearCrank.CloseRad - 0.1f) * BlockEntityShear.CrankRatio;
-    shear.DrawCrank(client, at);
-    shear.DrawCrank(client, at + 0.5);
-
-    Assert.False(shear.IsStroking);
-    Assert.Empty(Sounds(client));
-  }
-
-  // Fails when a cut the server finished before the drawn crank reached the close stays silent.
-  [Fact]
-  public void A_cut_finished_by_the_server_clanks_at_the_sync() {
-    (TestWorld world, BlockEntityShear shear, _) = Bladed(
-      ShearCrank.CloseRad - 0.1f
-    );
-    Assert.True(shear.TryCrop(Stock(world)).Accepted);
-    float before = shear.Remaining;
-    for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
+    shear.PullLever();
+    while (shear.IsStroking) {
       Roll(shear, 0.25f);
-    Assert.False(shear.IsStroking);
+      shear.DrawTrain(client, AngleAt(world, pos), 1f);
+    }
+
+    Assert.Empty(Sounds(client));
+  }
+
+  // Fails when a client that comes to the shear after the cut hears it (mutant: _drawn not asked).
+  [Fact]
+  public void A_shear_first_drawn_after_its_cut_is_silent() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f);
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+    while (shear.IsCutting)
+      Roll(shear, 0.25f);
     IWorldAccessor client = ClientWorld();
 
-    shear.Synced(client, before);
-    shear.Synced(client, 0f);
+    shear.DrawTrain(client, AngleAt(world, pos), 1f);
+    Roll(shear, 0.25f);
+    shear.DrawTrain(client, AngleAt(world, pos), 1f);
 
+    Assert.Empty(Sounds(client));
+  }
+
+  // Fails when a lever sinking back through its close on a run turned about sounds a cut that is not made (mutant:
+  // _clanked set to `closed` alone), or the cut is made again.
+  [Fact]
+  public void A_lever_going_back_the_way_it_came_makes_no_second_clank() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f);
+    IWorldAccessor client = ClientWorld();
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+    while (shear.Eccentric < ShearCrank.CloseRad + 0.5f) {
+      Roll(shear, 0.25f);
+      shear.DrawTrain(client, AngleAt(world, pos), 1f);
+    }
+    int dropped = world.Drops.Count;
+    float up = shear.Eccentric;
+
+    Turning(world, pos, speed: -1f, angle: AngleAt(world, pos));
+    Roll(shear, 0.25f);
+    Assert.InRange(CircularGap(up, shear.Eccentric), 0d, 0.07d);
+    Assert.InRange(
+      shear.Remaining,
+      up * BlockEntityShear.CrankRatio - 0.51f,
+      up * BlockEntityShear.CrankRatio + 0.01f
+    );
+    for (int tick = 0; tick < 240 && shear.IsStroking; tick++) {
+      shear.DrawTrain(client, AngleAt(world, pos), -1f);
+      Roll(shear, 0.25f);
+    }
+
+    Assert.False(shear.IsStroking);
+    Assert.Equal(dropped, world.Drops.Count);
     Assert.Single(Sounds(client));
   }
 
-  // Fails when a piece taken out from under the blades after an earlier cut sounds the cut's clank at the sync (mutant:
-  // TryCrop no longer clears the finished-cut mark).
+  // Fails when a shear with no piece draws its lever moving or sounds (mutant: DrawTrain asks neither ClutchIn nor the
+  // tooth), or its gears stand (mutant: a ratio of TurningRatios at 0).
   [Fact]
-  public void A_piece_taken_out_does_not_clank_at_the_sync() {
-    (TestWorld world, BlockEntityShear shear, _) = Bladed(
-      ShearCrank.CloseRad - 0.1f
-    );
-    Assert.True(shear.TryCrop(Stock(world)).Accepted);
-    for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
-      Roll(shear, 0.25f);
-    Assert.True(shear.TryCrop(Stock(world)).Accepted);
-    float before = shear.Remaining;
-    Assert.NotNull(shear.ReleaseStuckPiece());
+  public void An_empty_shear_turns_its_gears_and_rests_its_lever_in_silence() {
+    (_, BlockEntityShear shear, _) = Bladed(0f);
     IWorldAccessor client = ClientWorld();
 
-    shear.Synced(client, before);
+    for (int step = 0; step <= 30; step++) {
+      shear.DrawTrain(client, step, 1f);
+      Assert.Equal(
+        new MotionClip("cycle", 0f),
+        Assert.Single(shear.DrawnMotion().Clips)
+      );
+    }
 
+    MotionState drawn = shear.DrawnMotion();
+    Assert.Equal(
+      [("Shaft", 30d), ("MiddleShaft", -15d), ("ThirdWheel", 7.5d)],
+      drawn
+        .Offsets.SkipLast(1)
+        .Select(o =>
+          (
+            o.Element,
+            new[] { 30d, -15d, 7.5d }.Single(turn =>
+              CircularGap(turn, double.DegreesToRadians(o.Degrees.Z)) < 0.001d
+            )
+          )
+        )
+    );
+    Assert.Equal(
+      new MotionOffset("HandLever", Vector3.Zero, Vector3.Zero),
+      drawn.Offsets[^1]
+    );
     Assert.Empty(Sounds(client));
   }
 
-  // Rolls the stroke until it ends and returns the crank phase it ended at, with no cut made before the last tick.
+  // Fails when a piece taken out from under the blades leaves the lever up or sounds a cut (mutant: ReleasePiece
+  // keeps the stroke).
+  [Fact]
+  public void A_piece_taken_out_lets_the_lever_down_in_silence() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f);
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+    IWorldAccessor client = ClientWorld();
+    Advance(shear, (ShearCrank.CloseRad - 0.2f) * BlockEntityShear.CrankRatio);
+    shear.DrawTrain(client, AngleAt(world, pos), 1f);
+    Assert.True(Drawn(shear) > 2f);
+
+    Assert.NotNull(shear.ReleasePiece());
+    shear.DrawTrain(client, AngleAt(world, pos) + 2d, 1f);
+
+    Assert.Equal(0f, Drawn(shear));
+    Assert.Equal(-1, shear.Tooth);
+    Assert.Empty(Sounds(client));
+    Assert.Empty(world.Drops);
+  }
+
+  // Rolls the stroke until its cut is made and returns the eccentric's phase then, with no product before the last tick.
   private static float LandsAt(
     BlockEntityShear shear,
     TestWorld world,
     float dt
   ) {
-    for (int i = 0; i < 400 && shear.IsStroking; i++) {
+    for (int i = 0; i < 800 && shear.IsCutting; i++) {
       Assert.Empty(world.Drops);
       Roll(shear, dt);
     }
-    Assert.False(shear.IsStroking);
+    Assert.False(shear.IsCutting);
     Assert.NotEmpty(world.Drops);
-    return shear.Crank;
+    return shear.Eccentric;
   }
 
-  // Fails when a run turning backward ends the stroke at the forward distance to the close, so the cut lands with the
-  // drawn blade nowhere near its bottom (mutant: TurnsForward is always true).
+  // Fails when a run turning backward cuts elsewhere than where the drawn blade is lowest (mutant: TurnsForward always
+  // true).
   [Fact]
   public void A_run_turning_back_cuts_where_the_drawn_blade_bottoms() {
-    float arcCrank =
-      StrokeCut.Arc(
-        1.0f,
-        BlockEntityShear.BladeTravelVx,
-        BlockEntityShear.CrankRatio
-      ) / BlockEntityShear.CrankRatio;
-    float crank = ShearCrank.CloseRad + arcCrank + 1f;
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(crank);
-    Turning(world, pos, speed: -2f, angle: crank * BlockEntityShear.CrankRatio);
-
+    (TestWorld world, BlockEntityShear shear, _) = Bladed(0.5f, speed: -2f);
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
 
-    Assert.Equal(
-      (arcCrank + 1f) * BlockEntityShear.CrankRatio,
-      shear.Remaining,
-      3
+    Assert.Equal(FromTooth(0.5f), shear.Remaining, 3);
+    Assert.InRange(
+      LandsAt(shear, world, 0.25f),
+      ShearCrank.CloseRad - 0.126f,
+      ShearCrank.CloseRad + 0.001f
     );
-    Advance(shear, 0.5f);
-    Assert.True(shear.IsStroking);
-    float landed = LandsAt(shear, world, 0.25f);
-    Assert.InRange(landed, ShearCrank.CloseRad - 0.26f, ShearCrank.CloseRad);
   }
 
-  // Fails when DrawSign is left out of TurnsForward: a forward run then draws the crank rising and the stroke ends a
-  // turn off.
+  // Fails when DrawSign is left out of TurnsForward: a forward run then draws the wheel falling and the piece is caught
+  // on a tooth that has gone by.
   [Fact]
   public void A_shear_drawn_against_its_shaft_cuts_where_the_drawn_blade_bottoms() {
     (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
     ((TestShear)shear).Sign = -1;
     shear.TryFitBlades(Blades(world, 1), out _);
-    float crank = ShearCrank.CloseRad - 1f;
-    Turning(world, pos, speed: 2f, angle: -crank * BlockEntityShear.CrankRatio);
+    float wheel = MathF.PI / 2f + 0.5f;
+    Turning(world, pos, speed: 2f, angle: -wheel * BlockEntityShear.CrankRatio);
 
-    Assert.InRange(shear.Crank, crank - 0.001f, crank + 0.001f);
+    Assert.Equal(wheel, shear.Wheel, 3);
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
 
-    Assert.Equal(
-      (MathF.Tau - 1f) * BlockEntityShear.CrankRatio,
-      shear.Remaining,
-      3
+    Assert.Equal(1, shear.Tooth);
+    Assert.Equal(FromTooth(0.5f), shear.Remaining, 3);
+    Assert.InRange(
+      LandsAt(shear, world, 0.25f),
+      ShearCrank.CloseRad - 0.126f,
+      ShearCrank.CloseRad + 0.001f
     );
-    float landed = LandsAt(shear, world, 0.25f);
-    Assert.InRange(landed, ShearCrank.CloseRad - 0.26f, ShearCrank.CloseRad);
   }
 
-  // Fails when the stroke counts a run's turn back as progress toward the close it was heading for, so the cut lands
-  // on the way back at the phase the reversal began (mutant: StrokeLeft tests only the forward crossing).
-  [Fact]
-  public void A_run_reversed_mid_stroke_cuts_when_the_drawn_blade_comes_back_to_its_bottom() {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0.5f);
-    Turning(world, pos, speed: 2f, angle: 0.5f * BlockEntityShear.CrankRatio);
+  // Fails when the radians turned in the step a run stops in are not counted, leaving the piece whole (mutant:
+  // TurnedToRest false), or are read against the sense it ran in (mutant: `forward` is TurnsForward at rest).
+  [Theory]
+  [InlineData(1f)]
+  [InlineData(-1f)]
+  public void A_run_that_stops_past_the_end_of_the_cut_has_cut_the_piece(
+    float speed
+  ) {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(0f, speed);
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
-    for (int tick = 0; tick < 240 && shear.Crank < 0.9f; tick++)
+    RollWhile(
+      shear,
+      () => shear.Remaining > BlockEntityShear.StrokeAngleRad / 2f + 0.1f,
+      0.05f
+    );
+    float left = shear.Remaining;
+
+    Turning(
+      world,
+      pos,
+      speed: 0f,
+      torque: 0f,
+      angle: AngleAt(world, pos) + speed * 0.3d
+    );
+    shear.AdvanceStroke(0.25f);
+
+    Assert.False(shear.IsCutting);
+    Assert.NotEmpty(world.Drops);
+    Assert.Equal(left - 0.3f, shear.Remaining, 3);
+
+    shear.AdvanceStroke(0.25f);
+    Assert.Equal(left - 0.3f, shear.Remaining, 3);
+  }
+
+  // Fails when the stroke counts a run's turn back as progress toward the cut it was heading for (mutant: `reversed`
+  // always false).
+  [Fact]
+  public void A_run_reversed_short_of_the_cut_catches_a_tooth_again_and_cuts_a_half_turn_on() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(
+      0.5f,
+      speed: 2f
+    );
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+    for (int tick = 0; tick < 240 && shear.Eccentric < 0.4f; tick++)
       Roll(shear, 0.05f);
-    Assert.True(shear.IsStroking);
+    Assert.True(shear.IsCutting);
 
-    MpRunReading now = MpRun.Read(world.Networks, NodeKey.Centre(pos));
-    Turning(world, pos, speed: -2f, angle: now.AngleRad);
+    Turning(world, pos, speed: -2f, angle: AngleAt(world, pos));
+    Roll(shear, 0.05f);
 
-    float landed = LandsAt(shear, world, 0.05f);
-    Assert.InRange(landed, ShearCrank.CloseRad - 0.11f, ShearCrank.CloseRad);
+    Assert.InRange(shear.Remaining, FromTooth(0f), FromTooth(MathF.PI / 2f));
+    Assert.Equal(0f, shear.Eccentric, 3);
+    Assert.InRange(
+      LandsAt(shear, world, 0.05f),
+      ShearCrank.CloseRad - 0.026f,
+      ShearCrank.CloseRad + 0.001f
+    );
+  }
+
+  // Fails when a run turned about inside the cut ends it there and then, or loses or doubles the piece (mutant:
+  // StrokeLeft catches a tooth again on a reversed run only short of the cut).
+  [Theory]
+  [InlineData(2f)]
+  [InlineData(-2f)]
+  public void A_run_reversed_inside_the_cut_cuts_the_piece_once(float speed) {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Bladed(
+      0.5f,
+      speed: speed
+    );
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+    float end = BlockEntityShear.StrokeAngleRad / 2f;
+    float arc = StrokeCut.Arc(
+      1f,
+      BlockEntityShear.BladeTravelVx,
+      BlockEntityShear.CrankRatio
+    );
+    RollWhile(shear, () => shear.Remaining > end + arc / 2f, 0.05f);
+    Assert.True(shear.IsCutting);
+
+    Turning(world, pos, speed: -speed, angle: AngleAt(world, pos));
+    Roll(shear, 0.05f);
+
+    Assert.True(shear.IsCutting);
+    Assert.Empty(world.Drops);
+    Assert.InRange(shear.Remaining, FromTooth(0f), FromTooth(MathF.PI / 2f));
+    RollWhile(shear, () => shear.IsStroking, 0.25f);
+    Assert.Null(shear.HeldPiece);
+    Assert.Equal(2, Dropped(world, ProductCode));
+    Assert.Equal(0, Dropped(world, StockCode));
   }
 }

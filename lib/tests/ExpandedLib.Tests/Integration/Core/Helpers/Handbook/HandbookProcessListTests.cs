@@ -101,8 +101,49 @@ public sealed class HandbookProcessListTests : IDisposable {
       lists.Select(l => l.HeadingKey)
     );
     Assert.Equal(
-      ["a blank, worked", "    in 3 steps"],
+      ["1x blank, worked", "    in 3 steps"],
       lists[1].Lines.Select(l => string.Concat(l.Select(Part)))
+    );
+  }
+
+  // Fails when an ingredient of several kinds shows no stack (mutant: ProcessList reading each code as one item's).
+  [Fact]
+  public void An_ingredient_of_several_kinds_shows_each_of_them() {
+    _world.RegisterItem("t:brick-blue");
+    _world.RegisterItem("t:brick-red");
+    Item wall = _world.RegisterItem("t:wall");
+    var text = new ProcessText();
+    text.Register(
+      new FakeTextSource("a", FakeTextSource.Edge("t:brick-*", "t:wall"))
+    );
+    text.Build(_world.World);
+
+    HandbookSection created = Assert.Single(
+      HandbookSections.ProcessLists(
+        _world.ClientApi,
+        wall,
+        text,
+        ProcessTextWords.Of()
+      )
+    );
+
+    StackPart line = Assert.IsType<StackPart>(created.Lines[0][0]);
+    Assert.Equal(
+      ["t:brick-blue", "t:brick-red"],
+      line.Stacks.Select(s => s.Collectible.Code.ToString())
+    );
+  }
+
+  // Fails when an ingredient of several kinds is printed as its code (mutant: the pattern's branch dropped from
+  // ProcessWords.Of).
+  [Fact]
+  public void An_ingredient_of_several_kinds_is_called_by_their_names() {
+    Item blue = _world.RegisterItem("t:brick-blue");
+    Item red = _world.RegisterItem("t:brick-red");
+
+    Assert.Equal(
+      $"{new ItemStack(blue).GetName()} / {new ItemStack(red).GetName()}",
+      ProcessWords.Of(_world.World).ItemName("t:brick-*")
     );
   }
 

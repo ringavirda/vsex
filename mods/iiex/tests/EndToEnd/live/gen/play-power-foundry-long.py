@@ -1,8 +1,8 @@
 """Writes play-power-foundry-long.json.
 
-The plant of play-power-foundry-floor, its floor flasks left empty, and the long flask raised by complete: the twelve pours of
+The plant of play-power-foundry-floor, its floor flasks left empty, and the long flask raised by complete: the sixteen pours of
 play-power's long castings, the shrouds in threes and the take-off standards one a pour open in the drag, the two flywheel
-standard soles closed under the cope, the shear's sole plates and blade standard, twice over, one a pour open in the drag. Reads casting-plant-blast.json from the setups dir.
+standard soles closed under the cope, the shear's sole plates, blade standard, side frames and lever, twice over, one a pour open in the drag. Reads casting-plant-blast.json from the setups dir.
 
 Usage: python3 -I play-power-foundry-long.py <setups dir> [<out dir>]; the out dir defaults to the setups dir.
 """
@@ -84,7 +84,7 @@ LADLE_FLASK, LADLE_FLASK_STAND = {"of": "plate-1"}, PLT.c((12, 1, 31))
 PLATE_FLASK_2 = {"of": "plate-2"}
 TEE_LONG = PLT.cell("tee-long")
 PATTERNS = ("castcanalplate", "castbreastwheelshroud", "casttakeoffstandard", "castflywheelstandardsole",
-            "castshearsoleplates", "castshearbladestandard")
+            "castshearsoleplates", "castshearbladestandard", "castshearsideframes", "castshearlever")
 
 # Stations, diagrams, patterns and the parts the plant's main and cupola still need
 PLT.lay("table")
@@ -413,8 +413,10 @@ POURS = (
     [("castbreastwheelshroud", 472, "iiex:cast-breastwheel-shroud", 3, False, 0)] * 4
     + [("casttakeoffstandard", 1665, "iiex:cast-takeoff-standard", 1, False, 0)] * 2
     + [("castflywheelstandardsole", 3465, "iiex:cast-flywheel-standardsole", 1, True, 190)] * 2
-    + [("castshearsoleplates", 3400, "iiex:cast-shear-soleplates", 1, False, 0),
-       ("castshearbladestandard", 3665, "iiex:cast-shear-bladestandard", 1, False, 0)] * 2
+    + [("castshearsoleplates", 2220, "iiex:cast-shear-soleplates", 1, False, 0),
+       ("castshearbladestandard", 1435, "iiex:cast-shear-bladestandard", 1, False, 0),
+       ("castshearsideframes", 1115, "iiex:cast-shear-sideframes", 1, False, 0),
+       ("castshearlever", 2510, "iiex:cast-shear-lever", 1, False, 0)] * 2
 )
 
 open_branch()
@@ -430,9 +432,9 @@ pack = S.pack(
         "game:charcoal": 10, "game:paper-parchment": 10, "game:plank-*": 64, "game:resin": 19, "game:stick": 24, "game:fat-rendered": 10, "game:log-placed-aged-ud": 6, "game:saw-iron": 1,
         "game:hammer-iron": 1, "game:wrench-iron": 1, "game:chisel-iron": 1, "game:knife-generic-iron": 1, "game:tongs": 1, "game:crowbar-iron": 1,
         "game:torch-basic-lit-up": 1, "game:metalplate-iron": 21, "game:rod-iron": 12, "game:ingot-iron": 14, "game:refractorybricks-good-tier1": 1, "game:anvil-iron": 1,
-        "game:sand-granite": 43, "game:clay-blue": 1, "game:clay-fire": 66, "game:metalnailsandstrips-iron": 2,
+        "game:sand-granite": 43, "game:clay-blue": 1, "game:clay-fire": 82, "game:metalnailsandstrips-iron": 2,
         "game:burnedbrick-fire": 6, "game:mortar": 1,
-        "game:coke": 636,
+        "game:coke": 828,
     },
     after={"iiex/setups/casting-plant": 1, "iiex/setups/casting-plant-blast": K},
     grants=[
@@ -458,13 +460,14 @@ pack = S.pack(
 )
 
 pack["ends"] = {"stacks": {"iiex:rivet": 12, "iiex:cast-breastwheel-shroud": 12, "iiex:cast-takeoff-standard": 2,
-                           "iiex:cast-flywheel-standardsole": 2, "iiex:cast-shear-soleplates": 2, "iiex:cast-shear-bladestandard": 2, "iiex:canalplate": 2, "iiex:pig": 4, "iiex:molten-shankladle-riveted-dried-n": 1}}
+                           "iiex:cast-flywheel-standardsole": 2, "iiex:cast-shear-soleplates": 2, "iiex:cast-shear-bladestandard": 2,
+                           "iiex:cast-shear-sideframes": 2, "iiex:cast-shear-lever": 2, "iiex:canalplate": 2, "iiex:pig": 4, "iiex:molten-shankladle-riveted-dried-n": 1}}
 
 DESCRIPTION = (
     "The long-flask line of play-power's casting. The plant of casting-plant-blast is re-laid on its wheel at (0, 0, 20) as in "
     "play-power-foundry-floor, laying two tub sets and two clutches as play-power-foundry-small does, with the canal, tap and the long flask's pit placed as blocks and the long flask raised by complete. "
-    "The canal plates are poured first, then the long branch is opened and twelve long pours follow, each fed by a top-up: the "
-    "shrouds in threes and the take-off standards one a pour open in the drag, the two flywheel standard soles closed under the cope, and the shear's sole plates and blade standard, twice over, one a pour open in the drag."
+    "The canal plates are poured first, then the long branch is opened and sixteen long pours follow, each fed by a top-up: the "
+    "shrouds in threes and the take-off standards one a pour open in the drag, the two flywheel standard soles closed under the cope, and the shear's sole plates, blade standard, side frames and lever, twice over, one a pour open in the drag."
 )
 
 out = S.head("play-power-foundry-long", DESCRIPTION, lead={"timeout": 6000, "plot": [36, 24, 68], "ground": 2}, live="playthrough")

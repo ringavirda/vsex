@@ -510,4 +510,33 @@ public class MegablockPlacingTests {
     Assert.Equal(stands, world.GetBlock(At) == block);
     Assert.Equal(asked, second.Asked);
   }
+
+  // Fails when a refused placement leaves the clients its lifted principal or a filler of it, or a client marks
+  // cells of its own (mutants: GiveBack dropped from Try, GiveBack marks the principal alone, its side check dropped).
+  [Theory]
+  [InlineData(EnumAppSide.Server, false)]
+  [InlineData(EnumAppSide.Server, true)]
+  [InlineData(EnumAppSide.Client, false)]
+  public void A_refused_footprint_is_given_back_by_the_server(
+    EnumAppSide side,
+    bool orientable
+  ) {
+    Block block = orientable
+      ? new Host { Site = "needpit" }
+      : new Mega { Lift = 1 };
+    var world = Stand(block);
+    if (orientable)
+      Orient(block, new BlockBehaviorMegablock(block));
+    BlockPos principal = orientable ? At : At.UpCopy(1);
+    if (!orientable)
+      Wall(world, principal.UpCopy());
+    world.World.Side.Returns(side);
+    world.Accessor.ClearReceivedCalls();
+
+    Assert.False(Place(world, block).Placed);
+
+    int sent = side == EnumAppSide.Server ? 1 : 0;
+    world.Accessor.Received(sent).MarkBlockDirty(principal);
+    world.Accessor.Received(sent).MarkBlockDirty(principal.UpCopy());
+  }
 }

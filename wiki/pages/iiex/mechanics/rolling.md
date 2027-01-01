@@ -4,29 +4,23 @@ covers: ["iiex:forming-*", "iiex:rollset-*", "iiex:shearblade-*", "iiex:die-*", 
 order: 11
 ---
 
-A bloom from the belly helve is a lump. The rolling mill makes it long and thin, the shear cuts it to length, and the
-fastener machines make nails, rivets and bolts of the pieces. All of them turn on the iron line, and beside them stands a
-[hollow fire](/current/iiex/machines/hollowfire/) to keep the iron hot.
+A bloom is just a lump of iron. In the rolling mill you make it long and thin, at the shear you cut it to length, and at the fastener machines you turn the pieces into nails, rivets and bolts. All of these machines run on your iron line shaft. Put a [hollow fire](/current/iiex/machines/hollowfire/) beside them to keep the iron hot.
 
-How to build the shop and run each machine is in [the forming shop](/current/iiex/guide/formingshop/) and
-[the fastener benches](/current/iiex/guide/fastenerbenches/). What drives them is in [[Shaft power and the flywheel]].
+For how to build and run the machines, see [the forming shop](/current/iiex/guide/formingshop/) and [the fastener benches](/current/iiex/guide/fastenerbenches/). For what drives them, see [[Shaft power and the flywheel]].
 
 ## Heat
 
-Iron rolls best at 900 C or more. The mill also takes it colder, but cold iron is harder: at 20 C it asks ten times the
-torque, and in between the load climbs as the piece cools.
+Iron rolls best at 900 C or more. You can also roll it colder, but it gets harder the more it cools. At 20 C the mill needs ten times as much torque.
 
-A piece cools all the time, in the rolls, on the deck and in your hands. Thin pieces cool faster than thick ones, and
-they heat faster too. Put the fire close to the mill and heat a piece again before it is cold.
+A piece cools all the time, in the rolls, on the deck and in your hands. Thin pieces cool faster than thick ones, but they also heat faster. Put the fire close to the mill, and heat a piece again before it gets cold.
 
-A pile of bars is different. It has to weld, and under 900 C the mill refuses it. One that cools below that in the
-rolls comes out as it went in, unwelded.
+Piles of bars are different, because the bars have to weld together. The mill refuses a pile under 900 C. If the pile cools below that in the rolls, it comes out as it went in.
 
-The shear cuts iron at any heat. A cold cut takes twice the force.
+You can cut iron on the shear at any heat, but a cold cut needs twice the force. A breast wheel can make it without a flywheel.
 
 ## Roll sets
 
-The mill rolls nothing without a roll set, and each set makes its own goods from a bloom:
+You can't roll anything without a roll set. Each set makes something different from a bloom:
 
 | Roll set | From a bloom | From a pile |
 |---|---|---|
@@ -34,39 +28,32 @@ The mill rolls nothing without a roll set, and each set makes its own goods from
 | flat | merchant bar | |
 | wide flat | plate bar | welds a four-bar pile and rolls it into an iron plate |
 
-The grooved and the flat set have a groove for each step, so the piece always takes the next one. The wide flat set has none.
-You set its gap yourself with the screws, and the block info of the mill gives the gap to set.
+The grooved set and the flat set have a groove for each step, so the piece always goes into the right one. The wide flat set has no grooves. You set the gap yourself with the screws, and the block info of the mill tells you which gap to set.
 
 ## Passes and load
 
-A piece gets thinner step by step. The rolls take hold only of a small bite, so a gap that is much too small is refused,
-and the message names the gap to set. A gap wider than the piece does nothing and is refused as well.
+A piece gets a little thinner with each pass. If the gap is much too small, the mill refuses the piece and the message tells you which gap to set. If the gap is wider than the piece, nothing would happen, so the mill refuses that as well.
 
-The mill takes torque only while iron is between the rolls. A common pass on hot iron asks for about 2.8 kN*m, more than half
-of what the breast wheel gives. Wide pieces, deep passes and cold iron ask for more. A
-[flywheel](/current/iiex/machines/flywheel/) on the line covers a heavy pass; look at the mill to read what the stand draws.
+The mill only takes torque while there's iron between the rolls. A normal pass on hot iron needs about 2.8 kN*m, which is more than half of what the breast wheel gives. Wide pieces, deep passes and cold iron need more. A [flywheel](/current/iiex/machines/flywheel/) on the line helps with a heavy pass. Look at the mill to see how much it's using.
 
-If the load is more than the line gives, the piece jams. The mill goes on by itself when the line gains speed, but the
-piece cools while it waits and gets harder. When it does not come free, lift the top roll, take the piece back and heat
-it. A pass that did not finish changes nothing.
+If the mill needs more than the line can give, the piece gets stuck. The mill goes on by itself when the line picks up speed, but the piece cools while it waits and gets harder to roll. If it stays stuck, lift the top roll, take the piece out and heat it. A pass that didn't finish changes nothing.
 
 ## Cutting
 
-From a pile the mill makes a finished rod or plate. Everything else is cut on the shear. A finished bar gives all its pieces
-at one stroke, a rolled work item one piece to a stroke:
+If you roll a pile, you get a finished rod or plate. You cut everything else on the shear. A finished bar is cut into all its pieces with one stroke. A piece that you've rolled further gives one piece per stroke:
 
 | Stock | The shear gives |
 |---|---|
 | merchant bar | 2 halves |
 | square bar | 2 halves |
 | square bar, rolled on | 4 small squares |
-| small square | 2 shaft keys |
+| small square | 2 small square halves |
 | small square, rolled on | 4 heading rods |
 | plate bar | 2 nail plates |
 | two-bar pile, welded | 2 square bars |
 | four-bar pile, welded | 4 square bars |
 
-Finish a piece once you have cut from it: the mill does not take a piece with a part cut off.
+Once you've cut a piece off, finish cutting the rest. The mill doesn't take a piece that's partly cut.
 
 ## Nails, rivets and bolts
 
@@ -77,21 +64,18 @@ Finish a piece once you have cut from it: the mill does not take a piece with a 
 | heading machine with the bolt die | small square | 1 bundle of bolt blanks |
 | bolt cutter | bolt blanks | 1 bundle of bolts and nuts |
 
-A machine works while you hold right-click on it. If the line stops, the piece waits in the press. The goods drop into a bin on
-the machine; take them out with an empty hand.
+The heading machine works by itself once you've loaded a piece. At the nail machine and the bolt cutter you have to hold right click for as long as they work. If the line stops, the machine stops halfway and goes on when the line turns again. The finished pieces drop into a bin on the machine. Take them out with an empty hand.
 
 ## What goes wrong
 
-**The mill rolls nothing.** Fit a roll set, and lower the top roll if it is raised.
+**The mill doesn't roll anything.** Fit a roll set. If the top roll is up, lower it.
 
-**The rolls will not take the piece.** The message names the set it needs. If it says the piece is too wide, fit the wide
-flat set.
+**The mill refuses the piece.** The message names the set you need. If it says the piece is too wide, fit the wide flat set.
 
-**The pile is refused.** It is under 900 C. Heat it in the hollow fire.
+**The mill refuses the pile.** It's under 900 C. Heat it in the hollow fire.
 
-**The piece jams.** The iron is too cold or the line too weak. Heat it, stop other machines on the line or add a flywheel.
+**The piece gets stuck.** The iron is too cold or the line is too weak. Heat the piece, stop other machines on the line or add a flywheel.
 
-**The forge does not take the bloom.** A vanilla forge is too small for blooms, piles and bars. The hollow fire heats them.
+**The bloom doesn't go in the forge.** A vanilla forge is too small for blooms, piles and bars. Use the hollow fire.
 
-**The shear cuts nothing.** It has no blades, or it makes nothing of that piece at its thickness. The message says which
-and names what it takes.
+**The shear doesn't cut anything.** It has no blades, or it can't cut the piece at its current thickness. The message tells you which, and what it does take.

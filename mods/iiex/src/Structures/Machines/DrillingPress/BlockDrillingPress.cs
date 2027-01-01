@@ -253,15 +253,7 @@ public partial class BlockDrillingPress
             )
         )
         .CreativeCommon("*-n")
-        .FillerOffsets([
-          new FillerCellSpec(
-            0,
-            0,
-            -1,
-            AllowAttach: true,
-            Behaviors: [ShaftNorth]
-          ),
-        ])
+        .FillerOffsets([new FillerCellSpec(0, 0, -1, Behaviors: [ShaftNorth])])
         .LightAbsorption(0)
         .SolidNonOpaque(),
     ];

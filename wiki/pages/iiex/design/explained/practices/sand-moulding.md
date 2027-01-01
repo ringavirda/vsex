@@ -1,138 +1,82 @@
 ---
 public: true
 mods: [iiex]
-stage: "The casting plant"
-order: 200
+stage: "The foundry"
+order: 540
 covers: ["iiex:casting-smallflask-*", "iiex:casting-floorflask-*-*", "iiex:casting-longflask-*-*", "iiex:pattern-*", "iiex:greensand"]
 ---
 
 # Moulding in sand
 
-Iron that comes out of a furnace can only be poured, so almost everything made of cast iron began as a hole in packed sand. How
-to run the casting stations in the game is in the [molten metal guide](/preview/iiex/mechanics/molten-metal/), and the
-pig bed, the simplest sand mould of all, has [its own page](../machines/pig-bed.md). This page follows the moulder through one
-mould, then says what the game keeps of it.
+Cast iron can't be forged, so whatever shape a part is to have, it has to get it while the iron is liquid. For that a founder needs a hollow of the same shape, and he made it in damp sand, one for every single casting. This page is about how a heap of sand can hold the shape of a gear wheel, and what we kept of the moulder's work. How you cast a part in the game is told in the guide's chapter on [sand casting](/current/iiex/guide/sandcasting/), and the simplest sand mould of all has a page of its own, [the pig bed](../machines/pig-bed.md).
 
-Every period claim below comes from one working moulder's book, Bolland's *The Iron-Founder* of 1892, American in its
-examples. The work he describes is older than his book, but this page cannot say by how much.
+What we know of the real work comes from one book, The Iron-Founder by Simpson Bolland, who was a moulder himself. It came out in America in 1892, but most of what he describes was old by then.
 
-![Ramming a mould by hand in a foundry shop in Kaduna, Nigeria, today casting aluminium pots. The tool is the short wooden rammer Bolland gives to the bench moulder, and the mould is two boxes, one on top of the other.](images/explained-sand-moulding-ram-photo.jpg)
-![The finished mould from the same shop, closed and resting on its joint: the upper box is full of rammed sand and the only way in is the hole cut in its top.](images/explained-sand-moulding-mould-photo.jpg)
+## A copy in wood
 
-::shape{file="casting/sandcastingfloorflask.json" views="iso" title="The game's floor flask in its drawing, one of four flasks that differ in what they can hold: the small flask, the floor flask for tall and flat work, the long flask with its hinged cope, and the flask sunk in a pit."}
+A mould begins with the pattern, a wooden copy of the part. Sand is packed round it, the pattern is taken out, and the hollow it leaves is filled with iron. The sand is broken up afterwards, but the pattern can be used again, and that is why it was worth making well.
 
-## The work in order
+The difficult moment is taking it out, because the sand holds on to every corner. With gear wheels it was at its worst. If the men shook the pattern as they lifted it, the teeth of the mould cracked, and a mended tooth meant chipping and trimming on the finished wheel (Bolland p. 314). Bolland's answer was to make the sand between the teeth in separate pieces, which could be lifted away before the pattern came out (Bolland pp. 314-315).
 
-**The pattern.** A mould starts as a wooden copy of the casting.
+Where the same part was wanted many times, the pattern could be of iron. For pipes some foundries cast the two halves of one, "finished up and pinned together and used for the pattern" (Bolland p. 326).
 
-![Patterns kept on a foundry wall in north Wales: gear wheels, part-wheels and a grid, each cut in wood and kept for the next order.](images/explained-sand-moulding-patterns.jpg)
+Your patterns are of wood as well. You cut them with a knife at the vice bench, from boards treated with resin or wax, and one pattern serves for many castings before it is worn out. It always comes out of the sand cleanly, so there are no teeth to mend.
 
-It has to come out of the sand again without tearing it. Bolland's complaint about wheel patterns is the whole difficulty in
-one job: a pattern with loose arms makes "extra labor in the machine-shop", and one lifted with a jar breaks the teeth of the
-mould, which then get pushed back and patched (Bolland p. 314). His remedy is to bed core plates against the teeth and lift
-them clear of the pattern, so that the mould comes away "exact" (Bolland p. 315). For a long run of one article a wooden
-pattern was not enough, and halves of a finished casting were "finished up and pinned together and used for the pattern"
-(Bolland p. 326); an iron pattern could be cast from a wooden model (Bolland pp. 344-349).
+## A box no bigger than it must be
 
-**The flask.** The box that holds the sand costs labour with every shovel, so it was made no larger than it had to be: just big
-enough for the rammer to work 2 to 3 inches off the pattern (Bolland p. 37).
+Loose sand has to be held by something, and that is the flask, a box with no top and no bottom. The usual one had two halves. The lower one is called the drag and the upper one the cope, and they come apart so that the pattern can be taken out between them (Bolland p. 38).
 
-![A 14-inch iron flask for small work (Bolland p. 37, Fig. 38), on its bottom board. Two halves, lifted by the handles, located by pins through the lugs and held for casting by the two clamps. Iron could be smaller than wood: a wooden box needs a thicker body of sand between the casting and itself, or it burns.](images/explained-sand-moulding-flask.jpg)
-![A snap flask (Bolland p. 38, Fig. 39), hinged at one corner and latched at the opposite one. Once the mould was closed it was opened and taken away for the next, and the bare block of sand stood under a weight with a hole left in it for the runner. Bolland's point is the number of flasks it saves, and the speed.](images/explained-sand-moulding-snap.jpg)
+Every shovel of sand in the box had to be thrown in, packed and knocked out again. So the flask was made as small as it could be, with only 5 to 8 cm between the pattern and the wall, just enough room for the tool that packs the sand (Bolland p. 37). A wooden flask had to be larger than an iron one, because it burned if the hot casting lay too near.
 
-Large flasks were built up of loose sides and bars cast in open sand (Bolland p. 42). The lower part is the drag and the upper
-the cope, with cheeks between where a job needed more depth (Bolland p. 38).
+![A small iron flask of two halves (Bolland p. 37, Fig. 38). The pins at the corners bring the halves together in the same place every time, and the clamps with their wooden wedges hold them shut while the iron runs in.](images/explained-sand-moulding-flask.jpg)
 
-**Facing and backing.** Sand came in two grades. A fresh facing mixture went against the pattern, with sea-coal in it for green
-work (Bolland p. 310). Old floor sand made up the bulk behind it and was used over again (Bolland pp. 133, 302).
+We have four flasks, because the parts of our machines are of such different sizes. The small one is a box of planks and stands on the floor. The floor flask lies in a pit one block deep, for flat things like plates and gears, and the pit flask in one three blocks deep, for shafts, columns and pipes. The long flask is for the largest castings.
 
-**Ramming.** "No amount of finishing will rectify faulty ramming" (Bolland p. 29).
+::shape{file="casting/sandcastingfloorflask.json" views="iso" title="Our floor flask without its sand. The iron comes in from the canal over the notched edge on the left."}
 
-![How to ram beside a pattern (Bolland p. 29, Fig. 15). Rammed too far off, the casting swells; rammed too close, it scabs. Where one layer meets the next, at A, a seam is left on the casting unless the joint is packed first with a small rammer, at B. Then the ordinary rammer goes in at C, reaching the bottom of the layer each stroke and never closer than two inches to the pattern.](images/explained-sand-moulding-ramming.jpg)
+In the first three you see only one half. You pack the box with sand, press the pattern in from above and pour, and the cope is left out, together with the turning over and lifting that go with it. The long flask is the one where you do both halves.
 
-Bench moulders used short wooden rammers, often one in each hand, and floor moulders worked standing with long iron ones
-(Bolland pp. 27-28). Sand hanging under the bars of a cope was carried on iron hooks called gaggers (Bolland p. 27).
+## The sand and the rammer
 
-**Venting.** Damp sand makes steam the moment iron reaches it. Too much water leaves holes in the upper faces of the casting
-from steam that "no ordinary amount of venting will carry away" (Bolland p. 26). The vent was a hole pushed through the
-rammed sand with a wire (Bolland p. 26).
+Dry sand runs through your fingers. Moulding sand holds together because it is damp and has some clay in it, and iron cast in it while it was still damp was said to be cast in green sand. The sand against the pattern was a fresh, carefully mixed one, as this is the face the iron touches. Behind it went the old sand from the floor (Bolland p. 30).
 
-**The joint and the lift.** On a kettle mould parting sand is thrown on before the cope ring goes on (Bolland p. 181), so that the two will come apart.
-The cope was lifted, the pattern drawn, the mould mended, and the cope closed down again on an empty space (Bolland pp. 314-315).
+Then it was rammed, which means pounded firm in layers with a rod that has a blunt end. It sounds like the simplest part of the work, and Bolland warns that "no amount of finishing will rectify faulty ramming" (Bolland p. 29). If the rammer stayed too far from the pattern, the sand there was soft, and the iron pushed it back, so the casting came out swollen. If it came too close, the casting got rough blotches and scabs.
 
-![A closed mould (Bolland p. 98, Fig. 97), labelled for this page. The iron runs down the gate and up into the mould. It then bears on every part of the mould as a column of liquid to the top of the basin, so the cope is pushed up as if iron were standing on it. Bolland's worked case is the sum at the right (Bolland p. 99). A cope that is not weighted or bound rises, and the iron runs out at the joint.](images/explained-sand-moulding-closed-mould.png)
+![How to ram beside a pattern (Bolland p. 29, Fig. 15). The white square is the pattern. On the right, a small rammer packs the joint between two layers of sand, which would otherwise leave a seam on the casting. On the left, the ordinary rammer follows and keeps its distance from the pattern.](images/explained-sand-moulding-ramming.jpg)
 
-The joint also decides how good each face will be. In a floor mould Bolland finds "smooth upper surfaces, and equally rough and
-unsightly lower surfaces" (Bolland p. 46). Work that mattered went into dry sand or loam, where every face could be reached and
-finished (Bolland pp. 46-52).
+Damp sand has a danger of its own, because the hot iron turns the water in it into steam. Moulders pricked the sand with a wire to let the steam out. But if a careless man had used too much water, it made steam that "no ordinary amount of venting will carry away", and the top of the casting was full of holes (Bolland p. 26).
 
-**Cores.** A hollow in a casting is a separate piece of sand set into the mould.
+In the game you mix green sand from eight parts of sand and one of blue clay, and ram it in by hand. We left out the ways to do it badly. Sand once mixed is always damp enough, a flask is either packed or not, and the steam finds its own way out.
 
-![Cores for the steam jacket of a cylinder (Bolland p. 263, Figs. 227 and 228). Fig. 227 is one core cut across: the sand at A has an iron bar through it and vents along it, because gas from a core surrounded by iron has to get out by its ends. Fig. 228 is the iron as it lies in the core box. Cores like these were rammed, dried, and the set built up in the mould one at a time.](images/explained-sand-moulding-cores.jpg)
+## Why did the cope need weights?
 
-Bolland's best mixture for cylinders is 8 parts fire-sand, 2 of
-moulding sand and 1 of flour, in clay-water (Bolland p. 124), dried in an oven (Bolland pp. 52-62). Each core needs its own
-vent (Bolland p. 262).
+Liquid iron is more than seven times as heavy as water, and it pushes up against the roof of the mould just as it pushes down on the floor. How hard it pushes depends on the height at which it is poured in. Bolland works it out for a cube of 30 cm with the iron standing another 30 cm above it: the cope over it is lifted with a force of about 200 kg (Bolland p. 99). If nothing holds it down, it rises, and the iron runs out through the gap.
 
-**Pouring and feeding.** The iron went in hot and quickly, because metal crossing a mould loses heat to the sand (Bolland pp.
-79-80). Green-sand work was poured as cool as would still fill it (Bolland pp. 69-70).
+![A closed mould cut through the middle (Bolland p. 98, Fig. 97), with names added for this page. The iron is poured into the basin at the top left, runs down through the cope and fills the mould from below. The broken lines show how much iron would have to stand on the cope to press as hard as the iron below lifts it.](images/explained-sand-moulding-closed-mould.png)
 
-![A plain cylinder 3 feet across and 6 feet long, cast in loam (Bolland p. 148, Fig. 128). The length above the flange B, up to C, is a head 6 inches deep, cast on "to receive the sullage, or dirt, which gathers as it is being cast". The dirt rises into the head instead of staying in the cylinder.](images/explained-sand-moulding-head.jpg)
+So a closed mould was weighted or clamped before anybody poured. This is what the two wedges of the long flask are for. If you forget one of them, the iron runs out when you pour, as it would have done in a real foundry.
 
-Iron shrinks as it freezes, and freezes from the outside, so the middle of a thick section is the last to set and the first to
-go hollow. A "riser or feeding head" keeps hot iron against that place, and counteracts the shrinkage "in some measure at
-least" (Bolland p. 75). A cylinder has a head on its top end (Bolland p. 243), and a 16-foot gun carries a 3-foot sinking head
-(Bolland p. 264).
+::shape{file="casting/sandcastinglongflask.json" views="iso" title="Our long flask with the cope shut and no sand in it, so that you look down between the bars of the cope into the drag. In use, the sand of the cope is packed round these bars."}
 
-**Shaking out.** The casting was broken out, and the sand went back on the heap, though not for ever. A heap "very rotten on
-account of a preponderance of burnt sand" needs new sand mixed in (Bolland p. 303).
+The cope of ours turns on hinges, and that has a model too. Most flasks were guided by pins, but Bolland gives a whole chapter to hinged ones and thought that they would save a large foundry a good deal of money (Bolland pp. 45-52). Each closed casting uses up the green sand in the cope, while the sand in the lower half stays there for the next pattern.
 
-## Period basis, and what is the game's own
+## A hollow inside the casting
 
-- Period: three classes of mould: green sand, cast damp; dry sand, baked first; and loam, built and struck to shape (Bolland pp.
-  147-148, 233). The game's flasks work in green sand; loam and dry-sand moulds are not modelled, and a core is dried before it is set.
-- Period: a wooden pattern, drawn from the sand and used again. The game's pattern is a tool cut from planks that wears a little
-  with each impression and is cut again from its diagram when it is spent.
-- Period: a flask is the smallest box that lets the rammer work (Bolland p. 37). The game's small flask is a plank
-  box with iron straps, so that it can be built before any iron has been cast.
-- Period: ram, turn, ram the cope, lift, draw, close. The game's ordinary flask keeps this as one rammed body and a single press of
-  the pattern. The long flask has a real hinged cope, to be closed and wedged for work that needs it; ramming that cope stands
-  for ram, lift, draw and close together. The long flask's cramps must be wedged first: poured unwedged, the cope lifts and the iron runs out at the joint, by Bolland's rule (Bolland pp. 97-99).
-- Period: a mould is poured hot and filled fast (Bolland pp. 79-80). The game keeps one check, a misrun: iron that arrives below
-  the pattern's minimum pour temperature gives scrap for the whole cavity. A short pour keeps its full pieces and scraps the rest.
-- Period: a head is added to take the shrinkage and the dirt (Bolland pp. 75, 148). The game plans a head for bored work only, its
-  metal coming back as scrap. Today no pattern carries one.
-- Period: the core is a separate article, made in a box and dried (Bolland pp. 124, 262-263). The game's core is rammed in a wooden
-  box, dries by itself for a day as a bow stave does, and is spent at shake-out.
-- Period: facing mixed fresh and old sand reconditioned (Bolland pp. 303, 310). The game's own: sand is never used up. A flask takes
-  sand once and shake-out leaves it full, so a casting costs labour and pattern life and no sand.
-- The game's own: gates, vents, gaggers and the joint's rough face are left out, and a gate is carved only in the sand bed. See [vanilla against reality](../../foundations/vanilla-against-reality.md): the base game has no sand casting
-  at all, only clay moulds.
+A pipe is hollow, and no pattern that is pulled out of the sand can leave sand standing in the middle. So the inside of the pipe was made as a separate piece, the core. It was shaped in a wooden box of its own, dried, and set into the mould when the pattern was out. The iron ran round it, and afterwards the sand was knocked out of the finished pipe.
 
-## The numbers
+A core has iron on nearly every side, and the gases in it have to get out somewhere. So it was made mostly of a coarse, sharp sand that lets them through. Such sand doesn't hold together by itself (Bolland p. 122), and for larger cores Bolland binds it with some moulding sand, flour and thick clay water (Bolland p. 124). Then the core was dried in an oven (Bolland pp. 52-62).
 
-Casting amounts follow the [density rule](../../foundations/scale-and-units.md); the rest are the game's own, as [the scaling page](../../foundations/how-we-scale.md) explains.
+Ours is made in the same order. You cut the core box at the vice bench, fill it with green sand, and let the core dry for a day in the open, without an oven. If you pour without a core where one belongs, the casting is scrap.
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Sand to commission a flask | None given | The game's own, sand reused for ever | 1 green sand, once |
-| Impressions from a wooden pattern | None given | The game's own | 240, then re-cut from its diagram |
-| Feeding head on bored work | 6 in on a cylinder of 6 ft (Bolland p. 148), about 8% of the length | Share of the impression | Planned about 8%, returned as scrap |
-| Pour gate for every pattern | No temperatures given | The game's own: 100 C over the iron's melt, under the coolest cupola tap of 1339.6 C | 1300 C, against a melt of 1200 C |
-| Hold-down on a cope | 450 lb on a 12 in cube under a 12 in head (Bolland p. 99) | Bolland's rule, as a pass or fail | The long flask's two wedged cramps hold it; unwedged, the pour runs out |
-| Core drying | Oven dried, no time read (Bolland pp. 52-62) | The game's own, as bow staves | 24 in-game hours |
+## When the iron runs in
 
-## Open, and what you can tell us
+Iron begins to cool the moment it leaves the furnace, and thin parts of a mould set first. If the stream stops, the iron that comes later no longer joins what is already there. Founders call this a cold shut, and so does the game: a part that was only half full when the metal stopped is scrap. Iron that has cooled too far on its way through the canal spoils the casting too.
 
-Bolland writes in 1892, for American shops, and this page draws only on him. If you know a source for how an English or Scottish moulder
-vented, weighted and mended a mould in the first half of the nineteenth century, and how it differed, we would like to read it.
-Bolland gives no temperature for a pour; if you know of one measured before pyrometers were common, the misrun
-gate could use it.
+Then the casting shrinks as it sets. A thick place stays liquid in the middle after everything round it is hard, and when it sets at last, there is not enough iron left to fill it. To help this, the founders put a "riser or feeding head" above such a place, a store of hot iron that could still flow down into it (Bolland p. 75). None of ours have one, and a casting that was filled in one run, with iron that was hot enough, is always sound.
+
+One fault of real castings came from the way they lay in the sand. Large pieces moulded in the foundry floor were smooth on top and "rough and unsightly" below, where nobody could get at the mould to finish it (Bolland p. 46). With ours both sides are alike, and you never have to think about which way up a part is cast.
 
 ## Picture credits
 
-- [Ramming sand mold in a foundry shop, Kaduna](https://commons.wikimedia.org/wiki/File:Production_of_aluminium_pot_(sand_mold)_8.jpg): Kambai Akau, CC BY-SA 4.0, cropped.
-- [Making sand mold in a foundry shop, Kaduna](https://commons.wikimedia.org/wiki/File:Production_of_aluminium_pot_(sand_mold)_5.jpg): Kambai Akau, CC BY-SA 4.0, cropped.
-- [Wooden patterns in the foundry](https://commons.wikimedia.org/wiki/File:Wooden_patterns_in_the_foundry_-_geograph.org.uk_-_5349391.jpg): Richard Hoare, CC BY-SA 2.0.
-- Figs. 38, 39, 15, 97 (labelled for this page), 227-228 and 128: Bolland, The Iron-Founder, pp. 37, 38, 29, 98, 263 and 148, [Library page](/library/ironfoundercompr00boll/).
-- The game's floor flask: the mod's planned drawing.
+- Figs. 15, 38 and 97 (the last with names added for this page): Bolland, The Iron-Founder, p. 29, p. 37 and p. 98, [Library page](/library/ironfoundercompr00boll/).
+- The game's floor flask and long flask: the shapes the mod ships.

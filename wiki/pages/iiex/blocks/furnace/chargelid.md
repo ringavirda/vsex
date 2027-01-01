@@ -9,7 +9,7 @@ are shut, and it makes no difference which one is standing open: the clock stops
 
 ## What goes wrong
 
-**"The charge lid is shut - open it first."** You tried to pour coal onto a shut lid. Right-click it with an empty hand to open it,
+**"The charge lid is shut: open it first"** You tried to pour coal onto a shut lid. Right-click it with an empty hand to open it,
 then pour.
 
 **The oven is lit but the chamber does not bake.** The lid is open. Shut it, and shut the door as well; the bake

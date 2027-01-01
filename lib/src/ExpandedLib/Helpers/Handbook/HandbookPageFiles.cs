@@ -27,6 +27,11 @@ internal static class HandbookPageFiles {
   // A non-breaking space is content, so the class names the file's own layout characters.
   private static readonly Regex Layout = new(@"[ \t\r\n]+");
 
+  private static readonly Regex Break = new(
+    " ?(<br ?/?>) ?",
+    RegexOptions.IgnoreCase
+  );
+
   /// <summary>The asset category of the <c>handbook/</c> folder, registered by the first call. The
   /// asset manager compares categories by reference, so it is never made twice. Called from
   /// <c>StartPre</c>, before the manager indexes the mods' assets.</summary>
@@ -43,8 +48,9 @@ internal static class HandbookPageFiles {
   ) => new(domain, $"{Folder}/{language}/{page}.vtml");
 
   /// <summary>A page file's content as the page shows it: each run of line breaks and blanks is one
-  /// space, so only the markup breaks a line.</summary>
-  internal static string Text(string file) => Layout.Replace(file, " ").Trim();
+  /// space, so only the markup breaks a line, and none stands beside a <c>br</c>.</summary>
+  internal static string Text(string file) =>
+    Break.Replace(Layout.Replace(file, " "), "$1").Trim();
 
   /// <summary>Fills the pages each time the survival handbook builds its list, in the language the
   /// game then runs in.</summary>

@@ -66,8 +66,11 @@ public static class ExDrops {
       (int)Math.Floor(at.Y),
       (int)Math.Floor(at.Z)
     );
-    Cuboidf[] boxes =
-      accessor.GetBlock(cell).GetCollisionBoxes(accessor, cell) ?? [];
+    Cuboidf[] boxes = ForeignAsk.CollisionBoxes(
+      accessor.GetBlock(cell),
+      accessor,
+      cell
+    );
     double x = at.X - cell.X;
     double y = at.Y - cell.Y;
     double z = at.Z - cell.Z;

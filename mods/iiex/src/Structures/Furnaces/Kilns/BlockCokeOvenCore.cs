@@ -33,7 +33,7 @@ public partial class BlockCokeOvenCore
         .MultiblockLayout(s =>
           s.Origin(-2, -2)
             .Core('C')
-            .Legend('#', VanillaCodes.FireBricks)
+            .Legend('#', IiexCodes.FireBrick)
             .Legend('c', IiexCodes.ChargeShaft)
             .Legend('-', VanillaCodes.FireSlab(BlockFacing.UP))
             .Legend('i', VanillaCodes.FireSlab(BlockFacing.SOUTH))

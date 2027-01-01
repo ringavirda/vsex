@@ -1,0 +1,1 @@
+The crank turns the round motion of your line shaft into the back and forth of the ram on the [shaping machine](/current/iiex/machines/shaper/). You make the whole set at the [[vice bench]] from a turned rod and two brass bushes, with the shaper diagram in the bench. You need one for the machine.

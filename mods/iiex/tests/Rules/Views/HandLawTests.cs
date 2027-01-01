@@ -17,28 +17,22 @@ public class HandLawTests(SharedIiex shared) {
       "the ladle is carried by its shank with the metal in it",
   };
 
+  private static readonly Dictionary<string, string> Kits = new() {
+    ["iiex:chain-iron"] = "the links of one chain, a hank in the hand",
+  };
+
   private static readonly Dictionary<string, string> Machined = new() {
     ["iiex:castanvil-rough"] = "the finished anvil is a block, carried as one",
   };
 
   private static readonly Dictionary<string, string> Families = new() {
-    ["iiex:*bellyhelve-standard"] = "a machine's standard",
     ["iiex:cast-ladle-standard"] = "a machine's standard",
     ["iiex:cast-ladlesupport-standard"] = "a machine's standard",
-    ["iiex:*rollingmill-standard"] = "a machine's standard",
     ["iiex:cast-shaper-standard"] = "a machine's standard",
     ["iiex:*takeoff-standard"] = "a machine's standard",
-    ["iiex:cast-flywheel-standardsole"] = "the flywheel's standard and sole",
-    ["iiex:cast-boltcutter-bed"] = "a machine's bed",
-    ["iiex:cast-rivetmachine-bed"] = "a machine's bed",
     ["iiex:cast-rollingmill-bed"] = "a machine's bed",
-    ["iiex:cast-boltcutter-head"] = "a machine's head",
     ["iiex:*drillpress-column"] = "a machine's column",
     ["iiex:cast-kilneye-frame"] = "a frame built into brickwork",
-    ["iiex:cast-hollowfire-frame"] = "a frame built into brickwork",
-    ["iiex:cast-shaper-frame"] = "a machine's frame",
-    ["iiex:cast-nailmachine-basedeck"] = "a machine's base",
-    ["iiex:cast-nailmachine-basewalls"] = "a machine's base",
     ["iiex:cast-shaper-ways"] = "a machine's ways, hidden once planed",
     ["iiex:castlinegearblank-16"] = "hidden as its drilled blank is",
     ["iiex:castlinegearblank-21"] = "hidden as its drilled blank is",
@@ -57,6 +51,10 @@ public class HandLawTests(SharedIiex shared) {
   [Fact]
   public void No_item_that_hides_the_view_shows() =>
     Holds(Laws.VisibleItems(None));
+
+  // Fails when a casting, pattern or part drawn as several loose pieces shows.
+  [Fact]
+  public void No_kit_shows() => Holds(Laws.VisibleKits(Kits));
 
   // Fails when an item under both limits is hidden and no family names it, or HandCover's limits are raised.
   [Fact]

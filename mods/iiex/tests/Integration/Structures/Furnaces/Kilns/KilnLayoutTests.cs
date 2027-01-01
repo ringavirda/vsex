@@ -176,15 +176,17 @@ public class KilnLayoutTests {
     Assert.Equal(1, rig.Missing);
   }
 
-  /// <summary>The pillar is the brick as laid; a banded one is refused.</summary>
-  // Fails when KilnPlain admits a banded brick.
-  [Fact]
-  public void Pillar_is_plain_brick() {
+  /// <summary>The pillar takes the kiln's brick bare or banded, and no other brick.</summary>
+  // Fails when KilnPlain refuses a banded brick, or admits a second kind.
+  [Theory]
+  [InlineData("iiex:bandedbrick-plain-fire", 0)]
+  [InlineData("iiex:bandedbrick-plain-red", 1)]
+  public void Pillar_takes_its_brick_banded(string laid, int missing) {
     (_, StructureRig rig) = Stood("north", complete: false);
 
-    rig.Occupy(rig.Cell(0, 3, 0), Laid("iiex:bandedbrick-plain-fire"));
+    rig.Occupy(rig.Cell(0, 3, 0), Laid(laid));
 
-    Assert.Equal(1, rig.Missing);
+    Assert.Equal(missing, rig.Missing);
   }
 
   #endregion
@@ -201,7 +203,7 @@ public class KilnLayoutTests {
       complete: false
     );
     BlockPos pillar = rig.Cell(0, 3, 0);
-    rig.Occupy(pillar, Laid("iiex:bandedbrick-plain-fire"));
+    rig.Occupy(pillar, Laid("iiex:bandedbrick-plain-red"));
 
     Assert.Same(
       kiln,

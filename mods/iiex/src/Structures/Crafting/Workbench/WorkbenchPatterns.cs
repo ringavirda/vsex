@@ -69,12 +69,22 @@ public static class WorkbenchPatterns {
       : [.. world.GridRecipes.Where(r => RecipeDiagram.Of(r) == diagram)];
 
   /// <summary>The name of a stack without its variant: the stack's lang entry by code, so a canal piece in
-  /// any brick reads as the one layout.</summary>
+  /// any brick reads as the one layout; a block with a brick variant is looked up with the
+  /// brick <c>any</c>, which only the entry over all its bricks matches.</summary>
   /// <param name="stack">The stack named.</param>
   /// <returns>The lang entry of the collectible's code, wildcard entries included; the key itself when none
   /// matches.</returns>
   public static string LayoutName(ItemStack stack) {
     AssetLocation code = stack.Collectible.Code;
+    // CodeWithVariant drops the rest of a hyphenated base code such as molten-canal.
+    if (stack.Block?.Variant["brick"] is { } brick)
+      code = new AssetLocation(
+        code.Domain,
+        string.Join(
+          '-',
+          code.Path.Split('-').Select(part => part == brick ? "any" : part)
+        )
+      );
     return Lang.GetMatching(
       code.Domain + ":" + stack.Collectible.ItemClass.Name() + "-" + code.Path
     );

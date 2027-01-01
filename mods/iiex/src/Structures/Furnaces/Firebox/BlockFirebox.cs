@@ -137,15 +137,16 @@ public partial class BlockFirebox
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1
   ) {
-    if (
-      world.Side == EnumAppSide.Server
-      && world.BlockAccessor.GetBlockEntity(pos) is BlockEntityFirebox be
-      && be.Bed?.Contents() is { } fuel
-    ) {
-      be.Bed.Clear();
+    BEBehaviorFuelBed? bed = (
+      world.BlockAccessor.GetBlockEntity(pos) as BlockEntityFirebox
+    )?.Bed;
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    if (world.Side == EnumAppSide.Server && bed?.Contents() is { } fuel) {
+      bed.Clear();
       world.SpawnItemEntity(fuel, pos.ToVec3d().Add(0.5, 0.5, 0.5));
     }
-    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
   }
 
   #endregion

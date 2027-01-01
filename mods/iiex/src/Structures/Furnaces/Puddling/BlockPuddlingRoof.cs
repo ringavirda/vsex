@@ -109,11 +109,6 @@ public partial class BlockPuddlingRoof
           .Layout(f =>
             f.Origin(-1, 0).Layer(-1, ". . . . #").Layer(0, "# 0 # # #")
           )
-          .Derive(
-            PuddlingFurnaceLayout.Draw,
-            "iiex:furnace-puddlingroof",
-            PuddlingFurnaceLayout.Parts
-          )
           .InHand(mirrored)
       )
       .Replaceable(400)

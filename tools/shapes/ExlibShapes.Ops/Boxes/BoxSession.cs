@@ -41,6 +41,10 @@ public sealed class BoxSession {
   /// <summary>The layout file's shape element paths by control id; empty for a block with no layout file.</summary>
   public IReadOnlyDictionary<string, string[]> Elements { get; }
 
+  /// <summary>The refits the golden's construction declares, with what the layout file draws at each stage; empty for
+  /// a block with no layout file.</summary>
+  public IReadOnlyList<MachineRefit> Refits { get; }
+
   /// <summary>The document now.</summary>
   public BoxDoc Doc { get; private set; }
 
@@ -80,8 +84,10 @@ public sealed class BoxSession {
     AssetFile? layoutFile = null,
     JObject? written = null,
     IReadOnlyList<string>? sharedWith = null,
-    string? draftPath = null
+    string? draftPath = null,
+    IReadOnlyList<MachineRefit>? refits = null
   ) {
+    Refits = refits ?? [];
     this.layoutFile = layoutFile;
     this.written = written;
     this.goldenPath = goldenPath;
@@ -100,10 +106,15 @@ public sealed class BoxSession {
   /// <param name="op">An op of <see cref="BoxOps.Apply"/>, or undo, redo or revert (the document back to the saved
   /// layout file, as one undo step).</param>
   /// <param name="args">The op's arguments.</param>
+  /// <param name="refit">The refit stage edited, by its layout name: a box the op adds stands from it, and an op that
+  /// changes a box of the base or of another refit is refused, but for the stage of this refit such a box is gone
+  /// from. An added box that can be selected and names no control takes the one control the refit's other boxes in its
+  /// cell belong to, when that control is built at the stage. Null edits any box, and an added one stands from the
+  /// first stage. Undo, redo and revert take no account of it.</param>
   /// <returns>The cell the op changed, null when it changed none.</returns>
   /// <exception cref="BoxOpException">The op is refused; the document and the journal are unchanged.</exception>
-  public int[]? Apply(string op, JObject args) {
-    int[]? changed = Run(op, args);
+  public int[]? Apply(string op, JObject args, string? refit = null) {
+    int[]? changed = Run(op, args, refit);
     KeepDraft();
     return changed;
   }
@@ -140,16 +151,18 @@ public sealed class BoxSession {
       new JsonLoadSettings { CommentHandling = CommentHandling.Ignore }
     );
     var cells = (JArray)layout["cells"]!;
-    for (int i = 0; i < Doc.Cells.Count; i++)
-      cells[i] = LayoutDoc.CellJson(
-        Doc.Cells[i],
-        Doc.Stages ?? [],
-        (JObject)cells[i]
+    foreach (Cell cell in Doc.Cells) {
+      JToken was = cells.First(c =>
+        (int)c["at"]![0]! == cell.X
+        && (int)c["at"]![1]! == cell.Y
+        && (int)c["at"]![2]! == cell.Z
       );
+      was.Replace(LayoutDoc.CellJson(cell, Doc.Stages ?? [], (JObject)was));
+    }
     return layout.ToString(Newtonsoft.Json.Formatting.Indented);
   }
 
-  private int[]? Run(string op, JObject args) {
+  private int[]? Run(string op, JObject args, string? refit) {
     if (Doc.ReadOnly && op is "undo" or "redo" or "revert")
       throw new BoxOpException($"{Doc.Machine} is read-only");
     switch (op) {
@@ -175,6 +188,8 @@ public sealed class BoxSession {
       }
       default: {
         OpResult r = BoxOps.Apply(Doc, op, args);
+        if (refit != null)
+          r = r with { Doc = OfRefit(r.Doc, refit) };
         undo.Push(Doc);
         redo.Clear();
         Doc = r.Doc;
@@ -182,6 +197,96 @@ public sealed class BoxSession {
       }
     }
   }
+
+  // The document after an op on the boxes of the refit whose stage is named.
+  private BoxDoc OfRefit(BoxDoc after, string stage) {
+    MachineRefit refit =
+      Refits.FirstOrDefault(r => r.Stages.Any(s => s.Name == stage))
+      ?? throw new BoxOpException($"the block has no refit stage {stage}");
+    int at = refit.Stages.First(s => s.Name == stage).Index;
+    HashSet<int> own = [.. refit.Stages.Select(s => s.Index)];
+    var cells = after.Cells.ToBuilder();
+    for (int i = 0; i < cells.Count; i++) {
+      Cell cell = cells[i];
+      int had = Doc.IndexOf(cell.X, cell.Y, cell.Z);
+      if (ReferenceEquals(cell, Doc.Cells[had]))
+        continue;
+      Dictionary<string, DocBox> before = BoxOps
+        .Pin(Doc.Cells[had])
+        .Boxes.ToDictionary(b => b.Uid);
+      Dictionary<string, DocBox> now = BoxOps
+        .Pin(cell)
+        .Boxes.ToDictionary(b => b.Uid);
+      Cell was = Doc.Cells[had];
+      bool OwnUntil(DocBox b) => b.Until is not { } u || own.Contains(u);
+      foreach (DocBox b in before.Values)
+        if (
+          !own.Contains(b.Stage)
+          && !(BoxDoes.IsRecord(was, b) && !now.ContainsKey(b.Uid))
+          && !(
+            now.TryGetValue(b.Uid, out DocBox? kept)
+            && (
+              Same(b, kept)
+              || OwnUntil(b)
+                && OwnUntil(kept)
+                && Same(b with { Until = kept.Until }, kept)
+            )
+          )
+        )
+          throw new BoxOpException(
+            $"the box is no part of {refit.Name}; press off to edit it, or set the stage it is gone from"
+          );
+      if (
+        cell.Boxes.Any(b =>
+          b.Kind == BoxKind.Door && !before.ContainsKey(b.Uid)
+        )
+      )
+        throw new BoxOpException(BoxOps.DoorStands);
+      bool Added(DocBox b) =>
+        !before.ContainsKey(b.Uid) && !own.Contains(b.Stage);
+      string? control = ControlOf(
+        now.Values.Where(b =>
+          before.ContainsKey(b.Uid) && own.Contains(b.Stage)
+        ),
+        at
+      );
+      cells[i] = cell with {
+        Boxes = cell.Boxes.ConvertAll(b =>
+          Added(BoxDoes.Copied(cell, b))
+            ? Bound(b, control) with {
+              Stage = at,
+              Until = null,
+            }
+            : b
+        ),
+      };
+    }
+    return after with { Cells = cells.ToImmutable() };
+  }
+
+  // The one control the boxes belong to; null when they have none or several, or when it is not built at the stage.
+  private string? ControlOf(IEnumerable<DocBox> boxes, int stage) {
+    string[] ids =
+    [
+      .. boxes.Select(b => b.Control).OfType<string>().Distinct(),
+    ];
+    return
+      ids.Length == 1
+      && Doc.Controls.Any(c => c.Id == ids[0] && c.Stage <= stage)
+      ? ids[0]
+      : null;
+  }
+
+  private static DocBox Bound(DocBox b, string? control) =>
+    control == null || b.Control != null || !BoxDoes.Selects(b)
+      ? b
+      : b with {
+        Kind = b.Kind == BoxKind.Selection ? BoxKind.Control : b.Kind,
+        Control = control,
+      };
+
+  private static bool Same(DocBox a, DocBox b) =>
+    a with { Box = b.Box } == b && a.Box.SequenceEqual(b.Box);
 
   internal bool SourceChanged =>
     !File.Exists(goldenPath)
@@ -226,7 +331,13 @@ public sealed class BoxSession {
         && (int)c["at"]![1]! == cell.Y
         && (int)c["at"]![2]! == cell.Z
       );
-      was.Replace(LayoutDoc.CellJson(cell, Doc.Stages ?? [], (JObject)was));
+      if (
+        CellText(cell with { AttachFaces = savedDoc.Cells[i].AttachFaces })
+        == CellText(savedDoc.Cells[i])
+      )
+        LayoutDoc.PutFaces((JObject)was, cell.AttachFaces);
+      else
+        was.Replace(LayoutDoc.CellJson(cell, Doc.Stages ?? [], (JObject)was));
     }
     string old = file.Document.Text;
     string text = LayoutPatch.Apply(file.Document, layout);
@@ -365,7 +476,8 @@ public sealed class BoxProject {
         "boxes",
         Path.GetFileName(ModOf(sheet)),
         sheet.Code + ".layout.draft.json"
-      )
+      ),
+      RefitsOf(DefinitionLayouts.StagesOf(written, sheet.Type), read)
     );
     if (File.Exists(session.DraftPath))
       session.Restore(
@@ -377,6 +489,35 @@ public sealed class BoxProject {
         File.GetLastWriteTimeUtc(session.DraftPath)
       );
     return session;
+  }
+
+  private static List<MachineRefit> RefitsOf(JArray? stages, JObject layout) {
+    List<JToken> drawn = [.. (JArray?)layout["stages"] ?? []];
+    static string[] Paths(JToken? list) =>
+      [.. (list as JArray ?? []).Select(p => (string)p!)];
+    return
+    [
+      .. DefinitionLayouts
+        .RefitsOf(stages)
+        .Select(r => new MachineRefit(
+          (string)r["name"]!,
+          (string?)r["slot"] ?? (string)r["name"]!,
+          (string?)r["need"],
+          [
+            .. drawn
+              .Select((s, i) => (Stage: s, Name: (string)s["name"]!, Index: i))
+              .Where(s =>
+                DefinitionLayouts.RefitOf(s.Name) == (string)r["name"]!
+              )
+              .Select(s => new RefitStage(
+                s.Name,
+                s.Index,
+                Paths(s.Stage["elements"]),
+                Paths(s.Stage["removes"])
+              )),
+          ]
+        )),
+    ];
   }
 
   private string? SheetFile(string code) {

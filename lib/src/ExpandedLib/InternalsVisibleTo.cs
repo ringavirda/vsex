@@ -18,5 +18,8 @@ using System.Runtime.CompilerServices;
 // Resolves every iiex structure legend to the block the missing report names.
 [assembly: InternalsVisibleTo("IronIndustryExpanded.Tests")]
 
+// Turns a held blower to its other hand as the player's mirror click does.
+[assembly: InternalsVisibleTo("BaggeBlower.Tests")]
+
 // Splits a mod's definitions by release for the packed zip.
 [assembly: InternalsVisibleTo("ExmodTrim")]

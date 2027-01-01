@@ -134,7 +134,12 @@ public static class DefinitionLayouts {
         i++;
       }
     }
-    foreach (JToken stage in StagesOf(definition, type) ?? [])
+    JArray? own = StagesOf(definition, type);
+    foreach (
+      JToken stage in (own ?? []).Concat(
+        RefitsOf(own).SelectMany(r => r["stages"] as JArray ?? [])
+      )
+    )
       foreach (string key in new[] { "addElements", "removeElements" })
         foreach (string element in (stage[key] ?? new JArray()).Values<string>()!)
           if (!paths.Any(path => Matches(element.Split('/'), path)))
@@ -143,7 +148,7 @@ public static class DefinitionLayouts {
               $"stages '{(string?)stage["name"]}'",
               $"element '{element}' is not in the shape"
             );
-    if (StagesOf(definition, type)?.FirstOrDefault() is not { } unbuilt)
+    if (own?.FirstOrDefault() is not { } unbuilt)
       return;
     string[] first =
     [
@@ -202,6 +207,16 @@ public static class DefinitionLayouts {
       )
       ?["properties"]?["stages"] as JArray;
 
+  /// <summary>The refits beside a stages array of <see cref="StagesOf"/>, in the order declared; empty for none.</summary>
+  public static IEnumerable<JToken> RefitsOf(JArray? stages) =>
+    stages?.Parent?.Parent?["refits"] as JArray ?? [];
+
+  /// <summary>The refit of a layout's stage name <c>domain:refit/stage</c>, or null for a base stage's.</summary>
+  public static string? RefitOf(string stage) =>
+    stage.Contains(':') && stage.LastIndexOf('/') is > 0 and int at
+      ? stage[..at]
+      : null;
+
   private static string Locate(string reference, string? file) {
     string[] halves = reference.Split(':', 2);
     if (
@@ -253,6 +268,7 @@ public static class DefinitionLayouts {
     string? text
   ) {
     private readonly List<string> names = [];
+    private readonly List<(JToken Entry, int Point)> built = [];
     private readonly HashSet<string> controls = [];
     private readonly HashSet<(int X, int Y, int Z)> occupied = [];
 
@@ -293,6 +309,8 @@ public static class DefinitionLayouts {
         if (at == (0, 0, 0)) {
           if (boxes.Count > 0)
             attributes["principalCell"] = boxes;
+          if (cell["attachFaces"] is { } own)
+            attributes["principalAttachFaces"] = own.DeepClone();
           continue;
         }
         var row = new JObject {
@@ -301,6 +319,20 @@ public static class DefinitionLayouts {
           ["z"] = at.Z,
         };
         row.Merge(boxes);
+        if (cell["attachFaces"] is { } faces) {
+          if (
+            rows.GetValueOrDefault(at) is { } beside
+            && (
+              beside["attachFaces"] != null
+              || (bool?)beside["allowAttach"] == true
+            )
+          )
+            throw Fail(
+              $"cells {at}.attachFaces",
+              "stands beside the attachFaces or allowAttach of the definition's fillerOffsets row"
+            );
+          row["attachFaces"] = faces.DeepClone();
+        }
         foreach (
           JProperty property in rows.GetValueOrDefault(at)?.Properties() ?? []
         )
@@ -347,26 +379,41 @@ public static class DefinitionLayouts {
       return rows;
     }
 
+    // A refit's stage has the game's number for it: 256 for each refit up to it, and its place from 1.
     private void Names() {
-      for (int i = 0; i < (stages?.Count ?? 0); i++) {
-        string field = $"Ex{Construction}.stages[{i}]";
+      Names(stages, $"Ex{Construction}.stages", "", 0);
+      int refit = 0;
+      foreach (JToken r in RefitsOf(stages))
+        Names(
+          r["stages"] as JArray,
+          $"Ex{Construction}.refits[{refit}].stages",
+          $"{r["name"]}/",
+          (++refit * 256) + 1
+        );
+    }
+
+    private void Names(JArray? list, string path, string prefix, int first) {
+      for (int i = 0; i < (list?.Count ?? 0); i++) {
+        string field = $"{path}[{i}]";
         foreach (string key in new[] { "addElements", "removeElements" })
-          if (stages![i][key] != null)
+          if (list![i][key] != null)
             throw Fail(
               $"{field}.{key}",
               "stands beside attributes.layout, which holds a stage's elements"
             );
         if (
-          stages![i]["name"] is not JValue { Type: JTokenType.String } named
-          || (string?)named is not { Length: > 0 } name
+          list![i]["name"] is not JValue { Type: JTokenType.String } named
+          || (string?)named is not { Length: > 0 } own
         )
           throw Fail(
             $"{field}.name",
             "is missing; a layout refers to a stage by its name"
           );
+        string name = prefix + own;
         if (names.Contains(name))
           throw Fail($"{field}.name", $"stage '{name}' is named twice");
         names.Add(name);
+        built.Add((list[i], first + i));
       }
     }
 
@@ -405,6 +452,9 @@ public static class DefinitionLayouts {
         );
 
     private int Stage(JToken owner, string key) =>
+      built[Place(owner, key)].Point;
+
+    private int Place(JToken owner, string key) =>
       names.IndexOf((string)owner[key]!) is >= 0 and var index
         ? index
         : throw Fail(
@@ -443,11 +493,14 @@ public static class DefinitionLayouts {
     private JObject Row(JToken cell, (int X, int Y, int Z) at) {
       bool emptied = (bool?)cell["emptied"] ?? false;
       if (
-        emptied && (Of(cell, "collision").Any() || Of(cell, "selection").Any())
+        emptied
+        && Of(cell, "collision")
+          .Concat(Of(cell, "selection"))
+          .Any(b => RefitOf((string?)b["stage"] ?? "") == null)
       )
         throw Fail(
           $"{cell.Path}.emptied",
-          "cell has collision or selection boxes"
+          "cell has a collision or selection box that starts at no refit's stage"
         );
       var row = new JObject();
       foreach (
@@ -458,7 +511,10 @@ public static class DefinitionLayouts {
           ("particle", "particleCollisionBoxes"),
         }
       )
-        if (cell[key] != null || (emptied && key != "particle"))
+        if (
+          cell[key] != null
+          || (emptied && key != "particle" && cell["collision"] == null)
+        )
           row[name] = new JArray(Of(cell, key).Select(Spanned));
       if (Of(cell, "controls").Any())
         row["controls"] = new JArray(
@@ -516,15 +572,15 @@ public static class DefinitionLayouts {
     private void Draw(IEnumerable<JToken> drawn) {
       var seen = new HashSet<int>();
       foreach (JToken entry in drawn) {
-        int at = Stage(entry, "name");
+        int at = Place(entry, "name");
         if (!seen.Add(at))
           throw Fail(
             $"{entry.Path}.name",
             $"stage '{entry["name"]}' is listed twice"
           );
-        stages![at]["addElements"] = entry["elements"]!.DeepClone();
+        built[at].Entry["addElements"] = entry["elements"]!.DeepClone();
         if (entry["removes"] is JArray { Count: > 0 } removes)
-          stages[at]["removeElements"] = removes.DeepClone();
+          built[at].Entry["removeElements"] = removes.DeepClone();
       }
       for (int i = 0; i < names.Count; i++)
         if (!seen.Contains(i))

@@ -31,10 +31,10 @@ ONE_PART = "$p = [pscustomobject]@{ Parts = @([pscustomobject]@{ Name = 'rest'; 
 
 class Wide(Run):
     """A Run of `-Filter <filter> -Shards 2` over a manifest with `parts`; `found` is the display names the per-test
-    files of the run hold."""
+    files of the run hold. `whole` runs without a filter."""
 
     def __init__(self, filter=ALL, parts=PARTS, seconds=900, setups=("Rows",), memory=None, extra=", '-Shards', '2'",
-                 methods=METHODS, **kw):
+                 methods=METHODS, whole=False, **kw):
         manifest = {"partitions": {"A.Tests": {"parts": parts}}}
         if setups:
             manifest["affectedSetups"] = [{"class": c, "files": "x", "recordings": "y"} for c in setups]
@@ -56,7 +56,7 @@ class Wide(Run):
                         ran += [line.rstrip("\n").split("\t")[3] for line in t]
             return ran
 
-        super().__init__(f"'-Filter', '{filter}'" + extra, times=recorded(seconds, methods) if seconds else None,
+        super().__init__("" if whole else f"'-Filter', '{filter}'" + extra, times=recorded(seconds, methods) if seconds else None,
                          prepare=prepare, inspect=inspect, **kw)
 
     def shards(self):
@@ -69,6 +69,21 @@ class Wide(Run):
 @unittest.skipUnless(PWSH, "pwsh not found")
 @unittest.skipIf(sys.platform == "win32", "the dotnet stub is a shell script")
 class WideRunTests(unittest.TestCase):
+    def test_a_test_no_partition_runs_fails_the_unfiltered_run(self):
+        # Fails when an unfiltered run lists nothing: it then passes.
+        lost = "Mod.Tests.Rows.Case(row: lost)"
+        for extra in ("", lost):
+            r = Wide(whole=True, env_extra={"TEST_LIST_EXTRA": extra})
+            self.assertEqual(Counter(TESTS), Counter(r.found), r.out)
+            self.assertEqual(extra != "", f"{lost}: selected, and run by no test host" in r.out, r.out)
+            self.assertEqual(extra == "", "All 1 test run(s) passed." in r.out, r.out)
+
+    def test_an_unfiltered_run_whose_tests_cannot_be_listed_fails(self):
+        # Fails when a failed listing is taken for nothing to check.
+        r = Wide(whole=True, env_extra={"TEST_LIST_FAIL": "1"})
+        self.assertIn("its tests could not be listed", r.out)
+        self.assertNotIn("All 1 test run(s) passed.", r.out)
+
     def test_every_test_and_row_runs_in_exactly_one_part(self):
         # Fails when the `DisplayName!~` terms are left out of the last part: rows a and b then run twice.
         r = Wide(env_extra={"EXMOD_TEST_HOSTS": "far u@far 64 8"})

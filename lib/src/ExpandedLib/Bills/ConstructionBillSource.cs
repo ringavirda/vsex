@@ -14,6 +14,8 @@ namespace ExpandedLib.Bills;
 /// first stage, which a placed block stands at, is paid by the frame where there is one. A
 /// structure belongs to the block at its origin cell; any other block that draws the same structure is a
 /// part of it, its edge its own frame and stages alone.</summary>
+/// <remarks>A refit is an edge of its own under <c>domain:refit-name</c>, its diagram kept, and is no part of the
+/// machine's.</remarks>
 internal sealed class ConstructionBillSource : IBillSource {
   private const string RccBehaviorName = "ExRightClickConstructable";
   private const string StructureAttribute = "multiblockStructure";
@@ -37,6 +39,7 @@ internal sealed class ConstructionBillSource : IBillSource {
           .AsObject<MultiblockStructure>();
 
     var masonry = new Masonry(world);
+    var refits = new HashSet<string>();
     foreach (Block block in world.Blocks) {
       if (block?.Code == null)
         continue;
@@ -61,18 +64,7 @@ internal sealed class ConstructionBillSource : IBillSource {
       ) {
         if (stage.Optional)
           continue;
-        foreach (ExConstructionIngredient ing in stage.RequireStacks ?? [])
-          if (ing.Code != null)
-            inputs.Add(
-              new BillInput(
-                Wild(ing.Code.ToString()),
-                ing.Quantity,
-                BillUse.Consumed,
-                ing
-              )
-            );
-        if (!string.IsNullOrEmpty(stage.Tool))
-          GridBillSource.Keep(inputs, stage.Tool);
+        Take(inputs, stage);
       }
       if (structure != null && !IsPart(structure, block, structures.Keys)) {
         inputs.AddRange(Cells(structure, block, masonry));
@@ -87,9 +79,43 @@ internal sealed class ConstructionBillSource : IBillSource {
         "",
         stages == null ? "structure" : "construction"
       );
+      foreach (ExRefit refit in RefitLists.Shipped(block))
+        if (refits.Add(RefitLists.BillOf(refit)))
+          yield return RefitEdge(refit);
     }
     foreach (BillEdge edge in masonry.Edges)
       yield return edge;
+  }
+
+  private static void Take(List<BillInput> inputs, ExConstructionStage stage) {
+    foreach (ExConstructionIngredient ing in stage.RequireStacks ?? [])
+      if (ing.Code != null)
+        inputs.Add(
+          new BillInput(
+            Wild(ing.Code.ToString()),
+            ing.Quantity,
+            BillUse.Consumed,
+            ing
+          )
+        );
+    if (!string.IsNullOrEmpty(stage.Tool))
+      GridBillSource.Keep(inputs, stage.Tool);
+  }
+
+  private static BillEdge RefitEdge(ExRefit refit) {
+    var inputs = new List<BillInput>();
+    GridBillSource.Keep(inputs, refit.Diagram);
+    foreach (ExConstructionStage stage in refit.Stages)
+      Take(inputs, stage);
+    return new BillEdge(
+      refit.NameKey,
+      1,
+      BillDepartment.Erecting,
+      Sum(inputs),
+      [],
+      "",
+      "refit"
+    );
   }
 
   // A recipe may craft any side of a block; the block turned any way is made by it.

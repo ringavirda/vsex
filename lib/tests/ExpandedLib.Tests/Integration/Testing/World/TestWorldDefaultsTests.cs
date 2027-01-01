@@ -184,6 +184,23 @@ public class TestWorldDefaultsTests {
     Assert.Same(world.Air, world.GetBlock(Pos));
   }
 
+  // Fails when a replaced block is told of its removal while it still stands in the cell.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_removed_block_finds_its_successor_in_the_cell(bool air) {
+    var (world, block) = Recording(new TestWorld());
+    Block next = air
+      ? world.Air
+      : TestBlocks.Configure(new Block(), "test:next", 8);
+    if (!air)
+      world.Register(next);
+
+    world.Accessor.SetBlock(next.BlockId, Pos);
+
+    Assert.Same(next, block.FoundOnRemoval);
+  }
+
   // Fails when DoSetBlock ignores RunsRemovalHooks.
   [Fact]
   public void With_removal_hooks_off_SetBlock_runs_no_removed_hook() {
@@ -338,11 +355,13 @@ public class TestWorldDefaultsTests {
 
   private sealed class RecordingBlock : Block {
     public int Removed;
+    public Block? FoundOnRemoval;
     public IPlayer? BrokenBy;
     public float BrokenMultiplier;
 
     public override void OnBlockRemoved(IWorldAccessor world, BlockPos pos) {
       Removed++;
+      FoundOnRemoval = world.BlockAccessor.GetBlock(pos);
       base.OnBlockRemoved(world, pos);
     }
 

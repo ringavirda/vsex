@@ -29,6 +29,26 @@
             ]
           },
           { "addElements": ["top"] }
+        ],
+        "refits": [
+          {
+            "name": "constructfixture:lining",
+            "slot": "lining",
+            "diagram": "game:diagram-lining",
+            "stages": [
+              {
+                "requireStacks": [
+                  {
+                    "type": "item",
+                    "code": "game:burnedbrick-*",
+                    "storeWildCard": "brick",
+                    "allowedVariants": ["brown"],
+                    "quantity": 1
+                  }
+                ]
+              }
+            ]
+          }
         ]
       }
     }

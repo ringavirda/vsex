@@ -5,6 +5,7 @@ using ExpandedLib.Industry.Molten;
 using ExpandedLib.Registries;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 using IronIndustryExpanded.Structures.Furnaces.Lining;
+using IronIndustryExpanded.Structures.Furnaces.SmokeStack;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -14,7 +15,7 @@ namespace IronIndustryExpanded.Structures.Furnaces.Brickwork;
 /// <summary>
 /// A brick of the banded family, with no block entity. Its kind and side follow its place in an
 /// <see cref="ICourseRingOwner"/>'s ring, else its open faces; door corners and lined kinds stay as placed,
-/// thin kinds too outside a ring. It drops its plain brick, a door corner itself, a lined kind its lining too.
+/// the small band's kinds too outside a ring. It drops its plain brick, a door corner itself, a lined kind its lining too.
 /// </summary>
 [BlockRegister]
 public partial class BlockBandedBrick : Block, ICrowbarVerb, IClickPipelineHost {
@@ -57,9 +58,10 @@ public partial class BlockBandedBrick : Block, ICrowbarVerb, IClickPipelineHost 
     !(inside?.Contains(pos.AddCopy(face)) ?? false)
     && IsClear(blocks, pos, face);
 
-  /// <summary>The rectangle of the course of banded and hooped bricks holding <paramref name="pos"/>, or null when it is no rectangle.</summary>
+  /// <summary>The rectangle of the course of banded and hooped bricks holding <paramref name="pos"/>, or null when it is no rectangle; in a smoke stack's base the rectangle is the base's own.</summary>
   internal static CourseRect? CourseAt(IBlockAccessor blocks, BlockPos pos) =>
-    BrickCourse.RectOf(
+    SmokeStackCourse.BaseRect(blocks, pos)
+    ?? BrickCourse.RectOf(
       pos,
       p =>
         blocks.GetBlock(p) is BlockBandedBrick or BlockHoopedBrick
@@ -82,7 +84,7 @@ public partial class BlockBandedBrick : Block, ICrowbarVerb, IClickPipelineHost 
     ItemStack? byItemStack = null
   ) {
     base.OnBlockPlaced(world, blockPos, byItemStack);
-    Settle(world, blockPos);
+    Settle(world, blockPos, paid: true);
   }
 
   public override void OnNeighbourBlockChange(
@@ -92,13 +94,16 @@ public partial class BlockBandedBrick : Block, ICrowbarVerb, IClickPipelineHost 
   ) {
     base.OnNeighbourBlockChange(world, pos, neibpos);
     Settle(world, pos);
+    if (BandedBrick.IsPicked(Kind) && neibpos.Y == pos.Y)
+      Rejoin(world, neibpos);
     if (BandedBrick.IsLined(Kind))
       LiningAct.CloseCorner(world, neibpos);
   }
 
-  /// <summary>Exchanges this block for the brick of the kind and side its place in an owner's ring gives, else its neighbours pick; server only. A plain brick on a lining corner stays plain.</summary>
-  internal void Settle(IWorldAccessor world, BlockPos pos) {
-    bool thin = Kind is BandedBrick.Thin or BandedBrick.ThinCorner;
+  /// <summary>Exchanges this block for the brick of the kind and side its place in an owner's ring gives, else its neighbours pick; server only. A plain brick on a lining corner stays plain. The last strap of a course stays though its brick is closed in: a course with none holds no band, see <see cref="PaidIron"/>.</summary>
+  /// <param name="paid">Whether the brick takes the look its place gives though no other cell of its course wears the band.</param>
+  internal void Settle(IWorldAccessor world, BlockPos pos, bool paid = false) {
+    bool thin = BandedBrick.IsThin(Kind);
     if (
       world.Side != EnumAppSide.Server
       || !(thin || BandedBrick.IsPicked(Kind))
@@ -108,7 +113,7 @@ public partial class BlockBandedBrick : Block, ICrowbarVerb, IClickPipelineHost 
     )
       return;
     CourseRing? ring = CourseRing.Owned(world.BlockAccessor, pos);
-    if (ring == null && thin)
+    if (thin && (ring == null || CourseJoins.Draw(world, pos)))
       return;
     (string kind, string side) =
       ring?.Wears(pos, thin)
@@ -116,11 +121,69 @@ public partial class BlockBandedBrick : Block, ICrowbarVerb, IClickPipelineHost 
     Block? next = world.GetBlock(
       new AssetLocation(BandedBrick.Code(kind, Brick, side))
     );
-    if (next == null || next.BlockId == BlockId)
+    if (
+      next == null
+      || next.BlockId == BlockId
+      || !paid
+        && !thin
+        && (Kind == BandedBrick.Plain || kind == BandedBrick.Plain)
+        && !BrickUnhoop.WearsBand(world.BlockAccessor, pos, others: true)
+    )
       return;
     world.BlockAccessor.ExchangeBlock(next.BlockId, pos);
     world.BlockAccessor.MarkBlockDirty(pos);
   }
+
+  // Straps the laid brick at a cell when it closes a course whose other bricks all wear the band; that band is still
+  // the only one the course gives back.
+  private static void Rejoin(IWorldAccessor world, BlockPos at) {
+    IBlockAccessor blocks = world.BlockAccessor;
+    if (
+      world.Side != EnumAppSide.Server
+      || BandedBrick.BrickOf(blocks.GetBlock(at).Code.Path) is not { } brick
+      || !ItemBand.InCourse(blocks, at)
+    )
+      return;
+    List<BlockPos>? course = FurnaceCourse.ForIron(
+      blocks,
+      at,
+      p => ItemBand.InCourse(blocks, p),
+      foreign =>
+        BrickCourse.Find(at, p => ItemBand.InCourse(blocks, p) && !foreign(p))
+    );
+    if (
+      course == null
+      || BrickCourse.Outline(course, p => blocks.GetBlock(p).BlockId != 0)
+        is not { } outline
+    )
+      return;
+    List<BlockPos> others = [.. outline.Where(p => !p.Equals(at))];
+    if (
+      others.Count == outline.Count
+      || !others.All(p => IsInBand(blocks, p))
+      || !others.Any(p => BrickUnhoop.Worn(blocks, p) == CourseIron.Band)
+    )
+      return;
+    (string kind, string side) = Pick(
+      blocks,
+      at,
+      SmokeStackCourse.BaseRect(blocks, at) ?? BrickCourse.RectOf(course)
+    );
+    if (
+      kind == BandedBrick.Plain
+      || world.GetBlock(new AssetLocation(BandedBrick.Code(kind, brick, side)))
+        is not { } strapped
+    )
+      return;
+    blocks.ExchangeBlock(strapped.BlockId, at);
+    blocks.MarkBlockDirty(at);
+  }
+
+  /// <summary>Whether the cell at <paramref name="pos"/> is of a banded course: it wears the band, or is a banded
+  /// brick with no side open to show it.</summary>
+  internal static bool IsInBand(IBlockAccessor blocks, BlockPos pos) =>
+    BrickUnhoop.Worn(blocks, pos) == CourseIron.Band
+    || blocks.GetBlock(pos) is BlockBandedBrick { Kind: BandedBrick.Plain };
 
   private static readonly ClickPipeline BrickClicks =
     new ClickPipeline().Before("unhoop", Unhoop);
@@ -192,6 +255,38 @@ public partial class BlockBandedBrick : Block, ICrowbarVerb, IClickPipelineHost 
         LiningDrop(world, Kind == BandedBrick.LinedCorner ? 3 : 1),
       ]
       : [BaseStack(world)];
+
+  /// <summary>Breaks the brick; its course keeps one iron or drops it, see <see cref="PaidIron"/>.</summary>
+  public override void OnBlockBroken(
+    IWorldAccessor world,
+    BlockPos pos,
+    IPlayer? byPlayer,
+    float dropQuantityMultiplier = 1f
+  ) =>
+    PaidIron.Break(
+      world,
+      pos,
+      byPlayer,
+      () => base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier)
+    );
+
+  /// <summary>Takes the brick in a blast; its course keeps one iron or drops it on the next tick.</summary>
+  public override void OnBlockExploded(
+    IWorldAccessor world,
+    BlockPos pos,
+    BlockPos explosionCenter,
+    EnumBlastType blastType,
+    string ignitedByPlayerUid
+  ) {
+    PaidIron.Explode(world, pos);
+    base.OnBlockExploded(
+      world,
+      pos,
+      explosionCenter,
+      blastType,
+      ignitedByPlayerUid
+    );
+  }
 
   /// <summary>The first stack of <see cref="GetDrops"/>.</summary>
   public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos) =>

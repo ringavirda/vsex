@@ -1,7 +1,7 @@
 [
   {
     "name": "Crop Shear (from diagram)",
-    "ingredientPattern": "WB_,TRP",
+    "ingredientPattern": "WBF,TRP",
     "width": 3,
     "height": 2,
     "attributes": {
@@ -25,10 +25,15 @@
         "code": "iiex:cast-shear-bladestandard",
         "quantity": 1
       },
+      "F": {
+        "type": "item",
+        "code": "iiex:cast-shear-sideframes",
+        "quantity": 1
+      },
       "T": {
         "type": "item",
         "code": "iiex:bolt",
-        "quantity": 3
+        "quantity": 5
       },
       "R": {
         "type": "item",
@@ -37,12 +42,12 @@
         "allowedVariants": [
           "iron"
         ],
-        "quantity": 12
+        "quantity": 2
       },
       "P": {
         "type": "item",
         "code": "iiex:turnedrod-iron",
-        "quantity": 1
+        "quantity": 2
       }
     }
   }

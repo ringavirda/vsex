@@ -21,6 +21,8 @@ public static partial class HelpLaw {
 
   private const int MaxLength = 32;
 
+  private const int MaxWords = 7;
+
   private static readonly string[] KeyWords =
   [
     "click",
@@ -52,6 +54,10 @@ public static partial class HelpLaw {
   [GeneratedRegex(@"\([^()]*\)")]
   private static partial Regex Brackets();
 
+  // A lang key with no text shows as itself, a colon with no space after it.
+  [GeneratedRegex(@":(\s|$)")]
+  private static partial Regex ColonClause();
+
   [GeneratedRegex(@"\{[^}]*\}")]
   private static partial Regex Placeholders();
 
@@ -77,7 +83,7 @@ public static partial class HelpLaw {
   /// no code, tree, drop or hand and gives the player nothing but an ingame error; and the same
   /// line on a part or a box with no id. A refused empty-hand click that changes nothing exempts a
   /// control, so a control that takes a held item only is not asked for a line. Lines are
-  /// de-duplicated per control, action and face; the rotate line of a network node is not judged. Each line offered, of either button, is also read as text (rows HT1 to HT8: at most 32 visible characters, no comma, "or", digit, bracket, key word, "when", "while" or "if", and no requirement word outside the one exempt parenthesis) and as an icon (HI1 to HI3: no tool word on a line that shows no stacks, and no shown stack's name in the words). A line may end in one exempt parenthesis, "(hold)" or "(tool in off hand)", which none of these rows but HI3 read. A line naming the hotkey "sneak" or "sprint", the body's keys, is a finding too.</remarks>
+  /// de-duplicated per control, action and face; the rotate line of a network node is not judged. Each line offered, of either button, is also read as text (rows HT1 to HT10: at most 32 visible characters and 7 words, no comma, colon, "or", digit, bracket, key word, "when", "while" or "if", and no requirement word outside the one exempt parenthesis) and as an icon (HI1 to HI3: no tool word on a line that shows no stacks, and no shown stack's name in the words). A line may end in one exempt parenthesis, "(hold)" or "(tool in off hand)", which none of these rows but HI3 read. A line naming the hotkey "sneak" or "sprint", the body's keys, is a finding too.</remarks>
   /// <param name="world">A world holding every variant of the blocks judged and exlib's structure
   /// filler (<see cref="BlockLaws.Run"/> stands one).</param>
   /// <param name="domain">The domain whose blocks are judged.</param>
@@ -365,10 +371,10 @@ public static partial class HelpLaw {
 
   /// <summary>The text rows a help line's visible text breaks: HT1 at most 32 characters, HT2 no
   /// comma, HT3 no "or", HT4 no digit, HT5 no bracket, HT6 no key word, HT7 no "when", "while" or
-  /// "if", HT8 no requirement word outside brackets.</summary>
+  /// "if", HT8 no requirement word outside brackets, HT9 no colon, HT10 at most 7 words.</summary>
   /// <param name="visible">The line's en text with VTML tags removed.</param>
   /// <param name="tools">The lowercased tool words; an off-hand parenthesis names one.</param>
-  /// <returns>The ids HT1 to HT8 of the rows broken, none for a clean line.</returns>
+  /// <returns>The ids HT1 to HT10 of the rows broken, none for a clean line.</returns>
   public static List<string> TextFindings(
     string visible,
     IReadOnlySet<string> tools
@@ -392,6 +398,12 @@ public static partial class HelpLaw {
     string unbracketed = Brackets().Replace(body, " ");
     if (RequirementWords.Any(w => HasWord(unbracketed, w)))
       rows.Add("HT8");
+    if (ColonClause().IsMatch(body))
+      rows.Add("HT9");
+    if (
+      body.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > MaxWords
+    )
+      rows.Add("HT10");
     return rows;
   }
 

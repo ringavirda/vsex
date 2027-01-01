@@ -3,23 +3,21 @@ title: Calipers
 covers: ["iiex:calipers-*"]
 ---
 
-Two bowed legs on a rivet, for checking a part against its size. They are held in the active hand for the measuring
-steps of vice work at the [[Vice Bench]]. They cut nothing, so they wear slowly: a finished check costs them a point of
-durability only one time in ten.
+When you finish a casting by hand, you have to check now and then whether it's the right size yet, and that's what calipers are for. You use them at the vice of the [[vice bench]]. When the bench asks for calipers, hold them in your main hand and hold right click on the part. A few parts that you put together on the bench from a diagram need them as well: the bolt cutter, the spindle set of the lathe and the crank set of the shaping machine.
 
-| Calipers | Forged from | Durability | Checks, on average |
+They last a long time, because a check only wears them one time in ten.
+
+| Calipers | You forge them from | Durability | Checks, on average |
 |---|---|---|---|
-| Calipers - Iron | 1 iron ingot | 100 | 1000 |
-| Calipers - Meteoric Iron | 1 meteoric iron ingot | 120 | 1200 |
+| Iron calipers | 1 iron ingot | 100 | 1000 |
+| Meteoric iron calipers | 1 meteoric iron ingot | 120 | 1200 |
 
-## What it is used on
+## Where you need them
 
-At the vice: the Turned Iron Rod, the Brass Bush, the Pinion, the Spur Gear, the Cast Iron Bevel Gear, the cast pulleys, and the ring shrouds, shuttles and belly
-helve parts.
+You need them for gears and line gears, pulleys, the hand wheel, the feed screw you make from an iron rod, and the brass bush. You also need them for parts of the breast wheel, the flywheel, the belly helve, the rolling mill, the lathe, the drilling machine and the shaping machine.
 
 ## What goes wrong
 
-**The calipers are gone.** They used their last point of durability on the check just finished, and that check still
-counts. Bring another pair for the next one.
+**The calipers are gone.** They broke on the check you just finished. The check still counts, so you only need a new pair for the next one.
 
-**The anvil does not offer the plan.** Only iron and meteoric iron ingots make calipers. Steel does not.
+**The anvil doesn't offer them.** You can only forge calipers from iron or meteoric iron. Steel doesn't work.

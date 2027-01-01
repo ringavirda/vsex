@@ -118,13 +118,7 @@ public partial class BlockColdBlastTop
         .CreativeCommon("*-n")
         .HandbookPage("iiex-blastfurnace")
         .Layout("iiex:furnace/coldblasttop")
-        .FillerOffsets(
-          Footprint.Derive(
-            ColdBlastFurnaceLayout.Draw,
-            "iiex:furnace-coldblasttop",
-            ColdBlastFurnaceLayout.Parts
-          )
-        )
+        .FillerOffsets(Footprint)
         .MultiblockLayout(ColdBlastFurnaceLayout.Draw)
         .Attribute(
           "multiblockOutlineVariant",

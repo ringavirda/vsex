@@ -149,6 +149,11 @@
           "items": {
             "$ref": "#/$defs/reach"
           }
+        },
+        "attachFaces": {
+          "description": "The faces of the cell, north frame, another block may be placed against with a plain right click: letters of neswud, each once; empty for none. On the cell [0, 0, 0] they are the principal's own; on any other they stand in place of the definition's allowAttach.",
+          "type": "string",
+          "pattern": "^(?!.*(.).*\\1)[neswud]*$"
         }
       }
     },

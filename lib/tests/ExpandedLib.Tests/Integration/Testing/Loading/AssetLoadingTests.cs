@@ -306,6 +306,64 @@ public class AssetLoadingTests {
     Assert.True(last.Disposed);
   }
 
+  // A built mod of modid "othername" whose output folder holds its modinfo.json and a copy of a sample's
+  // assembly under each of the names.
+  private static void LoadModWithDlls(TestWorld world, params string[] names) {
+    string root = Directory
+      .CreateTempSubdirectory("exlib-mod-assembly-test-")
+      .FullName;
+    try {
+      string output = Path.Combine(root, "bin", "Debug", "Mods", "mod");
+      Directory.CreateDirectory(output);
+      foreach (string folder in new[] { root, output })
+        File.WriteAllText(
+          Path.Combine(folder, "modinfo.json"),
+          """{ "type": "code", "modid": "othername", "version": "1.0.0" }"""
+        );
+      string built = Directory
+        .EnumerateFiles(
+          Path.Combine(RepoPaths.Mod("rivetedpipes"), "src", "bin"),
+          "rivetedpipes.dll",
+          SearchOption.AllDirectories
+        )
+        .First();
+      foreach (string name in names)
+        File.Copy(built, Path.Combine(output, name));
+      world.LoadAssets(root);
+    } finally {
+      Directory.Delete(root, recursive: true);
+    }
+  }
+
+  // Fails when a dll not named by the modid is not taken for the mod's own.
+  [Fact]
+  public void The_only_dll_beside_the_modinfo_is_the_mods_assembly() {
+    using var world = new TestWorld();
+
+    LoadModWithDlls(world, "Pipes.dll");
+
+    Assert.Contains(
+      world.LoadedSystems,
+      s => s.GetType().Name == "RivetedPipesModSystem"
+    );
+  }
+
+  // Fails when a folder of two dlls has its first taken (mutant: Count() >= 1 in FindModAssembly), or one of
+  // none is passed over.
+  [Theory]
+  [InlineData]
+  [InlineData("Pipes.dll", "Valves.dll")]
+  public void No_dll_or_two_beside_the_modinfo_is_refused(params string[] names) {
+    using var world = new TestWorld();
+
+    InvalidOperationException thrown = Assert.Throws<InvalidOperationException>(
+      () =>
+        LoadModWithDlls(world, names)
+    );
+
+    Assert.Contains("No 'othername.dll'", thrown.Message);
+  }
+
   // Fails when a vanilla load leaves the thread pool without a logger. The logger is process-wide
   // and parallel loads need it, so the test never clears it.
   [Fact]

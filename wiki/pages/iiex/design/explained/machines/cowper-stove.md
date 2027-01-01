@@ -1,104 +1,85 @@
 ---
 public: true
 mods: [iiex]
-stage: "Hot blast"
-order: 580
-covers: ["siex:cowperstove-intake-*", "siex:cowperstoveheatsink*"]
+stage: "The blast furnace"
+order: 470
 ---
 
 # Cowper stove
 
-A Cowper stove is a tall iron cylinder full of brick, with no fire of its own and nothing moving inside it. It burns the
-furnace's waste gas until the brick is hot, then the gas is shut off and the blast is sent through the same brick. How to run the
-game's stoves is in the hot blast guide, and why a hot blast saves so much fuel is on
-[Hot blast: why heating the air saves fuel](../practices/hot-blast.md). This page is about the stove itself. The game's
-gas-fired stove is not in the alpha, and it has no finished drawing to show.
+A blast furnace needs far less coke when the air blown into it is hot, and [the hot blast page](../practices/hot-blast.md) tells why. The Cowper stove is what heats that air. It is an iron tower full of brick, which is first made red hot with the furnace's own gas and then gives its heat to the air. It isn't in the game yet. It belongs to the steel mod that is planned to follow this one, and we haven't drawn it. This page is about how brick took over from iron pipes, how a stove was worked, and what we mean to keep of it.
 
-![Stoves of Blast Furnace 5 at Duisburg-Nord: tall plate cylinders under domes, standing in a row beside the plant.](images/explained-cowper-stove-row.jpg)
-![The shell at Hattingen, close to. Plate rings riveted edge to edge, air-tight, because the blast inside is at furnace pressure (Johnson Construction p. 192). The brick inside is what does the work.](images/explained-cowper-stove-shell.jpg)
+## What iron pipes could stand
 
-![Cowper's stove in section, Bauerman's Fig. 13 (Bauerman p. 168), run twice. On gas, gas and air meet under the central shaft A, burn up it, cross under the dome and go down through the stacked brick, leaving the heat behind, to the chimney. Bauerman gives about two hours for the charge to reach a uniform strong red heat (Bauerman p. 169). On blast the same way is run backwards: cold air comes up through the hot brick, turns under the dome and falls down the shaft to the hot-blast valve and the furnace. The brick nearest the dome is the hottest, and the air passes it last.](images/explained-cowper-stove-cycle.jpg)
+The first stoves were a nest of iron pipes in a brick chamber. A fire burned around the pipes, and the air went through them on its way to the furnace (Johnson Construction p. 191).
 
-![A pair at work from above, Bauerman's Fig. 14 (Bauerman p. 170), S and O marking each valve shut or open. The right-hand stove is on gas, burning toward the chimney C. The left-hand one is on blast, and its hot air goes out by the main at the bottom. Swap the two valve sets and the stoves change jobs. Nothing here moves by itself: the stove tender turned the valves (Johnson Construction p. 228).](images/explained-cowper-stove-pair.jpg)
+The air could never get hotter than the iron around it, and the iron didn't last much above 480 C. If the fire was left burning with no air passing to cool them, they could be "completely destroyed in a period of an hour or two" (Johnson Construction p. 191).
 
-## Why the blast could not simply run through iron pipes
+They wasted heat too. In one common kind, the Durham stove, the smoke had to go up the chimney at 650 C or more, and over half of the heat in the gas went with it (Johnson Construction p. 226).
 
-The first hot-blast stoves ran the air through iron pipes over a fire (Johnson Construction p. 191). The air could only be as hot as the pipe could stand, and
-the pipe gave out at about 900 degrees F; fired with no blast passing through to cool them, the pipes could be destroyed in an hour or two (Johnson Construction p. 191).
+## Siemens' brick at a blast furnace
 
-Brick stands far hotter. The idea of storing heat in brick and passing the gases through it in turn came from the Siemens regenerator, first used on
-furnaces melting crucible steel (Johnson Construction pp. 191-192). There the checkers differed from the atmosphere by only a few inches of water, and masonry was tight enough (Johnson Construction p. 192). On a blast furnace the blowing engines could not handle air
-already at 1000 degrees F or so, so the blast has to be compressed first and heated afterwards, and the stove has to hold the full blast pressure (Johnson Construction p. 192). That is why the shell is
-riveted plate and the top is domed, and why the hot brick stands inside a sealed drum rather than in a masonry chamber as in a steel furnace.
+Brick can stand far more heat than iron, and William Siemens had found a way to use it. In his furnaces for melting steel, the hot waste gas went through a chamber of loosely stacked brick and heated it. Then the gas was turned away, and cold air was drawn through the same brick and took the heat out again. The [open-hearth furnace](open-hearth-furnace.md) works like this.
 
-A furnace also makes gas that is combustible but not hot, where a steel furnace's waste is hot and already burned. So a stove needs a burner and a combustion
-space of its own, and four openings in all: the gas burner, the stack, the cold blast and the hot blast (Johnson Construction p. 192). Each opens and shuts at frequent
-intervals against temperatures that destroy metal, so the metal round them had to be water-cooled (Johnson Construction p. 192); the hot-blast valve in Bauerman was cast iron with double walls, water-cooled
-"like an ordinary hot blast twyer" (Bauerman p. 169).
+He proposed the same for the blast, and Lowthian Bell tried it at the Clarence ironworks near Middlesbrough. The gas from a blast furnace is full of dust, though, and the dust settled in the brick. The stoves brought no gain, and they were given up (Percy p. 428).
 
-![The stack of brick, Bauerman's Fig. 15 (Bauerman p. 170). Fire-bricks are set in courses so that "a large number of small rectangular openings" are left between them (Bauerman p. 168). The channels are the point: the more brick face the gas can touch, the more heat a stove stores from it and hands back.](images/explained-cowper-stove-bricks.jpg)
+Edward Cowper's stoves did better. Percy's book was already in type when Cowper told him that they had worked at Ormesby, also near Middlesbrough, for more than two years. Each ton of iron took about 250 kg less coke there, the furnace made over a third more iron, and the blast was "considerably above redness" (Percy p. 428). The books don't agree on who was first, though. Johnson gives the idea to Whitwell (Johnson Construction p. 191), and for Bauerman Whitwell's stove is the later one (Bauerman p. 169).
 
-The return for all this was heat that a pipe stove threw away. Gas left a Cowper's chimney at not much above the boiling point of water, 100 to 120 C, while the blast was visibly red-hot and melted antimony with ease,
-700 to 800 C (Bauerman p. 169). A parallel-current pipe stove of the Durham type had to send its chimney gases off at twelve hundred degrees or more, which lost over 50% of the heat in the gas (Johnson Construction p. 226). Johnson puts the blast from
-a firebrick stove at about 50% hotter than from pipes (Johnson Construction p. 192).
+## Up the shaft and down through the brick
 
-## Tall, then taller
+![Cowper's stove in section (Bauerman p. 168, Fig. 13), shown twice. Left, on gas: gas and air enter at the foot, the flame goes up the middle shaft, turns under the dome and goes down through the brick to the chimney. Right, on blast: cold air rises through the hot brick, turns under the dome and goes down the middle shaft to the furnace.](images/explained-cowper-stove-cycle.jpg)
 
-![A McClure three-pass stove, from Johnson's book of 1917 (Johnson Construction p. 202, Figs. 130 to 133). Fig. 130 is the section: the combustion flue runs up the middle, the checker rings stand round it and the stove's own stack sits on the dome. Figs. 131 and 132 are plans, and Fig. 133 the brickwork cut open. By then a stove stood four or five times as tall as it was wide; the early stoves were wide for their height (Johnson Construction p. 200).](images/explained-cowper-stove-mcclure.jpg)
+A round shaft stands in the middle of the stove and is open at the top. All around it the space is filled with fire-brick, stacked so that "a large number of small rectangular openings" are left between them (Bauerman p. 168). That way the gas touches a great deal of brick as it passes.
 
-The early firebrick stoves were wide and had four passes of gas up and down. As the fourth pass was found to add little, and each pass cost space for walls, the count came down to three, to two and finally to one, while the stove grew to four or five times its diameter (Johnson Construction p. 200). In
-Johnson's rule of thumb a stove stands about as wide as the furnace bosh, and at least as tall as the furnace, up to 20 to 25% more (Johnson Construction p. 228).
+![The brickwork inside (Bauerman p. 170, Fig. 15), in two views: fire-bricks laid in courses with small openings left between them.](images/explained-cowper-stove-bricks.jpg)
 
-![A cylindrical stove top, Johnson's Fig. 161 (Johnson Construction p. 223), two views. Every section of the shell should be circular to resist deformation under pressure, and this top is cylindrical lying on its side: costly to fit, and it was liable to give out along the square corners where it met the body, so stoves went over to conical or spherical tops (Johnson Construction p. 223).](images/explained-cowper-stove-domes.jpg)
+The flame comes down from the dome, so the top of the brick gets hot first, and the heat works its way down. After about two hours all of it is at "a uniform strong red heat" (Bauerman p. 169). Then the gas is shut off and the cold blast is let in from below. It goes the opposite way, so it meets the hottest brick last. When only the top few layers still glow, it is time for gas again (Bauerman p. 169).
 
-## Dust
+Very little heat was lost this way. The smoke left at 100 to 120 C, hardly hotter than boiling water, while the blast came out at 700 to 800 C (Bauerman p. 169).
 
-The brick's first enemy was the dust the gas carried out of the furnace. Percy records a trial of Siemens's own brick stoves at the Clarence Iron-works: great inconvenience from the dust in the regenerative chambers, no advantage from the heat, and the stoves were abandoned (Percy p. 428). A footnote added while his book was in type has the answer: Cowper told him his stoves had worked for upwards of
-two years at Cochrane and Co.'s Ormesby works, with a saving of 5 cwt of coke a ton of iron and a make up by more than a third, and the blast "considerably above redness" (Percy p. 428).
+## A tower that holds the blast
 
-The problem did not go away. Bauerman says the small rectangular openings are the reason for Whitwell's plain walls: the piles of brick "are liable to become choked by the deposit of flue dust" (Bauerman pp. 169-170). Johnson's 9-inch checker openings were kept wide because anything smaller could not be kept open with gas that dirty, and the dust that settled on the brick was a good non-conductor. He had the walls of a combustion chamber slag away and last only eight or nine months (Johnson Construction p. 224). Cleaning meant cooling the stove until men could go into the dome and drop weights through the checkers on a rope or chain, and the stove stayed out of use for one to two weeks (Johnson Construction p. 224).
+In a steel furnace the chimney draws the air through the brick, and the pressure is so small that plain masonry is tight enough. Into a blast furnace the air has to be pushed, and the [blowing engine](blowing-machines.md) can't take in air that is already hot. So the air is pressed first and heated afterwards, and the stove has to hold the full pressure of the blast. This is why it is a round drum of iron plates riveted together, with a dome on top (Johnson Construction p. 192).
 
-## How many stoves
+The gas was another difference. What comes out of a steel furnace has already burned, and it is hot. Blast furnace gas is not very hot, but it burns well, so the stove needed a burner and a place for the flame. Together with the chimney and the two pipes for the blast that made four openings, and each had to close tight in a heat that spoils metal (Johnson Construction p. 192). Bauerman's valve for the hot blast was a hollow iron casting with water running through it (Bauerman p. 169).
 
-![Who is on gas and who is on blast, drawn from Johnson (Johnson Construction pp. 226-227). Four stoves give "three hours on gas for one on blast", and five give three hours on gas and two on blast, two stoves blowing at once. For two and three stoves Johnson gives only the share, so the hour marks there are laid on from the four-stove row. Each extra stove lengthens the time on gas and shortens what each stove must give.](images/explained-cowper-stove-turns.png)
+## How many stoves?
 
-A firebrick stove cannot heat and blow at once, so one stove is impossible. Bauerman, writing while they were new, calls two necessary to keep the blast continuous (Bauerman p. 169). Practice left that behind: "Less than three are never contemplated, four is only ordinary good practice," and five had given extremely satisfactory results at some plants (Johnson Construction p. 226).
+A stove can't take in heat and give it out at once, but the furnace needs its air all the time. So there had to be at least two, one on gas while the other was on blast.
 
-Each stove begins its turn hot and cools as it works, so the blast sags until the next stove takes over. The blast fell some 50 to 150 degrees F between putting a stove on and taking it off, depending on the number of stoves and how they are handled (Johnson Construction p. 228), and with only two stoves "these variations are so great as to cause serious irregularities" in the furnace (Johnson Construction p. 226). A third stove doubles the relative time on gas and allows a "soaking heat", and a fourth lets one be away for repair while three keep the work going (Johnson Construction p. 226). Works could also mix a little cold blast into the hot main to trim the peak, at the price of holding the blast at its lowest temperature and of constant attention from the stove tender (Johnson Construction p. 228).
+![Two stoves seen from above (Bauerman p. 170, Fig. 14), with the chimney C behind them. The letters S and O mark each valve shut or open. The left stove is on blast, the right one on gas.](images/explained-cowper-stove-pair.jpg)
 
-## Period basis, and what is the game's own
+The first works did run with two, and the trouble was that a stove cools for as long as it blows. The blast got colder and colder until the next change, and the differences were "so great as to cause serious irregularities in the work of the furnace" (Johnson Construction p. 226).
 
-- Period: a plate cylinder under a dome, filled with stacked firebrick, with a central flue where the gas burned, and valves for gas, air, chimney, cold blast and hot blast, turned by hand on a schedule (Bauerman pp. 167-170, Johnson Construction pp. 192, 202). Planned in the game: a tall stove drawn this way, brick checkers in a riveted plate shell, four to five diameters tall, and at least as high as the hot furnace (Johnson Construction pp. 200, 228).
-- Period: two stoves at first, three the least that held the blast, four the ordinary plant (Johnson Construction p. 226). The game plans the reverse order. Heating takes about twice as long as blowing, so three stoves run one on blast and two on gas, and two stoves let the blast visibly sag between swaps. The number is never stated in the game: it falls out of watching the blast.
-- Period: the gas came from the furnace and carried its dust with it (Percy p. 428, Johnson Construction p. 224). The game plans a dust catcher on the furnace exhaust, whose dust goes back into the burden, and a full catcher chokes the gas and leaves the stoves cold.
-- The game's own: swapping stays with the player on valves, as it was with the stove tender (Johnson Construction p. 228), and there is no switch on the stove. A proposed change reduces a bank's swap to one reversing lever.
-- The game's own: a stove hot enough inside lights its gas by itself, and a cold one needs a torch through a side hatch, with the gas already flowing. The game takes about 600 to 650 C as the temperature at which the gas lights. The pages read for this article do not say how a cold firebrick stove was first lit, or at what temperature. The pipe stoves in Bauerman kept a small fire by the jets so the gas could not go out and let air back into the main (Bauerman p. 167).
-- The game's own: dust does not clog the checkers and no one is sent in with weights, and the gas is neither poisonous nor explosive.
-- The game's own, as it stands today: the shipped stove burns nothing. It soaks heat out of the furnace exhaust piped into it, stores it in metal heat sinks rather than brick, and hands it to the blast. A coal pile below the intake, unburnt and never used up, sets how fast it charges, and two stoves are swapped by valves. All of this goes when the gas-fired stove is built. See [vanilla against reality](../../foundations/vanilla-against-reality.md) for what the base game has in its place: no blast furnace and no hot blast.
+With a third stove each one could stay on gas twice as long as on blast. The heat had time to soak deep into the brick, and the blast fell much more slowly. A fourth was there so that one could be shut down for repair. By 1917 "less than three are never contemplated, four is only ordinary good practice" (Johnson Construction p. 226). Even then the blast fell by 30 to 80 degrees between one change and the next (Johnson Construction p. 228).
 
-## The numbers
+## The dust
 
-"Planned" is the design; the rest is what the shipped stove does now. Scaling is explained on [the scaling page](../../foundations/how-we-scale.md); sizes are in [blocks at the game's scale](../../foundations/scale-and-units.md).
+The dust that had spoiled the trial at Clarence never quite went away. Cowper led the gas through a large chamber first, full of shallow iron trays. The gas slowed down in there and dropped its dust on the trays, which could be washed clean with a jet of water (Bauerman p. 231).
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Hot blast from a brick stove | 700 to 800 C (Bauerman p. 169) | Period figure at face value | Planned 700 to 800 C; the shipped stove stores up to 1,240 C and is swapped below 800 C |
-| Hot blast from an iron-pipe stove | 850 to 1000 F, limit of the pipes about 900 F (Johnson Construction pp. 191-200) | Period figure rounded | Planned about 500 C, a second stove type |
-| What a hot blast is worth to the hearth | Hot blast changes the heat at the tuyere, no single figure (see [the numbers](../numbers/blast-and-heat.md)) | The game's own heat sum | 0.35 C of hearth heat a degree of blast above the air; 950 C blast adds 325.5 C on a 20 C day; planned 700 to 800 C blast adds 238 to 273 C |
-| Time on gas against on blast | Two thirds on gas with three stoves, three hours to one with four (Johnson Construction p. 226) | The three-stove share, as a fixed rule | Planned heating about twice as slow as blowing |
-| Stove count | Two at first, three the least, four ordinary, five at the best plants (Johnson Construction p. 226) | Follows from the fixed heating rate | Planned 2 sags, 3 steady, 4 with one in reserve; the shipped stove runs in pairs |
-| Size | Height four or five diameters (Johnson Construction p. 200), wide as the bosh, tall as the furnace or a little over (Johnson Construction p. 228) | Whole blocks | Planned about 3 blocks across and 11 to 12 tall |
+American works took the dirty gas as it was. They left openings of about 23 cm in the brick, because smaller ones choked. Even so, the dust lay on the brick and kept the heat out of it. From time to time a stove had to be cooled until men could climb into the dome, and they knocked the dust down with weights on a rope. The stove was out of use for one to two weeks (Johnson Construction p. 224).
 
-## Open, and what you can tell us
+## Fewer turns and taller stoves
 
-The books disagree on who deserves the credit, and none gives the date of the first working blast-furnace stove. Johnson gives the regenerator's application to the blast furnace to Whitwell (Johnson Construction p. 191), where Bauerman calls it Cowper's stove and calls Whitwell's a later, simpler form (Bauerman pp. 169-170), and Percy reports Siemens's own trial failing before Cowper's success at Ormesby (Percy p. 428). If you have a source that dates the first stove that worked on a blast furnace, we would like to read it.
+The early brick stoves were wide and low. Walls inside sent the gas up and down four times before it left. The fourth turn often added very little, and every wall took room from the brick, so later stoves had three turns or two. By then they stood four or five times as tall as they were wide (Johnson Construction p. 200), and at least as tall as the furnace itself (Johnson Construction p. 228).
 
-The game has not settled whether a hot stove should say more than its own temperature: a target to aim for or an automatic changeover are both open.
+![A McClure stove from Johnson's book of 1917 (Johnson Construction p. 202, Figs. 130 to 133). On the left the stove in section, with a piece of its height left out: the shaft in the middle, the brick around it, and a chimney of its own on the dome. The round plans show it from above.](images/explained-cowper-stove-mcclure.jpg)
+
+## What ours will keep
+
+Ours will be a tower too, as tall as the furnace it serves, with brick around a shaft in the middle and a shell of iron plates.
+
+It will burn nothing but the furnace's gas. The gas will pass through a dust catcher first, and since the dust is fine ore and coke, you'll be able to put it back into the burden, the mix that the furnace is loaded with. If you let the catcher fill up, less gas will get through and the stoves will slowly go cold.
+
+A stove that is still hot will light the gas by itself. A cold one you'll have to light with a torch through a hatch in the side, and the gas has to be flowing before you do.
+
+Changing over will be your work, as it was the stove tender's. We want heating to take about twice as long as blowing, so with too few stoves you'll see the blast sag between changes. The game won't tell you how many to build.
+
+We leave out the climb into the dome. Real furnace gas is also poisonous and can explode, and ours will do neither.
+
+A simpler stove with iron pipes is planned beside it. It will need no changing over, but its air will only reach about 500 C, where the brick stove will give 700 to 800 C. How hot the furnace itself has to get is in [blast and heat](../numbers/blast-and-heat.md).
 
 ## Picture credits
 
-- [Lapadu Cowper Stoves](https://commons.wikimedia.org/wiki/File:Lapadu_Cowper_Stoves.jpg): Tetzemann, CC0, cropped.
-- [Henrichshutte Hattingen Winderhitzer](https://commons.wikimedia.org/wiki/File:Henrichsh%C3%BCtte_Hattingen_Winderhitzer.jpg): int2k, CC BY 2.0, cropped.
 - Figs. 13, 14 and 15: Bauerman, A Treatise on the Metallurgy of Iron, pp. 168 and 170, [Library page](/library/treatiseonmetall00bauerich/). Words and paths of the gas and air drawn over Figs. 13 and 14 for this site.
-- Figs. 130 to 133 and 161: Johnson, Blast-Furnace Construction in America, pp. 202 and 223, [Library page](/library/blastfurnacecon00johngoog/).
-- Who is on gas and who on blast: drawn for this page from Johnson Construction pp. 226-227.
+- Figs. 130 to 133: Johnson, Blast-Furnace Construction in America, p. 202, [Library page](/library/blastfurnacecon00johngoog/).

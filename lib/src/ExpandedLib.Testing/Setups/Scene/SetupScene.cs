@@ -578,9 +578,26 @@ public sealed partial class SetupScene : IDisposable {
       return false;
     ExRightClickConstruction rcc = construction.Construction;
     int target;
-    Dictionary<string, string> variants;
     try {
       target = SetupConstruction.Target(to, rcc.Stages.Length);
+    } catch (SetupFileException e) {
+      throw Fail(where, e.Message);
+    }
+    PayStages(where, rcc, pos, Describe(pos), target, materials);
+    return true;
+  }
+
+  // Pays the stages left of rcc, the base's or a refit's; "what" names it in a failure.
+  private void PayStages(
+    string where,
+    ExRightClickConstruction rcc,
+    BlockPos pos,
+    string what,
+    int target,
+    JToken? materials
+  ) {
+    Dictionary<string, string> variants;
+    try {
       variants = SetupConstruction.Materials(materials);
     } catch (SetupFileException e) {
       throw Fail(where, e.Message);
@@ -589,7 +606,7 @@ public sealed partial class SetupScene : IDisposable {
       where,
       rcc.Stages,
       rcc.CurrentCompletedStage + 1,
-      Describe(pos),
+      what,
       pos,
       target,
       variants
@@ -600,12 +617,58 @@ public sealed partial class SetupScene : IDisposable {
       try {
         supply = SetupConstruction.Supply(World.World, rcc, stage, variants);
       } catch (SetupFileException e) {
-        throw Fail(where, $"{Describe(pos)}: {e.Message}");
+        throw Fail(where, $"{what}: {e.Message}");
       }
       supply.AddRange(OwedKeys(where, rcc.Stages[stage], pos));
-      PayStage(where, rcc, pos, stage, supply);
+      PayStage(where, rcc, pos, what, stage, supply);
     }
-    return true;
+  }
+
+  // Marks the refit with its diagram unless it is marked, then pays its stages.
+  private void CompleteRefit(
+    ExRightClickConstructable construction,
+    BlockPos pos,
+    string where,
+    ExRefit refit,
+    int target,
+    JToken? materials
+  ) {
+    string what = $"refit {refit.Name} of {Describe(pos)}";
+    if (construction.RefitStateOf(refit.Name) == ExRefitState.None) {
+      BlockPos click =
+        SetupConstruction.ClickCell(World.Accessor, pos)
+        ?? throw Fail(
+          where,
+          $"{what} cannot be marked: no cell has a selection box."
+        );
+      ItemStack diagram;
+      string? drawn;
+      try {
+        diagram = SetupTools.Held(World.World, refit.Diagram, _pack, out drawn);
+      } catch (InvalidOperationException e) {
+        throw Fail(where, $"{what}: {e.Message}");
+      }
+      if (drawn != null)
+        Draw(where, drawn, 1);
+      string? refused = construction
+        .RefitRefusal(refit.Name, Player.Player)
+        .Code;
+      ClickStage(where, click, [], diagram, null, out ItemStack? left);
+      Give(left);
+      if (construction.RefitStateOf(refit.Name) == ExRefitState.None)
+        throw Fail(
+          where,
+          $"{what} was not marked: {refused ?? $"the click with {diagram.Collectible.Code} did nothing"}."
+        );
+    }
+    PayStages(
+      where,
+      construction.RefitConstruction(refit.Name),
+      pos,
+      what,
+      target,
+      materials
+    );
   }
 
   // A stage that opens ports also takes a fastener for each fixed shaft end standing against one.
@@ -631,6 +694,7 @@ public sealed partial class SetupScene : IDisposable {
     string where,
     ExRightClickConstruction rcc,
     BlockPos pos,
+    string what,
     int stage,
     List<ItemStack> supply
   ) {
@@ -638,7 +702,7 @@ public sealed partial class SetupScene : IDisposable {
       SetupConstruction.ClickCell(World.Accessor, pos)
       ?? throw Fail(
         where,
-        $"stage {stage} of {Describe(pos)} cannot be paid: no cell of it has a selection box at stage {rcc.CurrentCompletedStage}."
+        $"stage {stage} of {what} cannot be paid: no cell of it has a selection box at stage {rcc.CurrentCompletedStage}."
       );
     ItemStack? tool = null;
     string? drawn = null;
@@ -646,7 +710,7 @@ public sealed partial class SetupScene : IDisposable {
       try {
         tool = SetupTools.Held(World.World, pattern, _pack, out drawn);
       } catch (InvalidOperationException e) {
-        throw Fail(where, $"stage {stage} of {Describe(pos)}: {e.Message}");
+        throw Fail(where, $"stage {stage} of {what}: {e.Message}");
       }
     if (drawn != null)
       Draw(where, drawn, 1);
@@ -662,7 +726,7 @@ public sealed partial class SetupScene : IDisposable {
       );
     } catch (InvalidOperationException e) {
       Give(tool);
-      throw Fail(where, $"stage {stage} of {Describe(pos)}: {e.Message}");
+      throw Fail(where, $"stage {stage} of {what}: {e.Message}");
     }
     if (offDrawn != null)
       Draw(where, offDrawn, 1);
@@ -684,7 +748,7 @@ public sealed partial class SetupScene : IDisposable {
     );
     throw Fail(
       where,
-      $"stage {stage} of {Describe(pos)} was not built: OnBlockInteractStart answered {answered} with {(given.Length == 0 ? "nothing" : given)} in the hotbar"
+      $"stage {stage} of {what} was not built: OnBlockInteractStart answered {answered} with {(given.Length == 0 ? "nothing" : given)} in the hotbar"
         + (tool == null ? "" : $" and {tool.Collectible.Code} in the main hand")
         + (
           offHand == null
@@ -745,7 +809,8 @@ public sealed partial class SetupScene : IDisposable {
     BlockPos pos,
     string where,
     JToken? to = null,
-    JToken? materials = null
+    JToken? materials = null,
+    string? refit = null
   ) {
     Block block = World.GetBlock(pos);
     BlockEntity be =
@@ -754,6 +819,24 @@ public sealed partial class SetupScene : IDisposable {
         where,
         $"cell {Describe(pos)} has no block entity to complete."
       );
+    if (refit != null) {
+      var construction = be.GetBehavior<ExRightClickConstructable>();
+      ExRefit wanted;
+      int target;
+      try {
+        wanted = SetupConstruction.Refit(
+          refit,
+          construction?.Refits ?? [],
+          $"{block.Code} at {Describe(pos)}"
+        );
+        target = SetupConstruction.Target(to, wanted);
+      } catch (SetupFileException e) {
+        throw Fail(where, e.Message);
+      }
+      Complete(pos, where, null, materials);
+      CompleteRefit(construction!, pos, where, wanted, target, materials);
+      return;
+    }
     try {
       SetupConstruction.RequireConstruction(
         to,
@@ -883,7 +966,8 @@ public sealed partial class SetupScene : IDisposable {
           PositionOf((string)step.Body["of"]!),
           step.Path,
           step.Body["to"],
-          step.Body["materials"]
+          step.Body["materials"],
+          (string?)step.Body["refit"]
         );
         break;
       case "fill":
@@ -987,7 +1071,7 @@ public sealed partial class SetupScene : IDisposable {
     if (step.Id != null)
       Record(step.Id, at, placed);
     if ((string?)step.Body["complete"] == "all")
-      Complete(at, step.Path);
+      Complete(at, step.Path, refit: (string?)step.Body["refit"]);
     RaisePlacedInBeltPath(at);
   }
 
@@ -1019,6 +1103,9 @@ public sealed partial class SetupScene : IDisposable {
           }
         }
     DrawMetal(step.Path, put);
+    if ((bool?)step.Body["update"] == true)
+      foreach (BlockPos cell in put)
+        World.NotifyNeighbours(cell);
     if (step.Id != null)
       _placed[step.Id] = new SetupPlacement(cells[0], cells);
   }

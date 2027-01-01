@@ -320,7 +320,7 @@ public class BEBehaviorMotion(BlockEntity blockentity)
     return true;
   }
 
-  /// <summary>Makes the meshes of every construction stage ahead of the click that shows it, and holds them until
+  /// <summary>Makes the meshes of every construction and refit stage ahead of the click that shows it, and holds them until
   /// the block goes. A second call starts over. Does nothing on a server, before <see cref="Drive"/> or on a block
   /// without a construction.</summary>
   /// <param name="perTick">Stages built at each tick, 40 ms apart; less than 1 is read as 1.</param>
@@ -340,7 +340,8 @@ public class BEBehaviorMotion(BlockEntity blockentity)
         _construction.Construction.Stages,
         _setup.Compose,
         perTick,
-        _setup.Textures
+        _setup.Textures,
+        _construction.RefittedStages()
       );
   }
 

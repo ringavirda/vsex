@@ -71,6 +71,32 @@ public static class HollowFireMesh {
   /// <summary>Where a lifted leaf's burst starts: inside the hollow over the fire's centre, above the coke, in the principal's voxels.</summary>
   public static readonly Vec3f FireCentre = new(8f, 21f, 18.5f);
 
+  /// <summary>The mouth in the roof the flame of a fire on a stack goes up by, in the principal's voxels.</summary>
+  public static readonly Vec3f FlueMouth = new(8f, 28.5f, 18.5f);
+
+  /// <summary>The life given to a tongue bound for <see cref="FlueMouth"/>, in seconds; it lives
+  /// <see cref="GapVent.LifeFactor"/> times as long.</summary>
+  public const float MouthLife = 0.25f;
+
+  /// <summary>How far over and under its anchor a door burst starts, in blocks.</summary>
+  public const float BurstRise = 0.1f;
+
+  /// <summary>The rise in blocks per second of a tongue bound for <see cref="FlueMouth"/>, with no gravity on it: the
+  /// fastest from the highest start is at the mouth when its life ends.</summary>
+  public static (float Min, float Max) MouthSpeeds {
+    get {
+      float max =
+        (((FlueMouth.Y - FireCentre.Y) / 16f) - BurstRise)
+        / (MouthLife * GapVent.LifeFactor);
+      return (max / 2f, max);
+    }
+  }
+
+  /// <summary>The corners, in the principal's voxels, of the box before the clear cleaning opening a blown fire's sparks
+  /// start in.</summary>
+  public static readonly Vec3f OpeningLow = new(4f, 12f, 30.5f),
+    OpeningHigh = new(12f, 17f, 31.5f);
+
   /// <summary>The corners, in the principal's voxels, of the box over the fuel surface the small sparks start in.</summary>
   public static readonly Vec3f SparkLow = new(4f, 19f, 10f),
     SparkHigh = new(12f, 19.5f, 27f);
@@ -267,7 +293,8 @@ public static class HollowFireMesh {
     bool lit,
     bool westLifted,
     bool eastLifted,
-    float blast
+    float blast,
+    bool onStack = false
   ) {
     var puffs = new List<Puff>();
     if (!lit)
@@ -275,6 +302,12 @@ public static class HollowFireMesh {
 
     Leak leak = LeakCounts(blast);
     int tongues = Math.Min(leak.Tongues, 2);
+    if (onStack) {
+      puffs.Add(
+        new Puff(FireCentre, 0, Math.Max(1, tongues), 1f, true, FlueMouth)
+      );
+      return puffs;
+    }
     if (westLifted)
       puffs.Add(new Puff(FireCentre, 2, tongues, 1f, true, FlameWest));
     else

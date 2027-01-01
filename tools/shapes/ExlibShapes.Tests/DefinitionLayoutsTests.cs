@@ -67,6 +67,49 @@ public class DefinitionLayoutsTests : IDisposable {
     Assert.Null(stages[0]["removeElements"]);
   }
 
+  // Fails when a refit's stage is not known by its full name, is numbered as a stage of the base, or its elements are
+  // written into one.
+  [Fact]
+  public void A_refits_stages_are_read_with_the_games_numbers() {
+    string mod = Path.Combine(root, "mods", "demo", "assets", "demo");
+    Directory.CreateDirectory(Path.Combine(mod, "layouts"));
+    File.WriteAllText(
+      Path.Combine(mod, "layouts", "hearth.json"),
+      """
+      {"schema": 1, "stages": [
+        {"name": "bed", "elements": ["Bed"]},
+        {"name": "demo:a/on", "elements": ["A"]},
+        {"name": "demo:b/bed", "elements": ["B"], "removes": ["Bed"]},
+        {"name": "demo:b/top", "elements": ["Top"]}],
+       "cells": [{"at": [0, 1, 0], "emptied": true, "collision": [
+        {"box": [0, 0, 0, 16, 8, 16], "stage": "demo:b/top"}]}]}
+      """
+    );
+    JObject definition = JObject.Parse(
+      """
+      {"attributes": {"layout": "demo:hearth"}, "entityBehaviors": [{"name": "ExRightClickConstructable", "properties": {
+        "stages": [{"name": "bed"}],
+        "refits": [{"name": "demo:a", "stages": [{"name": "on"}]},
+          {"name": "demo:b", "stages": [{"name": "bed"}, {"name": "top"}]}]}}]}
+      """
+    );
+
+    JObject got = DefinitionLayouts.Resolved(
+      definition,
+      Path.Combine(mod, "blocktypes", "hearth.json")
+    );
+
+    JToken row = Assert.Single(got["attributes"]!["fillerOffsets"]!);
+    Assert.Equal(514, (int)row["collisionBoxes"]![0]!["stage"]!);
+    Assert.Null(row["selectionBoxes"]);
+    Assert.Equal(["Bed"], Stages(got)[0]["addElements"]!.Values<string>());
+    JToken second = got["entityBehaviors"]![0]!["properties"]!["refits"]![1]![
+      "stages"
+    ]![0]!;
+    Assert.Equal(["B"], second["addElements"]!.Values<string>());
+    Assert.Equal(["Bed"], second["removeElements"]!.Values<string>());
+  }
+
   // Fails when the definition's row for a cell replaces the layout's boxes or is dropped.
   [Fact]
   public void A_row_beside_the_layout_keeps_its_behaviour_and_takes_the_boxes() {
@@ -75,6 +118,38 @@ public class DefinitionLayoutsTests : IDisposable {
     );
     Assert.Equal("ExPort", (string?)row["behaviors"]![0]!["name"]);
     Assert.Equal(1, (double)row["collisionBoxes"]![0]!["y2"]!);
+  }
+
+  private static JObject Faced(string row) =>
+    DefinitionLayouts.Resolved(
+      JObject.Parse(
+        $$$"""{"code": "faced", "attributes": {"layout": "demo:faces", "fillerOffsets": [{{{row}}}]}}"""
+      ),
+      Block("plain")
+    );
+
+  // Fails when a cell's face letters are not written to its row, or the principal's not beside its boxes.
+  [Fact]
+  public void Face_letters_read_as_the_rows_and_the_principals() {
+    JToken attributes = Faced(
+      """{"x": 2, "y": 0, "z": 0, "attachFaces": "e"}"""
+    )["attributes"]!;
+    Assert.Equal("sn", (string?)attributes["principalAttachFaces"]);
+    Assert.Equal(
+      ["u", "e"],
+      attributes["fillerOffsets"]!.Select(r => (string?)r["attachFaces"])
+    );
+  }
+
+  // Fails when the letters are accepted beside a row's own.
+  [Theory]
+  [InlineData("\"attachFaces\": \"s\"")]
+  [InlineData("\"allowAttach\": true")]
+  public void Face_letters_beside_a_rows_own_are_refused(string key) {
+    LayoutFileException e = Assert.Throws<LayoutFileException>(() =>
+      Faced($$"""{"x": 1, "y": 0, "z": 0, {{key}}}""")
+    );
+    Assert.Equal("cells (1, 0, 0).attachFaces", e.Field);
   }
 
   // Fails when a missing file resolves to an empty drawing, or the error does not name the file.

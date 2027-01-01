@@ -20,6 +20,32 @@ namespace ExpandedLib.Tests;
 /// construction never stored, or other than it was paid; code-first, and loaded from the JSON of the
 /// BreakFixture mod.</summary>
 public class StructureBreaksTests {
+  private const string RefitLayout = """
+    {
+      "schema": 1,
+      "stages": [
+        { "name": "placed", "elements": [] },
+        { "name": "walls", "elements": [] },
+        { "name": "test:hood/sheets", "elements": [] },
+        { "name": "test:hood/collar", "elements": [] },
+        { "name": "test:cap/lid", "elements": [] }
+      ],
+      "cells": [
+        { "at": [0, 0, 0], "collision": [{ "box": [0, 0, 0, 16, 16, 16] }] },
+        { "at": [1, 0, 0], "collision": [{ "box": [0, 0, 0, 16, 16, 16] }] },
+        { "at": [0, 0, 1], "collision": [{ "box": [0, 0, 0, 16, 16, 16], "stage": "test:hood/sheets" }] }
+      ]
+    }
+    """;
+
+  static StructureBreaksTests() {
+    System.Func<AssetLocation, string?>? repository = LayoutTexts.Fallback;
+    LayoutTexts.Fallback = at =>
+      at.ToString() == "test:layouts/breakrefit.json"
+        ? RefitLayout
+        : repository?.Invoke(at);
+  }
+
   private static readonly FillerCellSpec[] TwoCells =
   [
     new(-1, 0, 0),
@@ -593,6 +619,203 @@ public class StructureBreaksTests {
     Assert.Equal(0, result.Blocks);
     Assert.Equal(0, result.Breaks);
   }
+
+  #region Refits
+
+  private static ExBlockDef Refitted(
+    string code,
+    string cls = "ExFilledMegastructure"
+  ) =>
+    ExBlockDef
+      .Create("test", code)
+      .Class(cls)
+      .Layout("test:breakrefit")
+      .EntityClass("test-plain")
+      .Construction(c =>
+        c.Stage("placed", s => s.Require("game:stick", 1))
+          .Stage("walls", s => s.Require("game:plank-oak", 2))
+          .Refit(
+            "test:hood",
+            "smoke",
+            "test:diagram-hood",
+            r =>
+              r.Stage(
+                  "sheets",
+                  s =>
+                    s.Require("test:sheet", 3)
+                      .Require("test:clay", 2, spent: true)
+                      .Tool("test:wrench")
+                )
+                .Stage("collar", s => s.Require("test:collar", 1))
+          )
+          .Refit(
+            "test:cap",
+            "cap",
+            "test:diagram-cap",
+            r =>
+              r.Needs("test:hood").Stage("lid", s => s.Require("test:sheet", 1))
+          )
+      );
+
+  private static StructureBreaks.Result Refit(
+    BreakSample sample,
+    ExBlockDef def
+  ) =>
+    StructureBreaks.Run(
+      [def],
+      [typeof(BlockStructureFiller).Assembly],
+      world => {
+        world.RegisterItem("test:wrench");
+        world.RegisterClass("test-plain", typeof(PlainBe));
+        world.RegisterClass("test-leavesrefitcell", typeof(LeavesTheRefitCell));
+        if (def.Code == "loses")
+          world.RegisterClass(
+            nameof(ExRightClickConstructable),
+            typeof(LosesTheRefit)
+          );
+      },
+      1,
+      sample
+    );
+
+  // Fails when a refit's stages are not broken, are broken without the cell they add, or are numbered on from
+  // the base's in the result.
+  [Fact]
+  public void A_refit_is_broken_from_every_cell_at_each_of_its_stages_and_gives_both_bills_back() {
+    ExBlockDef def = Refitted("refitted");
+    StructureBreaks.Result result = Refit(BreakSample.Whole, def);
+
+    Assert.Empty(result.Failures);
+    Assert.Equal(1 * 2 + 3 * 2 + 3 * 3 * 3, result.Breaks);
+    Assert.Equal(
+      [" 0", " 1", "test:hood 1", "test:hood 2", "test:cap 1"],
+      result.Spawned.Select(s => $"{s.Refit} {s.Stage}").Distinct()
+    );
+    Assert.All(
+      result.Spawned.Where(s => s.Refit == "test:cap"),
+      s =>
+        Assert.Equal(
+          "2 clay, 1 collar, 2 plank-oak, 1 refitted, 4 sheet, 1 stick",
+          string.Join(
+            ", ",
+            s.Stacks.GroupBy(i => i.Collectible.Code.Path)
+              .OrderBy(g => g.Key, StringComparer.Ordinal)
+              .Select(g => $"{g.Sum(i => i.StackSize)} {g.Key}")
+          )
+        )
+    );
+  }
+
+  // Fails when a refit's bill is left out of what a break is held to.
+  [Fact]
+  public void A_break_that_loses_a_refits_parts_fails_at_the_refits_stages_alone() {
+    StructureBreaks.Result result = Refit(
+      BreakSample.Reduced,
+      Refitted("loses")
+    );
+
+    Assert.Contains(
+      "test:loses at refit test:hood stage 1 paid in survival broken from filler cell 0 dropped "
+        + "test:clay x0 (expected: 2..2), test:sheet x0 (expected: 3..3)",
+      result.Failures
+    );
+    Assert.Equal(
+      result.Spawned.Count(s => s.Refit != null),
+      result.Failures.Count
+    );
+  }
+
+  // Fails when the cells looked for after a break are those from before the refit. A break from the refit's own
+  // cell, the first, has it gone before the principal is removed.
+  [Fact]
+  public void A_refits_cell_left_standing_is_a_failed_break() {
+    StructureBreaks.Result result = Refit(
+      BreakSample.Reduced,
+      Refitted("leavesrefit", "test-leavesrefitcell")
+    );
+
+    Assert.NotEmpty(result.Failures);
+    Assert.All(
+      result.Failures,
+      f => {
+        Assert.Contains("at refit ", f);
+        Assert.Contains(" left ", f);
+      }
+    );
+    Assert.Equal(
+      result.Spawned.Count(s => s.Refit != null && s.Cell != 0),
+      result.Failures.Count
+    );
+  }
+
+  // Fails when the bound or the parts leave out a refit's stages or the cell it adds, or number them otherwise
+  // than the run.
+  [Fact]
+  public void The_case_bound_and_the_parts_count_a_refits_stages_as_the_run_does() {
+    ExBlockDef def = Refitted("bounded");
+    Assert.Equal(35, StructureBreaks.CaseBound(def));
+    foreach (
+      BreakSample sample in new[]
+      {
+        BreakSample.Reduced,
+        BreakSample.Reduced.WithPart(def, 2, 5),
+      }
+    )
+      Assert.Equal(
+        Refit(sample, def).Breaks,
+        StructureBreaks.CaseBound(def, sample)
+      );
+    Assert.Equal(5, StructureBreaks.PartsFor(def, BreakSample.Reduced, 1));
+  }
+
+  // Fails when the break law names a refit's stage as the base's.
+  [Fact]
+  public void The_break_law_names_the_refit_a_block_dropping_itself_was_broken_at() {
+    BlockLaws.Law law = BreakLaw.Run(
+      [
+        ExBlockDef
+          .Create("test", "selfish")
+          .EntityClass("test-plain")
+          .Construction(c =>
+            c.Stage(s => s.Require("game:stick", 1))
+              .Refit(
+                "test:hood",
+                "smoke",
+                "test:diagram-hood",
+                r => r.Stage(s => s.Require("test:sheet", 1))
+              )
+          ),
+      ],
+      [typeof(BlockStructureFiller).Assembly],
+      world => world.RegisterClass("test-plain", typeof(PlainBe))
+    );
+
+    Assert.Equal(
+      [
+        "test:selfish broken at refit test:hood stage 1 refunds its paid stages and also drops its own code",
+      ],
+      law.Findings
+    );
+  }
+
+  // Fails when a variant past the first is broken at the last stage of all and not at each refit's own last.
+  [Fact]
+  public void The_reduced_sample_breaks_another_variant_at_the_last_stage_of_each_refit() {
+    StructureBreaks.Result result = Refit(
+      BreakSample.Reduced,
+      Refitted("sided").VariantGroup("tint", "a", "b")
+    );
+
+    Assert.Empty(result.Failures);
+    Assert.Equal(
+      [" 0", " 1", "test:hood 2", "test:cap 1"],
+      result
+        .Spawned.Where(s => s.Code == "test:sided-b")
+        .Select(s => $"{s.Refit} {s.Stage}")
+    );
+  }
+
+  #endregion
 
   #region Sampling
 
@@ -1405,6 +1628,27 @@ public class StructureBreaksTests {
 
   private class LeavesFillers : BlockFilledMegastructure {
     public override void OnBlockRemoved(IWorldAccessor world, BlockPos pos) { }
+  }
+
+  private sealed class LeavesTheRefitCell : BlockFilledMegastructure {
+    public override void OnBlockRemoved(IWorldAccessor world, BlockPos pos) {
+      BlockPos added = pos.AddCopy(0, 0, 1);
+      int filler = world.BlockAccessor.GetBlock(added).Id;
+      base.OnBlockRemoved(world, pos);
+      if (filler != 0)
+        world.BlockAccessor.SetBlock(filler, added);
+    }
+  }
+
+  private sealed class LosesTheRefit(BlockEntity be)
+    : ExRightClickConstructable(be) {
+    public override void OnBlockBroken(IPlayer? byPlayer = null) {
+      var tree = new TreeAttribute();
+      ToTreeAttributes(tree);
+      tree.RemoveAttribute("refits");
+      FromTreeAttributes(tree, Api.World);
+      base.OnBlockBroken(byPlayer);
+    }
   }
 
   private sealed class ThrowsOnBreak : BlockFilledMegastructure {

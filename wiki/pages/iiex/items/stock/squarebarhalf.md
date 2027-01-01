@@ -3,4 +3,8 @@ title: Square Bar Half
 covers: ["iiex:squarebarhalf"]
 ---
 
-Square Bar Half is half a [[Square Bar]]: 1 voxel by 1 and 10 long, 25 units of wrought iron. The Shearing Machine cuts 2 off a Square Bar. Four of one kind, No. 2 or better, laid together in the crafting grid make a Rod Pile. A half of No. 1 joins no pile.
+For a rod pile, your square bar halves have to be No. 2 or better, because a No. 1 half can't go in a pile.
+
+To get them, cut a [[square bar]] on the [shearing machine](/current/iiex/machines/shear/), which gives you 2 halves. You can't mix them with [[merchant bar half]] pieces in one pile.
+
+A half is 25 units of wrought iron, 1 voxel thick and 10 long. It stacks to 64.

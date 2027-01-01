@@ -1,0 +1,1372 @@
+{
+  "code": "flue",
+  "class": "iiex.BlockBrickFlue",
+  "blockmaterial": "Ceramic",
+  "sounds": {
+    "walk": "game:walk/stone",
+    "place": "game:block/ceramicplace",
+    "break": "game:block/rock-break-pickaxe",
+    "hit": "game:block/rock-hit-pickaxe"
+  },
+  "maxstacksize": 64,
+  "resistance": 2.5,
+  "sidesolid": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": true,
+    "up": false,
+    "down": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 99,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "junction"
+      ]
+    },
+    {
+      "code": "brick",
+      "states": [
+        "fire",
+        "black",
+        "brown",
+        "cream",
+        "gray",
+        "orange",
+        "red",
+        "tan",
+        "clinker",
+        "tier1",
+        "tier2",
+        "tier3"
+      ]
+    },
+    {
+      "code": "orientation",
+      "states": [
+        "n",
+        "e",
+        "ne",
+        "s",
+        "ns",
+        "es",
+        "nes",
+        "w",
+        "nw",
+        "ew",
+        "new",
+        "sw",
+        "nsw",
+        "esw",
+        "nesw",
+        "u",
+        "nu",
+        "eu",
+        "neu",
+        "su",
+        "nsu",
+        "esu",
+        "nesu",
+        "wu",
+        "nwu",
+        "ewu",
+        "newu",
+        "swu",
+        "nswu",
+        "eswu",
+        "neswu",
+        "d",
+        "nd",
+        "ed",
+        "ned",
+        "sd",
+        "nsd",
+        "esd",
+        "nesd",
+        "wd",
+        "nwd",
+        "ewd",
+        "newd",
+        "swd",
+        "nswd",
+        "eswd",
+        "neswd",
+        "ud",
+        "nud",
+        "eud",
+        "neud",
+        "sud",
+        "nsud",
+        "esud",
+        "nesud",
+        "wud",
+        "nwud",
+        "ewud",
+        "newud",
+        "swud",
+        "nswud",
+        "eswud",
+        "neswud"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    }
+  ],
+  "attributes": {
+    "handAssembly": {
+      "tool": "iiex:trowel-*",
+      "laid": true
+    },
+    "itemViews": {
+      "kind": "cube"
+    },
+    "handbook": {
+      "groupBy": [
+        "flue-*"
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-neswud"
+    ],
+    "iiex": [
+      "*-neswud"
+    ]
+  },
+  "dropsByType": {
+    "*-fire-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-fire-neswud"
+      }
+    ],
+    "*-black-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-black-neswud"
+      }
+    ],
+    "*-brown-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-brown-neswud"
+      }
+    ],
+    "*-cream-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-cream-neswud"
+      }
+    ],
+    "*-gray-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-gray-neswud"
+      }
+    ],
+    "*-orange-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-orange-neswud"
+      }
+    ],
+    "*-red-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-red-neswud"
+      }
+    ],
+    "*-tan-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-tan-neswud"
+      }
+    ],
+    "*-clinker-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-clinker-neswud"
+      }
+    ],
+    "*-tier1-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-tier1-neswud"
+      }
+    ],
+    "*-tier2-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-tier2-neswud"
+      }
+    ],
+    "*-tier3-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-junction-tier3-neswud"
+      }
+    ]
+  },
+  "texturesByType": {
+    "*-fire-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/fire1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/fire1"
+      }
+    },
+    "*-black-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/black1"
+        ]
+      }
+    },
+    "*-brown-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/brown1"
+        ]
+      }
+    },
+    "*-cream-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1"
+      }
+    },
+    "*-gray-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/gray1"
+        ]
+      }
+    },
+    "*-orange-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/orange1"
+        ]
+      }
+    },
+    "*-red-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/red1"
+        ]
+      }
+    },
+    "*-tan-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/cream1",
+        "overlays": [
+          "game:block/clay/brick/four/running/tan1"
+        ]
+      }
+    },
+    "*-clinker-*": {
+      "brick": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/brick/four/running/clinker1"
+      }
+    },
+    "*-tier1-*": {
+      "brick": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      },
+      "mainmaterial": {
+        "base": "iiex:block/furnace/refractorybuff1"
+      }
+    },
+    "*-tier2-*": {
+      "brick": {
+        "base": "game:block/clay/refractory/tier2/front1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/refractory/tier2/front1"
+      }
+    },
+    "*-tier3-*": {
+      "brick": {
+        "base": "game:block/clay/refractory/tier3/front1"
+      },
+      "mainmaterial": {
+        "base": "game:block/clay/refractory/tier3/front1"
+      }
+    }
+  },
+  "shape": {
+    "base": "iiex:furnace/flue-junction"
+  },
+  "shapebytype": {
+    "*-n": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN"
+      ]
+    },
+    "*-e": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE"
+      ]
+    },
+    "*-ne": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE"
+      ]
+    },
+    "*-s": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS"
+      ]
+    },
+    "*-ns": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS"
+      ]
+    },
+    "*-es": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS"
+      ]
+    },
+    "*-nes": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS"
+      ]
+    },
+    "*-w": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedW"
+      ]
+    },
+    "*-nw": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedW"
+      ]
+    },
+    "*-ew": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedW"
+      ]
+    },
+    "*-new": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedW"
+      ]
+    },
+    "*-sw": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS",
+        "ClosedW"
+      ]
+    },
+    "*-nsw": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS",
+        "ClosedW"
+      ]
+    },
+    "*-esw": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS",
+        "ClosedW"
+      ]
+    },
+    "*-nesw": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS",
+        "ClosedW"
+      ]
+    },
+    "*-u": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedU"
+      ]
+    },
+    "*-nu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedU"
+      ]
+    },
+    "*-eu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedU"
+      ]
+    },
+    "*-neu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedU"
+      ]
+    },
+    "*-su": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS",
+        "ClosedU"
+      ]
+    },
+    "*-nsu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS",
+        "ClosedU"
+      ]
+    },
+    "*-esu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS",
+        "ClosedU"
+      ]
+    },
+    "*-nesu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS",
+        "ClosedU"
+      ]
+    },
+    "*-wu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-nwu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-ewu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-newu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-swu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS",
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-nswu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS",
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-eswu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS",
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-neswu": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS",
+        "ClosedW",
+        "ClosedU"
+      ]
+    },
+    "*-d": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedD"
+      ]
+    },
+    "*-nd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedD"
+      ]
+    },
+    "*-ed": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedD"
+      ]
+    },
+    "*-ned": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedD"
+      ]
+    },
+    "*-sd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS",
+        "ClosedD"
+      ]
+    },
+    "*-nsd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS",
+        "ClosedD"
+      ]
+    },
+    "*-esd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS",
+        "ClosedD"
+      ]
+    },
+    "*-nesd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS",
+        "ClosedD"
+      ]
+    },
+    "*-wd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-nwd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-ewd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-newd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-swd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS",
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-nswd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS",
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-eswd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS",
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-neswd": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS",
+        "ClosedW",
+        "ClosedD"
+      ]
+    },
+    "*-ud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-nud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-eud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-neud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-sud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-nsud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-esud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-nesud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-wud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-nwud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-ewud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-newud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-swud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedS",
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-nswud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedS",
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-eswud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedE",
+        "ClosedS",
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    },
+    "*-neswud": {
+      "base": "iiex:furnace/flue-junction",
+      "ignoreElements": [
+        "ClosedN",
+        "ClosedE",
+        "ClosedS",
+        "ClosedW",
+        "ClosedU",
+        "ClosedD"
+      ]
+    }
+  },
+  "sidesolidByType": {
+    "*-n": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": true,
+      "up": true,
+      "down": true
+    },
+    "*-e": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": true,
+      "down": true
+    },
+    "*-ne": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": true,
+      "down": true
+    },
+    "*-s": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": true
+    },
+    "*-ns": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": true
+    },
+    "*-es": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": true
+    },
+    "*-nes": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": true
+    },
+    "*-w": {
+      "north": true,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-nw": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-ew": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-new": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-sw": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-nsw": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-esw": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-nesw": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": true
+    },
+    "*-u": {
+      "north": true,
+      "east": true,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-nu": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-eu": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-neu": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-su": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-nsu": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-esu": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-nesu": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": true
+    },
+    "*-wu": {
+      "north": true,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-nwu": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-ewu": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-newu": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-swu": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-nswu": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-eswu": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-neswu": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": true
+    },
+    "*-d": {
+      "north": true,
+      "east": true,
+      "south": true,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-nd": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-ed": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-ned": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-sd": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-nsd": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-esd": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-nesd": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": true,
+      "down": false
+    },
+    "*-wd": {
+      "north": true,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-nwd": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-ewd": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-newd": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-swd": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-nswd": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-eswd": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-neswd": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": true,
+      "down": false
+    },
+    "*-ud": {
+      "north": true,
+      "east": true,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-nud": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-eud": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-neud": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-sud": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-nsud": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-esud": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-nesud": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": true,
+      "up": false,
+      "down": false
+    },
+    "*-wud": {
+      "north": true,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": false
+    },
+    "*-nwud": {
+      "north": false,
+      "east": true,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": false
+    },
+    "*-ewud": {
+      "north": true,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": false
+    },
+    "*-newud": {
+      "north": false,
+      "east": false,
+      "south": true,
+      "west": false,
+      "up": false,
+      "down": false
+    },
+    "*-swud": {
+      "north": true,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": false
+    },
+    "*-nswud": {
+      "north": false,
+      "east": true,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": false
+    },
+    "*-eswud": {
+      "north": true,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": false
+    },
+    "*-neswud": {
+      "north": false,
+      "east": false,
+      "south": false,
+      "west": false,
+      "up": false,
+      "down": false
+    }
+  },
+  "particlesTextureCode": "mainmaterial"
+}

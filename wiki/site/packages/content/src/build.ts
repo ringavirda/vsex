@@ -24,7 +24,7 @@ import {
   type PlanOptions,
   type PlannedPage
 } from "./generate.js";
-import { handRedirectProblem, laterRedirects, readHandRedirects } from "./redirects.js";
+import { FORMER_FILE, formerRedirects, handRedirectProblem, readHandRedirects } from "./redirects.js";
 import { nameForCode, route, takePrettifiedGameNames, type ForeignPage } from "./naming.js";
 import { pictureRefusals, STATUS_FILE, writeStatus } from "./distGuard.js";
 import { plantResolver, type PlantResolver, type PlantTarget } from "./plant/check.js";
@@ -205,7 +205,7 @@ async function prepare(
     errors: context.errors,
     picturesRequired: context.pictures,
     shapes: { ...context.shapes, shapeDirs: source.shapeDirs },
-    ...(source.docsDir !== null && source.release?.side !== "later"
+    ...(source.docsDir !== null
       ? { design: design.filter((page) => page.mods.includes(source.key)) }
       : {})
   };
@@ -215,8 +215,7 @@ async function prepare(
 // The pages of the run by the domain of the blocks their key ships: a
 // selector that names another mod's block (smex's furnace fills cells with
 // ppex's pipe outlet) links into that mod's wiki. Every key of a domain
-// answers, in the order the sources table lists them, so the two rows of a
-// released mod answer together, the current one first.
+// answers, in the order the sources table lists them.
 function pagesByDomain(prepared: Prepared[]): Map<string, ForeignPage[]> {
   const byDomain = new Map<string, ForeignPage[]>();
   for (const entry of prepared) {
@@ -333,7 +332,7 @@ async function buildOne(
       values: await readValues(path.join(source.markdownDir, "_generated", "values.json")),
       renders: context.renders,
       exlibLang: await readLang(context.exlibLangPath, "exlib", warnings),
-      imagesDir: source.imagesDir,
+      imagesDir: source.markdownDir,
       vanilla: context.vanilla
     });
     const descriptors = await readDescriptors(
@@ -418,7 +417,7 @@ async function buildOne(
 
   const validSlugs = new Set(refs.map((ref) => ref.slug));
   const roadmap = roadmapOptions(source.markdownDir, source.markdownRel, context);
-  const images = imageOptions(source.imagesDir, context);
+  const images = imageOptions(source.markdownDir, context);
   if (validSlugs.has(ROADMAP_PAGE)) roadmap.page = route(source.section, source.key, ROADMAP_PAGE);
   roadmap.itemRoute = (slug) => (validSlugs.has(slug) ? route(source.section, source.key, slug) : null);
   const plant: PlantOptions = {
@@ -445,8 +444,8 @@ async function buildOne(
         key: source.key,
         validSlugs,
         warnings,
-        // A broken link on a current page fails the build; a preview page's and an old mod's warn.
-        broken: source.section === "preview" || source.markdownRel.startsWith("legacy/") ? warnings : context.errors,
+        // A broken link on a page fails the build; the 0.7 reference's warn.
+        broken: source.markdownRel.startsWith("legacy/") ? warnings : context.errors,
         pages: refs,
         selfTitle: page.title,
         nolink: [...prepared.names.groups.nolink, ...derived],
@@ -720,42 +719,41 @@ async function buildSection(
   return { section: source.section, pages };
 }
 
-// The later side of a released mod answers for what the current side has: each
-// page of the current index the later index lacks redirects there, and the
-// later folder's `_redirects.md` adds the addresses whose page is gone. A hand
-// redirect that names a page of the later side or a target nothing answers is
-// an error.
-async function planLaterRedirects(prepared: Prepared[], indexes: PageIndex[], context: BuildContext): Promise<void> {
+// A key's `_redirects.md` adds the addresses whose page is gone: `redirects` under the key's own route, `former`
+// under the route its pages answered at before. A hand redirect that names a page of its own key or a target no
+// page answers is an error. A key that moved gets the redirects of its former route in `former.json` beside its index.
+async function planHandRedirects(prepared: Prepared[], indexes: PageIndex[], outDir: string, context: BuildContext): Promise<string[]> {
   const ids = runRoutes(indexes, new Map(), []);
-  for (const entry of prepared) {
-    const { source } = entry;
-    if (source.release?.side !== "later") continue;
+  const written: string[] = [];
+  for (const { source, names } of prepared) {
     const index = indexes.find((candidate) => candidate.section === source.section && candidate.key === source.key);
-    const current = indexes.find(
-      (candidate) => candidate.key === source.key && candidate.section !== source.section && candidate.pages.length > 0
-    );
-    if (index === undefined || current === undefined) continue;
-    const hand = await readHandRedirects(path.join(source.markdownDir, "_redirects.md"));
+    if (index === undefined) continue;
+    const file = path.join(source.markdownDir, "_redirects.md");
+    const hand = await readHandRedirects(file);
     const pages = new Set(index.pages.map((page) => page.slug));
-    for (const [from, to] of Object.entries(hand)) {
-      const problem = handRedirectProblem(from, to, pages, ids);
-      if (problem !== null) context.errors.push(`${source.markdownRel}/_redirects.md: ${problem}`);
+    const former = source.former === null ? {} : await readHandRedirects(file, "former");
+    for (const [map, own] of [[hand, pages], [former, new Set<string>()]] as const) {
+      for (const [from, to] of Object.entries(map)) {
+        const problem = handRedirectProblem(from, to, own, ids);
+        if (problem !== null) context.errors.push(`${source.markdownRel}/_redirects.md: ${problem}`);
+      }
     }
-    const table = prepared.find(
-      (candidate) => candidate.source.key === source.key && candidate.source.release?.side === "current"
-    );
-    index.redirects = { ...index.redirects, ...laterRedirects(index, current, hand, table?.names.moved) };
+    if (Object.keys(hand).length > 0) index.redirects = { ...index.redirects, ...hand };
+    if (source.former === null || index.pages.length === 0) continue;
+    const dir = path.join(outDir, source.section, source.key);
+    await mkdir(dir, { recursive: true });
+    const moved = formerRedirects(source.former, index, { ...names.moved, ...hand, ...former });
+    await writeFile(path.join(dir, FORMER_FILE), JSON.stringify(moved, null, 2) + "\n");
+    written.push(path.join(dir, FORMER_FILE));
   }
+  return written;
 }
 
-// Each page a roadmap item names must exist on the current side or the Coming
-// next side of its key, and an alpha item's page must be on the current side.
+// Each page a roadmap item names must be a page of its key.
 async function checkRoadmaps(prepared: Prepared[], indexes: PageIndex[], context: BuildContext): Promise<void> {
   for (const { source } of prepared) {
-    if (source.release?.side === "later") continue;
     const current = indexes.find((index) => index.section === source.section && index.key === source.key);
     if (current === undefined) continue;
-    const coming = indexes.find((index) => index.key === source.key && index !== current);
     let text: string;
     try {
       text = await readFile(path.join(source.markdownDir, ROADMAP_FILE), "utf8");
@@ -768,7 +766,6 @@ async function checkRoadmaps(prepared: Prepared[], indexes: PageIndex[], context
       roadmap,
       `${source.markdownRel}/${ROADMAP_FILE}`,
       new Set(current.pages.map((page) => page.slug)),
-      new Set((coming?.pages ?? []).map((page) => page.slug)),
       context.errors
     );
   }
@@ -800,7 +797,7 @@ async function placeHomeMaps(prepared: Prepared[], indexes: PageIndex[], context
     const index = indexes.find((entry) => entry.section === source.section && entry.key === source.key);
     if (index === undefined) continue;
     const strip = await readStrip(source.markdownDir, context.errors);
-    const images = imageOptions(source.imagesDir, context);
+    const images = imageOptions(source.markdownDir, context);
     for (const [name, target] of Object.entries(strip)) {
       if (!target.startsWith("images/")) continue;
       strip[name] = publishWikiImage(images, target, `${source.markdownRel}/guide/_goals.md`)?.src ?? target;
@@ -933,7 +930,7 @@ async function buildContent(options: BuildOptions): Promise<BuildResult> {
     index.logo = await copyLogo(entry.source, brandDir, warnings);
     indexes.push(index);
   }
-  await planLaterRedirects(prepared, indexes, context);
+  written.push(...(await planHandRedirects(prepared, indexes, outDir, context)));
   await checkRoadmaps(prepared, indexes, context);
   await placeHomeMaps(prepared, indexes, context);
   if (options.allowedPages !== undefined) {

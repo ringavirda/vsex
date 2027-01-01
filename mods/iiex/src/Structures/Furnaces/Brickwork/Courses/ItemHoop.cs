@@ -43,7 +43,10 @@ public class ItemHoop : Item {
     )> Parts,
     List<BlockPos> Refuse,
     string FailureCode
-  );
+  ) {
+    /// <summary>The cells of the course the plan is for.</summary>
+    public IReadOnlyList<BlockPos> Course { get; init; } = [];
+  }
 
   private static bool IsFitting(IBlockAccessor blocks, BlockPos pos) =>
     BlockHoopedBrick.IsDoorCell(blocks, pos);
@@ -67,7 +70,7 @@ public class ItemHoop : Item {
         return new([], [], ringed.Bricks, refused);
       return ringed.Swaps.Count == 0 && ringed.Parts.Count == 0
         ? new([], [], [], AlreadyHoopedCode)
-        : new(ringed.Swaps, ringed.Parts, [], "");
+        : new(ringed.Swaps, ringed.Parts, [], "") { Course = ringed.Bricks };
     }
     if (CourseIrons.At(blocks, pos)?.Asks(pos, iron).Refusal is { } held)
       return new([], [], [pos], held);
@@ -75,6 +78,8 @@ public class ItemHoop : Item {
       return PartIronClick.Costs(own.Asks(pos, iron))
         ? new([], [], [], NothingToHoopCode)
         : new([], [(own, pos, own.Course(pos))], [], "");
+    if (CourseRing.FreeRefusal(world, pos, iron) is { } joined)
+      return new([], [], joined.Course, joined.Code);
     List<BlockPos>? course = FurnaceCourse.ForIron(
       blocks,
       pos,
@@ -170,7 +175,7 @@ public class ItemHoop : Item {
     }
     if (picked.Count == 0 && parts.Count == 0)
       return new([], [], [], AlreadyHoopedCode);
-    return new(picked, parts, [], "");
+    return new(picked, parts, [], "") { Course = course! };
   }
 
   /// <summary>The cells a click on the brick at <paramref name="pos"/> would hoop, and for a refused course the bricks that break its outline.</summary>
@@ -202,7 +207,7 @@ public class ItemHoop : Item {
     );
   }
 
-  /// <summary>Hoops the course holding the brick at <paramref name="blockSel"/>, paying one hoop from <paramref name="slot"/> unless <paramref name="free"/>.</summary>
+  /// <summary>Hoops the course holding the brick at <paramref name="blockSel"/>, paying one hoop from <paramref name="slot"/> unless <paramref name="free"/> or the course wears that hoop already.</summary>
   /// <param name="thin">Whether the hoop makes the thin hooped kinds.</param>
   /// <param name="hammered">Whether the player holds the hammer, see <see cref="OffHandHammer.Held"/>; a course that would be hooped is refused without it.</param>
   /// <param name="failureCode">Set to the refusal code (an owner's or a part's own where it refused) when the course cannot be hooped, no hammer is held or the hand is empty; empty otherwise.</param>
@@ -234,16 +239,51 @@ public class ItemHoop : Item {
       failureCode = TooFewCode;
       return false;
     }
-    foreach ((BlockPos at, Block hooped) in plan.Picked) {
-      blocks.ExchangeBlock(hooped.BlockId, at);
-      blocks.MarkBlockDirty(at);
-    }
-    foreach ((ICourseIron part, BlockPos cell, _) in plan.Parts)
-      part.Set(cell, thin ? CourseIron.ThinHoop : CourseIron.Hoop);
-    if (!free)
-      slot.TakeOut(1);
+    CourseIron iron = thin ? CourseIron.ThinHoop : CourseIron.Hoop;
+    PaidIron.Lay(
+      world,
+      slot,
+      pos,
+      iron,
+      [
+        .. plan
+          .Course.Concat(plan.Picked.Select(c => c.Pos))
+          .Concat(plan.Parts.SelectMany(p => p.Course))
+          .Distinct(),
+      ],
+      free,
+      () => {
+        foreach ((BlockPos at, Block hooped) in plan.Picked) {
+          blocks.ExchangeBlock(hooped.BlockId, at);
+          blocks.MarkBlockDirty(at);
+        }
+        foreach ((ICourseIron part, BlockPos cell, _) in plan.Parts)
+          part.Set(cell, iron);
+        CourseJoins.Draw(world, pos);
+        CourseRing.Changed(world, pos);
+      }
+    );
     slot.MarkDirty();
     return true;
+  }
+
+  /// <summary>The clicked cell and every cell of the course a hoop there would ring; the clicked cell alone where the
+  /// hoop is refused.</summary>
+  internal static IEnumerable<BlockPos> Changed(
+    IWorldAccessor world,
+    BlockPos pos,
+    bool thin
+  ) {
+    if (!IsClickable(world.BlockAccessor, pos))
+      return [pos];
+    Plan plan = Plot(world, pos, thin);
+    return
+    [
+      pos,
+      .. plan.Course,
+      .. plan.Picked.Select(p => p.Pos),
+      .. plan.Parts.Select(p => p.Cell),
+    ];
   }
 
   private ExCoursePreview? _preview;
@@ -299,10 +339,10 @@ public class ItemHoop : Item {
     IPlayer? player = (byEntity as EntityPlayer)?.Player;
     if (
       player != null
-      && !byEntity.World.Claims.TryAccess(
+      && !BrickUnhoop.MayChange(
+        byEntity.World,
         player,
-        blockSel.Position,
-        EnumBlockAccessFlags.BuildOrBreak
+        Changed(byEntity.World, blockSel.Position, Thin)
       )
     ) {
       handling = EnumHandHandling.PreventDefault;

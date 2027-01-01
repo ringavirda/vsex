@@ -6,7 +6,7 @@
     "height": 3,
     "output": {
       "type": "block",
-      "code": "iiex:flue-straight-{brick}-ud",
+      "code": "iiex:flue-straight-{brick}-ns",
       "quantity": 4
     },
     "ingredients": {
@@ -41,7 +41,71 @@
     "height": 3,
     "output": {
       "type": "block",
-      "code": "iiex:flue-straight-{brick}-ud",
+      "code": "iiex:flue-straight-{brick}-ns",
+      "quantity": 4
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "brick",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Brick Flue Junction (Common Brick)",
+    "ingredientPattern": "_B_,BMB,_B_",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-junction-{brick}-neswud",
+      "quantity": 4
+    },
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "fire",
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan",
+          "clinker"
+        ],
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Brick Flue Junction (Refractory Brick)",
+    "ingredientPattern": "_B_,BMB,_B_",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-junction-{brick}-neswud",
       "quantity": 4
     },
     "ingredients": {

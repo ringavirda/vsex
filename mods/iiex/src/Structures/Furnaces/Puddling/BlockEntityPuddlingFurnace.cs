@@ -168,6 +168,17 @@ public class BlockEntityPuddlingFurnace
     Api?.World.BlockAccessor is { } blocks
     && FootHeld(blocks).All(c => c.Held is { } held && Ironed(c.Row, held));
 
+  // A cell with no brick, or one its row does not take, holds nothing.
+  private bool FootLaid =>
+    FootHeld(Api.World.BlockAccessor).All(c => c.Held != null);
+
+  // Every brick of the foot is laid and the parts have all their iron, but the foot does not.
+  private bool OnlyFootWantsIron =>
+    Casing.Complete
+    && FirePart?.Casing.Complete == true
+    && !FootIroned
+    && FootLaid;
+
   /// <summary>Whether every cell of the stack foot holds its kind at its last fit state in one common brick or a
   /// refractory one, every wall and floor cell lined; a cell whose kind takes no iron also counts while it holds its brick as
   /// laid or lined.</summary>
@@ -1133,7 +1144,13 @@ public class BlockEntityPuddlingFurnace
     _tap = new TapPort(this, () => ReceiverPos, _ => Ladle) {
       Spills = () => true,
       Floor = (from, metal, temperature) =>
-        FurnaceTapHole.SpillToFloor(Api.World, from, metal, temperature),
+        FurnaceTapHole.SpillToFloor(
+          Api.World,
+          from,
+          metal,
+          temperature,
+          _tap.OpenedByUid
+        ),
       SinkLevel = _ => MoltenFeet.Over(Ladle),
     };
   }
@@ -1247,7 +1264,10 @@ public class BlockEntityPuddlingFurnace
   public float? StreamFoot => _tap.StreamFoot;
 
   /// <summary>Stops the tap-hole with fire clay or breaks it out, and republishes the furnace; server-side only.</summary>
-  public void SetPlugged(bool plugged) => _tap.SetPlugged(plugged);
+  /// <param name="plugged">True to stop it, false to break it out.</param>
+  /// <param name="byUid">The player who does it, to whom a fire of the falling cinder is laid; empty for nobody.</param>
+  public void SetPlugged(bool plugged, string byUid = "") =>
+    _tap.SetPlugged(plugged, byUid);
 
   /// <summary>Why the clay plug cannot be broken out now: the full <c>iiex-puddlingtap-</c> or <c>iiex-ladlewet</c>
   /// error code. Null when the cinder can run; a bath with no cinder needs no ladle, and with no ladle in front the
@@ -1351,13 +1371,14 @@ public class BlockEntityPuddlingFurnace
 
   // The linings and the one brick of the foot are named only once every iron is on.
   private string CasingRefusal() {
-    if (
-      Api?.World.BlockAccessor is not { } blocks
-      || !Casing.Complete
-      || FirePart?.Casing.Complete != true
-      || !FootIroned
-    )
+    if (Api?.World.BlockAccessor is not { } blocks)
       return IgniteRefusals.Casing;
+    if (!FootLaid)
+      return IgniteRefusals.FootBrick;
+    if (!Casing.Complete || FirePart?.Casing.Complete != true || !FootIroned)
+      return OnlyFootWantsIron
+        ? IgniteRefusals.FootUncased
+        : IgniteRefusals.Casing;
     if (LiningCourse.ToLine(blocks, Pos, FootLining).Bare > 0)
       return IgniteRefusals.FootUnlined;
     if (PartsToLine.Bare > 0)
@@ -1468,7 +1489,13 @@ public class BlockEntityPuddlingFurnace
   }
 
   private void AppendUnfinished(StringBuilder sb) {
-    if (!Casing.Complete || FirePart?.Casing.Complete != true || !FootIroned)
+    if (OnlyFootWantsIron)
+      sb.AppendLine(Lang.Get(IiexLang.PuddlingFootuncased));
+    else if (
+      !Casing.Complete
+      || FirePart?.Casing.Complete != true
+      || !FootIroned
+    )
       sb.AppendLine(Lang.Get(IiexLang.PuddlingCasingunfinished));
     IBlockAccessor blocks = Api.World.BlockAccessor;
     if (LiningCourse.ToLine(blocks, Pos, FootLining).Bare > 0)

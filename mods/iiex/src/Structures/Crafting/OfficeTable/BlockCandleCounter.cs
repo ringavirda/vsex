@@ -319,21 +319,11 @@ public abstract class BlockCandleCounter
     BlockPos pos,
     BlockEntityCandleCounter counter
   ) {
-    if (
-      !world.Claims.TryAccess(byPlayer, pos, EnumBlockAccessFlags.BuildOrBreak)
-    )
+    if (!CellClaims.MayTake(world, byPlayer, pos))
       return false;
-    var server = byPlayer as IServerPlayer;
-    if (BlockLock.TakingRefusal(world, byPlayer, pos) is { } refusal) {
-      server?.SendIngameError(
-        refusal,
-        Lang.GetL(server.LanguageCode, "game:placefailure-" + refusal)
-      );
-      return false;
-    }
     if (counter.Inventory.All(slot => slot.Empty))
       return true;
-    server?.SendIngameError(ClearCode);
+    (byPlayer as IServerPlayer)?.SendIngameError(ClearCode);
     return false;
   }
 

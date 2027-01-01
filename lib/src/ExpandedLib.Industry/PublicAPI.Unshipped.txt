@@ -1,1 +1,82 @@
 #nullable enable
+ExpandedLib.Industry.Heat.StackBore
+ExpandedLib.Industry.Heat.StackBore.FlueSideM.get -> float
+ExpandedLib.Industry.Heat.StackBore.FlueSideM.init -> void
+ExpandedLib.Industry.Heat.StackBore.HeightM.get -> float
+ExpandedLib.Industry.Heat.StackBore.HeightM.init -> void
+ExpandedLib.Industry.Heat.StackBore.SideM.get -> float
+ExpandedLib.Industry.Heat.StackBore.SideM.init -> void
+ExpandedLib.Industry.Heat.StackBore.StackBore() -> void
+ExpandedLib.Industry.Heat.StackBore.StackBore(float HeightM, float SideM, float FlueSideM) -> void
+ExpandedLib.Industry.Heat.StackInlet
+ExpandedLib.Industry.Heat.StackInlet.FixedKgPerSecond.get -> float
+ExpandedLib.Industry.Heat.StackInlet.FixedKgPerSecond.init -> void
+ExpandedLib.Industry.Heat.StackInlet.GasC.get -> float
+ExpandedLib.Industry.Heat.StackInlet.GasC.init -> void
+ExpandedLib.Industry.Heat.StackInlet.GasDensityRatio.get -> float
+ExpandedLib.Industry.Heat.StackInlet.GasDensityRatio.init -> void
+ExpandedLib.Industry.Heat.StackInlet.HeatKw.get -> float
+ExpandedLib.Industry.Heat.StackInlet.HeatKw.init -> void
+ExpandedLib.Industry.Heat.StackInlet.MostKgPerSecond.get -> float
+ExpandedLib.Industry.Heat.StackInlet.MostKgPerSecond.init -> void
+ExpandedLib.Industry.Heat.StackInlet.OwnM.get -> float
+ExpandedLib.Industry.Heat.StackInlet.OwnM.init -> void
+ExpandedLib.Industry.Heat.StackInlet.Resistance.get -> float
+ExpandedLib.Industry.Heat.StackInlet.Resistance.init -> void
+ExpandedLib.Industry.Heat.StackInlet.SharedM.get -> float
+ExpandedLib.Industry.Heat.StackInlet.SharedM.init -> void
+ExpandedLib.Industry.Heat.StackInlet.StackInlet() -> void
+ExpandedLib.Industry.Heat.StackInlet.StackInlet(float GasC, float GasDensityRatio, float Resistance, float OwnM, float SharedM, float HeatKw = 0, float MostKgPerSecond = Infinity, float FixedKgPerSecond = 0) -> void
+ExpandedLib.Industry.Heat.StackRun
+ExpandedLib.Industry.Heat.StackRun.Inlets.get -> int
+ExpandedLib.Industry.Heat.StackRun.Inlets.init -> void
+ExpandedLib.Industry.Heat.StackRun.StackRun() -> void
+ExpandedLib.Industry.Heat.StackRun.StackRun(int Inlets, float TurnResistance) -> void
+ExpandedLib.Industry.Heat.StackRun.TurnResistance.get -> float
+ExpandedLib.Industry.Heat.StackRun.TurnResistance.init -> void
+static ExpandedLib.Industry.Heat.StackDraught.GasKgPerSecond(float fuelKgPerHour, ExpandedLib.Industry.Heat.StackDraughtRates rates) -> float
+static ExpandedLib.Industry.Heat.StackDraught.MixedGasC(ExpandedLib.Industry.Heat.StackBore bore, float airC, float flueFriction, System.ReadOnlySpan<ExpandedLib.Industry.Heat.StackRun> runs, System.ReadOnlySpan<ExpandedLib.Industry.Heat.StackInlet> inlets, System.Span<float> kgPerSecond) -> float
+ExpandedLib.Industry.MechanicalPower.MpDriveShare
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.Against.get -> int
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.Against.init -> void
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.LoadNm.get -> float
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.LoadNm.init -> void
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.MostNm.get -> float
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.MostNm.init -> void
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.MpDriveShare() -> void
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.MpDriveShare(int Others, int Against, float ShareNm, float LoadNm, float MostNm) -> void
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.Others.get -> int
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.Others.init -> void
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.ShareNm.get -> float
+ExpandedLib.Industry.MechanicalPower.MpDriveShare.ShareNm.init -> void
+static ExpandedLib.Industry.MechanicalPower.MpDriveShare.None.get -> ExpandedLib.Industry.MechanicalPower.MpDriveShare
+static ExpandedLib.Industry.MechanicalPower.MpRun.ReadDrives(ExpandedLib.Networks.BlockNetworkModSystem? system, ExpandedLib.Networks.NodeKey key) -> ExpandedLib.Industry.MechanicalPower.MpDriveShare
+ExpandedLib.Industry.Pipes.BlockEntityPipe.ShownRun.get -> ExpandedLib.Industry.Pipes.PipeNetworkState!
+ExpandedLib.Industry.Pipes.BlowerReadout
+ExpandedLib.Industry.Pipes.PipeReadout
+ExpandedLib.Industry.Pipes.PipeReadout.AppendTo(System.Text.StringBuilder! dsc) -> void
+ExpandedLib.Industry.Pipes.PipeReadout.FromTree(Vintagestory.API.Datastructures.ITreeAttribute! tree) -> void
+ExpandedLib.Industry.Pipes.PipeReadout.PipeReadout(Vintagestory.API.Common.BlockEntity! owner) -> void
+ExpandedLib.Industry.Pipes.PipeReadout.Read(ExpandedLib.Industry.Pipes.PipeNetworkState? run) -> void
+ExpandedLib.Industry.Pipes.PipeReadout.Shown.get -> ExpandedLib.Industry.Pipes.PipeNetworkState?
+ExpandedLib.Industry.Pipes.PipeReadout.ToTree(Vintagestory.API.Datastructures.ITreeAttribute! tree) -> void
+static ExpandedLib.Industry.Pipes.BlowerReadout.Append(System.Text.StringBuilder! dsc, string! domain, ExpandedLib.Industry.Pipes.PipeNetworkState? main, float litresPerSecond, float fullSpeedShare, float ceilingAtm) -> void
+static ExpandedLib.Industry.Pipes.PipeReadout.Append(Vintagestory.API.Common.BlockEntity! owner, System.Text.StringBuilder! dsc, ExpandedLib.Industry.Pipes.PipeNetworkState? run) -> void
+ExpandedLib.Industry.Heat.TapPort.OpenedByUid.get -> string!
+ExpandedLib.Industry.Heat.TapPort.SetPlugged(bool plugged, string! byUid) -> void
+static ExpandedLib.Industry.Molten.MoltenSpill.Ignite(Vintagestory.API.Common.IWorldAccessor! world, System.Collections.Generic.List<Vintagestory.API.MathTools.BlockPos!>! floorCells, string! startedByUid) -> void
+static ExpandedLib.Industry.Molten.MoltenSpill.Land(Vintagestory.API.Common.IWorldAccessor! world, System.Collections.Generic.IEnumerable<(Vintagestory.API.MathTools.BlockPos! Pos, ExpandedLib.Industry.Molten.MoltenSpill.Charge Charge)>! spills, string! startedByUid) -> int
+static ExpandedLib.Industry.Molten.MoltenSpill.Land(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.MathTools.BlockPos! at, string! metalType, float temperature, int units, string! startedByUid) -> int
+static ExpandedLib.Industry.Molten.MoltenSpill.Pour(Vintagestory.API.Common.ICoreAPI! api, Vintagestory.API.MathTools.BlockPos! source, Vintagestory.API.MathTools.BlockPos! cell, string! metalType, float temperature, int units, ref long lastSoundMs, string! startedByUid) -> int
+ExpandedLib.Industry.Pipes.BlockEntityPipe.FlowRate.get -> float
+ExpandedLib.Industry.Pipes.BlockEntityPipe.OpenEnds.get -> int
+ExpandedLib.Industry.Pipes.IPipeEndRule
+ExpandedLib.Industry.Pipes.IPipeEndRule.IsEndShut(Vintagestory.API.Common.IBlockAccessor! blockAccessor, Vintagestory.API.MathTools.BlockPos! pos, Vintagestory.API.MathTools.BlockFacing! face) -> bool
+virtual ExpandedLib.Industry.Pipes.BlockPipe.WriteRunInfo(ExpandedLib.Industry.Pipes.BlockEntityPipe! pipe, System.Text.StringBuilder! dsc) -> bool
+ExpandedLib.Industry.Casting.BlockEntitySandStation.BreakHarvest() -> Vintagestory.API.Common.ItemStack![]!
+ExpandedLib.Industry.MechanicalPower.MpRunReading.DriveNm.get -> float
+ExpandedLib.Industry.MechanicalPower.MpRunReading.DriveNm.init -> void
+virtual ExpandedLib.Industry.Machining.BlockEntityMachineTool.ChipsInfoKey.get -> string!
+virtual ExpandedLib.Industry.Machining.BlockEntityMachineTool.OtherChipsInfoKey.get -> string!
+ExpandedLib.Industry.Machining.MachineCutVerdict.Overloaded = 9 -> ExpandedLib.Industry.Machining.MachineCutVerdict
+ExpandedLib.Industry.Pipes.PipeNetworkState.SupplyPressure.get -> float?

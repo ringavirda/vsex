@@ -208,6 +208,53 @@ public class ShaftHandAssemblyTests(IiexWorld shared) : IClassFixture<IiexWorld>
     );
   }
 
+  // Fails when the two joints of one shaft are paid as one stack, so that both hold the first kind (mutant: HandAssemblyServer.Fix takes the whole cost for the first joint and clones it for the second).
+  [Fact]
+  public void A_shaft_between_two_paid_with_a_key_and_a_half_records_one_of_each() {
+    BlockPos north = Shaft();
+    BlockPos cell = north.SouthCopy();
+    BlockPos south = cell.SouthCopy();
+    _world.Place(
+      south.DownCopy(),
+      _world.World.GetBlock(new AssetLocation("game:rock-granite"))
+    );
+    _world.World.BlockAccessor.SetBlock(Get(ShaftCode).BlockId, south);
+    TestPlayer player = Survivor(cell, 1);
+    player.Hotbar[2].Itemstack = Stack("iiex:smallsquarehalf", 1);
+    Block shaft = Get(ShaftCode);
+    player.Hold(new ItemStack(shaft));
+
+    object? result = Reflect(
+      "HandAssemblyServer",
+      "Fix",
+      _world.World,
+      player.Player,
+      NewPacket(
+        "AssemblyFix",
+        ("X", north.X),
+        ("Y", north.Y),
+        ("Z", north.Z),
+        ("Face", BlockFacing.SOUTH.Index),
+        ("HitX", 0.5),
+        ("HitY", 0.5),
+        ("HitZ", 0.5),
+        ("Slot", player.ActiveNumber),
+        ("PartCode", shaft.Code.ToString()),
+        ("CandidateCode", shaft.Code.ToString())
+      )
+    );
+
+    Assert.Null(result);
+    Assert.Equal(0, Keys(player) + Held(player, "smallsquarehalf"));
+    Assert.Equal(
+      ["iiex:shaftkey 1", "iiex:smallsquarehalf 1"],
+      new[] { BlockFacing.NORTH, BlockFacing.SOUTH }
+        .Select(end => Record(cell).FastenerAt(end)!)
+        .Select(s => $"{s.Collectible.Code} {s.StackSize}")
+        .Order(StringComparer.Ordinal)
+    );
+  }
+
   // Fails when a span refusal reaches the player as one code with its counts glued on (mutant: HandAssemblyServer.Refusal skips SplitFailure).
   [Fact]
   public void A_shaft_fixed_past_the_overhang_is_refused_with_its_code_and_counts_apart() {
@@ -852,6 +899,29 @@ public class ShaftHandAssemblyTests(IiexWorld shared) : IClassFixture<IiexWorld>
       CrowbarTool.Durability - 1,
       CrowbarTool.Remaining(player.ActiveSlot.Itemstack!)
     );
+  }
+
+  // Fails when a gear or a pulley paid with a half gives a shaft key back (mutants: KeepKind skipped in HandAssemblyServer.FitCell, which reddens the gear; TakeOffFit gives spec.FirstFastener, which reddens both).
+  [Theory]
+  [InlineData(BlockCastIronBevel.GearItemCode)]
+  [InlineData("iiex:pulley-1-main")]
+  public void A_part_fitted_with_a_small_square_half_gives_the_half_back(
+    string part
+  ) {
+    BlockPos cell = Anchored();
+    TestPlayer player = Survivor(cell, 0);
+    player.Hotbar[1].Itemstack = Stack("iiex:smallsquarehalf", 1);
+    player.Hold(Stack(part));
+    Assert.Null(Fit(player, cell, part));
+    Assert.Equal(0, Held(player, "smallsquarehalf"));
+    player.Sneaking = true;
+    player.Hold(Crowbar());
+
+    Assert.Null(TakeOff(player, cell));
+
+    Assert.Equal(1, Held(player, "smallsquarehalf"));
+    Assert.Equal(0, Held(player, "shaftkey"));
+    Assert.Null(Record(cell).Joint);
   }
 
   // Fails when a hit on the bar's top or a bare face takes the piece with its gears, or no gear (mutant: BlockCastIronBevel.FittedAt answers null for an aimed face with no gear).

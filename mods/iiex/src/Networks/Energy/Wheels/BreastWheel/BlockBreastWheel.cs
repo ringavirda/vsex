@@ -36,6 +36,8 @@ public partial class BlockBreastWheel
 
   private const string MirrorType = "breastwheelmirror";
 
+  private const string FirstCourseStage = "course-1";
+
   /// <summary>Iron rods each centre stage of the normal wheel pays, whatever arms and braces the stage draws.</summary>
   public const int NormalCentreRods = 4;
 
@@ -484,7 +486,6 @@ public partial class BlockBreastWheel
           w.Port.X,
           w.Port.Y,
           w.Port.Z,
-          AllowAttach: true,
           Behaviors: [PortMember(w)]
         ),
       ])
@@ -635,11 +636,16 @@ public partial class BlockBreastWheel
         .Where(cell => !world.BlockAccessor.GetBlock(cell.Pos).IsLiquid())
     );
 
-  // A broken wheel returns only its construction materials (scattered by the RCC behaviour).
+  /// <summary>The craftable wheel until its first course stands; from then on nothing, as the construction scatters
+  /// the materials of every stage, the bed's among them.</summary>
   public override ItemStack[] GetDrops(
     IWorldAccessor world,
     BlockPos pos,
     IPlayer? byPlayer,
     float dropQuantityMultiplier = 1f
-  ) => [];
+  ) =>
+    world.BlockAccessor.GetBlockEntity(pos) is { } entity
+    && !StructureStanding.Of(entity).Reached(FirstCourseStage)
+      ? base.GetDrops(world, pos, byPlayer, dropQuantityMultiplier)
+      : [];
 }

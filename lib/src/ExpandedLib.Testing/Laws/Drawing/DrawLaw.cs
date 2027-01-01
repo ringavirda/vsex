@@ -18,12 +18,12 @@ public static class DrawLaw {
   internal const string Name = "draw";
 
   /// <summary>Draws each distinct variant of each block of <paramref name="domain"/> placed through
-  /// the accessor's <c>SetBlock</c> with a stack of the block, then at each construction stage
-  /// paid in the first facing, then, for a multiblock anchor, formed in the first facing, every
+  /// the accessor's <c>SetBlock</c> with a stack of the block, then at each construction stage and
+  /// each stage of each refit paid in the first facing, then, for a multiblock anchor, formed in the first facing, every
   /// cell of the formed structure.</summary>
   /// <remarks>Turns <see cref="TestWorld.ClientTesselates"/> and
   /// <see cref="TestWorld.SpawnInitializesBeforeRegistering"/> on. Variants sharing block class,
-  /// entity, draw type, shape and facing collapse to the first by code; a structure filler is no
+  /// entity, draw type, shape, refits and facing collapse to the first by code; a structure filler is no
   /// case, nor is a structure filler among the formed cells. A block of a non-JSON draw type is judged for an overridden <c>OnTesselation</c> only.
   /// A placement, payment or formation that throws or logs a warning is a finding.</remarks>
   /// <param name="world">A world holding every variant of the blocks judged and of the blocks their
@@ -62,6 +62,7 @@ public static class DrawLaw {
         BlockPos at = sites.Next();
         cases++;
         int stages = 0;
+        IReadOnlyList<ExRefit> refits = [];
         Guard(
           world,
           block,
@@ -74,20 +75,24 @@ public static class DrawLaw {
               world
                 .GetBlockEntity(at)
                 ?.GetBehavior<ExRightClickConstructable>() is { } construction
-            )
+            ) {
               stages = construction.Construction.Stages.Length - 1;
+              refits = construction.Refits;
+            }
           }
         );
         if (!firstFacing.Contains(block))
           continue;
-        for (int stage = 1; stage <= stages; stage++) {
-          int paid = stage;
+        void Staged(
+          string state,
+          Action<BlockPos, ExRightClickConstructable> pay
+        ) {
           BlockPos staged = sites.Next();
           cases++;
           Guard(
             world,
             block,
-            $"stage {paid}",
+            state,
             Report,
             () => {
               world.Accessor.SetBlock(
@@ -95,21 +100,50 @@ public static class DrawLaw {
                 staged,
                 new ItemStack(block)
               );
+              pay(
+                staged,
+                world
+                  .GetBlockEntity(staged)!
+                  .GetBehavior<ExRightClickConstructable>()
+              );
+              Judge(world, block, staged, state, Report);
+            }
+          );
+        }
+        for (int stage = 1; stage <= stages; stage++) {
+          int paid = stage;
+          Staged(
+            $"stage {paid}",
+            (staged, construction) =>
               StructureBreaks.Pay(
                 world,
                 staged,
                 block,
-                world
-                  .GetBlockEntity(staged)!
-                  .GetBehavior<ExRightClickConstructable>(),
+                construction,
                 paid,
                 StructureBreaks.Payment.CreativeWithCtrl,
                 []
-              );
-              Judge(world, block, staged, $"stage {paid}", Report);
-            }
+              )
           );
         }
+        foreach (ExRefit refit in refits)
+          for (int stage = 1; stage <= refit.Stages.Length; stage++) {
+            int paid = stage;
+            Staged(
+              $"refit {refit.Name} stage {paid}",
+              (staged, construction) =>
+                StructureBreaks.PayRefit(
+                  world,
+                  staged,
+                  block,
+                  construction,
+                  refit,
+                  paid,
+                  StructureBreaks.Payment.CreativeWithCtrl,
+                  []
+                )
+            );
+          }
         if (BlockLaws.Signals(world, block).Layout == null)
           continue;
         BlockPos formed = sites.Next();
@@ -267,6 +301,11 @@ public static class DrawLaw {
       signals.EntityType?.FullName,
       string.Join(",", signals.EntityBehaviors),
       signals.Stages,
+      block
+        .BlockEntityBehaviors?.FirstOrDefault(b =>
+          b.Name == nameof(ExRightClickConstructable)
+        )
+        ?.properties?["refits"].Token?.ToString(),
       signals.Layout != null,
       block.DrawType,
       ShapeKey(block.Shape),

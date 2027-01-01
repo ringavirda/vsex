@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Bills;
 using ExpandedLib.Machines;
 using Vintagestory.API.Common;
 
@@ -7,8 +8,8 @@ namespace ExpandedLib.Catalogues;
 
 /// <summary>What a grid recipe consumes and makes, read for <see cref="ProcessEdge"/>s.</summary>
 internal static class RecipeInputs {
-  /// <summary>The consumed ingredients, each code once with its summed quantity, in grid order; tools and
-  /// wildcard ingredients left out.</summary>
+  /// <summary>The consumed ingredients, each code once with its summed quantity, exact codes first and
+  /// patterns after them, each in grid order; tools left out.</summary>
   public static List<(string Code, int Count)> Consumed(GridRecipe recipe) {
     IEnumerable<CraftingRecipeIngredient?> cells =
       recipe.ResolvedIngredients
@@ -18,10 +19,7 @@ internal static class RecipeInputs {
     foreach (CraftingRecipeIngredient? cell in cells) {
       if (cell == null || RecipeDiagram.IsKept(cell))
         continue;
-      string? code =
-        cell.ResolvedItemStack?.Collectible.Code.ToString()
-        ?? cell.Code?.ToString();
-      if (code == null || code.Contains('*'))
+      if (GridBillSource.CodeOf(cell) is not { } code)
         continue;
       int at = consumed.FindIndex(c => c.Code == code);
       if (at < 0)
@@ -29,8 +27,12 @@ internal static class RecipeInputs {
       else
         consumed[at] = (code, consumed[at].Count + cell.Quantity);
     }
-    return consumed;
+    return [.. consumed.OrderBy(c => IsPattern(c.Code))];
   }
+
+  /// <summary>Whether <paramref name="code"/> names a group of collectibles rather than one.</summary>
+  public static bool IsPattern(string code) =>
+    code.Contains('*') || code.Contains("@(");
 
   /// <summary>The product's full code and count, or null when the recipe makes nothing named.</summary>
   public static (string Code, int Count)? Product(GridRecipe recipe) {

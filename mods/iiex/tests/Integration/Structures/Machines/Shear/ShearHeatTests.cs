@@ -65,10 +65,8 @@ public class ShearHeatTests : IDisposable {
     piece.Collectible.SetTemperature(world.World, piece, temperature, false);
 
     Assert.True(shear.TryCrop(piece).Accepted, job.Input);
-    do
     for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
       ShearStationTests.Roll(shear, 0.25f);
-    while (shear.BeginNextStroke());
     return (world, [.. world.Drops]);
   }
 

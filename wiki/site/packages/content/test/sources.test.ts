@@ -10,6 +10,7 @@ import {
   resolveGameInstall,
   resolveGameLangPath,
   resolveLibrarySource,
+  resolveSectionSources,
   resolveSources,
   workspaceRoot
 } from "../src/sources.js";
@@ -42,6 +43,17 @@ describe("resolveSources", () => {
     expect(iiex.docsDir).toBe(path.join(fixtureWorkspace, "wiki/pages/iiex/design"));
   });
 
+  // Fails if a row's withheld list or former route is not resolved, or one is given to a row that names none.
+  it("gives iiex its withheld list and former route, and no other row either", () => {
+    const iiex = source("iiex");
+
+    expect(iiex.releasesPath).toBe(path.join(fixtureWorkspace, "wiki/pages/iiex/_generated/releases.json"));
+    expect(iiex.former).toBe("/preview/iiex/");
+    const others = resolveSources(fixtureWorkspace).filter((row) => row.key !== "iiex");
+    expect(others.every((row) => row.releasesPath === null && row.former === null)).toBe(true);
+    expect(resolveSources(fixtureWorkspace).filter((row) => row.key === "iiex").map((row) => row.section)).toEqual(["current"]);
+  });
+
   // Fails if a key of no mod of the tree gets shape folders, or the two folders swap places.
   it("gives a mod of the tree its shapes and then the wiki's drawings", () => {
     expect(source("iiex").shapeDirs).toEqual([
@@ -52,7 +64,7 @@ describe("resolveSources", () => {
       path.join(fixtureWorkspace, "mods/bbm/assets/bbm/shapes"),
       path.join(fixtureWorkspace, "wiki/drawings")
     ]);
-    expect(source("smex").shapeDirs).toBe(null);
+    expect(source("exlib").shapeDirs).toBe(null);
     expect(source("0.9").shapeDirs).toBe(null);
   });
 
@@ -65,8 +77,30 @@ describe("resolveSources", () => {
     ]);
   });
 
-  it("reads a legacy mod's blocks from its shipped assets", () => {
-    expect(source("smex").dataDir).toBe(path.join(fixtureWorkspace, "legacy/smex/assets/smex"));
+  // Fails if a row of ppex or smex, or the current section's, reads the previous mods' checkout.
+  it("reads ppex, smex and the current section from the tree with EXWIKI_LEGACY set", () => {
+    process.env["EXWIKI_LEGACY"] = "/previous";
+    for (const mod of ["ppex", "smex"]) {
+      const row = source(mod);
+      expect([row.markdownDir, row.dataDir, row.langPath, row.logoPath]).toEqual(
+        [
+          `wiki/pages/${mod}`,
+          `mods/${mod}/assets/${mod}`,
+          `mods/${mod}/assets/${mod}/lang/en.json`,
+          `mods/${mod}/moddb/${mod}_logo_mini.jpg`
+        ].map((rel) => path.join(fixtureWorkspace, rel))
+      );
+      expect(domainBlocktypeDirs(mod, fixtureWorkspace)[2]).toBe(
+        path.join(fixtureWorkspace, `mods/${mod}/assets/${mod}/blocktypes`)
+      );
+    }
+    expect(source("ppex").plants).toEqual({
+      drawio: path.join(fixtureWorkspace, "wiki/drawings/ppex-setups.drawio"),
+      setups: null,
+      recordings: path.join(fixtureWorkspace, "mods/ppex/tests/EndToEnd/Recordings/1.22")
+    });
+    expect(source("exlib").markdownDir).toBe(path.join(fixtureWorkspace, "wiki/pages/current/exlib"));
+    expect(resolveSectionSources(fixtureWorkspace)[0]?.markdownDir).toBe(path.join(fixtureWorkspace, "wiki/pages/current"));
   });
 
   it("leaves a key that ships no blocks without a data directory", () => {
@@ -92,13 +126,11 @@ describe("EXWIKI_LEGACY", () => {
   // Fails if the variable is ignored, or moves a path that does not lead legacy/.
   it("replaces the leading legacy/ of every path and no other", () => {
     process.env["EXWIKI_LEGACY"] = "/previous";
-    const smex = source("smex");
+    const old = source("0.7");
 
-    expect(smex.markdownDir).toBe("/previous/wiki/smex");
-    expect(smex.dataDir).toBe("/previous/smex/assets/smex");
-    expect(smex.logoPath).toBe("/previous/docs/smex/smex_logo_mini.jpg");
-    expect(smex.markdownRel).toBe("legacy/wiki/smex");
-    expect(domainBlocktypeDirs("smex", fixtureWorkspace)[0]).toBe("/previous/smex/tests/Data/goldens/smex/blocktypes");
+    expect(old.markdownDir).toBe("/previous/docs/wiki");
+    expect(old.sidebarPath).toBe("/previous/docs/wiki/_Sidebar.md");
+    expect(old.markdownRel).toBe("legacy/docs/wiki");
     expect(source("iiex").markdownDir).toBe(path.join(fixtureWorkspace, "wiki/pages/iiex"));
   });
 
@@ -106,7 +138,7 @@ describe("EXWIKI_LEGACY", () => {
   it("leaves the legacy/ paths under the tree when empty", () => {
     process.env["EXWIKI_LEGACY"] = "";
 
-    expect(source("smex").markdownDir).toBe(path.join(fixtureWorkspace, "legacy/wiki/smex"));
+    expect(source("0.7").markdownDir).toBe(path.join(fixtureWorkspace, "legacy/docs/wiki"));
   });
 });
 

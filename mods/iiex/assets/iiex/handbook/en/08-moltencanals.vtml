@@ -1,62 +1,94 @@
-Liquid iron runs from a furnace tap through a <strong>molten canal</strong>, a channel of brick that carries it block by
-block to a casting bed, a flask or a ladle. Before it you need the vice bench of <a
-href="handbook://iiex-designtable">Drawing and Working with Diagrams</a> and a furnace to tap, such as <a
-href="handbook://iiex-blastfurnace">The Cold Blast Furnace</a>. Lay the canal before you open the tap.
+When you open the tap of your blast furnace, the iron comes out liquid, and it needs a way to get to where you want
+it. That way is a <strong>molten canal</strong>, a brick channel that carries the iron to a ladle, to a casting bed,
+where it sets into plain bars, or to a flask, which is the box of sand you cast machine parts in. If nothing is under
+the tap, the iron can't run at all, so the canal has to be there before you open it. You'll need the vice bench from
+<a href="handbook://iiex-designtable">Drawing and Working with Diagrams</a> and a furnace to tap, such as <a
+href="handbook://iiex-blastfurnace">The Cold Blast Furnace</a>.
 <br><br>
-Draw the molten canal diagram and make the pieces at the vice bench from brick, mortar and fire clay. A first run needs
-one <a href="handbook://block-iiex:molten-canal-start-fire-s">start</a> and some <a
-href="handbook://block-iiex:molten-canal-straight-fire-ns">straights</a>. Set the start under the spout of the furnace
-tap: one block out from the wall and one block lower than the tap. Lay the straights on from it, each touching the last,
-up to the side of the casting bed or flask that <a href="handbook://iiex-sandcasting">Sand Casting: Patterns, Flasks
-and Cores</a> describes. A gap stops the run. <a href="handbook://block-iiex:molten-canal-bend-fire-nw">Bends</a> turn
-it, and a <a href="handbook://block-iiex:molten-canal-tjunction-fire-esw">T-junction</a> splits it in two.
+<strong>Planning a canal</strong><br>
+A canal is put together from separate pieces, which you make at the vice bench from brick, mortar and fire clay, with
+the molten canal diagram. For your first canal, one <a
+href="handbook://block-iiex:molten-canal-start-fire-s">start</a> and some <a
+href="handbook://block-iiex:molten-canal-straight-fire-ns">straights</a> are enough.<br>
+The start is the piece that catches the iron, so it goes under the spout of the furnace tap, one block out from the
+wall and one block lower than the tap. From there the straights lead to the side of the casting bed or flask, which
+you'll build in <a href="handbook://iiex-sandcasting">Sand Casting: Patterns, Flasks and Cores</a>. Make sure each
+piece touches the last one, because the metal stops at a gap. If the canal has to turn, use a <a
+href="handbook://block-iiex:molten-canal-bend-fire-nw">bend</a>, and if you want to feed two places from one tap, a <a
+href="handbook://block-iiex:molten-canal-tjunction-fire-esw">T-junction</a> splits the canal in two.
 <br><br>
-Hold the piece in your main hand and an <a href="handbook://item-iiex:trowel-iron">iron trowel</a> in the off hand, and
-look at the block it goes against. The piece shows as a see-through shape, with a green ring where it joins a neighbour.
-<hk>rightmouse</hk> turns the shape to the next way it can lie, and <hk>shift</hk> and <hk>rightmouse</hk> lays it as
-shown. Each piece costs one use of the trowel, and with no trowel in the off hand nothing is laid. A laid piece stays as
-it was laid: a neighbour, a ladle support or a wrench does not turn it. To change one, break it with a pickaxe and it
-drops whole.
+<strong>Laying the pieces</strong><br>
+To lay a piece, you need it in your main hand and an <a href="handbook://item-iiex:trowel-iron">iron trowel</a> in
+your off hand. When you look at the block it goes against, you'll see the piece as a see-through shape, with a green
+ring where it joins another one. If it's facing the wrong way, <hk>rightmouse</hk> turns it to the next position. Once
+it looks right, press <hk>shift</hk> + <hk>rightmouse</hk> to lay it as shown.<br>
+You need the trowel for every piece and each one wears it by one use, so take one with enough left in it.<br>
+It's worth checking the shape before you lay it, because you can't turn a piece afterwards. If you do get one wrong,
+you can break it with a pickaxe and you get the whole piece back.
 <br><br>
-To fill a ladle instead, end the run with a <a href="handbook://block-iiex:molten-canal-tap-fire-s">canal tap</a>. It
-drains the run into the ladle that stands under its spout, and onto the floor when nothing does. This tap has no
-stopper. To close a canal, hold a <a href="handbook://item-iiex:canalplate">canal plate</a> and a hammer in the off
-hand, aim at a canal piece near the joint with the next one, and <hk>shift</hk> and <hk>rightmouse</hk>. The plate
-shows at the joint before it is driven, red with the reason when it cannot go there. Tongs draw it out again. The canal plate is cast in a
-small flask from the plate diagram; the <a href="handbook://item-iiex:canalplateforged">forged canal plate</a>,
-smithed at the anvil from an iron ingot, closes a canal the same way.
+<strong>Leading the metal downhill</strong><br>
+If the place where you cast is one block lower than your canal, a <a
+href="handbook://block-iiex:molten-canal-slope-fire-n">slope runner</a> takes the metal down. You'll need room for it,
+because it's ten blocks long, but it wears your trowel by only one use, like any other piece.<br>
+The runner has to end above a canal start, one block below its far end. That's why you first need to lay that start,
+and only then the runner, against the end of the upper canal. If you break it with a pickaxe, you get the whole runner
+back, with any metal that has set in it.
 <br><br>
-The furnace's own tap is stopped with a clay plug. <hk>rightmouse</hk> it with the rabbling bar to break the plug out,
-and with fire clay in your hand to stop it again. If you open it and nothing runs, look at the block info: <i>No canal,
-ladle or ladle support under the tap</i> means nothing stands under the spout to take the metal.
+<strong>Closing off a canal</strong><br>
+If you want to stop the metal partway or keep it out of one branch, you can close the canal with a <a
+href="handbook://item-iiex:canalplate">canal plate</a>. Hold the plate in your main hand and a hammer in your off
+hand, aim at a canal piece near the joint with the next one, and press <hk>shift</hk> + <hk>rightmouse</hk>. You see
+the plate at the joint before you place it, and if it can't go there, it shows red with the reason. When you want the
+canal open again, you can take the plate out with tongs.<br>
+You cast a canal plate in the small flask with the cast plate diagram. If you can't cast yet, you can smith a <a
+href="handbook://item-iiex:canalplateforged">forged canal plate</a> from one iron ingot, and it works the same way.
 <br><br>
-The <a href="handbook://block-iiex:molten-shankladle-cast-wet-n">shank ladle</a> is the ladle you carry. It is made at
-the vice bench from its own diagram, with a bowl, an iron rod, rivets and fire clay. The first bowl is a casting, the
-cast ladle bowl, poured in a small flask. The riveted ladle takes instead a <a
-href="handbook://item-iiex:shankladle-bowl">shank ladle bowl</a>, bent from one hot iron plate on the horn of a <a
-href="handbook://block-iiex:castanvil-bare">cast iron anvil</a>: hold the plate and <hk>shift</hk> and
-<hk>rightmouse</hk> the horn to seat it, strike it with a hammer, ten blows in all, and take it off with
-<hk>rightmouse</hk>. A new ladle is wet and takes no metal until you dry it in a firepit. Hold the
-dried ladle and <hk>rightmouse</hk> a furnace tap to set it under the spout, with solid ground under the spout's cell and the cell behind it free for its shank.
-<hk>shift</hk> and <hk>rightmouse</hk> the full ladle to take it up, and hold <hk>rightmouse</hk> on the spout or a pressed piece of a flask to pour. It holds 600 units.
+<strong>Ending a canal in a tap</strong><br>
+A bed or a flask takes the iron straight from the canal, but a ladle stands below it. To fill one, you need a <a
+href="handbook://block-iiex:molten-canal-tap-fire-s">canal tap</a> at the end of the canal, which pours into the ladle
+under its spout. Have the ladle in place in good time, because you can't close this tap, and without a ladle the metal
+runs onto the floor.
 <br><br>
-The <a href="handbook://block-iiex:molten-ladle-n">ladle</a> that stands is a larger vessel with a nozzle in its
-floor, built on two cast standards, which are poured in the long flask of the next page. <hk>rightmouse</hk> its stopper
-to open and shut it; it pours into a canal start
-below the nozzle, and onto the floor with no start there. A <a href="handbook://block-iiex:molten-ladlesupport-n">ladle
-support</a> at its side is the only way metal gets in: a canal runs into its launder, or a furnace tap pours straight
-into it. For a tap, the launder lies under the spout with its outer end toward the furnace, so the furnace stands two
-blocks higher than the ground under the ladle. While no canal is joined to that end, a stop of fire clay closes it.
-<hk>rightmouse</hk> it with 2 charcoal or coke to cover the metal, and it stays hot longer. You need it only for casts
-larger than a shank ladle fills.
+<strong>If metal sets in the canal</strong><br>
+Some metal can stay behind in a canal, and once it goes solid it blocks the next pour. While it's still liquid, you
+can push it along with a <a href="handbook://item-iiex:tool-paddle">puddler's paddle</a>: hold <hk>rightmouse</hk> on
+it, and it moves the way you're facing. If it has already set, you can only break it out, by holding
+<hk>rightmouse</hk> on it with a crowbar.
 <br><br>
-Metal also runs downhill. Lay a <a href="handbook://block-iiex:molten-canal-slope-fire-n">slope runner</a> against the
-end of a canal. It is ten blocks long and falls one block, and the whole of it costs one use of the trowel. It drops the
-metal into a canal start one block below its far end, so lay that start first. A pickaxe breaks it out whole, with the
-metal set in it.
+<strong>Opening and closing the furnace tap</strong><br>
+Once the canal is ready, you can open the furnace. Unlike the canal tap, the furnace's own tap can also be closed,
+because it's plugged with clay. Press <hk>rightmouse</hk> on it with the rabbling bar to break the plug out, and with
+fire clay to plug it again. If you've opened it and nothing runs, look at the block info. <i>No canal, ladle or ladle
+support under the tap</i> means the metal has nowhere to go.
 <br><br>
-Metal that stands in a canal sets, and then the next run cannot pass. While it is liquid, hold <hk>rightmouse</hk> with
-a <a href="handbook://item-iiex:tool-paddle">puddler's paddle</a> to push it on, the way you face. Once it has set,
-hold <hk>rightmouse</hk> on the cell with a crowbar to break it out.
+<strong>The shank ladle</strong><br>
+You can't lead a canal everywhere, and for a small casting it's easier to carry the metal over yourself. That's what
+the <a href="handbook://block-iiex:molten-shankladle-cast-wet-n">shank ladle</a> is for, and you can carry up to 600
+units in it. To make one, you need the vice bench, the ladle's own diagram, a bowl, an iron rod, rivets and fire clay.
+The bowl can be a casting, the cast ladle bowl, which you pour in the small flask.<br>
+If you'd rather have a riveted ladle, you need a <a href="handbook://item-iiex:shankladle-bowl">shank ladle bowl</a>
+instead, which you bend from an iron plate on the horn of a <a href="handbook://block-iiex:castanvil-bare">cast iron
+anvil</a>. Heat the plate and press <hk>shift</hk> + <hk>rightmouse</hk> on the horn with it, strike it ten times with
+a hammer, and take the bowl off with <hk>rightmouse</hk>.<br>
+- <strong>Drying:</strong> the clay in a new ladle is still wet, and you can't fill it until you've dried the ladle in
+a firepit.<br>
+- <strong>Filling:</strong> press <hk>rightmouse</hk> on a furnace tap with the dried ladle to put it under the spout.
+It needs solid ground there, and the block behind it has to be free for its long handle, the shank.<br>
+- <strong>Pouring:</strong> press <hk>shift</hk> + <hk>rightmouse</hk> on the full ladle to pick it up, then hold
+<hk>rightmouse</hk> on the spout of a flask or on a pressed piece in it.
+<br><br>
+<strong>The standing ladle</strong><br>
+Some castings take more metal than a shank ladle can hold, and only for those do you need the big <a
+href="handbook://block-iiex:molten-ladle-n">ladle</a>. Before you can build one, you need to pour two standards for it
+to stand on in the long flask.<br>
+You can't tip this ladle, so you let the metal out through a nozzle in its floor. To open or shut the stopper in the
+nozzle, press <hk>rightmouse</hk> on the ladle's lever. Lay a canal start under the nozzle first, or the metal runs
+onto the floor. While the ladle fills, the metal in it cools, but you can keep it hot longer if you cover it: press
+<hk>rightmouse</hk> on the ladle with 2 charcoal or coke.<br>
+To get metal into the ladle, you need a <a href="handbook://block-iiex:molten-ladlesupport-n">ladle support</a> at its
+side, because there's no other way in. The support has a short trough called a launder. You can run a canal into the
+launder, or have a furnace tap pour straight into it. For a tap, the launder has to be under the spout, with one end
+facing the furnace and the other the ladle, which means the furnace has to stand two blocks higher than the ground
+under the ladle. If no canal joins the end away from the ladle, a plug of fire clay closes it.
 <br><br>
 Next: <a href="handbook://iiex-sandcasting">Sand Casting: Patterns, Flasks and Cores</a>.

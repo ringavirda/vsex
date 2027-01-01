@@ -1,7 +1,7 @@
 {
   "setup": "play-power",
   "live": "playthrough",
-  "description": "The normal breast wheel built by its stages on a rapid stream the setup places, then the disengaging coupling, a flywheel, the cast main with the vanilla take-off on it ahead of a pair of line gears fitted by hand (an L11 on the main, an L21 on a parallel far main one cell west), a crop shear at the far main's end, its frame laid at the workbench from the shear diagram (two frames, the second handed on to the mill line); the take-off's vanilla cell turns the twin tubs through angled gears and axles on one side and, through an angled gear, a quern on the other, the quern and the angled gear under it read as the far side (the network reading is the run's reference speed, the same everywhere on it). The gears, axles, tubs and quern on the take-off's face are placed after the block, as a player builds them; the far-first variant places them before it as the harness's order-independence check, which joins lines by connectivity, and only this case runs live. The speeds are the recording's, negative because the north wheel turns the main backward, under the take-off's 241 N*m at the main (the tubs' computed load): s2 3.88 rad/s at 45 s and steady (the flywheel's journals standing against the wheel), the line gears halving it to the shear's 1.94 (the far main turning the other way, so the shear reads positive), and the take-off holding its axle at 3.88 / 3 / 5 = 0.259 vanilla units. Every casting is poured by the three setups it follows: the casing plates, the breast wheel's centres and shuttle, the flywheel's soles, the small gear blanks, the hand wheel and the coupling boxes by play-power-foundry-small; the beams, flywheel boss and spokes, the large gear blanks, the take-off's pit wheel, the three sole plates and the ring shrouds by play-power-foundry-floor; the shrouds, the take-off's standards, the flywheel's standards and the shear's sole plates and blade standards (two of each, one pair a frame) by play-power-foundry-long. The one rivet the frames need beyond the three foundry setups' is smithed at an anvil from an iron ingot. Stand-ins and grants: the vice parts, tools, cast shafts, shaft keys, bearings, bushes and the two line gears are granted; the spur gears and the pinions are drilled and then toothed at the vice from the extra large and small gear blanks poured; the breast wheel's rim stage pays a spur gear worked at the vice from a poured large gear blank, its sluice stage a handwheel and the flywheel's axle stage a flywheel boss, each worked at the vice from its casting; the take-off's standards and pit wheel are worked on the bench top and its two timber sockets at the vice, from poured castings, its three cogs are cut from oak planks at the bench, and the take-off is crafted at the bench from its diagram and the sole plates and stands north-facing on the main's east side, its other stages' bill paid by complete; the rapid stream is placed by fill.",
+  "description": "The normal breast wheel built by its stages on a rapid stream the setup places, then the disengaging coupling, a flywheel, the cast main with the vanilla take-off on it ahead of a pair of line gears fitted by hand (an L11 on the main, an L21 on a parallel far main one cell west), a crop shear at the far main's end, its frame laid at the workbench from the shear diagram (two frames, the second handed on to the mill line); the take-off's vanilla cell turns the twin tubs through angled gears and axles on one side and, through an angled gear, a quern on the other, the quern and the angled gear under it read as the far side (the network reading is the run's reference speed, the same everywhere on it). The gears, axles, tubs and quern on the take-off's face are placed after the block, as a player builds them; the far-first variant places them before it as the harness's order-independence check, which joins lines by connectivity, and only this case runs live. The speeds are the recording's, negative because the north wheel turns the main backward, under the take-off's 241 N*m at the main (the tubs' computed load): s2 3.88 rad/s at 45 s and steady (the flywheel's journals standing against the wheel), the line gears halving it to the shear's 1.94 (the far main turning the other way, so the shear reads positive), and the take-off holding its axle at 3.88 / 3 / 5 = 0.259 vanilla units. Every casting is poured by the three setups it follows: the casing plates, the breast wheel's centres and shuttle, the flywheel's soles, the small gear blanks, the hand wheel and the coupling boxes by play-power-foundry-small; the beams, flywheel boss and spokes, the large gear blanks, the take-off's pit wheel, the three sole plates and the ring shrouds by play-power-foundry-floor; the shrouds, the take-off's standards, the flywheel's standards and the shear's sole plates, blade standards, side frames and levers (two of each, one set a shear) by play-power-foundry-long. The one rivet the frames need beyond the three foundry setups' is smithed at an anvil from an iron ingot. Stand-ins and grants: the vice parts, tools, cast shafts, shaft keys, bearings, bushes, the two line gears and the lever of the shear's hand lever are granted; the spur gears and the pinions are drilled and then toothed at the vice from the extra large and small gear blanks poured; the breast wheel's rim stage pays a spur gear worked at the vice from a poured large gear blank, its sluice stage a handwheel and the flywheel's axle stage a flywheel boss, each worked at the vice from its casting; the take-off's standards and pit wheel are worked on the bench top and its two timber sockets at the vice, from poured castings, its three cogs are cut from oak planks at the bench, and the take-off is crafted at the bench from its diagram and the sole plates and stands north-facing on the main's east side, its other stages' bill paid by complete; the rapid stream is placed by fill.",
   "load": [
     "game:wrench-iron",
     "game:saw-iron",
@@ -406,7 +406,7 @@
           "of": "bench"
         },
         "output": "iiex:turnedrod-iron",
-        "times": 3
+        "times": 6
       }
     },
     {
@@ -1198,7 +1198,7 @@
       "game:mortar": 16,
       "game:anvil-iron": 1,
       "game:ingot-iron": 1,
-      "game:rod-iron": 117,
+      "game:rod-iron": 98,
       "game:metalplate-iron": 44,
       "game:metalnailsandstrips-iron": 40,
       "game:wrench-iron": 1,
@@ -1278,6 +1278,11 @@
         "until": "IG32t"
       },
       {
+        "code": "iiex:lever",
+        "count": 1,
+        "until": "CL1"
+      },
+      {
         "code": "iiex:castshaft",
         "count": 18,
         "until": "CL2"
@@ -1324,7 +1329,7 @@
       },
       {
         "code": "iiex:bearing-plain",
-        "count": 9,
+        "count": 12,
         "until": "I4a"
       },
       {

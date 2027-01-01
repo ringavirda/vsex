@@ -1,6 +1,6 @@
 {
   "code": "blower",
-  "class": "ExFilledMegastructure",
+  "class": "bbm.BlockBaggeBlower",
   "entityClass": "bbm.BlockEntityBaggeBlower",
   "blockmaterial": "Metal",
   "sounds": {
@@ -42,6 +42,14 @@
     },
     {
       "name": "BlockEntityInteract"
+    },
+    {
+      "name": "ExSideChoice",
+      "properties": {
+        "drawn": "blower",
+        "mirror": "blowermirror",
+        "face": "east"
+      }
     }
   ],
   "attributes": {
@@ -62,8 +70,7 @@
               "networkType": "mpshaft"
             }
           }
-        ],
-        "allowAttach": true
+        ]
       },
       {
         "x": 0,
@@ -77,8 +84,7 @@
               "networkType": "pipe"
             }
           }
-        ],
-        "allowAttach": true
+        ]
       }
     ],
     "handbook": {
@@ -195,8 +201,11 @@
               },
               {
                 "type": "item",
-                "code": "iiex:shaftkey",
-                "quantity": 2
+                "code": "@(iiex:shaftkey|iiex:smallsquarehalf)",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-shaftkey",
+                "storeAs": "driveshaftkey",
+                "formerCode": "iiex:shaftkey"
               },
               {
                 "type": "item",
@@ -221,8 +230,11 @@
               },
               {
                 "type": "item",
-                "code": "iiex:shaftkey",
-                "quantity": 3
+                "code": "@(iiex:shaftkey|iiex:smallsquarehalf)",
+                "quantity": 3,
+                "name": "iiex:rcc-ingredient-shaftkey",
+                "storeAs": "crankkey",
+                "formerCode": "iiex:shaftkey"
               },
               {
                 "type": "item",
@@ -263,8 +275,11 @@
               },
               {
                 "type": "item",
-                "code": "iiex:shaftkey",
-                "quantity": 2
+                "code": "@(iiex:shaftkey|iiex:smallsquarehalf)",
+                "quantity": 2,
+                "name": "iiex:rcc-ingredient-shaftkey",
+                "storeAs": "gearskey",
+                "formerCode": "iiex:shaftkey"
               }
             ],
             "tool": "game:hammer-*"

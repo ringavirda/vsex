@@ -60,16 +60,24 @@ internal sealed partial class MpShaftStore {
     if (n == 0f)
       return 0f;
     int g = _group[node];
-    float active = 0f;
     float resist = 0f;
-    for (int i = 0; i < _nodes; i++) {
-      if (_group[i] != g)
-        continue;
-      active += _ratio[i] * (_driveRest[i] + _slip[i]);
-      if (i != node)
+    for (int i = 0; i < _nodes; i++)
+      if (_group[i] == g && i != node)
         resist += MathF.Abs(_ratio[i]) * Opposing(i);
-    }
-    return MathF.Max(0f, MathF.Abs(active) - resist) / n;
+    return MathF.Max(0f, RestTorque(node) - resist / n);
+  }
+
+  /// <summary>The group's drive at rest, as the last <see cref="Step"/> took it, and slip, N*m at the node's own speed and before any opposing torque. Zero or more, and zero for a node of ratio 0.</summary>
+  public float RestTorque(int node) {
+    float n = MathF.Abs(_ratio[node]);
+    if (n == 0f)
+      return 0f;
+    int g = _group[node];
+    float active = 0f;
+    for (int i = 0; i < _nodes; i++)
+      if (_group[i] == g)
+        active += _ratio[i] * (_driveRest[i] + _slip[i]);
+    return MathF.Abs(active) / n;
   }
 
   /// <summary>The torque the node's whole group opposes its drive with after the last <see cref="Step"/>, N*m at the node's own speed: the load, standing torque and mesh loss of every node of the group, the node's own included, each taken over its ratio. Zero for a node of ratio 0.</summary>
@@ -83,6 +91,53 @@ internal sealed partial class MpShaftStore {
       if (_group[i] == g)
         resist += MathF.Abs(_ratio[i]) * Opposing(i);
     return resist / n;
+  }
+
+  /// <summary>How the drives of the node's group share its load after the last <see cref="Step"/>; <see cref="MpDriveShare.None"/> for a node of ratio 0. A node whose own drive gives nothing is read the way its group turns, or at rest the way the drives together push.</summary>
+  public MpDriveShare Drives(int node) {
+    float n = MathF.Abs(_ratio[node]);
+    if (n == 0f)
+      return MpDriveShare.None;
+    int g = _group[node];
+    float pushed = 0f;
+    for (int i = 0; i < _nodes; i++)
+      if (_group[i] == g)
+        pushed += _ratio[i] * _driveMost[i];
+    float own = _ratio[node] * _driveMost[node];
+    float way =
+      own != 0f ? own
+      : _speed[g] != 0f ? _speed[g]
+      : pushed;
+    float load = OpposingTorque(node) * n;
+    float given = 0f;
+    float most = 0f;
+    int others = 0;
+    int against = 0;
+    for (int i = 0; i < _nodes; i++) {
+      float drive = _ratio[i] * _driveMost[i];
+      if (_group[i] != g || drive == 0f)
+        continue;
+      if (i != node)
+        others++;
+      if (drive > 0f == way > 0f) {
+        most += MathF.Abs(drive);
+        given += MathF.Abs(_ratio[i] * _drive[i]);
+      } else {
+        against++;
+        load += MathF.Abs(_ratio[i] * _drive[i]);
+      }
+    }
+    float part =
+      own == 0f ? 0f
+      : given > 0f ? MathF.Abs(_ratio[node] * _drive[node]) / given
+      : MathF.Abs(own) / most;
+    return new MpDriveShare(
+      others,
+      against,
+      load * part / n,
+      load / n,
+      most / n
+    );
   }
 
   /// <summary>The largest torque any joint of the node carried, N*m at the node's own speed.</summary>

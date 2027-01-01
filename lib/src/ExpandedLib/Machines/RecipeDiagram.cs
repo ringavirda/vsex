@@ -56,12 +56,13 @@ public static class RecipeDiagram {
     );
 
   /// <summary>Whether <paramref name="collectible"/> is a diagram: its code path starts
-  /// <c>diagram-</c>, in any domain.</summary>
+  /// <c>diagram-</c>, in any domain, and the game or a mod still gives it.</summary>
   /// <param name="collectible">The item or block; may be null.</param>
-  /// <returns>False for null.</returns>
+  /// <returns>False for null and for one that only the save remembers
+  /// (<see cref="CollectibleObject.IsMissing"/>).</returns>
   public static bool IsDiagram(CollectibleObject? collectible) =>
-    collectible?.Code?.Path.StartsWith("diagram-", StringComparison.Ordinal)
-    ?? false;
+    collectible is { IsMissing: false, Code.Path: { } path }
+    && path.StartsWith("diagram-", StringComparison.Ordinal);
 
   /// <summary>The diagram <paramref name="recipe"/> asks for, as an ingredient.</summary>
   /// <param name="recipe">The grid recipe.</param>

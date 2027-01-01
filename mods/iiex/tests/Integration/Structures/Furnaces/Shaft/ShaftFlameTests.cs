@@ -258,14 +258,14 @@ public class ShaftFlameTests {
     Assert.Equal(top, reach, 1);
   }
 
-  // Fails when the throat throws embers (mutant: FireSparks back in EmitFlame), the quads are the old large ones
-  // (mutant: PlumeQuads.Cap dropped), or the smoke starts over the rim or deep in the shaft (mutant: SmokeMin dropped).
+  // Fails when the throat throws embers (mutant: FireSparks back in EmitFlame), the quads are large (mutant:
+  // PlumeQuads.Cap dropped), or the smoke starts over the stock (mutant: Plume given a depth of 2.5).
   [Fact]
   public void The_cold_blast_burst_is_large_flame_and_smoke_with_no_embers() {
     var rig = new ColdBlastFurnaceRig(charge: 0);
     ReflectionHelpers.SetField(rig.Core, "<BlownIn>k__BackingField", true);
     ReflectionHelpers.SetField(rig.Core, "_lastBurnFrac", 1f);
-    var (top, _, _, _) = Cold(0);
+    double surface = rig.Core.ThroatMouths()[0].Min.Y;
 
     rig.World.World.ClearReceivedCalls();
     rig.Core.EmitFlame();
@@ -285,16 +285,19 @@ public class ShaftFlameTests {
     );
     Assert.True(flame.MaxSize <= ExParticles.MaxPlumeQuadSize);
     Assert.True(flame.MinQuantity + flame.AddQuantity >= 24f);
-    SimpleParticleProperties smoke = Assert.Single(
-      burst,
-      p => p.Color == ExParticles.CoalSmoke
+    SimpleParticleProperties[] smoke =
+    [
+      .. burst.Where(p => p.Color == ExParticles.CoalSmoke),
+    ];
+    Assert.Equal(2, smoke.Length);
+    Assert.Equal(surface, smoke[0].MinPos.Y, 3);
+    Assert.All(smoke, p => Assert.True(p.MinVelocity.Y > 0f));
+    Assert.All(
+      smoke,
+      p => Assert.True(p.MaxSize <= ExParticles.MaxPlumeQuadSize)
     );
-    Assert.InRange(smoke.MinPos.Y, top - 0.5, top);
-    Assert.InRange(smoke.MinPos.Y + smoke.AddPos.Y, top - 0.5, top);
-    Assert.True(smoke.MinVelocity.Y > 0f);
-    Assert.True(smoke.MaxSize <= ExParticles.MaxPlumeQuadSize);
-    Assert.True(smoke.MinQuantity + smoke.AddQuantity >= 10f);
-    Assert.Single(burst, p => p.Color == ExParticles.Smoke);
+    Assert.True(smoke.Sum(p => p.MinQuantity + p.AddQuantity) >= 10f);
+    Assert.Equal(2, burst.Count(p => p.Color == ExParticles.Smoke));
   }
 
   // Fails when the throat burst keeps a floor under its quantity (mutant: Math.Max(2f, ...) back on the flame or

@@ -1,9 +1,14 @@
 [
   {
     "name": "Core box (blower barrel)",
-    "ingredientPattern": "P_P,_P_,___",
+    "ingredientPattern": "P_P,___,_P_",
     "width": 3,
     "height": 3,
+    "attributes": {
+      "diagram": "bbm:diagram-machinery",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
     "output": {
       "type": "item",
       "code": "bbm:corebox-cast-blower-barrel",

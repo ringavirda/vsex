@@ -612,6 +612,55 @@ public class MoltenCanalTapTests {
     string code = "iiex:molten-shankladle-riveted-dried-n"
   ) => new(world.World.GetBlock(new AssetLocation(code)));
 
+  // Fails when the tap's fire is not laid to who left it over the wood, or he is not saved (mutants: DoPlaceBlock or the
+  // lift keeps nobody; leftOpenBy not declared; DropToFloor or HoldSpill passes "").
+  [Theory]
+  [InlineData(false, 1, "layer")]
+  [InlineData(false, 3, "layer")]
+  [InlineData(true, 1, "lifter")]
+  [InlineData(true, 3, "lifter")]
+  public void A_reloaded_taps_spill_burns_in_the_name_of_who_left_it_open(
+    bool lifted,
+    int floorDepth,
+    string fire
+  ) {
+    var world = ParkWorld();
+    var (be, block) = TapAtCell(world);
+    var at = new BlockSelection {
+      Position = TapAt.Copy(),
+      Face = BlockFacing.UP,
+      HitPosition = new Vec3d(0.5, 1, 0.5),
+    };
+    block.DoPlaceBlock(
+      world.World,
+      world.Player("layer").Player,
+      at,
+      new ItemStack(block)
+    );
+    be = (BlockEntityMoltenCanalTap)world.Accessor.GetBlockEntity(TapAt)!;
+    if (lifted) {
+      be.AddLadle(HeldLadle(world), "n");
+      TestPlayer lifter = world.Player("lifter");
+      lifter.Hold(null);
+      lifter.Entity.Controls.ShiftKey = true;
+      Assert.True(block.OnBlockInteractStart(world.World, lifter.Player, at));
+      Assert.False(be.IsLadle);
+    }
+    world.Accessor.SetBlock(0, TapAt.DownCopy());
+    BlockPos lands = TapAt.DownCopy(floorDepth - 1);
+    SpillRig.LayPlanks(world, lands);
+    var tree = new TreeAttribute();
+    be.ToTreeAttributes(tree);
+    var (back, _) = TapAtCell(world);
+    back.FromTreeAttributes(tree, world.World);
+    back.PushMetal(50, Metal(world, Iron, 1400f), world.World);
+    PrimeDrainSpeed(back, 20f);
+
+    ServerTick(back);
+
+    Assert.Equal(fire, SpillRig.FireStarter(world, lands));
+  }
+
   // Fails when the tap's WorksMetal lets a sneak click through to the crowbar rule.
   [Fact]
   public void A_sneak_click_with_a_crowbar_leaves_set_metal_in_the_tap() {
@@ -1703,7 +1752,7 @@ public class MoltenCanalTapTests {
 
   #region Hand clicks
 
-  private static (
+  internal static (
     BlockMoltenCanalTap Block,
     BlockEntityMoltenCanalTap Be
   ) PlacedTap(TestWorld world) {
@@ -1722,7 +1771,7 @@ public class MoltenCanalTapTests {
     return (block, be);
   }
 
-  private static ItemStack ToolMold(TestWorld world, string toolType) {
+  internal static ItemStack ToolMold(TestWorld world, string toolType) {
     var block = TestBlocks.Configure(
       new BlockToolMold(),
       $"game:toolmold-{toolType}",
@@ -1857,12 +1906,12 @@ public class MoltenCanalTapTests {
 
   #region Slag in the mold
 
-  private static string Slag => MetalRegistry.MoltenItemOf("slag").ToString();
+  internal static string Slag => MetalRegistry.MoltenItemOf("slag").ToString();
 
   private static string SlagDrop =>
     MetalRegistry.SolidDropOf(MetalRegistry.MoltenItemOf("slag")).ToString();
 
-  private static TestWorld SlagWorld() {
+  internal static TestWorld SlagWorld() {
     TestWorld world = NewWorld();
     world.RegisterItem(Slag, 720f);
     world.RegisterItem(SlagDrop);
@@ -1870,7 +1919,7 @@ public class MoltenCanalTapTests {
     return world;
   }
 
-  private static void Run(
+  internal static void Run(
     TestWorld world,
     BlockEntityMoltenCanalTap be,
     string code,

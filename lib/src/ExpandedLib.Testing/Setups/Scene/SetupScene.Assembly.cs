@@ -483,7 +483,7 @@ public sealed partial class SetupScene {
     if (cost > 0)
       SupplyItem(
         where,
-        spec.Fastener,
+        spec.FirstFastener,
         cost - ExCarried.Count(Player.Player, spec.Fastener)
       );
   }

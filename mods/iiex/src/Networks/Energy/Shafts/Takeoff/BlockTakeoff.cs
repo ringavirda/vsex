@@ -173,14 +173,8 @@ public partial class BlockTakeoff
       def.ShapeSelectiveElements("Bed/*")
         .Layout("iiex:mpenergy/takeoff")
         .FillerOffsets([
-          new FillerCellSpec(-1, 1, 0, AllowAttach: true, Behaviors: [IronRun]),
-          new FillerCellSpec(
-            0,
-            1,
-            0,
-            AllowAttach: true,
-            Behaviors: [VanillaFace]
-          ),
+          new FillerCellSpec(-1, 1, 0, Behaviors: [IronRun]),
+          new FillerCellSpec(0, 1, 0, Behaviors: [VanillaFace]),
         ])
         .LightAbsorption(0)
         .SolidNonOpaque(),

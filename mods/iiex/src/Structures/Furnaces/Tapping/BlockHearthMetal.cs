@@ -357,11 +357,13 @@ public partial class BlockHearthMetal
       return;
     }
 
-    if (
-      byPlayer?.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Collectible is { Tool: EnumTool.Shovel }
-    ) {
-      if (world.Side != EnumAppSide.Server)
-        return;
+    bool shovel =
+      byPlayer?.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Collectible is { Tool: EnumTool.Shovel };
+    if (shovel && world.Side != EnumAppSide.Server)
+      return;
+    if (BlockBreak.Refused(this, world, pos, byPlayer, dropQuantityMultiplier))
+      return;
+    if (shovel) {
       ItemStack? dug = window.TryDig(out Vec3d at, out bool taken);
       if (dug != null)
         world.SpawnItemEntity(dug, at);
@@ -387,7 +389,8 @@ public partial class BlockHearthMetal
         pos,
         share.MetalCode,
         share.Layer.Temperature,
-        share.Layer.Units
+        share.Layer.Units,
+        byPlayer?.PlayerUID ?? ""
       );
     furnace.SyncPool();
   }

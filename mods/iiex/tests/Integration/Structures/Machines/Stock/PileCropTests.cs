@@ -104,16 +104,8 @@ public class PileCropTests : IDisposable {
     int before = _world.Drops.Count;
     ShearDecision decision = _shear.TryCrop(piece);
     Assert.True(decision.Accepted, $"{CodeOf(piece)}: {decision.Verdict}");
-    for (
-      int tick = 0;
-      tick < 960 && (_shear.IsStroking || _shear.IsWaiting);
-      tick++
-    ) {
-      if (_shear.IsWaiting)
-        Assert.True(_shear.BeginNextStroke());
-      ShearStationTests.Roll(_shear, 0.25f);
-    }
-    Assert.False(_shear.IsStroking || _shear.IsWaiting);
+    RunStroke();
+    Assert.False(_shear.IsStroking);
     return [.. _world.Drops.Skip(before)];
   }
 
@@ -202,120 +194,34 @@ public class PileCropTests : IDisposable {
       ShearStationTests.Roll(_shear, 0.25f);
   }
 
-  private string StatusOf() {
-    var info = new System.Text.StringBuilder();
-    _shear.AppendStatus(info);
-    return info.ToString();
+  // Fails when a shipped crop asks for a second stroke (mutant: "strokes" 2 back in stock-pile4-125-stock-pile2.json).
+  [Fact]
+  public void Every_crop_takes_one_stroke() {
+    Assert.All(
+      ShearStationTests
+        .Shipped()
+        .JobsOf(BlockEntityShear.MachineKey)
+        .Select(ExpandedLib.Industry.Benches.StrokeJob.Of),
+      j => Assert.Equal(1, j.Strokes)
+    );
   }
 
-  // Fails when the next stroke arms itself (mutant: CompleteStroke arms it), or the waiting pile loads the run or
-  // reads no wait line (mutants: waiting flag unset, waiting line removed).
+  // Fails when the pile at 1.25 is held for a second click, or hands its halves out at the end of the stroke instead of
+  // the end of the cut (mutant: CompleteCut called from CompleteStroke).
   [Fact]
-  public void A_piece_after_one_stroke_waits_for_the_click_and_the_second_parts_it() {
-    ItemStack spare = StrandedPile();
-    Assert.True(_shear.TryCrop(StrandedPile()).Accepted);
+  public void The_thick_pile_is_parted_in_one_cut() {
+    ItemStack pile = StrandedPile();
     int dropped = _world.Drops.Count;
-    Assert.Equal(2, _shear.StrokesOf);
+    Assert.True(_shear.TryCrop(pile).Accepted);
 
-    RunStroke();
-    for (int i = 0; i < 40; i++)
+    for (int i = 0; i < 400 && _shear.IsCutting; i++)
       ShearStationTests.Roll(_shear, 0.25f);
 
-    Assert.True(_shear.IsWaiting);
-    Assert.False(_shear.IsStroking);
-    Assert.Equal(1, _shear.StrokesDone);
-    Assert.Equal(dropped, _world.Drops.Count);
-    Assert.Equal("iiex:stock-pile4", CodeOf(_shear.HeldPiece!));
-    Assert.Equal(0f, _shear.LoadTorque(1f));
-    string info = StatusOf();
-    Assert.Contains("shear-waiting", info);
-    Assert.DoesNotContain("shear-cut-draw", info);
-    Assert.DoesNotContain("stroke-held", info);
-    Assert.False(_shear.TryCrop(spare).Accepted);
-
-    Assert.True(_shear.BeginNextStroke());
     Assert.True(_shear.IsStroking);
-    Assert.DoesNotContain("shear-waiting", StatusOf());
-    Assert.Contains("shear-stroking-of", StatusOf());
-    RunStroke();
-
-    Assert.False(_shear.IsWaiting);
-    Assert.Equal(2, _world.Drops.Count - dropped);
-    Assert.Equal(0, _shear.StrokesDone);
-    Assert.False(_shear.BeginNextStroke());
-  }
-
-  // Fails when the wait or the stroke made is not saved (mutants: the persist attribute of the waiting flag, of the
-  // strokes done, or of the job's strokes removed; the one-bar crop cut between sets the job's strokes to 1).
-  [Fact]
-  public void A_piece_after_one_stroke_survives_a_save_and_load() {
-    ItemStack spare = RollTo(StrandedPile(), 1f);
-    Assert.True(_shear.TryCrop(StrandedPile()).Accepted);
-    int dropped = _world.Drops.Count;
-    RunStroke();
-    var tree = new TreeAttribute();
-    _shear.ToTreeAttributes(tree);
-    _shear.ReleaseStuckPiece();
-    Assert.False(_shear.IsWaiting);
-    Assert.True(_shear.TryCrop(spare).Accepted);
-    Assert.NotNull(_shear.ReleaseStuckPiece());
-    Assert.Equal(0, _shear.StrokesDone);
-
-    _shear.FromTreeAttributes(tree, _world.World);
-
-    Assert.True(_shear.IsWaiting);
-    Assert.Equal(1, _shear.StrokesDone);
-    Assert.Equal(2, _shear.StrokesOf);
-    Assert.Equal("iiex:stock-pile4", CodeOf(_shear.HeldPiece!));
-    Assert.True(_shear.BeginNextStroke());
-    RunStroke();
-    Assert.Equal(2, _world.Drops.Count - dropped);
-  }
-
-  // Fails when the wrench leaves the pile short, the count or the wait behind, or is refused while waiting (mutant:
-  // ReleaseStuckPiece returns null unless stroking).
-  [Fact]
-  public void The_wrench_after_one_stroke_returns_the_pile_whole() {
-    ItemStack pile = StrandedPile();
-    WorkPiece whole = WorkPiece.FromStack(pile)!;
-    Assert.True(_shear.TryCrop(pile).Accepted);
-    int dropped = _world.Drops.Count;
-    RunStroke();
-
-    ItemStack? freed = _shear.ReleaseStuckPiece();
-
-    Assert.NotNull(freed);
-    Assert.Equal("iiex:stock-pile4", CodeOf(freed!));
-    Assert.Equal(whole, WorkPiece.FromStack(freed!));
-    Assert.Equal(0, _shear.StrokesDone);
-    Assert.False(_shear.IsStroking);
-    Assert.False(_shear.IsWaiting);
-    Assert.Equal(dropped, _world.Drops.Count);
-  }
-
-  // Fails when any shipped crop but the pile's takes more than one stroke (mutant: a second row given strokes), or
-  // when a one-stroke crop holds its piece past the first (mutant: the strokes of the job read as 2 in TryCrop).
-  [Fact]
-  public void The_other_crops_take_one_stroke() {
-    JobRegistry jobs = ShearStationTests.Shipped();
-
+    Assert.Null(_shear.HeldPiece);
     Assert.Equal(
-      ["iiex:stock-pile4"],
-      jobs.JobsOf(BlockEntityShear.MachineKey)
-        .Select(ExpandedLib.Industry.Benches.StrokeJob.Of)
-        .Where(j => j.Strokes != 1)
-        .Select(j => j.Input)
-    );
-    ItemStack bars = RollTo(StrandedPile(), 1f);
-    int dropped = _world.Drops.Count;
-    Assert.True(_shear.TryCrop(bars).Accepted);
-    Assert.Equal(1, _shear.StrokesOf);
-    RunStroke();
-    Assert.False(_shear.IsStroking);
-    Assert.False(_shear.IsWaiting);
-    Assert.Single(
-      _world.Drops.Skip(dropped),
-      d => CodeOf(d) == "iiex:squarebar"
+      ["iiex:stock-pile2", "iiex:stock-pile2"],
+      _world.Drops.Skip(dropped).Select(CodeOf)
     );
   }
 }

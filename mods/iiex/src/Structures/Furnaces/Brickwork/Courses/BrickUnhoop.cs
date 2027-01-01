@@ -36,7 +36,7 @@ public static class BrickUnhoop {
     if (CourseIrons.At(blocks, pos) is BlockEntityCupolaFurnace)
       return [pos];
     CourseRing? ring = CourseRing.Owned(blocks, pos);
-    if (ring == null && ColdBlastCourse.At(blocks, pos) == null)
+    if (ring == null && FurnaceCourse.Drawn(blocks, pos) == null)
       ring = CourseRing.At(blocks, pos);
     if (ring != null)
       return Ironed(
@@ -86,13 +86,26 @@ public static class BrickUnhoop {
     );
   }
 
-  // Plain banded bricks alone hold no band: a lined corner makes them unpaid.
+  // Plain banded bricks alone hold no band: the trowel lays them unpaid on a lining corner.
   private static IReadOnlyList<BlockPos> Ironed(
     IBlockAccessor blocks,
     List<BlockPos> cells
   ) => cells.All(p => IsPlain(blocks, p)) ? [] : cells;
 
-  private static bool IsPlain(IBlockAccessor blocks, BlockPos pos) =>
+  /// <summary>Whether a cell of the course holding <paramref name="pos"/> wears the band.</summary>
+  /// <param name="others">Whether the cell at <paramref name="pos"/> itself is left out.</param>
+  internal static bool WearsBand(
+    IBlockAccessor blocks,
+    BlockPos pos,
+    bool others = false
+  ) =>
+    Cells(blocks, pos)
+      .Any(p =>
+        Worn(blocks, p) == CourseIron.Band && !(others && p.Equals(pos))
+      );
+
+  /// <summary>Whether the brick at <paramref name="pos"/> is a plain banded brick, which shows no strap.</summary>
+  internal static bool IsPlain(IBlockAccessor blocks, BlockPos pos) =>
     blocks.GetBlock(pos) is BlockBandedBrick { Kind: BandedBrick.Plain };
 
   private static bool IsCourseBrick(Block block) =>
@@ -118,7 +131,7 @@ public static class BrickUnhoop {
       BlockHoopedBrick hooped => HoopedBrick.IsThin(hooped.Kind)
         ? CourseIron.ThinHoop
         : CourseIron.Hoop,
-      BlockBandedBrick { Kind: BandedBrick.Thin or BandedBrick.ThinCorner } =>
+      BlockBandedBrick banded when BandedBrick.IsThin(banded.Kind) =>
         CourseIron.SmallBand,
       BlockBandedBrick { Kind: BandedBrick.Plain } => CourseIron.None,
       BlockBandedBrick banded => BandedBrick.IsPicked(banded.Kind)
@@ -169,7 +182,28 @@ public static class BrickUnhoop {
     BlockSelection blockSel
   ) =>
     CrowbarHold.Claim(world, byPlayer, blockSel)
-    && Cells(world.BlockAccessor, blockSel.Position).Count > 0;
+    && Cells(world.BlockAccessor, blockSel.Position) is { Count: > 0 } cells
+    && MayChange(world, byPlayer, cells);
+
+  /// <summary>Whether the land claims let <paramref name="player"/> build at every one of <paramref name="cells"/>, and at
+  /// the whole course of a part that carries one of them; the game tells him of the first that does not.</summary>
+  internal static bool MayChange(
+    IWorldAccessor world,
+    IPlayer player,
+    IEnumerable<BlockPos> cells
+  ) =>
+    cells
+      .SelectMany(cell =>
+        (IEnumerable<BlockPos>)
+          [
+            cell,
+            .. CourseIrons.At(world.BlockAccessor, cell)?.Course(cell) ?? [],
+          ]
+      )
+      .Distinct()
+      .All(cell =>
+        world.Claims.TryAccess(player, cell, EnumBlockAccessFlags.BuildOrBreak)
+      );
 
   /// <summary>Whether the crowbar hold on a brick goes on, see <see cref="CrowbarHold.Holding"/>; it ends at once when <see cref="Cells"/> finds nothing to turn back.</summary>
   public static bool Step(
@@ -191,6 +225,11 @@ public static class BrickUnhoop {
     if (
       CrowbarHold.Claim(world, byPlayer, blockSel)
       && CrowbarHold.Released(secondsUsed, byPlayer)
+      && MayChange(
+        world,
+        byPlayer,
+        Cells(world.BlockAccessor, blockSel.Position)
+      )
     )
       TryUnhoop(world, byPlayer, blockSel.Position);
   }
@@ -256,6 +295,8 @@ public static class BrickUnhoop {
       return false;
     foreach (BlockPos at in cells)
       blocks.TriggerNeighbourBlockUpdate(at);
+    CourseJoins.Draw(world, pos);
+    CourseRing.Changed(world, pos);
     CrowbarHold.PlayBreak(world, pos, ExSounds.MetalBreak);
     if (byPlayer.WorldData.CurrentGameMode != EnumGameMode.Creative) {
       foreach (

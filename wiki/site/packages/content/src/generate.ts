@@ -88,6 +88,7 @@ import { byproductsOf, isBuilt, kindLabel, machineBody, makesRows, readFront, st
 import { makesGroups } from "./kinds/makesGroups.js";
 import { readValues } from "./facts.js";
 import { panelsOf, readPageTable, resolvePageTable, TABLE_PAGE_KIND, type ResolvedPage } from "./pageTable.js";
+import { headingsUnder, paragraphsOf, unseenText } from "./kinds/itemText.js";
 import { partBody, type PartState } from "./kinds/part.js";
 import { tackleTable, type TackleCode } from "./kinds/tackle.js";
 import { isWithheld } from "./release.js";
@@ -971,7 +972,8 @@ const BODY_DIRS = ["structures", "blocks", "items"];
 // One warning per hand-written body under `structures/`, `blocks/` or
 // `items/` whose name is no page's slug. The slug a writer matches is the
 // definition file's own path under `blocktypes/` or `itemtypes/`, a structure
-// with two files of one stem carrying the whole path.
+// with two files of one stem carrying the whole path. A block or item withheld
+// from the release counts as a page.
 async function warnOrphanBodies(markdownDir: string, slugs: Set<string>, warnings: string[]): Promise<void> {
   for (const dir of BODY_DIRS) {
     let entries: string[];
@@ -1795,8 +1797,7 @@ function planHints(options: PlanOptions, written: Map<Family, WrittenBody>): Map
     hints.set(family, lines);
   }
 
-  // The hint keys a body of the key's other side claims are orphans here.
-  const orphans = (catalogue.held !== undefined && options.section === "preview" ? [] : hintKeys(catalogue.lang)).filter(
+  const orphans = hintKeys(catalogue.lang).filter(
     (key) =>
       !claimed.has(key) &&
       ![...catalogue.families, ...(catalogue.held ?? [])].some(
@@ -2430,18 +2431,21 @@ function mergedTail(
   };
 }
 
-const WRONG_BLOCK = /^:::wrong\{state=([A-Za-z0-9_-]+)\}[ \t]*\r?\n([\s\S]*?)\r?\n:::[ \t]*$/gm;
+const WRONG_BLOCK = /^:::wrong(?:\{state=([A-Za-z0-9_-]+)\})?[ \t]*\r?\n([\s\S]*?)\r?\n:::[ \t]*$/gm;
 
 /**
  * Takes the `:::wrong{state=<id>}` blocks out of a hand-written body.
  *
  * @param body The body, frontmatter already removed.
+ * @param self The state a block without `{state=}` belongs to; without it such a block stays in the body.
  * @returns The body without the blocks, and each block's markdown by state id; blocks of one
  *   state are joined by a blank line.
  */
-export function takeWrongBlocks(body: string): { rest: string; wrong: Map<string, string> } {
+export function takeWrongBlocks(body: string, self?: string): { rest: string; wrong: Map<string, string> } {
   const wrong = new Map<string, string>();
-  const rest = body.replace(WRONG_BLOCK, (_, id: string, text: string) => {
+  const rest = body.replace(WRONG_BLOCK, (block: string, named: string | undefined, text: string) => {
+    const id = named ?? self;
+    if (id === undefined) return block;
     const known = wrong.get(id);
     wrong.set(id, known === undefined ? text.trim() : `${known}\n\n${text.trim()}`);
     return "";
@@ -2557,14 +2561,22 @@ async function partPage(
   figureFor: (family: Family, title: string) => Promise<string>,
   options: PlanOptions,
   routes: RouteFile | null,
-  shown: Set<string>
+  shown: Set<string>,
+  shownTexts: Set<string>
 ): Promise<PlannedPage> {
   const own: RenderContext = { ...context, selfSlug: merge.slug };
+  const errors = options.errors ?? options.warnings;
   const raw = await handWritten(options.markdownDir, merge.slug);
-  const written = merge.families.map((family) => names.written.get(family)?.body ?? "").find((body) => body !== "") ?? "";
-  const hand = takeWrongBlocks(raw === "" ? written : splitFrontmatter(raw).body);
-  for (const file of staticShapes(hand.rest)) (options.errors ?? options.warnings).push(`${merge.slug}: a static ::shape draws the page's own thing: ${file}`);
-  const { lead, rest } = splitLead(hand.rest);
+  const textOf = (family: Family | undefined): string => (family === undefined ? "" : (names.written.get(family)?.body ?? ""));
+  const panels = panelsOf(entry);
+  const leading = entry.page.tackle ? merge.families.find((family) => textOf(family) !== "") : panels[0]?.family;
+  const hand = takeWrongBlocks(raw === "" ? textOf(leading) : splitFrontmatter(raw).body, raw === "" ? panels[0]?.id : undefined);
+  for (const file of staticShapes(hand.rest)) errors.push(`${merge.slug}: a static ::shape draws the page's own thing: ${file}`);
+  const split = splitLead(hand.rest);
+  const lead = split.lead;
+  // The headed parts of the leading item's text speak of that item alone, so beside other items they stay in its panel.
+  const rest = raw === "" && !entry.page.tackle && panels.length > 1 ? "" : split.rest;
+  if (raw === "" && leading !== undefined) shownTexts.add(slugOf(leading));
 
   const stateIds = new Map<Family, string>();
   for (const other of names.table ?? []) {
@@ -2572,7 +2584,6 @@ async function partPage(
       for (const panel of panelsOf(other)) stateIds.set(panel.family, panel.id);
     }
   }
-  const panels = panelsOf(entry);
   const ids = entry.page.states.map((state) => state.id);
   if (ids.length === 0) ids.push(entry.page.slug);
   const stateOfFamily = new Map<Family, string>(entry.page.tackle ? [] : panels.map((panel) => [panel.family, panel.id]));
@@ -2592,13 +2603,29 @@ async function partPage(
       for (const id of ways.shown) shown.add(id);
     }
   } else {
-    for (const id of hand.wrong.keys()) {
-      if (!ids.includes(id)) (options.errors ?? options.warnings).push(`${merge.slug}: :::wrong names state ${id}, which the page has not`);
+    if (raw !== "") {
+      for (const id of hand.wrong.keys()) {
+        if (!ids.includes(id)) errors.push(`${merge.slug}: :::wrong names state ${id}, which the page has not`);
+      }
     }
+    const opening = paragraphsOf(`${lead}\n\n${rest}`);
     const states: PartState[] = [];
     for (const panel of panels) {
       const family = panel.family;
       const name = titleOf(own, family);
+      const item = takeWrongBlocks(textOf(family), panel.id);
+      if (textOf(family) !== "") {
+        const file = `${options.markdownRel}/${slugOf(family)}.md`;
+        shownTexts.add(slugOf(family));
+        for (const shape of staticShapes(item.rest)) errors.push(`${file}: a static ::shape draws the page's own thing: ${shape}`);
+        for (const id of item.wrong.keys()) {
+          if (id !== panel.id && id !== panel.state) errors.push(`${file}: :::wrong names state ${id}, which is not its panel on ${merge.slug}`);
+        }
+      }
+      const wrongs = [
+        raw !== "" && panel.id === panel.state ? hand.wrong.get(panel.state) : undefined,
+        ...[...new Set([panel.id, panel.state])].map((id) => item.wrong.get(id))
+      ];
       const recipes = recipeRunsHtml(own, recipeRuns(own, recipesForFamily(own, family, outputs).madeBy), outputs).replace(/\n\s*\n/g, "\n");
       states.push({
         id: panel.id,
@@ -2610,7 +2637,8 @@ async function partPage(
           ...(familyId(family).includes("*") ? [] : [{ label: STRINGS.part.code, value: familyId(family), code: true }])
         ],
         description: family.description ?? "",
-        wrong: panel.id === panel.state ? (hand.wrong.get(panel.state) ?? "") : "",
+        text: headingsUnder(unseenText(item.rest, opening), 2),
+        wrong: wrongs.filter((text) => text !== undefined).join("\n\n"),
         recipes
       });
     }
@@ -2618,9 +2646,9 @@ async function partPage(
       family.inCreative ||
       recipesForFamily(own, family, outputs).madeBy.length > 0 ||
       (routes?.steps.some((step) => matchesFamily(step.makes.code, family)) ?? false);
-    const lead = panels[0]?.family;
-    if (lead !== undefined && !isItem(lead) && panels.some((panel) => isItem(panel.family))) {
-      (options.errors ?? options.warnings).push(`${merge.slug}: leads with ${familyId(lead)}, which is no item`);
+    const first = panels[0]?.family;
+    if (first !== undefined && !isItem(first) && panels.some((panel) => isItem(panel.family))) {
+      (options.errors ?? options.warnings).push(`${merge.slug}: leads with ${familyId(first)}, which is no item`);
     }
     if (states.length !== merge.families.length) {
       (options.errors ?? options.warnings).push(`${merge.slug}: ${states.length} sections for ${merge.families.length} families`);
@@ -2893,6 +2921,7 @@ export async function planGeneratedPages(options: PlanOptions): Promise<PlannedP
   const figureFor = figureMaker(options, drawn);
 
   const planned: FamilyPage[] = [];
+  const shownTexts = new Set<string>();
 
   for (const page of structurePages) {
     const own: RenderContext = { ...context, selfSlug: page.slug };
@@ -2952,6 +2981,7 @@ export async function planGeneratedPages(options: PlanOptions): Promise<PlannedP
       );
     }
     if (rest !== "") parts.push(`${rest}\n`);
+    shownTexts.add(slugOf(family));
 
     planned.push({
       family,
@@ -2984,9 +3014,15 @@ export async function planGeneratedPages(options: PlanOptions): Promise<PlannedP
         ? await mergedPage(merge, context, structurePages, mechanics, names, outputs, figureFor, options)
         : machined(merge)
           ? await machinePage(merge, context, structurePages, mechanics, names, outputs, figureFor, options, routes, missingNames, unwritten, shownWays, summedSteps)
-          : await partPage(merge, entry, context, structurePages, mechanics, names, outputs, figureFor, options, routes, shownWays);
+          : await partPage(merge, entry, context, structurePages, mechanics, names, outputs, figureFor, options, routes, shownWays, shownTexts);
     planned.push({ family: merge.families[0] as Family, page });
     mergedEntries.push(...merge.families.map((family) => ({ family, page })));
+  }
+  for (const [family, { body }] of names.written) {
+    if (body.trim() === "" || shownTexts.has(slugOf(family))) continue;
+    const slug = slugs.get(family);
+    const page = slug === undefined ? "the item is hidden" : `the item is on ${options.markdownRel}/${slug}`;
+    warnings.push(`${options.markdownRel}/${slugOf(family)}.md: no page shows this text, ${page}`);
   }
   if (routes !== null) {
     for (const line of missingWaysAnywhere({ ...routes, steps: routes.steps.filter((step) => !summedSteps.has(step.id)) }, shownWays)) (options.errors ?? warnings).push(`${options.markdownRel}: ${line}`);
@@ -3032,7 +3068,8 @@ export async function planGeneratedPages(options: PlanOptions): Promise<PlannedP
     });
   }
 
-  await warnOrphanBodies(markdownDir, new Set([...pages.map((page) => page.slug), ...Object.keys(names.moved)]), warnings);
+  const withheld = (catalogue.held ?? []).map(slugOf);
+  await warnOrphanBodies(markdownDir, new Set([...pages.map((page) => page.slug), ...Object.keys(names.moved), ...withheld]), warnings);
 
   return pages;
 }

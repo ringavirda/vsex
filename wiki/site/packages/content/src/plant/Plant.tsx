@@ -273,8 +273,17 @@ function playerNumber(value: number, unit: string | undefined): string {
   return label === undefined || label === "" ? text : `${text} ${label}`;
 }
 
+// An absolute pressure as the game's metric panels print it: over the outside air and never under 0, in kPa at one
+// decimal under 1 atm. At the outside air it is "0 atm", as the pages write it.
+function shownPressure(value: number, digits: number): string {
+  const gauge = Math.max(0, value - 1);
+  if (gauge > 0 && gauge < 1) return `${(gauge * KPA_PER_ATM).toFixed(1)} kPa`;
+  return `${gauge.toLocaleString("en-US", { maximumFractionDigits: digits, useGrouping: false })} atm`;
+}
+
 function formatNumber(value: number, unit: string | undefined, digits = 2, player = false): string {
   if (player) return playerNumber(value, unit);
+  if (unit === "atm") return shownPressure(value, digits);
   const text = value.toLocaleString("en-US", { maximumFractionDigits: digits, useGrouping: false });
   return unit === undefined || unit === "" ? text : `${text} ${unit}`;
 }
@@ -292,7 +301,8 @@ export function inPlayerUnits(recording: Pick<PlantRecording, "mods">): boolean 
 }
 
 /**
- * A recorded number at its unit's decimals, trailing zeros dropped, then the unit, e.g. "3.333 atm". With `player`,
+ * A recorded number at its unit's decimals, trailing zeros dropped, then the unit, e.g. "32.5 l/s". A pressure
+ * in atm is taken as absolute and shown over the outside air, "2.333 atm", or in kPa under 1 atm, "50.7 kPa". With `player`,
  * a whole number in the units the game's player reads: turns a minute for an axle speed, kPa over the outside air for
  * a pressure, e.g. "5 kPa", and yes or no for a flag.
  */
@@ -399,7 +409,7 @@ export function describeRecorded(
 
 /**
  * A card's state line at a second: the state word, then the first value of
- * HEADLINE the machine records, to one decimal, e.g. "boiling, 3.5 atm".
+ * HEADLINE the machine records, to one decimal, e.g. "boiling, 2.5 atm".
  * With `line`, those series in that order instead: a word as it stands, a
  * number at one decimal with its unit. A state that is only "x" is not printed.
  * Empty for a machine that is not recorded or records none of them.

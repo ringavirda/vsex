@@ -89,7 +89,7 @@ internal sealed class HandAssemblyControl {
       HandAssemblyServer.TakeOffReturns(accessor, _takeOff);
     return HandAssemblyHud.TakeOffLine(
       get,
-      accessor.GetBlock(_takeOff).GetPlacedBlockName(world, _takeOff),
+      ForeignAsk.NameAt(world, _takeOff),
       HandAssemblyServer.Grouped(stacks),
       anyFree,
       HandAssemblyGate.IsCreative(player)
@@ -343,7 +343,7 @@ internal sealed class HandAssemblyControl {
         )
       : Spec != null
         && Shown is { } shown
-        && (_refused.Count > 0 || IsShort(player, shown));
+        && (_refused.Count > 0 || IsShort(world, player, shown));
   }
 
   /// <summary>Takes a right-button press: the first of a press steps the shown placement, or with sneak sends the fix, take-off, cap or key; a repeat of the same press does nothing. A press without sneak that steps a part with no offered placement making a joint at the aim is left to the game: the aimed block and the held item take it as for any held block, and the part's own placing is refused. A press without sneak on an aimed cap is not hand assembly's, nor is a press without sneak on a cell whose block or filler principal takes the held stack (<see cref="IFillerInteractionTarget.TakesHeldBlock"/>, or a block the next construction stage takes), nor one with a part that joins nothing there on a door, a trapdoor, a container that opens or a block that <see cref="IFillerInteractionTarget.UsesPlainClick"/>, which leaves the shown placement as it was.</summary>
@@ -421,9 +421,10 @@ internal sealed class HandAssemblyControl {
     Send();
   }
 
-  // A part that is no network node makes no joint.
+  // A part that is no network node and joins by no face makes no joint.
   private static bool Joins(AssemblyCandidate candidate) =>
-    candidate.Block is BlockNetworkNode && candidate.Joints > 0;
+    candidate.Block is BlockNetworkNode or IHandAssemblyFaces
+    && candidate.Joints > 0;
 
   // Where a held part joins nothing on a block that has a use for the click, no placement is shown.
   private static bool LeavesClick(
@@ -762,7 +763,11 @@ internal sealed class HandAssemblyControl {
     world.GetBlock(pos) is not BlockNetworkNode
     || BEBehaviorAssembled.At(world, pos) is { Fixed: true };
 
-  private bool IsShort(IPlayer player, AssemblyCandidate shown) {
+  private bool IsShort(
+    IWorldAccessor world,
+    IPlayer player,
+    AssemblyCandidate shown
+  ) {
     if (HandAssemblyGate.IsCreative(player))
       return false;
     HandAssemblySpec spec = Spec!;

@@ -1,0 +1,1 @@
+With a scraper you make the flat faces of a casting smooth enough to slide on each other. You need one at the [[vice bench]] for the bushes, the bearings and the parts that slide, such as the bed and the saddle of the lathe. You smith the blade at the anvil from an iron or steel ingot and put it on a stick in the hand grid.

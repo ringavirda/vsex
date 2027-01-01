@@ -75,7 +75,7 @@ public class ShearOutlineTests(IiexWorld shared) : IClassFixture<IiexWorld> {
   [Fact]
   public void A_body_hit_on_the_shear_outlines_only_the_box_hit() {
     Built();
-    var hit = (-2, 0, 0);
+    var hit = (-1, 0, 0);
     BlockPos hitPos = _pos.AddCopy(hit.Item1, hit.Item2, hit.Item3);
     Cuboidf[] own = _world
       .Accessor.GetBlock(hitPos)
@@ -97,11 +97,11 @@ public class ShearOutlineTests(IiexWorld shared) : IClassFixture<IiexWorld> {
   [Fact]
   public void A_look_at_the_shear_blades_still_selects_the_blades() {
     Built();
-    Vec3d at = new(_pos.X - 2 + 0.6875, _pos.Y + 0.5, _pos.Z + 0.6);
+    Vec3d at = new(_pos.X - 2 + 0.53, _pos.Y + 0.9, _pos.Z + 0.25);
 
     BlockSelection? sel = new AABBIntersectionTest(
       new BellyHelveAimTests.Sight(_world)
-    ).GetSelectedBlock(at.Clone().Add(0, 0, 3), at);
+    ).GetSelectedBlock(at.Clone().Add(0, 0, -3), at);
 
     Assert.NotNull(sel);
     Assert.Equal("blades", sel.SelectionBoxId);

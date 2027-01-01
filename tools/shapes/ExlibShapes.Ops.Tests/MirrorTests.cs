@@ -173,6 +173,26 @@ public sealed class MirrorTests : IDisposable {
     );
   }
 
+  [Theory]
+  [InlineData("x", "eu", "wu")]
+  [InlineData("x", "nw", "ne")]
+  [InlineData("z", "nu", "su")]
+  [InlineData("z", "es", "ne")]
+  public void A_layouts_face_letters_swap_sides(
+    string plane,
+    string drawn,
+    string mirrored
+  ) {
+    string text = $$"""
+      {"schema": 1, "cells": [{"at": [0, 0, 0], "attachFaces": "{{drawn}}"}]}
+      """;
+    Assert.Equal(
+      mirrored,
+      (string?)
+        Mirrored("layout", text, "--plane", plane)["cells"]![0]!["attachFaces"]
+    );
+  }
+
   [Fact]
   public void A_layout_reflects_the_boxes_of_its_clip_moving_parts() {
     const string text = """

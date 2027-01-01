@@ -32,6 +32,41 @@ public class LedgerBookTests {
     return tree.ToJsonToken();
   }
 
+  // Fails when a draft takes any number of products (mutant: the MaxHeads test dropped), or a full one no longer adds to
+  // a line it has.
+  [Fact]
+  public void A_draft_takes_no_product_past_its_limit() {
+    var book = new LedgerBook();
+    for (int i = 0; i < LedgerBook.MaxHeads; i++)
+      Assert.Equal(LedgerOutcome.Changed, book.AddHead(Ann, "iiex:p" + i, 1));
+
+    Assert.Equal(LedgerOutcome.ManyHeads, book.AddHead(Ann, "iiex:more", 1));
+    Assert.Equal(LedgerOutcome.Changed, book.AddHead(Ann, "iiex:p0", 1));
+
+    Assert.Equal(LedgerBook.MaxHeads, book.Draft(Ann)!.Heads.Count);
+    Assert.Equal(2, book.Draft(Ann)!.Heads[0].Count);
+  }
+
+  // Fails when an order keeps keys of any length and number (mutant: the MaxTicked test dropped), or a full one can no
+  // longer be unticked.
+  [Fact]
+  public void An_order_keeps_no_ticks_past_its_limit() {
+    LedgerBook book = Entered();
+    string half = new('a', LedgerBook.MaxTicked / 2);
+    string rest = new('b', LedgerBook.MaxTicked / 2);
+    Assert.Equal(
+      LedgerOutcome.Ignored,
+      book.Tick("Ann", 1, new string('c', LedgerBook.MaxTicked + 1))
+    );
+    Assert.Equal(LedgerOutcome.Changed, book.Tick("Ann", 1, half));
+    Assert.Equal(LedgerOutcome.Changed, book.Tick("Ann", 1, rest));
+
+    Assert.Equal(LedgerOutcome.Ignored, book.Tick("Ann", 1, "d"));
+    Assert.Equal(LedgerOutcome.Changed, book.Tick("Ann", 1, half));
+
+    Assert.Equal(rest, Assert.Single(book.Order(1)!.Ticks).Key);
+  }
+
   #region Saving
 
   // Fails when a field of an order or a draft is not written, not read, or read into another.
@@ -177,7 +212,7 @@ public class LedgerBookTests {
     Assert.Equal(LedgerOutcome.Changed, book.Choose(Ann, 0, hundred[1..]));
     Assert.Equal(LedgerOutcome.Changed, book.Choose(Ann, 0, hundred));
     Assert.Equal(
-      LedgerOutcome.Ignored,
+      LedgerOutcome.ManyChoices,
       book.Choose(Ann, 0, [new BillChoice("iiex:more", "w")])
     );
     Assert.Equal(LedgerBook.MaxChoices, book.Draft(Ann)!.Choices.Count);

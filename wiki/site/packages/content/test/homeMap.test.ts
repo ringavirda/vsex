@@ -60,8 +60,8 @@ describe("placePictures", () => {
     expect(errors).toEqual([]);
   });
 
-  // Fails if the guide page's own picture is replaced by the strip's.
-  it("keeps the picture a guide page shows itself", () => {
+  // Fails if a guide page keeps the first picture it shows, an item's icon, where the strip names another.
+  it("puts the strip's picture before the one a guide page shows itself", () => {
     const index = indexOf([
       page("machines/cupola", '<img src="/images/cupola.webp">'),
       page("guide/cupola", '<img src="/images/own.webp">', "guide")
@@ -69,7 +69,7 @@ describe("placePictures", () => {
 
     placePictures(index, { cupola: "machines/cupola" }, "g.md", []);
 
-    expect(index.pages[1]?.picture).toBe("/images/own.webp");
+    expect(index.pages[1]?.picture).toBe("/images/cupola.webp");
   });
 
   // Fails if a strip entry that names no guide page, or a page with no picture, passes.

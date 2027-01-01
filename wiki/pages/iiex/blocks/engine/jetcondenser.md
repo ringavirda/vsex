@@ -1,5 +1,5 @@
-Pulls the vacuum an engine's exhaust needs, worth about a fifth to a quarter more work from the
-same steam. It is rated at about two boilers' worth, so a line of engines can header their exhaust
-into one. It draws cold injection water at twenty-five to thirty times the steam's mass and dumps
-it warm, which makes it the mod's biggest water consumer; the warm hot well it collects in feeds a
-boiler only through a pump, never directly.
+The jet condenser cools an engine's used steam with a jet of cold water. The steam turns back into water and leaves a
+vacuum behind the piston, so the same steam does more than half as much work again. One condenser serves one engine.
+
+It needs about twenty-three times as much cold water as the steam weighs, more than any other machine of the mod. The
+warm water collects in its hot well, and a boiler can take it from there only through a pump.

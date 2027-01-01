@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
@@ -35,11 +36,10 @@ public static class MegablockFrames {
 
   private const float Grid = 0.5f;
 
-  /// <summary>
-  /// Measures each leaf element of <paramref name="shapePath"/> at rest against the cells
-  /// <paramref name="principal"/> declares: a half-voxel surface sample's reach is its largest
-  /// per-axis distance in voxels to the nearest declared box (a cell's <c>collisionBox</c> or whole).
-  /// </summary>
+  /// <summary>Measures each leaf element of <paramref name="shapePath"/> at rest against the cells
+  /// <paramref name="principal"/> declares: a half-voxel surface sample's reach is its largest per-axis distance in
+  /// voxels to the nearest declared box, a cell's <c>collisionBox</c> or whole when it has none or only a
+  /// refit's, and the shut leaves of its doors.</summary>
   /// <param name="spinDegrees">The shape's <c>rotateY</c>.</param>
   /// <param name="structureAngle">The footprint's turn.</param>
   /// <param name="overhang">Blocks a reach may go past the boxes; 16 voxels to the block.</param>
@@ -418,7 +418,8 @@ public static class MegablockFrames {
   }
 
   /// <summary>The declared boxes in voxels from the principal cell's centre: the principal's whole cell, then
-  /// each declared cell turned by <paramref name="angle"/>, whole or as its collision boxes.</summary>
+  /// each declared cell turned by <paramref name="angle"/>, as its collision boxes, or whole when it has none before a
+  /// refit gives it some, with the shut leaves of its doors.</summary>
   private static List<(float[] Lo, float[] Hi)> DeclaredBoxes(
     IFillerHost principal,
     int angle
@@ -433,13 +434,20 @@ public static class MegablockFrames {
       )
     ) {
       Vec3i cell = ExOrientation.RotateOffset(offset.Offset, angle);
-      Cuboidf[]? own = offset.CollisionBoxes is not { Length: > 0 }
-        ? null
-        : ExOrientation.RotateBoxes(offset.CollisionBoxes, angle);
+      Cuboidf[]? own =
+        offset.CollisionBoxes is not { Length: > 0 }
+        || offset.Boxes?.CollisionStages?.All(s => StagePoint.IsRefit(s.From))
+          == true
+          ? null
+          : ExOrientation.RotateBoxes(offset.CollisionBoxes, angle);
       if (own == null)
         boxes.Add(Box(cell, null));
       else
         boxes.AddRange(own.Select(b => Box(cell, b)));
+      foreach (DoorLeaf door in offset.Boxes?.Doors ?? [])
+        boxes.AddRange(
+          ExOrientation.RotateBoxes(door.Shut, angle).Select(b => Box(cell, b))
+        );
     }
     return boxes;
   }

@@ -92,8 +92,13 @@ public class LayoutProofGuards {
       })
     );
 
-  private static JObject Set(JObject attributes) =>
-    new() {
+  private static JObject Set(JObject attributes) {
+    JObject? principal = attributes["principalCell"] is JObject row
+      ? Cell(row)
+      : null;
+    if (attributes["principalAttachFaces"] is { } faces)
+      (principal ??= new JObject())["attachFaces"] = faces;
+    return new() {
       ["cells"] = new JArray(
         (attributes["fillerOffsets"] ?? new JArray())
           .Cast<JObject>()
@@ -102,11 +107,10 @@ public class LayoutProofGuards {
           .ThenBy(r => (int)r["z"]!)
           .Select(Cell)
       ),
-      ["principal"] = attributes["principalCell"] is JObject principal
-        ? Cell(principal)
-        : null,
+      ["principal"] = principal,
       ["controls"] = attributes["controls"] ?? new JArray(),
     };
+  }
 
   private static JObject Cell(JObject row) {
     var cell = new JObject();
@@ -196,6 +200,23 @@ public class LayoutProofGuards {
     Assert.Equal(
       ["Bed", "Rim"],
       byType["stagesByType"]!["*-a-*"]![0]!["adds"]!.Select(e => (string)e!)
+    );
+  }
+
+  // Fails when the principal's face letters are left out of the record.
+  [Fact]
+  public void The_record_holds_the_principals_face_letters() {
+    JObject read = JObject.Parse(
+      Read(
+        new JObject {
+          ["attributes"] = new JObject { ["principalAttachFaces"] = "nu" },
+        }
+      )
+    );
+
+    Assert.Equal(
+      "nu",
+      (string?)read["sets"]!["*"]!["principal"]!["attachFaces"]
     );
   }
 

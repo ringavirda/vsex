@@ -13,13 +13,17 @@ using ExpandedLib.Structures;
 using IronIndustryExpanded.Items.Fasteners;
 using IronIndustryExpanded.Items.Forgings;
 using IronIndustryExpanded.Shared;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using IronIndustryExpanded.Structures.Furnaces.Firebox;
+using IronIndustryExpanded.Structures.Furnaces.Flue;
 using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using IronIndustryExpanded.Structures.Machines.Stock;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
+using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 
 namespace IronIndustryExpanded.Structures.Furnaces.HollowFire;
@@ -36,6 +40,7 @@ public partial class BlockHollowFire
     IFillerLightSource,
     IHandbookOperatingHelp,
     IIgnitable,
+    IFlueAnswer,
     IFinishedLook,
     IRestPose {
   /// <summary>The clip that holds the west leaf down.</summary>
@@ -47,6 +52,9 @@ public partial class BlockHollowFire
   /// <summary>The clip that holds the blast valve shut.</summary>
   public const string CockShutClip = "cockclosed";
 
+  /// <summary>The clip that holds the cleaning door shut.</summary>
+  public const string CleanShutClip = "cleanclosed";
+
   /// <inheritdoc/>
   public string[] FinishedElements =>
     [
@@ -56,7 +64,7 @@ public partial class BlockHollowFire
 
   /// <inheritdoc/>
   public IReadOnlyList<string> RestClips =>
-    [WestShutClip, EastShutClip, CockShutClip];
+    [WestShutClip, EastShutClip, CockShutClip, CleanShutClip];
 
   /// <summary>The block, asked before the item held while sneaking, so a piece goes into it and not onto the ground
   /// on top of it.</summary>
@@ -75,135 +83,201 @@ public partial class BlockHollowFire
 
   #region Code-first definition
 
+  /// <summary>The diagram type that marks the flue.</summary>
+  internal const string FlueDiagram = "furnace-hollowfire-flue";
+
   public static IEnumerable<ExBlockDef> Definitions(string domain) =>
     [
-      ExBlockDef
-        .Create(domain, BlockFurnaceCoreBase.FurnaceCode, "furnace/hollowfire")
-        .Class<BlockHollowFire>()
-        .EntityClass<BlockEntityHollowFire>()
-        .EntityBehavior("Motion")
-        .HandbookPage("iiex-hollowfire")
-        .Material(EnumBlockMaterial.Ceramic)
-        .MaxStackSize(1)
-        .HiddenInHand()
-        .Behavior("BlockEntityInteract")
-        .Behavior("ExOrientable")
-        .Attribute("placed", new { front = "south", worked = true })
-        .Construction(c =>
-          c.Stage("platform", _ => { })
-            .Stage(
-              "air-fittings",
-              s =>
-                s.RequireCasting(domain, "reducer", 1)
-                  .RequireCasting(domain, "cock", 1)
-                  .RequireCasting(domain, "nozzle", 1)
-                  .RequireCasting(domain, "tueiron", 1)
-                  .RequireIronRod(domain, 1)
-                  .RequireBolts(
-                    domain,
-                    BoltBundles.Of(HollowFireBuild.AirBolts)
-                  )
-                  .Tool(StageTools.Wrench)
-            )
-            .Stage(
-              "fire-floor",
-              s =>
-                s.RequireCasting(domain, "hearthplates", 1)
-                  .Tool(StageTools.Hammer)
-            )
-            .Stage(
-              "lower-masonry",
-              s =>
-                s.RequireBricks(domain, HollowFireBuild.LowerBricks, 3)
-                  .Require(
-                    "game:clay-fire",
-                    1,
-                    $"{domain}:rcc-ingredient-fireclay"
-                  )
-                  .Tool(StageTools.Trowel)
-            )
-            .Stage(
-              "framework",
-              s =>
-                s.RequireCasting(domain, "upright", HollowFireBuild.Uprights)
-                  .RequireCasting(domain, "frame", 1)
-                  .RequireIronRod(domain, HollowFireBuild.TieRods)
-                  .RequireBolts(
-                    domain,
-                    BoltBundles.Of(HollowFireBuild.FrameBolts)
-                  )
-                  .Tool(StageTools.Wrench)
-            )
-            .Stage(
-              "walls-and-roof",
-              s =>
-                s.RequireCasting(
-                    domain,
-                    "roofplate",
-                    HollowFireBuild.RoofPlates
-                  )
-                  .RequireBricks(domain, HollowFireBuild.WallBricks, 5)
-                  .Tool(StageTools.Trowel)
-            )
-            .Stage(
-              "top-course",
-              s =>
-                s.RequireBricks(domain, HollowFireBuild.TopBricks, 6)
-                  .Tool(StageTools.Trowel)
-            )
-            .Stage(
-              "front-plate",
-              s =>
-                s.RequireCasting(domain, "front", 1)
-                  .RequireCasting(domain, "doorpost", 2)
-                  .RequireBolts(
-                    domain,
-                    BoltBundles.Of(HollowFireBuild.FrontBolts)
-                  )
-                  .Tool(StageTools.Wrench)
-            )
-            .Stage(
-              "doors",
-              s =>
-                s.RequireIronRod(
-                    domain,
-                    HollowFireBuild.LeverRods + HollowFireBuild.RimRods
-                  )
-                  .Require(
-                    $"{domain}:{ForgedPartItemDefinitions.LeverCode}",
-                    HollowFireBuild.Levers,
-                    $"{domain}:rcc-ingredient-lever"
-                  )
-                  .RequireIronPlate(domain, HollowFireBuild.LeafPlates)
-                  .RequireChains(domain, HollowFireBuild.Chains)
-                  .RequireBolts(
-                    domain,
-                    BoltBundles.Of(HollowFireBuild.PinBolts)
-                  )
-                  .Tool(StageTools.Wrench)
-            )
-        )
-        .NoDrops()
-        // `type` names the family member; every furnace part shares the code `iiex:furnace`.
-        .VariantGroup("type", "hollowfire")
-        .SideVariant()
-        .ShapeByTypePerOrientation("iiex:furnace/hollowfire", 0)
-        // The coke heap is drawn by the block entity as the fire is fed.
-        .ShapeSelectiveElements("Masonry/Plinth/*", "Masonry/Platform/*")
-        .Attribute("heatGlow", BlockFirebox.BedHeatGlow)
-        .CreativeCommon("*-n")
-        // Three cells across the hollow, two deep, over three levels: the principal at the back of the fire,
-        // sixteen fillers, the top level reserved for the posts, levers and chains.
-        .Layout("iiex:furnace/hollowfire")
-        .Replaceable(400)
-        .Resistance(2.2f)
-        .LightAbsorption(0)
-        .SoundByTool(
-          EnumTool.Pickaxe,
-          "game:block/rock-hit-pickaxe",
-          "game:block/rock-break-pickaxe"
-        )
-        .SolidNonOpaque(),
+      PartBrick.Textures(
+        ExBlockDef
+          .Create(
+            domain,
+            BlockFurnaceCoreBase.FurnaceCode,
+            "furnace/hollowfire"
+          )
+          .Class<BlockHollowFire>()
+          .EntityClass<BlockEntityHollowFire>()
+          .EntityBehavior("Motion")
+          .HandbookPage("iiex-hollowfire")
+          .Material(EnumBlockMaterial.Ceramic)
+          .MaxStackSize(1)
+          .HiddenInHand()
+          .Behavior("BlockEntityInteract")
+          .Behavior("ExOrientable")
+          .Attribute("placed", new { front = "south", worked = true })
+          .Construction(c =>
+            c.PaidRefractory("fire1", "brick3")
+              .PaidRefractory("firewall", "brick5")
+              .PaidRefractory("firetop", "brick6")
+              .PaidRefractory("firehood", "brickflue")
+              .Stage("platform", _ => { })
+              .Stage(
+                "air-fittings",
+                s =>
+                  s.RequireCasting(domain, "reducer", 1)
+                    .RequireCasting(domain, "cock", 1)
+                    .RequireCasting(domain, "nozzle", 1)
+                    .RequireCasting(domain, "tueiron", 1)
+                    .RequireIronRod(domain, 1)
+                    .RequireBolts(
+                      domain,
+                      BoltBundles.Of(HollowFireBuild.AirBolts)
+                    )
+                    .Tool(StageTools.Wrench)
+              )
+              .Stage(
+                "fire-floor",
+                s =>
+                  s.RequireCasting(domain, "hearthplates", 1)
+                    .Tool(StageTools.Hammer)
+              )
+              .Stage(
+                "lower-masonry",
+                s =>
+                  s.RequireBricks(domain, HollowFireBuild.LowerBricks, 3)
+                    .Require(
+                      "game:clay-fire",
+                      1,
+                      $"{domain}:rcc-ingredient-fireclay"
+                    )
+                    .Tool(StageTools.Trowel)
+              )
+              .Stage(
+                "framework",
+                s =>
+                  s.RequireCasting(domain, "upright", HollowFireBuild.Uprights)
+                    .RequireCasting(domain, "frame", 1)
+                    .RequireIronRod(
+                      domain,
+                      HollowFireBuild.TieRods + HollowFireBuild.CleanDoorRods
+                    )
+                    .RequireBolts(
+                      domain,
+                      BoltBundles.Of(
+                        HollowFireBuild.FrameBolts
+                          + HollowFireBuild.CleanDoorBolts
+                      )
+                    )
+                    .Tool(StageTools.Wrench)
+              )
+              .Stage(
+                "walls-and-roof",
+                s =>
+                  s.RequireCasting(
+                      domain,
+                      "roofplate",
+                      HollowFireBuild.RoofPlates
+                    )
+                    .RequireBricks(domain, HollowFireBuild.WallBricks, 5)
+                    .RequireMortar(domain, 1)
+                    .Tool(StageTools.Trowel)
+              )
+              .Stage(
+                "top-course",
+                s =>
+                  s.RequireBricks(domain, HollowFireBuild.TopBricks, 6)
+                    .RequireMortar(domain, 1)
+                    .Tool(StageTools.Trowel)
+              )
+              .Stage(
+                "front-plate",
+                s =>
+                  s.RequireCasting(domain, "front", 1)
+                    .RequireCasting(domain, "doorpost", 2)
+                    .RequireBolts(
+                      domain,
+                      BoltBundles.Of(HollowFireBuild.FrontBolts)
+                    )
+                    .Tool(StageTools.Wrench)
+              )
+              .Stage(
+                "doors",
+                s =>
+                  s.RequireIronRod(
+                      domain,
+                      HollowFireBuild.LeverRods + HollowFireBuild.RimRods
+                    )
+                    .Require(
+                      $"{domain}:{ForgedPartItemDefinitions.LeverCode}",
+                      HollowFireBuild.Levers,
+                      $"{domain}:rcc-ingredient-lever"
+                    )
+                    .RequireIronPlate(domain, HollowFireBuild.LeafPlates)
+                    .RequireChains(domain, HollowFireBuild.Chains)
+                    .RequireBolts(
+                      domain,
+                      BoltBundles.Of(HollowFireBuild.PinBolts)
+                    )
+                    .Tool(StageTools.Wrench)
+              )
+              .Refit(
+                $"{domain}:flue",
+                "smoke",
+                $"{domain}:diagram-{FlueDiagram}",
+                r =>
+                  r.ComesOff()
+                    .Stage(
+                      "mouth",
+                      s =>
+                        s.Require(
+                            "game:clay-fire",
+                            HollowFireBuild.FlueMouthClay,
+                            $"{domain}:rcc-ingredient-fireclay",
+                            spent: true
+                          )
+                          .Tool(StageTools.Chisel)
+                    )
+                    .Stage(
+                      "hood",
+                      s =>
+                        s.RequireRefractory(
+                            domain,
+                            HollowFireBuild.FlueBricks,
+                            "brickflue"
+                          )
+                          .Require(
+                            "game:clay-fire",
+                            HollowFireBuild.FlueHoodClay,
+                            $"{domain}:rcc-ingredient-fireclay",
+                            spent: true
+                          )
+                          .Tool(StageTools.Trowel)
+                    )
+                    .Stage(
+                      "irons",
+                      s =>
+                        s.RequireIronRod(domain, HollowFireBuild.FlueRods)
+                          .RequireBolts(
+                            domain,
+                            BoltBundles.Of(HollowFireBuild.FlueBolts)
+                          )
+                          .Tool(StageTools.Wrench)
+                    )
+              )
+          )
+          .NoDrops()
+          // `type` names the family member; every furnace part shares the code `iiex:furnace`.
+          .VariantGroup("type", "hollowfire")
+          .SideVariant()
+          .ShapeByTypePerOrientation("iiex:furnace/hollowfire", 0)
+          // The coke heap is drawn by the block entity as the fire is fed.
+          .ShapeSelectiveElements("Masonry/Plinth/*", "Masonry/Platform/*")
+          .Attribute("heatGlow", BlockFirebox.BedHeatGlow)
+          .CreativeCommon("*-n")
+          // Three cells across the hollow, two deep, over three levels: the principal at the back of the fire,
+          // sixteen fillers, the top level reserved for the posts, levers and chains.
+          .Layout("iiex:furnace/hollowfire")
+          .Replaceable(400)
+          .Resistance(2.2f)
+          .LightAbsorption(0)
+          .SoundByTool(
+            EnumTool.Pickaxe,
+            "game:block/rock-hit-pickaxe",
+            "game:block/rock-break-pickaxe"
+          )
+          .SolidNonOpaque(),
+        "tier1"
+      ),
     ];
 
   #endregion
@@ -222,6 +296,36 @@ public partial class BlockHollowFire
       ? [8, 7, glow]
       : base.GetLightHsv(blockAccessor, principalPos, stack);
 
+  // The gas a fire on a stack sends up its flue, in C.
+  private const float FlueGasC = 300f;
+
+  /// <summary>The back of the hood, over the principal, once the flue is finished.</summary>
+  /// <inheritdoc/>
+  public FlueOpening? FlueOpeningAt(
+    IBlockAccessor blocks,
+    BlockPos principal,
+    BlockPos cell,
+    BlockFacing face
+  ) {
+    Vec3i back = ExOrientation.RotateOffset(0, 0, -1, StructureAngle);
+    return
+      face == BlockFacing.FromVector(back.X, 0, back.Z)
+      && cell.X == principal.X
+      && cell.Y == principal.Y + 2
+      && cell.Z == principal.Z
+      && blocks.GetBlockEntity(principal)
+        is BlockEntityHollowFire { HasFlue: true } fire
+      ? new FlueOpening(
+        FlueOpeningKind.Fire,
+        cell.Copy(),
+        face,
+        fire.Lit,
+        FlueGasC,
+        PassesAir: fire.StoppingOut
+      )
+      : null;
+  }
+
   #region Ignition
 
   // Seconds a flame is held at a lifted leaf before the coke catches, as at the firebox.
@@ -229,7 +333,7 @@ public partial class BlockHollowFire
 
   /// <summary>A held flame catches the coke once held for <see cref="IgniteHoldSeconds"/> at the coke bed. Not
   /// ignitable, with the default hold suppressed, when the fire is lit, both leaves are shut or the player is not
-  /// aimed at the coke bed; on an unfinished fire the player is also sent the <c>unbuilt</c> error, and on a built unlit one with both leaves shut the <c>doorshut</c> error, once a hold.</summary>
+  /// aimed at the coke bed; on an unfinished fire the player is also sent the <c>unbuilt</c> error, on one with a refit begun the refit's, and on a built unlit one with both leaves shut the <c>doorshut</c> error, once a hold.</summary>
   public EnumIgniteState OnTryIgniteBlock(
     EntityAgent byEntity,
     BlockPos pos,
@@ -242,9 +346,9 @@ public partial class BlockHollowFire
         FlameRefusal.Say(
           byEntity,
           HollowFireLayout.ErrorOf(
-            fire.IsConstructed
-              ? HollowFireLayout.Refusal.DoorShut
-              : HollowFireLayout.Refusal.Unbuilt
+            !fire.IsConstructed ? HollowFireLayout.Refusal.Unbuilt
+            : !fire.IsWorking ? HollowFireLayout.Refusal.Refitting
+            : HollowFireLayout.Refusal.DoorShut
           )
         );
       return EnumIgniteState.NotIgnitablePreventDefault;
@@ -391,7 +495,7 @@ public partial class BlockHollowFire
     click.ClickedCell.Equals(click.PrincipalSelection.Position)
     && StationClick.PlacesBlock(click.Player);
 
-  /// <summary>A click on an unfinished fire: coke, stock or a click on a leaf, lever or the valve is refused
+  /// <summary>A click on an unfinished fire that pays no stage: coke, stock or a click on a leaf, lever or the valve is refused
   /// <c>unbuilt</c>; anything else goes to the construction, which takes the next stage's payment. A flame is
   /// refused the same way in <see cref="OnTryIgniteBlock"/>.</summary>
   private ClickAnswer Unbuilt(StructureClick click) {
@@ -400,6 +504,7 @@ public partial class BlockHollowFire
       click.World.BlockAccessor.GetBlockEntity(sel.Position)
         is not BlockEntityHollowFire { IsConstructed: false } be
       || LeftToPlacement(click)
+      || click.PaysStage
     )
       return ClickAnswer.Pass;
     ItemStack? held = click.Held;
@@ -423,7 +528,8 @@ public partial class BlockHollowFire
 
   /// <summary>One click: on a leaf, a lever or its pull chain, or the valve, with any item or none, it turns
   /// that one part; on the coke bed it is the fuel's (<see cref="Fuel"/>); anywhere in the hollow it is the
-  /// mouth's (<see cref="Mouth"/>). Any other box is not worked here. Everything runs on the server.</summary>
+  /// mouth's (<see cref="Mouth"/>). The tool of an open refit's next stage is left to the refit there and on the coke
+  /// bed. Any other box is not worked here. Everything runs on the server.</summary>
   private ClickAnswer Worked(StructureClick click) {
     IWorldAccessor world = click.World;
     IPlayer byPlayer = click.Player;
@@ -436,18 +542,31 @@ public partial class BlockHollowFire
       return ClickAnswer.Pass;
     TakingHold.End(byPlayer);
     string? id = ControlHit.Of(this, be, sel).Id;
+    bool turns =
+      id
+      is BlockEntityHollowFire.WestDoorControl
+        or BlockEntityHollowFire.WestLeverControl
+        or BlockEntityHollowFire.EastDoorControl
+        or BlockEntityHollowFire.EastLeverControl
+        or BlockEntityHollowFire.CockControl;
+    if (!turns && be.IsRefitTool(click.Held))
+      return ClickAnswer.Pass;
     if (id == BlockEntityHollowFire.FuelControl)
       return Fuel(world, byPlayer, be);
     if (
       id
-      is not (
-        BlockEntityHollowFire.WestDoorControl
-        or BlockEntityHollowFire.WestLeverControl
-        or BlockEntityHollowFire.EastDoorControl
-        or BlockEntityHollowFire.EastLeverControl
-        or BlockEntityHollowFire.CockControl
-      )
-    )
+        is BlockEntityHollowFire.StoppingControl
+          or BlockEntityHollowFire.CleanLeafControl
+      && click.Held is null
+    ) {
+      ControlPress.Take(byPlayer, sel.Position);
+      if (world.Side == EnumAppSide.Server) {
+        be.ToggleStopping();
+        ExSounds.Play(world.Api, sel.Position, IiexSounds.MetalDoor);
+      }
+      return ClickAnswer.Taken;
+    }
+    if (!turns)
       return Mouth(world, byPlayer, be, sel, click.ClickedCell);
     ControlPress.Take(byPlayer, sel.Position);
     if (world.Side != EnumAppSide.Server)
@@ -547,6 +666,8 @@ public partial class BlockHollowFire
       return ClickAnswer.Pass;
     if (world.Side != EnumAppSide.Server || held == null)
       return ClickAnswer.Taken;
+    if (ShovelDig.IsShovel(slot))
+      return ClickAnswer.Refused("iiex-chargepile-shovel");
     if (!BlockEntityFireboxFurnace.TakesAsFuel(slot.Itemstack))
       return ClickAnswer.Refused(
         BEBehaviorFuelBed.IsFuel(slot.Itemstack)
@@ -557,6 +678,162 @@ public partial class BlockHollowFire
       return ClickAnswer.Refused(error, slot.Itemstack?.GetName()!);
     ExSounds.Play(world.Api, be.Pos, IiexSounds.CharcoalPile);
     return ClickAnswer.Taken;
+  }
+
+  #endregion
+
+  #region Raking out
+
+  private BlockSounds? _rakeSounds;
+
+  // The heap, and the cleaning opening while its door is open; the open leaf itself is not raked at.
+  private bool IsRakeHit(BlockEntityHollowFire fire, BlockSelection? sel) =>
+    sel != null
+    && ControlHit.Of(this, fire, sel).Id switch {
+      BlockEntityHollowFire.FuelControl => true,
+      BlockEntityHollowFire.StoppingControl => fire.StoppingOut,
+      _ => false,
+    };
+
+  /// <summary>A shovel on the coke bed or in the open cleaning opening of a built fire makes gravel's progress and none while the bed cannot be raked;
+  /// on any other part it makes none. Under a press that has raked no other tool makes any. Everything else is mined as
+  /// before.</summary>
+  public override float OnGettingBroken(
+    IPlayer player,
+    BlockSelection blockSel,
+    ItemSlot itemslot,
+    float remainingResistance,
+    float dt,
+    int counter
+  ) {
+    float Mined(float seconds) =>
+      base.OnGettingBroken(
+        player,
+        blockSel,
+        itemslot,
+        remainingResistance,
+        seconds,
+        counter
+      );
+    if (
+      api.World.BlockAccessor.GetBlockEntity(blockSel.Position)
+      is not BlockEntityHollowFire { IsConstructed: true } fire
+    )
+      return Mined(dt);
+    if (!ShovelDig.IsShovel(itemslot))
+      return Mined(ShovelDig.Holds(player) ? 0f : dt);
+    if (!IsRakeHit(fire, blockSel))
+      return Mined(0f);
+
+    HollowFireLayout.Refusal refusal = fire.RakeHeldBy();
+    if (
+      ShovelDig.Begin(player, fire.Pos)
+      && refusal == HollowFireLayout.Refusal.DoorShut
+    )
+      (api as ICoreClientAPI)?.TriggerIngameError(
+        this,
+        HollowFireLayout.ErrorOf(refusal),
+        Lang.Get("ingameerror-" + HollowFireLayout.ErrorOf(refusal))
+      );
+    float left = Mined(0f);
+    return
+      refusal == HollowFireLayout.Refusal.None
+      && ShovelDig.Gravel(api.World) is { } gravel
+      ? ShovelDig.Step(api.World, player, blockSel, itemslot, gravel, left, dt)
+      : left;
+  }
+
+  /// <summary>A break with a shovel never breaks a built fire: on the coke bed or in the open cleaning opening it rakes one fuel out before the mouth,
+  /// or nothing when the bed cannot be raked, and on any other part it does nothing. The shovel's wear is the engine's
+  /// own charge for the break. Under a press that has raked, a break with another tool does nothing. Any other break is
+  /// the structure's.</summary>
+  public override void OnBlockBroken(
+    IWorldAccessor world,
+    BlockPos pos,
+    IPlayer byPlayer,
+    float dropQuantityMultiplier = 1f
+  ) {
+    if (
+      byPlayer != null
+      && world.BlockAccessor.GetBlockEntity(pos)
+        is BlockEntityHollowFire { IsConstructed: true } fire
+    ) {
+      if (ShovelDig.IsShovel(byPlayer.InventoryManager?.ActiveHotbarSlot)) {
+        if (IsRakeHit(fire, ShovelDig.StruckBy(world, byPlayer, pos))) {
+          bool first = ShovelDig.Begin(byPlayer, pos);
+          if (world.Side == EnumAppSide.Server)
+            Rake(world, byPlayer, fire, first);
+        } else if (world.Side == EnumAppSide.Server) {
+          // The behaviours are told of the strike; the fire stands whatever they answer.
+          BlockBreak.Refused(
+            this,
+            world,
+            pos,
+            byPlayer,
+            dropQuantityMultiplier
+          );
+        }
+        return;
+      }
+      if (ShovelDig.Holds(byPlayer))
+        return;
+    }
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+  }
+
+  private static void Rake(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockEntityHollowFire fire,
+    bool first
+  ) {
+    if (
+      !world.Claims.TryAccess(
+        byPlayer,
+        fire.Pos,
+        EnumBlockAccessFlags.BuildOrBreak
+      )
+    )
+      return;
+    HollowFireLayout.Refusal refusal = fire.TryRake(out ItemStack? raked);
+    if (raked != null)
+      world.SpawnItemEntity(raked, fire.RakedAt);
+    if (first && refusal == HollowFireLayout.Refusal.DoorShut)
+      (byPlayer as IServerPlayer)?.SendIngameError(
+        HollowFireLayout.ErrorOf(refusal)
+      );
+  }
+
+  /// <summary>The fire's sounds; where the coke bed can be raked the shovel's are gravel's.</summary>
+  public override BlockSounds GetSounds(
+    IBlockAccessor blockAccessor,
+    BlockSelection blockSel,
+    ItemStack? stack = null
+  ) {
+    BlockSounds sounds = base.GetSounds(blockAccessor, blockSel, stack);
+    if (blockSel?.Position == null || sounds != Sounds)
+      return sounds;
+    BlockEntity? be = blockAccessor.GetBlockEntity(blockSel.Position);
+    if (be is BlockEntityStructureFiller { Principal: { } principal })
+      be = blockAccessor.GetBlockEntity(principal);
+    if (
+      be is not BlockEntityHollowFire fire
+      || !IsRakeHit(fire, blockSel)
+      || fire.RakeHeldBy() != HollowFireLayout.Refusal.None
+    )
+      return sounds;
+    if (_rakeSounds == null) {
+      _rakeSounds = sounds.Clone();
+      _rakeSounds.ByTool = new Dictionary<EnumTool, BlockSounds>(
+        sounds.ByTool ?? []
+      ) {
+        [EnumTool.Shovel] = new BlockSounds {
+          Hit = new SoundAttributes(IiexSounds.Gravel.Clone(), true),
+          Break = new SoundAttributes(IiexSounds.Gravel.Clone(), true),
+        },
+      };
+    }
+    return _rakeSounds;
   }
 
   #endregion
@@ -608,30 +885,45 @@ public partial class BlockHollowFire
         BlockEntityHollowFire.WestLeverControl
         or BlockEntityHollowFire.EastLeverControl => [LeverHelp],
         BlockEntityHollowFire.CockControl => [CockHelp],
+        BlockEntityHollowFire.StoppingControl => fire is { StoppingOut: true }
+          ?
+          [
+            StopHelp,
+          .. fire.RakeHeldBy() == HollowFireLayout.Refusal.None
+            ? [RakeHelp(world.Api)]
+            : Array.Empty<WorldInteraction>(),
+          ]
+          : [UnstopHelp],
+        BlockEntityHollowFire.CleanLeafControl => [StopHelp],
         BlockEntityHollowFire.FuelControl => FuelHelp(
           world.Api,
           fire is null or { TakesCoke: true },
-          fire is null or { CanIgnite: true, Coke: > 0f }
+          fire is null or { CanIgnite: true, Coke: > 0f },
+          fire is null || fire.RakeHeldBy() == HollowFireLayout.Refusal.None
         ),
         _ => InHollow(selection, clickedCell, out _, out _)
           ? MouthHelp(
             fire is null
-              || fire.HasFreePlaceFor(
-                forPlayer.InventoryManager?.ActiveHotbarSlot?.Itemstack
+              || (
+                fire.IsWorking
+                && fire.HasFreePlaceFor(
+                  forPlayer.InventoryManager?.ActiveHotbarSlot?.Itemstack
+                )
               ),
             fire is { HasStock: true }
           )
           : null,
       };
     return hit is null
-      ?
-      [
-        .. base.GetPlacedBlockInteractionHelp(
-          world,
-          new BlockSelection { Position = principal },
-          forPlayer
-        ) ?? [],
-      ]
+        ?
+        [
+          .. base.GetPlacedBlockInteractionHelp(
+            world,
+            new BlockSelection { Position = principal },
+            forPlayer
+          ) ?? [],
+        ]
+      : fire?.DiagramHelp(forPlayer) is { } diagram ? [diagram]
       : hit;
   }
 
@@ -654,6 +946,25 @@ public partial class BlockHollowFire
     "iiex:blockhelp-hollowfire-cock"
   );
 
+  private static readonly WorldInteraction UnstopHelp = new() {
+    ActionLangCode = "iiex:blockhelp-hollowfire-unstop",
+    MouseButton = EnumMouseButton.Right,
+    RequireFreeHand = true,
+  };
+
+  private static readonly WorldInteraction StopHelp = new() {
+    ActionLangCode = "iiex:blockhelp-hollowfire-stop",
+    MouseButton = EnumMouseButton.Right,
+    RequireFreeHand = true,
+  };
+
+  private static WorldInteraction RakeHelp(ICoreAPI api) =>
+    new() {
+      ActionLangCode = "iiex:blockhelp-hollowfire-rake",
+      MouseButton = EnumMouseButton.Left,
+      Itemstacks = ObjectCacheUtil.GetToolStacks(api, EnumTool.Shovel),
+    };
+
   private static WorldInteraction[] MouthHelp(bool canLay, bool stockLies) =>
     [
       .. canLay
@@ -675,7 +986,8 @@ public partial class BlockHollowFire
   private static WorldInteraction[] FuelHelp(
     ICoreAPI api,
     bool takesCoke,
-    bool canLight
+    bool canLight,
+    bool canRake
   ) {
     var rows = new List<WorldInteraction>();
     if (takesCoke) {
@@ -701,6 +1013,8 @@ public partial class BlockHollowFire
       light.Itemstacks = [.. BlockBehaviorCanIgnite.CanIgniteStacks(api, true)];
       rows.Add(light);
     }
+    if (canRake)
+      rows.Add(RakeHelp(api));
     return [.. rows];
   }
 
@@ -711,7 +1025,10 @@ public partial class BlockHollowFire
       new("iiex:handbook-control-hollowfire-lever", [LeverHelp]),
       new("iiex:handbook-control-hollowfire-cock", [CockHelp]),
       new("iiex:handbook-control-hollowfire-mouth", MouthHelp(true, true)),
-      new("iiex:handbook-control-hollowfire-fuel", FuelHelp(capi, true, true)),
+      new(
+        "iiex:handbook-control-hollowfire-fuel",
+        FuelHelp(capi, true, true, true)
+      ),
     ];
 
   #endregion

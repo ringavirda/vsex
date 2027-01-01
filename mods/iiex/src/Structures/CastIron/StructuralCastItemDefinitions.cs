@@ -85,7 +85,7 @@ public class StructuralCastItemDefinitions : IExItemDefProvider {
   public const int BeamAssemblyUnits = BeamUnits + 2 * EndPlateUnits;
 
   public static IEnumerable<ExItemDef> Definitions(string domain) =>
-    [
+    LooseKits.Hidden([
       Cast(domain, "castplate-chequer", ChequerPlateUnits),
       Cast(domain, "castplate-casing", CasingPlateUnits),
       Cast(domain, "castbeam", BeamUnits).HiddenInHand(),
@@ -115,7 +115,7 @@ public class StructuralCastItemDefinitions : IExItemDefProvider {
       Cast(domain, "castgratebar", GrateBarUnits),
       RakingRailing(domain),
       AnvilBody(domain, RoughAnvilCode, "rough").HiddenInHand(),
-    ];
+    ]);
 
   /// <summary>The slot rotation of a block with no transform of its own, in degrees about x, y and z.</summary>
   private static readonly Vec3d SlotTurn = new(-22.6, -45.3, 180);

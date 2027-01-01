@@ -23,8 +23,8 @@ function context(overrides: Partial<HandbookContext> = {}): HandbookContext {
 describe("handbookHtml", () => {
   const files = readdirSync(sources).filter((file) => file.endsWith(".vtml"));
 
-  it("has the handbook's 31 sources", () => {
-    expect(files).toHaveLength(31);
+  it("has the handbook's 32 sources", () => {
+    expect(files).toHaveLength(32);
     expect(Object.keys(pageCodes).sort()).toEqual(files.map((file) => file.slice(0, -5)).sort());
   });
 

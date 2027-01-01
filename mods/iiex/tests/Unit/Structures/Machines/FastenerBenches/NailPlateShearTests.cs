@@ -50,13 +50,27 @@ public class NailPlateShearTests {
   // Fails when the shaft key's cut leaves the small square (a cut from the heading rod's input, or a count
   // that is not two).
   [Fact]
-  public void The_shear_cuts_two_shaft_keys_from_a_small_square() {
+  public void The_shear_cuts_two_halves_from_a_small_square() {
     StrokeJob job = ShearStationTests
       .Cuts()
-      .Single(j => j.Output == "iiex:shaftkey");
+      .Single(j => j.Output == "iiex:smallsquarehalf");
 
     Assert.Equal("iiex:smallsquare", job.Input);
     Assert.Equal(2, job.Count);
+  }
+
+  // Fails when the cut makes or loses metal (mutant: SmallSquareHalfUnits 12.5 in RolledItemDefinitions).
+  [Fact]
+  public void The_halves_weigh_the_small_square_they_are_cut_from() {
+    StrokeJob job = ShearStationTests
+      .Cuts()
+      .Single(j => j.Output == "iiex:smallsquarehalf");
+
+    Assert.Equal(12.5, RolledItemDefinitions.UnitsOf("smallsquare"));
+    Assert.Equal(
+      12.5,
+      job.Count * RolledItemDefinitions.UnitsOf("smallsquarehalf")
+    );
   }
 
   [Fact]

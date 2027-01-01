@@ -495,15 +495,15 @@ public static class IiexBlocks
       WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
   }
 
-  /// <summary><c>iiex:flue</c> - flue/straight. Variant groups: type(straight), brick(fire|black|brown|cream|gray|orange|red|tan|clinker|tier1|tier2|tier3), orientation(ud).</summary>
+  /// <summary><c>iiex:flue</c> - flue/junction. Variant groups: type(junction), brick(fire|black|brown|cream|gray|orange|red|tan|clinker|tier1|tier2|tier3), orientation(n|e|ne|s|ns|es|nes|w|nw|ew|new|sw|nsw|esw|nesw|u|nu|eu|neu|su|nsu|esu|nesu|wu|nwu|ewu|newu|swu|nswu|eswu|neswu|d|nd|ed|ned|sd|nsd|esd|nesd|wd|nwd|ewd|newd|swd|nswd|eswd|neswd|ud|nud|eud|neud|sud|nsud|esud|nesud|wud|nwud|ewud|newud|swud|nswud|eswud|neswud).</summary>
   [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-  public static class FlueStraight
+  public static class FlueJunction
   {
     /// <summary>The bare code, no variants: <c>iiex:flue</c>.</summary>
     public const string Code = "iiex:flue";
 
-    /// <summary>Any variant: <c>iiex:flue-straight-*-ud</c>.</summary>
-    public const string Any = "iiex:flue-straight-*-ud";
+    /// <summary>Any variant: <c>iiex:flue-junction-*-*</c>.</summary>
+    public const string Any = "iiex:flue-junction-*-*";
 
     /// <summary>The <c>brick</c> variant group.</summary>
     public static class Brick
@@ -522,9 +522,133 @@ public static class IiexBlocks
       public const string Tier3 = "tier3";
     }
 
-    /// <summary>Pin only <c>brick</c>: <c>iiex:flue-straight-{brick}-ud</c>.</summary>
+    /// <summary>The <c>orientation</c> variant group.</summary>
+    public static class Orientation
+    {
+      public const string N = "n";
+      public const string E = "e";
+      public const string Ne = "ne";
+      public const string S = "s";
+      public const string Ns = "ns";
+      public const string Es = "es";
+      public const string Nes = "nes";
+      public const string W = "w";
+      public const string Nw = "nw";
+      public const string Ew = "ew";
+      public const string New = "new";
+      public const string Sw = "sw";
+      public const string Nsw = "nsw";
+      public const string Esw = "esw";
+      public const string Nesw = "nesw";
+      public const string U = "u";
+      public const string Nu = "nu";
+      public const string Eu = "eu";
+      public const string Neu = "neu";
+      public const string Su = "su";
+      public const string Nsu = "nsu";
+      public const string Esu = "esu";
+      public const string Nesu = "nesu";
+      public const string Wu = "wu";
+      public const string Nwu = "nwu";
+      public const string Ewu = "ewu";
+      public const string Newu = "newu";
+      public const string Swu = "swu";
+      public const string Nswu = "nswu";
+      public const string Eswu = "eswu";
+      public const string Neswu = "neswu";
+      public const string D = "d";
+      public const string Nd = "nd";
+      public const string Ed = "ed";
+      public const string Ned = "ned";
+      public const string Sd = "sd";
+      public const string Nsd = "nsd";
+      public const string Esd = "esd";
+      public const string Nesd = "nesd";
+      public const string Wd = "wd";
+      public const string Nwd = "nwd";
+      public const string Ewd = "ewd";
+      public const string Newd = "newd";
+      public const string Swd = "swd";
+      public const string Nswd = "nswd";
+      public const string Eswd = "eswd";
+      public const string Neswd = "neswd";
+      public const string Ud = "ud";
+      public const string Nud = "nud";
+      public const string Eud = "eud";
+      public const string Neud = "neud";
+      public const string Sud = "sud";
+      public const string Nsud = "nsud";
+      public const string Esud = "esud";
+      public const string Nesud = "nesud";
+      public const string Wud = "wud";
+      public const string Nwud = "nwud";
+      public const string Ewud = "ewud";
+      public const string Newud = "newud";
+      public const string Swud = "swud";
+      public const string Nswud = "nswud";
+      public const string Eswud = "eswud";
+      public const string Neswud = "neswud";
+    }
+
+    /// <summary>Pin only <c>brick</c>: <c>iiex:flue-junction-{brick}-*</c>.</summary>
     public static string WithBrick(string brick) =>
-      $"iiex:flue-straight-{brick}-ud";
+      $"iiex:flue-junction-{brick}-*";
+
+    /// <summary>Pin only <c>orientation</c>: <c>iiex:flue-junction-*-{orientation}</c>.</summary>
+    public static string WithOrientation(string orientation) =>
+      $"iiex:flue-junction-*-{orientation}";
+
+    /// <summary>Every group resolved: <c>iiex:flue-junction-{brick}-{orientation}</c>.</summary>
+    public static string Of(string brick, string orientation) =>
+      $"iiex:flue-junction-{brick}-{orientation}";
+  }
+
+  /// <summary><c>iiex:flue</c> - flue/straight. Variant groups: type(straight), brick(fire|black|brown|cream|gray|orange|red|tan|clinker|tier1|tier2|tier3), orientation(ns|we|ud).</summary>
+  [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+  public static class FlueStraight
+  {
+    /// <summary>The bare code, no variants: <c>iiex:flue</c>.</summary>
+    public const string Code = "iiex:flue";
+
+    /// <summary>Any variant: <c>iiex:flue-straight-*-*</c>.</summary>
+    public const string Any = "iiex:flue-straight-*-*";
+
+    /// <summary>The <c>brick</c> variant group.</summary>
+    public static class Brick
+    {
+      public const string Fire = "fire";
+      public const string Black = "black";
+      public const string Brown = "brown";
+      public const string Cream = "cream";
+      public const string Gray = "gray";
+      public const string Orange = "orange";
+      public const string Red = "red";
+      public const string Tan = "tan";
+      public const string Clinker = "clinker";
+      public const string Tier1 = "tier1";
+      public const string Tier2 = "tier2";
+      public const string Tier3 = "tier3";
+    }
+
+    /// <summary>The <c>orientation</c> variant group.</summary>
+    public static class Orientation
+    {
+      public const string Ns = "ns";
+      public const string We = "we";
+      public const string Ud = "ud";
+    }
+
+    /// <summary>Pin only <c>brick</c>: <c>iiex:flue-straight-{brick}-*</c>.</summary>
+    public static string WithBrick(string brick) =>
+      $"iiex:flue-straight-{brick}-*";
+
+    /// <summary>Pin only <c>orientation</c>: <c>iiex:flue-straight-*-{orientation}</c>.</summary>
+    public static string WithOrientation(string orientation) =>
+      $"iiex:flue-straight-*-{orientation}";
+
+    /// <summary>Every group resolved: <c>iiex:flue-straight-{brick}-{orientation}</c>.</summary>
+    public static string Of(string brick, string orientation) =>
+      $"iiex:flue-straight-{brick}-{orientation}";
   }
 
   /// <summary><c>iiex:forming</c> - forming/bellyhelve. Variant groups: type(bellyhelve), orientation(n|e|s|w).</summary>
@@ -1003,7 +1127,7 @@ public static class IiexBlocks
       WithOrientation(ExpandedLib.Helpers.ExOrientation.TokenOf(orientation, asLetter: true));
   }
 
-  /// <summary><c>iiex:bandedbrick</c> - furnace/bandedbrick. Variant groups: kind(face|corner|cornerleft|cornerright|end|thin|thincorner), brick(tier1|tier2|tier3|fire|clinkerrough|black|brown|cream|gray|orange|red|tan|clinker), side(n|e|s|w).</summary>
+  /// <summary><c>iiex:bandedbrick</c> - furnace/bandedbrick. Variant groups: kind(face|corner|cornerleft|cornerright|end|thin|thincorner|step|stepcorner|head|headcorner), brick(tier1|tier2|tier3|fire|clinkerrough|black|brown|cream|gray|orange|red|tan|clinker), side(n|e|s|w).</summary>
   [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
   public static class FurnaceBandedbrick
   {
@@ -1023,6 +1147,10 @@ public static class IiexBlocks
       public const string End = "end";
       public const string Thin = "thin";
       public const string Thincorner = "thincorner";
+      public const string Step = "step";
+      public const string Stepcorner = "stepcorner";
+      public const string Head = "head";
+      public const string Headcorner = "headcorner";
     }
 
     /// <summary>The <c>brick</c> variant group.</summary>
@@ -1725,7 +1853,7 @@ public static class IiexBlocks
       WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
   }
 
-  /// <summary><c>iiex:hoopedbrick</c> - furnace/hoopedbrick. Variant groups: kind(face|corner|thin|thincorner|plain|thinplain), brick(tier1|tier2|tier3|fire|black|brown|cream|gray|orange|red|tan|clinker), side(n|e|s|w).</summary>
+  /// <summary><c>iiex:hoopedbrick</c> - furnace/hoopedbrick. Variant groups: kind(face|corner|thin|thincorner|plain|thinplain|step|stepcorner|taper1|taper1corner|taper2|taper2corner), brick(tier1|tier2|tier3|fire|black|brown|cream|gray|orange|red|tan|clinker), side(n|e|s|w).</summary>
   [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
   public static class FurnaceHoopedbrick
   {
@@ -1744,6 +1872,12 @@ public static class IiexBlocks
       public const string Thincorner = "thincorner";
       public const string Plain = "plain";
       public const string Thinplain = "thinplain";
+      public const string Step = "step";
+      public const string Stepcorner = "stepcorner";
+      public const string Taper1 = "taper1";
+      public const string Taper1corner = "taper1corner";
+      public const string Taper2 = "taper2";
+      public const string Taper2corner = "taper2corner";
     }
 
     /// <summary>The <c>brick</c> variant group.</summary>
@@ -4748,6 +4882,56 @@ public static class IiexBlocks
   {
     /// <summary>The bare code, no variants: <c>iiex:slagheap</c>.</summary>
     public const string Code = "iiex:slagheap";
+  }
+
+  /// <summary><c>iiex:smokestack</c> - smokestack/intake. Variant groups: type(intake), brick(fire|black|brown|cream|gray|orange|red|tan|clinker), side(n|e|s|w).</summary>
+  [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+  public static class SmokestackIntake
+  {
+    /// <summary>The bare code, no variants: <c>iiex:smokestack</c>.</summary>
+    public const string Code = "iiex:smokestack";
+
+    /// <summary>Any variant: <c>iiex:smokestack-intake-*-*</c>.</summary>
+    public const string Any = "iiex:smokestack-intake-*-*";
+
+    /// <summary>The <c>brick</c> variant group.</summary>
+    public static class Brick
+    {
+      public const string Fire = "fire";
+      public const string Black = "black";
+      public const string Brown = "brown";
+      public const string Cream = "cream";
+      public const string Gray = "gray";
+      public const string Orange = "orange";
+      public const string Red = "red";
+      public const string Tan = "tan";
+      public const string Clinker = "clinker";
+    }
+
+    /// <summary>The <c>side</c> variant group.</summary>
+    public static class Side
+    {
+      public const string N = "n";
+      public const string E = "e";
+      public const string S = "s";
+      public const string W = "w";
+    }
+
+    /// <summary>Pin only <c>brick</c>: <c>iiex:smokestack-intake-{brick}-*</c>.</summary>
+    public static string WithBrick(string brick) =>
+      $"iiex:smokestack-intake-{brick}-*";
+
+    /// <summary>Pin only <c>side</c>: <c>iiex:smokestack-intake-*-{side}</c>.</summary>
+    public static string WithSide(string side) =>
+      $"iiex:smokestack-intake-*-{side}";
+
+    /// <summary>Pin only <c>side</c>, from a facing rather than a token: <c>iiex:smokestack-intake-*-{side}</c>.</summary>
+    public static string WithSide(Vintagestory.API.MathTools.BlockFacing side) =>
+      WithSide(ExpandedLib.Helpers.ExOrientation.TokenOf(side, asLetter: true));
+
+    /// <summary>Every group resolved: <c>iiex:smokestack-intake-{brick}-{side}</c>.</summary>
+    public static string Of(string brick, string side) =>
+      $"iiex:smokestack-intake-{brick}-{side}";
   }
 
   /// <summary><c>iiex:steamcondenser</c> - steamcondenser. Variant groups: side(n|e|s|w).</summary>

@@ -1,94 +1,104 @@
 ---
 public: true
 mods: [iiex]
-stage: "The casting plant"
-order: 190
+stage: "The foundry"
+order: 510
 covers: ["iiex:furnace-cupolahearth-*", "iiex:furnace-cupolatop-*", "iiex:cupolahat"]
 ---
 
 # Cupola furnace
 
-A cupola is a small upright shaft, lined with fire-brick, filled from a door near the top with alternate layers of fuel and iron, and blown with air near the bottom. It does not make iron from ore. It melts iron that already exists, for the foundry. How to build and run one in the game is in the [furnaces and heat guide](/preview/iiex/mechanics/furnaces-and-heat/), and the structure is in the [catalogue](/preview/iiex/structures/cupolacore/). This page is about the real one and how the game's follows it.
+A foundry has a pile of pig iron, a heap of old castings and a mould that is ready now. It needs that iron liquid, a few hundred kilograms of it, today and maybe not tomorrow. The furnace for this is the cupola, a small brick shaft that melts iron again. In the game it is the [cupola](/current/iiex/machines/cupola/), and nearly every machine part you cast comes out of it. This page is about how such a simple furnace works, and why ours is charged and tapped the way it is.
 
-![A small cupola being tapped, in modern times. The stream runs down a short spout into a ladle on the sand, and one worker stands by with a bar at the tap-hole. This is the whole purpose of the furnace: liquid iron, on demand, at the foundry floor. Pipes carry the blast round the shell to the tuyeres.](images/explained-cupola-tapping.jpg)
-![The iron shell of a cupola at Blaenavon ironworks, rings of boiler plate riveted together and standing on a wider ring. By Kirk's day a cupola was "almost entirely" round, cased in wrought iron or steel boiler plate (Kirk p. 2).](images/explained-cupola-blaenavon.jpg)
+![The cupola in the game, three blocks across and ten high. The charging door is in the upper half, and the round port low on the left takes the air.](images/cupola.webp)
 
-![Ireland's cupola of the 1850s in section (Kirk Fig. 26, p. 160), labelled. Everything is in one picture: the charging door M twelve feet up, the alternate layers of lumpy fuel and of pig laid flat, the bed of fuel alone at the bottom, the tap-hole P on the sand bottom L. Air comes in at the tuyere, here a single one in the middle of the floor, a design that "never came into general use" (Kirk p. 161). Air and gas go up through the stock; iron and fuel come down to meet them. The drawn layers are read from their hatching, as Kirk does not name them.](images/explained-cupola-ireland-labelled.jpg)
+## Why not pour from the blast furnace?
 
-::shape{file="furnace/cupolahat.json" views="iso" title="The game's cupola cap, the sheet-iron cone on four flat legs that stands over the throat. Iron caps stood above real stacks to stop sparks, though Kirk thought little of them: they 'only arrest the sparks in their upward flight' (Kirk p. 268)."}
+A blast furnace can't be stopped for the night. It is kept going for months and even years (Kirk p. 136). A cupola "can readily be put in and out of blast" (Kirk p. 1), and it melts a little or a lot at nearly the same cost for each ton. So the blast furnace casts its iron into pigs, and the foundry melts them when there is something to pour.
 
-## What it was for
+![A small cupola being tapped, in modern times. The iron runs down a short spout into a ladle.](images/explained-cupola-tapping.jpg)
 
-A foundry wants liquid iron at a moment of its choosing and in the quantity the moulds need. Kirk puts the case in one paragraph: it "melts iron with less fuel and more cheaply than any other furnace", it stands being run intermittently, large or small quantities cost about the same share of fuel, and it "can readily be put in and out of blast" (Kirk p. 1).
+It is also cheap to run. Kirk, who wrote a whole book on cupolas in the 1890s, reckoned about 10 kg of coke for 100 kg of iron. A reverberatory furnace, where the fire is kept away from the iron, took five times that and more (Kirk p. 1). The cupola saves so much because the iron lies right on the fuel, and the hot gas has to climb through the whole pile to get out. The higher the shaft, the more of that heat stays in the iron (Kirk p. 13). There is a price for lying so close: poor coke spoils the iron, because what is in the fuel gets into the metal (Kirk p. 143).
 
-![Why the foundry used it: coke burned against the weight of iron, from Kirk's own list on his first page (Kirk p. 1). A cupola takes 172 to 224 lb of coke to the ton, reckoned here on a ton of 2,000 lb. The reverberatory takes ten to twenty hundredweight, the pot furnace a ton. The blast furnace takes twenty to twenty-five hundredweight, but it is also reducing ore. Even the cupola still burns "three or four times" what theory asks (Kirk p. 1).](images/explained-cupola-fuel.png)
+The game has the same split. The blast furnace gives you pig iron, and pig iron isn't good enough for shafts, gears and rollers. Those have to be cast iron, and only the cupola makes it. It takes pigs, scrap and old cast iron parts, so a spoiled casting isn't lost. And you can light it for one part and let it go out afterwards.
 
-The saving comes from contact. The fuel and the iron lie together in the shaft and the hot gas has to climb through the iron to get out, so it gives up its heat to the stock on the way. A high cupola melts more with less fuel for that reason, because the escaping heat warms the stock (Kirk p. 13). Kirk goes further: "The blast furnace is a cupola furnace, and is constructed upon the same general principle" (Kirk p. 136). The difference is the job: the blast furnace has to reduce ore to metal, and the cupola has only to melt it.
+## Fuel and iron in layers
 
-Contact has a price. What touches fuel takes up what is in the fuel: "Iron melted with poor coal or coke is injured by the impurities in the fuel" (Kirk p. 143).
+You could throw everything in together. But founders found out that a cupola melted half as much again when fuel and iron went in by turns, a layer of each (Kirk p. 80).
 
-![A Kirk cupola in section with its lining laid up (Fig. 1, p. 23). The casing is iron plate, the lining brick, carried on brackets riveted to the casing every two or three feet so that a worn section can be taken out and replaced without disturbing the rest (Kirk pp. 23-24). The square opening at the top is the charging door. The opening low in the lining is a tuyere.](images/explained-cupola-section-kirk.jpg)
+![Ireland's cupola of the 1850s, cut open (Kirk Fig. 26, p. 160, labelled here). Fuel alone lies at the bottom, and above it the layers go up to the charging door. Its single tuyere in the middle of the floor "never came into general use" (Kirk p. 161).](images/explained-cupola-ireland-labelled.jpg)
 
-## What a charge is
+The reason is that iron melts only in one thin zone, 15 to 20 cm deep, a little above the tuyeres (Kirk p. 77). The tuyeres are the nozzles that the air is blown through. Under that zone there has to be fuel and nothing else, the bed. The iron sits on the bed and melts, and the bed burns down under it. Then the next layer of fuel arrives and lifts the bed back to where it was (Kirk p. 81). With too much iron in a layer the bed sinks too low, the iron comes out dull, and in the end it stops melting (Kirk p. 128).
 
-"Charging the cupola" meant building it up in layers, each layer of fuel separated from the next by a layer of iron (Kirk p. 80). Charged that way it melted "about one-half greater" than when the two were mixed (Kirk p. 80).
+This is what the board beside our charging door keeps track of. It calls for fuel first, until the bed is laid, and then for metal, one box at a time. It calls for fuel again only when the bed has burned low. If it calls for nothing, there is already as much metal on the bed as the fuel can melt, and it is time to wait.
 
-The layers make sense once you see where the iron melts. There is a melting zone only 6 to 8 inches deep in practice, just above the tuyeres (Kirk p. 77). Below the zone sits the bed, a column of fuel alone, its top 18 inches above the tuyeres on hard Connellsville coke (Kirk p. 78). Iron arrives on top of the bed and melts there, while the bed burns down beneath it. The next layer of fuel then arrives to raise the bed back to where it was. So the iron of each charge must be "the exact amount of iron the fuel will melt while settling from the melting point to the bottom of the melting zone" (Kirk p. 81). Too much iron and the bed sinks until "iron melts dull, or sinks below the bottom of the zone, and melting ceases" (Kirk p. 128). Too much fuel and the iron is held up above the zone (Kirk pp. 128, 336-337).
+## A lined shaft with air from two sides
 
-Kirk's rule of thumb is three pounds of iron on the bed for each pound of fuel there, and ten pounds of iron on each later charge of fuel (Kirk p. 333). His reported charges ran 6 to 15 lb of iron to the pound of coke (Kirk p. 82), and good melting was 8 (Kirk p. 343). In his trial cupola the charges were 4 to 8 hundredweight of iron, and the most even melting came with 4 and 5 (Kirk pp. 125-127).
+![A cupola from Kirk's book, cut open (Kirk Fig. 1, p. 23). The opening at the top is the charging door. The air comes in through the openings low in the wall, left and right.](images/explained-cupola-section-kirk.jpg)
 
-The charge was weighed, and Kirk is scathing on the alternative. "There is nothing more essential to the good melting and mixing of iron, than an accurate weighing scale upon the scaffold near the cupola charging door" (Kirk p. 211). No melter can "accurately estimate the weight of pig iron by counting the pigs" (Kirk p. 212), and counting shovels or baskets of fuel is "the greatest fallacy of all" (Kirk pp. 212-213); an old basket holds a third more than a new one (Kirk p. 230). Nor was it tipped in: "the iron must all be thrown in with the hands, and the fuel with a shovel or fork" (Kirk p. 84), the pig broken short and set end to the lining, because anything dumped falls on one side.
+Inside, a cupola is a plain tube of fire-brick. Kirk's were cased in riveted boiler plate (Kirk p. 2), but he also shows English ones "built of common brick, banded with wrought-iron bands and lined with firebrick" (Kirk p. 155). Ours is that kind. It stands on common brick of any color, only the bore is lined with refractory brick, and every course has its hoop or band.
 
-## How a heat ran
+At least two tuyeres were used, one opposite the other. With only one, the blast drove the heat against the far wall and burned the lining away there. From two sides the air meets in the middle (Kirk p. 54).
 
-The door was too high to reach from the floor, so a scaffold was built level with it, usually behind the cupola, large enough for the scale and the iron and fuel of several heats. "Nine-tenths of the scaffolds are too small" (Kirk p. 7).
+::shape{file="furnace/cupolahearth.json" views="iso" selective="Stage1/SideN0,Stage1/SideN02,Stage1/SideW0,Stage1/SideW02,Stage1/SideS0,Stage1/SideS02,Stage1/Floor,Stage2/SideW12,Stage3/*,Stage4/*,Stage5/*,Stage6/TuyereBrickW,Stage6/TuyereWRiveted/*,Stage7/*,RoundY0/CornerNW0,RoundY0/CornerSW0,RoundY1/CornerNW1,RoundY1/CornerSW1,RoundY2/CornerNW2,RoundY2/CornerSW2,PlateRound/PlateW,LinedCourse1/SideN1,LinedCourse1/SideW1,LinedCourse1/NWCube1,LinedCourse1/SWCube1,LinedCourse2/SideN2,LinedCourse2/SideS2,LinedCourse2/NWCube2,LinedCourse2/SWCube2,LinedIronTap/*,LinedTuyeres/Tw*" title="The hearth of ours, cut open. The lighter brick is the lining round the bore. The grey floor is sand, and the iron tap with its spout is on the left. One tuyere is at the back, and the other was in the wall that is cut away."}
 
-Once the blast was on it stayed the same to the end: "never vary the blast in different parts of a heat" (Kirk p. 85). The melter read the furnace at the tap-hole. If the bed had burned too far, the first iron came fast and dull; if it was too high, the first iron was a long time coming; iron charges too heavy came dull at the end of each charge (Kirk p. 98). One tap-hole "runs all the iron a cupola is capable of melting" (Kirk p. 17). The slag hole lay below the tuyeres, as far from the tap-hole as could be, and was needed only on a long heat (Kirk pp. 17-18). Iron was meant to be held in a ladle, since "iron can be kept hotter in a ladle than in a cupola" (Kirk p. 20).
+So our hearth has two air ports facing each other, and the pipe from the blower goes to both. The floor of the hearth is sand, as it was in the real one, and it falls toward the tap so that the iron runs out by itself.
 
-![What went wrong in small cupolas (Kirk Fig. 19, p. 108). Daubing on the lining tore loose and doubled over, the stock pressed it out from the wall, and it closed into a bridge across the shaft, with only a small hole for the blast. Before the heat was half over, the melted iron was running out at the tuyeres and the bottom had to be dropped (Kirk p. 108).](images/explained-cupola-bridged-kirk.jpg)
+## The weight of a charge
 
-At the end the blast was stopped, the tuyere doors opened, the iron drawn off, and the props knocked from under the iron bottom doors. They fell and "a sheet of flame and dust instantly shoots out ten feet or more" (Kirk p. 99). The white-hot dump was chilled with buckets of water, and the fuel left in it was taken back to the scaffold (Kirk pp. 99, 101). A cupola could also be kept for the next day: with the iron drawn off and the tuyeres rammed shut, one held from 4 p.m. to 8 a.m. and melted well (Kirk p. 276).
+The layers only work if each has the right weight. Kirk had no patience with men who guessed. Counting shovels or baskets of fuel was "the greatest fallacy of all" (Kirk p. 212). He wanted a scale on the scaffold, right beside the charging door.
 
-Size had a limit. Side tuyeres could not carry air to the centre of a shaft much over 60 in, and above that melting did not rise with diameter (Kirk pp. 297-298). For a casting too large for one, "two or more cupolas were run at the same time" (Kirk p. 30), and several could be tapped into one channel for large work such as anvils and bedplates (Kirk p. 194). The answer to "more iron" was more cupolas, as it is in the game.
+::shape{file="furnace/cupolatop.json" views="iso" selective="Stage1/*,LinedY5/*,Stage2/*,Stage7/*,RoundY5/*,RoundY6/*,Y5Hoops/*,Y6Hoops/*,TaperY7/*,TaperHoopsY7/*,TaperY8/*,TaperHoopsY8/*,TaperFoot/*,RoundHead/*" title="The top of ours with its hoops on. The charging door is low on the left. The board above it is the one that calls the boxes."}
 
-## Period basis, and what is the game's own
+Our charging box stands in for the scale. It is full at 750 units of metal, whether that is ten pigs or a heap of scrap, or at twelve pieces of fuel, and the door takes only full ones. Here we went against the book. Kirk wouldn't have fuel tipped from a box at all, because it falls in one place; the iron was to be thrown in by hand and the fuel with a shovel (Kirk p. 84). In ours a box spreads itself evenly. If you'd rather do it his way, you can put everything in by hand, a piece at a time.
 
-- Period: a brick-lined shaft, charged at a door with alternate layers of fuel and iron, blown by tuyeres in opposite walls, tapped at the bottom for iron and higher for slag (Kirk pp. 2, 17-18, 54, 80). The game builds this: a round hooped tower of brick, one shaft, two tuyeres and one tap in a single hearth, which runs the slag after the last of the iron, as many cupolas drew it (Kirk pp. 53, 84). The hoops are the wrought-iron bands of Overman's round stack (Overman p. 163). The same book records the name running the other way, round brick stacks called "cupola furnaces, from their resemblance to the cupola of the foundry" (Overman p. 162).
-- Period: metal already made. Pig, scrap and old castings went in (Kirk pp. 82-83, 212). The game charges pig, chunks, bits, iron and steel scrap and cast iron parts directly, with no remelt stock of its own, and ore charged into a cupola burns without ever converting. It is the game's only route to cast iron.
-- Period: the charge was weighed against a scale and thrown in by hand (Kirk pp. 84, 211-212). The game has a sheet-iron box filled to a set weight of metal, tipped in at the door as the board at the door calls it; or metal and fuel are dropped in by hand, a piece at a time. Kirk gives no such box or board, and condemns dumping from a box (Kirk p. 84); the box is the game's own and stands in for the scale.
-- Period: the door stood at the top of the stock and was reached from a scaffold (Kirk p. 7). The game charges today through a hopper at the top; a charging door level with a platform the player builds is planned.
-- Period: a banked cupola held its fire overnight (Kirk p. 276). The game plans it: a cupola whose blast stops keeps its heat, and melts again when the blast returns.
-- Period: flux was added only to draw off slag on a long heat, and loss of iron rose when it was (Kirk pp. 84, 137-138). The game plans a heat cost for a charge off its flux band; scrap carries no flux and reads as a standard charge, so an all-scrap cupola pays nothing.
-- The game's own: vanilla has no remelting furnace of this kind; see [vanilla against reality](../../foundations/vanilla-against-reality.md). The cupola here is the [blast furnace](blast-furnace.md) running different data.
-- The game's own: the bottom does not drop. When the fire goes out the pool sets where it stands, and what is left in the shaft is dug out with a shovel. Linings do not wear, and a shaft does not bridge.
-- The game's own, planned: melting ferromanganese for the steelmaker's ladle, where carbon from the fuel does no harm. Not built.
+## One hole for iron and slag
 
-## The numbers
+A blast furnace has a second tap for its slag, the melted waste. Many cupolas had none. They were charged with metal that was already clean, so there was little slag, and it ran out at the tap-hole with the iron (Kirk p. 53).
 
-Sizes follow Kirk's 40 in cupola at true size ([scale and units](../../foundations/scale-and-units.md)); the fuel and air are period ratios against the game's other furnaces ([the scaling page](../../foundations/how-we-scale.md)). "Planned" is design; values without that word are what the game has now.
+We gave ours a single tap for the same reason. The slag floats, so the iron comes out first and the slag follows after the last of it. That is the moment to close the tap, unless you have put a ladle there for the slag.
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Bore | 18 to 60 in, by cupola (Kirk p. 14) | One block | About 40 in |
-| Height to the door | 12 to 15 ft for a 40 in bore (Kirk p. 14) | Whole blocks | 4 blocks, about 13 ft |
-| Tuyeres | "At least two", opposite (Kirk p. 54) | The rule as it stands | Two, opposite |
-| Melting rate | 4 to 8 tons an hour, 40 in bore (Kirk p. 14) | Period rate in metal units | 47 to 95 u/s the target; about 70 u/s today |
-| Melting by air | 30,000 cu ft of air to the ton (Kirk p. 296) | Air from the blowers over that figure, by the make factor | Planned 39 to 48 u/s on the twin tubs, 80 to 93 u/s on the blowing cylinder and the Watt |
-| Coke | Iron to coke 8:1 for good melting (Kirk p. 343); 172 to 224 lb a ton (Kirk p. 1) | Today the game's own carbon rate; planned the period ratio at the fuel factor | One coke item melts about 844 u; planned 5,830 u, 0.88 items for a 5,120 u heat |
-| Metal lost | Slag holds 4 to 7% iron (Kirk p. 138); no figure for a whole heat | The game's own | 4%, 0.96 u of cast iron per unit charged |
-| Hearth | No figure used; iron was not to be held in the cupola (Kirk p. 20) | The game's own, the one hearth cell | 8,960 u to the tuyeres, about 8,670 u of it iron |
-| Tap | One hole runs all the iron (Kirk p. 17) | Over the melt, so the hearth fills only while the tap is shut | 100 u/s, a full hearth in about 87 s |
-| A layer of iron | 4 to 8 cwt in Kirk's trial cupola (Kirk pp. 125-127) | One box filled by weight | Planned 750 u, about 10 cwt: 10 pigs, 30 chunks or 150 bits |
-| Melting point | None given | The game's own; wrought iron stands at 1482 C | 1200 C |
+Kirk also said not to store iron in a cupola, because it "can be kept hotter in a ladle" (Kirk p. 20). Ours does let you store it. With the tap closed the iron rises in the hearth until there is enough for your flask. If it rises as far as the tuyeres, though, the cupola goes out.
 
-## Open, and what you can tell us
+## What happens at the end of the day
 
-The books at hand, searched for it, do not say who built the first cupola, or when. Those that mention a foundry cupola at all mention it as a place where iron was remelted. Kirk's dated designs include Ireland's, patented about 1856 (Kirk p. 157). If you know a source that dates the furnace or its name in foundry use, we would like to read it.
+A real cupola was emptied in a way you wouldn't forget. Its bottom was a pair of iron doors held up by a prop. When the last iron was out, the prop was knocked away, the doors fell, and "a sheet of flame and dust instantly shoots out ten feet or more" (Kirk p. 99).
+
+Ours has no doors in the bottom. You stop charging, drain the hearth and stop the blower, and the fire dies by itself. Iron that is still in the hearth sets there.
+
+A cupola could also be kept for the next day. Kirk knew of one whose blower broke down in the afternoon. The tuyeres were packed with sand, and the next morning it melted well again (Kirk p. 276). In the game a cupola that has lost its air is banked: it cools slowly for many hours, and if the blower comes back before it is cold, it goes on melting.
+
+We left out the wear. The lining of a real cupola was often torn out and replaced every few months (Kirk p. 12). In ours it stays good.
+
+## What the cupola asks of you
+
+It needs air, and more than you would think from its size. One [tub blast machine](blowing-machines.md) gives less than half of what the cupola can use. That is enough to melt, and with two it melts faster.
+
+Fuel is the easy part. One box of coke can melt more than ninety boxes of metal, far more than any real cupola could do. We had to go that low, because all our furnaces burn less than the real ones, and melting a pig again shouldn't cost more coke than making it from ore.
+
+If the cupola stands under a roof, its chimney can be raised by up to six courses, and a cap of sheet iron goes on top. Neither changes the melt.
+
+A little metal is lost each time. From 100 units you get 96 back, and the rest goes with the slag.
+
+How to build and run it is in the guide's chapter on [the cupola](/current/iiex/guide/cupola/), and what becomes of the iron is in [sand moulding](../practices/sand-moulding.md).
+
+## The real cupola and ours in figures
+
+| | Real cupolas | Ours |
+|---|---|---|
+| **Width of the bore** | 0.46 to 1.5 m (Kirk p. 14) | 1 m |
+| **Height to the charging door** | 3.7 to 4.6 m for a bore of 1 m (Kirk p. 14) | 4 m |
+| **Tuyeres** | at least two, opposite each other (Kirk p. 54) | two, opposite each other |
+| **Air at full pace** | 1,040 L/s for a bore of 1 m (Kirk p. 309) | 1,040 L/s |
+| **Tap-holes** | one is enough for all the iron (Kirk p. 17) | one, for iron and slag |
+| **Coke for 100 kg of iron** | 9 to 11 kg (Kirk p. 1) | much less |
+
+## More iron than one can melt
+
+There is only one size of cupola in the game. When a casting was too large for one, founders lit several in a row and tapped them into one channel (Kirk p. 194), and the answer to more iron is the same in the game: build another. Stronger blowers driven by steam are planned for the next alpha, and they will let each of them melt faster.
 
 ## Picture credits
 
 - [Cupola Furnace Iron](https://commons.wikimedia.org/wiki/File:Cupola_Furnace_Iron.JPG): Ab5602, public domain, cropped.
-- [Iron casting cupola furnace, Blaenavon ironworks](https://commons.wikimedia.org/wiki/File:Iron_casting_cupola_furnace,_Blaenavon_ironworks.jpg): Andy Dingley, CC BY-SA 4.0, cropped.
-- Figs. 1, 19 and 26: Kirk, The Cupola Furnace, pp. 23, 108 and 160, [Library page](/library/cupolafurnace01kirk/); Fig. 26 labelled for this site.
-- The fuel chart: drawn for this page from Kirk p. 1.
-- The game's cap: the mod's drawing.
+- Figs. 1 and 26: Kirk, The Cupola Furnace, pp. 23 and 160, [Library page](/library/cupolafurnace01kirk/). Fig. 26 is labelled for this site.
+- The game's cupola: the shapes the mod ships.

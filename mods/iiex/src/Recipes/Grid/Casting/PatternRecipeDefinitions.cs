@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
@@ -15,8 +16,8 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
 
   /// <summary>Each family member's layout, distinct from every other member of its diagram and spanning the whole
   /// 3 x 3 grid so the diagram stays in its centre; the planks of two members of one family never share cells, and
-  /// no two patterns of one diagram lay their planks in one shape. A pattern type with no entry crafts as
-  /// diagram, knife and planks in a row.</summary>
+  /// no two patterns of one diagram lay their planks in one shape. A pattern type with no entry here or in
+  /// <see cref="WidePatterns"/> is cut from two boards in one cell.</summary>
   public static readonly IReadOnlyDictionary<string, Layout> Layouts =
     new Dictionary<string, Layout> {
       ["castcolumnbaseround"] = new(1, 2, 9),
@@ -32,6 +33,7 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
       ["castbracket"] = new(2, 6, 7),
       ["castgrating"] = new(3, 1, 8),
       ["castwallbox"] = new(3, 2, 7),
+      ["castwallboxmain"] = new(7, 1, 3),
       ["caststanchions"] = new(3, 4, 8),
       ["castnewels"] = new(1, 6, 8),
       ["castroundflanges"] = new(3, 4, 7),
@@ -44,23 +46,10 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
       ["castbillets"] = new(7, 2, 3),
       ["castblooms"] = new(7, 2, 9),
       ["castrollerblanks"] = new(7, 3, 6),
+      ["castshaft"] = new(3, 1, 9),
       ["castgearblankpinion"] = new(7, 3, 9),
       ["castgearblankspur"] = new(8, 1, 6),
       ["castgearblankbevel"] = new(1, 8, 9),
-      ["castlongflaskcopesideeast"] = new(9, 1, 2),
-      ["castlongflaskcopewest"] = new(9, 1, 3),
-      ["castlongflaskcopesidemiddle"] = new(9, 1, 6),
-      ["castlongflaskcopeendnorth"] = new(9, 3, 7),
-      ["castlongflaskcopeendsouth"] = new(9, 1, 7),
-      ["castlongflaskcopebar"] = new(9, 1, 8),
-      ["castlongflaskcopehinge"] = new(9, 2, 4),
-      ["castlongflaskcopeanchor"] = new(9, 2, 7),
-      ["castlongflaskdragside"] = new(9, 1, 2),
-      ["castlongflaskdragcornerl"] = new(9, 1, 3),
-      ["castlongflaskdragcornerr"] = new(9, 1, 4),
-      ["castlongflaskdragendnorth"] = new(9, 1, 6),
-      ["castlongflaskdragendsouth"] = new(9, 1, 7),
-      ["castlongflaskdragbar"] = new(9, 1, 8),
       ["castflywheelstandardsole"] = new(4, 3, 7),
       ["castflywheelspoke"] = new(2, 7, 9),
       ["castflywheelboss"] = new(1, 8, 9),
@@ -94,7 +83,7 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
       ["castbreastwheellargestays"] = new(6, 2, 7),
       ["castbreastwheelcentre"] = new(1, 6, 9),
       ["castladlesupportlaunder"] = new(1, 3, 7),
-      ["castsoleplatefull"] = new(1, 6, 8),
+      ["castsoleplatefull"] = new(1, 3, 7),
       ["casttakeoffstandard"] = new(3, 2, 7),
       ["casttakeoffpitwheel"] = new(9, 1, 4),
       ["castkilncone"] = new(1, 3, 7),
@@ -120,6 +109,8 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
       ["castvalvebodymain"] = new(1, 4, 9),
       ["castshearsoleplates"] = new(9, 1, 2),
       ["castshearbladestandard"] = new(1, 7, 9),
+      ["castshearsideframes"] = new(9, 3, 4),
+      ["castshearlever"] = new(1, 6, 8),
       ["castbedsection"] = new(1, 2, 9),
       ["castlathesaddle"] = new(1, 3, 8),
       ["castlatheheadstock"] = new(1, 4, 9),
@@ -142,7 +133,7 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
       ["castdrillpressbasecone"] = new(7, 1, 9),
       ["castdrillpressbrackets"] = new(9, 1, 4),
       ["castlathebrackets"] = new(9, 1, 4),
-      ["castslide"] = new(9, 3, 4),
+      ["castslide"] = new(9, 1, 7),
       ["castsoleplatehalf"] = new(3, 7, 8),
       ["castrollingmillbed"] = new(9, 1, 2),
       ["castrollingmillstandard"] = new(9, 1, 4),
@@ -178,6 +169,26 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
       ["casttuyere"] = new(1, 2, 9),
     };
 
+  /// <summary>The bench patterns of the long flask's castings, one board a <c>P</c>, rows joined by commas: each is as
+  /// small as its two boards span, at least four cells one way, and no two are one shape moved on the grid.</summary>
+  public static readonly IReadOnlyDictionary<string, string> WidePatterns =
+    new Dictionary<string, string> {
+      ["castlongflaskcopesideeast"] = "P,_,_,_,P",
+      ["castlongflaskcopewest"] = "P,_,_,P",
+      ["castlongflaskcopesidemiddle"] = "P_,__,__,__,_P",
+      ["castlongflaskcopeendnorth"] = "_P,__,__,P_",
+      ["castlongflaskcopeendsouth"] = "P_,__,__,_P",
+      ["castlongflaskcopebar"] = "_P,__,__,__,P_",
+      ["castlongflaskcopehinge"] = "P____,_____,_____,_____,____P",
+      ["castlongflaskcopeanchor"] = "____P,_____,_____,_____,P____",
+      ["castlongflaskdragside"] = "P___P",
+      ["castlongflaskdragcornerl"] = "P___,___P",
+      ["castlongflaskdragcornerr"] = "___P,P___",
+      ["castlongflaskdragendnorth"] = "P__P",
+      ["castlongflaskdragendsouth"] = "P____,____P",
+      ["castlongflaskdragbar"] = "____P,P____",
+    };
+
   /// <summary>The knife and the three planks of a core box's recipe, as grid cells.</summary>
   public readonly record struct CoreBoxLayout(
     int Knife,
@@ -186,7 +197,7 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
     int Plank3
   );
 
-  /// <summary>Each core kind's core box layout under its <see cref="CoreDiagram"/>, distinct from every other kind's
+  /// <summary>Each core kind's core box layout under its <see cref="CoreDiagrams"/>, distinct from every other kind's
   /// and spanning the whole 3 x 3 grid with the diagram in cell 5; no two kinds lay their planks in one shape.</summary>
   public static readonly IReadOnlyDictionary<
     string,
@@ -211,15 +222,18 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
     ["castvalvebodymain"] = new(1, 2, 4, 9),
   };
 
-  /// <summary>The diagram a core kind's box is carved under: the pipe diagram for the pipe cores, the column
-  /// diagram for the column cores, the fittings diagram for the cast valve body's, the shaper's and the drilling
-  /// press's own for theirs.</summary>
-  public static string CoreDiagram(string core) =>
-    core.StartsWith("castcolumn") ? "item-column"
-    : core == "castshaperram" ? "shaper"
-    : core.StartsWith("castdrillpress") ? "drillingpress"
-    : core == "castvalvebodymain" ? "pipe-fittings"
-    : "pipe-cast";
+  /// <summary>The diagrams a core kind's box is carved under: those its casting's pattern is on, the column diagram for
+  /// the two column cores, which no one pattern names.</summary>
+  /// <exception cref="ArgumentOutOfRangeException">The kind is neither a pattern type nor a column core.</exception>
+  public static string[] CoreDiagrams(string core) =>
+    core is "castcolumnround" or "castcolumnsquare" ? ["item-column"]
+    : PatternItemDefinitions.PatternTypes.Contains(core)
+      ? DiagramItemDefinitions.PatternDiagrams(core)
+    : throw new ArgumentOutOfRangeException(
+      nameof(core),
+      core,
+      "no diagram carves this core box"
+    );
 
   /// <summary>The 3 x 3 ingredient pattern of <paramref name="layout"/>, rows joined by commas.</summary>
   public static string LayoutPattern(Layout layout) =>
@@ -255,18 +269,22 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
     foreach (string type in PatternItemDefinitions.PatternTypes) {
       string[] diagrams = DiagramItemDefinitions.PatternDiagrams(type);
       foreach (string diagram in diagrams) {
-        bool placed = Layouts.TryGetValue(type, out Layout layout);
+        string? bench =
+          Layouts.TryGetValue(type, out Layout layout) ? BenchPattern(layout)
+          : WidePatterns.TryGetValue(type, out string? wide) ? wide
+          : null;
+        string[] rows = (bench ?? "P").Split(',');
         string from = diagrams.Length > 1 ? diagram : "diagram";
         def = def.Grid(r =>
           r.Name($"Pattern ({type}, from {from})")
-            .Pattern(placed ? BenchPattern(layout) : "P")
-            .Size(placed ? 3 : 1, placed ? 3 : 1)
+            .Pattern(bench ?? "P")
+            .Size(rows[0].Length, rows.Length)
             .Diagram($"iiex:diagram-{diagram}")
             .Ingredient(
               "P",
               i =>
                 i.Item($"iiex:{PatternBoardItemDefinitions.Code}")
-                  .Quantity(placed ? 1 : 2)
+                  .Quantity(bench != null ? 1 : 2)
             )
             .OutputItem($"iiex:pattern-{type}", 1)
         );
@@ -279,17 +297,22 @@ public class PatternRecipeDefinitions : IExRecipeDefProvider {
     var def = ExRecipeDef.Create(domain, "grid", "corebox");
     foreach (string core in CoreItemDefinitions.Kinds) {
       CoreBoxLayout layout = CoreBoxLayouts[core];
-      def = def.Grid(r =>
-        r.Name($"Core box ({core})")
-          .Pattern(BenchPattern(layout))
-          .Size(3, 3)
-          .Diagram($"iiex:diagram-{CoreDiagram(core)}")
-          .Ingredient(
-            "P",
-            i => i.Item($"iiex:{PatternBoardItemDefinitions.Code}").Quantity(1)
-          )
-          .OutputItem($"iiex:corebox-{core}", 1)
-      );
+      string[] diagrams = CoreDiagrams(core);
+      foreach (string diagram in diagrams) {
+        string from = diagrams.Length > 1 ? $", from {diagram}" : "";
+        def = def.Grid(r =>
+          r.Name($"Core box ({core}{from})")
+            .Pattern(BenchPattern(layout))
+            .Size(3, 3)
+            .Diagram($"iiex:diagram-{diagram}")
+            .Ingredient(
+              "P",
+              i =>
+                i.Item($"iiex:{PatternBoardItemDefinitions.Code}").Quantity(1)
+            )
+            .OutputItem($"iiex:corebox-{core}", 1)
+        );
+      }
     }
     return def;
   }

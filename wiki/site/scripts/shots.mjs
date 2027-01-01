@@ -28,8 +28,8 @@ const ROUTES = [
   ["current-smex-structure", "/current/smex/structures/door/"],
   ["current-ppex-getting-started", "/current/ppex/Getting-started/"],
   ["preview", "/preview/"],
-  ["preview-iiex", "/preview/iiex/"],
-  ["preview-iiex-roadmap", "/preview/iiex/Roadmap/"],
+  ["current-iiex", "/current/iiex/"],
+  ["current-iiex-roadmap", "/current/iiex/Roadmap/"],
   // The prerendered file directly: `vite preview` has no SPA fallback for an
   // arbitrary unmatched path the way the production nginx config does.
   ["not-found", "/404.html"]

@@ -84,8 +84,8 @@
     },
     "multiblockStructure": {
       "blockNumbers": {
-        "game:refractorybricks-good-tier*": 1,
-        "@(claybricks-(good-fire|clinkerrough)|refractorybricks-good-.*|brickcourse-.*)": 2,
+        "*:@(refractorybricks-good-tier.*|bandedbrick-(face|corner|cornerleft|cornerright|end|thin|thincorner|step|stepcorner|head|headcorner)-tier[123]-(n|e|s|w)|bandedbrick-plain-tier[123]|hoopedbrick-(face|corner|thin|thincorner|plain|thinplain|step|stepcorner|taper1|taper1corner|taper2|taper2corner)-tier[123]-(n|e|s|w))": 1,
+        "*:@(claybricks-(good-fire|clinkerrough)|refractorybricks-good-.*|brickcourse-.*|bandedbrick-(face|corner|cornerleft|cornerright|end|thin|thincorner|step|stepcorner|head|headcorner|plain)-.*|hoopedbrick-(face|corner|thin|thincorner|plain|thinplain|step|stepcorner|taper1|taper1corner|taper2|taper2corner)-.*)": 2,
         "game:cokeovendoor-*-north": 3,
         "iiex:furnace-cruciblecore-*-*": 4,
         "iiex:furnace-cruciblehearth-*-*": 5,

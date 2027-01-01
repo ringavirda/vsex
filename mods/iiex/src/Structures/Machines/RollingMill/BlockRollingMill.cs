@@ -323,7 +323,6 @@ public partial class BlockRollingMill
             x,
             0,
             0,
-            AllowAttach: true,
             Behaviors: [MpEast, MpWest]
           ))
         )
@@ -594,7 +593,7 @@ public partial class BlockRollingMill
       return true;
     }
     if (!mill.TryFitRollSet(null, out ItemStack? taken)) {
-      (byPlayer as IServerPlayer)?.SendIngameError("iiex-rollingmill-busy");
+      (byPlayer as IServerPlayer)?.SendIngameError(mill.BusyCode);
       return true;
     }
     world.GiveOrDrop(byPlayer, taken, byPlayer.Entity.Pos.XYZ);
@@ -616,7 +615,7 @@ public partial class BlockRollingMill
       // Refused while a pass is running: put the set back in the slot.
       slot.Itemstack = fitting;
       slot.MarkDirty();
-      (byPlayer as IServerPlayer)?.SendIngameError("iiex-rollingmill-busy");
+      (byPlayer as IServerPlayer)?.SendIngameError(mill.BusyCode);
       return true;
     }
 
@@ -641,6 +640,11 @@ public partial class BlockRollingMill
       return true;
 
     var serverPlayer = byPlayer as IServerPlayer;
+    if (mill.IsRolling) {
+      serverPlayer?.SendIngameError(mill.BusyCode);
+      return true;
+    }
+
     WorkPiece? offered = WorkPiece.FromStack(mill.Admit(held));
     if (MillFeed.TooWide(mill.RollSet, offered)) {
       serverPlayer?.SendIngameError("iiex-rollingmill-toowide");
@@ -712,7 +716,7 @@ public partial class BlockRollingMill
         FeedVerdict.PartCropped => "iiex-rollingmill-partcropped",
         FeedVerdict.WontWeld => "iiex-rollingmill-wontweld",
         FeedVerdict.Raised => "iiex-rollingmill-raised",
-        FeedVerdict.Busy => "iiex-rollingmill-busy",
+        FeedVerdict.Busy => mill.BusyCode,
         _ => "iiex-rollingmill-wontbite",
       },
       null,

@@ -156,10 +156,10 @@ public sealed partial class TestWorld : IDisposable {
 
   /// <summary>Whether <see cref="Accessor"/> runs the engine's removal hooks; true by
   /// default.</summary>
-  /// <remarks>When true, <c>SetBlock</c> over a placed block of another id first runs that block's
-  /// <see cref="Block.OnBlockRemoved"/>, and <c>RemoveBlockEntity</c> runs the entity's
-  /// <see cref="BlockEntity.OnBlockRemoved"/> and drops it. When false, a replaced cell's hooks never
-  /// run and <c>RemoveBlockEntity</c> does nothing.</remarks>
+  /// <remarks>When true, <c>SetBlock</c> over a placed block of another id runs that block's
+  /// <see cref="Block.OnBlockRemoved"/> with the new block already in the cell, and
+  /// <c>RemoveBlockEntity</c> runs the entity's <see cref="BlockEntity.OnBlockRemoved"/> and drops it.
+  /// When false, a replaced cell's hooks never run and <c>RemoveBlockEntity</c> does nothing.</remarks>
   public bool RunsRemovalHooks { get; set; } = true;
 
   /// <summary>Whether a block entity spawned through <see cref="Accessor"/> is initialised before
@@ -1702,36 +1702,32 @@ public sealed partial class TestWorld : IDisposable {
       return;
     }
 
-    if (
-      RunsRemovalHooks
-      && _blocks.TryGetValue(pos, out Block? replaced)
-      && replaced.BlockId != id
-    )
-      replaced.OnBlockRemoved(World, pos);
+    bool known = _blocksById.TryGetValue(id, out Block? b);
+    _blocks.TryGetValue(pos, out Block? replaced);
+    if (id == 0)
+      _blocks.Remove(pos);
+    else if (known)
+      _blocks[pos] = b!;
 
-    if (
-      RunsRemovalHooks
-      && _blocks.TryGetValue(pos, out Block? previous)
-      && previous.BlockId != id
-      && _blockEntities.Remove(pos, out BlockEntity? removed)
-    )
-      removed.OnBlockRemoved();
+    if (RunsRemovalHooks && replaced != null && replaced.BlockId != id) {
+      replaced.OnBlockRemoved(World, pos);
+      if (_blockEntities.Remove(pos, out BlockEntity? removed))
+        removed.OnBlockRemoved();
+    }
 
     if (id == 0) {
-      _blocks.Remove(pos);
       _blockEntities.Remove(pos);
       _unloadedEntities.Remove(pos);
       return;
     }
-    if (!_blocksById.TryGetValue(id, out var b))
+    if (!known)
       return;
-    _blocks[pos] = b;
 
     // Engine parity: placing a block with an entity class (re)creates its block entity when a
     // factory is registered for it.
     if (
       spawnEntity
-      && b.EntityClass is { } entityClass
+      && b!.EntityClass is { } entityClass
       && (
         !_blockEntities.TryGetValue(pos, out var existing)
         || existing.Block != b

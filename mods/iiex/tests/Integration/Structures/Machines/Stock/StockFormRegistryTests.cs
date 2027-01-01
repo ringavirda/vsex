@@ -5,7 +5,6 @@ using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Items;
-using IronIndustryExpanded.Items.Fasteners;
 using IronIndustryExpanded.Structures.Machines.Stock;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
@@ -16,12 +15,6 @@ namespace IronIndustryExpanded.Tests;
 
 /// <summary>The stock forms iiex ships, read from the shared registry.</summary>
 public class StockFormRegistryTests {
-  // Job outputs that are live items but not rolled products, so UnitsOf has no row for them.
-  private static readonly HashSet<string> LiveJobOutputs =
-  [
-    IronIndustryExpanded.Items.Fasteners.FastenerItemDefinitions.ShaftKeyCode,
-  ];
-
   [Fact]
   public void The_forms_we_ship_are_registered_rather_than_hard_coded() {
     Assert.Contains("bloom", StockFormRegistry.Shared.All.Keys);
@@ -110,7 +103,6 @@ public class StockFormRegistryTests {
           text.StartsWith("iiex:")
           && !text.Contains('/')
           && !text.StartsWith("iiex:stock-")
-          && !LiveJobOutputs.Contains(text["iiex:".Length..])
           && RolledItemDefinitions.UnitsOf(text["iiex:".Length..]) == 0
           && token.Parent is JProperty { Name: "code" or "input" or "output" };
         if (

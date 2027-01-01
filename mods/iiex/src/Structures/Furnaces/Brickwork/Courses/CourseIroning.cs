@@ -41,7 +41,7 @@ internal static class CourseIroning {
       .. ring.Cells(pos.Y).Where(p => blocks.GetBlock(p).BlockId != 0),
     ];
     Plan Refused(string code) => new([], [], bricks, code);
-    if (CourseRing.Refusal(blocks, pos, iron) is { } owned)
+    if (CourseRing.Refusal(world, pos, iron) is { } owned)
       return Refused(owned);
     bool hoop = iron is CourseIron.Hoop or CourseIron.ThinHoop;
     bool thin = iron is CourseIron.SmallBand or CourseIron.ThinHoop;

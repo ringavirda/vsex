@@ -643,13 +643,15 @@ public class GuiDialogLedger : GuiDialogBlockEntity {
   }
 
   /// <summary>The text beside the variant button for a product: what its name adds to the layout's name,
-  /// without the brackets round it.</summary>
+  /// without the brackets round it. A name that opens with its brick gives the brick alone.</summary>
   /// <param name="stack">A product of a row.</param>
   internal static string VariantText(ItemStack stack) {
     string name = stack.GetName();
     string layout = StationListPane.RowText(stack).TrimEnd(')');
-    return name.StartsWith(layout, StringComparison.Ordinal)
-      ? name[layout.Length..].Trim(' ', ',', ':', '-', '(', ')')
+    if (name.StartsWith(layout, StringComparison.Ordinal))
+      return name[layout.Length..].Trim(' ', ',', ':', '-', '(', ')');
+    return stack.Block?.Variant["brick"] is { } brick
+      ? Lang.GetIfExists($"{stack.Block.Code.Domain}:brickname-{brick}") ?? name
       : name;
   }
 

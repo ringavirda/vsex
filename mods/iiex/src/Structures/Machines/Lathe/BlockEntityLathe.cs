@@ -323,17 +323,14 @@ public class BlockEntityLathe : BlockEntityMachineTool, IRenderer, IMotionSource
     Inventory[ToolSlot].MarkDirty();
   }
 
-  /// <summary>Adds the mounted piece and the chips lying on the bed to the block info, below the cut's own line; the
-  /// line for chips that stop the cut names the bed.</summary>
+  protected override string ChipsInfoKey => "iiex:lathe-info-bedfull";
+
+  protected override string OtherChipsInfoKey => "iiex:lathe-info-bedother";
+
+  /// <summary>Adds the mounted piece and the chips lying on the bed to the block info, below the cut's own
+  /// line.</summary>
   public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc) {
-    var stock = new StringBuilder();
-    base.GetBlockInfo(forPlayer, stock);
-    dsc.Append(
-      stock.Replace(
-        Lang.Get("exlib:machine-tool-info-chips"),
-        Lang.Get("iiex:lathe-info-bedfull")
-      )
-    );
+    base.GetBlockInfo(forPlayer, dsc);
     if (
       Inventory[WorkSlot].Itemstack is { } piece
       && InfoLine()?.Contains(piece.GetName()) != true

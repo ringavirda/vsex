@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Blocks;
 using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -7,7 +8,10 @@ using IronIndustryExpanded.Structures.Furnaces;
 using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
 using IronIndustryExpanded.Structures.Furnaces.Charging;
 using IronIndustryExpanded.Structures.Furnaces.Cupola;
+using IronIndustryExpanded.Structures.Furnaces.Firebox;
+using IronIndustryExpanded.Structures.Furnaces.Heating;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Furnaces.Tapping;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Client;
@@ -378,6 +382,124 @@ public class MultiblockProjectionTests {
       complete ? 0 : 1,
       help.Count(i => i.HotKeyCodes is ["ctrl", "shift"])
     );
+  }
+
+  // Fails when a complete furnace leaves the gesture unanswered (mutant: TryTellComplete answers false), or takes it
+  // from a held item (mutant: the empty hand dropped).
+  [Theory]
+  [InlineData("coldblast")]
+  [InlineData("cupola")]
+  [InlineData("puddling")]
+  public void A_complete_furnace_takes_the_gesture_of_an_empty_hand_only(
+    string hearth
+  ) {
+    var (furnace, world) = HearthStood(hearth);
+    ReflectionHelpers.SetProperty(
+      furnace,
+      nameof(furnace.StructureComplete),
+      true
+    );
+    TestPlayer player = world.Player();
+    player.ActiveSlot.Itemstack = null;
+
+    Assert.True(
+      BlockBehaviorMultiblockStructure.TryTellComplete(
+        world.World,
+        Gesturing(player),
+        furnace.Pos
+      )
+    );
+    player.Hold(new ItemStack(world.RegisterItem("game:stick")));
+    Assert.False(
+      BlockBehaviorMultiblockStructure.TryTellComplete(
+        world.World,
+        Gesturing(player),
+        furnace.Pos
+      )
+    );
+  }
+
+  // Fails when a finished part swallows the gesture (mutant: its exception dropped from a TapHole, ChargingFace or
+  // Rows), or the line outranks what the part does (mutant: TryTellComplete at the head of ClickPipeline.Answer).
+  [Theory]
+  [InlineData("coldblast", "complete")]
+  [InlineData("cupola", "complete")]
+  [InlineData("opentap", "complete")]
+  [InlineData("stoppedtap", null)]
+  [InlineData("hopper", "complete")]
+  [InlineData("firebox", "complete")]
+  [InlineData("chargedoor", null)]
+  [InlineData("heatinghearth", "complete")]
+  public void The_gesture_on_a_finished_furnaces_part_tells_it_or_works_the_part(
+    string part,
+    string? line
+  ) {
+    TestLang.Init();
+    var (furnace, world) = HearthStood(
+      part == "cupola" ? "cupola" : "coldblast"
+    );
+    ReflectionHelpers.SetProperty(
+      furnace,
+      nameof(furnace.StructureComplete),
+      true
+    );
+    BlockPos principal = furnace.Pos;
+    BlockPos clicked = furnace.Pos;
+    BlockEntityChargeDoor? door = null;
+    if (part is "opentap" or "stoppedtap") {
+      FurnaceTapHole tap = ((BlockEntityBlastFurnaceCold)furnace).IronHole;
+      tap.SetPlugged(part == "stoppedtap");
+      clicked = tap.Pos;
+    } else if (part is "hopper" or "firebox" or "chargedoor" or "heatinghearth") {
+      principal = clicked = Global(furnace, -1, 10, 0);
+      (Block block, BlockEntity entity) = part switch {
+        "hopper" => (
+          (Block)new BlockHopperTop(),
+          (BlockEntity)new BlockEntityHopperTop()
+        ),
+        "firebox" => (new BlockFirebox(), new BlockEntityFirebox()),
+        "heatinghearth" => (
+          new BlockHeatingHearth(),
+          new BlockEntityHeatingHearth()
+        ),
+        _ => (new BlockChargeDoor(), door = new BlockEntityChargeDoor()),
+      };
+      entity.Pos = principal.Copy();
+      entity.Block = TestBlocks.Configure(
+        block,
+        $"iiex:furnace-{part}-n",
+        9695,
+        ("type", part),
+        ("side", "north")
+      );
+      world.Place(principal, entity.Block, entity);
+      world.Attach(entity);
+    }
+    var notices = new ExNoticeModSystem();
+    world.Mods.Register(notices);
+    ((ICoreAPI)world.ClientApi).ModLoader.Returns(world.Mods);
+    furnace.Api = world.ClientApi;
+
+    Assert.True(
+      ((IClickPipelineHost)world.GetBlock(principal)).Clicks.Run(
+        world.World,
+        Gesturing(world.Player()),
+        new BlockSelection {
+          Position = principal.Copy(),
+          Face = BlockFacing.UP,
+        },
+        clicked.Copy()
+      )
+    );
+
+    Assert.Equal(line, notices.Line.Code);
+    Assert.Equal(part == "chargedoor", door?.MainOpen == true);
+  }
+
+  private static IPlayer Gesturing(TestPlayer player) {
+    player.Entity.Controls.CtrlKey = true;
+    player.Entity.Controls.ShiftKey = true;
+    return player.Player;
   }
 
   #endregion

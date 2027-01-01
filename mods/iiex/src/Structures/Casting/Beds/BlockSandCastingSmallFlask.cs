@@ -74,11 +74,16 @@ public partial class BlockSandCastingSmallFlask
     float dropQuantityMultiplier = 1f
   ) {
     var spills = MoltenSpill.LiquidAt(world, [pos]);
-    (
-      world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySandCastingCell
-    )?.ShakeOutOnBreak();
+    ItemStack[] castings =
+      (
+        world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySandCastingCell
+      )?.BreakHarvest() ?? [];
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
-    MoltenSpill.Land(world, spills);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    foreach (ItemStack stack in castings)
+      world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.6, 0.5));
+    MoltenSpill.Land(world, spills, byPlayer?.PlayerUID ?? "");
   }
 
   #region Incandescent block light

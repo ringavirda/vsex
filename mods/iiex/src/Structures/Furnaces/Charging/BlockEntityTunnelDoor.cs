@@ -326,7 +326,14 @@ public class BlockEntityTunnelDoor
     IReadOnlyList<FillerCell> stack = ClaimedCells;
     bool refused =
       FootprintClaims.Refusing(Api.World, Block, Pos, stack).Count > 0
-      || (!asked && CellClaims.AnyForeign(Api.World, Pos, Unheld(stack)));
+      || (
+        !asked
+        && LandClaims.AnyForeign(
+          Api.World,
+          Pos,
+          Unheld(stack).Select(c => c.Pos)
+        )
+      );
     StructureFillers.PlaceFillers(
       Api.World,
       Pos,
@@ -502,7 +509,11 @@ public class BlockEntityTunnelDoor
     if (
       !IsGrown
       && (Block as BlockShaftTop)?.FurtherCells(this) is { Count: > 0 } cells
-      && !CellClaims.AnyForeign(Api.World, Pos, Unheld(cells))
+      && !LandClaims.AnyForeign(
+        Api.World,
+        Pos,
+        Unheld(cells).Select(c => c.Pos)
+      )
       && FootprintClaims.Claim(Api.World, Pos, cells).Count == 0
     ) {
       IsGrown = true;

@@ -20,11 +20,9 @@ internal sealed class CupolaPlant {
 
     var pipe = PipeTestWorld.MakePipe(orientation: "ns", id: 130);
     BlockPos run = Rig.Structure.Cell(0, 2, -2);
-    world.Place(
-      run,
-      pipe,
-      new BlockEntityPipe { Pos = run.Copy(), Block = pipe }
-    );
+    var runPipe = new BlockEntityPipe { Pos = run.Copy(), Block = pipe };
+    world.Place(run, pipe, runPipe);
+    world.Attach(runPipe);
     world.AddNode(run, "pipe");
 
     var blowerBlock = TestBlocks.Configure(
@@ -43,6 +41,7 @@ internal sealed class CupolaPlant {
     world.AddNode(blowerPos, "pipe");
     var member = new BlockEntityPipe { Pos = blastCell.Copy(), Block = pipe };
     world.Place(blastCell, pipe, member);
+    world.Attach(member);
     world.AddNode(blastCell, "pipe");
     world.Place(
       blastCell.NorthCopy(),

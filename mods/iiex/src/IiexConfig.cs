@@ -91,6 +91,7 @@ public class IiexConfig : IExVersionedConfig {
   // The per-connection flow driver lives in exlib's config; these cooldown values are iiex's own.
 
   /// <summary>Metal capacity (units) of a plain canal cell; the start cell holds twice this, a tap half.</summary>
+  [ExConfigRange(1)]
   public int CanalDefaultUnitCapacity { get; set; } = 110;
 
   /// <summary>Default canal-tap network drain speed (units/s) when no <c>drainSpeed</c> attribute is set.</summary>
@@ -410,6 +411,7 @@ public class IiexConfig : IExVersionedConfig {
   public float BfIronPerRoastedOreUnit { get; set; } = 9.2f;
 
   /// <summary>Laid ore and lime items one burden item is cut from at the bedding floor.</summary>
+  [ExConfigRange(1)]
   public int BurdenLaidItemsPerItem { get; set; } = 6;
 
   /// <summary>Slag units the blast furnace renders per unit of ore content, alongside
@@ -480,12 +482,15 @@ public class IiexConfig : IExVersionedConfig {
   public float PuddlingGatherTempC { get; set; } = 1380f;
 
   /// <summary>Game hours a full puddling charge takes to melt down at the process temperature.</summary>
+  [ExConfigRange(0.001)]
   public float PuddlingMeltHours { get; set; } = 0.25f;
 
   /// <summary>Game hours the boil takes at the process temperature while the bath is kept worked.</summary>
+  [ExConfigRange(0.001)]
   public float PuddlingBoilHours { get; set; } = 0.6f;
 
   /// <summary>Game hours the same boil takes at the process temperature left alone; over <see cref="PuddlingBoilHours"/>.</summary>
+  [ExConfigRange(0.001)]
   public float PuddlingBoilHoursUnworked { get; set; } = 0.8f;
 
   /// <summary>Game hours one rabble stroke keeps the bath worked.</summary>
@@ -501,6 +506,7 @@ public class IiexConfig : IExVersionedConfig {
   public float PuddlingNatureWastePerHour { get; set; } = 0.5f;
 
   /// <summary>Multiplies every puddling rate and the stir's clock; 0.5 runs the process at half speed.</summary>
+  [ExConfigRange(0.001)]
   public float PuddlingPace { get; set; } = 1f;
 
   /// <summary>Tap cinder a set bath leaves: a puddling hearth gives it when the last of the bath is broken out of
@@ -513,6 +519,7 @@ public class IiexConfig : IExVersionedConfig {
 
   /// <summary>Metal units in the bath over which the units left give the chance of a lump, while that is under
   /// <see cref="PuddlingBreakLumpChance"/>; over 0.</summary>
+  [ExConfigRange(1)]
   public int PuddlingBreakLumpUnits { get; set; } = 3000;
 
   /// <summary>Chance, 0..1, that a hit which took no lump takes a chunk of 25 u rather than a bit of 5 u.</summary>
@@ -558,6 +565,7 @@ public class IiexConfig : IExVersionedConfig {
   public float CupolaCastIronMeltingPoint { get; set; } = 1200f;
 
   /// <summary>Molten cast iron (units) produced per <see cref="CupolaBlastMixPerMeltCycle"/> metal units charged.</summary>
+  [ExConfigRange(0.1)]
   public float CupolaCastIronPerMeltCycle { get; set; } = 96f;
 
   /// <summary>Molten slag (units) produced per <see cref="CupolaBlastMixPerMeltCycle"/> metal units charged.</summary>
@@ -567,6 +575,7 @@ public class IiexConfig : IExVersionedConfig {
   public int CupolaBlastMixPerMeltCycle { get; set; } = 100;
 
   /// <summary>Metal units the raceway renders per unit of carbon burned.</summary>
+  [ExConfigRange(0.1)]
   public float CupolaMetalPerCarbonUnit { get; set; } = 62.4f;
 
   /// <summary>Gas heat capacity (charge units per degree) that one unit of carbon burned in the cupola's raceway makes.</summary>
@@ -761,6 +770,7 @@ public class IiexConfig : IExVersionedConfig {
   #region Shaft charge columns
   /// <summary>Units one band of a shaft column holds, one item; a pile block is
   /// <see cref="ChargeColumn.BandsPerBlock"/> bands.</summary>
+  [ExConfigRange(1)]
   public int ChargeItemsPerBand { get; set; } = 2;
 
   /// <summary>Metal (units) one remelt pile block accepts, on top of its coke.</summary>
@@ -996,6 +1006,11 @@ public class IiexConfig : IExVersionedConfig {
   [ExConfigRange(0, 1)]
   public float HollowFireOpenDoorSoak { get; set; } = 0.5f;
 
+  /// <summary>The air a stack at full draught draws through the hollow fire's coke, in the blast's extra-oxygen
+  /// unit.</summary>
+  [ExConfigRange(0, 0.643)]
+  public float HollowFireStackX { get; set; } = 0.1875f;
+
   /// <summary>Ambient temperature (C) the stock cools toward on the mill floor.</summary>
   [ExConfigRange(-50, 500)]
   public float RollingAmbientC { get; set; } = 20f;
@@ -1004,9 +1019,9 @@ public class IiexConfig : IExVersionedConfig {
   #region Shear (the crop station that ends every mill schedule)
 
   /// <summary>Hot shear strength of the stock in joules per voxel^3 cut: a cut's energy is this times the
-  /// section cut times the depth cut (the piece's width x thickness x thickness). A 1 x 1 bar off a pile takes 40 kJ.</summary>
+  /// section cut times the depth cut (the piece's width x thickness x thickness). A 1 x 1 bar off a pile takes 10.5 kJ.</summary>
   [ExConfigRange(0, 10_000_000)]
-  public float ShearHotStrength { get; set; } = 40_000f;
+  public float ShearHotStrength { get; set; } = 10_500f;
 
   /// <summary>How much more energy a cut below rolling heat takes than a hot one.</summary>
   [ExConfigRange(1, 100)]
@@ -1186,6 +1201,7 @@ public class IiexConfig : IExVersionedConfig {
   public float SafetyValveLowestPressure { get; set; } = 3.0f;
 
   /// <summary>Safety valve setting step (atm) per notch.</summary>
+  [ExConfigRange(0.01)]
   public float SafetyValveNotchPressure { get; set; } = 0.5f;
   #endregion
 

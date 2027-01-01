@@ -146,14 +146,15 @@ internal static class SetupLayoutWalk {
           new SetupPlacement(local.Copy(), filled, ctx.Setup.FrameAt(local))
         );
       CheckStructure(ctx, layout, entry, block, local);
-      if ((string?)entry.Body["complete"] == "all")
+      if (entry.Body["complete"] is { } to)
         foreach (
           bool wait in CompleteStep.Complete(
             ctx,
             local,
-            new JValue("all"),
-            null,
-            new StepReport()
+            to,
+            entry.Body["materials"],
+            new StepReport(),
+            (string?)entry.Body["refit"]
           )
         )
           yield return wait;

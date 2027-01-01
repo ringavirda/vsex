@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Blocks;
@@ -172,38 +173,34 @@ internal static class HandAssemblyServer {
         );
     }
 
-    ItemStack? spent = null;
+    var spent = new List<ItemStack>();
     ItemStack placed;
     if (creative)
       placed = ExactlyOne(partSlot.Itemstack!);
     else {
-      if (cost > 0)
-        spent = ExCarried.Take(player, spec.Fastener, cost);
+      int joints = candidate.Block is BlockNetworkNode ? candidate.Joints : 1;
+      for (int i = 0; cost > 0 && i < joints; i++)
+        if (
+          ExCarried.Take(player, spec.Fastener, cost / joints) is { } fastener
+        )
+          spent.Add(fastener);
       placed = partSlot.TakeOut(1);
       partSlot.MarkDirty();
       toolSlot.Itemstack.Collectible.DamageItem(world, player.Entity, toolSlot);
     }
 
-    Place(
-      world,
-      player,
-      candidate,
-      selection,
-      cell,
-      placed,
-      spent,
-      creative,
-      spec
-    );
+    Place(world, player, candidate, selection, cell, placed, spent, creative);
     HandAssemblyLog.Write(
       world,
       player,
       "fix",
       candidate.Block.Code,
       cell,
-      candidate.Block is BlockNetworkNode ? Joined(candidate) : [],
+      candidate.Block is BlockNetworkNode or IHandAssemblyFaces
+        ? Joined(candidate)
+        : [],
       [],
-      spent == null ? [] : [spent]
+      spent
     );
     PlaySuccess(world, cell, toolSlot);
     return null;
@@ -230,11 +227,28 @@ internal static class HandAssemblyServer {
     BlockPos cell,
     AssemblyCandidate candidate
   ) =>
-    candidate.Block is BlockNetworkNode
+    candidate.Block is BlockNetworkNode or IHandAssemblyFaces
       ? Joined(candidate)
-        .Select(face => Barred(world, player, cell.AddCopy(face), false))
+        .Select(face =>
+          Barred(
+            world,
+            player,
+            JoinedCell(world.BlockAccessor, candidate.Block, cell, face),
+            false
+          )
+        )
         .FirstOrDefault(code => code != null)
       : null;
+
+  // The block a joined face of `part` at `cell` meets: the one the part names, else the one across the face.
+  internal static BlockPos JoinedCell(
+    IBlockAccessor world,
+    Block part,
+    BlockPos cell,
+    BlockFacing face
+  ) =>
+    (part as IHandAssemblyFaces)?.JoinedAt(world, cell, face)
+    ?? cell.AddCopy(face);
 
   // The refusal of the network the candidate placed at cell would be a member of.
   internal static string? BarsMember(
@@ -278,7 +292,7 @@ internal static class HandAssemblyServer {
       ? Barred(world, player, cell, takes)
       : Claimed;
 
-  /// <summary>Takes the fixed piece at the packet's position off; a block that is not a network node counts as fixed whatever its record holds, and one with no record returns only itself. In survival the piece and the fasteners of every joint it was part of (<see cref="TakeOffReturns"/>) go to the player, what the pack cannot hold spawns at the player's feet, and the records of those joints clear. In creative only the piece itself returns, never a fastener, and no record is lost: the records the piece holds move onto the neighbours across their joints, and the records the neighbours hold toward the cell stay.</summary>
+  /// <summary>Takes the fixed piece at the packet's position off; a block that is not a network node counts as fixed whatever its record holds, and one with no record returns only itself. In survival the piece and the fasteners of every joint it was part of (<see cref="TakeOffReturns"/>) go to the player, what the pack cannot hold spawns at the player's feet, and the records of those joints clear. In creative only the piece itself returns, never a fastener, and no record is lost: the records the piece holds move onto the neighbours across their joints, and the records the neighbours hold toward the cell stay. The block's behaviours and its block entity are told of a break by the player first, so what they spill drops in the cell; <c>Block.OnBlockBroken</c> itself is not called.</summary>
   /// <param name="world">The server world.</param>
   /// <param name="player">The sending player; the tool is read from the active hotbar slot.</param>
   /// <param name="take">The packet; nothing in it is trusted but the position; the dimension is the player's own.</param>
@@ -373,6 +387,7 @@ internal static class HandAssemblyServer {
 
     _keepRecords = creative;
     try {
+      AskBroken(world, player, block, cell);
       accessor.SetBlock(0, cell);
     } finally {
       _keepRecords = false;
@@ -395,6 +410,20 @@ internal static class HandAssemblyServer {
     foreach (ItemStack stack in returned)
       world.GiveOrDrop(player, stack, player.Entity.Pos.XYZ, true);
     return null;
+  }
+
+  // What the block's behaviours and its entity do on a break. The piece comes off whatever a behaviour answers.
+  private static void AskBroken(
+    IWorldAccessor world,
+    IPlayer player,
+    Block block,
+    BlockPos cell
+  ) {
+    foreach (BlockBehavior behavior in block.BlockBehaviors) {
+      EnumHandling handling = EnumHandling.PassThrough;
+      behavior.OnBlockBroken(world, cell, player, 1f, ref handling);
+    }
+    world.BlockAccessor.GetBlockEntity(cell)?.OnBlockBroken(player);
   }
 
   private static AssemblyResult? TakeOffFit(
@@ -420,6 +449,14 @@ internal static class HandAssemblyServer {
       return Refusal(NeedsToolMain, ToolNoun(world, tool, LanguageOf(player)));
     if (!player.Entity.Controls.ShiftKey)
       return Refusal(Fixed);
+    string paid =
+      BEBehaviorAssembled
+        .At(accessor, principal)
+        ?.Joint?.Collectible.Code.ToString()
+        is { } kind
+      && WildcardUtil.Match(spec.Fastener, kind)
+        ? kind
+        : spec.FirstFastener;
     if (!target.TakeOff(world, principal, at, player))
       return Refusal(NotFixed);
 
@@ -428,7 +465,7 @@ internal static class HandAssemblyServer {
       if (
         !creative
         && removal.Fasteners > 0
-        && world.GetItem(new AssetLocation(spec.Fastener)) is { } fastener
+        && world.GetItem(new AssetLocation(paid)) is { } fastener
       )
         fasteners.Add(new ItemStack(fastener, removal.Fasteners));
     } else if (
@@ -529,13 +566,13 @@ internal static class HandAssemblyServer {
     return faces;
   }
 
-  /// <summary>Writes the debug line of a fixed piece a player breaks or a burst removes, with the fasteners lost: its own joints', its fitted caps' and those its neighbours hold toward it, and the caps too when the player is in creative, where none drops.</summary>
+  /// <summary>The writer of the debug line of a fixed piece a player breaks or a burst removes, read now and run once the piece is gone, with the fasteners lost: its own joints', its fitted caps' and those its neighbours hold toward it, and the caps too when the player is in creative, where none drops.</summary>
   /// <param name="world">The server world.</param>
   /// <param name="player">The breaking player; null for a break with none.</param>
   /// <param name="block">The piece.</param>
   /// <param name="cell">The piece's position.</param>
   /// <param name="record">The piece's record, read before the break clears the records toward it.</param>
-  internal static void LogBreak(
+  internal static Action BreakLine(
     IWorldAccessor world,
     IPlayer? player,
     Block block,
@@ -553,16 +590,19 @@ internal static class HandAssemblyServer {
           ?.FastenerAt(face.Opposite) is { } toward
       )
         lost = [.. lost, toward];
-    HandAssemblyLog.Write(
-      world,
-      player,
-      "break",
-      block.Code,
-      cell,
-      JointFaces(accessor, cell),
-      [],
-      lost
-    );
+    BlockFacing[] joints = [.. JointFaces(accessor, cell)];
+    ItemStack[] stacks = [.. lost];
+    return () =>
+      HandAssemblyLog.Write(
+        world,
+        player,
+        "break",
+        block.Code,
+        cell,
+        joints,
+        [],
+        stacks
+      );
   }
 
   /// <summary>The stacks a survival take-off of the piece at <paramref name="cell"/> gives besides the piece, and whether any joint of it is owed nothing.</summary>
@@ -1032,8 +1072,10 @@ internal static class HandAssemblyServer {
           ExCarried.Take(player, companion.Code, companion.Count) is { } taken
         )
           spent.Add(taken);
-      if (cost > 0 && ExCarried.Take(player, spec.Fastener, cost) is { } bolts)
+      if (cost > 0 && ExCarried.Take(player, spec.Fastener, cost) is { } bolts) {
         spent.Add(bolts);
+        KeepKind(world.BlockAccessor, aim.Principal, bolts);
+      }
       toolSlot.Itemstack.Collectible.DamageItem(world, player.Entity, toolSlot);
     }
     HandAssemblyLog.Write(
@@ -1048,6 +1090,23 @@ internal static class HandAssemblyServer {
     );
     PlaySuccess(world, cell, toolSlot);
     return null;
+  }
+
+  // Turns a joint record that holds this fit's fasteners alone into the kind it spent; a record is of one kind, so a
+  // later fit's stay counted as the first's.
+  private static void KeepKind(
+    IBlockAccessor accessor,
+    BlockPos principal,
+    ItemStack spent
+  ) {
+    if (
+      BEBehaviorAssembled.At(accessor, principal)
+        is not { Joint: { } joint } record
+      || joint.StackSize != spent.StackSize
+    )
+      return;
+    record.Joint = spent.Clone();
+    record.Blockentity.MarkDirty(true);
   }
 
   /// <summary>Serves a plain wrench click on a fixed piece that is not a weeping one: takes off the cap the end nearest the hit carries, returning it and its fasteners. The wrench's wear is the wrench item's, as for any click on a wrench-orientable block.</summary>
@@ -1278,9 +1337,8 @@ internal static class HandAssemblyServer {
       selection,
       cell,
       ExactlyOne(itemstack),
-      null,
-      true,
-      HandAssemblySpec.Of(part)!
+      [],
+      true
     );
     return true;
   }
@@ -1340,7 +1398,7 @@ internal static class HandAssemblyServer {
   ) => ItemName(world, code, langCode, count);
 
   /// <summary>The name of the first item or block matching <paramref name="pattern"/>, or the pattern when
-  /// none does. A <paramref name="count"/> of one reads the singular of the
+  /// none does; an any-of of whole codes reads as each of its names in turn, joined by "or". A <paramref name="count"/> of one reads the singular of the
   /// <c>{domain}:itemcount-{path}</c> entry, capitalised, where the language has one.</summary>
   internal static string ItemName(
     IWorldAccessor world,
@@ -1348,6 +1406,23 @@ internal static class HandAssemblyServer {
     string? langCode,
     int count = 0
   ) {
+    string[] codes = [.. ExWildcards.WholeCodes(pattern)];
+    if (codes.Length > 1)
+      return codes
+        .Select(code => ItemName(world, code, langCode, count))
+        .Aggregate(
+          (first, second) => {
+            second = char.ToLower(second[0]) + second[1..];
+            return langCode == null
+              ? Lang.Get(ExlibLang.HandassemblyEither, first, second)
+              : Lang.GetL(
+                langCode,
+                ExlibLang.HandassemblyEither,
+                first,
+                second
+              );
+          }
+        );
     Item? item = world.Items.FirstOrDefault(i =>
       i.Code != null && WildcardUtil.Match(pattern, i.Code.ToString())
     );
@@ -1446,9 +1521,8 @@ internal static class HandAssemblyServer {
     BlockSelection selection,
     BlockPos cell,
     ItemStack placed,
-    ItemStack? spent,
-    bool free,
-    HandAssemblySpec spec
+    IReadOnlyList<ItemStack> spent,
+    bool free
   ) {
     if (candidate.Block is BlockNetworkNode)
       BlockNetworkNode.StoreChoices(world, cell, [candidate.Token]);
@@ -1478,15 +1552,14 @@ internal static class HandAssemblyServer {
       } else
         foreach (BlockFacing arm in Joined(candidate))
           record.SetFree(arm, true);
-    } else if (spent != null) {
+    } else if (spent.Count > 0) {
       if (candidate.Block is not BlockNetworkNode)
-        record.Joint = spent;
+        record.Joint = spent[0];
       else
-        foreach (BlockFacing arm in Joined(candidate)) {
-          ItemStack joint = spent.Clone();
-          joint.StackSize = spec.PerJoint;
+        foreach (
+          (BlockFacing arm, ItemStack joint) in Joined(candidate).Zip(spent)
+        )
           record.SetFastener(arm, joint);
-        }
     }
     record.Blockentity.MarkDirty();
   }

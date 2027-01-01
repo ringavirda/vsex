@@ -139,7 +139,7 @@
   },
   {
     "name": "Pipe Passthrough (Straight)",
-    "ingredientPattern": "BHB,BPB,B_B",
+    "ingredientPattern": "BHB,BPB,BMB",
     "width": 3,
     "height": 3,
     "output": {
@@ -163,6 +163,11 @@
         ],
         "quantity": 2
       },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
+      },
       "P": {
         "type": "block",
         "code": "iiex:pipe-cast-straight-*",
@@ -177,7 +182,7 @@
   },
   {
     "name": "Pipe Passthrough (Bend)",
-    "ingredientPattern": "BPB,PHB,B_B",
+    "ingredientPattern": "BPB,PHB,BMB",
     "width": 3,
     "height": 3,
     "output": {
@@ -199,6 +204,11 @@
           "red",
           "tan"
         ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
         "quantity": 2
       },
       "P": {

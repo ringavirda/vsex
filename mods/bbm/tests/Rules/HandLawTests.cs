@@ -27,6 +27,10 @@ public class HandLawTests : LoadedTest {
   public void No_item_that_hides_the_view_shows() =>
     Holds(Laws.VisibleItems(None));
 
+  // Fails when a casting, pattern or part drawn as several loose pieces shows.
+  [Fact]
+  public void No_kit_shows() => Holds(Laws.VisibleKits(None));
+
   // Fails when an item under both limits is hidden and no family names it.
   [Fact]
   public void Every_hidden_item_is_big_or_a_machine_frame() =>

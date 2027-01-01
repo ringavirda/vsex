@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
 using IronIndustryExpanded.Structures.Furnaces.Charging;
 using IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
+using IronIndustryExpanded.Structures.Furnaces.SmokeStack;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -26,6 +28,14 @@ public interface ICourseRingOwner {
     BlockPos cell,
     CourseIron iron
   );
+
+  /// <summary>A course of this hearth's ring was laid, broken, ironed or stripped: checks the structure at once. Server only.</summary>
+  /// <param name="principal">The hearth's principal cell.</param>
+  void CourseChanged(IWorldAccessor world, BlockPos principal) =>
+    (
+      world.BlockAccessor.GetBlockEntity(principal)
+      as BlockEntityMultiblockStructure
+    )?.CheckStructure();
 }
 
 /// <summary>A course of eight cells round an open cell, and the column of courses it stands in.</summary>
@@ -74,7 +84,7 @@ public sealed record CourseRing(
       _ => throw new ArgumentException($"{cell} is not in the ring of {Bore}."),
     };
 
-  /// <summary>The ring holding <paramref name="cell"/>: that of the nearest <see cref="ICourseRingOwner"/> under a cell beside it that holds air, charge or a flue, else that of a puddling hearth whose chimney it is in, else a course of exactly eight bricks round an open cell, air or an upright flue.</summary>
+  /// <summary>The ring holding <paramref name="cell"/>: that of the nearest <see cref="ICourseRingOwner"/> under a cell beside it that holds air, charge or a flue, else that of a puddling hearth or a smoke stack whose chimney it is in, else a course of exactly eight bricks round an open cell, air or an upright flue.</summary>
   /// <returns>The ring at the height of <paramref name="cell"/>; null when the cell is in none. A ring with no owner is never <see cref="Narrow"/>.</returns>
   public static CourseRing? At(IBlockAccessor blocks, BlockPos cell) =>
     Owned(blocks, cell) ?? Free(blocks, cell);
@@ -83,16 +93,50 @@ public sealed record CourseRing(
   internal static CourseRing? Owned(IBlockAccessor blocks, BlockPos cell) =>
     Nearest(blocks, cell)?.Ring;
 
-  /// <summary>The <see cref="ICourseRingOwner.Refusal"/> of the owner whose ring <see cref="Owned"/> gives.</summary>
-  /// <returns>Null when that owner takes the iron, or the cell is in no owner's ring.</returns>
+  /// <summary>As <see cref="At"/>, for the rings whose courses join by <see cref="CourseJoins"/>: a smoke stack's, and those with no owner.</summary>
+  internal static CourseRing? Joining(IBlockAccessor blocks, BlockPos cell) =>
+    Nearest(blocks, cell) is { } found
+      ? found.Owner is BlockSmokeStackIntake
+        ? found.Ring
+        : null
+      : Free(blocks, cell);
+
+  /// <summary>The <see cref="ICourseRingOwner.Refusal"/> of the owner whose ring <see cref="Owned"/> gives, else that of <see cref="FreeRefusal"/>.</summary>
+  /// <returns>Null when the ring takes the iron, or the cell is in none.</returns>
   internal static string? Refusal(
-    IBlockAccessor blocks,
+    IWorldAccessor world,
     BlockPos cell,
     CourseIron iron
   ) =>
-    Nearest(blocks, cell) is { } found
-      ? found.Owner.Refusal(blocks, found.Principal, cell, iron)
+    Nearest(world.BlockAccessor, cell) is { } found
+      ? found.Owner.Refusal(world.BlockAccessor, found.Principal, cell, iron)
+      : FreeRefusal(world, cell, iron)?.Code;
+
+  /// <summary>Tells the owner of the ring holding <paramref name="cell"/> that the course changed, see <see cref="ICourseRingOwner.CourseChanged"/>; nothing on the client or for a cell in no owner's ring.</summary>
+  internal static void Changed(IWorldAccessor world, BlockPos cell) {
+    if (
+      world.Side == EnumAppSide.Server
+      && Nearest(world.BlockAccessor, cell) is { } found
+    )
+      found.Owner.CourseChanged(world, found.Principal);
+  }
+
+  /// <summary>Why the ring with no owner that holds <paramref name="cell"/> does not take <paramref name="iron"/> by <see cref="SmokeStackCourse.Joins"/>, and the eight cells of the course.</summary>
+  /// <returns>Null when it takes the iron, the cell is in no such ring, or the release withholds the kinds its courses join by.</returns>
+  internal static (List<BlockPos> Course, string Code)? FreeRefusal(
+    IWorldAccessor world,
+    BlockPos cell,
+    CourseIron iron
+  ) {
+    IBlockAccessor blocks = world.BlockAccessor;
+    return
+      CourseJoins.Ships(world)
+      && Owned(blocks, cell) == null
+      && Free(blocks, cell) is { } ring
+      && SmokeStackCourse.Beside(blocks, ring, cell.Y, iron) is { } code
+      ? ([.. ring.Cells(cell.Y)], code)
       : null;
+  }
 
   // An owner's bore may hold charge or a flue; a free ring's is air.
   private static (
@@ -111,11 +155,16 @@ public sealed record CourseRing(
         continue;
       for (int down = 1; down < height; down++) {
         BlockPos at = bore.DownCopy(down);
-        BlockPos principal = blocks.GetBlockEntity(at)
-          is BlockEntityStructureFiller { Principal: { } of }
-          ? of
-          : at;
-        if (blocks.GetBlock(principal) is not ICourseRingOwner owner)
+        Block block = blocks.GetBlock(at);
+        BlockPos principal =
+          block is BlockStructureFiller
+          && blocks.GetBlockEntity(at)
+            is BlockEntityStructureFiller { Principal: { } of }
+            ? of
+            : at;
+        if (principal != at)
+          block = blocks.GetBlock(principal);
+        if (block is not ICourseRingOwner owner)
           continue;
         if (owner.RingAt(blocks, principal, cell) is { } ring) {
           nearest = (ring, owner, principal);
@@ -124,12 +173,18 @@ public sealed record CourseRing(
         break;
       }
     }
-    return nearest ?? PuddlingCourse.At(blocks, cell);
+    return nearest
+      ?? PuddlingCourse.At(blocks, cell)
+      ?? SmokeStackCourse.At(blocks, cell);
   }
 
   /// <summary>Whether a ring is closed round <paramref name="block"/> as round an open cell: air, or a flue standing upright.</summary>
   internal static bool IsOpenBore(Block block) =>
     block.BlockId == 0 || BlockBrickFlue.IsUpright(block);
+
+  /// <summary>Whether all eight cells round <paramref name="bore"/> at its level hold brick, laid, hooped or banded.</summary>
+  internal static bool IsWalledIn(IBlockAccessor blocks, BlockPos bore) =>
+    Round.All(o => IsBrick(blocks, bore.AddCopy(o.X, 0, o.Z)));
 
   /// <summary>The kind and side a brick of <paramref name="cell"/> takes in this ring, the same names in the banded and the hooped family.</summary>
   internal (string Kind, string Side) Wears(BlockPos cell, bool thin) {
@@ -146,14 +201,24 @@ public sealed record CourseRing(
         continue;
       int foot = 0,
         last = 0;
-      while (IsCourse(blocks, bore.AddCopy(0, foot - 1, 0)))
+      while (IsFreeCourse(blocks, bore.AddCopy(0, foot - 1, 0)))
         foot--;
-      while (IsCourse(blocks, bore.AddCopy(0, last + 1, 0)))
+      while (IsFreeCourse(blocks, bore.AddCopy(0, last + 1, 0)))
         last++;
       return new CourseRing(bore, bore.Y + foot, bore.Y + last, false);
     }
     return null;
   }
+
+  // A furnace's square that overlaps the course holds one of its corners.
+  private static bool IsFreeCourse(IBlockAccessor blocks, BlockPos bore) =>
+    IsCourse(blocks, bore)
+    && Round
+      .Where(o => o.X != 0 && o.Z != 0)
+      .Select(o => bore.AddCopy(o.X, 0, o.Z))
+      .All(p =>
+        Owned(blocks, p) == null && ColdBlastCourse.At(blocks, p) == null
+      );
 
   private static bool IsOpen(IBlockAccessor blocks, BlockPos pos) =>
     blocks.GetBlock(pos).BlockId == 0;
@@ -172,10 +237,14 @@ public sealed record CourseRing(
       && course.All(cells.Contains);
   }
 
-  private static bool IsBrick(IBlockAccessor blocks, BlockPos pos) {
-    Block block = blocks.GetBlock(pos);
-    return block is BlockBandedBrick or BlockHoopedBrick
-      || BandedBrick.BrickOf(block.Code.Path) != null
+  /// <summary>Whether a course has a brick at <paramref name="pos"/>: laid, hooped or banded, or a fitting between them.</summary>
+  internal static bool IsBrick(IBlockAccessor blocks, BlockPos pos) {
+    return IsBrick(blocks.GetBlock(pos))
       || BlockHoopedBrick.IsFittingCell(blocks, pos);
   }
+
+  /// <summary>Whether <paramref name="block"/> is a brick: laid, hooped or banded.</summary>
+  internal static bool IsBrick(Block block) =>
+    block is BlockBandedBrick or BlockHoopedBrick
+    || BandedBrick.BrickOf(block.Code.Path) != null;
 }

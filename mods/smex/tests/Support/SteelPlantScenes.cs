@@ -1,0 +1,609 @@
+using ExpandedLib;
+using ExpandedLib.Industry.Molten;
+using ExpandedLib.Industry.Pipes;
+using ExpandedLib.Testing;
+using PipesAndPowerExpanded.BlockNetworkPipe.BlockEntities;
+using PipesAndPowerExpanded.Tests;
+using SteelmakingExpanded.BlockNetworkMolten.BlockEntities;
+using SteelmakingExpanded.BlockStructures.Converter.BlockEntities;
+using SteelmakingExpanded.BlockStructures.Converter.Blocks;
+using SteelmakingExpanded.BlockStructures.CowperStove.BlockEntities;
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+
+namespace SteelmakingExpanded.Tests;
+
+/// <summary>
+/// Models the Bessemer steelmaking line (handbook bessemer article) end to end: a converter control
+/// fed molten iron from an input canal cell, blown with real <strong>blast</strong> drawn off a live
+/// gas network through its intake port, refining the charge to steel and pouring it into an output
+/// canal cell. It stands up the three services the converter actually reads each tick - the input
+/// cell, the output cell, and an Air≥blast-threshold pipe network across the intake - so the refining
+/// process runs against a real blast supply (the per-state steps are driven directly, as the gated
+/// <c>OnProductionTick</c> also requires an aligned transmission + constructed vessel).
+/// </summary>
+internal sealed class ConverterRig {
+  private const string Iron = "game:ingot-iron";
+  private const string Steel = "game:ingot-steel";
+
+  // Structure-local peripheral offsets (mirror the control's private constants).
+  private static readonly (int x, int y, int z) InputTapLocal = (1, 1, 2);
+  private static readonly (int x, int y, int z) OutputStartLocal = (1, -2, 2);
+  private static readonly (int x, int y, int z) GasIntakeLocal = (0, 0, 4);
+  private static readonly (int x, int y, int z) TransmissionLocal = (0, -1, 0);
+
+  public readonly TestWorld World;
+  public readonly BlockEntityMoltenCanal Input;
+  public readonly BlockEntityMoltenCanal Output;
+  public readonly BlockEntityConverterTransmission Transmission;
+
+  private static readonly BlockPos ControlPos = new(0, 8, 0);
+
+  private readonly PipeNetwork _blast;
+
+  /// <summary>The control standing in its cell now.</summary>
+  public BlockEntityConverterControl Control =>
+    (BlockEntityConverterControl)World.GetBlockEntity(ControlPos)!;
+
+  public ConverterRig() {
+    World = new TestWorld();
+    World.RegisterItem(Iron, 1500f);
+    World.RegisterItem(Steel, 1500f);
+    World.RegisterItem("game:metalbit-iron");
+    World.RegisterNetwork("pipe", s => new PipeNetwork(s));
+
+    var control = new BlockEntityConverterControl {
+      Pos = ControlPos.Copy(),
+      Block = TestBlocks.Configure(
+        new Block(),
+        "smex:converterbessemercontrol-north",
+        1,
+        ("side", "north")
+      ),
+    };
+    SaveFixtures.ShippedFastForward(
+      control.Block,
+      "smex/assets/smex/blocktypes/converter/control.json"
+    );
+    World.Place(ControlPos, control.Block, control);
+    World.Attach(control);
+    // Establish the structure angle so the peripheral offsets resolve.
+    ReflectionHelpers.Invoke(Control, "UpdateStructureRotation");
+
+    Input = PlaceCell(InputTapLocal, 9);
+    Output = PlaceCell(OutputStartLocal, 10);
+
+    // Blast intake port + the Air pipe network docked against its connector face.
+    BlockPos intakePos = GlobalPos(GasIntakeLocal);
+    var intakeBlock = TestBlocks.Configure(
+      new BlockConverterIntake(),
+      "smex:converterintake-north",
+      11,
+      ("side", "north")
+    );
+    World.Place(intakePos, intakeBlock);
+
+    BlockFacing connFace = ((BlockConverterIntake)intakeBlock).ConnectorFace;
+    BlockPos blastPos = intakePos.AddCopy(connFace);
+    var blastPipe = PipeTestWorld.MakePipe(orientation: "ns", id: 12);
+    var blastBe = new BlockEntityPipe {
+      Pos = blastPos.Copy(),
+      Block = blastPipe,
+    };
+    World.Place(blastPos, blastPipe, blastBe);
+    World.Place(blastPos.AddCopy(connFace), PpexScenes.Cap(14));
+    World.Attach(blastBe);
+    World.AddNode(blastPos, "pipe");
+    _blast = (PipeNetwork)World.NetworkAt(blastPos)!;
+
+    // Mechanical transmission below the control - the converter reads its turning network for power.
+    BlockPos transPos = GlobalPos(TransmissionLocal);
+    var transBlock = TestBlocks.Configure(
+      new BlockConverterTransmission(),
+      "smex:converterbessemertransmission-north",
+      13,
+      ("side", "north")
+    );
+    Transmission = new BlockEntityConverterTransmission {
+      Pos = transPos.Copy(),
+      Block = transBlock,
+    };
+    World.Place(transPos, transBlock, Transmission);
+    World.Attach(Transmission);
+  }
+
+  /// <summary>
+  /// Drives the transmission's mechanical network at <paramref name="speed"/> (the engine→generator→
+  /// axle chain spinning it). Attaches the real MP behavior + a faked turning network so the control's
+  /// <see cref="BlockEntityConverterControl.HasPower"/> reads it.
+  /// </summary>
+  public ConverterRig SetMechPower(float speed) {
+    var mp = new BEBehaviorMPConverterTransmission(Transmission);
+    MechPower.Attach(Transmission, mp, MechPower.Network(speed));
+    return this;
+  }
+
+  /// <summary>Stands a constructed vessel before the control and drives the transmission.</summary>
+  public ConverterRig WithVessel() {
+    SaveRegistry.Instance.Wire(World);
+    Block block = SaveFixtures.ShippedBehaviors(
+      TestBlocks.Configure(
+        new BlockConverterBessemer(),
+        "smex:converterbessemer-north",
+        20,
+        ("side", "north")
+      ),
+      "smex/assets/smex/blocktypes/converter/bessemer.json"
+    );
+    var vessel = new BlockEntityConverterBessemer();
+    SaveFixtures.Stand(World, GlobalPos((0, 0, 2)), block, vessel);
+    SaveFixtures.CompleteConstruction(vessel, World);
+    Built();
+    return SetMechPower(1f);
+  }
+
+  /// <summary>Marks the control's structure complete, as its monitor does some seconds after a load.</summary>
+  public ConverterRig Built() {
+    ReflectionHelpers.SetProperty(Control, "StructureComplete", true);
+    ReflectionHelpers.Invoke(Control, "UpdateStructureRotation");
+    return this;
+  }
+
+  /// <summary>Fills the vessel with <paramref name="units"/> of iron at <paramref name="temp"/>.</summary>
+  public ConverterRig Charge(int units, float temp) {
+    ReflectionHelpers.SetField(
+      Control,
+      "_content",
+      MetalStack(World, Iron, temp)
+    );
+    ReflectionHelpers.SetField(Control, "_contentUnits", units);
+    return this;
+  }
+
+  /// <summary>The converter with its vessel, blown while loaded; its figure is the seconds it has refined.</summary>
+  public LeftPlant Left() =>
+    new() {
+      World = World,
+      Machines = [ControlPos],
+      Returned = () => Built(),
+      Step = () => {
+        ChargeBlast();
+        World.Tick(1);
+        World.AdvanceBlockEntityTime(1000);
+      },
+      Figure = () => ProcessSeconds,
+    };
+
+  /// <summary>Whether the converter sees mechanical power from its transmission.</summary>
+  public bool HasPower => Control.HasPower();
+
+  private BlockPos GlobalPos((int x, int y, int z) l) =>
+    (BlockPos)ReflectionHelpers.Invoke(Control, "GetGlobalPos", l.x, l.y, l.z)!;
+
+  private BlockEntityMoltenCanal PlaceCell((int x, int y, int z) local, int id) {
+    BlockPos pos = GlobalPos(local);
+    var cell = new BlockEntityMoltenCanal {
+      Pos = pos.Copy(),
+      Block = TestBlocks.Configure(
+        new Block(),
+        "smex:moltencanal-straight-ns",
+        id,
+        ("type", "straight"),
+        ("orientation", "ns")
+      ),
+    };
+    World.Place(pos, cell.Block, cell);
+    World.Attach(cell);
+    return cell;
+  }
+
+  private static ItemStack MetalStack(
+    TestWorld world,
+    string code,
+    float temp
+  ) => MoltenMetal.CreateStack(world.World, code, temp)!;
+
+  /// <summary>Pours molten iron into the input canal cell (the furnace tap feeding the converter).</summary>
+  public ConverterRig PourIronToInput(int units, float temp = 1700f) {
+    Input.PushMetal(units, MetalStack(World, Iron, temp), World.World);
+    return this;
+  }
+
+  /// <summary>Charges the intake's gas network with blast (Air at <paramref name="atm"/> ≥ 2.5 atm).</summary>
+  public ConverterRig ChargeBlast(float atm = 3f) {
+    _blast.TryProduceGas(
+      atm * 30f,
+      20f,
+      "Air",
+      World.Accessor,
+      maxOutputPressure: atm
+    );
+    _blast.Settle();
+    return this;
+  }
+
+  /// <summary>The network tick after a draw: the pressure machines read moves to what the run holds now.</summary>
+  public ConverterRig SettleBlast() {
+    _blast.Settle();
+    return this;
+  }
+
+  /// <summary>Empties the intake's gas network, as a stopped blower leaves it.</summary>
+  public ConverterRig CutBlast() {
+    _blast.TryConsumeGas(float.MaxValue, World.Accessor);
+    _blast.Settle();
+    return this;
+  }
+
+  public ConverterRig Fill() => Invoke("TickFilling");
+
+  /// <summary>
+  /// One refining tick (consumes blast, holds temperature, advances the process clock). The blast
+  /// pressure is sampled the way the production tick samples it, so the rig reads the same intake
+  /// the machine would.
+  /// </summary>
+  public ConverterRig Refine() {
+    float pressure = (float)
+      ReflectionHelpers.Invoke(Control, "BlastPressure", 1f)!;
+    ReflectionHelpers.Invoke(Control, "TickNormal", 1f, pressure);
+    return this;
+  }
+
+  public ConverterRig Pour() => Invoke("TickPouring");
+
+  /// <summary>Jumps the refining clock to just before completion so the next <see cref="Refine"/> finishes it.</summary>
+  public ConverterRig FastForwardToAlmostDone() {
+    ReflectionHelpers.SetField(
+      Control,
+      "_processSeconds",
+      SmexValues.BessemerProcessDuration - 0.5f
+    );
+    return this;
+  }
+
+  private ConverterRig Invoke(string method) {
+    ReflectionHelpers.Invoke(Control, method, 1f);
+    return this;
+  }
+
+  public int ContentUnits =>
+    (int)ReflectionHelpers.GetField(Control, "_contentUnits")!;
+  public float ProcessSeconds =>
+    (float)ReflectionHelpers.GetField(Control, "_processSeconds")!;
+  public float BlastVolume => _blast.State?.Volume ?? 0f;
+
+  public string ContentCode =>
+    ReflectionHelpers.GetField(Control, "_content") is ItemStack s
+      ? s.Collectible.Code.ToString()
+      : "";
+}
+
+/// <summary>
+/// Models the cowper stove's regenerator cycle (handbook hot-blast article): a single stove
+/// <strong>charges</strong> its brick core from hot furnace exhaust piped to its intake, then
+/// <strong>discharges</strong> by passing cool blast air through it - the air leaves scorching hot
+/// (hot blast for the furnace tuyeres) and the core gives its heat up. Wires the stove's exhaust
+/// intake (charge), and the air passthrough + hot-air outlet it reads on discharge.
+/// </summary>
+internal sealed class CowperRig {
+  public readonly TestWorld World;
+  public readonly BlockEntityCowperStove Stove;
+
+  private readonly PipeNetwork _exhaust;
+  private readonly BlockEntityPipePassthrough _airIn;
+  private readonly PipeNetwork _airInNet;
+  private readonly PipeNetwork _hotOut;
+  private readonly PipeNetwork _spentOut;
+
+  public CowperRig() {
+    World = new TestWorld();
+    World.RegisterNetwork("pipe", sys => new PipeNetwork(sys));
+
+    var pos = new BlockPos(0, 8, 0);
+    Stove = Stand(World, pos);
+
+    // Charge side: a sealed exhaust run butted against the stove's south intake face.
+    _exhaust = SealedRunOn(pos, BlockFacing.SOUTH, 2);
+
+    // Discharge side: a cool-air passthrough at the stove's air-intake cell, and a hot-air outlet
+    // pipe at the hot-blast cell - both resolved from the stove's structure-local offsets.
+    BlockPos airInPos = GlobalPos(0, 1, 2);
+    var ptBlock = PipeTestWorld.MakePipe(orientation: "ns", id: 20);
+    _airIn = new BlockEntityPipePassthrough {
+      Pos = airInPos.Copy(),
+      Block = ptBlock,
+    };
+    World.Place(airInPos, ptBlock, _airIn);
+    World.Attach(_airIn);
+    World.AddNode(airInPos, "pipe");
+    ReflectionHelpers.SetProperty(
+      _airIn,
+      nameof(_airIn.NetworkSystem),
+      World.Networks
+    );
+    _airInNet = (PipeNetwork)World.NetworkAt(airInPos)!;
+
+    BlockPos hotOutPos = GlobalPos(0, 1, 0);
+    var outBlock = PipeTestWorld.MakePipe(orientation: "ns", id: 21);
+    var outBe = new BlockEntityPipe {
+      Pos = hotOutPos.Copy(),
+      Block = outBlock,
+    };
+    World.Place(hotOutPos, outBlock, outBe);
+    World.Attach(outBe);
+    World.AddNode(hotOutPos, "pipe");
+    // Attach (not Initialize) leaves NetworkSystem unset; the outlet needs it to produce into its net.
+    ReflectionHelpers.SetProperty(
+      outBe,
+      nameof(outBe.NetworkSystem),
+      World.Networks
+    );
+    _hotOut = (PipeNetwork)World.NetworkAt(hotOutPos)!;
+    _spentOut = SpentOutlet(World, Stove);
+  }
+
+  /// <summary>A built, cold stove at <paramref name="pos"/> that takes its exhaust from the south.
+  /// The cell itself is left to the caller.</summary>
+  public static BlockEntityCowperStove Stand(TestWorld world, BlockPos pos) {
+    var stove = new BlockEntityCowperStove {
+      Pos = pos,
+      Block = TestBlocks.Configure(
+        new Block(),
+        "smex:cowperstove-north",
+        1,
+        ("side", "north")
+      ),
+    };
+    SaveFixtures.ShippedFastForward(
+      stove.Block,
+      "smex/assets/smex/blocktypes/cowperstove/intake.json"
+    );
+    world.Attach(stove);
+    ReflectionHelpers.Invoke(stove, "UpdateStructureRotation");
+    // Prime the config-cached tunables Initialize would set (Initialize isn't run headlessly).
+    ReflectionHelpers.SetField(
+      stove,
+      "_intakeVolume",
+      SmexValues.CowperIntakeVolume
+    );
+    ReflectionHelpers.SetField(
+      stove,
+      "_factorDefault",
+      SmexValues.CowperHeatingSpeedDefault
+    );
+    ReflectionHelpers.SetField(
+      stove,
+      "_factorOtherCoal",
+      SmexValues.CowperHeatingSpeedOtherCoal
+    );
+    ReflectionHelpers.SetField(
+      stove,
+      "_factorAnthracite",
+      SmexValues.CowperHeatingSpeedAnthracite
+    );
+    ReflectionHelpers.SetField(
+      stove,
+      "_coolingSpeedExhaust",
+      SmexValues.CowperCoolingSpeedExhaust
+    );
+    ReflectionHelpers.SetField(
+      stove,
+      "_coolingSpeedAir",
+      SmexValues.CowperCoolingSpeedAir
+    );
+    ReflectionHelpers.SetField(
+      stove,
+      "_maxTemperature",
+      SmexValues.CowperMaxTemperature
+    );
+    ReflectionHelpers.SetProperty(stove, "StructureComplete", true);
+    ReflectionHelpers.SetField(stove, "_connectorFace", BlockFacing.SOUTH);
+    return stove;
+  }
+
+  /// <summary>Stands one pipe at the spent-exhaust outlet of <paramref name="stove"/> and returns
+  /// its run, 30 L at 1 atm.</summary>
+  public static PipeNetwork SpentOutlet(
+    TestWorld world,
+    BlockEntityCowperStove stove
+  ) {
+    var pos = (BlockPos)
+      ReflectionHelpers.Invoke(stove, "GetGlobalPos", 0, 0, 2)!;
+    var block = PipeTestWorld.MakePipe(orientation: "ns", id: 22);
+    var be = new BlockEntityPipe { Pos = pos.Copy(), Block = block };
+    world.Place(pos, block, be);
+    world.Attach(be);
+    world.AddNode(pos, "pipe");
+    ReflectionHelpers.SetProperty(be, nameof(be.NetworkSystem), world.Networks);
+    return (PipeNetwork)world.NetworkAt(pos)!;
+  }
+
+  private BlockPos GlobalPos(int x, int y, int z) =>
+    (BlockPos)ReflectionHelpers.Invoke(Stove, "GetGlobalPos", x, y, z)!;
+
+  /// <summary>A sealed 2-cell pipe run butted against <paramref name="face"/> of <paramref name="at"/>.</summary>
+  private PipeNetwork SealedRunOn(BlockPos at, BlockFacing face, int firstId) {
+    var pipe = PipeTestWorld.MakePipe(orientation: "ns", id: firstId);
+    BlockPos p1 = at.AddCopy(face);
+    BlockPos p2 = p1.AddCopy(face);
+    World.Place(p1, pipe);
+    World.Place(p2, pipe);
+    World.Place(
+      p2.AddCopy(face),
+      TestBlocks.Configure(new Block(), "game:rock", 98)
+    ); // far cap
+    World.Place(at, TestBlocks.Configure(new Block(), "game:rock", 99)); // near cap (stove cell)
+    World.AddNode(p1, "pipe");
+    World.AddNode(p2, "pipe");
+    return (PipeNetwork)World.NetworkAt(p1)!;
+  }
+
+  /// <summary>The stove on exhaust of <paramref name="exhaustTemp"/> deg C, its core at
+  /// <paramref name="core"/> deg C and its spent exhaust drawn off each second; its figure is the heat of the
+  /// core.</summary>
+  public LeftPlant Left(float exhaustTemp, float core = 20f) {
+    SaveRegistry.Instance.Wire(World);
+    BlockPos at = Stove.Pos;
+    World.Place(at, Stove.Block, Stove);
+    ReflectionHelpers.SetField(Stove, "_internalTemperature", core);
+    return new LeftPlant {
+      World = World,
+      Machines = [at],
+      Step = () => {
+        _exhaust.TryProduceGas(
+          60f,
+          exhaustTemp,
+          "Exhaust",
+          World.Accessor,
+          maxOutputPressure: 10f
+        );
+        _spentOut.TryConsumeGas(float.MaxValue, World.Accessor);
+        World.Tick(1);
+        World.AdvanceBlockEntityTime(1000);
+      },
+      Figure = () =>
+        (float)
+          ReflectionHelpers.GetField(
+            World.GetBlockEntity(at)!,
+            "_internalTemperature"
+          )!,
+    };
+  }
+
+  /// <summary>Charges the exhaust intake with hot furnace exhaust, then runs one production tick.</summary>
+  public CowperRig ChargeFromExhaust(float exhaustTemp, float litres = 60f) {
+    _exhaust.TryProduceGas(
+      litres,
+      exhaustTemp,
+      "Exhaust",
+      World.Accessor,
+      maxOutputPressure: 10f
+    );
+    Tick();
+    return this;
+  }
+
+  /// <summary>Valves the exhaust intake off (drains it), then runs one production tick.</summary>
+  public CowperRig CutExhaust() {
+    _exhaust.TryConsumeGas(float.MaxValue, World.Accessor);
+    Tick();
+    return this;
+  }
+
+  /// <summary>
+  /// Feeds cool blast air into the passthrough, then runs one production tick (discharge). The exhaust
+  /// line is valved off first (drained) - a stove only discharges while it is NOT taking exhaust, the
+  /// real two-stove charge/discharge swap.
+  /// </summary>
+  public CowperRig DischargeAir(float airTemp = 20f, float litres = 60f) {
+    _exhaust.TryConsumeGas(float.MaxValue, World.Accessor); // valve the exhaust off
+    _airInNet.TryProduceGas(
+      litres,
+      airTemp,
+      "Air",
+      World.Accessor,
+      maxOutputPressure: 3f
+    );
+    // The stove reads the passthrough's client-synced Volume/Medium/Temperature, so push the network
+    // state into those display fields (a broadcast) before the tick.
+    _airInNet.BroadcastUpdate(World.Accessor);
+    Tick();
+    return this;
+  }
+
+  /// <summary>
+  /// Both valves open: pumps fresh blast air into the passthrough AND hot exhaust into the intake on
+  /// the same tick - the genuine "mixing" misconfiguration the stove must refuse to charge through.
+  /// </summary>
+  public CowperRig MixAirAndExhaust(
+    float exhaustTemp = 1200f,
+    float airLitres = 60f,
+    float exhaustLitres = 60f
+  ) {
+    _airInNet.TryProduceGas(
+      airLitres,
+      20f,
+      "Air",
+      World.Accessor,
+      maxOutputPressure: 3f
+    );
+    _airInNet.BroadcastUpdate(World.Accessor);
+    _exhaust.TryProduceGas(
+      exhaustLitres,
+      exhaustTemp,
+      "Exhaust",
+      World.Accessor,
+      maxOutputPressure: 10f
+    );
+    Tick();
+    return this;
+  }
+
+  /// <summary>
+  /// Puts <paramref name="litres"/> of 20 C blast air into the passthrough, as the blowers deliver
+  /// it, and settles the run as a network tick would leave it. Does not tick the stove.
+  /// </summary>
+  public CowperRig FeedAir(float litres) {
+    _airInNet.TryProduceGas(
+      litres,
+      20f,
+      "Air",
+      World.Accessor,
+      maxOutputPressure: 3f
+    );
+    _airInNet.Settle();
+    _airInNet.BroadcastUpdate(World.Accessor);
+    return this;
+  }
+
+  /// <summary>Takes <paramref name="litres"/> out of the hot-air outlet's run, as a furnace drawing the blast.</summary>
+  public CowperRig DrawHotBlast(float litres) {
+    _hotOut.TryConsumeGas(litres, World.Accessor);
+    return this;
+  }
+
+  /// <summary>Fills the hot-air outlet's run to <paramref name="atm"/> with 900 C air, as a main backed up behind its furnace.</summary>
+  public CowperRig BackUpHotBlast(float atm) {
+    float max = _hotOut.Nodes.Count * ExlibValues.LitresPerPipe;
+    _hotOut.TryProduceGas(
+      atm * max - HotBlastVolume,
+      900f,
+      "Air",
+      World.Accessor,
+      maxOutputPressure: atm
+    );
+    _hotOut.Settle();
+    return this;
+  }
+
+  /// <summary>Valves the exhaust off and runs one production tick on what stands in the passthrough.</summary>
+  public CowperRig Blow() {
+    _exhaust.TryConsumeGas(float.MaxValue, World.Accessor);
+    Tick();
+    return this;
+  }
+
+  /// <summary>Whether the spent-exhaust outlet leads to a stack, which empties it before each tick.
+  /// True by default.</summary>
+  public bool SpentVented { get; set; } = true;
+
+  /// <summary>Runs one production tick on what stands in the runs.</summary>
+  public CowperRig Tick() {
+    if (SpentVented)
+      _spentOut.TryConsumeGas(float.MaxValue, World.Accessor);
+    ReflectionHelpers.Invoke(Stove, "OnProductionTick", 1f);
+    return this;
+  }
+
+  public PipeNetwork Exhaust => _exhaust;
+  public PipeNetwork AirIn => _airInNet;
+  public PipeNetwork HotOut => _hotOut;
+  public PipeNetwork SpentOut => _spentOut;
+
+  public float CoreTemperature =>
+    (float)ReflectionHelpers.GetField(Stove, "_internalTemperature")!;
+  public string HotBlastMedium => _hotOut.State?.MediumType ?? "";
+  public float HotBlastTemperature => _hotOut.State?.Temperature ?? 0f;
+  public float HotBlastVolume => _hotOut.State?.Volume ?? 0f;
+  public float AirInVolume => _airInNet.State?.Volume ?? 0f;
+}

@@ -103,6 +103,31 @@ public class PipeThroughflowTests {
     Assert.Equal(1f, Run(w).State!.SettledPressure, 3);
   }
 
+  // Fails when the blown litres cover the leak of a main above 1 atm: it stands at 2.4 atm while blown.
+  [Fact]
+  public void A_charged_main_opened_while_blown_runs_down_as_an_unblown_one() {
+    var blown = NewRun(shut: false);
+    var unblown = NewRun(shut: false);
+    foreach (TestWorld w in new[] { blown, unblown })
+      Run(w)
+        .RestoreState(
+          new PipeNetworkState {
+            Volume = 2.4f * 3f * IndustryValues.LitresPerPipe,
+            MediumType = "Air",
+          }
+        );
+
+    for (int i = 0; i < 4; i++) {
+      Blow(blown, 90f, 2.4f);
+      blown.Tick();
+      unblown.Tick();
+      Assert.Equal(Run(unblown).State!.Volume, Run(blown).State!.Volume, 3);
+    }
+    BlowTicks(blown, 10, 2.4f);
+
+    Assert.Equal(1f, Run(blown).State!.SettledPressure, 3);
+  }
+
   // Fails when the vented count drops the maxOutputPressure > 1 guard: a 1 atm feed reads as flow.
   [Fact]
   public void A_leaking_run_fed_at_one_atm_reads_only_its_fill() {

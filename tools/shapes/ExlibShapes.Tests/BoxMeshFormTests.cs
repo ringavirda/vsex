@@ -204,4 +204,89 @@ public class BoxMeshFormTests {
         .Order()
     );
   }
+
+  private static readonly string[] CutAway =
+  [
+    "Frame/Roof/PlateB1",
+    "Frame/Roof/PlateB2",
+    "Frame/Roof/PlateC1",
+    "Frame/Roof/PlateC2",
+    "Masonry/Top/Top3",
+    "Masonry/Top/Top4",
+  ];
+
+  // Fails when the mesh route drops built=, when the mesh leaves out no element a refit takes off, or when it adds none
+  // of a stage's own.
+  [Fact]
+  public async Task The_hollow_fire_is_drawn_with_each_stage_of_its_flue() {
+    using BoxServer app = BoxServer.Start(
+      new BoxProject(FixturePath.TreeRoot),
+      0,
+      null,
+      Source.Value
+    );
+    using var c = new HttpClient { BaseAddress = new Uri(app.Url) };
+    async Task<HashSet<string>> Drawn(string built) =>
+      [
+        .. JToken.Parse(
+          await c.GetStringAsync("/api/mesh/hollowfire?built=" + built)
+        )["quads"]!.Select(q => (string)q["path"]!),
+      ];
+    static string[] Under(IEnumerable<string> paths, params string[] roots) =>
+      [.. roots.Where(r => paths.Any(p => p == r || p.StartsWith(r + "/")))];
+    HashSet<string> plain = await Drawn("");
+    HashSet<string> mouth = await Drawn("iiex:flue/mouth");
+    HashSet<string> hood = await Drawn("iiex:flue/hood");
+    HashSet<string> irons = await Drawn("iiex:flue/irons");
+
+    Assert.Equal(CutAway, Under(plain, CutAway));
+    Assert.Empty(Under(mouth, CutAway));
+    Assert.Empty(Under(irons, CutAway));
+    string[] gone = [.. plain.Except(mouth)];
+    Assert.All(gone, p => Assert.Single(Under([p], CutAway)));
+    Assert.Contains("Frame/Roof/PlateB1a", mouth);
+
+    Assert.Empty(mouth.Except(hood));
+    Assert.All(
+      hood.Except(mouth),
+      p => Assert.Single(Under([p], "Masonry/Flue"))
+    );
+    Assert.NotEmpty(hood.Except(mouth));
+    Assert.Empty(hood.Except(irons));
+    Assert.All(
+      irons.Except(hood),
+      p => Assert.Single(Under([p], "Frame/FlueIrons"))
+    );
+    Assert.NotEmpty(irons.Except(hood));
+  }
+
+  // Fails when the compose route drops built=, or takes a stage no refit has.
+  [Fact]
+  public async Task The_hollow_fires_hood_has_boxes_from_its_own_stage() {
+    using BoxServer app = BoxServer.Start(
+      new BoxProject(FixturePath.TreeRoot),
+      0,
+      null,
+      Source.Value
+    );
+    using var c = new HttpClient { BaseAddress = new Uri(app.Url) };
+    async Task<string?[]> Ids(string built) =>
+      [
+        .. JToken.Parse(
+          await c.GetStringAsync("/api/compose/hollowfire?built=" + built)
+        )["cells"]!
+          .SelectMany(v => v["selection"]!)
+          .Select(v => (string?)v["id"])
+          .Distinct(),
+      ];
+    Assert.DoesNotContain("hood", await Ids(""));
+    Assert.DoesNotContain("hood", await Ids("iiex:flue/mouth"));
+    Assert.Contains("hood", await Ids("iiex:flue/hood"));
+    Assert.Contains("stopping", await Ids("iiex:flue/hood"));
+    Assert.Contains("stopping", await Ids("iiex:flue/irons"));
+    using HttpResponseMessage none = await c.GetAsync(
+      "/api/compose/hollowfire?built=iiex:flue/none"
+    );
+    Assert.Equal(400, (int)none.StatusCode);
+  }
 }

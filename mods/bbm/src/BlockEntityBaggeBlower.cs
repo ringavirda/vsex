@@ -13,6 +13,7 @@ using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 
 namespace BaggeBlower;
@@ -26,7 +27,8 @@ public class BlockEntityBaggeBlower
     IMpDriveHost,
     IMpEnergyConsumer,
     IMotionSource {
-  // Cells of the north frame, the ones the blocktype's fillerOffsets put the port and the pipe member on.
+  // Cells of the drawn hand's north frame, the ones its blocktype's fillerOffsets put the port and the pipe member on;
+  // the mirrored hand has them at the opposite x.
   private static readonly Vec3i ShaftCell = new(5, 0, 1);
   private static readonly Vec3i AirCell = new(0, 4, 0);
 
@@ -35,6 +37,8 @@ public class BlockEntityBaggeBlower
   // Full speed of the shaft: 30 turns a minute.
   private const float FullRadPerSecond = 30f * GameMath.TWOPI / 60f;
   private const float CeilingKPa = 6.9f;
+  private const float CeilingAtm =
+    1f + CeilingKPa / BlastOperatingPoint.AtmosphereKPa;
   private const float Efficiency = 0.625f;
   private const float BeatVolume = 0.4f;
   private const float BeatRange = 16f;
@@ -51,6 +55,9 @@ public class BlockEntityBaggeBlower
   [Persist("blowerSpeed")]
   private float _lastSpeed;
 
+  // The main on the air cell, as the last production tick left it.
+  private readonly PipeReadout _main;
+
   // Whole turns of the shaft as the client last drew it; null while the shaft stands or its run is not yet named.
   private long? _beat;
   private readonly BEBehaviorTurningParts _turning;
@@ -66,13 +73,16 @@ public class BlockEntityBaggeBlower
     _turning = new BEBehaviorTurningParts(this);
     _turning.UseParts([]);
     Behaviors.Add(_turning);
+    _main = new PipeReadout(this);
     _join = new MpDriveJoin(this, () => Cell(ShaftCell));
   }
+
+  private bool Mirrored => Block is BlockBaggeBlower { Mirrored: true };
 
   private BlockPos Cell(Vec3i local) =>
     ExOrientation.GlobalPos(
       Pos,
-      local.X,
+      Mirrored ? -local.X : local.X,
       local.Y,
       local.Z,
       ((BlockFilledMegastructure)Block).StructureAngle
@@ -128,11 +138,14 @@ public class BlockEntityBaggeBlower
     BlockPos air = Cell(AirCell);
     if (_drive.NetworkSystem?.GetNetworkAt(air) is not PipeNetwork main) {
       _loadNm = 0f;
+      _main.Read(null);
       return;
     }
 
-    // The air cell's node alone is an open connector, which loads nothing. The gauge is read before blowing.
-    float gauge = main.Nodes.Count < 2 ? 0f : BlastMain.GaugeKPa(main, 2f * dt);
+    // The air cell's node alone is an open connector, which loads nothing and shows no main. The gauge is read before
+    // blowing.
+    bool open = main.Nodes.Count < 2;
+    float gauge = open ? 0f : BlastMain.GaugeKPa(main, 2f * dt);
     _loadNm =
       GameMath.Clamp(gauge, 0f, CeilingKPa)
       * 1000f
@@ -145,28 +158,42 @@ public class BlockEntityBaggeBlower
       DeliveredPerSecond(speed) * dt,
       dt,
       HeatBody.AmbientAt(Api.World, Pos, ExlibValues.AmbientTemperature),
-      1f + CeilingKPa / BlastOperatingPoint.AtmosphereKPa
+      CeilingAtm
     );
+    _main.Read(open ? null : main.State);
   }
 
   // Litres of air a second at a shaft speed in rad/s.
   private static float DeliveredPerSecond(float speedRadS) =>
     speedRadS * LitresPerRadian;
 
-  /// <summary>Appends the air the finished machine blows and its share of full speed.</summary>
+  /// <summary>Appends the finished machine's readout: the main it blows into, as a pipe shows it, and its own work.</summary>
   public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc) {
     base.GetBlockInfo(forPlayer, dsc);
     if (!StructureStanding.Of(this).IsBuilt)
       return;
-    dsc.AppendLine(
-      _lastSpeed <= 0f
-        ? Lang.Get("iiex:blower-info-idle")
-        : Lang.Get(
-          "iiex:blower-info-blowing",
-          ExMeasure.FlowRate(DeliveredPerSecond(_lastSpeed)),
-          (int)(_lastSpeed / FullRadPerSecond * 100f)
-        )
+    _main.AppendTo(dsc);
+    BlowerReadout.Append(
+      dsc,
+      "iiex",
+      _main.Shown,
+      DeliveredPerSecond(_lastSpeed),
+      _lastSpeed / FullRadPerSecond,
+      CeilingAtm
     );
+  }
+
+  public override void ToTreeAttributes(ITreeAttribute tree) {
+    base.ToTreeAttributes(tree);
+    _main.ToTree(tree);
+  }
+
+  public override void FromTreeAttributes(
+    ITreeAttribute tree,
+    IWorldAccessor worldForResolving
+  ) {
+    base.FromTreeAttributes(tree, worldForResolving);
+    _main.FromTree(tree);
   }
 
   public override void Initialize(ICoreAPI api) {

@@ -39,8 +39,8 @@ describe("section pages", () => {
     const current = await readSection("current");
     expect(current.section).toBe("current");
     expect(current.pages.map((page) => [page.slug, page.title, page.kind, page.source])).toEqual([
-      ["Notes", "Release notes", "wiki", "legacy/wiki/Notes.md"],
-      ["Other", "Other", "wiki", "legacy/wiki/Other.md"]
+      ["Notes", "Release notes", "wiki", "wiki/pages/current/Notes.md"],
+      ["Other", "Other", "wiki", "wiki/pages/current/Other.md"]
     ]);
     expect(current.pages[0]?.headings.map((heading) => heading.id)).toEqual(["older"]);
     expect(existsSync(path.join(outDir, "modders", "section.json"))).toBe(false);
@@ -67,12 +67,12 @@ describe("section pages", () => {
   // Fails with the key-slug check in planSectionPages removed (no error, and
   // the page is written).
   it("refuses a section page whose slug is a key of the section", async () => {
-    await writeFile(path.join(workspace, "legacy/wiki/ppex.md"), "# Clash\n");
+    await writeFile(path.join(workspace, "wiki/pages/current/ppex.md"), "# Clash\n");
 
     const result = await build({ workspace, outDir, brandDir });
 
     expect(result.errors).toEqual([
-      "section page current/ppex takes the slug of a key: legacy/wiki/ppex.md"
+      "section page current/ppex takes the slug of a key: wiki/pages/current/ppex.md"
     ]);
     expect((await readSection("current")).pages.map((page) => page.slug)).toEqual(["Notes", "Other"]);
   });

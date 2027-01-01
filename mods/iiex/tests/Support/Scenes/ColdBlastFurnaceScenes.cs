@@ -1254,11 +1254,9 @@ internal sealed class BlastPlant {
     );
     world.AddNode(wall, "pipe");
     BlockPos run = Furnace.Structure.Cell(0, 2, -4);
-    world.Place(
-      run,
-      pipe,
-      new BlockEntityPipe { Pos = run.Copy(), Block = pipe }
-    );
+    var runPipe = new BlockEntityPipe { Pos = run.Copy(), Block = pipe };
+    world.Place(run, pipe, runPipe);
+    world.Attach(runPipe);
     world.AddNode(run, "pipe");
 
     var blowerBlock = TestBlocks.Configure(
@@ -1277,6 +1275,7 @@ internal sealed class BlastPlant {
     world.AddNode(blowerPos, "pipe");
     var member = new BlockEntityPipe { Pos = blastCell.Copy(), Block = pipe };
     world.Place(blastCell, pipe, member);
+    world.Attach(member);
     world.AddNode(blastCell, "pipe");
     world.Place(
       blastCell.NorthCopy(),

@@ -24,7 +24,7 @@ internal sealed class BeddingFloorRig {
   /// <summary>Vanilla gravel's resistance.</summary>
   public const float GravelResistance = 2.4f;
 
-  /// <summary>The structure filler's resistance, the scale the engine counts down from on a filler cell.</summary>
+  /// <summary>The structure filler's own resistance, which no break starts from while its principal stands.</summary>
   public const float FillerResistance = 45f;
 
   public const float GravelSpeed = 3f;
@@ -206,7 +206,7 @@ internal sealed class BeddingFloorRig {
     };
     hands.Player.CurrentBlockSelection.Returns(selection);
     Block struck = World.GetBlock(pos);
-    float remaining = struck.Resistance;
+    float remaining = struck.GetResistance(World.Accessor, pos);
     float seconds = 0f;
     for (int counter = 0; remaining > 0f && seconds < limit; counter++) {
       World.World.ElapsedMilliseconds.Returns((long)(seconds * 1000f));

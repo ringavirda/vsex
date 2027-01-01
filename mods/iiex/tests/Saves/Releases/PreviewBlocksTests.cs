@@ -77,6 +77,10 @@ public class PreviewBlocksTests {
     Block old
   ) => sys.ReplaceBlock(world.Accessor, pos, sys._remap[old.Code]);
 
+  /// <summary>Whether the preview's <paramref name="name"/>, "kind code", may leave the tree with no successor.</summary>
+  internal static bool IsAcceptedLoss(string name) =>
+    AcceptedLosses.Any(l => WildcardUtil.Match(l.Names, name));
+
   // Why a player loses what a listed name stood for; a name is matched by "<kind> <name>" as a wildcard.
   private static readonly (string Names, string Reason)[] AcceptedLosses =
   [
@@ -119,6 +123,14 @@ public class PreviewBlocksTests {
     (
       "blockentity iiex.BlockEntityPuddlingDamper",
       "The earlier puddling chimney top is gone; its damper's state goes with it."
+    ),
+    (
+      "block iiex:flue-bend-*",
+      "The bend is out of the release; a junction with four sides closed stands for it. Break it before updating."
+    ),
+    (
+      "block iiex:flue-tee-*",
+      "The tee is out of the release; a junction with three sides closed stands for it. Break it before updating."
     ),
   ];
 
@@ -179,11 +191,7 @@ public class PreviewBlocksTests {
         .Select(n => $"{n.Kind} {n.Code}")
         .ToList();
 
-      Assert.Empty(
-        lost.Where(n =>
-          !AcceptedLosses.Any(l => WildcardUtil.Match(l.Names, n))
-        )
-      );
+      Assert.Empty(lost.Where(n => !IsAcceptedLoss(n)));
       Assert.All(
         AcceptedLosses,
         l => Assert.Contains(lost, n => WildcardUtil.Match(l.Names, n))

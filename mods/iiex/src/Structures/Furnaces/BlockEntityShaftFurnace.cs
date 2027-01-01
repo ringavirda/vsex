@@ -2007,20 +2007,10 @@ public abstract class BlockEntityShaftFurnace : BlockEntityFurnaceCore {
       ThroatFlameMaxBurst * burn,
       mouth.Gravity
     );
-    var blow = new Vec3f(
-      (mouth.MinVel.X + mouth.MaxVel.X) / 2f,
-      0f,
-      (mouth.MinVel.Z + mouth.MaxVel.Z) / 2f
-    );
     if (mouth.Vent is { } vent)
       Vented(vent, burn);
-    else
-      Plume(
-        mouth.SmokeMin ?? mouth.Min,
-        mouth.SmokeMax ?? mouth.Max,
-        burn,
-        blow
-      );
+    else if (mouth.Rim is { } rim)
+      Plume(rim, rim.Y - mouth.Min.Y, burn);
 
     if (!ChargeDoorOpen || DoorMouthFace is not { } face)
       return;
@@ -2046,8 +2036,8 @@ public abstract class BlockEntityShaftFurnace : BlockEntityFurnaceCore {
 
   /// <summary>Where the throat's flame leaves, world coordinates, and the flame's velocity range in blocks a second.</summary>
   /// <param name="Life">How long a flame quad lives, in seconds.</param>
-  /// <param name="SmokeMin">Low corner of the box the smoke leaves; null leaves it from <paramref name="Min"/>.</param>
-  /// <param name="SmokeMax">High corner of the box the smoke leaves; null leaves it from <paramref name="Max"/>.</param>
+  /// <param name="Rim">The west north corner of the open chimney's bore at the height of its rim, which the smoke rises
+  /// through; null under a cap.</param>
   /// <param name="Gravity">The gravity effect on the flame; negative lifts it.</param>
   /// <param name="Vent">The gap under a cap the smoke and the tongues of flame leave by; null where nothing covers the
   /// chimney.</param>
@@ -2057,8 +2047,7 @@ public abstract class BlockEntityShaftFurnace : BlockEntityFurnaceCore {
     Vec3f MinVel,
     Vec3f MaxVel,
     float Life = 0.7f,
-    Vec3d? SmokeMin = null,
-    Vec3d? SmokeMax = null,
+    Vec3d? Rim = null,
     float Gravity = -0.02f,
     GapVent? Vent = null
   );
@@ -2068,7 +2057,7 @@ public abstract class BlockEntityShaftFurnace : BlockEntityFurnaceCore {
 
   /// <summary>The mouths the throat's flame and smoke leave by, one burst a flame tick taking each in turn: one at the
   /// stock surface of the throat column, its flame climbing the shaft to the chimney top and no higher while its
-  /// smoke starts just inside it. Never empty.</summary>
+  /// smoke rises through the bore under it. Never empty.</summary>
   public virtual IReadOnlyList<ThroatMouth> ThroatMouths() {
     BlockPos top = GlobalOf(new Vec3i(0, ChimneyTopY, 0));
     double surface = StockSurfaceY();
@@ -2083,8 +2072,7 @@ public abstract class BlockEntityShaftFurnace : BlockEntityFurnaceCore {
         new Vec3f(-0.1f, speed * 0.9f, -0.1f),
         new Vec3f(0.1f, speed * 1.1f, 0.1f),
         life,
-        new Vec3d(top.X + 0.3, top.Y - 0.4, top.Z + 0.3),
-        new Vec3d(top.X + 0.7, top.Y - 0.1, top.Z + 0.7)
+        top.ToVec3d()
       ),
     ];
   }
@@ -2107,40 +2095,28 @@ public abstract class BlockEntityShaftFurnace : BlockEntityFurnaceCore {
   public BlockFacing? DoorMouthFace =>
     ChargeDoorEntity?.Block is BlockShaftTop top ? top.DoorFace : null;
 
-  /// <summary>Dense black and grey smoke rising out of the box from <paramref name="min"/> to <paramref name="max"/>
-  /// in the vanilla coal smoke's look: black quads and grey ones in step, quantity following
-  /// <paramref name="air"/> (0 to 1), none at 0, drifting along <paramref name="blow"/>. Nothing while replaying.</summary>
-  private void Plume(Vec3d min, Vec3d max, float air, Vec3f blow) {
-    if (FastForward.Replaying)
-      return;
+  /// <summary>Dense black and grey smoke up the open bore of <paramref name="depth"/> blocks under <paramref name="rim"/> in the vanilla coal
+  /// smoke's look: black quads and grey ones in step, quantity following <paramref name="air"/> (0 to 1), none at 0.
+  /// Nothing while replaying.</summary>
+  private void Plume(Vec3d rim, double depth, float air) {
     float a = Math.Clamp(air, 0f, 1f);
-    float minQuantity = 3f * a;
-    float maxQuantity = 5f * a;
-    float minSize = 1f;
-    float maxSize = 2.5f;
-    PlumeQuads.Cap(ref minQuantity, ref maxQuantity, ref minSize, ref maxSize);
-    foreach (int color in new[] { ExParticles.CoalSmoke, ExParticles.Smoke }) {
-      ExParticles.Quads(
+    foreach (int color in new[] { ExParticles.CoalSmoke, ExParticles.Smoke })
+      PlumeQuads.BoreSmoke(
         Api!.World,
+        rim,
+        depth,
         color,
-        min,
-        max,
-        new Vec3f(-0.1f + (blow.X * 0.3f), 0.5f, -0.1f + (blow.Z * 0.3f)),
-        new Vec3f(0.1f + (blow.X * 0.9f), 1.2f, 0.1f + (blow.Z * 0.9f)),
-        minQuantity,
-        maxQuantity,
+        3f * a,
+        5f * a,
         4f,
-        -0.025f / 4,
-        minSize,
-        maxSize,
+        1f,
+        2.5f,
         EvolvingNatFloat.create(EnumTransformFunction.QUADRATIC, -4f),
-        new EvolvingNatFloat(EnumTransformFunction.LINEAR, 0.5f),
-        selfPropelled: true
+        new EvolvingNatFloat(EnumTransformFunction.LINEAR, 0.5f)
       );
-    }
   }
 
-  // Faint air out of the chimney: under a cap round its edge, else a little way up from where the smoke starts.
+  // Faint air out of the chimney: under a cap round its edge, else a little way up from just inside the rim.
   private void LeavingAir(ThroatMouth mouth) {
     if (mouth.Vent is { } vent)
       vent.Air(Api!.World, 2f, 3f);
@@ -2148,8 +2124,8 @@ public abstract class BlockEntityShaftFurnace : BlockEntityFurnaceCore {
       ExParticles.Quads(
         Api!.World,
         ExParticles.AirTint,
-        mouth.SmokeMin ?? mouth.Min,
-        mouth.SmokeMax ?? mouth.Max,
+        mouth.Rim?.AddCopy(0.3, -0.4, 0.3) ?? mouth.Min,
+        mouth.Rim?.AddCopy(0.7, -0.1, 0.7) ?? mouth.Max,
         new Vec3f(-0.08f, 0.3f, -0.08f),
         new Vec3f(0.08f, 0.6f, 0.08f),
         2f,

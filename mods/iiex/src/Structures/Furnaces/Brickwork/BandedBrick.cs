@@ -48,6 +48,18 @@ public static class BandedBrick {
   /// <summary>A corner of the thin stack, banded on the north and east.</summary>
   public const string ThinCorner = "thincorner";
 
+  /// <summary>A face of the course between a wide shaft and a narrow one, four steps of 4 voxels, banded on the north.</summary>
+  public const string Step = "step";
+
+  /// <summary>A corner of the stepped course, banded on the north and east.</summary>
+  public const string StepCorner = "stepcorner";
+
+  /// <summary>A face of the narrow shaft's last course, corbelled out twice over its band on the north.</summary>
+  public const string Head = "head";
+
+  /// <summary>A corner of the last course, banded on the north and east.</summary>
+  public const string HeadCorner = "headcorner";
+
   /// <summary>The refractory tiers, then fire brick, rough clinker and vanilla's eight brick course colours.</summary>
   public static readonly string[] Bricks =
   [
@@ -91,6 +103,10 @@ public static class BandedBrick {
     End,
     Thin,
     ThinCorner,
+    Step,
+    StepCorner,
+    Head,
+    HeadCorner,
   ];
 
   /// <summary>The side letters in the order a quarter turn takes them: a block turned 90 degrees faces west.</summary>
@@ -116,6 +132,7 @@ public static class BandedBrick {
       Plain or Lined or LinedCorner or LinedTop => 0,
       Face or Corner or CornerLeft or CornerRight or End => 1,
       LinedFace or Thin or ThinCorner => 1,
+      Step or StepCorner or Head or HeadCorner => 1,
       _ => throw new ArgumentException($"No banded brick kind '{kind}'."),
     };
 
@@ -158,6 +175,10 @@ public static class BandedBrick {
   /// <summary>Whether a kind has a refractory lining, one of <see cref="LinedKinds"/>.</summary>
   public static bool IsLined(string kind) => LinedKinds.Contains(kind);
 
+  /// <summary>Whether a kind wears the small band.</summary>
+  public static bool IsThin(string kind) =>
+    kind is Thin or ThinCorner or Step or StepCorner or Head or HeadCorner;
+
   /// <summary>The upright sides of a lined brick its lining is on: none for <see cref="LinedTop"/>, else across from <paramref name="side"/>, and on
   /// <see cref="LinedCorner"/> the one counterclockwise of it from above too.</summary>
   /// <param name="kind">One of <see cref="LinedKinds"/>.</param>
@@ -171,7 +192,7 @@ public static class BandedBrick {
     };
   }
 
-  /// <summary>Whether a kind is picked from a cell's neighbours; the door corners, the lined kinds and the thin kinds stay as placed.</summary>
+  /// <summary>Whether a kind is picked from a cell's neighbours; the door corners, the lined kinds and the small band's kinds stay as placed.</summary>
   public static bool IsPicked(string kind) =>
     kind is Plain or Face or Corner or End;
 

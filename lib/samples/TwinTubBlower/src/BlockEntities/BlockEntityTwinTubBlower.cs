@@ -10,7 +10,6 @@ using ExpandedLib.Motion;
 using ExpandedLib.Registries;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
-using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
@@ -171,16 +170,13 @@ public class BlockEntityTwinTubBlower : BlockEntityPipe {
     base.GetBlockInfo(forPlayer, dsc);
 
     float fraction = SpeedFraction(_lastSpeed);
-    dsc.AppendLine(
-      fraction <= 0f
-        ? Lang.Get("twintubblower:blower-info-idle")
-        : Lang.Get(
-          "twintubblower:blower-info-blowing",
-          ExMeasure.FlowRate(
-            TwinTubBlowerValues.TwinTubBlowerOutputPerSecond * fraction
-          ),
-          (int)(fraction * 100f)
-        )
+    BlowerReadout.Append(
+      dsc,
+      "twintubblower",
+      ShownRun,
+      TwinTubBlowerValues.TwinTubBlowerOutputPerSecond * fraction,
+      fraction,
+      GameMath.Max(1f, TwinTubBlowerValues.TwinTubBlowerMaxPressure)
     );
   }
 }

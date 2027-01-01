@@ -7,65 +7,69 @@ stages:
     - Rack and handles
 ---
 
-The engine lathe turns metal round and bores it true. The rolls, the chocks and the screws of the rolling mill are cut on it, so it comes before the mill. The line shaft turns the piece, and you feed the cutter by hand.
+The engine lathe cuts round parts and bores holes in the middle of them. The line shaft turns the piece, and you feed the cutter by hand. You need the lathe before the rolling mill, because the mill's rolls, screws and chocks (the blocks that hold the rolls) can only be made on it.
 
-The [Bagge Blowing Machine](/current/bbm/machines/blower/), a separate mod that needs this one, has parts cut on the lathe too.
+The [Bagge Blowing Machine](/current/bbm/machines/blower/) is a separate mod that needs this one. You cut some of its parts on the lathe too.
 
 :::before
-- The lathe diagram, and a vice bench with its leg vice for the castings.
-- The long flask and the floor flask.
-- A vanilla anvil for the rack bars, the crank handles, the lever and the cutter.
-- A hammer for the stages.
-- A line shaft that turns.
-- A steel machine cutter, smithed from one steel ingot.
+- The lathe diagram, and a vice bench with its leg vice for the castings
+- The long flask and the floor flask
+- A vanilla anvil for the rack bars, the crank handles, the lever and the cutter
+- A hammer for the stages
+- A line shaft that turns
+- A steel machine cutter, smithed from one steel ingot
 
-The lathe is six blocks long, two deep and two high. The line shaft joins it at ground level, at the end where the headstock and the gears stand. The turret stands out on one of the long sides, so keep that side clear to stand at.
+The lathe is six blocks long, two deep and two high. The line shaft joins it at ground level, at the end with the headstock and the gears. The turret sticks out on one of the long sides, so keep that side clear to stand on.
 :::
 
 :::build
-Make the frame at the vice bench and place it. The rest is paid on the frame with the hammer. Make the lathe spindle set first, also at the vice bench: the first stage takes it.
+Make the frame at the vice bench and place it. You build the rest on the frame with the hammer. Make the lathe spindle set at the vice bench before you start, because the first stage needs it.
 
-With the frame in your hand, sprint and right click moves the headstock and the shaft end to the other end of the bed. See [Turning a machine in your hand](/current/iiex/guide/building/).
+While you hold the frame, sprint and right click moves the headstock and the shaft end to the other end of the bed. See [Turning a machine in your hand](/current/iiex/guide/building/).
 :::
 
 :::run
-1. **Fit the cutter.** Right click the tool holder with it.
-2. **Mount a short piece.** Right click the chuck with a bush blank, a bevel gear blank, a screw box blank or a chock.
-3. **Or mount a long one.** A rod, a screw blank or a roller blank is held at both ends. Right click the tailstock with the piece first, and the tailstock moves to its length. Then right click the chuck with it.
-4. **Choose the roll.** A roller blank can become any of five rolls. Hold the diagram of the one you want in your off hand when you begin the cut. The diagram is not used up.
-5. **Cut.** Hold right click on the turret, or on the handwheel of the tailstock. The cut goes on while you hold and the shaft turns, and a faster shaft cuts faster. When you let go, the piece keeps its progress, and it keeps it too if the lathe is broken.
+1. **Fit the cutter.** Right click the tool post with it.
+2. **Mount a short piece.** Right click the chuck with a bush blank, a bevel gear blank, a screw box blank, a chock or the body of a cast stop valve.
+3. **Or mount a long one.** A rod, a screw blank or a roller blank has to be held at both ends. Right click the tailstock with the piece first, and the tailstock moves to fit its length. Then right click the chuck with it.
+4. **Choose the roll.** You can make a roller blank into any of five rolls. Hold the diagram of the one you want in your off hand when you start the cut. You keep the diagram.
+5. **Cut.** Hold right click on the turret, or on the handwheel of the tailstock. The lathe cuts for as long as you hold and the shaft turns, and a faster shaft cuts faster. If you let go, or if the lathe is broken, the piece keeps the work you've done on it.
 
    > Lathe
    >
    > :msg[exlib:machine-tool-info-cutting]{0=turning 1=40}
-6. **Take the piece.** When it is done, right click the chuck with an empty hand.
+6. **Take the piece.** When it's done, right click the chuck with an empty hand.
 
    > Lathe
    >
    > :msg[exlib:machine-tool-info-done]{0="Turned iron rod"}
-7. **Clear the chips.** Right click the bed with an empty hand. Iron and cast iron cuttings go back into the cupola as scrap.
+7. **Clear the chips.** Right click the bed with an empty hand. You can melt iron and cast iron cuttings in the cupola as scrap.
 
-A steel cutter lasts 600 jobs. A worn-out cutter drops among the chips. To take a cutter out before that, hold nothing, then sneak and right click the tool holder. To send the tailstock home, take the piece out, then sneak and right click the tailstock with an empty hand.
+A steel cutter lasts 600 jobs. When it's worn out, it drops among the chips. To take a cutter out before that, sneak and right click the tool post with an empty hand.
+
+To send the tailstock back to its end, take the piece out, then sneak and right click the tailstock with an empty hand.
 :::
 
 :::wrong
-- :msg[game:placefailure-entityintersecting] You or an animal stand where it would go. Step aside.
+- :msg[game:placefailure-entityintersecting] You or an animal is standing in the way. Step aside.
 
 ### The piece does not go in
 
-- :msg[game:ingameerror-iiex-lathe-setfirst] Long pieces need the tailstock.
-- :msg[game:ingameerror-iiex-lathe-occupied] Right click the chuck with an empty hand.
-- :msg[game:ingameerror-iiex-lathe-nojob-bench]{0="this piece"} Not every casting is lathe work.
+- :msg[game:ingameerror-iiex-lathe-setfirst] This is a long piece, so right click the tailstock with it first.
+- :msg[game:ingameerror-iiex-lathe-occupied] Take the old piece out first. Right click the chuck with an empty hand.
+- :msg[game:ingameerror-iiex-lathe-nojob-bench]{0="this piece"} The lathe can't work this piece. Try the vice bench.
 
 ### Nothing is cut
 
-- :msg[exlib:machine-tool-info-nodrive] The shaft stands still. Go back along the line to the wheel.
+- :msg[exlib:machine-tool-info-nodrive] The shaft isn't turning. Follow the line back to the wheel to find out why.
+- :msg[exlib:machine-tool-info-overload] The wheel does drive the shaft, but the machines on the line need more than it gives, so everything on it stands still. Stop one of the other machines, or add another wheel.
 - :msg[exlib:machine-tool-info-notool] Fit a cutter.
-- :msg[exlib:machine-tool-needs-diagram]{0="Flat top roller diagram, Flat bottom roller diagram, ..."} Hold the diagram of the roll you want, then begin the cut again.
-- :msg[iiex:lathe-info-bedfull] Right click the bed with an empty hand and take the cuttings.
-- :msg[exlib:machine-tool-info-held]{0=turning 1=40} You have let go. Hold right click on the turret again.
+- :msg[exlib:machine-tool-needs-diagram]{0="Flat top roller diagram, Flat bottom roller diagram, ..."} Hold the diagram of the roll you want in your off hand, then start the cut again.
+- :msg[iiex:lathe-info-bedfull] Right click the bed with an empty hand to take the cuttings.
+- :msg[iiex:lathe-info-bedother]{0="Iron cuttings"} The bed keeps the cuttings of one metal at a time, so you need to take these before you cut another. Right click the bed with an empty hand.
+- :msg[exlib:machine-tool-info-held]{0=turning 1=40} You let go of the button. Hold right click on the turret again.
 
 ### The tailstock stays
 
-- :msg[game:ingameerror-iiex-lathe-homemounted] A mounted piece holds it.
+- :msg[game:ingameerror-iiex-lathe-homemounted] It's still holding a piece. Take the piece out first.
 :::

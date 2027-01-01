@@ -48,7 +48,7 @@ public static class RepoPaths {
 
   /// <summary>The folder of an exlib mod for a repository that holds none: <c>exlib</c> in the test output, which the
   /// ExpandedLib.Testing package copies there, else the <c>lib/src/ExpandedLib</c> of the checkout this harness was
-  /// built beside; null when neither holds exlib's assets.</summary>
+  /// built beside, which a Release build does not name; null when neither holds exlib's assets.</summary>
   internal static string? ExlibSource =>
     ExlibFolder(
       AppContext.BaseDirectory,

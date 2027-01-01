@@ -1,0 +1,1 @@
+These are the blades of the [nail machine](/current/iiex/machines/nailcutter/), which cuts [nail plates](/current/iiex/materials/nailplate/) into nails. The machine does nothing without them. You make a pair in the hand grid from one iron plate and one steel plate.

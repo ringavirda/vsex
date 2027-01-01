@@ -110,6 +110,53 @@ public class StepTests {
     );
   }
 
+  /// <summary>Fails when a fill with <c>update</c> does not tell the neighbours of a filled cell, tells them before the
+  /// box stands, or tells them of a cell that held the block before.</summary>
+  [Fact]
+  public void A_fill_tells_the_neighbours_of_each_cell_it_set() {
+    var fixture = new LiveFixture();
+    fixture.Test.Place(new BlockPos(101, 50, 100), fixture.Stone);
+    var told = new List<BlockPos>();
+    fixture
+      .Test.Accessor.When(a =>
+        a.TriggerNeighbourBlockUpdate(Arg.Any<BlockPos>())
+      )
+      .Do(ci => {
+        Assert.Equal(
+          fixture.Stone.Id,
+          fixture.Test.GetBlock(new BlockPos(102, 50, 100)).Id
+        );
+        told.Add(ci.Arg<BlockPos>().Copy());
+      });
+    fixture.Run(
+      Steps(
+        """[{ "fill": { "code": "game:stone", "from": [0, 0, 0], "to": [2, 0, 0], "update": true } }]"""
+      )
+    );
+    Assert.Equal(
+      [new BlockPos(100, 50, 100), new BlockPos(102, 50, 100)],
+      told
+    );
+  }
+
+  /// <summary>Fails when a fill without <c>update</c> tells a neighbour.</summary>
+  [Fact]
+  public void A_fill_without_update_tells_no_neighbour() {
+    var fixture = new LiveFixture();
+    fixture.Run(
+      Steps(
+        """[{ "fill": { "code": "game:stone", "from": [0, 0, 0], "to": [1, 0, 0] } }]"""
+      )
+    );
+    Assert.Equal(
+      fixture.Stone.Id,
+      fixture.Test.GetBlock(new BlockPos(101, 50, 100)).Id
+    );
+    fixture
+      .Test.Accessor.DidNotReceive()
+      .TriggerNeighbourBlockUpdate(Arg.Any<BlockPos>());
+  }
+
   /// <summary>Fails when a wait ends a tick late (V39).</summary>
   [Fact]
   public void A_wait_of_seconds_yields_until_the_clock_has_run_that_long() {

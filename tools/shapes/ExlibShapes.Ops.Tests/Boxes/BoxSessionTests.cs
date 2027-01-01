@@ -111,6 +111,82 @@ public class BoxSessionTests {
     );
   }
 
+  // Fails when the cells are sorted unstably, which loses the file's order past 16 cells, or when the draft puts a
+  // cell's boxes into the entry that stands at the same position rather than at the same offset.
+  [Fact]
+  public void A_draft_of_many_cells_reopens_as_it_was_edited() {
+    using var f = new BoxFixture(true);
+    string path = Path.Combine(
+      f.Root,
+      "mods/iiex/assets/iiex/layouts/furnace/cupolatop.json"
+    );
+    JObject layout = JObject.Parse(File.ReadAllText(path));
+    var cells = (JArray)layout["cells"]!;
+    Assert.True(cells.Count >= 18);
+    JToken principal = cells[0];
+    principal.Remove();
+    cells.Add(principal);
+    JToken gone = cells[5];
+    var empty = new JObject {
+      ["at"] = gone["at"]!.DeepClone(),
+      ["emptied"] = true,
+    };
+    gone.Replace(empty);
+    ((JArray)layout["stages"]!).Add(
+      new JObject { ["name"] = "iiex:flue/hood", ["elements"] = new JArray() }
+    );
+    JToken refit = cells[6];
+    var held = new JObject {
+      ["at"] = refit["at"]!.DeepClone(),
+      ["emptied"] = true,
+      ["collision"] = JArray.Parse(
+        """[{"box": [0, 0, 0, 4, 4, 4], "stage": "iiex:flue/hood"}]"""
+      ),
+      ["selection"] = JArray.Parse(
+        """[{"box": [0, 0, 0, 4, 4, 4], "stage": "iiex:flue/hood"}]"""
+      ),
+    };
+    refit.Replace(held);
+    File.WriteAllText(path, layout.ToString());
+    string goldenPath = Path.Combine(
+      f.Root,
+      "mods/iiex/tests/goldens/iiex/blocktypes/furnace/cupolatop.json"
+    );
+    JObject golden = JObject.Parse(File.ReadAllText(goldenPath));
+    golden["entityBehaviors"]![0]!["properties"]!["refits"] = JArray.Parse(
+      """[{"name": "iiex:flue", "stages": [{"name": "hood"}]}]"""
+    );
+    File.WriteAllText(goldenPath, golden.ToString());
+    static string At(JToken c) =>
+      c["at"]!.ToString(Newtonsoft.Json.Formatting.None);
+    static string[] Order(BoxDoc d) =>
+      [.. d.Cells.Select(c => $"[{c.X},{c.Y},{c.Z}]")];
+    string[] wanted = [At(principal), .. cells.SkipLast(1).Select(At)];
+
+    BoxSession s = Top(f);
+    s.Apply(
+      "setFace",
+      Args($$"""{"uid": "{{Body(s.Doc).Uid}}", "face": "x2", "value": 3}""")
+    );
+    BoxSession again = Top(f);
+
+    Assert.True(again.Dirty);
+    Assert.Equal(wanted, Order(again.Doc));
+    Assert.Equal(LayoutDoc.Snapshot(s.Doc), LayoutDoc.Snapshot(again.Doc));
+    JToken drafted = JObject.Parse(File.ReadAllText(again.DraftPath!))[
+      "cells"
+    ]!.Single(c => At(c) == At(empty));
+    Assert.True((bool?)drafted["emptied"]);
+    JToken refitted = JObject.Parse(File.ReadAllText(again.DraftPath!))[
+      "cells"
+    ]!.Single(c => At(c) == At(held));
+    Assert.True((bool?)refitted["emptied"]);
+    Assert.Equal(
+      "iiex:flue/hood",
+      (string?)refitted["collision"]![0]!["stage"]
+    );
+  }
+
   // Fails when the draft is written anywhere but under the checkout's .exmod folder.
   [Fact]
   public void A_draft_stands_under_the_checkouts_exmod_folder() {

@@ -1,0 +1,3 @@
+With two pulleys and a [[belt]] you can carry power from one cast iron shaft to another beside it. There are two sizes: size 1 is one metre across and size 2 is two metres.
+
+You cast a size 1 pulley whole in the [floor flask](/current/iiex/stations/floorflask/). Size 2 is too big for that, so you cast two halves in the [long flask](/current/iiex/stations/longflask/) and bolt them together at the [[vice bench]] with a wrench and six bolts. After that both need a hole for the shaft and a slot for the key, which you can both make by hand at the [[vice bench]]. You can also drill the hole on the [drilling machine](/current/iiex/machines/drillingpress/) and then cut the slot on the [shaping machine](/current/iiex/machines/shaper/).

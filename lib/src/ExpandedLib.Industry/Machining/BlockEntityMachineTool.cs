@@ -139,8 +139,8 @@ public abstract class BlockEntityMachineTool
 
   // The axis this block is mirrored across as the mirrored hand of a two-handed block; null for any other block.
   private EnumAxis? MirrorAxis =>
-    Block?.GetBehavior<BlockBehaviorExSideChoice>() is { } hands
-    && Block.Variant?[hands.VariantKey] == hands.Mirror
+    Block?.GetBehavior<BlockBehaviorExSideChoice>()
+      is { IsMirrored: true } hands
       ? hands.Face.Axis
       : null;
 
@@ -774,6 +774,7 @@ public abstract class BlockEntityMachineTool
       return false;
     _running = true;
     SyncPiece();
+    Judge(ReadDrive());
     MarkDirty();
     return true;
   }
@@ -870,6 +871,7 @@ public abstract class BlockEntityMachineTool
       );
     if (!_running) {
       _running = true;
+      Judge(ReadDrive());
       changed = true;
     }
     if (changed)
@@ -935,7 +937,7 @@ public abstract class BlockEntityMachineTool
       || MachineCut.Energy(job, step.Motion, Materials) <= 0f
     )
       return 0f;
-    return Evaluate(job, kind, step, 1f) == MachineCutVerdict.Ready
+    return Evaluate(job, kind, step, 1f, 0f) == MachineCutVerdict.Ready
       ? MachineCut.LoadTorque(kind, step, true)
       : 0f;
   }
@@ -1126,7 +1128,11 @@ public abstract class BlockEntityMachineTool
       [
         .. cut
           .Offered.Where(o => o.Job.Fixture is not null)
-          .Select(o => Stack(o.Job.Fixture!, 1)?.GetName() ?? o.Job.Fixture!),
+          .Select(o =>
+            Stack(o.Job.Fixture!, 1) is { } fixture
+              ? ForeignAsk.NameOf(fixture)
+              : o.Job.Fixture!
+          ),
       ]
       : [];
 
@@ -1163,11 +1169,12 @@ public abstract class BlockEntityMachineTool
     MachiningJob? job,
     MachineKind kind,
     MachineKindStep? step,
-    float speed
+    float speed,
+    float driveNm
   ) {
     if (AwaitsTurn)
       return MachineCutVerdict.TurnDue;
-    return MachineCut.Verdict(
+    MachineCutVerdict verdict = MachineCut.Verdict(
       job,
       kind,
       ToolSpec(),
@@ -1175,6 +1182,27 @@ public abstract class BlockEntityMachineTool
       job is null || ChipsAccept(job.Byproducts),
       speed
     );
+    return verdict == MachineCutVerdict.NoDrive && driveNm > 0f
+      ? MachineCutVerdict.Overloaded
+      : verdict;
+  }
+
+  // Takes the verdict of the mounted piece against the drive; true when it changed. A node on no run keeps the last.
+  private bool Judge(MpRunReading drive) {
+    if (drive == MpRunReading.None || Kind is not { } kind)
+      return false;
+    (MachiningJob? job, MachineKindStep? step) = CurrentJob();
+    MachineCutVerdict verdict = Evaluate(
+      job,
+      kind,
+      step,
+      MathF.Abs(drive.SpeedRadS),
+      drive.DriveNm
+    );
+    if (verdict == _verdict)
+      return false;
+    _verdict = verdict;
+    return true;
   }
 
   private bool SyncPiece() {
@@ -1210,12 +1238,13 @@ public abstract class BlockEntityMachineTool
   /// false.</returns>
   protected virtual bool BeforeCut(float dt) => true;
 
-  // The drive as block info and the client read it, synced when what they show of it changes.
+  // The drive as block info and the client read it, synced when what they show of it changes. _driveNm is the torque
+  // to spare on a turning run and the drive's own on a standing one.
   private void ReadDriveForInfo() {
     MpRunReading drive = ReadDrive();
     bool driven = drive.SpeedRadS != 0f;
     float driveRadS = MathF.Abs(drive.SpeedRadS);
-    float driveNm = driven ? drive.AvailableTorqueNm : 0f;
+    float driveNm = driven ? drive.AvailableTorqueNm : drive.DriveNm;
     if (
       driven != _driven
       || MathF.Round(Rpm(driveRadS)) != MathF.Round(Rpm(_driveRadS))
@@ -1263,7 +1292,10 @@ public abstract class BlockEntityMachineTool
     ReadDriveForInfo();
     if (!BeforeCut(dt)) {
       ForgetAngle();
-      if (SetCutting(false))
+      bool told = SetCutting(false);
+      if (_running)
+        told |= Judge(ReadDrive());
+      if (told)
         MarkDirty();
       return;
     }
@@ -1285,13 +1317,9 @@ public abstract class BlockEntityMachineTool
     float speed = MathF.Abs(reading.SpeedRadS);
 
     (MachiningJob? job, MachineKindStep? step) = CurrentJob();
-    MachineCutVerdict verdict = Evaluate(job, kind, step, speed);
-    if (verdict != _verdict) {
-      _verdict = verdict;
-      changed = true;
-    }
+    changed |= Judge(reading);
     bool cutting = false;
-    if (verdict == MachineCutVerdict.Ready) {
+    if (_verdict == MachineCutVerdict.Ready) {
       float? turnAt = _turned ? null : job!.TurnAt;
       float energy = MachineCut.GameEnergy(job!, step!, Materials);
       if (energy <= 0f) {
@@ -1592,8 +1620,24 @@ public abstract class BlockEntityMachineTool
   /// <c>{0}</c>.</summary>
   protected virtual string TurnInfoKey => "exlib:machine-tool-info-turn";
 
+  /// <summary>The lang key of the info line for a chips slot that has no room for the job's byproducts; it takes no
+  /// values.</summary>
+  protected virtual string ChipsInfoKey => "exlib:machine-tool-info-chips";
+
+  /// <summary>The lang key of the info line for a chips slot that holds another item than the job's byproducts, which
+  /// takes that item's name as <c>{0}</c>.</summary>
+  protected virtual string OtherChipsInfoKey =>
+    "exlib:machine-tool-info-chips-other";
+
+  private (string Key, object[] Args) ChipsEntry(MachiningJob job) =>
+    Inventory[ChipsSlot].Itemstack is { Collectible: not null } held
+    && Stack(job.Byproducts[0].Code, 1) is { } own
+    && !held.Collectible.Equals(own.Collectible)
+      ? (OtherChipsInfoKey, [ForeignAsk.NameOf(held)])
+      : (ChipsInfoKey, []);
+
   /// <summary>The block-info line for the mounted piece: the step and its percent, or its stroke count on a stroke job, that it waits to be turned over, why the machine will not cut it, that it is a finished piece to take out, or that no job takes it here.
-  /// A machine not cutting is judged against the drive of the last cut tick: a still or missing drive reads as no drive.
+  /// A machine not cutting is judged against the drive of the last cut tick: a missing drive reads as no drive, a standing one that gives torque as overloaded.
   /// With the work slot empty and the drive turning at the last cut tick, it names what the machine waits for: a piece, a tool
   /// when none is fitted, and the feed control held on a held kind.</summary>
   /// <returns>The line, or null when the block names no kind, the work slot is empty and the drive stands, the piece's
@@ -1622,12 +1666,12 @@ public abstract class BlockEntityMachineTool
     if (job is null || step is null)
       return (
         MadeHere(held) ? DoneInfoKey : "exlib:machine-tool-info-nojob",
-        [held.GetName()]
+        [ForeignAsk.NameOf(held)]
       );
 
     MachineCutVerdict verdict = _running
       ? _verdict
-      : Evaluate(job, kind, step, _driven ? 1f : 0f);
+      : Evaluate(job, kind, step, _driven ? 1f : 0f, _driveNm);
     return verdict switch {
       MachineCutVerdict.NoTool => ("exlib:machine-tool-info-notool", []),
       MachineCutVerdict.WrongTool => (
@@ -1642,9 +1686,10 @@ public abstract class BlockEntityMachineTool
         "exlib:machine-tool-info-nofixture",
         [string.Join(" / ", DiagramsNeeded())]
       ),
-      MachineCutVerdict.ChipsFull => ("exlib:machine-tool-info-chips", []),
+      MachineCutVerdict.ChipsFull => ChipsEntry(job),
       MachineCutVerdict.NoDrive => ("exlib:machine-tool-info-nodrive", []),
-      MachineCutVerdict.TurnDue => (TurnInfoKey, [held.GetName()]),
+      MachineCutVerdict.Overloaded => ("exlib:machine-tool-info-overload", []),
+      MachineCutVerdict.TurnDue => (TurnInfoKey, [ForeignAsk.NameOf(held)]),
       _ => (
         (
           _running ? "exlib:machine-tool-info-cutting"

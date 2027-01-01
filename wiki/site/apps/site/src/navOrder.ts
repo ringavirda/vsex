@@ -21,23 +21,17 @@ export function sidebarOrder(index: PageIndex, slug?: string): NavNode[] {
   return activeTab(index, slug)?.nav ?? index.nav;
 }
 
-// The plant page stands in no tab; the guide's sidebar lists it under the goal of the step that builds its furnace.
-export const PLANT_SLUG = "Blast-furnace-plant";
-const PLANT_STEP = "guide/blastfurnace";
-
 // The guide's sidebar: a group for each goal, each step numbered by its place in the whole guide. Undefined for a
 // key whose guide names no goals.
 export function guideOrder(index: PageIndex): NavNode[] | undefined {
   if (index.guide === undefined) return undefined;
   const titleOf = (slug: string): string => index.pages.find((page) => page.slug === slug)?.title ?? slug;
-  const plant = index.pages.some((page) => page.slug === PLANT_SLUG);
   let step = 0;
   return index.guide.map((stage) => {
     const children: NavNode[] = stage.slugs.map((slug) => {
       step += 1;
       return { slug, title: `${step}. ${titleOf(slug)}`, children: [] };
     });
-    if (plant && stage.slugs.includes(PLANT_STEP)) children.push({ slug: PLANT_SLUG, title: titleOf(PLANT_SLUG), children: [] });
     return { title: stage.title, children };
   });
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
@@ -18,9 +17,7 @@ internal sealed record LeaningPlace(
 );
 
 /// <summary>The register of leaning places: a cold blast furnace's hearth part claims the cells of its wall that
-/// lean, one register a game side, by world position and dimension. Claims are written under a lock, and each
-/// write swaps in a new immutable snapshot, so <see cref="At"/> takes no lock and is safe on the tesselation
-/// thread.</summary>
+/// lean. <see cref="At"/> takes no lock and is safe on the tesselation thread.</summary>
 internal static class LeaningWall {
   /// <summary>The lowest course that leans, over the hearth part's principal.</summary>
   public const int FirstCourse = 4;
@@ -31,7 +28,7 @@ internal static class LeaningWall {
     Places
   );
 
-  private static readonly object Gate = new();
+  private static readonly HearthClaims<LeaningPlace> Claims = new();
 
   /// <summary>The cells over the second leaning course's ring, as offsets from the principal of a north-facing
   /// hearth part: the ledges weather snow would lie on.</summary>
@@ -40,89 +37,50 @@ internal static class LeaningWall {
       .Value.Where(p => p.At.Y == FirstCourse + 1)
       .Select(p => new Vec3i(p.At.X, p.At.Y + 1, p.At.Z));
 
-  private static readonly Dictionary<
-    (EnumAppSide Side, int X, int Y, int Z),
-    int
-  > Claims = [];
-
-  private static volatile FrozenDictionary<
-    (EnumAppSide Side, int X, int Y, int Z),
-    LeaningPlace?
-  > _places = FrozenDictionary<
-    (EnumAppSide Side, int X, int Y, int Z),
-    LeaningPlace?
-  >.Empty;
-
   /// <summary>Claims the leaning places of the furnace on the hearth part at <paramref name="hearth"/> on
   /// <paramref name="api"/>'s side, replacing that hearth's earlier claim. On the client the places are marked for
   /// a redraw.</summary>
   /// <param name="angle">The structure's turn in degrees, a quarter turn.</param>
   public static void Claim(ICoreAPI api, BlockPos hearth, int angle) {
-    lock (Gate) {
-      Claims[Key(api.Side, hearth)] = angle;
-      Publish();
-    }
-    Redraw(api, hearth, angle);
+    (Vec3i At, LeaningPlace Place)[] places =
+    [
+      .. Drawn.Value.Select(p =>
+        (
+          ExOrientation.RotateOffset(p.At, angle),
+          new LeaningPlace(
+            p.At.Y - FirstCourse,
+            [.. p.Outward.Select(f => ExOrientation.RotateFacing(f, angle))]
+          )
+        )
+      ),
+    ];
+    Claims.Claim(api.Side, hearth, places);
+    Redraw(api, hearth, places.Select(p => p.At));
   }
 
   /// <summary>Lets go of the places claimed by the hearth part at <paramref name="hearth"/> on
   /// <paramref name="api"/>'s side and, on the client, marks them for a redraw. Does nothing for a hearth that
   /// claimed none.</summary>
-  public static void Release(ICoreAPI api, BlockPos hearth) {
-    int angle;
-    lock (Gate) {
-      if (!Claims.Remove(Key(api.Side, hearth), out angle))
-        return;
-      Publish();
-    }
-    Redraw(api, hearth, angle);
-  }
+  public static void Release(ICoreAPI api, BlockPos hearth) =>
+    Redraw(api, hearth, Claims.Release(api.Side, hearth));
 
   /// <summary>The leaning place at <paramref name="pos"/> on <paramref name="side"/>.</summary>
   /// <returns>Null where no hearth claims the cell, or where more than one does.</returns>
   public static LeaningPlace? At(EnumAppSide side, BlockPos pos) =>
-    _places.GetValueOrDefault(Key(side, pos));
+    Claims.At(side, pos).ToArray() is [var only] ? only : null;
 
   /// <summary>Drops every claim of <paramref name="side"/>.</summary>
-  public static void Clear(EnumAppSide side) {
-    lock (Gate) {
-      foreach (var key in Claims.Keys.Where(k => k.Side == side).ToList())
-        Claims.Remove(key);
-      Publish();
-    }
-  }
+  public static void Clear(EnumAppSide side) => Claims.Clear(side);
 
-  private static (EnumAppSide Side, int X, int Y, int Z) Key(
-    EnumAppSide side,
-    BlockPos pos
-  ) => (side, pos.X, pos.InternalY, pos.Z);
-
-  private static void Publish() {
-    var places =
-      new Dictionary<(EnumAppSide Side, int X, int Y, int Z), LeaningPlace?>();
-    foreach (((EnumAppSide side, int x, int y, int z), int angle) in Claims)
-      foreach ((Vec3i at, BlockFacing[] outward) in Drawn.Value) {
-        Vec3i turned = ExOrientation.RotateOffset(at, angle);
-        var key = (side, x + turned.X, y + turned.Y, z + turned.Z);
-        places[key] = places.ContainsKey(key)
-          ? null
-          : new LeaningPlace(
-            at.Y - FirstCourse,
-            [.. outward.Select(f => ExOrientation.RotateFacing(f, angle))]
-          );
-      }
-    _places = places.ToFrozenDictionary();
-  }
-
-  private static void Redraw(ICoreAPI api, BlockPos hearth, int angle) {
+  private static void Redraw(
+    ICoreAPI api,
+    BlockPos hearth,
+    IEnumerable<Vec3i> places
+  ) {
     if (api.Side != EnumAppSide.Client)
       return;
-    foreach ((Vec3i at, _) in Drawn.Value) {
-      Vec3i turned = ExOrientation.RotateOffset(at, angle);
-      api.World.BlockAccessor.MarkBlockDirty(
-        hearth.AddCopy(turned.X, turned.Y, turned.Z)
-      );
-    }
+    foreach (Vec3i at in places)
+      api.World.BlockAccessor.MarkBlockDirty(hearth.AddCopy(at.X, at.Y, at.Z));
   }
 
   // The cells of the north-facing layout on the leaning courses with a side the layout does not reach at

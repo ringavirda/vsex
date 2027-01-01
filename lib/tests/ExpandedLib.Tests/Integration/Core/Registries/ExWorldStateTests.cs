@@ -51,11 +51,14 @@ public class ExWorldStateTests {
       "weak table keyed by a tesselated mesh, gone with it",
     ["ExpandedLib.Structures.BodySectionsPatch._pass"] =
       "the tesselation thread's pass, set as a cell starts and cleared in its finalizer",
+    ["ExpandedLib.Structures.FillerBlastPatch._held"] =
+      "weak table keyed by the centre of one blast, gone with it",
     ["ExpandedLib.Structures.CellSplitBlocks.Judged"] = WeakByWorld,
     ["ExpandedLib.Structures.CellSplitBlocks.Ids"] = WeakByWorld,
     ["ExpandedLib.Structures.CellSplitBlocks.Waiting"] = WeakByWorld,
     ["ExpandedLib.Structures.BlockLayouts.Read"] = WeakByWorld,
     ["ExpandedLib.Structures.BlockLayouts.Motions"] = WeakByWorld,
+    ["ExpandedLib.Structures.RefitCells.Tables"] = WeakByWorld,
     ["ExpandedLib.Structures.StructureFillers.Parsed"] = WeakByWorld,
     ["ExpandedLib.Industry.Forming.RollSets.Read"] = WeakByWorld,
     ["ExpandedLib.Industry.Pipes.BlastMain.Ledgers"] = WeakByWorld,

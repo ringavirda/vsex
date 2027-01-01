@@ -308,6 +308,11 @@ public class FurnaceBillProofTests : IClassFixture<FurnaceBillProofTests.Loaded>
     be.Block = ownerBlock;
     World.Place(be.Pos, ownerBlock, be);
     World.Attach(be);
+    // Attach does not initialize the hearth, which claims its lining corners there.
+    if (be is BlockEntityBlastFurnaceCold)
+      LiningCourse.ClaimCorners(World.Api, be.Pos, LiningFurnace.Blast);
+    else if (be is BlockEntityCupolaFurnace)
+      LiningCourse.ClaimCorners(World.Api, be.Pos, LiningFurnace.Cupola);
     StructureRig rig = StructureRig.Around(World, be, be.LayoutAngle);
 
     var heads = new Dictionary<string, int>();
@@ -574,7 +579,7 @@ public class FurnaceBillProofTests : IClassFixture<FurnaceBillProofTests.Loaded>
     );
     for (int y = 3; y < 3 + Courses; y++) {
       World.Place(At(hearth, side, 3, y, -1), flue);
-      Add(heads, flue.Code.ToString(), 1);
+      Add(heads, "iiex:flue-straight-tier1-ns", 1);
     }
 
     var top = (BlockEntityPuddlingTop)Stand(

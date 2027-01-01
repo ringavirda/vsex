@@ -16,7 +16,7 @@ using Xunit;
 namespace IronIndustryExpanded.Tests;
 
 /// <summary>Every tree of <see cref="AlphaTrees"/> loaded into today's block entity on its block and
-/// saved again: no value the alpha saved is lost, those only a linked or a running state writes
+/// saved again: no value a release saved is lost, those only a linked or a running state writes
 /// included.</summary>
 [Collection(ItemViewsCollection.Name)]
 public class AlphaTreeTests {
@@ -126,70 +126,173 @@ public class AlphaTreeTests {
   private static bool EndHolds(int held, int written) =>
     held == written || held == BareEnd;
 
-  // Vanilla's mechanical power writes both and reads neither on the server: the network gives them anew.
+  // A main with nothing in it is saved with its volume at 0 and loads as no main at all; the network counts its
+  // size, openings and flow again.
+  private const string MainVolume = "vol:float";
+  private static readonly string[] EmptyMainKeys =
+  [
+    MainVolume,
+    "max:float",
+    "openings:int",
+    "flow:float",
+    "feedPressure:float",
+    "held:float",
+    "passed:float",
+  ];
+
+  private static bool IsEmptyMain(IReadOnlyDictionary<string, string> held) =>
+    held.GetValueOrDefault(MainVolume) == "0"
+    && held.GetValueOrDefault("feedPressure:float", "0") == "0";
+
+  // The stroke state of a shear up to 0.8.0-dev.1, which has none beside its radians and its tooth now.
+  private static readonly string[] ShearStrokeKeys =
+  [
+    "shearSkip:bool",
+    "shearCut:bool",
+    "shearStrokesOf:int",
+    "shearStrokesDone:int",
+    "shearWaiting:bool",
+  ];
+
+  // The units the mould of the shear's sole plates took up to 0.8.0-dev.1, and takes now.
+  private static readonly (string, string) ShearSolePlatesUnits = (
+    "3400",
+    "2220"
+  );
+
+  // A mill loads its pass at least as long as what is left of it.
+  private const string MillLength = "rmLength:float";
+  private const string MillRemaining = "rmRemaining:float";
+
+  // What the server gives anew after a load. Vanilla's mechanical power writes networkid and turnDirFromFacing and
+  // reads neither; a bench's speed is the run's; the passed ones draw one second of metal in a cell it has left; held
+  // and passed are a main's last two network ticks.
   private static readonly string[] GivenOnLoad =
   [
     "networkid:long",
     "turnDirFromFacing:int",
+    "benchRunSpeed:float",
+    "held:float",
+    "passed:float",
+    "launderPassed:int",
+    "lipStreamPouring:bool",
+    "passedAmount:int",
+    "passedMetal:string",
+    "passedTemperature:float",
   ];
 
   // Keys a save can hold only at the value a fresh entity writes: on a server load the block, the
-  // stage table, the running network or a tick gives them again.
+  // stage table, the running network or a tick gives them again. No job of a drilling press or a lathe has strokes.
   private static readonly Dictionary<string, string[]> Fixed = new() {
     ["exlib.BlockEntityCreativeMpEnergy"] = ["networkType:string"],
-    ["exlib.BlockEntityPipePassthrough"] = ["networkType:string"],
+    ["iiex.BlockEntitySmokeStackIntake"] =
+    [
+      "draught/crowded:bool",
+      "draught/crowdedSides:string",
+      "ff_peersOff:intarray",
+      "ff_portsOff:intarray",
+    ],
+    ["exlib.BlockEntityPipePassthrough"] =
+    [
+      "feedPressure:float",
+      "networkType:string",
+      "openings:int",
+    ],
     ["iiex.BlockEntityAxleWall"] = ["g:float"],
-    ["iiex.BlockEntityCastIronBevel"] = ["networkType:string"],
+    ["iiex.BlockEntityCastIronBevel"] =
+    [
+      "mpReading/s:float",
+      "networkType:string",
+    ],
     ["iiex.BlockEntityCastIronShaft"] = ["networkType:string"],
     ["iiex.BlockEntityDesignTable"] = ["inventory/qslots:int"],
-    ["iiex.BlockEntityDrillingPress"] = ["inventory/qslots:int"],
+    ["iiex.BlockEntityDrillingPress"] =
+    [
+      "inventory/qslots:int",
+      "toolStrokeAngle:double",
+    ],
     ["iiex.BlockEntityFastenerBench"] =
     [
       "benchRunSpeed:float",
+      "ff_peersOff:intarray",
       "inventory/qslots:int",
     ],
     ["iiex.BlockEntityHollowFire"] = ["stock/v:int"],
-    ["iiex.BlockEntityLadle"] = ["nozzleStreamPouring:bool"],
+    ["iiex.BlockEntityLadle"] =
+    [
+      "ff_peersOff:intarray",
+      "ff_portsOff:intarray",
+      "nozzleStreamPouring:bool",
+    ],
     ["iiex.BlockEntityLadleSupport"] =
     [
-      "launderPassed:int",
-      "lipStreamPouring:bool",
+      "ff_peersOff:intarray",
+      "ff_portsOff:intarray",
       "mc_patcap:int",
     ],
-    ["iiex.BlockEntityLathe"] = ["inventory/qslots:int"],
-    ["iiex.BlockEntityLedger"] = ["inventory/qslots:int"],
-    ["iiex.BlockEntityMoltenCanal"] =
+    ["iiex.BlockEntityLathe"] =
     [
-      "networkType:string",
-      "passedAmount:int",
-      "passedMetal:string",
-      "passedTemperature:float",
+      "inventory/qslots:int",
+      "toolStrokeAngle:double",
     ],
+    ["iiex.BlockEntityLedger"] = ["inventory/qslots:int"],
+    ["iiex.BlockEntityMoltenCanal"] = ["networkType:string"],
     ["iiex.BlockEntityMoltenCanalStart"] =
     [
+      "ff_portsOff:intarray",
       "networkType:string",
-      "passedAmount:int",
-      "passedMetal:string",
-      "passedTemperature:float",
     ],
     ["iiex.BlockEntityMoltenCanalTap"] =
     [
+      "ff_portsOff:intarray",
       "networkType:string",
-      "passedAmount:int",
-      "passedMetal:string",
-      "passedTemperature:float",
     ],
-    ["iiex.BlockEntityPressureValve"] = ["networkType:string"],
+    ["iiex.BlockEntityMoltenPuddle"] =
+    [
+      "ff_peersOff:intarray",
+      "ff_portsOff:intarray",
+    ],
+    ["iiex.BlockEntityOfficeTable"] = ["inventory/qslots:int"],
+    ["iiex.BlockEntityPressureValve"] =
+    [
+      "ff_peersOff:intarray",
+      "ff_portsOff:intarray",
+      "networkType:string",
+    ],
+    ["iiex.BlockEntityPuddlingFurnace"] =
+    [
+      "ff_peersOff:intarray",
+      "ff_portsOff:intarray",
+    ],
     ["iiex.BlockEntityRollingMill"] = ["inventory/qslots:int"],
-    ["iiex.BlockEntitySandCastingBed"] = ["currentStage:int"],
-    ["iiex.BlockEntitySandCastingFloorFlask"] = ["currentStage:int"],
+    ["iiex.BlockEntitySandCastingBed"] =
+    [
+      "currentStage:int",
+      "currentStageName:string",
+      "ff_peersOff:intarray",
+    ],
+    ["iiex.BlockEntitySandCastingCell"] = ["ff_peersOff:intarray"],
+    ["iiex.BlockEntitySandCastingFloorFlask"] =
+    [
+      "currentStage:int",
+      "currentStageName:string",
+    ],
     ["iiex.BlockEntityShaftWallBox"] =
     [
+      "mpReading/s:float",
+      "mpReading/t:float",
+      "mpReading/w:float",
       "networkType:string",
       "orientation:string",
+      "turnRun/s0/sl:int",
+    ],
+    ["iiex.BlockEntityShankLadle"] =
+    [
+      "ff_peersOff:intarray",
+      "ff_portsOff:intarray",
     ],
     ["iiex.BlockEntityShaper"] = ["inventory/qslots:int"],
-    ["iiex.BlockEntityShear"] = ["benchRunSpeed:float", "inventory/qslots:int"],
+    ["iiex.BlockEntityShear"] = ["inventory/qslots:int"],
     ["iiex.BlockEntityTwinTubMPBlower"] = ["networkType:string"],
     ["iiex.BlockEntityValve"] = ["networkType:string"],
     ["iiex.BlockEntityWorkbench"] = ["inventory/qslots:int"],
@@ -214,6 +317,9 @@ public class AlphaTreeTests {
 
   // The loaded world with no network, as a server that starts on a save has it: a second save of one cell would else
   // read as its chunk loading again, where the standing run keeps what it holds.
+  // Every cell the last save was given, emptied before the next is loaded.
+  private static readonly List<BlockPos> Stood = [];
+
   private static TestWorld Started() {
     TestWorld world = Loaded.Value;
     foreach (
@@ -222,6 +328,11 @@ public class AlphaTreeTests {
         .ToList()
     )
       world.RemoveNode(node);
+    foreach (BlockPos cell in Stood) {
+      world.Unload(cell);
+      world.World.BlockAccessor.SetBlock(0, cell);
+    }
+    Stood.Clear();
     return world;
   }
 
@@ -238,7 +349,7 @@ public class AlphaTreeTests {
   /// the one of broken metal. <see cref="LeverCopy"/> may be gone when <see cref="Lever"/> holds its value.
   /// A <paramref name="cupola"/> past its slag hole stands two stages lower, and one lower again where its hoops
   /// stage became the <c>hoops</c> mask. A shaft top's stage of <see cref="Renumbered"/> may take any number when its
-  /// name is the one listed.</summary>
+  /// name is the one listed. The keys of an empty main may be gone.</summary>
   internal static List<string> Lost(
     IReadOnlyDictionary<string, string> held,
     IReadOnlyDictionary<string, string> written,
@@ -297,6 +408,10 @@ public class AlphaTreeTests {
       moved.Add(LeverCopy);
     if (cupola)
       moved.UnionWith(SlagHoleKeys);
+    if (written.ContainsKey("shearTooth:int"))
+      moved.UnionWith(ShearStrokeKeys);
+    if (IsEmptyMain(held))
+      moved.UnionWith(EmptyMainKeys);
     foreach (var (key, value) in held)
       if (!written.TryGetValue(key, out string? now)) {
         if (!moved.Contains(key))
@@ -305,6 +420,8 @@ public class AlphaTreeTests {
           now != value
           && !GivenOnLoad.Contains(key)
           && !(key == PadKind && value == BlisterKind && Breaks(written))
+          && !(key == "mc_patcap:int" && (value, now) == ShearSolePlatesUnits)
+          && !(key == MillLength && now == held.GetValueOrDefault(MillRemaining))
           && !(key == ShaftEndsKey && WereBare(int.Parse(value), int.Parse(now)))
           && !(key == BuildStage && IsRenumbered(held, written))
           && !(
@@ -344,6 +461,7 @@ public class AlphaTreeTests {
     block.OnLoaded(world.Api);
     BlockEntity be = world.Api.ClassRegistry.CreateBlockEntity(classKey);
     world.Place(pos, block, be);
+    Stood.Add(pos);
     be.CreateBehaviors(block, world.World);
     be.FromTreeAttributes(tree, world.World);
     world.Initialize(be);
@@ -353,6 +471,22 @@ public class AlphaTreeTests {
   private static Block BlockOf(string code) =>
     Loaded.Value.World.GetBlock(new AssetLocation(code))
     ?? throw new InvalidOperationException($"no block {code}");
+
+  private const string Filler = "exlib:structurefiller";
+
+  // The cell a filler names as its owner's: absolute in the alpha, counted from its own since.
+  private static BlockPos OwnerOf(TreeAttribute filler) =>
+    filler.HasAttribute("cx")
+      ? new BlockPos(
+        filler.GetInt("cx"),
+        filler.GetInt("cy"),
+        filler.GetInt("cz")
+      )
+      : new BlockPos(
+        filler.GetInt("posx") + filler.GetInt("ox"),
+        filler.GetInt("posy") + filler.GetInt("oy"),
+        filler.GetInt("posz") + filler.GetInt("oz")
+      );
 
   internal static TreeAttribute Rewritten(
     AlphaTrees.Saved save,
@@ -368,22 +502,31 @@ public class AlphaTreeTests {
       int[] by = [.. offset.Split(' ').Select(int.Parse)];
       return pos.AddCopy(by[0], by[1], by[2]);
     }
-    foreach (var (offset, code) in save.Beside)
-      world.Place(At(offset), BlockOf(code));
+    foreach (var (offset, code) in save.Beside) {
+      Block beside = BlockOf(code);
+      beside.OnLoaded(world.Api);
+      world.Place(At(offset), beside);
+      Stood.Add(At(offset));
+    }
+    // The saved entity's own fillers after it, every other neighbour before: it works out what it draws from them
+    // once.
+    void Load(bool own) {
+      foreach (var (offset, spelt) in save.Entities) {
+        string code = save.Beside.GetValueOrDefault(offset, Filler);
+        TreeAttribute beside = AlphaTrees.Build(spelt, world.World);
+        if (own == (code == Filler && OwnerOf(beside).Equals(pos)))
+          LoadAt(At(offset), code, BlockOf(code).EntityClass, beside);
+      }
+    }
+    Load(own: false);
     BlockEntity be = LoadAt(pos, save.Block, save.Class, tree);
-    foreach (var (offset, filler) in save.Fillers)
-      LoadAt(
-        At(offset),
-        "exlib:structurefiller",
-        "exlib.BlockEntityStructureFiller",
-        AlphaTrees.Build(filler, world.World)
-      );
+    Load(own: true);
     var written = new TreeAttribute();
     be.ToTreeAttributes(written);
     return written;
   }
 
-  // Fails when a block entity or behaviour stops reading or writing a key the alpha saves, as when the
+  // Fails when a block entity or behaviour stops reading or writing a key a release saves, as when the
   // belt's far cell is not read back.
   [Theory]
   [MemberData(nameof(Cases))]
@@ -445,6 +588,7 @@ public class AlphaTreeTests {
     Block block = BlockOf(save.Block);
     BlockEntity be = world.Api.ClassRegistry.CreateBlockEntity(save.Class);
     world.Place(pos, block, be);
+    Stood.Add(pos);
     be.CreateBehaviors(block, world.World);
     world.Initialize(be);
     var written = new TreeAttribute();
@@ -476,29 +620,150 @@ public class AlphaTreeTests {
       }
     }
 
+    var listed = Fixed
+      .SelectMany(c => c.Value.Select(key => $"{c.Key} {key}"))
+      .ToHashSet(StringComparer.Ordinal);
+    held.ExceptWith(proven);
+    var wrong = held.Except(listed)
+      .Select(key => $"{key} is not listed")
+      .Concat(listed.Except(held).Select(key => $"{key} is listed"))
+      .ToList();
+    Assert.True(wrong.Count == 0, string.Join(", ", wrong));
+  }
+
+  /// <summary>Every history file, one theory case a file name.</summary>
+  public static IEnumerable<object[]> Histories() =>
+    Premise
+      .NotEmpty(
+        Directory.GetFiles(
+          Path.Combine(RepoPaths.Mod("iiex"), "history"),
+          "*.json"
+        ),
+        "history files"
+      )
+      .Order(StringComparer.Ordinal)
+      .Select(file => new object[] { Path.GetFileName(file) });
+
+  // Fails when a class of a full release has no save in that release's folder, or a class or key a development build
+  // adds has none in its own, or a save names a class or a block the release did not hold (mutant: a class's file moved
+  // out of its folder).
+  [Theory]
+  [MemberData(nameof(Histories))]
+  public void Every_released_block_entity_has_a_save(string history) {
+    ReleasedCodes.Snapshot released = Snapshot(history);
+    string release = AlphaTrees.ReleaseOf(history);
+    string? full = LastFull(
+      history,
+      Histories().Select(h => (string)h.Single())
+    );
+
     Assert.Equal(
-      Fixed
-        .SelectMany(c => c.Value.Select(key => $"{c.Key} {key}"))
-        .Order(StringComparer.Ordinal),
-      held.Except(proven)
+      [],
+      Unsaved(
+        released.TreeKeys,
+        full == null ? null : Snapshot(full).TreeKeys,
+        AlphaTrees.Keys(release)
+      )
+    );
+    Assert.All(
+      AlphaTrees.All.Where(s => s.Release == release),
+      s => Assert.Contains(s.Block, released.BlockEntities[s.Class])
     );
   }
 
-  // Fails when a released class has no save here, or a save names a class or a block the alpha did not
-  // release.
-  [Fact]
-  public void Every_released_block_entity_has_a_save() {
-    ReleasedCodes.Snapshot released = ReleasedCodes.Read(
-      Path.Combine(RepoPaths.Mod("iiex"), "history", "alpha.json")
-    );
+  private static ReleasedCodes.Snapshot Snapshot(string history) =>
+    ReleasedCodes.Read(Path.Combine(RepoPaths.Mod("iiex"), "history", history));
+
+  private const string Development = "-dev.";
+
+  // The history file of the last full release before a development build; null for a full release, which is asked for
+  // every class.
+  private static string? LastFull(string history, IEnumerable<string> all) {
+    static Version Of(string file) =>
+      Version.Parse(AlphaTrees.ReleaseOf(file).Split('-')[1]);
+
+    string release = AlphaTrees.ReleaseOf(history);
+    return release.Contains(Development, StringComparison.Ordinal)
+      ? all.Where(h =>
+          AlphaTrees.ReleaseOf(h) != AlphaTrees.Alpha
+          && !AlphaTrees
+            .ReleaseOf(h)
+            .Contains(Development, StringComparison.Ordinal)
+          && Of(h) < Of(history)
+        )
+        .OrderBy(Of)
+        .ThenBy(h => h, StringComparer.Ordinal)
+        .LastOrDefault()
+      : null;
+  }
+
+  // The classes with no save; beside a full release, the classes and the keys it lacks that no save holds.
+  private static List<string> Unsaved(
+    IReadOnlyDictionary<string, IReadOnlyList<string>> released,
+    IReadOnlyDictionary<string, IReadOnlyList<string>>? full,
+    IReadOnlyDictionary<string, IReadOnlyList<string>> saved
+  ) =>
+    [
+      .. released
+        .Keys.Where(c => full?.ContainsKey(c) != true && !saved.ContainsKey(c))
+        .Concat(
+          full == null
+            ? []
+            : released.SelectMany(c =>
+              c.Value.Except(full.GetValueOrDefault(c.Key) ?? [])
+                .Except(saved.GetValueOrDefault(c.Key) ?? [])
+                .Select(key => $"{c.Key} {key}")
+            )
+        )
+        .Order(StringComparer.Ordinal),
+    ];
+
+  // Fails when a full release is let off a save, or a development build off one the full release before it lacks
+  // (mutants: Unsaved given the full release always; Unsaved reads no keys).
+  [Theory]
+  [InlineData("a_x-0.8.0.json", "", "New,Old")]
+  [InlineData("a_x-0.8.0.json", "New", "Old")]
+  [InlineData("a_x-0.8.0-dev.2.json", "", "New,New k:int,Old later:int")]
+  [InlineData("a_x-0.8.0-dev.2.json", "New k:int", "Old later:int")]
+  [InlineData("a_x-0.8.0-dev.2.json", "New k:int,Old later:int", "")]
+  public void A_development_build_is_asked_for_what_the_last_full_release_lacks(
+    string history,
+    string saved,
+    string missing
+  ) {
+    string[] all =
+    [
+      "alpha",
+      "a_x-0.6.0.json",
+      "a_x-0.7.0.json",
+      "a_x-0.8.0-dev.1.json",
+      "a_x-0.8.0-dev.2.json",
+      "a_x-0.8.0.json",
+      "a_x-0.9.0.json",
+    ];
+    string? full = LastFull(history, all);
+    Assert.Equal(history.Contains("dev") ? "a_x-0.7.0.json" : null, full);
 
     Assert.Equal(
-      released.BlockEntities.Keys.Order(StringComparer.Ordinal),
-      AlphaTrees.Keys().Keys.Order(StringComparer.Ordinal)
-    );
-    Assert.All(
-      AlphaTrees.All,
-      s => Assert.Contains(s.Block, released.BlockEntities[s.Class])
+      missing,
+      string.Join(
+        ",",
+        Unsaved(
+          new Dictionary<string, IReadOnlyList<string>> {
+            ["Old"] = ["k:int", "later:int"],
+            ["New"] = ["k:int"],
+          },
+          full == null
+            ? null
+            : new Dictionary<string, IReadOnlyList<string>> {
+              ["Old"] = ["k:int"],
+            },
+          saved
+            .Split(',', StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => s.Split(' '))
+            .ToDictionary(s => s[0], s => (IReadOnlyList<string>)[.. s.Skip(1)])
+        )
+      )
     );
   }
 
@@ -584,6 +849,21 @@ public class AlphaTreeTests {
       written[Lever] = kept;
 
     Assert.Equal(lost, Lost(held, written).Count);
+  }
+
+  // Fails when its keys may go from a main that holds or feeds something.
+  [Theory]
+  [InlineData("0", "0", 0)]
+  [InlineData("390", "0", 3)]
+  [InlineData("0", "2", 3)]
+  public void An_empty_main_alone_goes(string volume, string feed, int lost) {
+    var held = new Dictionary<string, string> {
+      [MainVolume] = volume,
+      ["openings:int"] = "3",
+      ["feedPressure:float"] = feed,
+    };
+
+    Assert.Equal(lost, Lost(held, new Dictionary<string, string>()).Count);
   }
 
   // Fails when the slag hole's keys may go from any furnace, or a cupola's stage become any other.

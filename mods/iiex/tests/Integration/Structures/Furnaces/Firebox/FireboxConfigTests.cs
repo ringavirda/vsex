@@ -69,6 +69,27 @@ public class FireboxConfigTests {
     Assert.False(furnace.AcceptsFireboxFuel(lignite));
   }
 
+  // Fails when a setting the game divides by, or that stops a machine at 0, takes 0 (mutant: its range dropped).
+  [Theory]
+  [InlineData(nameof(IiexConfig.BurdenLaidItemsPerItem))]
+  [InlineData(nameof(IiexConfig.ChargeItemsPerBand))]
+  [InlineData(nameof(IiexConfig.CanalDefaultUnitCapacity))]
+  [InlineData(nameof(IiexConfig.PuddlingBreakLumpUnits))]
+  [InlineData(nameof(IiexConfig.PuddlingMeltHours))]
+  [InlineData(nameof(IiexConfig.PuddlingBoilHours))]
+  [InlineData(nameof(IiexConfig.PuddlingBoilHoursUnworked))]
+  [InlineData(nameof(IiexConfig.PuddlingPace))]
+  [InlineData(nameof(IiexConfig.SafetyValveNotchPressure))]
+  [InlineData(nameof(IiexConfig.CupolaCastIronPerMeltCycle))]
+  [InlineData(nameof(IiexConfig.CupolaMetalPerCarbonUnit))]
+  public void A_setting_that_breaks_at_zero_refuses_it(string name) =>
+    Assert.True(
+      typeof(IiexConfig)
+        .GetProperty(name)!
+        .GetCustomAttribute<ExConfigRangeAttribute>()
+        is { Min: > 0 }
+    );
+
   /// <summary>Every ranged config property ships a default inside its own range, so a unit conversion that moved one without the other fails here.</summary>
   // Fails when ReheatRateKPerHour defaults to 2.4 while its range stays at the pre-conversion [0, 10] / 120 (or any default moved outside its range).
   [Fact]

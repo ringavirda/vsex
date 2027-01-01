@@ -141,6 +141,7 @@ public class IiexRecipeConfig : IExVersionedConfig {
       // The banded door corners, every brick; the hooped and other banded bricks are made in place.
       ["bandedbrick-grid"] = Grid("iiex:bandedbrick-*"),
       ["brickflue-grid"] = Grid("iiex:flue-*"),
+      ["smokestack-intake"] = Grid("iiex:smokestack-intake-*"),
       ["twintubblower-grid"] = Grid("iiex:furnace-twintubblower*"),
       ["hollowfire-grid"] = Grid("iiex:furnace-hollowfire-*"),
       ["hoppertop-grid"] = Grid("iiex:hopper-top-*"),

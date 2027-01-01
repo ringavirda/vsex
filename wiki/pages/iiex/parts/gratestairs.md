@@ -1,0 +1,1 @@
+You can look through these open cast iron stairs, which suit walkways and platforms with a [grating](/current/iiex/parts/grating/) floor. You make them in the hand grid from a grating, two [buckstays](/current/iiex/parts/castbuckstay/) and a bolt. If you want a railing beside them, use the raking one, and it goes on either side.

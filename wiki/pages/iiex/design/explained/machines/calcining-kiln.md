@@ -1,105 +1,90 @@
 ---
 public: true
 mods: [iiex]
-stage: "Roasting ore"
-order: 490
+stage: "Ore"
+order: 240
 ---
 
-# Calcining kiln and chutes
+# Calcining kiln
 
-A calcining kiln is a brick shaft in which iron ore was burnt, gently, before it went to the blast furnace. The bins and
-chutes around it are how the ore got there and away again. The game's kiln is planned for Alpha 2. The
-[burden guide](/preview/iiex/mechanics/burden/) covers what a furnace is fed, and this page is about the real kilns and how the
-game's follows them. What the fire does to the stone is on [the iron ore page](../materials/iron-ore.md).
+Most of the ore a British ironworks used was ironstone, and it was roasted before it went to the furnace. The calcining kiln did that evenly and for little coal. It is a deep brick pit, filled from above and emptied from below while it burns. It isn't in the mod yet; it is planned for the next alpha. This page is about how the real kiln worked and what ours will take from it. Why the ore was roasted at all is told on the page about [ironstone and roasting](../materials/iron-ore.md).
 
-![Two round kilns at an ironstone quarry at Wakerley: tall brick shells with an arch at the foot, standing alone after the workings around them have gone.](images/explained-calcining-kiln-wakerley.jpg)
-![The remains of stone calcining kilns at Scugdale, dated to 1857 in the photograph's description. They roasted the ore of the Ailesbury Mine further up the dale to reduce its bulk before it went to the ironworks at Stockton.](images/explained-calcining-kiln-scugdale.jpg)
+::shape{file="furnaces/calcining-kiln/furnace-calciningkiln-bays-pair-proposed.json" views="iso" title="Our drawing of the coming kiln: two bays side by side against the ground, each with three doored arches along the front and an iron ring round its mouth."}
 
-The game's kiln is being redrawn, so this page shows no render of it.
+## Walls round the fire
 
-## A column of ore and a slow fire
+The first way to roast ore was a heap in the open, with coal between the layers of stone. It cost nothing to build, but the weather ran it. A wind through the heap melted some of the stones, and heavy rain could leave a good part of them nearly raw (Truran p. 16).
 
-![A perpetual roasting oven as Overman printed it in 1851 (Overman p. 41, Fig. 1), labelled here from his key. Ore and small fuel go in at the top of shaft a; as the grate bars b are taken out, the roasted ore falls and the column sinks. Air comes in by the four arches d, which also let the workers see the fire. The ore sinks and fresh charges are added at the top.](images/explained-calcining-kiln-overman.jpg)
+Walls took the weather away, and they also kept the heat in. At the Dowlais works in South Wales, where both ways were tried on a large scale, a heap burned about 125 kg of coal for each tonne of ore and a kiln 50 kg. The labour was a quarter of the heap's too, because the ore was simply tipped in, while a heap had to be stacked and then watched (Truran pp. 16-17).
 
-Overman reduces every roasting oven to "the blast furnace, or the limekiln", either "perpetual, or work by charges", 12 to 18 ft high and holding 50 to 100 tons of ore at once (Overman p. 41). A kiln of the perpetual kind is laid with wood or small fuel on the grate, then coal and ore alternately to the top, and then lit. "When the lower portions of ore are sufficiently roasted and cool, they are taken out", and what is not well done goes back in at the top (Overman pp. 41-42). Fifty tons of capacity "ought to yield thirty tons of well roasted ore in twenty-four hours" (Overman p. 42).
+## The fire stays, the ore moves
 
-The fire sits in the column and the ore passes through it. Bauerman describes the same action: the ore is piled above a thin bed of fuel, the part roasted by the burning at the bottom is withdrawn, and "the next layer falls" (Bauerman p. 110). Nothing moves except by gravity and the draw.
+![A roasting oven (Overman p. 41, Fig. 1), labelled here from his key. Ore and small fuel go in at the top of shaft a, in the middle. Grate bars b at the foot are drawn to let the roasted ore fall into the work arch below. Arches d, on either side, let in air and let the workers see the fire.](images/explained-calcining-kiln-overman.jpg)
 
-![Overman's better oven (Overman p. 42, Fig. 2). The interior is a cone, wide below, carried on an arch of coarse pieces of the ore. The fuel burns beneath the arch and does not touch the ore, so the workers can give "just so much heat as they consider necessary". It cost more to work and the ore came out better oxidised (Overman pp. 42-43).](images/explained-calcining-kiln-overman-cone.jpg)
+Some kilns were burnt out and emptied after each load. Others were kept burning, and those are the ones we follow. The fire was started on the floor and covered with ore, and more ore and coal went on in layers until the pit was full. By then the ore at the bottom had burnt and cooled. It was taken out there, "the next layer falls", and the space at the top was filled again (Bauerman p. 111).
 
-Fuel is what made a kiln worth building. Dowlais kilns held about 70 tons of raw stone, passed 146 tons a week and burned about 5% of small coal by weight, 1 cwt to the ton, where roasting in clamps took 2 cwt of small and half a cwt of large (Bauerman p. 112). Stones were laid in on the fire in nine-inch layers as each one reached a dull red, and the lowest ore had cooled enough to draw by the time the kiln was full (Bauerman p. 112).
+So the ore goes down through the fire by its own weight, and the fire stays in the pit. Ours will work the same way. You will tip the charge in at the mouth and dig roasted ore out at the foot with a shovel, and everything above will sink as you dig. If you leave the kiln alone, the fire will climb to the top and go out, and all the ore in it will be roasted. That takes three days and a half at Dowlais (Bauerman p. 112), and in ours less than one day of the game.
 
-## Why the shape changed
+## Why is the pit long and narrow?
 
-![Gjers' kiln, the coal-fired kiln of the Cleveland district, labelled here (Bauerman p. 113, Fig. 1). The ore sinks and the cast-iron cone turns it outward, to the openings between the columns where it is drawn. Ore stays about two and a half days, on a ton of slack to twenty of ore. Turner gives one kiln as 33 ft high and about 350 tons of ore (Turner pp. 91-92).](images/explained-calcining-kiln-gjers.jpg)
+A round kiln is the easiest to build and works well while it is small. In a wide one the heat can't be kept even, and the ore in the middle gets too hot (Bauerman p. 111). Square corners have the opposite fault. The fire burns slower there, so when the middle is done, the stone in the corners "will scarcely have altered from its raw state" (Truran p. 15).
 
-A large round kiln had a fault in its plan: the centre got too hot. Bauerman's cure was the shape, a flattened ellipse or rounded rectangle for big kilns (Bauerman p. 111), and Dowlais kilns were built oval (Bauerman pp. 111-112). The Gjers kiln kept the round shell and put the charge on a cone, "to cause the descending materials to pass outwards" (Turner p. 92). Air came in through holes near the bottom and by flues to the hollow of the cone, so the middle of the shaft got air as well (Bauerman p. 113).
+The Dowlais kiln avoids both. It is long instead of wide, and its ends are round. The two long walls lean towards each other until only 60 cm are left between them at the floor (Bauerman p. 111). The ore slides down to the front, where the men can reach it.
 
-Too much heat was the danger throughout. Ore over-fired in the kiln is "as bad as though they were not roasted at all; in fact ... worse" (Overman p. 172). Carbonates melt to a black cinder (Overman p. 40), and French kilns held their heat down "to prevent coagulation" (Percy p. 281). Good roasted ore was red or brown, stuck to the tongue and broke easily (Overman p. 172).
+![The calcining kiln at Dowlais (Truran, Plate I, p. 15). At the top, Fig. 1, the front: arches in pairs along one long wall, with small square holes. Right of the middle row, Fig. 3, the kiln cut across: the shaft narrows to the floor, the front wall on the left is pierced by holes, and the ground stands against the back on the right. Left of it, Fig. 2, is cut lengthwise. At the foot, Figs. 4 and 5, the plan, partly cut, with a long mouth rounded at the ends.](images/explained-calcining-kiln-dowlais.jpg)
 
-![A Swedish gas kiln at Safvenas, labelled from Bauerman's key (Bauerman p. 115, Fig. 2, and p. 116). No coal goes in with the ore. Waste gas from the blast furnace comes by tube b into a ring main c and enters through ten jets, with air by the sliding plates at e. Bars through holes f break up the charge "in the event of the charge clotting together from overheating". Five passages at the foot let the ore out. It roasted 20 to 30 tons a day on furnace gas alone (Bauerman p. 116).](images/explained-calcining-kiln-safvenas.jpg)
+::shape{file="furnaces/calcining-kiln/furnace-calciningkiln-bays-pair-proposed.json" views="iso" selective="Front/*,Walls/West/*,Walls/Back/*,Walls/Step/*" title="One bay with the right-hand wall and the brickwork above the front left out: the shaft, and the three arches at its foot, each with an opening at the floor and an iron door above it."}
 
-Sweden burned the furnace's waste gas in its kilns (Percy p. 374). A gas-fired kiln is left to the game's later steel mod, as planning only.
+Our pit is long and narrow too, but only half as long. Its corners are square, and in the game they roast as fast as the middle. Its walls stand upright, because blocks can't be laid at a slant. All that is left of the slope is a brick step along the back of the floor, one block high.
 
-## Why the ore was stored and chuted
+## Arches in a row
 
-![A Swedish ironworks at Sten, the kiln and its ore-house, labelled from Percy's key (Percy pp. 369-372, Fig. 54, the plate after p. 375). The kiln stands in a wooden building against the weather, with three stages round it, one at the top for charging and one at the bottom for drawing. Calcined ore went by barrow to the ore-house of five bays, one to each kind of ore, open on the side of the railway, then to crushing rolls and up to the furnace.](images/explained-calcining-kiln-sten.jpg)
+At Dowlais the kilns stood side by side in one long wall, with two arches to each. Behind the wall the ground was as high as the mouths, so the raw stone came in at the back and the roasted ore left at the front, one storey lower.
 
-What the books show is a store between each pair of steps; the pages read here do not spell out why. A kiln drawn daily, a furnace charged by the round and a mine and railway on their own hours run to different rhythms, and a store takes up the difference. Sten kept a bay for each roasted ore (Percy pp. 369, 371). At several British works the kilns stood under an elevated tram-road so that the waggons discharged directly into them (Truran, Plate II, p. 20). A Cleveland plant raised its trucks by a hoist to the top of the calciners, where they ran down a gentle incline and tipped in, with five calciners serving three furnaces (Turner pp. 97-98). Ore-bins in hopper form, with separate bins for ore, coke and limestone (Turner pp. 114-115), fed the skips of the bigger furnaces later on.
+At the bottom of each arch are the openings where the ore was drawn, straight into barrows or waggons for the furnace. The four or five square holes above them let the air in, and the draught was regulated with them (Truran p. 15).
 
-Period ore was broken for the kiln and the furnace. Overman wants it at 2 to 3 inches (Overman p. 40), and at Sten the calcined ore was crushed between grooved rolls (Percy p. 371).
+We keep the row. One kiln of ours is called a bay, and the next one will use its side wall, so each bay you add needs less brick than the first. Every bay will burn on its own. A bank of earth behind the row, or a stair, will bring you up to the mouths.
 
-The game plans a line of bin, chute, crusher, chute and bin, and then the kiln. A bin is the store at either end of the crusher; an iron chute stands for the period barrow road and the tipping from a gantry. Vanilla's copper chute is left as it is, and an iron chute moves items at exactly vanilla's rate.
+A bay has three arches, and instead of the holes each has one iron door with a small slide in it. An open door gives the fire all its air and an open slide in a shut door half of it. With both shut the fire is banked: it gets no air and dies down slowly, so you can leave it for the night and open it again.
 
-## How the game's kiln follows this
+## Brick and iron
 
-The game's kiln is planned on Gjers's: a pot of hooped fire brick, 5 blocks square with rounded corners, raised on short cast columns and open all round at the foot. A cast-iron cone in the middle turns the ore out between the columns. There is an iron air door in the middle of each side, just above the ring the brick stands on.
+The Dowlais pit was lined with 36 cm of fire brick, inside a rough stone wall (Truran p. 15; Bauerman p. 111). We leave the lining out, and common brick will do for the whole kiln. The ore only gets dull red, and nothing melted ever touches the walls.
 
-The player lays the fuel over the ore on the bedding floor and digs them up together, standing in for the courses of ore and coal a real kiln was charged with, and tips the mix in at the open mouth. One bituminous coal roasts 200 ore. A lean bed comes back raw, and a rich one fuses to clinker, which must be crushed and laid again. The kiln is lit at an air door, and the fire spreads from column to column and climbs through the charge.
+The floor was of cast-iron plates 5 cm thick, and a cast ring lay round the mouth with a raised edge, "to protect the brickwork from injury" when ore was thrown in (Truran p. 15). Ours has both, and you will cast them yourself.
 
-The roasted ore is dug out with a shovel between the columns while the kiln burns, and the charge above sinks. Dug past the fire, the ore comes out unroasted, and Overman's answer is to send it back to the top (Overman pp. 41-42). The doors are the control: open, the side burns at full rate; shut with the register open, at half; shut on both, it is banked. Left alone, the fire burns up through the whole charge and goes out with all of it roasted.
+## Too little coal and too much
 
-Roasting is optional. A furnace takes raw ore too, so a player without a kiln is not locked out of iron. A roasted ore gives 9.2 units of iron against 8.5 raw, and it takes less coke to smelt: about 20% less for ironstone, 10% for limonite and 5% for every other ore, following what each loses in the fire. Ironstone is the ore worth building a kiln for. The kiln also burns lignite and peat, which no oven cokes and no shaft charges.
+Raw ore still works in a furnace. Burnt ore is worse: ore roasted until it melts into clinker, a hard glassy lump, is "as bad as though they were not roasted at all" (Overman p. 172). So the coal was kept low, about a twentieth of the weight of the stone, and then it had to be spread evenly. For this reason Truran didn't like kilns that were filled straight from railway waggons. The ore fell in one heap with the coal on top, and the middle of the heap stayed half raw (Truran p. 20).
 
-## Period basis, and what is the game's own
+In ours the coal and the ore will be mixed before they get to the kiln. You will lay fuel over ore on the [bedding floor](/current/iiex/stations/beddingfloor/), and because the bed is dug from the side, every shovelful will hold some of each. Too little fuel in the bed will leave the ore raw. Too much will turn it to clinker, which has to be crushed and bedded again.
 
-- Period: a shaft kiln worked as a column, charged at the top with ore and small coal and drawn at the foot (Overman pp. 41-42, Bauerman pp. 110-112). The game's works the same way.
-- Period: a cone or sloped floor turned the sinking charge out to the draw openings, and the air came through registers (Bauerman p. 113, Turner p. 92, Percy p. 371). The game's kiln has a cast cone in the middle and four iron air doors with registers.
-- Period: over-firing fuses ore to clinker (Overman pp. 40, 172, Percy p. 281). The game has a clinker line, and clinker must be crushed before it is any use.
-- Period: a store of ore stood between each step (Percy pp. 369, 371, Turner pp. 114-115, Truran, Plate II, p. 20). The game plans bins, a single block with a lever-worked gate.
-- The game's own: there is no kiln in vanilla and no roasting. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: fuel is mixed into the charge on the bedding floor and rides with it, and no book shows coal mixed into ore before it went in; the period kilns were charged in courses of ore and coal (Overman pp. 41-42, Bauerman p. 112).
-- Period: the charge was tipped in from a stage or gallery at the mouth (Percy p. 371, Bauerman p. 113). The game's mouth is open, with no hopper, and the player builds the gallery or stair.
-- Period: kilns were braced with iron hoops (Percy p. 371). The game's has one hoop round each course of brick.
-- The game's own: the temperatures of the lines, which no period book gives. See the table.
-- The game's own: one roasted ore unit is one raw ore unit. A real kiln took out a quarter or more of the weight (see [the iron ore page](../materials/iron-ore.md)); the game instead raises the yield per unit.
+The men at the kiln could tell from the stone. Well roasted ore was red or brown, and it stuck to the tongue like dry clay (Overman p. 172). You will know it by the color as well: red-brown is done, grey with coal in it is still raw, and black glass is clinker. If you dig faster than the fire works, raw ore will come out too. You can do with it what they did, which was to put it back in at the top (Overman p. 42).
 
-## The numbers
+## What it will be good for
 
-Every game value is planned, and playtesting may move it (see [the scaling page](../../foundations/how-we-scale.md) and [scale and units](../../foundations/scale-and-units.md)).
+You won't have to build a kiln, because the furnaces will go on taking raw ore. Roasted ore will give you about 8% more iron, and it will need less coke. Ironstone will save the most, because it loses the most weight in the fire, 27% for the Welsh kind (Bauerman p. 112). Red hematite loses only about 6%, so it will save hardly any coke.
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Height of the charge | 12 to 18 ft (Overman p. 41), 18 ft at Dowlais (Bauerman p. 111) | Whole blocks at true size | 16.4 ft |
-| What it holds | 50 to 100 t (Overman p. 41), about 70 t at Dowlais (Bauerman p. 112) | Whole cells of ore | 1376 ore units |
-| Fuel in the charge | About 5% small coal by weight (Bauerman p. 112), 1 t to 20 t in the Gjers (Bauerman p. 113) | Brought down with the furnaces' own fuel | 1 bituminous coal to 200 ore |
-| Roast line | "dull red", no temperature (Bauerman p. 112) | The game's own | 700 C |
-| Clinker line | Over-fired ore, no temperature (Overman p. 172) | The game's own | 1050 C, at 1 coal to 133 ore |
-| Time in the kiln | About two and a half days in the Gjers (Bauerman p. 113) | Shortened by the make factor 3.608 | 16.6 game hours, top to foot |
-| What it passes | 146 t a week from 70 t held (Bauerman p. 112) | Follows from the time and the charge | About 77 ore units a game hour |
-| Kilns to furnaces | Five calciners to three furnaces (Turner pp. 97-98) | Follows from the rate | One kiln serves a cold blast furnace |
-| Yield of iron | Cleveland 29 to 32% raw, 40% calcined (Bauerman pp. 212-213) | The game's own recovery ladder | 8.5 u raw, 9.2 u roasted, per ore unit |
-| Coke saved in the furnace | 27% of the weight of a carbonate ore goes in the roast (Bauerman p. 112) | By what the ore loses | Ironstone about 20%, limonite 10%, others 5% |
-| Bin | Sized to the works | The game's own | Planned 192 items a cell |
+The kiln will also burn lignite and peat, which are no use in a blast furnace. Overman allowed both for roasting (Overman p. 41).
 
-## Open, and what you can tell us
+## The real kiln and ours in figures
 
-The books at hand do not settle how a shaft kiln held its fire in the middle, or what one did when the draw stopped: the kiln's burning through and going out, undrawn, is the game's reading, and Overman p. 172 and Percy p. 281 name only the opposite fault, of clinkering when ore roasts too long. They also leave unsettled which ores a perpetual kiln could take. Overman says it "will not answer for carbonates, sulphurets, or even magnetic ore" (Overman p. 42), while the Dowlais and Gjers kilns roasted clay ironstone and Cleveland stone, in part carbonates, in just such a kiln (Bauerman pp. 111-113). If you know a source that gives a kiln's temperature, or records how a draw was judged at the kiln door, we would like to read it.
+One block is one metre. Our figures are planned.
+
+| | Dowlais | Ours, planned |
+|---|---|---|
+| **Height** | 5.5 m (Truran p. 15) | 5 m |
+| **Mouth** | 6.1 x 2.7 m (Truran p. 15) | 3 x 2 m |
+| **Time in the kiln** | about 3.5 days (Bauerman p. 112) | under a day of the game |
+
+## The round kiln that came after
+
+In the Cleveland district another kiln came into use, called after John Gjers, who described it (Turner p. 91). It is round, a thin shell of fire brick in an iron casing, and it stands on short iron columns so that ore can be drawn all the way round. An iron cone in the middle of the floor pushes the sinking ore outwards and also lets air into the middle (Bauerman p. 113). One of these held about 360 tonnes and was filled from trucks running over its mouth (Turner pp. 91-92).
+
+Our first design was a kiln like that. It saves no coal against Dowlais. What the columns give is size, and for that it needed about seven times the cast iron of one bay. So we chose the row of arches.
 
 ## Picture credits
 
-- [Wakerley, remains of ironstone quarry calcining kilns](https://commons.wikimedia.org/wiki/File:Wakerley,_remains_of_ironstone_quarry_calcining_kilns_-_geograph.org.uk_-_1920256.jpg): John Sutton, CC BY-SA 2.0, cropped.
-- [Remains of Ironstone Calcining Kilns, Scugdale](https://commons.wikimedia.org/wiki/File:Remains_of_Ironstone_Calcining_Kilns._Scugdale_-_geograph.org.uk_-_849307.jpg): Mick Garratt, CC BY-SA 2.0, cropped.
-- Figs. 1 and 2, roasting ovens: Overman, The Manufacture of Iron, pp. 41 and 42, [Library page](/library/manufactureofiro00overrich/). Fig. 1 labelled for this page.
-- Figs. 1 and 2, Gjers' calcining kiln and the Swedish gas calcining kiln: Bauerman, Treatise on the Metallurgy of Iron, pp. 113 and 115, [Library page](/library/treatiseonmetall00bauerich/). Labelled for this page.
-- Fig. 54, the Swedish blast-furnace at Sten, cropped to its kiln and ore-house: the plate after Percy p. 375, Metallurgy: Iron and Steel, [Library page](/library/metallurgyartex02percgoog/). Labelled for this page.
+- Fig. 1, roasting oven: Overman, The Manufacture of Iron, p. 41, [Library page](/library/manufactureofiro00overrich/). Labelled for this page.
+- Plate I, Figs. 1 to 5, the calcining kiln at Dowlais: Truran, The Iron Manufacture of Great Britain, p. 15, [Library page](/library/ironmanuf00trurrich/). Cropped.
+- Our kiln: the drawing for the coming machine.

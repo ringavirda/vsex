@@ -63,7 +63,7 @@ def beside(i):
     """The stand two cells south of cell i, from which the hand fixes a shaft or fits a pulley there once a stand ran."""
     return {"stand": {"at": [CELLS[i][0], CELLS[i][1], CELLS[i][2] + 2]}}
 
-SHEAR_BOLTS = 3 + 1 + 1
+SHEAR_BOLTS = 5 + 2 + 1
 BOLTS = 19
 LATHE_BOLTS = 18
 MILL_BOLTS = 20
@@ -298,10 +298,11 @@ def pay(at, mats, tool=None):
 PLATE_I, NAIL, ROD, BOLT = "game:metalplate-iron", "game:metalnailsandstrips-iron", "game:rod-iron", "iiex:bolt"
 BRICK = "game:refractorybrick-fired-tier1"
 HAMMER, TROWEL, WRENCH = "game:hammer-iron", "iiex:trowel-iron", "game:wrench-iron"
+MORTAR = "game:mortar"
 LSTAGES = [
     ([(PLATE_I, 3), (NAIL, 3)], HAMMER), ([(PLATE_I, 2), (NAIL, 2)], HAMMER), ([(PLATE_I, 2), (NAIL, 2)], HAMMER),
     ([(PLATE_I, 1), (NAIL, 1), (ROD, 4), (BOLT, 2)], HAMMER),
-    ([(BRICK, 4)], TROWEL), ([(BRICK, 3)], TROWEL), ([(BRICK, 3)], TROWEL),
+    ([(BRICK, 4), (MORTAR, 1)], TROWEL), ([(BRICK, 3), (MORTAR, 1)], TROWEL), ([(BRICK, 3), (MORTAR, 1)], TROWEL),
     ([("game:clay-fire", 4), (ROD, 2), (BOLT, 1)], WRENCH), ([(ROD, 1), ("iiex:lever", 1), (PLATE_I, 1), (BOLT, 1)], WRENCH),
 ]
 add({"stand": {"at": STEEL_STAND}})
@@ -702,11 +703,11 @@ MILL_DRIVE = [13, 2, 8]
 stages()
 
 # The shear: the frame laid at the bench, its main shaft and shaft stage paid by wrench after the mill
-for _ in range(3):
+for _ in range(5):
     turn("game:rod-iron", "iiex:turnedrod-iron", 5, "iiex:cuttings-iron", 1)
 thread(SHEAR_BOLTS)
 for out, n in (
-    ("iiex:gearblanksmall-drilled", 1), ("iiex:pinion", 1), ("iiex:gearblankspur-drilled", 1), ("iiex:spurgear", 1),
+    ("iiex:gearblanksmall-drilled", 2), ("iiex:pinion", 2), ("iiex:gearblankspur-drilled", 2), ("iiex:spurgear", 2),
     ("iiex:forming-shear-n", 1),
 ):
     craft(out, n, at=S.at("bench"))
@@ -718,9 +719,9 @@ block_member(SHEAR, "IsConstructed", False)
 block_member(SHEAR, "ExRightClickConstructable.CurrentCompletedStage", 0)
 def shear_stages():
     for n, items in (
-        (1, (("iiex:bearing-plain", 4), ("iiex:mpenergy-shaft-main-ns", 1), ("iiex:turnedrod-iron", 1),
-             ("iiex:spurgear", 1), ("iiex:pinion", 1), ("iiex:bolt", 1), ("iiex:shaftkey", 1))),
-        (2, (("game:rod-iron", 2), ("iiex:bolt", 1))),
+        (1, (("iiex:bearing-plain", 4), ("iiex:bearing-plain", 3), ("iiex:mpenergy-shaft-main-ns", 1), ("iiex:turnedrod-iron", 2),
+             ("iiex:spurgear", 2), ("iiex:pinion", 2), ("iiex:bolt", 2), ("iiex:shaftkey", 1))),
+        (2, (("iiex:cast-shear-lever", 1), ("iiex:lever", 1), ("game:rod-iron", 1), ("iiex:bolt", 1))),
     ):
         for slot, (code, count) in enumerate(items, 1):
             add({"select": {"slot": slot}})
@@ -782,7 +783,7 @@ LEVER_E = [6, 1, 3]
 LEVER_W = [4, 1, 3]
 craft("iiex:shearblade-steel")
 add({"select": {"slot": 6}})
-add({"interact": {"at": SHEAR, "with": {"stack": "iiex:shearblade-steel"}, "returns": True}})
+add({"interact": {"at": {"of": "shear", "cell": [-2, 0, 0]}, "control": "blades", "with": {"stack": "iiex:shearblade-steel"}, "returns": True}})
 add({"expect": {"at": SHEAR, "member": "HasBlades", "equals": True}})
 add({"interact": {"at": MILL, "control": "rolls", "with": {"stack": "iiex:rollset-flat"}, "returns": True}})
 mill_member("RollSet.Family", "flat")
@@ -855,15 +856,17 @@ for k in range(4):
     hand_back(0, hot=True)
 craft("iiex:stock-pile4")
 
-SHEAR_NEST = {"of": "shear", "cell": [-1, 0, 0]}
-SHEAR_OUT = {"of": "shear", "cell": [0, 1, 0]}
+SHEAR_FEED = {"of": "shear", "cell": [-2, 0, 0]}
+SHEAR_LEVER = {"of": "shear", "cell": [-1, 1, 0]}
+SHEAR_OUT = {"of": "shear", "cell": [-2, 0, 0]}
 def shear_feed(slot, takes, joules=None, rad_s=3.0):
     """Feeds the piece in slot to the shear at 3 rad/s or over and picks up takes, (slot, code) pairs, after the stroke.
     joules: the most the cut may ask, None for any. rad_s: the speed the click waits for."""
     add({"select": {"slot": slot, "offHand": TONGS}})
     add({"expect": {"at": SHEAR, "member": "Speed", "min": 0.1}})
     add({"wait": {"until": {"at": SHEAR, "member": "Speed", "min": rad_s}, "max": 60}})
-    add({"interact": {"at": SHEAR_NEST, "offHand": TONGS, "face": "u", "returns": True}})
+    add({"interact": {"at": SHEAR_FEED, "control": "nest", "offHand": TONGS, "returns": True}})
+    add({"interact": {"at": SHEAR_LEVER, "control": "clutch"}})
     if joules:
         add({"expect": {"at": SHEAR, "member": "CutEnergyJ", "min": 1, "max": joules}})
     add({"wait": {"until": {"at": SHEAR, "member": "IsStroking", "equals": False}, "max": 60}})
@@ -877,7 +880,7 @@ def shear_four(slot, to, product, stock):
     shear_feed(slot, ((to[2], product), (to[3], product)))
 
 # The pile is fired at the back of the hollow with both leaves lifted, taken out and rolled on the grooved set through
-# three passes, parted at the shear in two strokes, each half fired again, rolled through its last pass and cut hot to
+# three passes, parted at the shear in one cut, each half fired again, rolled through its last pass and cut hot to
 # two square bars; one square bar is rolled and cut to small squares, one of
 # those rolled and cut to heading rods
 def swap(new, old, back):
@@ -918,18 +921,9 @@ def fire_long():
     add({"expect": {"at": FIRE, "member": "EastLifted", "equals": True}})
     add({"expect": {"at": FIRE, "member": "WestLifted", "equals": True}})
     take(0, MOUTH, EAST)
-# The pile's two strokes at the shear, each clicked at 3.2 rad/s: the pile comes at about 865 C, a cold cut that stops
-# the line when fed at 3.0
+# The pile is clicked at 3.2 rad/s: it comes at about 865 C, under rolling heat, so its cut costs twice the hot one
 def shear_halves(slot, to, product):
-    shear_feed(slot, (), rad_s=3.2)
-    add({"expect": {"at": SHEAR, "member": "IsWaiting", "equals": True}})
-    add({"wait": {"until": {"at": SHEAR, "member": "Speed", "min": 3.2}, "max": 60}})
-    add({"interact": {"at": SHEAR_NEST, "offHand": TONGS, "face": "u", "returns": True}})
-    add({"wait": {"until": {"at": SHEAR, "member": "IsStroking", "equals": False}, "max": 60}})
-    add({"expect": {"at": SHEAR, "member": "IsWaiting", "equals": False}})
-    for s in to:
-        add({"select": {"slot": s}})
-        add({"pickup": {"at": SHEAR_OUT, "code": product, "offHand": TONGS}})
+    shear_feed(slot, tuple((s, product) for s in to), 41100, rad_s=3.2)
 swap("grooved", "flat", 0)
 add({"repeat": {"times": 4, "steps": [{"interact": {"at": FUEL, "control": "fuel", "with": {"stack": "game:coke", "count": 1}}}]}})
 add({"wait": {"seconds": 1}})
@@ -951,7 +945,7 @@ for bars in ((2, 3), (0, 3)):
     add({"expect": {"slot": 0, "code": "iiex:stock-pile2", "count": 1}})
     feeds(0, 1)
     add({"expect": {"slot": 0, "attribute": {"key": "stockThickness", "equals": 1.0}}})
-    shear_feed(0, tuple((b, "iiex:squarebar") for b in bars), 40100)
+    shear_feed(0, tuple((b, "iiex:squarebar") for b in bars), 10600)
     hand_back(*(b for b in bars if b), hot=True)
 
 feeds(0, 2)
@@ -1101,9 +1095,9 @@ GATHERED = {k: v for k, v in PP["pack"]["gathered"].items() if k in (
     "game:hammer-iron", "game:chisel-iron", "game:wrench-iron", "game:tongs", "game:crushed-iron",
 )}
 GATHERED["game:crushed-iron"] = 12
-GATHERED["game:rod-iron"] = 6 + 40 + 12 + 2 + 2 + 21 + 38 + 2 + 5 + 1 + 2
-GATHERED["game:metalplate-iron"] = 1 + 4 + 5 + 4 + 2 + 2 + 4 - 5
-GATHERED["game:metalplate-steel"] = 2 + 1 + 1 + 1
+GATHERED["game:rod-iron"] = 6 + 40 + 1 + 1 + 4 + 21 + 39 + 2 + 5 + 1 + 2
+GATHERED["game:metalplate-iron"] = 1 + 4 + 5 + 4 + 2 + 4 - 5
+GATHERED["game:metalplate-steel"] = 1 + 1 + 1 + 1
 GATHERED["game:metalnailsandstrips-iron"] = 1 + 29
 GATHERED["game:charcoal"] = 2 + len(DIAGRAMS)
 GATHERED["game:paper-parchment"] = 2 + len(DIAGRAMS)
@@ -1129,13 +1123,13 @@ HEARTH_DRAWN = {
 }
 GATHERED["game:refractorybrick-fired-tier1"] = 20 + 153 - HEARTH_DRAWN["game:refractorybrick-fired-tier1"]
 GATHERED["game:burnedbrick-fire"] = 8
-GATHERED["game:mortar"] = 26 - HEARTH_DRAWN["game:mortar"]
+GATHERED["game:mortar"] = 30 - HEARTH_DRAWN["game:mortar"]
 GATHERED["game:plank-aged"] = 3
 POUR_GATHERED = {
     "game:charcoal": 7 + 2, "game:paper-parchment": 7, "game:plank-*": 36, "game:resin": 4, "game:torch-basic-lit-up": 1,
     "game:metalplate-iron": 30, "game:rod-iron": 16, "game:ingot-iron": 14, "game:refractorybricks-good-tier1": 1,
     "game:sand-granite": 84, "game:clay-blue": 8, "game:clay-fire": 404, "game:metalnailsandstrips-iron": 14,
-    "game:refractorybrick-fired-tier1": 11, "game:burnedbrick-fire": 140, "game:mortar": 23,
+    "game:refractorybrick-fired-tier1": 11, "game:burnedbrick-fire": 140, "game:mortar": 26,
 }
 for k, n in POUR_GATHERED.items():
     GATHERED[k] = GATHERED.get(k, 0) + n
@@ -1174,11 +1168,12 @@ LATHE_CASTS = (
     ("iiex:castsoleplate-half", 6), ("iiex:castbedsection", 5), ("iiex:cast-lathe-headstock", 1),
     ("iiex:castslide", 1),
     ("iiex:cast-lathe-saddle", 1), ("iiex:cast-lathe-poppet", 1), ("iiex:cast-lathe-faceplate", 1),
-    ("iiex:cast-lathe-brackets", 1), ("iiex:castgearblankpinion", 9 + 4),
-    ("iiex:castgearblankspur", 2 + 3), ("iiex:bushblank-brass", 8 + FASTENER_BUSHES), ("iiex:cast-rollingmill-chock", 4),
+    ("iiex:cast-lathe-brackets", 1), ("iiex:castgearblankpinion", 10 + 4),
+    ("iiex:castgearblankspur", 3 + 3), ("iiex:bushblank-brass", 8 + FASTENER_BUSHES), ("iiex:cast-rollingmill-chock", 4),
     ("iiex:cast-rollingmill-bed", 1), ("iiex:cast-rollingmill-apron", 2),
     ("iiex:cast-rollingmill-standard", 2), ("iiex:cast-rollingmill-pinionstand", 1),
     ("iiex:cast-shear-soleplates", 1), ("iiex:cast-shear-bladestandard", 1),
+    ("iiex:cast-shear-sideframes", 1), ("iiex:cast-shear-lever", 1),
 )
 GRANTS += [{"code": c, "count": n, "until": "POUR-MACH"} for c, n in LATHE_CASTS]
 GRANTS += [{"code": "iiex:castpulley-2-half", "count": 4 + 2 + 4, "until": "SH-PULF"}, {"code": "iiex:castpulley-1", "count": 1 + 2, "until": "SH-PULF"}]
@@ -1203,7 +1198,7 @@ for g in PP["pack"]["grants"]:
 GRANTS.append({"code": "iiex:molten-shankladle-riveted-dried-n", "count": 1, "until": "PWR-POUR"})
 GRANTS.append({"code": "iiex:castgratebar", "count": 4, "until": "GRATE-BARS"})
 GRANTS.append({"code": "iiex:lever", "count": 2, "until": "HEARTH-9"})
-GRANTS.append({"code": "iiex:lever", "count": 1 + 2 + 2 + 6 + 2, "until": "CL1"})
+GRANTS.append({"code": "iiex:lever", "count": 1 + 2 + 2 + 6 + 2 + 1, "until": "CL1"})
 GRANTS.append({"code": "iiex:link", "count": 1, "until": "DAMPER"})
 GRANTS.append({"code": "iiex:link", "count": 4 + 3, "until": "CL1"})
 GRANTS.append({"code": "iiex:castplate-casing", "count": PFS["iiex:castplate-casing"], "until": "PWR-POUR"})
@@ -1212,7 +1207,7 @@ GRANTS.append({"code": "iiex:shaftkey", "count": sum(st.get("place", {}).get("co
 GRANTS.append({"code": "iiex:boltblank", "count": BOLTS + LATHE_BOLTS + MILL_BOLTS + SHEAR_BOLTS + HOLLOW_BOLTS + NAIL_BOLTS + CUTTER_BOLTS + RIVETER_BOLTS + POUR_BOLTS, "until": "CL1"})
 GRANTS.append({"code": "iiex:rackbar", "count": 5 + 2, "until": "CL1"})
 GRANTS.append({"code": "iiex:crankhandle", "count": 2, "until": "CL1"})
-GRANTS.append({"code": "iiex:bearing-plain", "count": 5, "until": "I4a"})
+GRANTS.append({"code": "iiex:bearing-plain", "count": 8, "until": "I4a"})
 GRANTS.append({"code": "iiex:chain-iron", "count": 9, "until": "CL1"})
 GRANTS.append({"code": "iiex:threaddie-steel", "count": 1, "until": "CL1"})
 GRANTS += [dict(g, count=CASING_BOLTS if g["code"] == "iiex:bolt" else g["count"] - HEARTH_DRAWN.get(g["code"], 0)) for g in PP["pack"]["grants"] if g["code"] in (
@@ -1254,7 +1249,7 @@ GRANT_TEXT = (
     f"{num('iiex:bolt')} bolt, " + " and ".join(f"{n} until {u}" for u, n in UNTIL["iiex:bolt"]) + ", "
     f"the lathe castings ({fam('iiex:', ('castsoleplate-half', 'castbedsection', 'cast-lathe-headstock', 'castslide', 'cast-lathe-saddle', 'cast-lathe-poppet', 'cast-lathe-faceplate', 'cast-lathe-brackets'))}), "
     f"the mill castings ({fam('iiex:cast-rollingmill-', ('bed', 'apron', 'standard', 'chock', 'pinionstand'))}), "
-    f"the shear castings ({fam('iiex:cast-shear-', ('soleplates', 'bladestandard'))}), "
+    f"the shear castings ({fam('iiex:cast-shear-', ('soleplates', 'bladestandard', 'sideframes', 'lever'))}), "
     f"the nail machine castings ({fam('iiex:cast-nailmachine-', ('basewalls', 'basedeck', 'wheel', 'cutter', 'ramlever', 'headingram'))}), "
     f"the bolt cutter castings ({fam('iiex:cast-boltcutter-', ('bed', 'head', 'legs', 'diecarriage', 'tapcarriage'))}), "
     f"the riveter castings ({fam('iiex:cast-rivetmachine-', ('bed', 'framen', 'frames', 'rivetblock', 'headgear'))}), "
@@ -1299,25 +1294,25 @@ DESCRIPTION = (
     "coke laid on the grate and the casing bolted on with the wrench. The lathe stands east-facing at "
     f"{_cell('lathe')} on a shaft at {_cell('input')} and a far shaft at {_cell('far')}, belted from the main at 13,2,10 by two size 2 main pulleys, the lathe placed before the shaft at its drive cell; the anvil smiths the "
     "steel cutter, scraper bit, screw blanks and screwbox blanks; at the bench a stick fits the scraper bit into the scraper, and the lathe and the three roll sets are drawn and "
-    "crafted, and the lathe turns six bushes, four chocks, two screws, two screwboxes, two safety caps and six rolls (and, once it stands, the shear's two turned rods and the riveter's one), which pair into "
+    "crafted, and the lathe turns six bushes, four chocks, two screws, two screwboxes, two safety caps and six rolls (and, once it stands, the shear's four turned rods and the riveter's one), which pair into "
     "the flat, grooved and flatwide sets. The rolling mill (iiex:forming-rollingmill-w) is placed at 13,2,6 with its "
     "drive cell 13,2,8 against the helve ring, raised through its ten stages by the wrench from the bed, two standards, "
     "four chocks, the apron twice, the pinion stand, two screwboxes with their screws, nutplates and keys, four "
     "bushes, the plain bearing, two pinions, three shafts and twenty bolts, and the "
     "flatwide set is fitted; the drive cell then reads the main's speed. The shear's frame is laid at the bench from "
-    "its two castings, three bolt bundles, twelve rods and a turned rod; it stands at 13,2,2 on a shaft at 13,2,3 past the "
-    "mill's south port, and the wrench pays its shaft stage (four plain bearings, a main shaft, a "
-    "turned rod, a spur gear, a pinion and a bolt bundle) and its cutter stage (two rods and a bolt bundle). "
+    "its three castings, five bolt bundles, two rods and two turned rods; it stands at 13,2,2 on a shaft at 13,2,3 past the "
+    "mill's south port, and the wrench pays its shaft stage (seven plain bearings, a main shaft, two "
+    "turned rods, two spur gears, two pinions and two bolt bundles) and its cutter stage (the lever casting, a forged lever, a rod and a bolt bundle). "
     f"{GRANT_TEXT} "
     "The hollow fire is laid at the bench and stands at 5,0,2 with its bellows at 7,0,3, a forge and bellows at "
     "3,0,9; the six blooms of play-puddling's heat are given up on a granite cell, and four times one is taken from the pack, heated at the forge, rolled through the flat set "
     "to merchant bar with a reheat at the hollow fire between the passes, each bar given up on a granite cell and the four "
     "joined in the hand grid into one pile of four. The pile is laid at the back of "
     "the hollow with both leaves lifted, heated on four more coke in the fire still burning from the bars, taken from the "
-    "mouth and rolled on the grooved set through three passes to 1.25, then parted at the shear in two strokes into two "
-    "2-bar piles, the second stroke clicked once the line is back at 3 rad/s: a pile rolled on to 1.0 is 80 long, past the "
-    "hollow fire's 40, and cools under rolling heat, where its 80 kJ cut stops the line. Both halves are laid in the hollow together and taken in turn, "
-    "each fed once more to 1.0 and cut hot in one cut to two square bars, 40 kJ, three of the four bars given up. One square bar is rolled on the grooved set "
+    "mouth and rolled on the grooved set through three passes to 1.25, then parted at the shear in one cut into two "
+    "2-bar piles, 41 kJ under rolling heat, both picked up at the jaw: a pile rolled on to 1.0 is 80 long, past the "
+    "hollow fire's 40. Both halves are laid in the hollow together and taken in turn, "
+    "each fed once more to 1.0 and cut hot in one cut to two square bars, 10.5 kJ, three of the four bars given up. One square bar is rolled on the grooved set "
     "to 0.5 and cut at the shear to four small squares, one of those rolled to 0.25 and cut to four heading rods; the "
     "cold products are given up on the granite "
     "cell. The second heat is puddled as the first, the tap plugged again with 4 fire clay and the bed fettled again, its six blooms shingled at the helve and given up. One bloom from the pack is heated at the forge and rolled on the flat set through five feeds, reheated at the hollow fire and fed once more to a merchant bar; two more are rolled on the flatwide set, two feeds a gap at 1.5, 1.0, 0.75, 0.5 and 0.25 with a reheat at the hollow fire after the fifth feed, to two plate bars, one of which the shear cuts to two nail plates; the other three blooms are not used, and the set fitted in the mill at the end is the flatwide. The nail machine's frame is laid at the bench from its diagram, two castings and a bolt bundle; the nail cutters are forged, and a size 2 and a size 1 pulley and the belt crafted. The machine stands at 19,1,12 with its shaft port at 18,2,12 against a far shaft at 18,2,13, and the wrench pays its shaft and flywheel stage (a main shaft, two brass bushes, the flywheel) and its cutter stage (the cutter, ram lever and heading ram castings, two levers, four links and two rods). The bolt cutter's frame (three castings, two bolt bundles) and the riveter's (three castings, two bolt bundles) are laid at the bench from their diagrams, with four pinions and three spur gears from the gear blanks, a turned rod, two size 2 and two size 1 pulleys and two belts. The cutter stands at 8,2,11 on a far shaft at 8,2,12; the wrench pays its gear stage (two spur gears, a pinion, a main shaft and seven brass bushes), its rack stage (two pinions, the die and tap carriages, eight brass bushes, a bolt bundle, two rack bars and five rods) and its trip stage (a rod, six levers, two brass bushes and a bolt bundle). The riveter stands at 8,1,2 with its shaft port above it at 8,2,2 against a far shaft at 8,2,3; the wrench pays its shaft stage (a main shaft, the turned rod, four brass bushes, a spur gear and a pinion) and its lever stage (the rivet block and heading gear castings, a bolt bundle, two levers, three links and two rods). The dies are crafted at the bench, the bolt die and the rivet die from an iron plate, a steel plate and the hammer each, and the cutter's thread die is the granted one. The belts are strung by RMB: a size 2 pulley on each drive shaft of the main and a size 1 pulley on each far shaft, the belt strung at the drive and then at the far end, each end expected Belted. The fastener work runs while the belts turn: the two nail plates are fed to the nail machine; three small squares are headed to blank bundles at the riveter under the bolt die, three strokes each, and four heading rods to a rivet bundle under the rivet die, four strokes; the three blank bundles are carried to the cutter and threaded to bolts, four strokes each; the last thirty seconds idle. Every fed small square and heading rod is set at 1100 degrees by the feed, standing for a reheat at the forge that the shop does not make between the feeds (a deviation: a player carries each piece hot from the forge). The checks hold the lathe's and, over the steady window, the shear's speed to the main's within 2 percent, and the nail machine's, the bolt cutter's and the riveter's own speed to twice its drive shaft's speed within 2 percent over the idle tail. The speeds read negative, since the north "

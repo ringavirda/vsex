@@ -1,131 +1,107 @@
 ---
 public: true
 mods: [iiex]
-stage: "The casting plant"
-order: 100
-covers: ["iiex:furnace-blastcore-*", "iiex:furnace-tuyere-*", "iiex:furnace-irontap-*", "iiex:furnace-slagtap-*", "iiex:furnace-tunneldoor-*", "iiex:ore-beddingfloor-*"]
+stage: "The blast furnace"
+order: 410
+covers: ["iiex:furnace-coldblasthearth-*", "iiex:furnace-coldblasttop-*", "iiex:ore-beddingfloor-*"]
 ---
 
 # Cold-blast furnace
 
-A blast furnace is a tall hollow stack kept full from the top, with air blown in near the bottom and liquid iron and
-cinder taken off underneath. Cold blast means the air goes in unheated; [hot blast](../practices/hot-blast.md) came later. How to build and run one in the game is in the [furnaces and heat guide](/preview/iiex/mechanics/furnaces-and-heat/)
-and the [burden guide](/preview/iiex/mechanics/burden/), and the structure is in the [catalogue](/preview/iiex/structures/blastcore/). This page is
-about the real one and how the game's follows it. The day's work of running it is in [running a blast furnace](../practices/running-a-blast-furnace.md).
+A bloomery gives you a lump of iron and then has to be emptied and filled again. A foundry can't live on that, because it needs liquid iron, and much more of it. The answer was a furnace that never stops: a tall hollow stack that is kept full from the top while iron and slag, the melted waste of the ore, are let out at the bottom. In the game it is the [blast furnace](/current/iiex/machines/coldblastfurnace/), the first machine that makes metal by the hundred units. This page is about why the real one had such an odd shape, and how much of it we kept.
 
-![The stack at Joanna Furnace in Pennsylvania, stone and square and narrowing as it rises, with an arch at its foot and a later building against it.](images/explained-blast-furnace-joanna.jpg)
-![Bonawe in Scotland, a furnace of the same family: a stone stack with a low arch at its foot and a square chimney on top.](images/explained-blast-furnace-bonawe.jpg)
+![The blast furnace in the game, seven blocks across at the foot and fifteen high. The charging door is near the top, and the air comes in through the round port in the side.](images/coldblastfurnace.webp)
 
-![The furnace the game draws, Overman's model charcoal stack of 1851, cut through its work and back arches (Overman p. 152, Fig. 51, labelled here). The hollow is a bottle: narrow throat, wide belly at the boshes, narrow hearth. The charge sinks and is used up as it goes while the gas rises through it, and everything else on the drawing exists to hold those two streams in place. The filler walks in along the bridge at the top; the keeper works at the arch at the foot.](images/explained-blast-furnace-section.jpg)
+It is called cold-blast because the air is blown in just as it is. Heating the air first came later, and that is told in [hot blast](../practices/hot-blast.md).
 
-![The same furnace from the front (Overman p. 155, Fig. 54). Thirty feet square at the foot and 15 ft 7 in at the top, the outside slopes two and a half inches to the foot (Overman p. 154). The iron on the face is the binding: five binders to a side, tied by eight bars from the top to the lowest binder (Overman p. 157).](images/explained-blast-furnace-front.jpg)
-![Cut the other way, through the two tuyere arches (Overman p. 153, Fig. 52). The two tuyere arches open the foot of the stack as far as the hearth, 10 ft wide at the face and 3 ft inside (Overman p. 155). The pipes run in below the bottom stone, rise at each side and turn in to the two tuyeres, which face each other (Overman p. 153).](images/explained-blast-furnace-tuyere-arches.jpg)
+## Why is it so tall?
 
-::shape{file="furnace/coldblasttop.json" views="iso" title="The game's charging door, in the side of the chimney at the top of the stack, as in Overman's figure: an iron door with a counterpoised lever, opened for each charge. No single drawing of the whole furnace exists; it is laid course by course from its parts."}
+The fire in a blast furnace is small. The fuel burns only at the bottom, right in front of the tuyeres, the nozzles that the air is blown through (Johnson Principles pp. 2-4). Everything above that is there to use what the fire gives off.
 
-::shape{file="furnaces/blast-furnace/furnace-pipe-block-tuyere-proposed.json" views="iso" title="The game's tuyere: a round sheet-iron nozzle set in a recess of the masonry, the pipe flange at its back. Each of the furnace's two tuyeres is one of these."}
+The gas from the fire is very hot, and it is full of carbon monoxide, which can pull the oxygen out of ore. On its way up it does both jobs at once: it heats the cold charge and turns the ore in it into iron. That takes time and distance. If the gas left the top still hot, the fuel that made it so would be wasted, so the furnace was built high enough for the charge to take the heat first.
 
-## How the real one worked, and why it was built so
+![Overman's model charcoal furnace of 1851, cut open (Overman p. 152, Fig. 51, labelled here). The hollow in the middle is what matters. The rest of the stonework holds it up.](images/explained-blast-furnace-section.jpg)
 
-A furnace does two jobs at once in the same space. Coal burns at the bottom, in front of the tuyeres, and that is the only
-place it burns: the combustion is hottest right around the tuyeres (Johnson Principles pp. 2-4). The gas from that fire,
-hot and full of carbon monoxide, then has to climb the whole height of the stack through the charge coming down. On the
-way it strips the oxygen from the ore and hands its heat to the cold stock. The furnace is tall because that exchange
-takes distance: gas that left the top still very hot would be fuel thrown away.
+In ours the gas also warms the charge on its way up, so cold burden that has just gone in at the door takes a while to reach the fire. This is why the first iron comes minutes after you light the furnace and not at once, and why a furnace that has stood without air needs time before it melts again.
 
-So the top is narrow and the middle wide. Overman's stack has a throat of 20 in to 4 ft and boshes of 9 ft 6 in (Overman pp. 151-152):
-the charge needs room to expand on its way down and the gas room on its way up (Johnson Principles p. 134). Below the boshes the walls
-come in steeply, at about 60 degrees (Overman p. 153), and the stock narrows into the crucible.
+## A hollow shaped like a bottle
 
-![The hearth is where the fire and the metal meet, and it is built of chosen stone (Overman p. 159, Fig. 57, labelled here). The furnace is cut along the hearth, from the back on the left to the dam on the right. A stone, the timp, hangs across the front of the hearth, and a stopper of sand and clay rammed under it keeps the blast from escaping that way (Overman p. 188). Under it the metal reaches the fore-hearth and the dam.](images/explained-blast-furnace-hearth.jpg)
+If you could look into the stack, you would see a bottle: a narrow neck at the top, a wide belly, and a narrow foot. None of this is decoration. The charge swells as it heats, so it needs more room on the way down, and the gas needs more room on the way up (Johnson Principles p. 134). At the belly, called the boshes, the walls turn inward again at about 60 degrees (Overman p. 153), so that the shrinking, melting charge is led into the hearth.
 
-The hearth is narrow and high (Overman p. 151), 24 in wide at the bottom and 36 in at the top of its 5 ft 6 in on the model
-furnace (Overman p. 152), with the tuyeres 20 in above the bottom stone (Overman pp. 152-153). A hearth too wide makes dust,
-half-smelted ore that forms infusible lumps (Overman p. 190). Its stone is chosen for what the furnace does to it: "It is not
-the heat which destroys the hearth, but the chemical action of the materials in the furnace" (Overman p. 158).
+The hearth, the part at the very bottom where the metal collects, had to be narrow. In one that was too wide, half-smelted ore came down as dust and set in lumps that wouldn't melt (Overman p. 190).
 
-![The hearth seen from above, cut at the height of the tuyeres (Overman p. 161, Fig. 58). The two tuyere holes taper inward from opposite sides. The wide band across the middle is the timpstone. Past it, to the right, is the fore-hearth, with the dam across its mouth. The two iron plates beside it, the uprights, keep the cinder from sticking to the stone, because hot cinder does not adhere to iron plates (Overman p. 161).](images/explained-blast-furnace-tuyeres-plan.jpg)
+You lay this shape yourself. The hollow in our furnace, the bore, is three blocks wide in the lower courses and closes to one block at the ninth, so the neck and the belly are both there. We left the boshes without their slope, because the bore is laid from whole bricks.
 
-Below the tuyeres the melted metal and cinder gather, the cinder floating on the iron because it is lighter (Overman p. 145). The cinder
-rises until it reaches the height of the dam, and then "a regular current of the cinder will flow off by itself" (Overman p. 189). The iron is
-held back and let out through a tapping hole at intervals (Overman p. 190). In a charcoal furnace the cinders were drawn
-and the hearth cleaned every twelve hours, in a coke furnace every six (Overman p. 186).
+::shape{file="furnace/coldblasthearth.json" views="iso" selective="Stage1/*,Stage2/*,Stage3/C2*,Stage3/IronArchHead/*,Stage3/SlagArchHead/*,Stage3/TuyereWCast/*,Stage3/TuyereECast/*,Stage4/NozzleWCast/*,Stage4/NozzleECast/*,Stage5/*,Stage6/*,Stage7/*,LinedFloor/*,LinedCourse1/*,LinedCourse2/*,LinedIronTap/*,LinedSlagTap/*,LinedTimpstone/*,LinedBackStone/*" title="The hearth of ours before the walls go up. The lighter brick is the lining round the bore. The two tuyeres come in from opposite sides, as in Overman's furnace, and the arch in the left wall is for the slag tap."}
 
-The walls are built in two layers because the inside gets hotter than the outside and moves more. A fire-brick lining
-up to 16 in thick stands inside the rough wall with a space of 8 in between, filled with stone fragments or broken cinder
-(Overman p. 157). The rough wall above the arches is left very open and full of channels that drain the watery vapours from the
-masonry (Overman p. 156). Twenty iron binders in five courses hold it (Overman p. 157).
+## Iron below, slag above
 
-## Charging: the bedding floor and the top
+Two liquids gather in the hearth, and they have to come out separately. Nature helps here, because slag is lighter than iron and floats on it (Overman p. 145). The old furnaces had a wall across the front of the hearth, the dam. When the slag had risen to its top, "a regular current of the cinder will flow off by itself" (Overman p. 189). Cinder was their word for slag. The iron stayed behind the dam until the founder opened a hole low down and let it out (Overman p. 190).
 
-The stack could only be fed from above, so a furnace stood against a hillside with a bridge to its top, or had its stock
-hoisted (Overman pp. 149, 191, 193-194). Ores were mixed first on the yard: a hundred barrowfuls of one ore, half as much of a second,
-a fifth or sixth of a third, the flux over all, in beds one to two feet high, "from which an amount sufficient for a charge
-is taken" (Overman pp. 199-200). Bedding let the mixing be watched rather than left to the barrow men (Overman p. 200).
+![The hearth of the same furnace, cut from the back on the left to the dam on the right (Overman p. 159, Fig. 57, labelled here). The stone hanging over the front, the timp, kept the blast from escaping that way.](images/explained-blast-furnace-hearth.jpg)
 
-At the top, the coal and ore went in as alternate charges, the coal first (Overman p. 195). Coal charges stayed the same and
-any change was made in the ore (Overman p. 195), and the ore was weighed, never measured (Overman pp. 195-196). The filler kept the
-stock up to the top and the furnace full, every new charge just filling it (Overman p. 191), and a chimney and a door on
-the trunnel head let the manager hold the temperature of the top by opening and shutting it (Overman p. 158).
+::shape{file="furnace/coldblasthearth.json" views="north,south" selective="Stage1/*,Stage2/*,Stage3/C2*,Stage5/*,Stage6/*,Stage7/*,LinedFloor/*,LinedCourse1/*,LinedCourse2/*,LinedIronTap/*,LinedSlagTap/*,LinedTimpstone/*,LinedBackStone/*" title="The two ends of ours. The first view is the iron side, where the spout sits low in its plate. The second is the slag side, where it sits higher."}
 
-## Period basis, and what is the game's own
+We gave the slag a tap of its own on the far side instead of a dam. The heights still do the sorting. The iron tap drains from the bottom, so if you leave it open too long, the slag follows the iron. The slag tap stands higher, and if you let too much iron collect, it pushes the clay out of that tap and runs off there.
 
-- Period: Overman's model charcoal furnace (Overman pp. 152-158), a battered square stack with work and tuyere arches, a
-  fire-brick lining inside a rough wall, a chimney on the trunnel head with a door for filling, and two tuyeres facing each
-  other. The game takes the bore's proportions and the two opposed tuyeres from it, and lays the same lining inside a stack
-  of plainer brick.
-- Period: fuel and burden went in as alternate rounds (Overman p. 195, Truran p. 64). The game charges them as alternate courses
-  of fuel and burden through the door; the ratio of the two is the player's dial, as the ore charge was the founder's.
-- Period: ores were bedded on the yard, and a charge was taken from the bed (Overman pp. 199-200). The [bedding floor](/preview/iiex/blocks/ore/beddingfloor/)
-  is that, one shovel dig cutting through every layer. A burden item stands for six laid items.
-- Period: a new furnace was dried for a week or ten days, then heated for three or four days, and came up to its full make over
-  three or four weeks on a light burden (Overman pp. 165, 184-186). The game has no drying, and a furnace is blown in by a player
-  holding a flame to an open tap-hole with the air on.
-- Period: too little fuel chills the hearth, the tuyeres go dark, and cold stuff has to be taken out through the open hearth (Overman p. 190).
-  Dead charges with no ore in them were the remedy for a cold hearth (Overman p. 187). The game's column chills the same way, and the bottom piles
-  are broken out by hand.
-- Period: iron let out through a tapping hole at intervals, cinder over the dam (Overman pp. 189-190). The game gives each its
-  own tap, plugged with fire clay, and the slag notch stands higher in the wall than the iron notch, as the dam stood above the iron.
-- The game's own: the base game's bloomery holds ore and fuel in two slots at a fixed ratio, with no shaft and no blast. See
-  [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: the charge is kept as a list of courses in each column of the shaft, and the combustion is at the tuyeres only.
-  Coke burns from the moment the furnace is lit, whether it is melting or not, with no fuel clock.
-- The game's own: the hearth pool is one column of iron and slag, with its own temperature, poured from at that temperature.
-- The game's own: the door and hopper take charcoal as well as coke, as the stack is drawn from a charcoal furnace; the burden's
-  flux following the fuel is planned.
-- The game's own: the tuyere has a nose of about 5 in bore, twice Overman's upper size.
+## Walls that may move
 
-## The numbers
+The inside of the stack is white hot and the outside is cold, so the inside grows and the outside doesn't. A solid wall would crack. Overman's furnace therefore had two walls: a lining of fire-brick about 40 cm thick, and a rough outer wall, with a gap of some 20 cm between them that was filled with broken stone (Overman p. 157). The outer wall was held together by iron, twenty flat bars in five rows, tied at the corners from top to bottom (Overman p. 157).
 
-The furnace is drawn at about true size ([scale and units](../../foundations/scale-and-units.md)). Its fuel and make follow the factor set for every ironworking furnace ([how we scale](../../foundations/how-we-scale.md)). "Planned" is the rating in design; values without that word are what the game has now.
+![The same furnace from outside (Overman p. 155, Fig. 54). The stack leans inward as it rises, and the iron bars go round it at five heights.](images/explained-blast-furnace-front.jpg)
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Height to the top of the stack | 27 ft at Malapane (Overman p. 145), 35 ft on the model (Overman p. 152) | True size, whole blocks | 10 m (33 ft) |
-| Chimney on top | 10 to 12 ft, as wide inside as the throat (Overman pp. 157-158) | True size, whole blocks | 3 m |
-| Boshes | 9 ft 6 in, 60 degree slope over 4 ft (Overman pp. 152-153) | True size, whole blocks | 3 m |
-| Hearth height | 5 ft 6 in (Overman p. 152) | Whole blocks, the tuyere one course above the pool | 2 m |
-| Throat | 3 ft 4 in to 4 ft (Overman pp. 146, 152) | True size, whole blocks | 1 m |
-| Tuyeres | Two, opposed (Overman pp. 152, 160) | As given | Two, opposed |
-| Air the furnace needs, charcoal | 1000 to 2000 cu ft a minute at 1/2 to 1 lb (Overman pp. 396, 401, 411) | The period pair, see [how we scale](../../foundations/how-we-scale.md) | 472 L/s at 2.3 kPa |
-| Air the furnace needs, coke | 24 to 36 cu ft a minute a cubic yard, 610 to 910 L/s at the drawn size (Truran pp. 113-115) | The period pair | 620 L/s at 10.3 kPa |
-| Make, well-run charcoal stack | 16 to 18 tons a week (Overman p. 165) | The period pair, read at the blower's air | 262 to 329 u an hour on the tubs, 371 u at the furnace's need |
-| Fuel a ton of iron, charcoal | 180 bushels (Overman p. 151) | The fire's fuel, by the factor | 0.60 of the bloomery's fuel a unit of iron |
-| Iron to slag | About 500 lb of slag a ton of iron on charcoal, 1200 lb on coke (Johnson Principles p. 48) | Ratio at face value | 1.8 : 1 on coke; planned about 4.5 : 1 on charcoal |
-| Iron tap, flowing | None given | The game's own | Up to 100 u/s |
-| Slag tap, flowing | None given | The game's own | Up to 80 u/s |
-| Charge in the shaft | None given | Capacity is the shaft's geometry | 1408 u, 44 charge cells |
+Ours has both ideas. The bricks round the bore have to be refractory, because only they stand the heat, while the rest of the wall can be common brick. And no course counts as finished until you have hammered a band round it. That is a rule we made for play, but it comes from those bars: brick alone doesn't hold a furnace. The middle courses lean inward when the furnace is complete, just as the stone ones did.
 
-## Open, and what you can tell us
+Our linings don't wear out and there is no gap to fill. That is a choice for play: tearing down a finished stack would only punish you for using it.
 
-Overman's model and Truran's coke furnaces differ in almost everything except the shape: a charcoal stack of 32 to 35 ft
-against coke stacks of 40 to 45 ft with hearths of 6 to 8 ft (Truran pp. 113, 126). The game draws the small one and runs it on coke as well as charcoal. The books at hand do not say what a coke furnace of Overman's
-size would have made, so the coke figures in the table are read from the larger furnaces and scaled to the drawn volume. If you know of
-figures for a small coke furnace, we would like to read them.
+## Feeding it from the top
+
+A furnace that is always full can only be filled from above. That is why so many of them stood against a hillside, with a bridge from the slope to the top (Overman p. 149).
+
+![Joanna Furnace in Pennsylvania. The stack is square, it narrows as it rises, and the arch at its foot is where the men worked.](images/explained-blast-furnace-joanna.jpg)
+
+Fuel and ore went in by turns, the fuel first (Overman p. 195). The amount of fuel stayed the same from round to round. If the furnace ran too hot or too cold, it was the ore that was changed (Overman p. 195). The ore wasn't put in as it came, either. It was spread on the yard in flat beds, one kind over another with the limestone on top, and dug from the side so that every barrow held some of each (Overman pp. 199-200).
+
+::shape{file="furnace/coldblasttop.json" views="iso" title="The top of ours. The shutter hangs on a chain in the front, and the pegs on the board beside it count the boxes of the round. The chimney stands above the door."}
+
+All of this is in the game. You lay the [bedding floor](/current/iiex/stations/beddingfloor/) in layers and dig the burden out with a shovel, and at the door each round starts with one box of fuel. On coke five boxes of burden follow it and on charcoal three, because coke carries more ore. The door only counts for you. You can put in more burden and get a colder furnace, or more fuel and get a hotter one, which is the same choice the founder had.
+
+Overman's stack had a chimney with a door over its mouth, and the manager opened and shut it to keep the top at the right heat (Overman p. 158). Ours has the door too, and an open one costs heat.
+
+## What the furnace asks of you
+
+The air is the hard part. A furnace this size burns with a small gale, and no hand bellows can give it that, so a blowing machine has to stand beside it and never stop. The one you have at this point is the [tub blast machine](blowing-machines.md). On charcoal it is enough for full heat when the axle turns about eleven times a minute. On coke it isn't, because coke needs more air and the wooden tubs can't push hard enough, so the furnace runs slower and cooler.
+
+If the air stops, the furnace isn't lost. It cools slowly, and if the blower comes back before the fire is out, it goes on by itself. If it does go out, iron left in the hearth sets there.
+
+We left out the slow start. A new stack was dried for a week or more, heated for some days, and only came to its full make after three or four weeks (Overman pp. 165, 184-186). You can light yours as soon as the bed of fuel is in and the air is on.
+
+How to build and run it is in the guide's chapter on [the blast furnace](/current/iiex/guide/blastfurnace/), and the real day's work is in [running a blast furnace](../practices/running-a-blast-furnace.md).
+
+## The real furnace and ours in figures
+
+Ours is drawn at about the true size of Overman's charcoal furnace, in whole blocks. The figures for coke come from larger furnaces, scaled to its volume, because the books don't describe a coke furnace this small.
+
+| | Real furnaces | Ours |
+|---|---|---|
+| **Height of the stack** | 8.2 m at Malapane (Overman p. 145), 10.7 m on Overman's model (Overman p. 152) | 12 m |
+| **Chimney on top** | 3 to 3.7 m (Overman pp. 157-158) | 3 m |
+| **Width of the belly** | 2.9 m (Overman p. 152) | 3 m |
+| **Width of the neck** | 1 to 1.2 m (Overman pp. 146, 152) | 1 m |
+| **Tuyeres** | two, facing each other (Overman pp. 152, 160) | two, facing each other |
+| **Air, on charcoal** | 470 to 940 L/s (Overman p. 401) | 472 L/s |
+| **Air, on coke** | 610 to 910 L/s for this volume (Truran pp. 113-115) | 620 L/s |
+| **Iron for one part of slag, on charcoal** | about 4.5 (Johnson Principles p. 48) | 4.5 |
+| **Iron for one part of slag, on coke** | about 1.9 (Johnson Principles p. 48) | 1.8 |
+
+The slag is where you notice the fuel most. A furnace on coke makes more than twice as much of it for the same iron, so its slag tap has to be opened much sooner.
+
+## After the cold blast
+
+The next step for this furnace is a stronger blower. A steam engine that blows air is planned for the next alpha, and it will give a coke furnace all the air it can burn. Pig iron itself is only the beginning, because it is too brittle to forge. What was done about that is in [the puddling furnace](reverberatory-furnace.md).
 
 ## Picture credits
 
 - [Joanna Furnace](https://commons.wikimedia.org/wiki/File:Joanna_Furnace.JPG): Smallbones, CC0, cropped.
-- [Bonawe Iron Furnace](https://commons.wikimedia.org/wiki/File:Bonawe_Iron_Furnace_-_geograph.org.uk_-_2618603.jpg): ronnie leask, CC BY-SA 2.0, cropped.
-- Figs. 51, 52, 54, 57 and 58: Overman, The Manufacture of Iron, pp. 152, 153, 155, 159 and 161, [Library page](/library/manufactureofiro00overrich/). Figs. 51 and 57 are labelled for this site, from Overman's text.
-- The game's drawings: the mod's charging door and tuyere.
+- Figs. 51, 54 and 57: Overman, The Manufacture of Iron, pp. 152, 155 and 159, [Library page](/library/manufactureofiro00overrich/). Figs. 51 and 57 are labelled for this site, from Overman's text.
+- The game's furnace: the shapes the mod ships.

@@ -29,7 +29,8 @@ internal sealed class HandLaws {
     string Code,
     bool Hidden,
     int Cells,
-    HandCover? Cover
+    HandCover? Cover,
+    bool Kit
   );
 
   private readonly string _domain;
@@ -50,12 +51,19 @@ internal sealed class HandLaws {
             code,
             g.Hidden,
             g.IsBlock ? Cells(world, code) : 1,
-            cover
+            cover,
+            !g.IsBlock && ViewKit.IsKit(g.Box, IsCoreBox(code))
           ));
         }),
       $"held collectible of {domain}"
     );
   }
+
+  private static bool IsCoreBox(string code) =>
+    new AssetLocation(code).Path.StartsWith(
+      "corebox-",
+      StringComparison.Ordinal
+    );
 
   /// <summary>The blocks of more than one cell that show in the hand.</summary>
   /// <param name="excused">The blocks that may.</param>
@@ -86,7 +94,18 @@ internal sealed class HandLaws {
       r => $"{r.Code} shows and covers {Words(r.Cover!.Value)}"
     );
 
-  /// <summary>The hidden items that are over no limit.</summary>
+  /// <summary>The kits of <see cref="ViewKit.IsKit"/> that show in the hand, whatever their size.</summary>
+  /// <param name="excused">The kits that may.</param>
+  internal IReadOnlyList<string> VisibleKits(
+    IReadOnlyDictionary<string, string> excused
+  ) =>
+    Unexcused(
+      Premise.NotEmpty(_rows.Where(r => r.Kit), "kit").Where(r => !r.Hidden),
+      excused,
+      r => $"{r.Code} shows and is several loose pieces"
+    );
+
+  /// <summary>The hidden items that are over no limit and are no kit.</summary>
   /// <param name="excused">The items hidden for another reason.</param>
   internal IReadOnlyList<string> NeedlesslyHidden(
     IReadOnlyDictionary<string, string> excused
@@ -97,13 +116,14 @@ internal sealed class HandLaws {
           _rows.Where(r => r is { Hidden: true, Cover: not null }),
           "hidden item"
         )
-        .Where(r => r.Cover is { Over: false }),
+        .Where(r => r is { Kit: false, Cover.Over: false }),
       excused,
       r => $"{r.Code} is hidden and covers only {Words(r.Cover!.Value)}"
     );
 
   /// <summary>The machining jobs whose work shows in the hand and whose product does not, or the other way round. A
-  /// code that names no single collectible of the domain is passed over.</summary>
+  /// code that names no single collectible of the domain is passed over, as is a job that makes a kit of a whole
+  /// part or a whole part of a kit.</summary>
   /// <param name="excused">The work that may differ from its product.</param>
   internal IReadOnlyList<string> UnlikeMachined(
     IReadOnlyDictionary<string, string> excused
@@ -127,7 +147,9 @@ internal sealed class HandLaws {
     return Unexcused(
       Premise
         .NotEmpty(pairs.Distinct(), "machining job of one item")
-        .Where(p => p.Work.Hidden != p.Product.Hidden)
+        .Where(p =>
+          p.Work.Kit == p.Product.Kit && p.Work.Hidden != p.Product.Hidden
+        )
         .ToLookup(p => p.Work, p => p.Product.Code),
       excused,
       p => p.Key.Code,

@@ -1,0 +1,197 @@
+<p>
+  An industrial-era iron and steel production chain for Vintage Story, built as a
+  set of multiblock structures and network blocks. It adds horizontal progression
+  past the vanilla
+  <a href="https://wiki.vintagestory.at/Steel_making">cementation furnace</a>: you
+  smelt iron in bulk in a blast furnace (Stage I), then refine it into steel in a
+  Bessemer converter (Stage II). Gas pipes move air, blast and exhaust between the
+  machines, and molten canals plumb the liquid metal to molds and bulk storage.
+</p>
+<p>
+  How each structure and block works, with every number behind it, is on the
+  <a href="https://exwiki.felled-stars.org/current/smex/">Steelmaking Expanded wiki</a>.
+</p>
+
+<h2>Compatibility</h2>
+<ul>
+  <li><strong>Game version:</strong> Vintage Story 1.22. There are no more builds for 1.20 and 1.21: the last ones, 0.10.1, stay on the <a href="https://github.com/ringavirda/exmods-legacy/releases">GitHub releases page</a>.</li>
+  <li><strong>Multiplayer:</strong> works in singleplayer and on dedicated servers.</li>
+  <li><strong>Requires:</strong> <a href="https://mods.vintagestory.at/exlib">Expanded Library</a> (exlib) 0.10.0 or later and <a href="https://mods.vintagestory.at/ppex">Pipes and Power Expanded</a> (ppex) 0.7.2 or later. The mod does not load on older ones.</li>
+  <li><strong>Languages:</strong> English, Russian, Ukrainian.</li>
+  <li><strong>Save safety:</strong> safe to add to an existing world. Removing it leaves the placed machine blocks behind, so break them first if you uninstall. Make a copy of the world before updating. A world saved on 0.10.1 or later cannot go back to 0.9.9 or earlier.</li>
+</ul>
+<p>
+  <strong>Do not add Iron Industry Expanded to a world you play with this mod.</strong> It is a new mod, not an update. In
+  such a world it closes Pipes and Power Expanded and Steelmaking Expanded: machines already built keep working, but nothing
+  new can be built from the two mods, their blocks drop nothing of their own when broken, and
+  <strong>their items are deleted</strong> from the inventory of each player who joins, from chests, racks and other
+  containers as you come near them, and from the ground. Taking Iron Industry Expanded out again does not bring the items
+  back, so keep a copy of the world. Steel Industry Expanded, when it is released, will do the same.
+  <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/compatibility/">What closes and what stays</a>
+</p>
+
+<h2>Recent changes</h2>
+<p>Click a version to see what it brought.</p>
+<div class="spoiler">
+<div class="spoiler-toggle">0.10.2: steadier blast, and no more lost metal</div>
+<div class="spoiler-text">
+<p>
+  <strong>Before you update:</strong> this version needs Expanded Library 0.10.0 and Pipes and Power Expanded 0.7.2, so
+  update the three together. "Updating from an older version" below says what to look at in a plant that's already built.
+</p>
+<ul>
+  <li>A blast furnace, a converter or a Cowper stove no longer loses its blast for a moment while your blowers give enough, and a server that stalls no longer puts the furnace out.</li>
+  <li>A furnace that goes out keeps its burden and its slag, and its door tells you why the fire is going out. A blower names what stops it too.</li>
+  <li>Metal is no longer lost when you break the control of a converter or a full barrel, or when something explodes beside a tap or a pedestal.</li>
+  <li>A crucible pours into a placed mold without sneaking, and into a barrel that holds molten metal. A mold or barrel goes into a tap or pedestal from any side.</li>
+  <li>A Cowper stove heats only from exhaust that its back outlet can let go, and only a burning coal pile speeds it up.</li>
+  <li>Burden no longer burns for ever outside a blast furnace, so it can't be used as an endless fire.</li>
+  <li>On servers, padlocks now hold on the furnace door, canals, barrels, taps, pedestals and the Reinforced Hopper, and only an admin can turn the molds off.</li>
+  <li>You can reinforce a finished machine with a plain right click, and it loses nothing until the reinforcement is worn through.</li>
+</ul>
+<p>The full list is in the <a href="https://github.com/ringavirda/vsex/blob/main/mods/smex/CHANGELOG.md">changelog</a>.</p>
+</div>
+</div>
+<div class="spoiler">
+<div class="spoiler-toggle">0.10.1: canals turn under the wrench</div>
+<div class="spoiler-text">
+<ul>
+  <li>You can turn canals, taps, mold pedestals, tuyeres and the smoke stack intake with a wrench.</li>
+  <li>A lit blast furnace no longer loses burden while it isn't melting, and without a blower it only warms up on the draught of a chimney or a smoke stack.</li>
+  <li>A broken converter always gives its frozen charge back as bits.</li>
+  <li>A built smoke stack gives a boiler's fire its draught.</li>
+  <li>Looking at an unfinished blower or converter no longer makes the game stutter.</li>
+</ul>
+<p>The full list is in the <a href="https://github.com/ringavirda/vsex/blob/main/mods/smex/CHANGELOG.md">changelog</a>.</p>
+</div>
+</div>
+
+<h2>Quick start</h2>
+<p>The iron line, in order:</p>
+<ol>
+  <li>Set up the feed: crushed iron ore, lime, and coke or charcoal.</li>
+  <li>Build the blast furnace around its door, with the Reinforced Hopper and the Bell Hopper on top of the shaft. Hold ctrl and shift and right-click the door to show the build outline. Stock the hopper.</li>
+  <li>Give it air: a Twin-Tub Blower on a waterwheel's axle, or an Air Blower behind a Pipes and Power Expanded steam engine, piped to both tuyeres. Pipe the furnace's gas outlets to a Smoke Stack.</li>
+  <li>Light the charge with a torch and shut the door. Once it melts, open the iron tap into a canal run that ends on mold pedestals, and tap the slag from the other side.</li>
+  <li>Then add a pair of Cowper stoves for hot blast, and a Bessemer converter for steel.</li>
+</ol>
+<p><a href="https://exwiki.felled-stars.org/current/smex/Getting-started/">Getting started</a> walks through each stage.</p>
+
+<h2>What is in the mod</h2>
+
+<h3>The blast furnace</h3>
+<p>
+  A tall brick tower fed from hoppers on top, blown through two tuyeres and drained through an
+  iron tap and a slag tap. It smelts crushed ore in bulk into a reservoir of molten iron, and runs
+  on cold blast from a waterwheel-driven blower, so a furnace makes iron before there is any steam power.
+  <a href="https://exwiki.felled-stars.org/current/smex/structures/door/">Blast furnace</a>,
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/blast-furnace/">Ironmaking</a>
+</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/smex/screenshots/blast_furnace.png?raw=true" alt="" width="840" height="472" />
+</p>
+
+<h3>Blowers</h3>
+<p>
+  The Twin-Tub Blower runs on any axle you already turn. The Air Blower is a sub-machine for a
+  Pipes and Power Expanded steam engine and reaches the higher pressure the converter needs.
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/blast-furnace/">Ironmaking</a>
+</p>
+
+<h3>Hot blast</h3>
+<p>
+  A pair of Cowper stoves triples the furnace's output: one charges on the furnace's exhaust while
+  the other blows preheated air into the tuyeres, and valves swap them over. The Smoke Stack vents
+  the exhaust and keeps the furnace drawing.
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/hot-blast/">Hot blast</a>,
+  <a href="https://exwiki.felled-stars.org/current/smex/structures/cowperstove-intake/">Cowper stove</a>,
+  <a href="https://exwiki.felled-stars.org/current/smex/structures/smokestack-intake/">Smoke stack</a>
+</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/smex/screenshots/cowpers.png?raw=true" alt="" width="840" height="472" />
+</p>
+
+<h3>Molten metal</h3>
+<p>
+  Canals and taps carry the melt downhill from the furnace to where you want it, barrels hold it,
+  and it cools and freezes in a run left standing. Mold pedestals and tool molds for plates, ingots and
+  rods cast it, and slag tapped off freezes and chips into fertilizer, mortar and paving.
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/molten-metal/">Molten metal</a>,
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/casting/">Casting</a>,
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/slag/">Slag and its products</a>
+</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/smex/screenshots/slag_tap.png?raw=true" alt="" width="840" height="472" />
+</p>
+
+<h3>The Bessemer converter</h3>
+<p>
+  A vessel that blows molten iron into steel. It takes high-pressure blast from a steam blower,
+  an axle to tilt it, a canal in and a canal out, and cold scrap with the iron if you have it.
+  <a href="https://exwiki.felled-stars.org/current/smex/structures/control/">Bessemer converter</a>,
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/bessemer-converter/">Bessemer process</a>
+</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/smex/screenshots/converter_molds.png?raw=true" alt="" width="840" height="472" />
+</p>
+
+<h3>For players and server owners</h3>
+<p>
+  Point at any machine to read its live status. <code>.exmod network hi</code> colours each pipe
+  network, gauges read in metric or imperial, every gameplay value can be changed live with
+  <code>/exmod config smex</code>, the tool molds can be switched off with <code>/exmod molds</code>,
+  and a cheap recipe level lowers the build cost for a lighter game.
+  <a href="https://exwiki.felled-stars.org/current/smex/mechanics/commands-and-config/">Commands and config</a>
+</p>
+
+<h2>Updating from an older version</h2>
+<p>
+  <strong>0.10.2 needs Expanded Library 0.10.0 and Pipes and Power Expanded 0.7.2, so update the three together.</strong>
+  Expanded Library 0.10.0 also runs the older 0.10.1 and 0.7.1, so the library can go first.
+</p>
+<p>In a plant that is already built:</p>
+<ul>
+  <li>Every pressure reads one atmosphere lower than before: the blast furnace asks for 50.7 kPa and the converter for 1.5 atm. The machines work at the same points as they did.</li>
+  <li>Grass, snow, water or a torch no longer shuts a pipe end. Cap the ends with a solid block.</li>
+  <li>A Cowper stove takes only the exhaust its back outlet can let go. If that outlet is blocked or leads to a dead end, the stove no longer charges and the furnace chokes. Lead it to a smoke stack, a chimney or the open air.</li>
+  <li>Only a burning coal pile speeds a stove, so light the pile and refill it.</li>
+  <li>A blower gives nothing to a line that holds steam. A plant that ran its engines on blown air needs its boiler again.</li>
+</ul>
+<p>
+  <a href="https://exwiki.felled-stars.org/current/Recent-changes/">Recent changes</a> lists what plays
+  differently in a world moved to a newer version. The full list of changes is the
+  <a href="https://exwiki.felled-stars.org/current/Changelog/">Changelog</a>.
+</p>
+
+<h2>Showcase</h2>
+<p>An excellent foundry build by Soria, showing how you can dress up the blast furnace and converter from this mod:</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/setups/soria_steel_foundry/gbEI3z4.png?raw=true" alt="" width="640" height="360" /><img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/setups/soria_steel_foundry/2JueCTW.png?raw=true" alt="" width="640" height="360" />
+</p>
+
+<h2>Further reading</h2>
+<p>The mod loosely models the 19th-century steelmaking process. If you want to read more:</p>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Blast_furnace">https://en.wikipedia.org/wiki/Blast_furnace</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Hot_blast">https://en.wikipedia.org/wiki/Hot_blast</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Regenerative_heat_exchanger">https://en.wikipedia.org/wiki/Regenerative_heat_exchanger</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Bessemer_process">https://en.wikipedia.org/wiki/Bessemer_process</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/History_of_the_steel_industry_(1850%E2%80%931970)">https://en.wikipedia.org/wiki/History_of_the_steel_industry_(1850-1970)</a></li>
+</ul>
+
+<h2>Links and credits</h2>
+<ul>
+  <li><strong>Wiki:</strong> <a href="https://exwiki.felled-stars.org/current/smex/">exwiki.felled-stars.org</a>, with an <a href="https://exwiki.felled-stars.org/current/smex/FAQ/">FAQ</a></li>
+  <li><strong>Source and releases:</strong> <a href="https://github.com/ringavirda/vsex">github.com/ringavirda/vsex</a></li>
+  <li><strong>Bugs:</strong> please report them in the comments with your game version, and I will try to fix them quickly.</li>
+  <li><strong>Contact:</strong> discord fallenstar1975</li>
+  <li><strong>Logo art:</strong> <a href="https://x.com/ariburin_sfw">ariburin</a></li>
+</ul>
+<div class="spoiler">
+  <div class="spoiler-toggle">Video walkthroughs (pre steam power - blast furnace reference)</div>
+  <div class="spoiler-text">
+    <p><iframe src="//www.youtube-nocookie.com/embed/b1EJp7yLwjY" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p>
+    <p><iframe src="//www.youtube-nocookie.com/embed/u5YAPFbn4no" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p>
+    <p><iframe src="//www.youtube-nocookie.com/embed/CK2DHt3eQig" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p>
+  </div>
+</div>

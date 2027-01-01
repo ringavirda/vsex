@@ -179,10 +179,11 @@ def pay(at, mats, tool=None):
 PLATE_I, NAIL, ROD, BOLT = "game:metalplate-iron", "game:metalnailsandstrips-iron", "game:rod-iron", "iiex:bolt"
 BRICK = "game:refractorybrick-fired-tier1"
 HAMMER, TROWEL, WRENCH = "game:hammer-iron", "iiex:trowel-iron", "game:wrench-iron"
+MORTAR = "game:mortar"
 LSTAGES = [
     ([(PLATE_I, 3), (NAIL, 3)], HAMMER), ([(PLATE_I, 2), (NAIL, 2)], HAMMER), ([(PLATE_I, 2), (NAIL, 2)], HAMMER),
     ([(PLATE_I, 1), (NAIL, 1), (ROD, 4), (BOLT, 2)], HAMMER),
-    ([(BRICK, 4)], TROWEL), ([(BRICK, 3)], TROWEL), ([(BRICK, 3)], TROWEL),
+    ([(BRICK, 4), (MORTAR, 1)], TROWEL), ([(BRICK, 3), (MORTAR, 1)], TROWEL), ([(BRICK, 3), (MORTAR, 1)], TROWEL),
     ([("game:clay-fire", 4), (ROD, 2), (BOLT, 1)], WRENCH), ([(ROD, 1), ("iiex:lever", 1), (PLATE_I, 1), (BOLT, 1)], WRENCH),
 ]
 add({"stand": {"at": STEEL_STAND}})
@@ -625,7 +626,7 @@ pack = S.pack(
         "game:hammer-iron": 1, "game:wrench-iron": 1, "game:chisel-iron": 1, "game:knife-generic-iron": 1, "game:tongs": 1, "game:crowbar-iron": 1,
         "game:torch-basic-lit-up": 1, "game:metalplate-iron": 30, "game:rod-iron": 19, "game:ingot-iron": 14, "game:refractorybricks-good-tier1": 1, "game:anvil-iron": 1,
         "game:sand-granite": 62, "game:clay-blue": 2, "game:clay-fire": 436, "game:coke": 868, "game:metalnailsandstrips-iron": 14,
-        "game:refractorybrick-fired-tier1": 10, "game:burnedbrick-fire": 128, "game:mortar": 21,
+        "game:refractorybrick-fired-tier1": 10, "game:burnedbrick-fire": 128, "game:mortar": 24,
     },
     after={"iiex/setups/casting-plant": 1, "iiex/setups/casting-plant-blast": K},
     grants=[

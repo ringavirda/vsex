@@ -349,6 +349,24 @@ public static class BoxSheets {
       .ToHashSet();
   }
 
+  /// <summary>The ids of <see cref="BoxedIds"/> that no cell of <paramref name="row"/> gives a box while shut: doors
+  /// with open boxes alone.</summary>
+  public static IReadOnlySet<string> OpenOnlyOf(Row row) {
+    JObject attributes = WithMoving(AttributesOf(row));
+    IEnumerable<string> shut = attributes["fillerOffsets"]!
+      .Concat(attributes["principalCell"] is { } principal ? [principal] : [])
+      .SelectMany(cell =>
+        (cell["controls"] ?? new JArray())
+          .Select(c => (string)c["id"]!)
+          .Concat(
+            (cell["doors"] ?? new JArray())
+              .Where(d => d["shut"] is JArray { Count: > 0 })
+              .Select(d => (string)d["control"]!)
+          )
+      );
+    return BoxedIds(row).Except(shut).ToHashSet();
+  }
+
   /// <summary>The checkout-relative path of the file that holds <paramref name="def"/>'s expanded JSON.</summary>
   private static string GoldenPath(ExBlockDef def) =>
     "mods/iiex/assets/" + DefinitionGoldens.RelativePath(def);

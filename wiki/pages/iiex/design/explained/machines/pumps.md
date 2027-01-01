@@ -1,126 +1,106 @@
 ---
 public: true
 mods: [iiex]
-stage: "Steam power"
-order: 400
+stage: "Boilers and pipes"
+order: 950
 covers: ["iiex:pipe-fluidintake-*", "iiex:enginefluidpump-*", "iiex:manualfluidpump-*", "iiex:injector-*"]
 ---
 
 # Pumps
 
-A boiler boils away its water and a condenser wants far more of it, so every steam plant is also a small waterworks. How to
-lay out the water in the game is in the [steam and boilers guide](/preview/iiex/mechanics/steam-and-boilers/), and the blocks are in
-the [catalogue](/preview/iiex/blocks/engine/fluidpump/). This page is about how the real thing raised and pushed water, and how the
-game's follows it.
+A boiler turns its water into steam all day long, and the condenser of an engine needs many times more water than that. Buckets can't keep up, so every steam plant has its pumps. They aren't in the mod yet; they are planned for Alpha 2, with the first boiler and engine. This page is about how a pump raises water and how it pushes it, and then about each of the pumps we have drawn.
 
-![A boiler feed pump in a museum, from the boiler house of the Burton-upon-Trent Corporation public baths. Its notice gives a plunger of 4 1/2 in with a 10 in stroke. A small steam-driven pump on its own bed, the steam worked by a semi-rotating shuttle valve: a boiler's feed made a machine of its own.](images/explained-pumps-burton-feed.jpg)
+::shape{file="pumps/mp-pump/machine-pipe-megablock-mppump-wood-runtime-proposed.json" views="iso" title="One of the coming pumps in our drawing, the beam force pump. A wooden axle turns the gears at the back, the beam rocks, and the barrel and its valves stand in front."}
 
-![A forcing pump for water-works (Farey p. 249, Fig. 2), labelled here over the plate. On the up stroke the forcer draws water through the sucking clack. On the down stroke that clack drops shut, the solid forcer has no way through, and the water leaves by the turn pipe, up through the forcing clack and away. The two clacks stand behind bolted doors so a man can reach them.](images/explained-pumps-forcing-plate.jpg)
+## Raising water
 
-::shape{file="pumps/engine-pump/machine-pipe-block-engine-fluidpump-improved-proposed.json" views="iso" title="The game's feed pump in its planned drawing, after the pump of Boulton and Watt's pumping engine in Farey: a cast frame over a barrel going down into a dug well, the rod through a gland, and an air vessel on the delivery."}
+The oldest kind of pump only lifts. A piston with a hole through it, called the bucket, goes up and down in an upright pipe. The hole has a flap on top that opens only upwards, and a second flap, the clack, sits lower down in the pipe. When the bucket rises, its flap is pressed shut and it carries the water above it up and over the top. New water comes in through the clack. On the way down the clack falls shut, the flap opens, and the bucket sinks through the water it will lift next (Farey pp. 154-155).
 
-## How water was really raised
+What brings the new water in is the air. The bucket leaves an empty space under it, and the open air, pressing on the pond outside, pushes water up into that space. It can do so only to "any height less than 34 feet", which is a little over ten metres (Farey p. 10). No pump, however strong, can suck water from deeper than that, so it has to stand near its water.
 
-![The two pumps every later one descends from, drawn from Farey's descriptions (Farey pp. 154-155, 249-250). A lifting pump carries its water on a bucket with valves in it, and can only spill it over the top of the barrel. A forcing pump has a solid forcer and a side pipe with a second clack, so it can drive water up a pipe of any height the push can bear, or into a closed space such as a boiler.](images/explained-pumps-lift-force.png)
+![Two kinds of pump, drawn for this page. On the left a lifting pump, which carries the water up on its bucket. On the right a forcing pump, which presses it out through a pipe at the side.](images/explained-pumps-lift-force.png)
 
-The old mine pump was the lifting kind. Farey calls them sucking-pumps: a column of iron pipes standing in the water, its
-lowest length, the wind-bore, pierced with small holes at the foot. A clack a few feet up had two leather-faced iron doors opening
-upward, and above it was the working barrel, bored true for a bucket with a leather edge and two valves of its own (Farey p. 154).
-The bucket drawn up shut its valves and carried everything above it; fresh water followed through the clack into the space it left.
-On the way down the bucket's valves opened and it sank through the water, so the bucket and the clack held the water up by
-turns (Farey p. 155).
+## Pushing it further
 
-The air does the first part of the work. Suction is only the atmosphere pushing water up into a space with less pressure, and it
-can do that to "any height less than 34 feet" (Farey p. 10). Below that a pump has to go down to the water. In a deep mine the
-shaft was divided into lifts, each pump raising the water into a cistern for the one above it, with fifty yards as "as great a depth
-as is proper for one lift" (Farey p. 155).
+A lifting pump can only spill water over its own top. To send it up a hill, or into a closed vessel, the water has to be pushed, and for that the piston must have no hole. Farey describes such a forcer, solid and "surrounded by two cup leathers", so that no water could pass it (Farey p. 249).
 
-A forcing pump adds the second clack and takes the valves out of the piston. Farey's example was a water-works pump whose
-forcer, "surrounded by two cup leathers", was made so that no water could pass it (Farey p. 249). Everything in the barrel had to
-go out of the side, through the forcing clack, and it could not come back (Farey p. 250). The pump is fixed down to two strong beams
-with a hole left between them for the suction pipe, its weight and the whole water column taken on a flange at the bottom of
-the box (Farey p. 250).
+Going up, it draws water in through a clack, just as the bucket does. Going down, it presses on that water, the clack shuts, and the only way left is a side pipe with a second clack in it. Once the water is through, that one shuts behind it. So the water can be driven as high as the push will carry it.
 
-Pushing water through a long pipe by strokes is hard on pipe and engine alike, since the whole column has to start and stop.
-Boulton and Watt's pumping engine of Farey's chapter delivered into an air vessel 4 ft across and 9 1/2 ft high. The
-pump forced water in on its working stroke and squeezed the air above; on the return stroke, with the pump idle, the air drove the
-water out of the far side, so the stream kept moving "without any intermission" (Farey pp. 720-721). The game's planned feed pump keeps
-that pump and its air vessel.
+![A forcing pump in section. The solid forcer is in the barrel on the left with the first clack under it. The second clack is in the side pipe on the right.](images/explained-pumps-forcing-plate.jpg)
 
-## Why a boiler needs a pump of its own
+Such a pump pushes only half of the time, and the water in a long pipe would start and stop with every stroke. The cure was a closed vessel with air in its top, set just after the pump. Each stroke squeezes the air a little, and while the pump draws breath the air presses the water on, which gives "an even stream, without any intermission" (Farey p. 251).
 
-A boiler is a closed vessel pressing outward on everything, and the feed has to go in against that pressure. Early engines at low
-pressure could feed by gravity: a boiler could take its water from an elevated cistern through a pipe (Farey p. 122), or from the hot
-well, so long as the steam was not strong enough to hold the water back in the feed pipe (Farey p. 261).
-Stronger steam ended that. A boiler then wants a forcing pump, and to keep working it wants more of one than it strictly needs: "the feed pump should be
-capable of discharging twice the quantity of water that is consumed in the generation of steam", to cover leakage and priming (Bourne
-p. 225).
+Our hand pump, beam force pump and Boiler Feed Pump are all of this pushing kind. A real pump drew through a pipe with small holes at its foot, to keep weed and chips out. Ours needs none, because nothing in the game clogs a pipe.
 
-![The steam injector, Hawkins's Fig. 101 (Hawkins p. 207). Steam enters at the top and rushes through the jet S; water comes in from below and condenses it in V and C; the jet then carries water through the delivery tube D into the boiler. It has no piston and no crank; only the steam valve at handle K is worked by hand. Anything that fails to go in leaves by the overflow.](images/explained-pumps-injector-hawkins.jpg)
+## Why can't a boiler fill itself?
 
-The injector did the same work with no moving parts, and looks like a trick. It is not: the steam leaves its nozzle very fast, about
-1,700 ft a second at 60 lb, condenses in the water to a thousandth of its bulk, and keeps its speed, and that jet goes in against
-the boiler's own pressure (Hawkins p. 206). Hawkins spells the name of its inventor Gifford (Hawkins p. 206). He calls the injector "nearly perfect" as a thermodynamical machine, its heat going back into the boiler, though its mechanical efficiency is very low and it is "not an economical device, but it is simple and convenient" (Hawkins pp. 208, 211). He also says what it will
-not do: for high steam pressure it needs cold water (Hawkins p. 210). He would have every boiler with two feeds, one of them an injector (Hawkins p. 206).
+A boiler with hardly any pressure could take its water from a cistern standing above it. But the steam presses on the water in the boiler, and it presses back up the feed pipe too. The stronger the steam, the higher the cistern has to stand, and soon no building is tall enough. Then the water must be forced in.
 
-![A later generation, on a lantern slide of about 1910: Tangye's horizontal boiler feed pump, a small steam engine and its pump on one bed. A plant could run one without tying the feed to the main engine.](images/explained-pumps-tangye.jpg)
+The feed also has to be plentiful. Valves leak, and some water is carried away with the steam, so a feed pump was to be "capable of discharging twice the quantity of water that is consumed in the generation of steam" (Bourne p. 225).
 
-## How the game does it
+The pressure is what divides our pumps. Some move a lot of water but can't push it in against steam, so they are good for filling a cold boiler or a tank. The others give little, and give it against full pressure.
 
-The game divides the chain in two, and the division is its own. The fluid intake is a block that sits on open water and is the only place water
-enters a pipe. The pumps only move water from one line to another, and the intake refills what they take.
+## The hand pump
 
-::shape{file="pumps/fluid-intake/pipe-block-fluidintake-sketch-proposed.json" views="iso" title="The fluid intake, in its planned drawing: a pipe turned down on bearers into the water, with a strainer cage at the foot, the game's counterpart of Farey's wind-bore."}
+Our simplest pump needs no machine to drive it. It is modelled on the small fire engines that men worked by hand: two barrels stand side by side under one rocking lever, so one of them pushes while the other draws, and there is a grip at each end of the lever for a player.
 
-Four pumps feed a boiler, each paid for in a different way:
+::shape{file="pumps/manual-pump/machine-pipe-megablock-manualpump-proposed.json" views="iso" title="Our hand pump, two blocks wide and two high. One player stands at each grip, and the rods beside the pivot go down into the two barrels."}
 
-- The manual pump costs the player's own time, and works for a cold boiler. It is planned to weaken against pressure as a real one would.
-- The mechanical pumps run from the line shaft or a waterwheel, wood first and cast iron later, for bulk water to a cold boiler or a tank (planned).
-- The feed pump is an engine's module, running while the engine turns.
-- The injector costs live steam and has no moving parts in its work (placed, its process not built).
+It is slow, because all its power comes from your arms. A cold Cornish boiler will take about an hour and a half of one player's pumping, or an hour of two. When the boiler is hot, one player won't get any water into it. Two will just manage it at the lowest pressure the boiler works at, as long as neither lets go of the lever.
 
-::shape{file="pumps/manual-pump/machine-pipe-megablock-manualpump-sketch-proposed.json" views="iso" title="The manual pump in its planned drawing, a lever pump on a clack chest with suction and delivery ports."}
+## The beam force pump
 
-::shape{file="pumps/injector/machine-pipe-block-injector-sketch-proposed.json" views="iso" title="The injector in its planned drawing, a cast-iron bulb holding the brass cones, a water cock with a handwheel on the water branch, the overflow and the delivery clack."}
+The next one runs from a wooden axle, so a windmill or the base game's water wheel can drive it. The axle turns a crank through two wooden gears, and the crank rocks a beam. The other end of the beam carries a heavy iron plunger on a chain.
 
-The feed tank is planned as a stack of cast-iron courses of flat flanged plates. A pipe holds very little, so without a tank the pump must run for as long as the boiler drinks. A tank lets it fill now and spend later, which is the job Farey's cisterns did between lifts (Farey p. 155).
-See also [the Cornish boiler](cornish-boiler.md) for what the water is going into.
+::shape{file="pumps/mp-pump/machine-pipe-megablock-mppump-wood-runtime-proposed.json" views="west" selective="Frame/*,Gearing/*,Motion/*,Pump/Leather/*,Pump/BaseM/*,Pump/BaseE/*,Pump/ChestE0/*,Pump/ChestE1/*,Pump/ChestN0/*,Pump/ChestN1/*,Pump/ChestLid0/*,Pump/ChestLid1/*,Pump/ChestLid2/*,Pump/ChestLid3/*,Pump/BoxN0/*,Pump/BoxN1/*,Pump/BoxN2/*,Pump/BoxN3/*,Pump/BoxN4/*,Pump/BoxN5/*,Pump/BoxE0/*,Pump/BoxE1/*,Pump/BoxE2/*,Pump/BoxE3/*,Pump/BoxE4/*,Pump/BoxE5/*,Pump/BoxSD0/*,Pump/BoxSD1/*,Pump/BoxSW0/*,Pump/BoxSW1/*,Pump/BoxSW2/*,Pump/BoxSW3/*,Pump/BoxSE0/*,Pump/BoxSE1/*,Pump/BoxSE2/*,Pump/BoxSE3/*,Pump/BoxTopN/*,Pump/BoxTopS/*,Pump/BoxTopW/*,Pump/BoxTopE/*,Pump/StrapChestNWX/*,Pump/StrapChestNWZ/*,Pump/StrapChestNEX/*,Pump/StrapChestNEZ/*,Pump/StrapBoxNWX/*,Pump/StrapBoxNWZ/*,Pump/StrapBoxNEX/*,Pump/StrapBoxNEZ/*,Pump/StrapBoxSWX/*,Pump/StrapBoxSWZ/*,Pump/StrapBoxSEX/*,Pump/StrapBoxSEZ/*,Pump/Door0Gasket/*,Pump/Door0/*,Pump/Door0Bar/*,Pump/Door1Gasket/*,Pump/Door1/*,Pump/Door1Bar/*,Pump/PumpBolts/*,Suction/*,Delivery/*,Counter/*" title="The beam force pump from the side, with the staves of its barrel taken away. The gears are on the left, and on the right the plunger hangs from the beam on its chain."}
 
-## Period basis, and what is the game's own
+A chain can lift but not push, so the beam only raises the plunger. What presses the water out is the plunger's own weight as it sinks. This sets a limit no axle can change: when the water stands about five blocks above the pump, it holds the plunger up, and the beam rocks on over a slack chain. Nothing breaks, but nothing is pumped either. So it fills tanks and cold boilers, but can't feed a boiler under steam.
 
-- Period: the parts and their order, suction pipe, clack, barrel, forcer or bucket with leathers, forcing clack, and a door to each clack (Farey pp. 154, 249-250). The game's planned drawings keep these.
-- Period: the air vessel on the delivery, its branch in at the bottom and the delivery out of the far side (Farey pp. 720-721). The game plans it on the feed pump.
-- Period: atmospheric suction has a limit (Farey p. 10). The game plans the same limit, at 10.2 blocks, with deeper water needing a pump at the water.
-- Period: two feeds on a boiler, one an injector (Hawkins p. 206). The game gives four ways to feed and does not require two.
-- Period: the injector needs cold water at high steam pressure (Hawkins p. 210). The game plans a limit of about 40 C on the water reaching an injector.
-- The game's own: the intake makes water from a pond that never falls, and today wants a solid 3 by 3 by 3 of water under it. A lake's frozen skin does not stop it, but ice right under it does. Planned instead: a rate following the water it can reach, so a pond gives little and a river a lot.
-- The game's own: the source side stands at a fixed 1 atm, in place of a real well's head.
-- The game's own: today the feed pump delivers at 0.75 of the engine's inlet pressure, so a steam pump cannot beat the boiler driving it, and the boiler takes its feed without a pressure gate. Planned: the real arrangement, a large steam piston on a small water plunger, with pressure gained by their ratio and paid for in flow.
-- The game's own: the feed tank's course sizes follow the plates, not any period cistern.
+A larger pump with three barrels is planned for the iron shafts, but it isn't drawn in its final form yet.
 
-## The numbers
+## The Boiler Feed Pump
 
-Pumps are drawn at true size ([scale and units](../../foundations/scale-and-units.md)); each row says whether its rate is a period figure or the game's own, and [the scaling page](../../foundations/how-we-scale.md) covers how period figures are brought in. "Planned" is the rating in design; values without that word are what the game has now.
+This one is made for pushing. A belt from an iron shaft turns the wheel on top, and a pin on each end of the wheel's axle works a thin plunger at the side of the column. A thin plunger moves little water, but the same force drives it in much harder. We took it from the catalogues of the 1880s, where such a pump had an iron column with the wheel above and one pump on its side. Ours has a pump on both sides.
 
-| In the game | Period figure | How it was scaled | Game value |
+::shape{file="pumps/boiler-feed-pump/machine-pipe-megablock-boilerfeedpump-proposed.json" views="iso" title="Our Boiler Feed Pump, one block of floor and two blocks high. The belt runs on the wheel at the top, and a rod goes down to a plunger on each side."}
+
+It will feed a Cornish boiler at any pressure the boiler can work at, and several boilers from one line. It can't tell when they are full, though. A small brass handle opens a way back from the outlet to the inlet, and then the water only goes round.
+
+## The pumps on the engine
+
+A beam engine rocks anyway, so its makers hung the pumps it needed from the same beam. The [Watt engine](watt-engine.md) had one for the cold water of its [condenser](jet-condenser.md), and Farey gives its size as a twenty-fourth part of the cylinder (Farey p. 592). Another took some of the warmed water that came out of the condenser and forced it into the boiler.
+
+Ours will have both. The cold-water pump is part of the engine. The feed pump will be a fitting you can add. It is much smaller, because a condenser takes over twenty times as much water as the boiler does. And the water it sends in is already warm, which saves a little coal. Both work only while the engine turns.
+
+## Feeding a boiler with its own steam
+
+The strangest way to feed a boiler has nothing in it that moves. Steam from the boiler is let through a narrow cone and comes out at about 500 metres a second. It meets cold water there and turns to water itself, but it keeps its speed, and the thin fast jet drives itself and the cold water into the very boiler the steam came from (Hawkins p. 206). This is the injector, invented by the Frenchman Henri Giffard.
+
+![An injector in section. Steam comes in at the top and water at the bottom. They meet in the row of cones in the middle, and the jet goes to the boiler on the right. What doesn't get in runs out of the overflow below.](images/explained-pumps-injector-hawkins.jpg)
+
+::shape{file="pumps/injector/machine-pipe-block-injector-sketch-proposed.json" views="iso" title="Our injector. The steam comes in at the top, the two arms go to the water and the boiler, and the brass pipe near the foot is the overflow."}
+
+::shape{file="pumps/injector/item-injectortubes-brass-sketch-proposed.json" views="iso" title="The brass cones that go inside it, with the cap that closes the body and the overflow pipe."}
+
+Hawkins calls it "not an economical device, but it is simple and convenient" (Hawkins p. 211). Little heat is lost, since the steam goes back into the boiler with the water (Hawkins p. 208). He would have every boiler fed in two ways, one of them an injector, in case the other fails (Hawkins p. 206).
+
+Ours is planned with the same two weaknesses. It needs steam, so it can't fill a cold boiler. And it needs cool water to turn the steam back, the cooler the stronger the steam is. In return it needs neither a shaft nor a belt, and any of the weaker pumps can bring it its water.
+
+## The pumps side by side
+
+A Cornish boiler of ours is planned to boil away about a quarter of a litre a second under its hottest fire.
+
+| Pump, as planned | Driven by | Water it gives | Into a boiler under steam |
 |---|---|---|---|
-| Feed pump output | Cold-water pump 1/24 of the cylinder's capacity, a condensing engine's (Farey p. 592); feed pump twice the water boiled (Bourne p. 225) | Planned from Farey's 1/24, a rule for the condenser's supply. Today's rate is the game's own | 15 L/s on a Watt engine, 10 to 40 L/s on the Cornish engine; planned 13.6 L/s |
-| Boiler's water use | Bourne's rule would make the pump twice this | Game's own | 4 L/s boiling; the boiler can draw 20 L/s to fill |
-| Manual pump | A man at a pump, 13.2 lb at 2.5 ft a second, 10 hours a day: 33 ft lb a second, 44.7 W (Rankine 1876 p. 626) | Game value at 1 atm. Planned: a man's work against pressure, at about 50 W | 2 L/s; planned about 0.14 L/s at 3.6 atm |
-| Suction lift | Any height less than 34 ft, 10.4 m (Farey p. 10) | Water's own limit | Planned 10.2 blocks |
-| Lift per pump in a shaft | 50 yards "as great a depth as is proper for one lift" (Farey p. 155) | Not used | Not modelled |
-| Delivery pressure | None given | Game's own | 0.75 of the engine's inlet; planned above the boiler, by the piston-to-plunger ratio |
-| Feed tank | None given | Game's own, by the plates | Planned 560, 3,060 or 7,560 L a course; 30 L/s each side |
-
-## Open, and what you can tell us
-
-Bourne gives the feed pump's size as a share of the water raised to steam, and Farey gives only the cold-water pump, the one that supplies the condenser. The books at hand do not give a size rule for the boiler feed of a land mill engine of Farey's time. If you know a source that sizes it, we would like to read it.
+| **Hand pump** | one or two players | 2 L/s, or 3 L/s with two | only with two players, at the lowest pressure |
+| **Beam force pump** | a wooden axle | about 7 L/s | no |
+| **Boiler Feed Pump** | a belt from an iron shaft | 1 to 3 L/s | yes |
+| **Feed pump on the Watt engine** | the engine's beam | 0.6 L/s | yes |
+| **Injector** | the boiler's steam | 0.2 to 0.4 L/s | yes |
 
 ## Picture credits
 
-- [Bradford Industrial Museum - boiler feed pump](https://commons.wikimedia.org/wiki/File:Bradford_Industrial_Museum_-_boiler_feed_pump_-_geograph.org.uk_-_4313262.jpg): Chris Allen, CC BY-SA 2.0.
-- [Tangyes Ltd, Horizontal Duplex Boiler Feed Pump, circa 1910](https://commons.wikimedia.org/wiki/File:Lantern_Slide_-_Tangyes_Ltd,_Horizontal_Duplex_Boiler_Feed_Pump,_circa_1910_(2).jpg): unknown author, public domain, cropped.
-- Fig. 2: Farey, A Treatise on the Steam Engine, p. 249, [Library page](/library/treatiseonsteame01fareuoft/), labelled for this site.
+- Fig. 2: Farey, A Treatise on the Steam Engine, p. 249, [Library page](/library/treatiseonsteame01fareuoft/). Labelled for this site.
 - Fig. 101: Hawkins, Maxims and Instructions for the Boiler Room, p. 207, [Library page](/library/maximsinstructio00hawk/).
 - The two pumps: drawn for this site from Farey pp. 154-155 and 249-250.
-- The game's feed pump, intake, manual pump and injector: the mod's planned drawings.
+- The game's pumps and injector: our drawings of the coming machines.

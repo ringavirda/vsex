@@ -1109,6 +1109,34 @@ public class ChargePileTests {
   ) =>
     pile.Block.OnBlockBroken(rig.World.World, pile.Pos, by ?? ShovelPlayer());
 
+  // Fails when the pile asks its behaviours nothing before the dig, or a reinforced pile still gives a band.
+  [Fact]
+  public void A_refused_break_digs_nothing_out() {
+    PileRig rig = Skew();
+    ChargeColumn column = rig.Core.ChargeColumnAt(-1, 1)!;
+    column.Push(Coke, 2 * rig.Core.ChargeUnitsPerBlock, 1180f, default);
+    rig.Core.SyncChargeBlocks();
+    BlockEntityChargePile pile = rig.Pile(-1, SkewFloorY, 1);
+    rig.World.Drops.Clear();
+    int before = column.TotalUnits;
+    var refusal = new BreakRefusal(pile.Block);
+    pile.Block.BlockBehaviors = [refusal];
+    pile.Block.CollectibleBehaviors = [.. pile.Block.BlockBehaviors];
+
+    Dig(rig, pile);
+
+    Assert.Equal(1, refusal.Asked);
+    Assert.Empty(rig.World.Drops);
+    Assert.Equal(before, column.TotalUnits);
+
+    pile.Block.BlockBehaviors = [];
+    pile.Block.CollectibleBehaviors = [.. pile.Block.BlockBehaviors];
+    Dig(rig, pile);
+
+    Assert.Single(rig.World.Drops);
+    Assert.True(column.TotalUnits < before);
+  }
+
   // Fails when the dig takes the whole window instead of one band.
   [Fact]
   public void A_shovel_digs_one_band_out_of_the_struck_window_and_drops_it_with_the_pile_standing() {

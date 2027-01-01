@@ -1,46 +1,66 @@
-A furnace melts only while air is blown into it. The <a href="handbook://block-iiex:furnace-twintubblower-n">tub blast
-machine</a> blows it, and <strong>riveted pipe</strong> carries it to the furnace. Before it you need the vice bench of
-<a href="handbook://iiex-designtable">Drawing and Working with Diagrams</a> and a vanilla axle that turns, from a
-water wheel or a windmill, or later from the iron line through the wooden axle drive of
-<a href="handbook://iiex-powerline">The Breast Wheel and Line Shaft</a>. Build the machine first and the pipe last,
-when the furnace stands.
-<br><br>
-Draw the tub blast machine diagram and make the frame at the vice bench. Place it where the axle can reach one side,
-with room for a machine two blocks wide, four long and six high. The rest goes up in stages with the hammer, and the
-last with a wrench, as <a href="handbook://iiex-building">Building in Stages</a> tells. It takes mostly planks and
-iron, but also resin, leather, a brass ingot and two wooden axles, so have those at hand.
-<br><br>
-Join the vanilla axle to the axle end in the side of the frame. The air follows the speed of the axle: at 10 turns a
-minute the machine gives 418 L/s, and at half that speed half as much. It also grows heavier to turn as the pressure in
-the pipe rises, so give it a strong drive.
-<br><br>
-Draw the riveted pipe diagram and make the pipe at the vice bench from iron plates and rivets. There are <a
-href="handbook://block-iiex:pipe-riveted-straight-ns">straights</a>, bends and junctions. The <a
-href="handbook://block-iiex:pipe-riveted-passthrough-fire-ns">riveted pipe passthrough</a> carries the run through a
-furnace wall. It has a diagram of its own, the fittings diagram, and takes a straight and two bricks at the vice bench.
-The blast furnace has two tuyeres, one on each side, so one machine feeds
-both through a T-junction. Where the run has to turn inside a wall, use the <a
-href="handbook://block-iiex:pipe-riveted-passthroughbend-fire-nw">riveted pipe passthrough bend</a>, which takes a
-riveted bend and two bricks under the same diagram.
-<br><br>
-When one machine blows several furnaces and one of them is cold, put a <a
-href="handbook://block-iiex:pipe-riveted-valve-sn-u">riveted valve</a> in the branch to it, past the T-junction, and
-shut it: the air then goes only to the furnaces in blast. The valve is a gate across the pipe, made at the vice bench
-under the fittings diagram from a riveted straight and two castings poured in sand, the <a href="handbook://item-iiex:cast-valve-frame">valve frame
-casting</a> and the <a href="handbook://item-iiex:cast-valve-gate">valve gate casting</a>. <hk>rightmouse</hk> on the gate with an empty hand opens it, and again shuts it. A new one
-is shut, so open it before you blow.
-<br><br>
-Pipe is not placed like a block. Hold the pipe in your main hand and a wrench in the off hand, with <a
-href="handbook://item-iiex:bolt">bolts and nuts</a> in your inventory, and aim at the pipe end of the machine or at
-the open end of the run. The line at the bottom of the screen names the placement and what it joins. <hk>rightmouse</hk>
-moves to the next placement, and <hk>shift</hk> and <hk>rightmouse</hk> fixes the pipe. Each joint spends one set of
-bolts and nuts. An open end that leads nowhere is closed the same way with a riveted pipe cap. To take a pipe off, hold
-the wrench
-in your main hand, and <hk>shift</hk> and <hk>rightmouse</hk> it; the pipe and its bolts come back.
-<br><br>
-Look at the machine to read it. Its block info gives the air it blows and the share of its full speed. <i>Idle: no axle
-turning</i> means the drive has stopped or is not joined. A pipe shows its pressure, which the machine raises to 5.2
-kPa (0.051 atm) and no further. <i>Leaking</i> means an end is open: cap it or join it. <i>Empty</i> on a pipe while the
-machine blows means the run is broken before it.
+A bloomery gets by on the draft of its own chimney, but a blast furnace only melts iron while air is blown into it, and
+the bellows from your forge won't do for that. So besides the furnace itself you need something to blow the air and
+something to carry it. To blow the air you can build a <a href="handbook://block-iiex:furnace-twintubblower-n">tub blast
+machine</a>, and to carry it you can lay <strong>riveted pipe</strong>.<br>
+You'll make both at the vice bench from <a href="handbook://iiex-designtable">Drawing and Working with Diagrams</a>. To
+drive the machine, you also need a vanilla axle that turns, from a water wheel or a windmill. Later you can turn it from
+your cast iron shafts instead, through the wooden axle drive in <a href="handbook://iiex-powerline">The Breast Wheel and
+Line Shaft</a>. You can build the machine now, but leave the pipe until the furnace is standing, because only then will
+you see where it has to lead. <br><br>
+<strong>Building the machine</strong><br>
+To build the machine, you first need to make its frame at the vice bench from the tub blast machine diagram. Place the
+frame where your axle can reach its side, and leave enough room around it, because the finished machine is two blocks
+wide, four long and six high.<br>
+After you've placed the frame, you can build the rest onto it in stages, as shown in <a
+href="handbook://iiex-building">Building in Stages</a>. Use a hammer for that, and a wrench for the last stage. You'll
+need mostly planks and iron, but get some resin, leather, a brass ingot and two wooden axles ready as well. <br><br>
+<strong>Joining the axle</strong><br>
+After you've finished the machine, you need to connect it to something that turns it. To do that, run the vanilla axle
+to the axle end in the side of the frame. The faster the axle turns, the more air you get: at 10 turns a minute the
+machine gives 418 L/s, and at half that speed half the air. Make sure that your wheel or windmill is a strong one,
+because the machine gets harder to turn as the pressure in the pipe rises. <br><br>
+<strong>Making the pipe</strong><br>
+To make the pipe, you need the vice bench, the riveted pipe diagram, iron plates and rivets. You can smith the rivets at
+the anvil, and you'll get 16 bundles from one iron ingot. From the same diagram you can make <a
+href="handbook://block-iiex:pipe-riveted-straight-ns">straights</a>, bends and junctions, so it's good to work out
+beforehand how many of each you need.<br>
+You can't run an ordinary pipe through a furnace wall. For that you need a <a
+href="handbook://block-iiex:pipe-riveted-passthrough-fire-ns">riveted pipe passthrough</a>, which you can make at the
+vice bench from a straight and two bricks, using the fittings diagram. If the pipe has to turn inside the wall, make a
+<a href="handbook://block-iiex:pipe-riveted-passthroughbend-fire-nw">riveted pipe passthrough bend</a> instead, from a
+riveted bend and two bricks on the same diagram.<br>
+Keep in mind that you'll need to bring air to the blast furnace from both sides, because it has a nozzle on each, called
+a tuyere. You don't need a second machine for that, though: split the pipe with a T-junction, and one machine can feed
+both. <br><br>
+<strong>Laying the pipe</strong><br>
+You don't place pipe like a normal block, because each piece is bolted to the one before it. So besides the pipe in your
+main hand you need a wrench in your off hand and <a href="handbook://item-iiex:bolt">bolts and nuts</a> in your
+inventory, one bundle for each joint.<br>
+Aim at the pipe end of the machine, or at the open end of the pipe you've already laid. The line at the bottom of the
+screen says how the piece will go and what it joins. If that isn't what you want, <hk>rightmouse</hk> shows the next
+position. When it's right, <hk>shift</hk> + <hk>rightmouse</hk> fixes the pipe in place.<br>
+Don't leave any end open, because the air will escape through it. If an end leads nowhere, close it with a riveted pipe
+cap, which you can fit in the same way. To take a pipe off again, hold the wrench in your main hand and press
+<hk>shift</hk> + <hk>rightmouse</hk> on the pipe. You get the pipe and its bolts back. <br><br>
+<strong>Checking that it works</strong><br>
+After you've laid the pipe, it's worth checking that the air really gets through it. Look at the machine first: in the
+block info you'll see how much air it blows and what share of full speed it runs at. If it says <i>Idle: no axle
+turning</i>, the axle has stopped or isn't joined.<br>
+If it says <i>Blocked: nothing takes the air from the pipe</i>, the machine does turn, but the pipe is already full
+and the air has nowhere to go. So open the valve on the way to the furnace and check that the pipe reaches its
+tuyeres. If the furnace itself still says <i>Structure incomplete</i>, you need to finish it first.<br>
+If the machine blows, look at a pipe next, where you'll see the pressure. Don't expect more than 5.2 kPa (0.051 atm),
+because the machine can't raise it any further. <i>Leaking</i> means one end is open, so cap it or join it to something.
+If a pipe says <i>Empty</i> while the machine is blowing, there's a gap somewhere before that pipe. <br><br>
+<strong>A valve for more than one furnace</strong><br>
+With a single furnace you don't need a valve. Later, though, you can use the same machine for several furnaces, and if
+one of them is cold, part of the air goes into it for nothing. To stop that, put a <a
+href="handbook://block-iiex:pipe-riveted-valve-sn-u">riveted valve</a> in the branch to that furnace, right after the
+T-junction, and shut it. All the air then goes to the furnaces that are lit.<br>
+To make the valve, you need the vice bench, the fittings diagram, a riveted straight and two castings, which you can
+make once you have iron to pour and have read <a href="handbook://iiex-sandcasting">Sand Casting: Patterns, Flasks and
+Cores</a>: the <a href="handbook://item-iiex:cast-valve-frame">valve frame casting</a> and the <a
+href="handbook://item-iiex:cast-valve-gate">valve gate casting</a>. Don't forget to open the valve before you start
+blowing, because a new one is shut. To open or shut it, press <hk>rightmouse</hk> on its gate with an empty hand.
 <br><br>
 Next: <a href="handbook://iiex-blastfurnace">The Cold Blast Furnace</a>.

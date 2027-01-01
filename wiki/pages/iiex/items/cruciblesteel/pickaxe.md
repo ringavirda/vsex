@@ -1,1 +1,1 @@
-Crucible Steel Pickaxe is a tier 5 head with 3300 uses and 2.5 attack power, mining stone, ore and metal at speed 9.0. It has no recipe.
+There's no recipe for the crucible steel pickaxe yet, so you can only take it from the creative inventory. It lasts for 3300 uses, mines stone, ore and metal at speed 9, and hits for 2.5 damage. Its tool tier is 5.

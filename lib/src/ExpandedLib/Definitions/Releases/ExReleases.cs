@@ -176,6 +176,15 @@ public static class ExReleases {
     }
   }
 
+  /// <summary>Whether this process ships <paramref name="release"/> of <paramref name="domain"/>, for
+  /// content of a release that no def, page or asset file carries, such as a behaviour.</summary>
+  /// <param name="domain">The asset domain.</param>
+  /// <param name="release">A release of the domain's order.</param>
+  /// <returns>False while the release is later than the shipped one; true otherwise, also for a domain with
+  /// no declaration and for a release the order does not name, which is logged.</returns>
+  public static bool Ships(string domain, string release) =>
+    !IsWithheld(domain, release, domain + " behaviour");
+
   /// <summary>The full <c>domain:code</c> of every code of a withheld def and every withheld
   /// variant code of a shipped def, from each def's explicit variant groups. A group sourced from
   /// a worldproperty has no known states: a def holding one contributes no codes, and a recipe

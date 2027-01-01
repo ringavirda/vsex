@@ -12,8 +12,6 @@ public class ChatSourceGuards {
   private static readonly Dictionary<string, string> Allowed = new();
 
   private static readonly Dictionary<string, string> KnownFindings = new() {
-    ["ExpandedLibModSystem.cs: StartServerSide calls SendMessage"] =
-      "a server-start hook writes to chat",
     [
       "Structures/Multiblock/BEBehaviorMultiblockLayout.cs: ShowMissingBlocksReport calls ShowChatMessage"
     ] =

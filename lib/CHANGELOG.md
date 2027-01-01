@@ -5,31 +5,120 @@ All notable changes to this mod are documented here. The format is based on
 [Semantic Versioning](https://semver.org/). For changes before this file existed,
 see the git history.
 
-## [Unreleased]
+## [0.10.0] - 2027-01-01
 
 ### Added
 
+- **Two hands as two block types** (ExpandedLib): `ExSideChoice` without a `key` tells the hands apart by the first part of the block's code, for a block whose released codes have no group for it. `BlockBehaviorExSideChoice.IsMirrored` says whether a block is the mirrored hand.
+- **`MirrorLaw`** (ExpandedLib.Testing): compares a mirrored hand's shape and layout with the drawn hand's reflected in x = 8 or z = 8.
+- **`BlockEntityMpBench.TurnedToRest`** (ExpandedLib.Industry): a bench that counts the radians its node turned, not speed by time, overrides it to have `StrokeLeft` called once more when the run comes to rest, for the turn made in the step it stopped in.
+- **A layout says which faces take a block** (ExpandedLib): a cell of a layout file lists them in `attachFaces` (`LayoutAssetCell.AttachFaces`), letters of `neswud` in the north frame, `""` for none. On a filler cell it stands in place of the definition's `allowAttach` or `attachFaces`; on the cell `[0, 0, 0]` it covers the principal of a `BlockFilledMegastructure`, which then takes a block on a plain right click, and holds one that needs a support, on the listed faces only (`BlockLayouts.PrincipalAttachFaces`, `BlockFilledMegastructure.CanAttachBlockAt`). For example, `{ "at": [1, 0, 0], "attachFaces": "eu" }`. A code-first definition with a layout takes no `allowAttach` from the `Attach`, `'+'` or `Host` symbols of its footprint, so list the faces in the layout file.
+- **`Protection`** (ExpandedLib): asks land claims, padlocks and reinforcement at once whether a player may use, or build and take away, at a cell or at several. `Refusal` gives the first reason, `Refuses` also tells the player. A filler cell answers for its principal too. A block that does an act of its own asks it first, as in `Protection.Refuses(world, player, EnumBlockAccessFlags.BuildOrBreak, pos)`.
+- **The stranger law** (ExpandedLib.Testing): `StrangerLaw.Run` lets a stranger click, strike and break every finished block of a domain under a claim, a padlock and reinforcement, and names what he changed or got.
+- **`IHandAssemblyFaces`** (ExpandedLib): a hand-assembled block that joins by faces and is no network node gives its open faces, its placements and what it joins, and gets the rings, the line and the keys of a shaft or a pipe.
+- **`PipeNetworkState.SupplyPressure`** (ExpandedLib.Industry): the pressure a gas run is fed to, which is the highest it stood at over its last two network seconds, or what stands in it while it leaks. Judge a machine's working pressure on it when the machine draws from the run itself, because whether `SettledPressure` shows that draw depends on which of them ticks first. It is null until three network ticks after a run is loaded, merged, split or first filled, so fall back to `SettledPressure` until then.
+- **`StructureClick.PaysStage`** (ExpandedLib): whether a click is meant for the next stage of an unfinished machine.
+- **`BlockEntityMultiblockStructure.CheckStructure`** (ExpandedLib): checks a structure at once on the server, not at the next monitor tick.
+- **A structure tells that it is complete** (ExpandedLib): a player within 32 blocks reads its complete line once when it completes, not when its
+  chunk loads nor within 10 seconds of its loss, and again on the sneak and sprint right-click with an empty hand
+  where no other action takes the click.
+- **A mod can drop a key from its config section** (ExpandedLib): `ExConfigDocument.RemoveKeys`. A saved section keeps every key its config class no longer has, until the mod removes it here.
+- **A pipe block decides what shuts its open ends** (ExpandedLib.Industry): implement `IPipeEndRule` on the node block. Ends of a block without it are shut by any block but air, as before.
+- **A pipe block writes its own readout** (ExpandedLib.Industry): override `BlockPipe.WriteRunInfo` to replace the lines a player reads on a run. `BlockEntityPipe.FlowRate` and `BlockEntityPipe.OpenEnds` give the flow and the count of leaking ends.
+- **Breaks that may be refused** (ExpandedLib): `BlockBreak.Stands` says after the base call whether the block is still there, `BlockBreak.StandsBlast` says the same after `base.OnBlockExploded`, `BlockBreak.Refused` asks the behaviours for a break that never makes that call. `BlockEntitySandStation.BreakHarvest` reads what a break of the station spawns.
+- **The refused break law** (ExpandedLib.Testing): `BlockLaws` strikes every block, filled, under a behaviour that stops the break, and it must keep everything.
+- **`SourceLaws.UnaskedBreaks`** (ExpandedLib.Testing): names a block's `OnBlockBroken` override that drops or removes something before it knows whether the break was refused.
 - **A reflected layout and footprint** (ExpandedLib): `MultiblockLayoutBuilder.MirrorX` and `StructureFootprint.MirrorX` turn a structure and its filler cells into the other hand.
 - **The brick an empty cell is outlined in** (ExpandedLib): a structure's block may name it in its `multiblockOutlineVariant` attribute.
+- **A `fill` that tells its neighbours** (ExpandedLib): a setup's `fill` with `"update": true` tells the neighbours of each cell it set once its box stands, on the test harness and in a scenario. Without it none are told.
+- **Refits** (ExpandedLib): `ConstructionStages.Refit` (JSON `refits`) declares a further set of parts a finished machine takes, paid stage by stage
+  with its own save entry, slot and drops. `MarkRefit` starts one or answers the refusal as a `ClickAnswer`,
+  and `IRefitHost` lets the machine refuse the work with a sentence, or every refit while it is broken down.
+  A right-click with the refit's diagram marks the machine or takes the mark off; the held diagram shows the added parts, the cells and the bill.
+  `GetDiagramInteractionHelp` is that click's hover help, for a block that answers its controls' help itself.
+  A sneaking right-click with the tool of the last paid stage takes that stage back and gives its materials, but those required with `spent`.
+  A layout names a refit's stage `domain:refit/stage`: a cell whose boxes all start at such stages is the machine's from the refit's first paid stage,
+  and `OpensPortAt` and `ClosesPortAt` change the ports of standing cells at its last.
+  `ExRefit.MachinesFor` lists the machines a diagram's refits are for. The handbook's page of a machine names its refits, and leaves out one whose
+  diagram the running release withholds.
+- **`emptied` beside a refit's boxes** (ExpandedLib): a layout cell with `emptied` may carry boxes that all start at a refit's stages. The machine holds
+  the cell from its first stage and the refit only gives it boxes. `MegablockFrames` (ExpandedLib.Testing) reads a cell whose boxes all start at a
+  refit's stage as whole.
+- **`WindowRig` for a window that reads the loaded blocks** (ExpandedLib.Testing): its api has an object cache, and code that takes it as an `ICoreAPI` sees the same world.
+- **Refits in the block laws** (ExpandedLib.Testing): `DrawLaw`, `StageSoundLaw`, `StructureBreaks` and `BreakLaw` judge every stage of
+  every refit on a finished block; `StructureBreaks.Spawn.Refit` names the refit a break was made at.
+- **A setup builds a refit** (ExpandedLib.Testing, ExpandedLib.DevTools): `refit` beside `complete` on a `place` or a layout's block, or in a `complete`
+  step, completes the machine, marks the refit with its diagram and pays its stages, on the harness and in the live runner; `to` then takes 0, a
+  number of stages, a stage's name or `"all"`.
+- **`StackDraught.MixedGasC`** (ExpandedLib.Industry.Heat): shares the pull of one `StackBore` among the `StackInlet`s of its `StackRun`s.
+- **`MpRunReading.DriveNm`** (ExpandedLib.Industry): the torque a run is driven with before any load, so a machine on a standing "mpshaft" run can tell an overload from a missing drive.
+- **How drives share a line** (ExpandedLib.Industry): `MpRun.ReadDrives` gives, at a node of an "mpshaft" run, the part of the load its own drive bears, the load on all the drives and the most they give together, and how many push against it.
+- **A main's readout on a machine that is no pipe** (ExpandedLib.Industry): `PipeReadout` syncs the run a machine blows into and prints the lines a pipe prints, and `BlowerReadout` prints whether the blower stands, blows, or is blocked by a full main that nothing draws on.
+- **`BlastGaugeLaw`** (ExpandedLib.Testing): an air main a furnace draws on keeps its gauge at whatever moment of the second a blower blows into it, and every type of the mod that calls `BlastMain.Blow` is judged.
+- **Whose fire a spill is** (ExpandedLib.Industry): `MoltenSpill.Land`, `Pour` and `Ignite` take the uid of the player who let the metal go, and `TapPort.SetPlugged` takes the uid of who opens the hole, kept as `OpenedByUid`. Without one the fire belongs to nobody and is not set inside a claim.
+- **Claims with no player at hand** (ExpandedLib): `LandClaims.AnyForeign` tells whether cells are in the claim of another owner than the cell an act comes from.
+- **A multiblock tells when a part of it is unloaded** (ExpandedLib): `BlockEntityMultiblockStructure.AnyCellUnloaded()` is true while a cell of the layout lies in a chunk that is not loaded. Return it from `StandsStill` to keep the machine from running on cells that read as air.
+- **`BlockLock.HoldsProtection`** (ExpandedLib): whether a player holds the plumb and square or a padlock. A block that answers a click itself asks it and returns false, so the item gets the click.
+- **`ProtectionLaw`** (ExpandedLib.Testing): on every cell of a finished machine a right click with the plumb and square or a padlock must reach the item. `BlockLaws` runs it as `protection`.
 
 ### Changed
 
+- **`HelpLaw`** (ExpandedLib.Testing) also refuses a colon (HT9) and more than 7 words (HT10) in a help line.
+- **A joint takes one of several fasteners** (ExpandedLib): the `Fastener` of a `HandAssemblySpec` may be an any-of of whole codes, `@(a:b|a:c)`. A joint is paid in one kind, the names are read joined by "or", and taking the part off gives back the kind that was spent. The first code named is given back where none is recorded.
+- **Breaking gives an any-of back** (ExpandedLib): a construction stage paid through an any-of ingredient gives back the code it was paid in. A stage that asked one code alone before it took an any-of names that code in the ingredient's `formerCode` (`ConstructionStage.Formerly`), and it is given back where no paid code was stored. An any-of with neither, and one of a stage built free in creative with Ctrl, gives nothing back.
+- **`MegablockFrames` counts a door's shut leaves** (ExpandedLib.Testing): a part drawn inside the shut box of a cell's door is within its cells. An entry of a reaches file that only covered such a door is reported as unused.
+- **A square rod has no sheet face** (ExpandedLib.Testing): the view rule G15 judges a thin item only when one side is thinner than both others.
+- **For modders, a stalled server hands no machine a long tick** (ExpandedLib): the `dt` of a live tick is at most twice the interval on `BEBehaviorFastForward` and on a `loaded` production machine too, as it already was on the others. Time spent unloaded or slept is still replayed.
+- **A world does not open on a game version the library was not made for** (ExpandedLib): a build for 1.22 ends the server on 1.23 before the world is
+  loaded, and the reverse, because the game would throw out the contents of every machine it has no code for. The log, or the screen in single player, says which version is needed.
+- **A world does not open beside an outdated mod either** (ExpandedLib): with Pipes and Power Expanded below 0.7.1 or Steelmaking Expanded below
+  0.10.1 the server stops before the world is loaded, where it only wrote a message before. The log, or the screen in single player, says in English,
+  Russian or Ukrainian which version is installed and which is needed. It names an exlib to go back to only when every other mod runs on it, says
+  nothing of a mod that is switched off, and finds an outdated mod in the folders of the config and of `--addModPath` too.
 - **A two-handed block follows its site** (ExpandedLib): where `StandAllowed` takes no stand of the drawn hand, a placement puts down an allowed stand of the mirrored one, and sprint and right click goes only to a hand the site takes.
 - **Test folders of the templates** (ExpandedLib.Templates): the templates write tests into `Integration`, `Rules` and `Support`, and goldens into `Data/goldens`.
 - The test harness reads a mod's goldens from `tests/Data/goldens` when that folder exists, else from `tests/goldens`.
 - **Pressures under 1 atm** (ExpandedLib): in metric, `ExMeasure.Pressure` prints a pressure under 1 atm in kPa with one decimal, as `5.2 kPa`, and `PressureRange` prints both figures so when the limit is under 1 atm. From 1 atm on they print atm, and imperial prints psi, as before.
+- **A Release build of a mod names no folder of the build machine** (ExpandedLib): its dll and pdb name the sources from the repository root, as `/_/src/A.cs`. Set `DeterministicSourcePaths` to `false` in the project to keep full paths.
 
 ### Fixed
 
+- **A machine that stands across the edge of a land claim** (ExpandedLib): its cells outside the claim no longer let a stranger use or break it when its main cell stands inside.
+- **A flame held to a filler cell asks the main cell's protection** (ExpandedLib): a land claim or another player's padlock there stops it. The flame was handed to the main cell unasked.
+- **A furnace of Steelmaking Expanded whose flues end in an open pipe no longer chokes** (ExpandedLib.Industry). `PipeNetwork.TryProduceGas` answers `true` when a full run let the gas out by its open end.
+- **A charged pipe run that springs a leak loses its pressure while a blower or a boiler still feeds it** (ExpandedLib.Industry). In 0.9.0 and 0.9.1 the gas fed in made up for the leak, so the run could stand above 1 atm with an open end. It now falls to 1 atm, as it did on 0.8.4.
+- **A machine tool says at once why it will not cut** (ExpandedLib.Industry): `BlockEntityMachineTool` judges the piece as the cut is begun and while `BeforeCut` answers false. Chips of another item have a line of their own, with their name; `ChipsInfoKey` and `OtherChipsInfoKey` give a machine its own words.
+- **An overloaded machine tool no longer reads as one without a drive** (ExpandedLib.Industry): `MachineCutVerdict.Overloaded` is the verdict while the run stands though its drive gives torque.
+- **A hold on a moving control outlasts the part** (ExpandedLib): `ControlHold.Keeps` goes on while the aim is on any cell of the same machine. It ended when the part moved out from under the crosshair.
+- **A paragraph of a handbook page file starts without a blank** (ExpandedLib): the file's own line break after a `<br>` was shown as one.
+- **A diagram a mod no longer has is not listed** (ExpandedLib): `RecipeDiagram.IsDiagram` and the lists of a bill leave out the items that only an old
+  save remembers.
+- **Iron Industry Expanded 0.7.0 runs on this version** (ExpandedLib): the overload of `ConstructionStage.Require` it calls is back, so the library can be updated alone.
+- **Definitions register in one order on every build** (ExpandedLib): `ReflectionScan.GetCandidateTypes` sorts an assembly's types by full name, so
+  the recipes of a mod load, and lists of them read, the same whichever machine compiled it.
+- **A structure's missing blocks are counted on a client that never drew its outline** (ExpandedLib).
+- **A take-off with the wrench tells the block of a break** (ExpandedLib): `OnBlockBroken` of the block's behaviours and of its block entity runs before a
+  hand-assembled piece comes off, so contents spill and what stood on the piece settles as when it is broken. The piece itself still comes back once.
+- **One reinforcement for a whole structure** (ExpandedLib): reinforcing, locking or striking any cell of a large machine now counts for the whole of it, and a blast takes its strength once. Reinforcements already put on separate cells of a machine are added together the first time it is asked about.
+- **Spilled metal and land claims** (ExpandedLib.Industry): metal spilled outside another player's claim no longer runs into it or sets a fire there.
+- **A refused break changes nothing** (ExpandedLib, ExpandedLib.Industry): where a reinforcement or another mod's behaviour stops the break, a pipe, a shaft or a sand station keeps its place in the network, its caps and its casting.
+- **Old blocks far from spawn** (ExpandedLib): blocks and chests of an older version of a mod are brought up to date wherever you walk. Before, only those near spawn were: further out they stayed unknown blocks, though the log said they were migrated. A machine there that had lost its contents and could not be used or broken works again too. A world already opened with 0.9.1 comes right as you visit each place.
 - **exlib's assets and texts in a mod's own repository** (ExpandedLib.Testing): the package copies exlib's `modinfo.json` and assets into `exlib/` of the test output, and a harness world and `RealLang` read them there when the repository holds no exlib. A world loaded none of exlib's shapes, patches and texts, with no message, and `RealLang` answered with bare keys, as `exlib:unit-celsius`.
 - **A padlock holds against a crucible** (ExpandedLib.Industry): a player a padlock keeps off a block that takes liquid metal can no longer pour a crucible into it, at the block or through a filler cell, sneaking or not. The refused player is shown the game's line.
 - **A padlock holds against the wrench** (ExpandedLib): a player a padlock keeps off a network block, such as a pipe or a valve, can no longer turn it with a wrench. The refused player is shown the game's line.
+- **A steady gauge on an air main** (ExpandedLib.Industry): the pressure of a main that blows a furnace stays at what the furnace takes the air at. It jumped to the blower's highest pressure once a second and fell back. The furnace's air is the same as before.
+- **Blocks and items of other mods that fail** (ExpandedLib, ExpandedLib.Industry): where exlib asks another mod's block or item for its boxes, mesh, name, colour or interaction help and that code throws, the log names its code once and the game goes on with a plain answer: the boxes of its JSON, no mesh, its code as the name, no help lines. Changing the held item while looking at such a block could end the game.
 - **Build outline** (ExpandedLib): wrong blocks show through the cells still to build.
 - **Interaction help** (ExpandedLib): the lines follow the held item while you keep looking at the same block.
+- **`TestWorld`** (ExpandedLib.Testing): a replaced block's `OnBlockRemoved` runs with the new block already in the cell, as the game's does.
 - **Stages paid in two materials** (ExpandedLib): where several construction stages store their material under one key, the first paid stage picks it and the later ones take that material alone, which the help and the block info name. Such a machine could be paid in iron and then in steel, and breaking it gave steel for every stage. A machine already built that way can be finished in the last material it was paid in.
 - **Large machines and land claims** (ExpandedLib): a megablock is no longer placed with a part of its footprint in a claim where the player may not build; the right to use alone is not enough. The refusal names the owner, and the preview shows the claimed cells red.
 - **Pipes across a chunk edge** (ExpandedLib, ExpandedLib.Industry): steam or water used while the far part of a run was out of range no longer comes back when you return, and what the run gained meanwhile is kept. Two parts of a saved run that load apart each bring their own share.
+- **Kept scenarios of an earlier session** (ExpandedLib.DevTools): a scenario run after a restart passes over a plot where a kept one stands. It started on the first plot again and failed at its first block.
 - **Drops of a break outside the plot** (ExpandedLib.DevTools): `break` collects what a block drops wherever it stands. For a block more than 2 cells outside the plot it read "dropped nothing".
+- **Runs beside another network** (ExpandedLib.DevTools): `run` and a run of a layout count the cell past each end as part of the run only when a network stands there and the two cells connect. A pipe of another run or a machine on no network past the end failed the step.
+- **A machine that lost cells to 0.9.0 gets them back from a mod built since** (ExpandedLib): 0.9.1 laid them again only for a mod built against an older exlib. A mod marked `ExPublishedSaveKeys` now gets them back too, whatever it is built against.
+- **A finished machine leaves the plumb and square and the padlock to the item** (ExpandedLib): `ExRightClickConstructable` and `ClickPipeline` took the click, so a machine could be reinforced or locked only with sneak held.
 
 ## [0.9.2] - 2026-12-30
 
@@ -115,7 +204,7 @@ see the git history.
 - **A pipe passthrough assembled by hand goes through the wall** (ExpandedLib.Industry): `BlockPipePassthrough` offers first the way that meets a neighbour's pipe joint, else, in a wall, the way from open side to open side.
 - **A hot piece in tongs sits between the jaws** (ExpandedLib): a mod that depends on exlib gets the game's tongs transforms from the item views pass, unless a collectible states its own. `TongViews.PoseOf` and `TongViews.Hold` give a mesh made at run time its own.
 - **Hot long stock in tongs is no longer carried two-handed** (ExpandedLib): the long carry stops while a piece is too hot to touch and held in tongs, and returns when it cools.
-- **Turning a held machine** (ExpandedLib): with a megablock that stands in two or more ways in hand, right click turns it, sprint and right click gives its other hand, and sneak and right click places it as shown; the choice stays until the item is put away. The held item's help names the clicks. `"placed": { "turned": false }` leaves a block out.
+- **Turning a held machine** (ExpandedLib): with a megablock that stands in two or more ways in hand, right click turns it, sprint and right click gives its other hand, and sneak and right click places it as shown; the choice stays until the item is put away. A block that answers a right click by itself gets it first, as a chest does. The held item's help names the clicks. `"placed": { "turned": false }` leaves a block out.
 - **`MpRun.TryRestoreAngle`** (ExpandedLib.Industry): puts an "mpshaft" run that has not turned back at a node's saved angle after a load; the run saves no angle itself.
 - **`TestWorld.AddPlayer`** (ExpandedLib.Testing) is public: a test reads what a client player is told of a refused click.
 - **`flame` law** (ExpandedLib.Testing, run by `BlockLaws.Run`): a flame held to a built fire that answers `IIgnitable` reaches the held item with a plain and a sneak click, and a help line offering one names sneak.

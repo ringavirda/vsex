@@ -1,6 +1,6 @@
 {
   "setup": "hollow-fire",
-  "description": "The hollow fire as a player builds it. The design table and the workbench stand and the fire's diagram is drafted on the table with charcoal and parchment; at the bench the player crafts the fire from the diagram, thirteen fired bricks, the chisel and the hammer, which gives its first stage, the platform. The fire is placed as the game places the crafted block and every later stage is paid as in play: the air fittings with the wrench, the casting of the fire plates and lintels with the hammer, the lower masonry, the walls and the top course with the trowel and the fireclay, the framework with the wrench, the casting of the front plate and door guides and two posts, and the doors with their levers, rims, plates and chains. One complete pays stages 1 to 8 from the pack and the fire reads built at stage 8. Three stages pay one casting for several parts. Drawn from earlier stages: fifty-four bolts (fifty-four runs of bolt-cutter). Granted in place of play: the trowel (IG32t), the thirty-eight iron rods, the chains and the ten hollow fire castings, each as cast (PLR).",
+  "description": "The hollow fire as a player builds it. The design table and the workbench stand and the fire's diagram is drafted on the table with charcoal and parchment; at the bench the player crafts the fire from the diagram, thirteen fired bricks, two mortar, the chisel and the hammer, which gives its first stage, the platform. The fire is placed as the game places the crafted block and every later stage is paid as in play: the air fittings with the wrench, the casting of the fire plates and lintels with the hammer, the lower masonry, the walls and the top course with the trowel, the fireclay and a mortar each, the framework with the wrench, the casting of the front plate and door guides and two posts, and the doors with their levers, rims, plates and chains. One complete pays stages 1 to 8 from the pack and the fire reads built at stage 8. Three stages pay one casting for several parts. Drawn from earlier stages: fifty-four bolts (fifty-four runs of bolt-cutter). Granted in place of play: the trowel (IG32t), the thirty-nine iron rods, the chains and the ten hollow fire castings, each as cast (PLR).",
   "mods": [
     "iiex"
   ],
@@ -136,7 +136,8 @@
       "game:paper-parchment": 1,
       "game:metalplate-iron": 2,
       "game:clay-fire": 1,
-      "game:refractorybrick-fired-tier1": 33
+      "game:refractorybrick-fired-tier1": 33,
+      "game:mortar": 4
     },
     "ends": {
       "standing": [
@@ -151,7 +152,7 @@
       },
       {
         "code": "game:rod-iron",
-        "count": 38,
+        "count": 39,
         "until": "PLR"
       },
       {

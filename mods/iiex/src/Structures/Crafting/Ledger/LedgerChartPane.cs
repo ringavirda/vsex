@@ -343,10 +343,13 @@ public sealed class LedgerChartPane : GuiElement {
     if (row.Stacks.Count > 0) {
       long turn = api.ElapsedMilliseconds / StationListPane.CycleMilliseconds;
       _slot.Itemstack = row.Stacks[(int)(turn % row.Stacks.Count)];
-      api.Render.RenderItemstackToGui(
+      SlotStack.Draw(
+        api,
         _slot,
-        x + (size / 2),
-        y + (size / 2),
+        x,
+        y,
+        size,
+        size,
         100,
         (float)scaled(ItemSize),
         ColorUtil.WhiteArgb,

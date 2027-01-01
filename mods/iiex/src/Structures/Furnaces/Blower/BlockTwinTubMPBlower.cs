@@ -148,7 +148,7 @@ public partial class BlockTwinTubMPBlower
       .HiddenInHand()
       .Class<BlockTwinTubMPBlower>()
       .EntityClass<BlockEntityTwinTubMPBlower>()
-      .HandbookPage("iiex-blastfurnace")
+      .HandbookPage("iiex-airsupply")
       .Behavior("MultiblockStructure")
       .Behavior("BlockEntityInteract")
       .Behavior("ExMegablock")
@@ -176,12 +176,11 @@ public partial class BlockTwinTubMPBlower
       .ShapeSelectiveElements("Sills/*")
       .Layout(shape)
       .FillerOffsets([
-        new FillerCellSpec(0, 1, -2, AllowAttach: true, Behaviors: [BlastPort]),
+        new FillerCellSpec(0, 1, -2, Behaviors: [BlastPort]),
         new FillerCellSpec(
           0,
           1,
           0,
-          AllowAttach: true,
           Behaviors: [mirrored ? MpPortEast : MpPortWest]
         ),
       ])

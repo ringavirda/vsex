@@ -26,7 +26,7 @@ public class WorkbenchLineTests
   : IClassFixture<WorkbenchSequenceTests.BenchWorld>,
     IDisposable {
   private const string Locale = "xx";
-  private const string Straight = "iiex:molten canal (straight, fire brick)";
+  private const string Box = "iiex:charging box";
   private const string Coloured = "iiex:molten canal (straight, colored brick)";
   private const string OneKind = "iiex:workbench-onekind-brick";
   private const string Tap = "iiex:molten canal (tap, fire brick)";
@@ -160,7 +160,7 @@ public class WorkbenchLineTests
                 null,
                 1f,
                 null,
-                "iiex:craftstep-molten-canal-straight-1",
+                "iiex:craftstep-ore-chargingbox-1",
                 null,
                 null,
                 nextHits
@@ -177,7 +177,7 @@ public class WorkbenchLineTests
   // Fails when the made line is not sent when the last step ends: the player hears nothing of the craft.
   [Fact]
   public void The_finished_craft_tells_what_was_made() {
-    BlockEntityWorkbench bench = Laid(Recipe(Straight));
+    BlockEntityWorkbench bench = Laid(Recipe(Box));
     TestPlayer player = Player();
 
     player.Interact(bench.Pos, Item("game:hammer-copper"), seconds: 2.2f);
@@ -210,7 +210,7 @@ public class WorkbenchLineTests
       player.Interact(bench.Pos, Item("game:hammer-copper"), seconds: 1.2f);
 
       Assert.Equal(
-        "iiex:workbench-next-timed|iiex:craftstep-molten-canal-straight-1|iiex:workbench-barehands",
+        "iiex:workbench-next-timed|iiex:craftstep-ore-chargingbox-1|iiex:workbench-barehands",
         Assert.Single(Messages())
       );
       Assert.Empty(Errors(player));
@@ -234,7 +234,7 @@ public class WorkbenchLineTests
       string line = Assert.Single(Messages());
       Assert.Empty(Errors(player));
       Assert.Equal(
-        "iiex:workbench-next|iiex:craftstep-molten-canal-straight-1|iiex:workbench-barehands|3",
+        "iiex:workbench-next|iiex:craftstep-ore-chargingbox-1|iiex:workbench-barehands|3",
         line
       );
       Assert.True(bench.OutputSlotArray.All(s => s.Empty));
@@ -248,7 +248,7 @@ public class WorkbenchLineTests
   [InlineData(false)]
   [InlineData(true)]
   public void A_wrong_tool_is_told_the_tool_the_step_takes(bool emptyHand) {
-    BlockEntityWorkbench bench = Laid(Recipe(Straight));
+    BlockEntityWorkbench bench = Laid(Recipe(Box));
     TestPlayer player = Player();
 
     player.Interact(
@@ -267,7 +267,7 @@ public class WorkbenchLineTests
   // Fails when the wrong-tool line is sent to a sneaking click, which only opens the window.
   [Fact]
   public void A_sneaking_click_is_told_nothing() {
-    BlockEntityWorkbench bench = Laid(Recipe(Straight));
+    BlockEntityWorkbench bench = Laid(Recipe(Box));
     TestPlayer player = Player();
 
     player.Interact(bench.Pos, null, sneak: true, seconds: 0.5f);
@@ -341,7 +341,7 @@ public class WorkbenchLineTests
   // Fails when a grid that matches a recipe is told its bricks are mixed.
   [Fact]
   public void A_matched_grid_is_told_nothing_of_bricks() {
-    BlockEntityWorkbench bench = Laid(Recipe(Straight));
+    BlockEntityWorkbench bench = Laid(Recipe(Box));
     TestPlayer player = Player();
 
     Assert.Null(bench.MixedBillKey());

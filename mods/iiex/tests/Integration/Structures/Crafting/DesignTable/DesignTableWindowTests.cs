@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using ExpandedLib.Blocks;
+using ExpandedLib.Definitions;
 using ExpandedLib.Machines;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Crafting;
@@ -108,14 +110,72 @@ public class DesignTableWindowTests(SharedIiex shared) {
 
     box.SetValue("lathe");
 
-    Assert.Equal(DiagramCatalogue.Search(World, "lathe").Count, list.Count);
+    Assert.Equal(new DiagramSearch(World).Find("lathe").Count, list.Count);
     Assert.NotEqual(first, list.Count);
     Assert.Equal(-1, categories.Selected);
+
+    box.SetValue("sole plate");
+
+    Assert.True(list.Count >= 4);
+    using (WindowFrame frame = open.Rig.Render(open.Dialog))
+      Save(frame, "designtable-search-soleplate-en");
 
     box.SetValue("");
 
     Assert.Equal(first, list.Count);
     Assert.Equal(0, categories.Selected);
+  }
+
+  private static void Draw(Opened open) {
+    var button = (GuiElementTextButton)open.Composer["draw"];
+    var args = new MouseEvent(
+      (int)(button.Bounds.absX + 5),
+      (int)(button.Bounds.absY + 5),
+      EnumMouseButton.Left,
+      0
+    );
+    button.OnMouseDownOnElement(open.Rig.Api, args);
+    button.OnMouseUpOnElement(open.Rig.Api, args);
+  }
+
+  // Fails when a trade chosen under a search leaves the words in the box, or its list on the matches (mutant: the
+  // box not cleared in the trade's click).
+  [Fact]
+  public void Choosing_a_trade_ends_the_search() {
+    using Opened open = Open(1f, null);
+    var categories = (DiagramCategoryPane)open.Composer["categories"];
+    var list = (StationListPane)open.Composer["list"];
+    GuiElementTextInput box = open.Composer.GetTextInput("search");
+    int casting = DiagramCatalogue.Entries(World).ToList().IndexOf("casting");
+    box.SetValue("lathe");
+
+    Click(categories, 10, (casting * DiagramCategoryPane.CellHeight) + 10);
+
+    Assert.Equal("", box.GetText());
+    Assert.Equal(casting, categories.Selected);
+    Assert.Equal(DiagramCatalogue.InTrade(World, "casting").Count, list.Count);
+  }
+
+  // Fails when the right side keeps a diagram the search does not list (mutant: the choice left alone in
+  // ListDiagrams).
+  [Theory]
+  [InlineData("lathe", true)]
+  [InlineData("zzzz", false)]
+  public void The_chosen_diagram_is_one_the_search_lists(
+    string search,
+    bool any
+  ) {
+    using Opened open = Open(1f, "iiex:diagram-" + Canal);
+
+    open.Composer.GetTextInput("search").SetValue(search);
+    Draw(open);
+
+    Assert.Equal(
+      any
+        ? [new DiagramSearch(World).Find(search)[0].Code.ToShortString()]
+        : [],
+      open.Sent.Select(s => s.Code)
+    );
   }
 
   // Fails when the window opens on the first trade: the saved canal diagram is not in the list.
@@ -203,6 +263,41 @@ public class DesignTableWindowTests(SharedIiex shared) {
     WindowTestRig.MouseAt(open.Rig, listX + 20, listY + (row * cell) + 5);
     using WindowFrame frame = open.Rig.Render(open.Dialog);
     Save(frame, "designtable-hover");
+  }
+
+  // Fails when the search field is lower than a line of its text, which cuts the tails of p and y (mutant: 22 high).
+  [Theory]
+  [InlineData(1f)]
+  [InlineData(1.5f)]
+  public void The_search_field_holds_a_whole_line(float scale) {
+    using Opened open = Open(scale, null);
+    GuiElementTextInput box = open.Composer.GetTextInput("search");
+
+    double line = box.Font.GetFontExtents().Height;
+    Assert.True(
+      box.Bounds.InnerHeight >= line,
+      $"{box.Bounds.InnerHeight} high for a line of {line}"
+    );
+  }
+
+  // Fails when a product is drawn past its slot over the next one (mutant: no scissor in SlotStack).
+  [Theory]
+  [InlineData(1f)]
+  [InlineData(1.5f)]
+  public void A_product_is_cut_at_its_slot(float scale) {
+    using Opened open = Open(scale, "iiex:diagram-" + Canal);
+    using WindowFrame frame = open.Rig.Render(open.Composer);
+    double slot = GuiElement.scaled(48);
+
+    open.Rig.Api.Render.Received()
+      .PushScissor(
+        Arg.Is<ElementBounds>(b =>
+          Math.Abs(b.OuterWidth - slot) < 1
+          && Math.Abs(b.OuterHeight - slot) < 1
+          && b.renderX >= open.Composer["info"].Bounds.renderX - 1
+        ),
+        true
+      );
   }
 
   // Fails when a list or the trade column is drawn without its sunk border, or its border is cut close to
@@ -315,6 +410,9 @@ public class DesignTableWindowTests(SharedIiex shared) {
   [InlineData(1.5f, null, "en")]
   [InlineData(1f, "iiex:diagram-" + Canal, "en")]
   [InlineData(1.5f, "iiex:diagram-" + Canal, "en")]
+  [InlineData(1f, "iiex:diagram-furnace-hollowfire-flue", "en")]
+  [InlineData(1f, "iiex:diagram-furnace-hollowfire-flue", "ru")]
+  [InlineData(1f, "iiex:diagram-furnace-hollowfire-flue", "uk")]
   [InlineData(1f, "iiex:diagram-" + Canal, "ru")]
   [InlineData(1f, "iiex:diagram-" + Canal, "uk")]
   public void The_window_lays_out_without_findings(
@@ -331,6 +429,46 @@ public class DesignTableWindowTests(SharedIiex shared) {
       frame,
       $"designtable-{scale:0.0}-{(saved == null ? "empty" : "canal")}-{locale}"
     );
+  }
+
+  // Fails when a refit's diagram is said to make nothing or to stay at a bench, or its machine is not shown, or shown
+  // once a side (mutants: the refit group dropped from the pane; the bench's line kept for a refit).
+  [Theory]
+  [InlineData("en")]
+  [InlineData("ru")]
+  [InlineData("uk")]
+  public void A_refits_diagram_shows_the_machine_it_is_for(string locale) {
+    using Opened open = Open(
+      1f,
+      "iiex:diagram-furnace-hollowfire-flue",
+      locale
+    );
+    var pane = (DiagramInfoPane)open.Composer["info"];
+
+    DiagramMakesGroup group = Assert.Single(pane.Groups);
+    Assert.Equal(
+      Vintagestory.API.Config.Lang.Get("iiex:designtable-refits"),
+      group.Title
+    );
+    Assert.Equal(
+      "iiex:furnace-hollowfire-n",
+      Assert.Single(Assert.Single(group.Products)).Collectible.Code.ToString()
+    );
+    Assert.Equal("", pane.Label);
+    Assert.Equal(
+      Vintagestory.API.Config.Lang.Get("iiex:designtable-kept-refit"),
+      open.Composer.GetDynamicText("diagfate").GetText()
+    );
+    using LoadedTexture title = DiagramInfoPane.TextTexture(
+      open.Rig.Api,
+      group.Title,
+      CairoFont.WhiteSmallText(),
+      (int)pane.Bounds.InnerWidth
+    );
+    Assert.True(title.Height <= ElementBounds.scaled(20), group.Title);
+
+    using WindowFrame frame = open.Rig.Render(open.Dialog);
+    Save(frame, $"designtable-1.0-refit-{locale}");
   }
 
   // Fails when a shipped diagram's name, fate or a neighbour of them is laid out past its box or onto
@@ -405,14 +543,14 @@ public class DesignTableWindowTests(SharedIiex shared) {
         .GetValue(open.Composer["diagname"])!;
     Assert.Equal((int)name.InnerHeight, texture.Height);
     Assert.True(name.fixedHeight > 44);
-    Assert.True(info.fixedY > 274);
-    Assert.Equal(441, info.fixedY + info.fixedHeight);
+    Assert.True(info.fixedY > 282);
+    Assert.Equal(449, info.fixedY + info.fixedHeight);
 
     open.Composer.GetTextInput("search").SetValue("Креслення опок");
     Click(list, 50, 5);
 
     Assert.Equal(44, name.fixedHeight);
-    Assert.Equal(274, info.fixedY);
+    Assert.Equal(282, info.fixedY);
   }
 
   private static void Save(WindowFrame frame, string name) {
@@ -491,7 +629,7 @@ public class DesignTableWindowTests(SharedIiex shared) {
       Save(frame, "designtable-1.0-search-en");
 
     Assert.Equal(searching ? -1 : 0, pane.Selected);
-    Assert.Equal(DiagramTypes.TradeCodes.Count, marks.Count);
+    Assert.Equal(DiagramCatalogue.Entries(World).Count, marks.Count);
     double top = pane.Bounds.renderY - frame.OriginY;
     for (int i = 0; i < marks.Count; i++) {
       Assert.Equal(side, marks[i].Height, 0.01);
@@ -540,6 +678,27 @@ public class DesignTableWindowTests(SharedIiex shared) {
         (head[20] << 24) | (head[21] << 16) | (head[22] << 8) | head[23];
       Assert.True(width == 5 && height == 5, $"{trade} is {width} x {height}");
     }
+  }
+
+  // Fails when another mod's insignia is sought in iiex's folder: its row in the column has no mark.
+  [Fact]
+  public void Another_mods_trade_draws_the_insignia_of_its_own_domain() {
+    using Opened open = Open(1f, null);
+    open.Rig.LoadLang(
+      "bbm",
+      Path.Combine(RepoPaths.Assets("bbm"), "lang", "en.json")
+    );
+    var pane = (DiagramCategoryPane)open.Composer["categories"];
+    pane.SetEntries([.. DiagramTypes.TradeCodes, "bbm:blowing"]);
+    pane.Selected = DiagramTypes.TradeCodes.Count;
+
+    using WindowFrame frame = open.Rig.Render(open.Dialog);
+    Save(frame, "designtable-1.0-blowing-en");
+
+    Assert.Equal(
+      DiagramTypes.TradeCodes.Count + 1,
+      Insignia(frame, pane).Count()
+    );
   }
 
   // Fails when forming, machine tools or benches is given the file of a system mark: it would read as that system.
@@ -604,5 +763,77 @@ public class DesignTableWindowTests(SharedIiex shared) {
         $"{locale} lacks designtable-search"
       );
     }
+  }
+
+  // Fails when a diagram that only lays a station in a pit is said to make nothing (mutant: Lays left out of the pane).
+  [Theory]
+  [InlineData("en")]
+  [InlineData("ru")]
+  [InlineData("uk")]
+  public void A_pits_diagram_shows_the_station_it_lays(string locale) {
+    using Opened open = Open(1f, "iiex:diagram-molten-sandbed", locale);
+    var pane = (DiagramInfoPane)open.Composer["info"];
+
+    DiagramMakesGroup group = Assert.Single(pane.Groups);
+    Assert.Equal(
+      Vintagestory.API.Config.Lang.Get("iiex:designtable-lays"),
+      group.Title
+    );
+    Assert.Equal(
+      "iiex:casting-sandbed-n",
+      Assert.Single(Assert.Single(group.Products)).Collectible.Code.ToString()
+    );
+    Assert.Equal("", pane.Label);
+    Assert.Equal(
+      Vintagestory.API.Config.Lang.Get("iiex:designtable-kept-lay"),
+      open.Composer.GetDynamicText("diagfate").GetText()
+    );
+    Assert.Empty(WindowLayout.Check(open.Composer));
+  }
+
+  // Fails when a diagram that only a machine tool cuts to is said to make nothing (mutant: Cuts left out of the pane).
+  [Theory]
+  [InlineData("en")]
+  [InlineData("ru")]
+  [InlineData("uk")]
+  public void A_rolls_diagram_shows_what_the_lathe_turns(string locale) {
+    using Opened open = Open(1f, "iiex:diagram-item-rollersflat-top", locale);
+    var pane = (DiagramInfoPane)open.Composer["info"];
+
+    DiagramMakesGroup group = Assert.Single(pane.Groups);
+    Block lathe = World.Blocks.First(b =>
+      b?.Code?.ToString().StartsWith("iiex:forming-lathe") == true
+    );
+    Assert.Equal(new ItemStack(lathe).GetName(), group.Title);
+    Assert.Equal(
+      "iiex:roll-flat-top",
+      Assert.Single(Assert.Single(group.Products)).Collectible.Code.ToString()
+    );
+    Assert.Equal("", pane.Label);
+    Assert.Equal(
+      Vintagestory.API.Config.Lang.Get("iiex:designtable-kept-cut"),
+      open.Composer.GetDynamicText("diagfate").GetText()
+    );
+    Assert.Empty(WindowLayout.Check(open.Composer));
+  }
+
+  // Fails when a diagram of the running release has no use the table can name (mutant: Lays answers an empty list).
+  [Fact]
+  public void Every_diagram_names_a_use() {
+    using Opened open = Open(1f, null);
+    Item[] idle =
+    [
+      .. World
+        .Items.Where(RecipeDiagram.IsDiagram)
+        .Where(d =>
+          !ExReleases.WithheldCodes.Contains(d.Code.ToString())
+          && DiagramCatalogue.Uses(World, d).Count == 0
+          && DiagramCatalogue.Lays(World, d).Count == 0
+          && DiagramCatalogue.Cuts(World, d).Count == 0
+          && ExRefit.MachinesFor(open.Rig.Api, d.Code.ToString()).Count == 0
+        ),
+    ];
+
+    Assert.True(idle.Length == 0, string.Join(", ", idle.Select(d => d.Code)));
   }
 }

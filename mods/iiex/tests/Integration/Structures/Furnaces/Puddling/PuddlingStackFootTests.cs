@@ -375,7 +375,7 @@ public class PuddlingStackFootTests {
   public void A_fitted_furnace_names_what_its_foot_still_wants() {
     CasingRig rig = Red();
     CasingRig.FitParts(rig.Furnace, rig.FirePart);
-    Assert.Equal(IgniteRefusals.Casing, rig.Furnace.IgniteRefusal);
+    Assert.Equal(IgniteRefusals.FootUncased, rig.Furnace.IgniteRefusal);
 
     Plate(rig);
     Stay(rig);

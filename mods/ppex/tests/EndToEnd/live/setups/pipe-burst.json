@@ -1,0 +1,127 @@
+{
+  "setup": "pipe-burst",
+  "description": "A Lancashire boiler on a steel main with one iron pipe in it and a shut valve at its end. The iron pipe bursts and the steam blows out of the gap. The boiler starts hot, with water and steam in it.",
+  "timeout": 900,
+  "mods": ["ppex"],
+  "game": "1.22",
+  "load": ["game:coalpile", "game:charcoal"],
+  "layout": {
+    "origin": [-1, -7],
+    "legend": {
+      "B": { "id": "boiler", "code": "ppex:boilerlancashire-north" },
+      "b": { "cells": "boiler" },
+      "o": { "port": "boiler" },
+      "X": { "id": "exhaust", "code": "ppex:pipe-outlet-fire-u" },
+      "C": { "id": "chimney", "code": "game:claybrickchimney-four-red-ns" },
+      "#": {
+        "run": "feed",
+        "code": "ppex:pipe-passthrough-fire-ns",
+        "family": ["ppex:pipe-passthrough-fire-*", "ppex:pipe-passthroughbend-fire-*"]
+      },
+      "N": {
+        "run": "main",
+        "code": "ppex:pipe-passthrough-fire-we",
+        "family": ["ppex:pipe-passthrough-fire-*", "ppex:pipe-passthroughbend-fire-*"]
+      },
+      "=": { "run": "main", "code": "ppex:pipe-straight-we-steel" },
+      "i": { "id": "iron", "code": "ppex:pipe-straight-we-iron" },
+      "-": { "run": "tail", "code": "ppex:pipe-straight-we-steel" },
+      "V": { "id": "valve", "code": "ppex:pipe-valve-we-steel" },
+      "*": { "open": true }
+    },
+    "layers": {
+      "10": ["", " C", "", " N==i-V"],
+      "9": [" b", " X", "bbb", "bob", "bbb", "bbb", "bbb", "bbb", " b", " b"],
+      "8": ["bbb", "bbb", "bbb", "bbb", "bbb", "bbb", "bbb", "bBb", "bbb", "bbb"],
+      "7": ["bbb", "bbb", "bbb", "bbb", "bbb", "bbb", "bbb", "b#b", "b#b", "b#b", " *"]
+    }
+  },
+  "steps": [
+    { "complete": { "of": "boiler" } },
+    { "use": { "id": "fire", "at": [0, 7, 1], "with": { "stack": "game:charcoal", "count": 16 }, "keys": ["sneak"], "seconds": 0.1 } },
+    {
+      "repeat": {
+        "times": 7,
+        "steps": [{ "use": { "at": { "of": "fire" }, "with": { "stack": "game:charcoal", "count": 16 }, "keys": ["sneak"], "seconds": 0.1 } }]
+      }
+    },
+    { "set": { "at": { "of": "boiler" }, "member": { "_waterVolume": 800, "_steamVolume": 1600, "_state": "Boiling" } } },
+    { "ignite": { "at": { "of": "fire" } } }
+  ],
+  "during": [
+    {
+      "at": 40,
+      "steps": [
+        { "expect": { "at": [3, 10, -4], "block": "ppex:pipe-straight-we-iron" } },
+        { "expect": { "at": [0, 10, -4], "network": "pipe", "member": "State.IsLeaking", "equals": false } },
+        { "expect": { "at": [0, 10, -4], "network": "pipe", "member": "State.Pressure", "min": 4.9 } }
+      ]
+    },
+    {
+      "at": 90,
+      "steps": [
+        { "expect": { "at": [3, 10, -4], "block": "air" } },
+        { "expect": { "at": [2, 10, -4], "block": "ppex:pipe-straight-we-steel" } },
+        { "expect": { "at": [4, 10, -4], "block": "ppex:pipe-straight-we-steel" } },
+        { "expect": { "at": [0, 10, -4], "network": "pipe", "member": "State.IsLeaking", "equals": true } }
+      ]
+    }
+  ],
+  "seconds": 130,
+  "steady": [110, 130],
+  "record": {
+    "runs": { "main": { "at": [0, 10, -4] }, "exhaust": {} },
+    "machines": {
+      "boiler": {
+        "series": {
+          "state": {
+            "words": [
+              { "when": { "member": "_choked", "equals": true }, "word": "choked" },
+              { "when": { "member": "_steamLeaking", "equals": true }, "word": "blowing" },
+              { "member": "_state", "lower": true }
+            ]
+          },
+          "water": { "member": "_waterVolume", "unit": "L" },
+          "pressure": { "member": "InternalPressure", "unit": "atm" }
+        },
+        "constants": { "max": { "static": "PipesAndPowerExpanded.PpexValues.BoilerMaxOutputPressure", "unit": "atm" } }
+      },
+      "chimney": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "all": [
+                    { "at": { "of": "fire" }, "member": "IsBurning", "equals": true },
+                    { "at": { "of": "exhaust" }, "network": "pipe", "member": "HasDraught()", "equals": true }
+                  ]
+                },
+                "word": "drawing"
+              },
+              "idle"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    { "id": "a", "says": "the boiler never chokes", "never": { "series": "boiler.state", "equals": "choked" } },
+    {
+      "id": "b",
+      "says": "the boiler stays under its own limit",
+      "never": { "series": "boiler.pressure", "min": { "static": "PipesAndPowerExpanded.PpexValues.BoilerMaxOutputPressure" } }
+    },
+    { "id": "b-intact", "says": "the steel pipes stand", "intact": ["main", "tail"] },
+    {
+      "id": "c",
+      "says": "after the burst the main stands at the outside air",
+      "window": "steady",
+      "always": { "series": "main.pressure", "max": 1.05 }
+    }
+  ],
+  "variants": {
+    "all-steel": { "replace": { "iron": { "code": "ppex:pipe-straight-we-steel" } }, "during": [], "fails": "c" }
+  }
+}

@@ -23,6 +23,8 @@ public sealed class ProcessTextSourcesTests {
     ["t:bolt"] = "Bolt",
     ["t:nail"] = "Nail",
     ["t:strip"] = "Strip",
+    ["t:board-*"] = "Board",
+    ["t:gear"] = "L11 line gear",
   };
 
   private static GridRecipe Recipe(
@@ -60,7 +62,8 @@ public sealed class ProcessTextSourcesTests {
   private static CraftSequenceRegistry Sequences(
     string machine,
     string recipe,
-    int steps
+    int steps,
+    string tool = "game:file-*"
   ) {
     var registry = new CraftSequenceRegistry();
     registry.Contribute(
@@ -73,14 +76,7 @@ public sealed class ProcessTextSourcesTests {
             [
               .. Enumerable
                 .Range(0, steps)
-                .Select(_ => new CraftStep(
-                  "game:file-*",
-                  null,
-                  1f,
-                  null,
-                  null,
-                  null
-                )),
+                .Select(_ => new CraftStep(tool, null, 1f, null, null, null)),
             ],
             []
           ),
@@ -112,7 +108,7 @@ public sealed class ProcessTextSourcesTests {
     string line = text.MadeFrom("t:saddle", ProcessTextWords.Of(Names))!;
 
     Assert.Equal(
-      "Made from: a saddle casting, worked at the workbench in 4 steps",
+      "Made from: 1x saddle casting, worked at the workbench in 4 steps",
       line
     );
   }
@@ -134,7 +130,12 @@ public sealed class ProcessTextSourcesTests {
     world.World.GridRecipes.Add(
       Recipe("t:spend", "t:plate", 1, "t:diagram-bin", true, ("t:plank", 1))
     );
-    ProcessText text = Built(new RecipeDiagramTextSource(), world);
+    ProcessText text = Built(
+      new RecipeDiagramTextSource(
+        Sequences("workbench", "t:carve", 2, "game:knife-*")
+      ),
+      world
+    );
     ProcessWords words = ProcessTextWords.Of(Names);
 
     Assert.Equal(
@@ -142,7 +143,7 @@ public sealed class ProcessTextSourcesTests {
       text.MadeFrom("t:saddle", words)
     );
     Assert.Equal(
-      "Made from: a plank, carved with the bin diagram, which it spends",
+      "Made from: 1x plank, fitted with the bin diagram, which is used up",
       text.MadeFrom("t:plate", words)
     );
   }
@@ -170,7 +171,7 @@ public sealed class ProcessTextSourcesTests {
     ProcessText text = Built(new RecipeDiagramTextSource(), world);
 
     Assert.Equal(
-      "Made from: 2x plank, carved with the lathe diagram or bin diagram; the diagram is kept",
+      "Made from: 2x plank, crafted with the lathe diagram or bin diagram; the diagram is kept",
       text.MadeFrom("t:saddle", ProcessTextWords.Of(Names))
     );
   }
@@ -193,7 +194,67 @@ public sealed class ProcessTextSourcesTests {
     ProcessText text = Built(new RecipeDiagramTextSource(), world);
 
     Assert.Equal(
-      "Made from: 2x plate, assembled with 4x bolt with the lathe diagram; the diagram is kept",
+      "Made from: 2x plate, crafted with 4x bolt with the lathe diagram; the diagram is kept",
+      text.MadeFrom("t:saddle", ProcessTextWords.Of(Names))
+    );
+  }
+
+  // Fails when one kind of ingredient reads as carved whatever the bench's tool is (mutant: the tool's test
+  // dropped from IsCarved).
+  [Theory]
+  [InlineData("game:knife-*", "carved")]
+  [InlineData("game:hammer-*", "crafted")]
+  public void Only_a_knifes_steps_carve(string tool, string verb) {
+    using var world = new TestWorld();
+    world.World.GridRecipes.Add(
+      Recipe("t:one", "t:saddle", 1, "t:diagram-saddle", false, ("t:plank", 2))
+    );
+    ProcessText text = Built(
+      new RecipeDiagramTextSource(Sequences("workbench", "t:one", 2, tool)),
+      world
+    );
+
+    Assert.StartsWith(
+      $"Made from: 2x plank, {verb} with",
+      text.MadeFrom("t:saddle", ProcessTextWords.Of(Names))
+    );
+  }
+
+  // Fails when an ingredient any of several items fits is left out, or leads the line before an exact one (mutant:
+  // the OrderBy dropped from RecipeInputs.Consumed).
+  [Fact]
+  public void A_pattern_ingredient_is_told_after_the_exact_ones() {
+    using var world = new TestWorld();
+    world.World.GridRecipes.Add(
+      Recipe(
+        "t:tub",
+        "t:saddle",
+        1,
+        "t:diagram-saddle",
+        false,
+        ("t:board-*", 3),
+        ("t:nail", 1)
+      )
+    );
+    ProcessText text = Built(new RecipeDiagramTextSource(), world);
+
+    Assert.StartsWith(
+      "Made from: 1x nail, crafted with 3x board with",
+      text.MadeFrom("t:saddle", ProcessTextWords.Of(Names))
+    );
+  }
+
+  // Fails when a letter before a number is made small (mutant: the digit's test dropped from ProcessText.Lower).
+  [Fact]
+  public void A_size_keeps_its_letter() {
+    using var world = new TestWorld();
+    world.World.GridRecipes.Add(
+      Recipe("t:g", "t:saddle", 1, "t:diagram-saddle", false, ("t:gear", 1))
+    );
+    ProcessText text = Built(new RecipeDiagramTextSource(), world);
+
+    Assert.StartsWith(
+      "Made from: 1x L11 line gear, fitted",
       text.MadeFrom("t:saddle", ProcessTextWords.Of(Names))
     );
   }

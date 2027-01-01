@@ -121,6 +121,31 @@ public class LiningCornerTests : IClassFixture<LinedBrickTests.Loaded> {
     Assert.NotNull(LiningCourse.CornerAt(EnumAppSide.Client, corner));
   }
 
+  // Fails when hearths that claim one corner alike lose it, or that claim it differently keep it.
+  [Theory]
+  [InlineData(0, 1, 1, 4, true)]
+  [InlineData(2, 0, 1, 3, false)]
+  public void A_corner_two_hearths_claim_stands_when_they_agree(
+    int east,
+    int up,
+    int x,
+    int y,
+    bool stands
+  ) {
+    BlockPos first = Claimed(LiningFurnace.Cupola);
+    BlockPos second = first.AddCopy(east, up, 0);
+    BlockPos corner = first.AddCopy(x, y, 1);
+    LiningCourse.ClaimCorners(World.Api, second, LiningFurnace.Cupola);
+
+    Assert.Equal(
+      stands,
+      LiningCourse.CornerAt(EnumAppSide.Server, corner) != null
+    );
+
+    LiningCourse.ReleaseCorners(World.Api, second);
+    Assert.NotNull(LiningCourse.CornerAt(EnumAppSide.Server, corner));
+  }
+
   // Fails when a hearth's block entity claims no corners, or keeps them after it is removed or unloaded.
   [Theory]
   [InlineData(true, true)]

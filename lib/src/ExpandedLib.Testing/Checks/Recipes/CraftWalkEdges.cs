@@ -151,9 +151,21 @@ internal static class CraftWalkEdges {
           CraftWalkClass.Followed,
           Distinct([
             new WalkNeed(CoreOf(edge.Output), [CoreOf(edge.Output)]),
-            .. edge
-              .Inputs.Where(i => i.Ingredient is ExConstructionIngredient)
-              .Select(i => Pattern(all, i.Code, cache)),
+            .. StageStacks(edge, all, cache),
+          ]),
+          edge.Output,
+          false
+        );
+      case "refit":
+        // A refit's bill opens with its diagram.
+        string plan = edge.Inputs[0].Code;
+        return new WalkEdge(
+          "refit",
+          $"refit on {plan}",
+          CraftWalkClass.Followed,
+          Distinct([
+            Pattern(all, plan, cache),
+            .. StageStacks(edge, all, cache),
           ]),
           edge.Output,
           false
@@ -243,6 +255,16 @@ internal static class CraftWalkEdges {
         );
     }
   }
+
+  // What the stages take, without the tools they are built with.
+  private static IEnumerable<WalkNeed> StageStacks(
+    BillEdge edge,
+    IReadOnlyList<CollectibleObject> all,
+    Dictionary<string, WalkNeed> cache
+  ) =>
+    edge
+      .Inputs.Where(i => i.Ingredient is ExConstructionIngredient)
+      .Select(i => Pattern(all, i.Code, cache));
 
   private static WalkNeed MachineNeed(
     IReadOnlyList<CollectibleObject> all,

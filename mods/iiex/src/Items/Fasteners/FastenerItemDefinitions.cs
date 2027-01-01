@@ -29,6 +29,13 @@ public class FastenerItemDefinitions : IExItemDefProvider {
   /// <summary>The shaft key's code, without a domain.</summary>
   public const string ShaftKeyCode = "shaftkey";
 
+  /// <summary>The code of the small square half, which keys a shaft joint as the shaft key does, without a domain.</summary>
+  public const string KeyHalfCode = "smallsquarehalf";
+
+  /// <summary>The items of <paramref name="domain"/> that key a shaft joint, the shaft key first.</summary>
+  public static string[] KeyCodes(string domain) =>
+    [$"{domain}:{ShaftKeyCode}", $"{domain}:{KeyHalfCode}"];
+
   /// <summary>Metal in one shaft key bundle, as the bolt's.</summary>
   public const float KeyUnits = 12.5f;
 

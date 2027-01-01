@@ -11,11 +11,13 @@ namespace ExpandedLib.Blocks;
 /// <see cref="ClickAnswer.Pass"/> ends it.</summary>
 /// <remarks>
 /// The order: the build projection, the padlock (<see cref="BlockLock"/>, which passes
-/// the click on), the clicks left by <see cref="LeavesToPlacement"/>, the <see cref="Before"/> rules, the
+/// the click on, and is not asked after <see cref="IgnoresLock"/>), the diagram of one of the machine's refits, which marks it or takes the mark off, on a finished machine a held plumb and square or padlock, which passes, the clicks left by <see cref="LeavesToPlacement"/>, the <see cref="Before"/> rules, the
 /// construction until no stage is left that the machine needs (an optional stage and one past
-/// <see cref="WorksFrom"/> are not needed), the
-/// <see cref="Controls"/>, the <see cref="Rule"/> rules, and for a click on the principal's own cell the block's
-/// behaviors.
+/// <see cref="WorksFrom"/> are not needed), the open refit whose click it is, a sneaking one to take its last
+/// stage back, the <see cref="Controls"/>, the <see cref="Rule"/> rules, a refit the machine holds, one complete that a
+/// sneaking click takes off or, only marked, one the hand cannot pay, for a click on the principal's own cell the block's
+/// behaviors, and last a refit's diagram for another machine, refused with the names of its own; an unfinished
+/// machine refuses that one before its construction.
 /// Built once in the block's constructor. Holds no state of a click; steps, stops and cancels are not its.
 /// </remarks>
 public sealed class ClickPipeline {
@@ -88,6 +90,8 @@ public sealed class ClickPipeline {
 
   /// <summary>Leaves the padlock out of the machine's clicks, for a block whose work a lock does not bar, as
   /// the base game's anvil: its <c>Lockable</c> behavior is not asked about a click.</summary>
+  /// <remarks>Taking a part of the machine away is still the owner's: the block's own step asks
+  /// <see cref="Protection"/> for it.</remarks>
   /// <returns>This pipeline.</returns>
   public ClickPipeline IgnoresLock() {
     _ignoresLock = true;
@@ -183,6 +187,15 @@ public sealed class ClickPipeline {
     )
       return ClickAnswer.Pass;
 
+    if (ClickDiagram(click) is { Handled: true } marked)
+      return marked;
+
+    if (
+      BlockLock.HoldsProtection(click.Player)
+      && ConstructionOf(click) is not { IsFinished: false }
+    )
+      return ClickAnswer.Pass;
+
     if (_leaves?.Invoke(click) == true)
       return ClickAnswer.Pass;
 
@@ -191,8 +204,22 @@ public sealed class ClickPipeline {
       return answer;
 
     bool building = ConstructionOf(click) is { IsFinished: false };
+    if (building && WrongDiagram(click) is { Handled: true } early)
+      return early;
     if (building && Construct(click) is { Handled: true } built)
       return built;
+    ExRightClickConstructable? standing = ConstructionOf(click);
+    bool takesBack =
+      click.Shift && !click.Ctrl && standing?.TakesBack(click.Player) == true;
+    if (takesBack && standing!.TakesBackFirst(click.Player))
+      return Spent(click, standing.TakeBack(click.Player));
+    ExRightClickConstructable? refitted =
+      !takesBack && standing?.RefitTakesClick(click.Player) == true
+        ? standing
+        : null;
+    bool last = refitted?.RefitStandsBack(click.Player) == true;
+    if (refitted != null && !last && Construct(click) is { Handled: true } paid)
+      return paid;
 
     bool direct = click.ClickedCell.Equals(principal);
     if (
@@ -202,7 +229,49 @@ public sealed class ClickPipeline {
       return controlled;
 
     answer = First(_rules, click);
-    return answer.Handled || !direct || building ? answer : Behaviors(click);
+    if (!answer.Handled && takesBack)
+      return Spent(click, standing!.TakeBack(click.Player));
+    if (!answer.Handled && last)
+      return Construct(click);
+    if (!answer.Handled && direct && !building)
+      answer = Behaviors(click);
+    if (!answer.Handled)
+      answer = WrongDiagram(click);
+    return
+      !answer.Handled
+      && BlockBehaviorMultiblockStructure.TryTellComplete(
+        click.World,
+        click.Player,
+        principal
+      )
+      ? ClickAnswer.Taken
+      : answer;
+  }
+
+  private static ClickAnswer ClickDiagram(StructureClick click) {
+    if (
+      ConstructionOf(click) is not { } construction
+      || construction.RefitOfDiagram(click.Held?.Collectible) is not { } refit
+    )
+      return ClickAnswer.Pass;
+    return Spent(click, construction.ClickDiagram(refit, click.Player));
+  }
+
+  private static ClickAnswer WrongDiagram(StructureClick click) =>
+    click.Held?.Collectible?.Code is { } code
+    && ConstructionOf(click) is { Api: { } api } construction
+    && construction.RefitOfDiagram(click.Held.Collectible) == null
+    && RefitCatalogue
+      .Of(api)
+      .TryGetValue(code.ToString(), out Block[]? machines)
+      ? Spent(click, ClickAnswer.Refused("exlib-refit-wrong", [machines]))
+      : ClickAnswer.Pass;
+
+  // One press answers once, a refusal too.
+  private static ClickAnswer Spent(StructureClick click, ClickAnswer answer) {
+    if (answer.Handled)
+      ControlPress.Take(click.Player, click.PrincipalSelection.Position);
+    return answer;
   }
 
   private static ClickAnswer First(List<Step> steps, StructureClick click) {

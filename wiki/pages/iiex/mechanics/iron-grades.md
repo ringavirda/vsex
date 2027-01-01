@@ -4,28 +4,21 @@ covers: ["iiex:pig*", "iiex:ingot-*", "iiex:metalbit-*", "iiex:blister*", "iiex:
 order: 5
 ---
 
-Iron is not one material here. Three grades exist, each made a different way, and only one of them is
-vanilla iron. Everything starts as pig, and which grade a player ends up with is a choice of which
-furnace to send the pig to.
+This mod has three kinds of iron, and only one of them is the vanilla iron you know. All of it starts as pig iron. What you get next depends on which furnace you put the pig in.
 
 | Grade | Melting point | Made in | Forgeable | What it is for |
 |---|---|---|---|---|
-| pig iron | 1150 C | [blast furnace](/current/iiex/machines/coldblastfurnace/) | no | the shared intermediate; nothing else |
-| cast iron | 1200 C | [[Cupola furnace]] | no | cast parts, plates, machinery |
-| wrought iron | vanilla iron | [[Puddling furnace]] | yes | vanilla iron, and rolled stock |
+| pig iron | 1150 C | [blast furnace](/current/iiex/machines/coldblastfurnace/) | no | making the other two kinds, and pouring big plain parts |
+| cast iron | 1200 C | [[Cupola]] | no | cast parts, plates, machinery |
+| wrought iron | vanilla iron | [[Puddling furnace]] | yes | tools and everything else you make from vanilla iron, and bars for the rolling mill |
 
-Metal is counted in units throughout. The rule is one voxel cubed is 2.5 units, so charge units,
-mold capacities and melt yields are all the same currency.
+The game counts metal in units. A full ingot is 100 units, so you can compare what goes into a furnace with what a mold holds.
 
 ## Pig iron
 
-The [blast furnace](/current/iiex/machines/coldblastfurnace/) reduces ore burden and pools molten pig iron behind its iron tap. It recovers
-8.5 units of iron and about 1.4 units of slag per unit of ore content in the burden it melts, held
-at a 6 to 1 ratio. Tapped into a canal that ends at a Sand Casting Bed, the heat freezes into
-carriable pigs; the same bed casts a slag heat into Slag Brick instead, so tapping slag needs no
-second station. Cast pigs while the furnace has iron to spare and stockpile them: the
-[[Cupola furnace]] remelts them for parts. A pattern that takes pig iron can also be poured straight
-from the furnace, for a big plain piece.
+The [blast furnace](/current/iiex/machines/coldblastfurnace/) turns burden into liquid pig iron, which collects behind its iron tap. From each unit of ore in the burden it makes 8.5 units of iron. It also makes slag, the waste from the ore: about 4.7 units on coke and 1.9 on charcoal. That's 1.8 parts of iron to one part of slag on coke, and 4.5 to one on charcoal.
+
+Run the iron down a canal into a Sand Casting Bed and it sets into pigs that you can carry. If you run slag into the same kind of bed, you get Slag Brick. Whenever the furnace has iron to spare, cast pigs and store them. Later you melt them in the [[Cupola]] for parts. If a pattern takes pig iron, you can also pour a big plain part straight from the blast furnace.
 
 | Item | Units |
 |---|---|
@@ -33,37 +26,27 @@ from the furnace, for a big plain piece.
 | Pig Iron Chunk | 25 |
 | Pig Iron Bits | 5 |
 
-A pig on an anvil does not forge. The helve hammer shatters it into chunks instead, which
-is how a 75-unit pig becomes something that fits in a cupola pile or a smaller recipe. Pig is
-high-carbon, hard and brittle, and it is useless for tools by design: if it could be forged the
-[[Puddling furnace]] would have no reason to exist.
+You can't forge pig iron on an anvil, because it's hard and brittle. If you lay a pig under the helve hammer, it breaks into chunks, which you can use in smaller amounts. You can't make tools from pig iron. For that you first have to turn it into wrought iron in the [[Puddling furnace]].
 
 ## Cast iron
 
-The [[Cupola furnace]] remelts pig and scrap into cast iron. It takes pigs, chunks, bits, iron or steel
-scrap and cast iron parts directly, layered with fuel, with no prepared burden of any kind, and gives 96 units of
-cast iron and 3.2 units of slag for every 100 units charged. That is flat: a cupola remelts rather than reduces, so
-there is no ore share to scale it by.
+The [[Cupola]] melts pig iron and scrap into cast iron. You charge it with fuel and with pigs, chunks, bits, iron or steel scrap and cast iron parts. It doesn't take burden. From every 100 units of metal you get 96 units of cast iron and 3.2 units of slag, whatever metal you used.
 
-Cast iron is poured, never beaten. It casts into the heavier machine parts the tier is built from:
-Casing Plate, Flywheel Spoke Casting, Cast Ladle Bowl. It substitutes for vanilla iron in build
-recipes. Shafts, gear blanks, coupling boxes, pulleys and roller blanks take cast iron only; the
-other iron patterns take pig iron as well. See [[Molten metal and casting]] for how the casting
-stations work.
+You pour cast iron into molds, and you can't forge it. Most machine parts are made this way, like the Casing Plate, the Flywheel Spoke Casting and the Cast Ladle Bowl. Shafts, gear blanks, coupling boxes, pulleys and roller blanks have to be cast iron. The other iron patterns also take pig iron. See [[Molten metal and casting]] for how casting works.
 
 ## Wrought iron
 
-The [[Puddling furnace]] decarburises pig into wrought iron, which is vanilla iron. It never melts
-iron at all: it works the bath at 1400 C, which sits between pig iron's 1150 and wrought iron's
-1482, so pig melts down and the decarburised metal comes to nature and balls up instead of staying
-liquid.
+The [[Puddling furnace]] turns pig iron into wrought iron, which is the same as vanilla iron. It works at 1400 C. That's hot enough to melt pig iron, which melts at 1150 C, but not wrought iron, which melts at 1482 C. So as the pig iron turns into wrought iron, it stops being liquid and you can gather it into balls.
 
-A heat is four pigs, two on each of two rows. The bed is fettled with Puddling Fettle in one click, then charged,
-both through the main door, the hearth's big door. The pigs melt down into a bath in about 12 game minutes of held heat, and then the work is
-manual: the bath boils, and a Rabbling Bar through the small working door, or the open main door, keeps it worked, about eight strokes, until
-the iron comes to nature. A bath left to settle burns its iron to the cinder. Then each Rabbling Bar stroke gathers one
-Puddled Ball out of the bath and a Puddler's Paddle draws one off the bed through the main door, with a 3-second
-cooldown shared between all strokes.
+This is how one load goes:
+
+1. Cover the bed with Puddling Fettle and lay four pigs on it, both through the main door.
+2. The pigs melt in about 12 game minutes.
+3. The liquid iron boils. Stir it with a Rabbling Bar until the boil is over, which takes about eight strokes. You can work through the small door or the open main door. If you leave it alone, some of the iron burns away into the cinder.
+4. Keep going with the Rabbling Bar. Each stroke now gathers one Puddled Ball.
+5. Take the balls out through the main door with a Puddler's Paddle, one at a time.
+
+There are always at least 3 seconds between two strokes.
 
 | Quantity | Value |
 |---|---|
@@ -75,56 +58,47 @@ cooldown shared between all strokes.
 | Tap Cinder from the cinder | 1 per 75 units set |
 | balls per Shingled Bloom | 1 |
 
-The spent fettling and any iron lost in the boil run off as cinder from the hearth's tap into a shank ladle, and the
-ladle gives a Tap Cinder for every 75 units it holds, so short heats pooled in one ladle give a cinder for each 75 held,
-not one a heat. A Tap Cinder grid-crafts back into exactly the four fettlings the next heat's bed wants, so a running
-furnace never needs ore for its bed again.
+Cinder is the slag of the puddling furnace. Let it out at the tap into a shank ladle. Once it has set, you get one Tap Cinder for every 75 units in the ladle. You can collect the cinder of several short loads in one ladle. In the hand grid, one Tap Cinder makes four fettle, exactly what the next load needs. So once the furnace is running, you don't need any more ore for its bed.
 
-Poured out of the ladle, the cinder stays cinder: in a canal, a mold, a sand bed or a puddle on the floor it sets to Tap
-Cinder at the same rate, each counted by itself. It and blast furnace slag refuse each other.
+If you pour the cinder somewhere else, like a canal, a mold, a sand bed or the floor, it also sets into Tap Cinder, one for every 75 units in each place. You can't mix it with the slag of the blast furnace.
 
-Balls go under the helve to be shingled. One makes a Shingled Bloom, which is rolling stock; see
-[[Rolling and the forming shop]].
+Take the balls to the helve hammer. Each one becomes a Shingled Bloom, which you can roll or weld. See [[Rolling and the forming shop]].
 
 ## Numbered grades
 
-Wrought iron also carries a number. No. 1 is plain vanilla iron: a bar rolled from one bloom, with no mark on the
-stack, so it stacks with every vanilla iron item. No. 2 and No. 3 are made by welding piles.
+Wrought iron also has a number that tells you how good it is. No. 1 is plain vanilla iron, like a bar rolled from one bloom. It has no mark and stacks with every vanilla iron item. You get No. 2 and No. 3 by welding pieces together in a pile.
 
-| Grade | Made from | Durability | Mining speed and attack power |
-|---|---|---|---|
-| No. 1 | a bloom, or a bar rolled from one bloom | x1.00 | x1.00 |
-| No. 2 | a pile of No. 1 pieces, welded | x1.15 | x1.05 |
-| No. 3 | a pile of No. 2 pieces, welded | x1.30 | x1.10 |
+| Grade | Made from | Durability | Mining speed | Attack power |
+|---|---|---|---|---|
+| No. 1 | a bloom, or a bar rolled from one bloom | x1.00 | x1.00 | x1.00 |
+| No. 2 | a pile of No. 1 pieces, welded | x1.15 | x1.03 | x1.02 |
+| No. 3 | a pile of No. 2 pieces, welded | x1.30 | x1.06 | x1.04 |
 
-Four merchant bars, or four square bars, laid in the crafting grid join cold into a four-bar pile, which takes the
-lowest grade among its bars. The first pass at the [[Rolling Mill]] that welds the pile makes it one grade higher.
-A pile of merchant bar rolls on the grooved set and the [[Shearing Machine]] cuts it into four No. 2 square bars; a
-pile of those welds again to No. 3, whether rolled to square bar on the grooved set or across the wide set to a vanilla
-iron plate. See [[Rolling and the forming shop]] for the routes.
+If meteoric iron would make a better tool than these numbers do, the grade goes further: No. 2 gets halfway to meteoric iron, and No. 3 reaches it.
 
-A piece keeps its grade through rolling, shearing and the anvil to the head smithed from it, and the crafting grid
-gives a tool, weapon or armour piece the lowest grade among its parts; the stick or the leather does not count.
-Machine parts, fasteners, castings and anything melted down carry no grade. An iron pickaxe of 1000 uses lasts 1150
-as No. 2 and 1300 as No. 3. Armour gains durability only.
+**How to get No. 2.** There are two ways:
 
-An item's description names a No. 2 or No. 3 piece ("No. 2 iron") on a line of its own; its name does not change.
-Graded and plain pieces differ in their stack and do not join in an inventory, on the ground or on the forge's floor.
-Building bills take pieces by item and accept either. The Grade effects option of Expanded Lib turns the scaling off:
-items then keep their grade and its line, and scale nothing.
+- Weld a pile of blooms under the belly helve. Under a vanilla helve hammer they only give No. 1 iron.
+- Put four merchant bars together in the hand grid and weld the pile at the [[Rolling Mill]]. A rod pile of four merchant bar halves works too.
+
+**How to get No. 3.** This only works at the rolling mill. Roll a pile of merchant bars with the grooved set and cut it at the [[Shearing Machine]] into four No. 2 square bars. Put four of those together and weld them again. With the grooved set you get square bars, and with the wide flat set an iron plate. See [[Rolling and the forming shop]] for all the steps.
+
+A pile has the lowest grade among its bars, and welding raises it by one.
+
+**What keeps its grade.** A piece keeps its grade when you roll it, cut it or forge it on the anvil. When you put a tool, a weapon or armour together in the hand grid, it gets the lowest grade among its metal parts. The stick or the leather doesn't count. For example, an iron pickaxe with 1000 uses lasts 1150 as No. 2 and 1300 as No. 3. Armour only lasts longer.
+
+**What has no grade.** Machine parts, fasteners, castings and anything you melt down lose it. When you build something, you can use any grade.
+
+You see the grade in the item's description ("No. 2 iron"), and the name stays the same. Pieces of different grades don't stack with each other. A server can turn off what the grades do with the Grade effects option of Expanded Lib. The items then still show their grade.
 
 ## Slag
 
-Slag is tapped alongside the iron and it is not waste. It casts into Slag Brick on the bed and builds as Slag Bricks, Slag Brick Slab and Slag
-Brick Stairs. Ground, it becomes Powdered Slag.
+You can use slag too. Run it into a sand casting bed and you get Slag Brick, which you can build with as Slag Bricks, Slag Brick Slab and Slag Brick Stairs. If you grind slag in a quern, you get Powdered Slag, a fertilizer.
 
 ## What goes wrong
 
-**A pig will not forge.** It is not meant to. Put it on the anvil to break it into chunks,
-or remelt it.
+**You can't forge a pig.** That's normal. Break it into chunks under a helve hammer, or melt it.
 
-**A cupola is being charged with burden.** Ore burden in a cupola burns, counts toward the fire and
-converts to nothing, and it pins the furnace in the Firing state. Charge metal, not burden.
+**The cupola doesn't take your burden.** The cupola only melts metal. Burden goes in the blast furnace.
 
-**Tap cinder is piling up.** One heat's cinder is next heat's fettle. A heat's 75 units of cinder give one
-Tap Cinder, which grid-crafts into the four fettlings of the next heat, so the loop closes rather than accumulating.
+**You have too much tap cinder.** Make fettle from it. Each load leaves 75 units of cinder, which give one Tap Cinder, and that makes the four fettle for the next load.

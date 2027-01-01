@@ -16,7 +16,8 @@ public partial class ItemBurden : Item {
     ItemStack sourceStack,
     EnumMergePriority priority
   ) =>
-    Burden.SameGrade(sinkStack, sourceStack)
+    sinkStack.Collectible == sourceStack.Collectible
+    && Burden.SameGrade(sinkStack, sourceStack)
     && sinkStack.StackSize < MaxStackSize
       ? Math.Min(MaxStackSize - sinkStack.StackSize, sourceStack.StackSize)
       : 0;

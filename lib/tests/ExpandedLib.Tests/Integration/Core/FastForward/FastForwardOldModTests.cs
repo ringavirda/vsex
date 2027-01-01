@@ -354,20 +354,17 @@ public class FastForwardOldModTests {
 
   #region The live tick
 
-  // Fails when the clamp is left out of the Loaded tick, or taken on a current machine too.
+  // Fails when the clamp is left out of the Loaded tick, or taken on an old machine only.
   [Theory]
-  [InlineData(Old, 2)]
-  [InlineData(Current, 30)]
-  public void A_long_tick_is_clamped_only_on_an_old_machine(
-    string exlib,
-    int seconds
-  ) {
+  [InlineData(Old)]
+  [InlineData(Current)]
+  public void A_long_tick_is_clamped_on_a_loaded_machine(string exlib) {
     var w = new TestWorld();
     ReplayMachine machine = Place(w, At, exlib, "loaded");
 
     w.FireBlockEntityTicks(30f);
 
-    Assert.Equal(seconds * LiveSecondHours, Assert.Single(machine.Hours), 6);
+    Assert.Equal(2 * LiveSecondHours, Assert.Single(machine.Hours), 6);
   }
 
   #endregion

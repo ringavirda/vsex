@@ -29,6 +29,7 @@ public class RouteNameGuards {
     "item-squarebarhalf",
     "item-stock-squarebar",
     "item-smallsquare",
+    "item-smallsquarehalf",
     "item-stock-smallsquare",
     "item-nailplate",
     "item-rollset-flat",

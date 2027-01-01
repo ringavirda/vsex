@@ -501,7 +501,7 @@ public partial class BlockWorkbench
     IPlayer byPlayer,
     BlockSelection sel
   ) {
-    Bench(world, sel.Position)?.EndWork();
+    Bench(world, sel.Position)?.EndWork(byPlayer);
     base.OnBlockInteractStop(secondsUsed, world, byPlayer, sel);
   }
 
@@ -534,7 +534,7 @@ public partial class BlockWorkbench
     EnumItemUseCancelReason cancelReason
   ) {
     if (blockSel != null)
-      Bench(world, blockSel.Position)?.EndWork();
+      Bench(world, blockSel.Position)?.EndWork(byPlayer);
     return blockSel == null
       || base.OnBlockInteractCancel(
         secondsUsed,

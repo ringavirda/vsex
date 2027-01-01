@@ -6,6 +6,7 @@ using ExpandedLib.Industry.Heat;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Shared;
+using IronIndustryExpanded.Structures.Furnaces;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using IronIndustryExpanded.Structures.Furnaces.Firebox;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
@@ -1444,5 +1445,36 @@ public class CasingFitTests {
           .Where(c => c.GetMethodInfo().Name == "RegisterGameTickListener")
       );
     }
+  }
+
+  // Fails when a foot short of iron gets the casing's line (mutant: OnlyFootWantsIron answers false), or one short of
+  // a brick a line on its casing (mutants: FootLaid dropped from CasingRefusal, or from OnlyFootWantsIron).
+  [Fact]
+  public void StackFoot_TheRefusalNamesWhatTheFootLacks() {
+    CasingRig rig = CasingRig.Stand();
+    Assert.Equal(IgniteRefusals.Casing, rig.Furnace.IgniteRefusal);
+
+    CasingRig.FitParts(rig.Furnace, rig.FirePart);
+    Assert.Equal(IgniteRefusals.FootUncased, rig.Furnace.IgniteRefusal);
+    var info = new StringBuilder();
+    ReflectionHelpers.Invoke(rig.Furnace, "AppendWorkInfo", info);
+    Assert.Contains(IiexLang.PuddlingFootuncased, info.ToString());
+
+    PlateFoot(rig);
+    ClickFoot(rig, rig.Stay, 4, Buckstays[0]);
+    Assert.Equal(IgniteRefusals.FootUncased, rig.Furnace.IgniteRefusal);
+
+    StackFoot.Row row = FootAt(3, 0, -2);
+    BlockPos at = rig.Furnace.FootCellPos(row);
+    rig.World.Place(at, rig.World.Air);
+    Assert.Equal(IgniteRefusals.FootBrick, rig.Furnace.IgniteRefusal);
+    info.Clear();
+    ReflectionHelpers.Invoke(rig.Furnace, "AppendWorkInfo", info);
+    Assert.Contains(IiexLang.PuddlingCasingunfinished, info.ToString());
+    rig.World.Place(
+      at,
+      TestBlocks.Configure(new Block(), "game:claybricks-clinkerrough", 9691)
+    );
+    Assert.Equal(IgniteRefusals.FootBrick, rig.Furnace.IgniteRefusal);
   }
 }

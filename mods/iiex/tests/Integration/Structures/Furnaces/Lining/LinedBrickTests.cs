@@ -63,6 +63,16 @@ public class LinedBrickTests : IClassFixture<LinedBrickTests.Loaded> {
   [InlineData("iiex:bandedbrick-thin-tier2-e")]
   [InlineData("iiex:bandedbrick-thincorner-black-s")]
   [InlineData("iiex:hoopedbrick-linedface-gray-w")]
+  [InlineData("iiex:bandedbrick-step-red-e")]
+  [InlineData("iiex:bandedbrick-stepcorner-red-e")]
+  [InlineData("iiex:bandedbrick-head-red-e")]
+  [InlineData("iiex:bandedbrick-headcorner-red-e")]
+  [InlineData("iiex:hoopedbrick-step-red-e")]
+  [InlineData("iiex:hoopedbrick-stepcorner-red-e")]
+  [InlineData("iiex:hoopedbrick-taper1-red-e")]
+  [InlineData("iiex:hoopedbrick-taper1corner-red-e")]
+  [InlineData("iiex:hoopedbrick-taper2-red-e")]
+  [InlineData("iiex:hoopedbrick-taper2corner-red-e")]
   // Fails when a lined or thin brick is re-picked by its neighbours.
   public void A_brick_stays_as_placed(string code) {
     BlockPos at = Set(code);
@@ -86,6 +96,16 @@ public class LinedBrickTests : IClassFixture<LinedBrickTests.Loaded> {
   [InlineData("iiex:bandedbrick-thin-tier2-e", "tier2", 0)]
   [InlineData("iiex:bandedbrick-thincorner-black-s", "black", 0)]
   [InlineData("iiex:hoopedbrick-linedface-gray-w", "gray", 1)]
+  [InlineData("iiex:bandedbrick-step-red-e", "red", 0)]
+  [InlineData("iiex:bandedbrick-stepcorner-red-e", "red", 0)]
+  [InlineData("iiex:bandedbrick-head-red-e", "red", 0)]
+  [InlineData("iiex:bandedbrick-headcorner-red-e", "red", 0)]
+  [InlineData("iiex:hoopedbrick-step-red-e", "red", 0)]
+  [InlineData("iiex:hoopedbrick-stepcorner-red-e", "red", 0)]
+  [InlineData("iiex:hoopedbrick-taper1-red-e", "red", 0)]
+  [InlineData("iiex:hoopedbrick-taper1corner-red-e", "red", 0)]
+  [InlineData("iiex:hoopedbrick-taper2-red-e", "red", 0)]
+  [InlineData("iiex:hoopedbrick-taper2corner-red-e", "red", 0)]
   // Fails when a kind drops or picks anything but its plain brick, or its lining gives back another count.
   public void A_brick_drops_its_plain_brick_and_its_lining(
     string code,
@@ -135,6 +155,16 @@ public class LinedBrickTests : IClassFixture<LinedBrickTests.Loaded> {
   [InlineData("bandedbrick-thin-", 52)]
   [InlineData("bandedbrick-thincorner-", 52)]
   [InlineData("hoopedbrick-linedface-", 36)]
+  [InlineData("bandedbrick-step-", 52)]
+  [InlineData("bandedbrick-stepcorner-", 52)]
+  [InlineData("bandedbrick-head-", 52)]
+  [InlineData("bandedbrick-headcorner-", 52)]
+  [InlineData("hoopedbrick-step-", 48)]
+  [InlineData("hoopedbrick-stepcorner-", 48)]
+  [InlineData("hoopedbrick-taper1-", 48)]
+  [InlineData("hoopedbrick-taper1corner-", 48)]
+  [InlineData("hoopedbrick-taper2-", 48)]
+  [InlineData("hoopedbrick-taper2corner-", 48)]
   // Fails when a kind is made over another list of bricks: a lined kind of a refractory tier, a thin one short of one.
   public void A_kind_is_made_of_its_bricks_turned_four_ways(
     string prefix,
@@ -170,6 +200,36 @@ public class LinedBrickTests : IClassFixture<LinedBrickTests.Loaded> {
   [InlineData("iiex:bandedbrick-thin-red-e", "bandedbrickthin", 270)]
   [InlineData("iiex:bandedbrick-thincorner-red-n", "bandedbrickcornerthin", 0)]
   [InlineData("iiex:hoopedbrick-linedface-red-w", "hoopedbricklinedface", 90)]
+  [InlineData("iiex:bandedbrick-step-red-e", "bandedbrickstep", 270)]
+  [InlineData(
+    "iiex:bandedbrick-stepcorner-red-e",
+    "bandedbrickcornerstep",
+    270
+  )]
+  [InlineData("iiex:bandedbrick-head-red-e", "bandedbrickhead", 270)]
+  [InlineData(
+    "iiex:bandedbrick-headcorner-red-e",
+    "bandedbrickcornerhead",
+    270
+  )]
+  [InlineData("iiex:hoopedbrick-step-red-e", "hoopedbrickstep", 270)]
+  [InlineData(
+    "iiex:hoopedbrick-stepcorner-red-e",
+    "hoopedbrickcornerstep",
+    270
+  )]
+  [InlineData("iiex:hoopedbrick-taper1-red-e", "hoopedbricktaper1", 270)]
+  [InlineData(
+    "iiex:hoopedbrick-taper1corner-red-e",
+    "hoopedbrickcornertaper1",
+    270
+  )]
+  [InlineData("iiex:hoopedbrick-taper2-red-e", "hoopedbricktaper2", 270)]
+  [InlineData(
+    "iiex:hoopedbrick-taper2corner-red-e",
+    "hoopedbrickcornertaper2",
+    270
+  )]
   // Fails when a kind wears another drawing or is not turned to its side.
   public void A_kind_wears_its_drawing_turned_to_its_side(
     string code,
@@ -278,10 +338,10 @@ public class LinedBrickTests : IClassFixture<LinedBrickTests.Loaded> {
       );
   }
 
+  // Fails when the hooped lined brick is dropped from IiexCodes.Lining.
   [Fact]
-  // Fails when the cupola's wall wildcard takes the hooped lined brick.
-  public void The_lining_refuses_the_hooped_lined_brick() =>
-    Assert.False(
+  public void The_lining_takes_the_hooped_lined_brick() =>
+    Assert.True(
       WildcardUtil.Match(
         new AssetLocation(IiexCodes.Lining),
         Get("iiex:hoopedbrick-linedface-red-n").Code

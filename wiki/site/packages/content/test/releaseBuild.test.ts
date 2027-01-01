@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,8 +18,10 @@ let temp: string;
 
 interface Built {
   current: PageIndex;
-  later: PageIndex;
+  former: Record<string, string>;
+  preview: boolean;
   errors: string[];
+  warnings: string[];
 }
 
 // The fixture mod with a current family (gear), a withheld one (beamengine) and two split ones:
@@ -32,9 +35,10 @@ async function buildReleased(name: string, redirects: string): Promise<Built> {
     path.join(wiki, "iiex/_generated/releases.json"),
     JSON.stringify({ later: ["beamengine-*", "diagram-rod", "handmill-wood-*"] })
   );
-  await mkdir(path.join(wiki, "iiex-later"), { recursive: true });
-  await writeFile(path.join(wiki, "iiex-later/Home.md"), "# Coming next\n\nWhat the release leaves out.\n");
-  await writeFile(path.join(wiki, "iiex-later/_redirects.md"), redirects);
+  await writeFile(path.join(wiki, "iiex/_redirects.md"), redirects);
+  await mkdir(path.join(wiki, "iiex/blocks/engine"), { recursive: true });
+  await writeFile(path.join(wiki, "iiex/blocks/engine/beam.md"), "The beam rocks.\n");
+  await writeFile(path.join(wiki, "iiex/blocks/engine/typo.md"), "Notes for a block of no such name.\n");
   resetRenderCacheForTest();
   const outDir = path.join(temp, `out-${name}`);
   const result = await build({
@@ -48,8 +52,10 @@ async function buildReleased(name: string, redirects: string): Promise<Built> {
   resetRenderCacheForTest();
   return {
     current: (await readBuilt(path.join(outDir, "current", "iiex", "index.json"))) as PageIndex,
-    later: (await readBuilt(path.join(outDir, "preview", "iiex", "index.json"))) as PageIndex,
-    errors: result.errors
+    former: JSON.parse(await readFile(path.join(outDir, "current", "iiex", "former.json"), "utf8")) as Record<string, string>,
+    preview: existsSync(path.join(outDir, "preview", "iiex", "index.json")),
+    errors: result.errors,
+    warnings: result.warnings
   };
 }
 
@@ -60,7 +66,7 @@ beforeAll(async () => {
   temp = await mkdtemp(path.join(os.tmpdir(), "exwiki-release-"));
   built = await buildReleased(
     "good",
-    "---\nredirects:\n  blocks/furnace/oldcore: /current/iiex/blocks/mill/handmill/\n---\n"
+    "---\nredirects:\n  design/oldpage: /current/iiex/items/gear/\nformer:\n  blocks/engine/beam: /current/iiex/items/gear/\n---\n"
   );
 });
 
@@ -73,41 +79,50 @@ afterAll(async () => {
 const slugs = (index: PageIndex): string[] => index.pages.map((page) => page.slug);
 
 describe("a mod released in part", () => {
-  // Fails if the release filter is dropped: the current side would hold the withheld engine.
-  it("shows the current side what is registered and the later side what is withheld", () => {
+  // Fails if the release filter is dropped, or a side of the withheld part is built again.
+  it("shows what is registered and builds no pages of what is withheld", () => {
     expect(built.errors).toEqual([]);
     expect(slugs(built.current)).toContain("items/gear");
     expect(slugs(built.current)).not.toContain("blocks/engine/beam");
-    expect(slugs(built.later)).toContain("blocks/engine/beam");
-    expect(slugs(built.later)).not.toContain("items/gear");
+    expect(built.preview).toBe(false);
   });
 
-  // Fails if a split family is left whole on one side or leaves the other without its page.
-  it("gives a split family a page on each side, with its own variants", () => {
-    expect(slugs(built.current)).toContain("items/diagram");
-    expect(slugs(built.later)).toContain("items/diagram");
-    const html = (index: PageIndex): string => index.pages.find((page) => page.slug === "items/diagram")?.html ?? "";
-    expect(html(built.current)).toContain("Plate Diagram");
-    expect(html(built.current)).not.toContain("Rod Diagram");
-    expect(html(built.later)).toContain("Rod Diagram");
-    expect(html(built.later)).not.toContain("Plate Diagram");
+  // Fails if a split family is left whole or loses its page.
+  it("gives a split family a page with its released variants alone", () => {
+    const html = built.current.pages.find((page) => page.slug === "items/diagram")?.html ?? "";
+    expect(html).toContain("Plate Diagram");
+    expect(html).not.toContain("Rod Diagram");
   });
 
-  // Fails if a redirect names no section (it would stay in the preview section), or the generated ones go missing.
-  it("answers for the current side's pages from the later side with a whole route", () => {
-    expect(built.later.redirects?.["items/gear"]).toBe("/current/iiex/items/gear/");
-    expect(built.later.redirects?.["blocks/furnace/oldcore"]).toBe("/current/iiex/blocks/mill/handmill/");
-    expect(built.later.redirects?.["items/diagram"]).toBeUndefined();
+  // Fails if the text of a withheld block is named as matching nothing, or that of a misspelt one is not.
+  it("names a body of no block or item, not that of a withheld one", () => {
+    expect(built.warnings.filter((line) => line.startsWith("hand-written body matches no block or item"))).toEqual([
+      expect.stringMatching(/engine\/typo\.md$/)
+    ]);
   });
 
-  // Fails if a hand redirect to nowhere, or from a page of the later side, builds clean.
+  // Fails if former.json is not written, leaves out the pages or the `former` map, or `former` is taken for `redirects`.
+  it("answers at the former route for every page and every `former` entry", () => {
+    expect(built.former["/preview/iiex/"]).toBe("/current/iiex/");
+    expect(built.former["/preview/iiex/items/gear/"]).toBe("/current/iiex/items/gear/");
+    expect(built.former["/preview/iiex/blocks/engine/beam/"]).toBe("/current/iiex/items/gear/");
+    expect(built.current.redirects?.["blocks/engine/beam"]).toBeUndefined();
+  });
+
+  // Fails if a `redirects` entry is dropped from the key's own route or from the former one.
+  it("answers for a gone page at both routes", () => {
+    expect(built.current.redirects?.["design/oldpage"]).toBe("/current/iiex/items/gear/");
+    expect(built.former["/preview/iiex/design/oldpage/"]).toBe("/current/iiex/items/gear/");
+  });
+
+  // Fails if a hand redirect to nowhere in either map, or from a page of the key in `redirects`, builds clean.
   it("fails the build on a hand redirect that leads nowhere or leaves a page", async () => {
     const bad = await buildReleased(
       "bad",
-      "---\nredirects:\n  blocks/engine/beam: /current/iiex/blocks/mill/handmill/\n  gone: /current/iiex/blocks/none/\n---\n"
+      "---\nredirects:\n  items/gear: /current/iiex/blocks/mill/handmill/\nformer:\n  gone: /current/iiex/blocks/none/\n---\n"
     );
     expect(bad.errors.filter((error) => error.includes("_redirects.md"))).toEqual([
-      expect.stringContaining("blocks/engine/beam is a page of the key"),
+      expect.stringContaining("items/gear is a page of the key"),
       expect.stringContaining("gone -> /current/iiex/blocks/none/ names no page")
     ]);
   });

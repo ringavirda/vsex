@@ -2,4 +2,12 @@
 title: Roll Set
 ---
 
-A Roll Set is the tooling the Rolling Mill is fitted with by right-clicking it in hand; every set is a barrel 24 voxels long; fitting one hands back whatever was seated before, and the mill refuses to swap sets mid-pass. The flat set takes Shingled Bloom and Cast Billet at a torque floor of 0.2 N.m and rolls the bloom to merchant bar; the grooved set takes the same, rolling the bloom to a No. 1 square bar, and the piles including the Rod Pile, Square Bar and Small Square at 0.3 N.m; the wide-flat set wants more, 0.5 N.m, for the wider stock it takes: Shingled Bloom (rolled to plate bar), the Four-Bar Pile (rolled to a vanilla plate), Cast Bloom and Cast Slab. A piece wider than a set's barrel is refused: 2 voxels on the flat set, 24 on the others. Each roll is turned on the Lathe from a Cast Roller Blank, and a set is paired at the workbench from a top and a bottom roll (two wide rolls for the wide-flat set) by the Craft button or the hand grid, with no steps - see [[Rolling and the forming shop]].
+The rolling mill can't roll anything until you fit a roll set, which is the pair of rolls the iron goes through. There are three, and each one makes something different:
+
+- The grooved set rolls a bloom into a square bar and then into the small stock for the fastener machines. It also welds piles of bars.
+- The flat set rolls a bloom into merchant bar.
+- The wide flat set rolls a bloom into plate bar, and a pile of four bars into an iron plate. If a piece is too wide for the flat set, this is the one you need.
+
+You turn each roll on the lathe from a cast roller blank, and then put a top and a bottom roll together in the hand grid. The wide flat set takes two of the same roll instead.
+
+To fit a set, right click the rolls with it, and you get back the one that was in there. To take it off, use a wrench. You can't change the set while a piece is going through. See [[Rolling and the forming shop]].

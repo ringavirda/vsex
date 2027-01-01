@@ -643,6 +643,27 @@ public class PuddlingTapTests {
     Assert.False(rig.Bed.HasBath);
   }
 
+  // Fails when the uid is lost between the click and the fire of the cinder on a wooden floor (mutants:
+  // BlockPuddlingHearth opens for nobody; the furnace's floor spill passes nobody).
+  [Fact]
+  public void Cinder_let_out_with_the_rabble_burns_in_the_clickers_name() {
+    Rig rig = Stood();
+    SpillRig.LayPlanks(rig.World, rig.Furnace.ReceiverPos);
+    WorkedOut(rig.Bed);
+    IServerPlayer opener = Player(
+      Held(rig, PuddlingToolItemDefinitions.RabbleCode)
+    );
+    opener.PlayerUID.Returns("opener");
+
+    Assert.True(Click(rig, opener));
+    rig.Furnace.RunTap(60f);
+
+    Assert.Equal(
+      "opener",
+      SpillRig.FireStarter(rig.World, rig.Furnace.ReceiverPos)
+    );
+  }
+
   // Fails when the bed is emptied though no floor took the cinder: it is spent over a drop with nothing under it.
   [Fact]
   public void With_no_ladle_and_no_floor_the_bed_keeps_its_cinder() {

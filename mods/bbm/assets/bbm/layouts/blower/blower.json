@@ -1,72 +1,5 @@
 {
   "schema": 1,
-  "controls": [
-    {"id": "bed", "kind": "part", "elements": ["S1Bed"]},
-    {"id": "walls", "kind": "part", "stage": "walls", "elements": ["S2Walls"]},
-    {"id": "soles", "kind": "part", "stage": "soles", "elements": ["S3Soles"]},
-    {
-      "id": "bearings",
-      "kind": "part",
-      "stage": "bearings",
-      "elements": ["S4Bearings"]
-    },
-    {
-      "id": "driveshaft",
-      "kind": "part",
-      "stage": "driveshaft",
-      "elements": ["S5Caps", "S5Drive"]
-    },
-    {
-      "id": "crank",
-      "kind": "part",
-      "stage": "crank",
-      "elements": ["S6Caps", "S6Crank"]
-    },
-    {
-      "id": "frames",
-      "kind": "part",
-      "stage": "frames",
-      "elements": ["S7Frames"]
-    },
-    {
-      "id": "gears",
-      "kind": "part",
-      "stage": "gears",
-      "elements": ["S8Pinion", "S8Wheel"]
-    },
-    {
-      "id": "guides",
-      "kind": "part",
-      "stage": "guides",
-      "elements": ["S9Guides", "S9Rails"]
-    },
-    {
-      "id": "rods",
-      "kind": "part",
-      "stage": "rods",
-      "elements": ["S10Rods", "S10Cross/Crosshead0", "S10Cross"]
-    },
-    {"id": "deck", "kind": "part", "stage": "deck", "elements": ["S11Deck"]},
-    {
-      "id": "pistons",
-      "kind": "part",
-      "stage": "pistons",
-      "elements": ["S12Pistons"]
-    },
-    {
-      "id": "barrels",
-      "kind": "part",
-      "stage": "barrels",
-      "elements": ["S13Barrels"]
-    },
-    {
-      "id": "covers",
-      "kind": "part",
-      "stage": "covers",
-      "elements": ["S14Covers"]
-    },
-    {"id": "chest", "kind": "part", "stage": "chest", "elements": ["S15Chest"]}
-  ],
   "stages": [
     {"name": "bed", "elements": ["S1Bed"]},
     {"name": "walls", "elements": ["S2Walls"]},
@@ -88,1193 +21,896 @@
     {
       "at": [0, 0, 0],
       "collision": [
-        {"box": [0, 0, 0, 16, 10, 16]},
-        {"box": [0, 8, 0, 8, 12, 16]},
-        {"box": [0, 12, 4, 6, 16, 16]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [1, 9, 0, 6, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
       "selection": [
-        {"box": [1, 9, 0, 6, 11, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 16, 9, 16]},
-        {"box": [6, 9, 0, 16, 10, 16]},
-        {"box": [1, 12, 5, 12, 16, 16]},
-        {"box": [1, 11, 4, 6, 15, 5]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [1, 9, 0, 6, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [1, 9, 0, 6, 11, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 16, 9, 16]}},
-        {"id": "walls", "box": {"box": [6, 9, 0, 16, 10, 16]}},
-        {"id": "crank", "box": {"box": [1, 12, 5, 12, 16, 16]}},
-        {"id": "bearings", "box": {"box": [1, 11, 4, 6, 15, 5]}}
-      ]
+      "pinned": true
     },
     {
       "at": [0, 0, -1],
-      "collision": [{"box": [0, 0, 6, 16, 16, 16]}],
-      "selection": [
-        {"box": [1, 9, 7, 16, 12, 16]},
-        {"box": [0, 0, 7, 16, 4, 16]},
-        {"box": [0, 4, 7, 16, 9, 16]},
-        {"box": [1, 12, 8, 6, 16, 13]}
+      "collision": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [1, 9, 7, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 7, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 7, 16, 9, 16]}},
-        {"id": "frames", "box": {"box": [1, 12, 8, 6, 16, 13]}}
-      ]
+      "selection": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
+      ],
+      "pinned": true
     },
     {
       "at": [1, 0, -1],
-      "collision": [{"box": [0, 0, 6, 16, 16, 16]}],
-      "selection": [
-        {"box": [0, 9, 7, 16, 12, 16]},
-        {"box": [0, 0, 7, 16, 4, 16]},
-        {"box": [0, 4, 7, 16, 9, 16]},
-        {"box": [7, 12, 8, 12, 16, 13]}
+      "collision": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 7, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 7, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 7, 16, 9, 16]}},
-        {"id": "frames", "box": {"box": [7, 12, 8, 12, 16, 13]}}
-      ]
+      "selection": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
+      ],
+      "pinned": true
     },
     {
       "at": [2, 0, -1],
-      "collision": [{"box": [0, 0, 6, 16, 16, 16]}],
-      "selection": [
-        {"box": [0, 9, 7, 16, 12, 16]},
-        {"box": [0, 0, 7, 16, 4, 16]},
-        {"box": [0, 4, 7, 16, 9, 16]},
-        {"box": [13, 12, 8, 16, 16, 13]}
+      "collision": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 7, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 7, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 7, 16, 9, 16]}},
-        {"id": "frames", "box": {"box": [13, 12, 8, 16, 16, 13]}}
-      ]
+      "selection": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
+      ],
+      "pinned": true
     },
     {
       "at": [3, 0, -1],
-      "collision": [{"box": [0, 0, 6, 16, 16, 16]}],
-      "selection": [
-        {"box": [0, 9, 7, 16, 12, 16]},
-        {"box": [0, 0, 7, 16, 4, 16]},
-        {"box": [0, 4, 7, 16, 9, 16]},
-        {"box": [0, 12, 8, 2, 16, 13]}
+      "collision": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 7, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 7, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 7, 16, 9, 16]}},
-        {"id": "frames", "box": {"box": [0, 12, 8, 2, 16, 13]}}
-      ]
+      "selection": [
+        {"box": [0, 0, 7, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}
+      ],
+      "pinned": true
     },
     {
       "at": [4, 0, -1],
-      "collision": [{"box": [0, 0, 6, 8, 16, 16]}],
-      "selection": [
-        {"box": [0, 9, 7, 8, 12, 16]},
-        {"box": [0, 0, 7, 8, 4, 16]},
-        {"box": [0, 4, 7, 8, 9, 16]},
-        {"box": [3, 12, 8, 8, 16, 13]}
+      "collision": [
+        {"box": [0, 0, 7, 8, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 8, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 8, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 8, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 7, 8, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 7, 8, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 7, 8, 9, 16]}},
-        {"id": "frames", "box": {"box": [3, 12, 8, 8, 16, 13]}}
-      ]
+      "selection": [
+        {"box": [0, 0, 7, 8, 4, 16], "until": "walls"},
+        {"box": [0, 0, 7, 8, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 7, 8, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 0, 7, 8, 16, 16], "stage": "frames"}
+      ],
+      "pinned": true
     },
     {
       "at": [1, 0, 0],
       "collision": [
-        {"box": [0, 0, 0, 16, 10, 16]},
-        {"box": [4, 12, 8, 8, 16, 16]},
-        {"box": [6, 8, 0, 16, 12, 16]},
-        {"box": [8, 12, 4, 12, 16, 16]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [7, 9, 0, 12, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
       "selection": [
-        {"box": [7, 9, 0, 12, 11, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 16, 9, 16]},
-        {"box": [0, 9, 0, 7, 10, 16]},
-        {"box": [1, 10, 5, 7, 11, 16]},
-        {"box": [1, 11, 5, 16, 16, 16]},
-        {"box": [7, 11, 4, 12, 15, 5]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [7, 9, 0, 12, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [7, 9, 0, 12, 11, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 16, 9, 16]}},
-        {"id": "walls", "box": {"box": [0, 9, 0, 7, 10, 16]}},
-        {"id": "crank", "box": {"box": [1, 10, 5, 7, 11, 16]}},
-        {"id": "crank", "box": {"box": [1, 11, 5, 16, 16, 16]}},
-        {"id": "bearings", "box": {"box": [7, 11, 4, 12, 15, 5]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 0, 0],
       "collision": [
-        {"box": [0, 0, 0, 12, 4, 16]},
-        {"box": [0, 4, 0, 12, 10, 2]},
-        {"box": [10, 0, 0, 16, 16, 16]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [13, 9, 0, 16, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
       "selection": [
-        {"box": [13, 9, 0, 16, 11, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 13, 10, 16]},
-        {"box": [0, 10, 5, 13, 16, 16]},
-        {"box": [13, 11, 4, 16, 15, 5]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [13, 9, 0, 16, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [13, 9, 0, 16, 11, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 13, 10, 16]}},
-        {"id": "crank", "box": {"box": [0, 10, 5, 13, 16, 16]}},
-        {"id": "bearings", "box": {"box": [13, 11, 4, 16, 15, 5]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 0, 0],
       "collision": [
-        {"box": [0, 0, 0, 4, 16, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 16, 10, 2]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [0, 9, 0, 2, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
       "selection": [
-        {"box": [0, 9, 0, 2, 11, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [2, 4, 0, 16, 10, 16]},
-        {"box": [2, 10, 3, 16, 16, 16]},
-        {"box": [9, 10, 1, 12, 16, 3]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "crank"},
+        {"box": [0, 9, 0, 2, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "crank"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 0, 2, 11, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [2, 4, 0, 16, 10, 16]}},
-        {"id": "crank", "box": {"box": [2, 10, 3, 16, 16, 16]}},
-        {"id": "rods", "box": {"box": [9, 10, 1, 12, 16, 3]}}
-      ]
+      "pinned": true
     },
     {
       "at": [4, 0, 0],
-      "collision": [{"box": [0, 0, 0, 12, 16, 16]}, {"box": [12, 10, 8, 16, 16, 16]}],
-      "selection": [
-        {"box": [8, 3, 0, 13, 16, 16]},
-        {"box": [3, 9, 0, 8, 11, 16]},
-        {"box": [0, 0, 0, 8, 4, 16]},
-        {"box": [0, 4, 0, 8, 9, 16]},
-        {"box": [0, 11, 5, 8, 16, 16]},
-        {"box": [3, 11, 4, 8, 15, 5]}
+      "collision": [
+        {"box": [0, 0, 0, 8, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 8, 10, 16], "stage": "walls", "until": "bearings"},
+        {"box": [0, 0, 0, 8, 11, 16], "stage": "bearings", "until": "crank"},
+        {"box": [3, 10, 4, 8, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 9, 4, 13, 16, 16], "stage": "crank", "until": "gears"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "crank"},
+        {"box": [8, 3, 0, 14, 26, 23], "stage": "gears"}
       ],
-      "controls": [
-        {"id": "gears", "box": {"box": [8, 3, 0, 13, 16, 16]}},
-        {"id": "soles", "box": {"box": [3, 9, 0, 8, 11, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 8, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 8, 9, 16]}},
-        {"id": "crank", "box": {"box": [0, 11, 5, 8, 16, 16]}},
-        {"id": "bearings", "box": {"box": [3, 11, 4, 8, 15, 5]}}
-      ]
+      "selection": [
+        {"box": [0, 0, 0, 8, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 8, 10, 16], "stage": "walls", "until": "bearings"},
+        {"box": [0, 0, 0, 8, 11, 16], "stage": "bearings", "until": "crank"},
+        {"box": [3, 10, 4, 8, 15, 16], "stage": "bearings", "until": "crank"},
+        {"box": [0, 9, 4, 13, 16, 16], "stage": "crank", "until": "gears"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "crank"},
+        {"box": [8, 3, 0, 14, 26, 23], "stage": "gears"}
+      ],
+      "pinned": true
     },
     {
       "at": [0, 0, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 12, 16]},
-        {"box": [0, 10, 0, 6, 16, 4]},
-        {"box": [0, 12, 10, 6, 16, 16]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [1, 10, 0, 6, 15, 3], "stage": "bearings", "until": "frames"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "frames"}
       ],
       "selection": [
-        {"box": [1, 9, 0, 16, 12, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 16, 9, 16]},
-        {"box": [2, 14, 0, 5, 15, 2]},
-        {"box": [1, 12, 0, 6, 14, 3]},
-        {"box": [1, 14, 2, 5, 15, 3]},
-        {"box": [5, 14, 0, 6, 15, 3]},
-        {"box": [1, 12, 10, 6, 16, 15]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [1, 10, 0, 6, 15, 3], "stage": "bearings", "until": "frames"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [1, 9, 0, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 16, 9, 16]}},
-        {"id": "crank", "box": {"box": [2, 14, 0, 5, 15, 2]}},
-        {"id": "bearings", "box": {"box": [1, 12, 0, 6, 14, 3]}},
-        {"id": "bearings", "box": {"box": [1, 14, 2, 5, 15, 3]}},
-        {"id": "bearings", "box": {"box": [5, 14, 0, 6, 15, 3]}},
-        {"id": "frames", "box": {"box": [1, 12, 10, 6, 16, 15]}}
-      ]
+      "pinned": true
     },
     {
       "at": [1, 0, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 12, 16]},
-        {"box": [8, 10, 0, 12, 16, 4]},
-        {"box": [8, 12, 10, 12, 16, 16]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [7, 10, 0, 12, 15, 3], "stage": "bearings", "until": "crank"},
+        {"box": [7, 8, 0, 16, 15, 4], "stage": "crank", "until": "frames"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "frames"}
       ],
       "selection": [
-        {"box": [0, 9, 0, 16, 12, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 16, 9, 16]},
-        {"box": [8, 12, 0, 16, 15, 4]},
-        {"box": [7, 12, 0, 8, 15, 3]},
-        {"box": [7, 12, 10, 12, 16, 15]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [7, 10, 0, 12, 15, 3], "stage": "bearings", "until": "crank"},
+        {"box": [7, 8, 0, 16, 15, 4], "stage": "crank", "until": "frames"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 0, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 16, 9, 16]}},
-        {"id": "crank", "box": {"box": [8, 12, 0, 16, 15, 4]}},
-        {"id": "bearings", "box": {"box": [7, 12, 0, 8, 15, 3]}},
-        {"id": "frames", "box": {"box": [7, 12, 10, 12, 16, 15]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 0, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 12, 16]},
-        {"box": [14, 10, 0, 16, 16, 4]},
-        {"box": [14, 12, 10, 16, 16, 16]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "crank"},
+        {"box": [13, 10, 0, 16, 15, 3], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 15, 16], "stage": "crank", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
       "selection": [
-        {"box": [0, 9, 0, 16, 12, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 16, 9, 16]},
-        {"box": [0, 12, 0, 16, 15, 4]},
-        {"box": [3, 12, 4, 6, 16, 6]},
-        {"box": [13, 12, 10, 16, 16, 15]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "crank"},
+        {"box": [13, 10, 0, 16, 15, 3], "stage": "bearings", "until": "crank"},
+        {"box": [0, 0, 0, 16, 15, 16], "stage": "crank", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 0, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 16, 9, 16]}},
-        {"id": "crank", "box": {"box": [0, 12, 0, 16, 15, 4]}},
-        {"id": "rods", "box": {"box": [3, 12, 4, 6, 16, 6]}},
-        {"id": "frames", "box": {"box": [13, 12, 10, 16, 16, 15]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 0, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 12, 16]},
-        {"box": [0, 10, 0, 2, 16, 4]},
-        {"box": [0, 12, 10, 2, 16, 16]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 10, 0, 2, 15, 3], "stage": "bearings", "until": "frames"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "frames"}
       ],
       "selection": [
-        {"box": [0, 9, 0, 16, 12, 16]},
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 4, 0, 16, 9, 16]},
-        {"box": [0, 14, 0, 1, 15, 2]},
-        {"box": [0, 12, 0, 2, 14, 3]},
-        {"box": [0, 14, 2, 2, 15, 3]},
-        {"box": [0, 12, 10, 2, 16, 15]}
+        {"box": [0, 0, 0, 16, 4, 16], "until": "walls"},
+        {"box": [0, 0, 0, 16, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 0, 0, 16, 12, 16], "stage": "soles", "until": "frames"},
+        {"box": [0, 10, 0, 2, 15, 3], "stage": "bearings", "until": "frames"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "frames"}
       ],
-      "controls": [
-        {"id": "soles", "box": {"box": [0, 9, 0, 16, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 4, 16]}},
-        {"id": "walls", "box": {"box": [0, 4, 0, 16, 9, 16]}},
-        {"id": "crank", "box": {"box": [0, 14, 0, 1, 15, 2]}},
-        {"id": "bearings", "box": {"box": [0, 12, 0, 2, 14, 3]}},
-        {"id": "bearings", "box": {"box": [0, 14, 2, 2, 15, 3]}},
-        {"id": "frames", "box": {"box": [0, 12, 10, 2, 16, 15]}}
-      ]
+      "pinned": true
     },
     {
       "at": [4, 0, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 12, 16]},
-        {"box": [4, 12, 0, 8, 16, 2]},
-        {"box": [4, 12, 10, 8, 16, 16]},
-        {"box": [8, 12, 0, 12, 16, 8]}
+        {"box": [0, 0, 0, 16, 5, 16], "until": "bearings"},
+        {"box": [0, 3, 0, 8, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 3, 0, 8, 12, 16], "stage": "soles", "until": "bearings"},
+        {"box": [0, 0, 0, 16, 15, 16], "stage": "bearings", "until": "gears"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "frames"},
+        {"box": [8, 4, 4, 13, 12, 12], "stage": "gears"}
       ],
       "selection": [
-        {"box": [8, 6, 2, 16, 12, 14]},
-        {"box": [8, 4, 0, 12, 12, 2]},
-        {"box": [8, 12, 0, 12, 16, 12]},
-        {"box": [0, 9, 0, 8, 12, 16]},
-        {"box": [0, 0, 0, 8, 5, 2]},
-        {"box": [0, 0, 2, 16, 5, 16]},
-        {"box": [8, 0, 0, 16, 4, 2]},
-        {"box": [0, 5, 0, 8, 9, 16]},
-        {"box": [4, 14, 0, 7, 15, 2]},
-        {"box": [8, 5, 14, 16, 12, 16]},
-        {"box": [8, 12, 12, 16, 15, 16]},
-        {"box": [12, 5, 0, 16, 12, 2]},
-        {"box": [3, 14, 10, 8, 16, 15]}
+        {"box": [0, 0, 0, 16, 5, 16], "until": "bearings"},
+        {"box": [0, 3, 0, 8, 10, 16], "stage": "walls", "until": "soles"},
+        {"box": [0, 3, 0, 8, 12, 16], "stage": "soles", "until": "bearings"},
+        {"box": [0, 0, 0, 16, 15, 16], "stage": "bearings", "until": "gears"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "frames"},
+        {"box": [8, 4, 4, 13, 12, 12], "stage": "gears"}
       ],
-      "controls": [
-        {"id": "driveshaft", "box": {"box": [8, 6, 2, 16, 12, 14]}},
-        {"id": "gears", "box": {"box": [8, 4, 0, 12, 12, 2]}},
-        {"id": "gears", "box": {"box": [8, 12, 0, 12, 16, 12]}},
-        {"id": "soles", "box": {"box": [0, 9, 0, 8, 12, 16]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 8, 5, 2]}},
-        {"id": "bed", "box": {"box": [0, 0, 2, 16, 5, 16]}},
-        {"id": "bed", "box": {"box": [8, 0, 0, 16, 4, 2]}},
-        {"id": "walls", "box": {"box": [0, 5, 0, 8, 9, 16]}},
-        {"id": "crank", "box": {"box": [4, 14, 0, 7, 15, 2]}},
-        {"id": "bearings", "box": {"box": [8, 5, 14, 16, 12, 16]}},
-        {"id": "bearings", "box": {"box": [8, 12, 12, 16, 15, 16]}},
-        {"id": "bearings", "box": {"box": [12, 5, 0, 16, 12, 2]}},
-        {"id": "frames", "box": {"box": [3, 14, 10, 8, 16, 15]}}
-      ]
+      "pinned": true
     },
     {
       "at": [5, 0, 1],
+      "attachFaces": "nesud",
       "collision": [
-        {"box": [0, 0, 0, 16, 10, 16]},
-        {"box": [0, 10, 6, 2, 12, 10]},
-        {"box": [4, 10, 6, 16, 12, 10]}
+        {"box": [0, 4, 0, 13, 8, 16], "stage": "bearings", "until": "driveshaft"},
+        {"box": [-3, 0, 0, 16, 4, 16]},
+        {"box": [-3, 4, 2, 16, 12, 14], "stage": "driveshaft"}
       ],
       "selection": [
-        {"box": [0, 5, 2, 16, 12, 14]},
-        {"box": [0, 0, 0, 16, 5, 16]},
-        {"box": [0, 5, 14, 13, 8, 16]}
+        {"box": [0, 4, 0, 13, 8, 16], "stage": "bearings", "until": "driveshaft"},
+        {"box": [-3, 0, 0, 16, 4, 16]},
+        {"box": [-3, 4, 2, 16, 12, 14], "stage": "driveshaft"}
       ],
-      "controls": [
-        {"id": "driveshaft", "box": {"box": [0, 5, 2, 16, 12, 14]}},
-        {"id": "bed", "box": {"box": [0, 0, 0, 16, 5, 16]}},
-        {"id": "bearings", "box": {"box": [0, 5, 14, 13, 8, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [0, 1, -1],
-      "collision": [
-        {"box": [0, 0, 8, 6, 6, 16]},
-        {"box": [0, 4, 10, 6, 10, 16]},
-        {"box": [0, 10, 12, 6, 16, 16]}
-      ],
-      "selection": [{"box": [2, 0, 9, 5, 16, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [2, 0, 9, 5, 16, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [1, 1, -1],
-      "collision": [
-        {"box": [8, 0, 8, 12, 6, 16]},
-        {"box": [8, 4, 10, 12, 10, 16]},
-        {"box": [8, 10, 12, 12, 16, 16]}
-      ],
-      "selection": [{"box": [8, 0, 9, 11, 16, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [8, 0, 9, 11, 16, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [2, 1, -1],
-      "collision": [
-        {"box": [14, 0, 8, 16, 6, 16]},
-        {"box": [14, 4, 10, 16, 10, 16]},
-        {"box": [14, 10, 12, 16, 16, 16]}
-      ],
-      "selection": [{"box": [14, 0, 9, 16, 16, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [14, 0, 9, 16, 16, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [3, 1, -1],
-      "collision": [
-        {"box": [0, 0, 8, 2, 6, 16]},
-        {"box": [0, 0, 12, 2, 8, 16]},
-        {"box": [0, 4, 10, 2, 10, 16]},
-        {"box": [0, 10, 12, 2, 16, 16]}
-      ],
-      "selection": [{"box": [0, 0, 9, 1, 16, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [0, 0, 9, 1, 16, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [4, 1, -1],
-      "collision": [
-        {"box": [4, 0, 8, 8, 6, 16]},
-        {"box": [4, 4, 10, 8, 10, 16]},
-        {"box": [4, 10, 12, 8, 16, 16]}
-      ],
-      "selection": [{"box": [4, 0, 9, 7, 16, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [4, 0, 9, 7, 16, 16]}}]
+      "collision": [{"box": [0, 0, 7, 8, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 8, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [0, 1, 0],
       "collision": [
-        {"box": [0, 0, 8, 6, 4, 16]},
-        {"box": [0, 8, 0, 6, 16, 2]},
-        {"box": [0, 10, 0, 16, 16, 6]},
-        {"box": [0, 10, 4, 6, 16, 16]}
+        {"box": [1, 0, 9, 16, 8, 14], "stage": "crank", "until": "rods"},
+        {"box": [2, 8, 0, 5, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [2, 8, 0, 16, 16, 16], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
       "selection": [
-        {"box": [1, 0, 9, 16, 8, 14]},
-        {"box": [5, 10, 1, 16, 16, 5]},
-        {"box": [13, 2, 14, 16, 8, 15]},
-        {"box": [13, 8, 8, 16, 16, 15]},
-        {"box": [2, 8, 0, 5, 16, 16]}
+        {"box": [1, 0, 9, 16, 8, 14], "stage": "crank", "until": "rods"},
+        {"box": [2, 8, 0, 5, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [2, 8, 0, 16, 16, 16], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
-      "controls": [
-        {"id": "crank", "box": {"box": [1, 0, 9, 16, 8, 14]}},
-        {"id": "guides", "box": {"box": [5, 10, 1, 16, 16, 5]}},
-        {"id": "rods", "box": {"box": [13, 2, 14, 16, 8, 15]}},
-        {"id": "rods", "box": {"box": [13, 8, 8, 16, 16, 15]}},
-        {"id": "frames", "box": {"box": [2, 8, 0, 5, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [1, 1, 0],
       "collision": [
-        {"box": [0, 10, 0, 16, 16, 4]},
-        {"box": [4, 0, 8, 12, 4, 16]},
-        {"box": [6, 8, 0, 12, 16, 2]},
-        {"box": [6, 10, 4, 12, 16, 16]}
+        {"box": [0, 0, 9, 16, 8, 14], "stage": "crank", "until": "guides"},
+        {"box": [8, 8, 0, 11, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
       ],
       "selection": [
-        {"box": [0, 0, 9, 16, 8, 14]},
-        {"box": [0, 10, 1, 16, 14, 5]},
-        {"box": [8, 8, 0, 11, 10, 5]},
-        {"box": [8, 8, 5, 11, 16, 16]},
-        {"box": [8, 14, 0, 11, 16, 5]}
+        {"box": [0, 0, 9, 16, 8, 14], "stage": "crank", "until": "guides"},
+        {"box": [8, 8, 0, 11, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
       ],
-      "controls": [
-        {"id": "crank", "box": {"box": [0, 0, 9, 16, 8, 14]}},
-        {"id": "guides", "box": {"box": [0, 10, 1, 16, 14, 5]}},
-        {"id": "frames", "box": {"box": [8, 8, 0, 11, 10, 5]}},
-        {"id": "frames", "box": {"box": [8, 8, 5, 11, 16, 16]}},
-        {"id": "frames", "box": {"box": [8, 14, 0, 11, 16, 5]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 1, 0],
       "collision": [
-        {"box": [0, 10, 0, 16, 16, 6]},
-        {"box": [0, 14, 0, 8, 16, 16]},
-        {"box": [10, 0, 8, 16, 4, 16]},
-        {"box": [12, 8, 0, 16, 16, 16]}
+        {"box": [0, 0, 9, 16, 3, 14], "stage": "crank", "until": "rods"},
+        {"box": [14, 8, 0, 16, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 8, 0, 16, 16, 16], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
       "selection": [
-        {"box": [0, 0, 9, 16, 3, 14]},
-        {"box": [0, 10, 1, 14, 16, 5]},
-        {"box": [4, 3, 11, 5, 16, 16]},
-        {"box": [14, 8, 0, 16, 16, 16]}
+        {"box": [0, 0, 9, 16, 3, 14], "stage": "crank", "until": "rods"},
+        {"box": [14, 8, 0, 16, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 8, 0, 16, 16, 16], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
-      "controls": [
-        {"id": "crank", "box": {"box": [0, 0, 9, 16, 3, 14]}},
-        {"id": "guides", "box": {"box": [0, 10, 1, 14, 16, 5]}},
-        {"id": "rods", "box": {"box": [4, 3, 11, 5, 16, 16]}},
-        {"id": "frames", "box": {"box": [14, 8, 0, 16, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 1, 0],
       "collision": [
-        {"box": [0, 0, 0, 2, 16, 16]},
-        {"box": [0, 10, 0, 16, 16, 6]},
-        {"box": [8, 14, 0, 16, 16, 16]}
+        {"box": [0, 0, 9, 16, 3, 14], "stage": "crank", "until": "rods"},
+        {"box": [0, 8, 0, 1, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 8, 0, 16, 16, 16], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
       "selection": [
-        {"box": [0, 0, 9, 16, 3, 14]},
-        {"box": [1, 10, 1, 16, 16, 5]},
-        {"box": [10, 3, 5, 11, 16, 12]},
-        {"box": [0, 9, 0, 1, 16, 16]}
+        {"box": [0, 0, 9, 16, 3, 14], "stage": "crank", "until": "rods"},
+        {"box": [0, 8, 0, 1, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 8, 0, 16, 16, 16], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
-      "controls": [
-        {"id": "crank", "box": {"box": [0, 0, 9, 16, 3, 14]}},
-        {"id": "guides", "box": {"box": [1, 10, 1, 16, 16, 5]}},
-        {"id": "rods", "box": {"box": [10, 3, 5, 11, 16, 12]}},
-        {"id": "frames", "box": {"box": [0, 9, 0, 1, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [4, 1, 0],
       "collision": [
-        {"box": [0, 0, 8, 16, 4, 16]},
-        {"box": [0, 8, 0, 8, 16, 6]},
-        {"box": [4, 10, 4, 8, 16, 16]},
-        {"box": [8, 0, 0, 12, 10, 16]}
+        {"box": [0, 0, 9, 13, 3, 14], "stage": "crank", "until": "guides"},
+        {"box": [4, 8, 0, 7, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "guides"}
       ],
       "selection": [
-        {"box": [8, 0, 0, 14, 10, 16]},
-        {"box": [0, 0, 9, 8, 3, 14]},
-        {"box": [0, 10, 1, 4, 13, 5]},
-        {"box": [4, 8, 0, 7, 16, 16]}
+        {"box": [0, 0, 9, 13, 3, 14], "stage": "crank", "until": "guides"},
+        {"box": [4, 8, 0, 7, 16, 16], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "guides"}
       ],
-      "controls": [
-        {"id": "gears", "box": {"box": [8, 0, 0, 14, 10, 16]}},
-        {"id": "crank", "box": {"box": [0, 0, 9, 8, 3, 14]}},
-        {"id": "guides", "box": {"box": [0, 10, 1, 4, 13, 5]}},
-        {"id": "frames", "box": {"box": [4, 8, 0, 7, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [0, 1, 1],
       "collision": [
-        {"box": [0, 0, 6, 6, 10, 16]},
-        {"box": [0, 8, 4, 6, 16, 12]},
-        {"box": [0, 10, 0, 12, 16, 6]},
-        {"box": [12, 10, 0, 16, 16, 6]}
+        {"box": [2, 0, 0, 5, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
       ],
-      "selection": [{"box": [5, 10, 2, 16, 16, 6]}, {"box": [2, 0, 0, 5, 16, 14]}],
-      "controls": [
-        {"id": "guides", "box": {"box": [5, 10, 2, 16, 16, 6]}},
-        {"id": "frames", "box": {"box": [2, 0, 0, 5, 16, 14]}}
-      ]
+      "selection": [
+        {"box": [2, 0, 0, 5, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
+      ],
+      "pinned": true
     },
     {
       "at": [1, 1, 1],
       "collision": [
-        {"box": [0, 10, 0, 16, 16, 6]},
-        {"box": [6, 8, 0, 12, 16, 6]},
-        {"box": [8, 0, 6, 12, 10, 16]},
-        {"box": [8, 8, 6, 12, 16, 12]}
+        {"box": [8, 0, 0, 11, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
       ],
       "selection": [
-        {"box": [0, 10, 2, 16, 14, 6]},
-        {"box": [8, 0, 0, 11, 10, 14]},
-        {"box": [8, 10, 0, 11, 16, 2]},
-        {"box": [8, 10, 6, 11, 16, 14]}
+        {"box": [8, 0, 0, 11, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
       ],
-      "controls": [
-        {"id": "guides", "box": {"box": [0, 10, 2, 16, 14, 6]}},
-        {"id": "frames", "box": {"box": [8, 0, 0, 11, 10, 14]}},
-        {"id": "frames", "box": {"box": [8, 10, 0, 11, 16, 2]}},
-        {"id": "frames", "box": {"box": [8, 10, 6, 11, 16, 14]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 1, 1],
       "collision": [
-        {"box": [0, 10, 0, 16, 16, 6]},
-        {"box": [12, 8, 0, 16, 16, 8]},
-        {"box": [14, 0, 8, 16, 16, 16]}
+        {"box": [14, 0, 0, 16, 16, 14], "stage": "frames", "until": "rods"},
+        {"box": [0, 10, 2, 14, 16, 6], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
       "selection": [
-        {"box": [0, 10, 2, 14, 16, 6]},
-        {"box": [4, 0, 0, 5, 5, 2]},
-        {"box": [14, 0, 0, 16, 16, 14]}
+        {"box": [14, 0, 0, 16, 16, 14], "stage": "frames", "until": "rods"},
+        {"box": [0, 10, 2, 14, 16, 6], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
-      "controls": [
-        {"id": "guides", "box": {"box": [0, 10, 2, 14, 16, 6]}},
-        {"id": "rods", "box": {"box": [4, 0, 0, 5, 5, 2]}},
-        {"id": "frames", "box": {"box": [14, 0, 0, 16, 16, 14]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 1, 1],
       "collision": [
-        {"box": [0, 0, 6, 2, 10, 16]},
-        {"box": [0, 8, 0, 2, 16, 12]},
-        {"box": [0, 10, 0, 16, 16, 6]}
+        {"box": [0, 0, 0, 1, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
       ],
-      "selection": [{"box": [1, 10, 2, 16, 16, 6]}, {"box": [0, 0, 0, 1, 16, 14]}],
-      "controls": [
-        {"id": "guides", "box": {"box": [1, 10, 2, 16, 16, 6]}},
-        {"id": "frames", "box": {"box": [0, 0, 0, 1, 16, 14]}}
-      ]
+      "selection": [
+        {"box": [0, 0, 0, 1, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "guides"}
+      ],
+      "pinned": true
     },
     {
       "at": [4, 1, 1],
       "collision": [
-        {"box": [0, 10, 0, 8, 16, 6]},
-        {"box": [4, 0, 6, 8, 10, 16]},
-        {"box": [4, 8, 4, 8, 16, 12]},
-        {"box": [8, 0, 0, 12, 10, 8]}
+        {"box": [4, 0, 0, 7, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "guides"}
       ],
       "selection": [
-        {"box": [9, 0, 0, 12, 8, 7]},
-        {"box": [0, 10, 2, 4, 13, 6]},
-        {"box": [4, 0, 0, 7, 16, 14]}
+        {"box": [4, 0, 0, 7, 16, 14], "stage": "frames", "until": "guides"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "guides"}
       ],
-      "controls": [
-        {"id": "gears", "box": {"box": [9, 0, 0, 12, 8, 7]}},
-        {"id": "guides", "box": {"box": [0, 10, 2, 4, 13, 6]}},
-        {"id": "frames", "box": {"box": [4, 0, 0, 7, 16, 14]}}
-      ]
+      "pinned": true
     },
     {
       "at": [0, 2, -1],
-      "collision": [{"box": [0, 0, 12, 6, 2, 16]}, {"box": [0, 0, 14, 6, 12, 16]}],
-      "selection": [{"box": [2, 0, 13, 5, 12, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [2, 0, 13, 5, 12, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [1, 2, -1],
-      "collision": [{"box": [8, 0, 12, 12, 2, 16]}, {"box": [8, 0, 14, 12, 12, 16]}],
-      "selection": [{"box": [8, 0, 13, 11, 12, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [8, 0, 13, 11, 12, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [2, 2, -1],
-      "collision": [{"box": [14, 0, 12, 16, 2, 16]}, {"box": [14, 0, 14, 16, 12, 16]}],
-      "selection": [{"box": [14, 0, 13, 16, 12, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [14, 0, 13, 16, 12, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [3, 2, -1],
-      "collision": [
-        {"box": [0, 0, 12, 2, 2, 16]},
-        {"box": [0, 0, 14, 2, 8, 16]},
-        {"box": [0, 6, 14, 2, 12, 16]}
-      ],
-      "selection": [{"box": [0, 0, 13, 1, 12, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [0, 0, 13, 1, 12, 16]}}]
+      "collision": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 16, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [4, 2, -1],
-      "collision": [{"box": [4, 0, 12, 8, 2, 16]}, {"box": [4, 0, 14, 8, 12, 16]}],
-      "selection": [{"box": [4, 0, 13, 7, 12, 16]}],
-      "controls": [{"id": "frames", "box": {"box": [4, 0, 13, 7, 12, 16]}}]
+      "collision": [{"box": [0, 0, 7, 8, 16, 16], "stage": "frames"}],
+      "selection": [{"box": [0, 0, 7, 8, 16, 16], "stage": "frames"}],
+      "pinned": true
     },
     {
       "at": [0, 2, 0],
       "collision": [
-        {"box": [0, 0, 0, 6, 16, 6]},
-        {"box": [0, 10, 0, 8, 16, 16]},
-        {"box": [6, 12, 0, 16, 16, 6]},
-        {"box": [14, 0, 0, 16, 12, 6]}
+        {"box": [2, 0, 0, 5, 15, 16], "stage": "frames", "until": "rods"},
+        {"box": [5, 0, 0, 16, 15, 5], "stage": "guides", "until": "rods"},
+        {"box": [2, 0, 0, 16, 16, 16], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [3, 14, 0, 16, 16, 16]},
-        {"box": [5, 0, 0, 16, 14, 5]},
-        {"box": [12, 0, 5, 16, 14, 16]},
-        {"box": [2, 0, 0, 5, 14, 16]}
+        {"box": [2, 0, 0, 5, 15, 16], "stage": "frames", "until": "rods"},
+        {"box": [5, 0, 0, 16, 15, 5], "stage": "guides", "until": "rods"},
+        {"box": [2, 0, 0, 16, 16, 16], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [3, 14, 0, 16, 16, 16]}},
-        {"id": "guides", "box": {"box": [5, 0, 0, 16, 14, 5]}},
-        {"id": "rods", "box": {"box": [12, 0, 5, 16, 14, 16]}},
-        {"id": "frames", "box": {"box": [2, 0, 0, 5, 14, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [1, 2, 0],
       "collision": [
-        {"box": [0, 12, 0, 16, 16, 6]},
-        {"box": [6, 14, 6, 16, 16, 16]},
-        {"box": [8, 0, 0, 12, 12, 4]},
-        {"box": [8, 10, 0, 12, 16, 16]}
+        {"box": [8, 0, 0, 11, 15, 16], "stage": "frames", "until": "deck"},
+        {"box": [0, 11, 0, 16, 15, 4], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 16, 16, 16]},
-        {"box": [0, 11, 0, 16, 14, 4]},
-        {"box": [0, 13, 10, 1, 14, 12]},
-        {"box": [8, 0, 4, 11, 14, 16]}
+        {"box": [8, 0, 0, 11, 15, 16], "stage": "frames", "until": "deck"},
+        {"box": [0, 11, 0, 16, 15, 4], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 16, 16, 16]}},
-        {"id": "guides", "box": {"box": [0, 11, 0, 16, 14, 4]}},
-        {"id": "rods", "box": {"box": [0, 13, 10, 1, 14, 12]}},
-        {"id": "frames", "box": {"box": [8, 0, 4, 11, 14, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 2, 0],
       "collision": [
-        {"box": [0, 0, 0, 8, 16, 16]},
-        {"box": [0, 12, 0, 16, 16, 6]},
-        {"box": [12, 10, 0, 16, 16, 16]},
-        {"box": [14, 0, 0, 16, 12, 4]}
+        {"box": [14, 0, 0, 16, 15, 16], "stage": "frames", "until": "rods"},
+        {"box": [0, 0, 0, 14, 15, 5], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 16, 16, 16]},
-        {"box": [0, 0, 0, 14, 14, 5]},
-        {"box": [2, 0, 5, 7, 14, 16]},
-        {"box": [14, 0, 0, 16, 14, 16]}
+        {"box": [14, 0, 0, 16, 15, 16], "stage": "frames", "until": "rods"},
+        {"box": [0, 0, 0, 14, 15, 5], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 16, 16, 16]}},
-        {"id": "guides", "box": {"box": [0, 0, 0, 14, 14, 5]}},
-        {"id": "rods", "box": {"box": [2, 0, 5, 7, 14, 16]}},
-        {"id": "frames", "box": {"box": [14, 0, 0, 16, 14, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 2, 0],
       "collision": [
-        {"box": [0, 0, 0, 2, 12, 4]},
-        {"box": [0, 10, 0, 4, 16, 16]},
-        {"box": [0, 12, 0, 16, 16, 6]},
-        {"box": [8, 0, 0, 16, 16, 16]}
+        {"box": [0, 0, 0, 1, 15, 16], "stage": "frames", "until": "rods"},
+        {"box": [1, 0, 0, 16, 15, 5], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 16, 16, 16]},
-        {"box": [1, 0, 0, 16, 14, 5]},
-        {"box": [8, 0, 5, 13, 14, 16]},
-        {"box": [0, 0, 0, 1, 14, 16]}
+        {"box": [0, 0, 0, 1, 15, 16], "stage": "frames", "until": "rods"},
+        {"box": [1, 0, 0, 16, 15, 5], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "rods"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 16, 16, 16]}},
-        {"id": "guides", "box": {"box": [1, 0, 0, 16, 14, 5]}},
-        {"id": "rods", "box": {"box": [8, 0, 5, 13, 14, 16]}},
-        {"id": "frames", "box": {"box": [0, 0, 0, 1, 14, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [4, 2, 0],
       "collision": [
-        {"box": [0, 12, 0, 4, 16, 6]},
-        {"box": [0, 14, 6, 4, 16, 16]},
-        {"box": [4, 0, 0, 8, 12, 4]},
-        {"box": [4, 10, 0, 8, 16, 16]}
+        {"box": [4, 0, 0, 7, 15, 16], "stage": "frames", "until": "deck"},
+        {"box": [0, 12, 0, 4, 15, 4], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 6, 16, 16]},
-        {"box": [0, 12, 0, 4, 14, 4]},
-        {"box": [4, 0, 0, 7, 14, 16]}
+        {"box": [4, 0, 0, 7, 15, 16], "stage": "frames", "until": "deck"},
+        {"box": [0, 12, 0, 4, 15, 4], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 6, 16, 16]}},
-        {"id": "guides", "box": {"box": [0, 12, 0, 4, 14, 4]}},
-        {"id": "frames", "box": {"box": [4, 0, 0, 7, 14, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [0, 2, 1],
       "collision": [
-        {"box": [0, 0, 4, 6, 12, 10]},
-        {"box": [0, 10, 0, 10, 16, 8]},
-        {"box": [8, 12, 0, 16, 16, 8]},
-        {"box": [14, 0, 0, 16, 12, 6]}
+        {"box": [2, 0, 0, 5, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [5, 0, 2, 16, 15, 7], "stage": "guides", "until": "rods"},
+        {"box": [5, 0, 0, 16, 16, 7], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [3, 14, 0, 16, 16, 7]},
-        {"box": [5, 0, 2, 16, 14, 7]},
-        {"box": [13, 12, 0, 16, 14, 2]},
-        {"box": [2, 0, 0, 5, 14, 10]},
-        {"box": [2, 14, 7, 5, 15, 10]}
+        {"box": [2, 0, 0, 5, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [5, 0, 2, 16, 15, 7], "stage": "guides", "until": "rods"},
+        {"box": [5, 0, 0, 16, 16, 7], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [3, 14, 0, 16, 16, 7]}},
-        {"id": "guides", "box": {"box": [5, 0, 2, 16, 14, 7]}},
-        {"id": "rods", "box": {"box": [13, 12, 0, 16, 14, 2]}},
-        {"id": "frames", "box": {"box": [2, 0, 0, 5, 14, 10]}},
-        {"id": "frames", "box": {"box": [2, 14, 7, 5, 15, 10]}}
-      ]
+      "pinned": true
     },
     {
       "at": [1, 2, 1],
       "collision": [
-        {"box": [0, 12, 0, 12, 16, 8]},
-        {"box": [4, 12, 0, 16, 16, 8]},
-        {"box": [8, 0, 4, 12, 8, 10]},
-        {"box": [8, 8, 0, 12, 16, 8]}
+        {"box": [8, 0, 0, 11, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [0, 11, 3, 16, 15, 7], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 16, 16, 7]},
-        {"box": [0, 11, 3, 16, 14, 7]},
-        {"box": [8, 0, 0, 11, 11, 10]},
-        {"box": [8, 11, 0, 11, 14, 3]},
-        {"box": [8, 11, 7, 11, 14, 10]}
+        {"box": [8, 0, 0, 11, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [0, 11, 3, 16, 15, 7], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 16, 16, 7]}},
-        {"id": "guides", "box": {"box": [0, 11, 3, 16, 14, 7]}},
-        {"id": "frames", "box": {"box": [8, 0, 0, 11, 11, 10]}},
-        {"id": "frames", "box": {"box": [8, 11, 0, 11, 14, 3]}},
-        {"id": "frames", "box": {"box": [8, 11, 7, 11, 14, 10]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 2, 1],
       "collision": [
-        {"box": [0, 0, 0, 6, 16, 8]},
-        {"box": [0, 12, 0, 12, 16, 8]},
-        {"box": [4, 12, 0, 16, 16, 8]},
-        {"box": [14, 0, 0, 16, 12, 10]}
+        {"box": [14, 0, 0, 16, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [0, 0, 2, 14, 15, 7], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 14, 15, 7], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 16, 16, 7]},
-        {"box": [0, 0, 2, 14, 14, 7]},
-        {"box": [3, 1, 0, 6, 4, 2]},
-        {"box": [14, 0, 0, 16, 14, 10]}
+        {"box": [14, 0, 0, 16, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [0, 0, 2, 14, 15, 7], "stage": "guides", "until": "rods"},
+        {"box": [0, 0, 0, 14, 15, 7], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 16, 16, 7]}},
-        {"id": "guides", "box": {"box": [0, 0, 2, 14, 14, 7]}},
-        {"id": "rods", "box": {"box": [3, 1, 0, 6, 4, 2]}},
-        {"id": "frames", "box": {"box": [14, 0, 0, 16, 14, 10]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 2, 1],
       "collision": [
-        {"box": [0, 0, 0, 2, 16, 10]},
-        {"box": [0, 12, 0, 16, 16, 8]},
-        {"box": [8, 0, 0, 12, 12, 6]}
+        {"box": [0, 0, 0, 1, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [1, 0, 2, 16, 15, 7], "stage": "guides", "until": "rods"},
+        {"box": [1, 0, 0, 16, 15, 7], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 16, 16, 7]},
-        {"box": [1, 0, 2, 16, 14, 7]},
-        {"box": [9, 1, 0, 12, 4, 2]},
-        {"box": [0, 0, 0, 1, 14, 10]}
+        {"box": [0, 0, 0, 1, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [1, 0, 2, 16, 15, 7], "stage": "guides", "until": "rods"},
+        {"box": [1, 0, 0, 16, 15, 7], "stage": "rods", "until": "deck"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 16, 16, 7]}},
-        {"id": "guides", "box": {"box": [1, 0, 2, 16, 14, 7]}},
-        {"id": "rods", "box": {"box": [9, 1, 0, 12, 4, 2]}},
-        {"id": "frames", "box": {"box": [0, 0, 0, 1, 14, 10]}}
-      ]
+      "pinned": true
     },
     {
       "at": [4, 2, 1],
       "collision": [
-        {"box": [0, 12, 0, 4, 16, 8]},
-        {"box": [4, 0, 6, 8, 4, 10]},
-        {"box": [4, 4, 4, 8, 12, 10]},
-        {"box": [4, 10, 0, 8, 16, 8]}
+        {"box": [4, 0, 0, 7, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [0, 12, 3, 4, 15, 7], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "deck"}
       ],
       "selection": [
-        {"box": [0, 14, 0, 6, 16, 7]},
-        {"box": [0, 12, 3, 4, 14, 7]},
-        {"box": [4, 0, 0, 7, 14, 10]},
-        {"box": [4, 14, 7, 7, 15, 10]}
+        {"box": [4, 0, 0, 7, 15, 10], "stage": "frames", "until": "deck"},
+        {"box": [0, 12, 3, 4, 15, 7], "stage": "guides", "until": "deck"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "deck"}
       ],
-      "controls": [
-        {"id": "deck", "box": {"box": [0, 14, 0, 6, 16, 7]}},
-        {"id": "guides", "box": {"box": [0, 12, 3, 4, 14, 7]}},
-        {"id": "frames", "box": {"box": [4, 0, 0, 7, 14, 10]}},
-        {"id": "frames", "box": {"box": [4, 14, 7, 7, 15, 10]}}
-      ]
+      "pinned": true
     },
     {
       "at": [0, 3, 0],
-      "collision": [{"box": [4, 0, 0, 16, 16, 16]}],
-      "selection": [
-        {"box": [5, 14, 2, 16, 16, 16]},
-        {"box": [4, 0, 1, 16, 14, 16]},
-        {"box": [4, 14, 1, 16, 16, 2]}
+      "collision": [
+        {"box": [13, 0, 10, 16, 16, 13], "stage": "rods", "until": "barrels"},
+        {"box": [5, 14, 2, 16, 16, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [5, 14, 2, 16, 16, 16]}},
-        {"id": "barrels", "box": {"box": [4, 0, 1, 16, 14, 16]}},
-        {"id": "barrels", "box": {"box": [4, 14, 1, 16, 16, 2]}}
-      ]
+      "selection": [
+        {"box": [13, 0, 10, 16, 16, 13], "stage": "rods", "until": "barrels"},
+        {"box": [5, 14, 2, 16, 16, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [1, 3, 0],
-      "collision": [{"box": [0, 0, 0, 8, 16, 16]}, {"box": [10, 0, 0, 16, 16, 16]}],
-      "selection": [{"box": [0, 2, 2, 16, 16, 16]}, {"box": [0, 0, 1, 16, 2, 16]}],
-      "controls": [
-        {"id": "pistons", "box": {"box": [0, 2, 2, 16, 16, 16]}},
-        {"id": "barrels", "box": {"box": [0, 0, 1, 16, 2, 16]}}
-      ]
+      "collision": [
+        {"box": [0, 2, 2, 16, 16, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
+      ],
+      "selection": [
+        {"box": [0, 2, 2, 16, 16, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [2, 3, 0],
-      "selection": [
-        {"box": [0, 2, 2, 14, 6, 16]},
-        {"box": [0, 0, 1, 15, 2, 16]},
-        {"box": [0, 2, 1, 15, 6, 2]},
-        {"box": [0, 6, 1, 15, 16, 16]}
+      "collision": [
+        {"box": [3, 0, 10, 6, 6, 13], "stage": "rods", "until": "barrels"},
+        {"box": [0, 2, 2, 14, 6, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [0, 2, 2, 14, 6, 16]}},
-        {"id": "barrels", "box": {"box": [0, 0, 1, 15, 2, 16]}},
-        {"id": "barrels", "box": {"box": [0, 2, 1, 15, 6, 2]}},
-        {"id": "barrels", "box": {"box": [0, 6, 1, 15, 16, 16]}}
-      ]
+      "selection": [
+        {"box": [3, 0, 10, 6, 6, 13], "stage": "rods", "until": "barrels"},
+        {"box": [0, 2, 2, 14, 6, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [3, 3, 0],
-      "selection": [
-        {"box": [1, 2, 2, 16, 6, 16]},
-        {"box": [0, 0, 1, 16, 2, 16]},
-        {"box": [0, 2, 1, 16, 6, 2]},
-        {"box": [0, 6, 1, 16, 16, 16]}
+      "collision": [
+        {"box": [9, 0, 10, 12, 6, 13], "stage": "rods", "until": "barrels"},
+        {"box": [1, 2, 2, 16, 6, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [1, 2, 2, 16, 6, 16]}},
-        {"id": "barrels", "box": {"box": [0, 0, 1, 16, 2, 16]}},
-        {"id": "barrels", "box": {"box": [0, 2, 1, 16, 6, 2]}},
-        {"id": "barrels", "box": {"box": [0, 6, 1, 16, 16, 16]}}
-      ]
+      "selection": [
+        {"box": [9, 0, 10, 12, 6, 13], "stage": "rods", "until": "barrels"},
+        {"box": [1, 2, 2, 16, 6, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [4, 3, 0],
-      "collision": [{"box": [0, 0, 4, 4, 16, 16]}],
-      "selection": [
-        {"box": [0, 2, 4, 4, 6, 16]},
-        {"box": [0, 0, 3, 5, 2, 16]},
-        {"box": [0, 2, 3, 5, 6, 4]},
-        {"box": [0, 6, 3, 5, 16, 16]}
+      "collision": [
+        {"box": [0, 2, 4, 4, 6, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [0, 2, 4, 4, 6, 16]}},
-        {"id": "barrels", "box": {"box": [0, 0, 3, 5, 2, 16]}},
-        {"id": "barrels", "box": {"box": [0, 2, 3, 5, 6, 4]}},
-        {"id": "barrels", "box": {"box": [0, 6, 3, 5, 16, 16]}}
-      ]
+      "selection": [
+        {"box": [0, 2, 4, 4, 6, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [0, 3, 1],
-      "collision": [{"box": [6, 0, 0, 16, 16, 6]}],
-      "selection": [
-        {"box": [6, 14, 0, 16, 16, 5]},
-        {"box": [5, 0, 0, 16, 14, 6]},
-        {"box": [5, 14, 5, 16, 16, 6]}
+      "collision": [
+        {"box": [6, 14, 0, 16, 16, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [6, 14, 0, 16, 16, 5]}},
-        {"id": "barrels", "box": {"box": [5, 0, 0, 16, 14, 6]}},
-        {"id": "barrels", "box": {"box": [5, 14, 5, 16, 16, 6]}}
-      ]
+      "selection": [
+        {"box": [6, 14, 0, 16, 16, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [1, 3, 1],
       "collision": [
-        {"box": [0, 0, 0, 4, 16, 6]},
-        {"box": [4, 0, 0, 8, 16, 4]},
-        {"box": [12, 0, 0, 16, 16, 2]},
-        {"box": [14, 0, 0, 16, 16, 4]}
+        {"box": [0, 2, 0, 16, 16, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
       ],
-      "selection": [{"box": [0, 2, 0, 16, 16, 5]}, {"box": [0, 0, 0, 16, 2, 6]}],
-      "controls": [
-        {"id": "pistons", "box": {"box": [0, 2, 0, 16, 16, 5]}},
-        {"id": "barrels", "box": {"box": [0, 0, 0, 16, 2, 6]}}
-      ]
+      "selection": [
+        {"box": [0, 2, 0, 16, 16, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [2, 3, 1],
-      "collision": [{"box": [0, 0, 0, 16, 16, 6]}],
-      "selection": [
-        {"box": [0, 2, 0, 13, 6, 5]},
-        {"box": [0, 0, 0, 14, 2, 6]},
-        {"box": [0, 2, 5, 14, 6, 6]},
-        {"box": [0, 6, 0, 14, 16, 6]}
+      "collision": [
+        {"box": [0, 2, 0, 13, 6, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [0, 2, 0, 13, 6, 5]}},
-        {"id": "barrels", "box": {"box": [0, 0, 0, 14, 2, 6]}},
-        {"id": "barrels", "box": {"box": [0, 2, 5, 14, 6, 6]}},
-        {"id": "barrels", "box": {"box": [0, 6, 0, 14, 16, 6]}}
-      ]
+      "selection": [
+        {"box": [0, 2, 0, 13, 6, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [3, 3, 1],
-      "collision": [{"box": [0, 0, 0, 16, 16, 6]}],
-      "selection": [
-        {"box": [2, 2, 0, 16, 6, 5]},
-        {"box": [1, 0, 0, 16, 2, 6]},
-        {"box": [1, 2, 5, 16, 6, 6]},
-        {"box": [1, 6, 0, 16, 16, 6]}
+      "collision": [
+        {"box": [2, 2, 0, 16, 6, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [2, 2, 0, 16, 6, 5]}},
-        {"id": "barrels", "box": {"box": [1, 0, 0, 16, 2, 6]}},
-        {"id": "barrels", "box": {"box": [1, 2, 5, 16, 6, 6]}},
-        {"id": "barrels", "box": {"box": [1, 6, 0, 16, 16, 6]}}
-      ]
+      "selection": [
+        {"box": [2, 2, 0, 16, 6, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [4, 3, 1],
-      "collision": [{"box": [0, 0, 0, 4, 16, 4]}],
-      "selection": [
-        {"box": [0, 2, 0, 3, 6, 3]},
-        {"box": [0, 0, 0, 4, 2, 4]},
-        {"box": [0, 2, 3, 4, 6, 4]},
-        {"box": [0, 6, 0, 4, 16, 4]}
+      "collision": [
+        {"box": [0, 2, 0, 3, 6, 3], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 8, 16, 7], "stage": "barrels"}
       ],
-      "controls": [
-        {"id": "pistons", "box": {"box": [0, 2, 0, 3, 6, 3]}},
-        {"id": "barrels", "box": {"box": [0, 0, 0, 4, 2, 4]}},
-        {"id": "barrels", "box": {"box": [0, 2, 3, 4, 6, 4]}},
-        {"id": "barrels", "box": {"box": [0, 6, 0, 4, 16, 4]}}
-      ]
+      "selection": [
+        {"box": [0, 2, 0, 3, 6, 3], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 8, 16, 7], "stage": "barrels"}
+      ],
+      "pinned": true
     },
     {
       "at": [0, 4, 0],
+      "attachFaces": "nwu",
       "collision": [
-        {"box": [0, 0, 0, 8, 16, 16]},
-        {"box": [0, 0, 0, 16, 12, 4]},
-        {"box": [0, 10, 0, 16, 16, 16]},
-        {"box": [4, 0, 0, 16, 4, 16]}
+        {"box": [5, 0, 2, 16, 1, 16], "stage": "pistons", "until": "covers"},
+        {"box": [3, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
       "selection": [
-        {"box": [3, 1, 1, 16, 4, 16]},
-        {"box": [5, 0, 2, 16, 1, 16]},
-        {"box": [4, 0, 1, 16, 1, 2]},
-        {"box": [0, 2, 0, 3, 4, 16]},
-        {"box": [0, 4, 0, 16, 16, 16]}
+        {"box": [5, 0, 2, 16, 1, 16], "stage": "pistons", "until": "covers"},
+        {"box": [3, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [3, 1, 1, 16, 4, 16]}},
-        {"id": "pistons", "box": {"box": [5, 0, 2, 16, 1, 16]}},
-        {"id": "barrels", "box": {"box": [4, 0, 1, 16, 1, 2]}},
-        {"id": "chest", "box": {"box": [0, 2, 0, 3, 4, 16]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 16, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [1, 4, 0],
       "collision": [
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 0, 0, 16, 10, 2]},
-        {"box": [0, 10, 0, 16, 16, 8]},
-        {"box": [0, 14, 6, 16, 16, 16]}
+        {"box": [0, 0, 2, 8, 1, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 1, 16, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 1, 16, 4, 16]},
-        {"box": [0, 0, 2, 8, 1, 16]},
-        {"box": [8, 0, 1, 16, 1, 16]},
-        {"box": [0, 4, 0, 16, 16, 16]}
+        {"box": [0, 0, 2, 8, 1, 16], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 1, 16, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 1, 16, 4, 16]}},
-        {"id": "pistons", "box": {"box": [0, 0, 2, 8, 1, 16]}},
-        {"id": "barrels", "box": {"box": [8, 0, 1, 16, 1, 16]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 16, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 4, 0],
       "collision": [
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 0, 0, 16, 12, 4]},
-        {"box": [0, 10, 0, 16, 16, 8]},
-        {"box": [0, 14, 6, 16, 16, 16]},
-        {"box": [0, 16, 10, 6, 20, 16]},
-        {"box": [8, 16, 10, 10, 20, 12]},
-        {"box": [8, 18, 10, 10, 20, 16]},
-        {"box": [8, 18, 10, 12, 20, 12]}
+        {"box": [0, 0, 1, 15, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 1, 16, 4, 16]},
-        {"box": [0, 0, 1, 15, 1, 16]},
-        {"box": [0, 4, 0, 16, 20, 16]}
+        {"box": [0, 0, 1, 15, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 1, 16, 4, 16]}},
-        {"id": "barrels", "box": {"box": [0, 0, 1, 15, 1, 16]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 16, 20, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 4, 0],
       "collision": [
-        {"box": [0, 0, 0, 16, 4, 16]},
-        {"box": [0, 0, 0, 16, 12, 4]},
-        {"box": [0, 10, 0, 16, 16, 8]},
-        {"box": [0, 14, 8, 16, 16, 16]}
+        {"box": [0, 0, 1, 16, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 1, 16, 4, 16]},
-        {"box": [0, 0, 1, 16, 1, 16]},
-        {"box": [0, 4, 0, 16, 16, 16]}
+        {"box": [0, 0, 1, 16, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 16, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 16], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 1, 16, 4, 16]}},
-        {"id": "barrels", "box": {"box": [0, 0, 1, 16, 1, 16]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 16, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [4, 4, 0],
       "collision": [
-        {"box": [0, 0, 0, 6, 4, 16]},
-        {"box": [0, 0, 0, 6, 16, 6]},
-        {"box": [0, 14, 4, 6, 16, 16]},
-        {"box": [4, 0, 0, 8, 16, 16]}
+        {"box": [0, 0, 3, 5, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 6, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 1, 6, 4, 16]},
-        {"box": [0, 0, 3, 5, 1, 16]},
-        {"box": [0, 2, 0, 7, 4, 1]},
-        {"box": [0, 4, 0, 7, 16, 16]}
+        {"box": [0, 0, 3, 5, 2, 16], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 1, 6, 4, 16], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 8, 16, 16], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 1, 6, 4, 16]}},
-        {"id": "barrels", "box": {"box": [0, 0, 3, 5, 1, 16]}},
-        {"id": "chest", "box": {"box": [0, 2, 0, 7, 4, 1]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 7, 16, 16]}}
-      ]
+      "pinned": true
     },
     {
       "at": [0, 4, 1],
       "collision": [
-        {"box": [0, 0, 0, 4, 16, 8]},
-        {"box": [0, 0, 4, 16, 10, 8]},
-        {"box": [0, 10, 0, 16, 16, 6]},
-        {"box": [4, 0, 0, 16, 4, 6]}
+        {"box": [6, 0, 0, 16, 1, 5], "stage": "pistons", "until": "covers"},
+        {"box": [3, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
       "selection": [
-        {"box": [3, 1, 0, 16, 4, 6]},
-        {"box": [7, 0, 0, 16, 1, 5]},
-        {"box": [5, 0, 0, 7, 1, 6]},
-        {"box": [3, 4, 0, 16, 15, 7]}
+        {"box": [6, 0, 0, 16, 1, 5], "stage": "pistons", "until": "covers"},
+        {"box": [3, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [3, 1, 0, 16, 4, 6]}},
-        {"id": "pistons", "box": {"box": [7, 0, 0, 16, 1, 5]}},
-        {"id": "barrels", "box": {"box": [5, 0, 0, 7, 1, 6]}},
-        {"id": "chest", "box": {"box": [3, 4, 0, 16, 15, 7]}}
-      ]
+      "pinned": true
     },
     {
       "at": [1, 4, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 4, 6]},
-        {"box": [0, 0, 4, 16, 10, 8]},
-        {"box": [0, 10, 0, 16, 16, 6]}
+        {"box": [0, 0, 0, 7, 1, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 2, 6], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 0, 16, 4, 6]},
-        {"box": [0, 0, 0, 6, 1, 5]},
-        {"box": [6, 0, 0, 16, 1, 6]},
-        {"box": [0, 4, 0, 16, 15, 7]}
+        {"box": [0, 0, 0, 7, 1, 5], "stage": "pistons", "until": "barrels"},
+        {"box": [0, 0, 0, 16, 2, 6], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 0, 16, 4, 6]}},
-        {"id": "pistons", "box": {"box": [0, 0, 0, 6, 1, 5]}},
-        {"id": "barrels", "box": {"box": [6, 0, 0, 16, 1, 6]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 16, 15, 7]}}
-      ]
+      "pinned": true
     },
     {
       "at": [2, 4, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 4, 6]},
-        {"box": [0, 0, 4, 16, 10, 8]},
-        {"box": [0, 10, 0, 16, 16, 6]}
+        {"box": [0, 0, 0, 14, 2, 6], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 0, 16, 4, 6]},
-        {"box": [0, 0, 0, 14, 1, 6]},
-        {"box": [0, 4, 0, 16, 15, 7]}
+        {"box": [0, 0, 0, 14, 2, 6], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 0, 16, 4, 6]}},
-        {"id": "barrels", "box": {"box": [0, 0, 0, 14, 1, 6]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 16, 15, 7]}}
-      ]
+      "pinned": true
     },
     {
       "at": [3, 4, 1],
       "collision": [
-        {"box": [0, 0, 0, 16, 4, 6]},
-        {"box": [0, 0, 4, 16, 10, 8]},
-        {"box": [0, 10, 0, 16, 16, 6]}
+        {"box": [1, 0, 0, 16, 2, 6], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 0, 16, 4, 6]},
-        {"box": [1, 0, 0, 16, 1, 6]},
-        {"box": [0, 4, 0, 16, 15, 7]}
+        {"box": [1, 0, 0, 16, 2, 6], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 16, 4, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 16, 16, 7], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 0, 16, 4, 6]}},
-        {"id": "barrels", "box": {"box": [1, 0, 0, 16, 1, 6]}},
-        {"id": "chest", "box": {"box": [0, 4, 0, 16, 15, 7]}}
-      ]
+      "pinned": true
     },
     {
       "at": [4, 4, 1],
       "collision": [
-        {"box": [0, 0, 0, 6, 4, 6]},
-        {"box": [0, 0, 4, 6, 10, 8]},
-        {"box": [0, 10, 0, 6, 16, 6]},
-        {"box": [4, 0, 0, 6, 16, 8]}
+        {"box": [0, 0, 0, 4, 2, 4], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 6, 3, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 8, 16, 7], "stage": "chest"}
       ],
       "selection": [
-        {"box": [0, 1, 0, 6, 3, 6]},
-        {"box": [0, 0, 0, 4, 1, 4]},
-        {"box": [0, 3, 0, 6, 15, 7]}
+        {"box": [0, 0, 0, 4, 2, 4], "stage": "barrels", "until": "covers"},
+        {"box": [0, 0, 0, 6, 3, 6], "stage": "covers", "until": "chest"},
+        {"box": [0, 0, 0, 8, 16, 7], "stage": "chest"}
       ],
-      "controls": [
-        {"id": "covers", "box": {"box": [0, 1, 0, 6, 3, 6]}},
-        {"id": "barrels", "box": {"box": [0, 0, 0, 4, 1, 4]}},
-        {"id": "chest", "box": {"box": [0, 3, 0, 6, 15, 7]}}
-      ]
+      "pinned": true
     }
   ]
 }

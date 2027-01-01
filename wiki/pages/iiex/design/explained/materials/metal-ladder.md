@@ -1,138 +1,101 @@
 ---
 public: true
 mods: [iiex]
-stage: "The workshop"
-order: 20
+stage: "Foundations"
+order: 110
 ---
 
 # Metal ladder
 
-Three of the metals on this ladder are the same element with different amounts of carbon in it. Which of them a smith could
-have, and when, was decided by what furnaces could melt. How each grade is made in the game is in the [iron grades guide](/preview/iiex/mechanics/iron-grades/).
-This page is about why they come in that order, and what an alloy is.
+Pig iron, cast iron, wrought iron and steel are all iron, and what sets them apart is mostly how much carbon is in them. Which of them people could make, and when, depended on what their furnaces could melt. This page is about how one metal led to the next, and which steps of that ladder are in the game. The table on [iron grades](/current/iiex/mechanics/iron-grades/) shows how you make each of ours, and the guide to the [puddling furnace](/current/iiex/guide/puddlingfurnace/) goes through the step from pig iron to wrought iron.
 
-![A sword of the Late Bronze Age, City of Prague Museum, its hilt cast with spirals. Bronze is copper and tin, each smelted from its own ore, melted together in proportion and cast (Swank p. 1). Founded to shape, it needs no forging at all.](images/explained-metal-ladder-bronze-sword.jpg)
-![Coalport Bridge over the Severn, arches of cast iron. Cast iron pours like bronze but breaks in tension: about 7 tons a square inch (Fairbairn Iron p. 230) against about 22.5 for wrought plate (Fairbairn Iron p. 245). Under load from above, as in an arch, it is at its strongest.](images/explained-metal-ladder-cast-bridge.jpg)
+## Iron with more or less carbon
 
-![What separates the irons, on the iron-carbon diagram of 1907 (Campbell p. 312, Fig. XV-H), with Bauerman's three classes over it and the game's grades as red lines. Left to right is more carbon; up is hotter. The upper line is where the metal is wholly liquid. It falls from 1600 C for pure iron to about 1130 C near 4.3% carbon: cast iron melts in a fire that leaves wrought iron solid, and that one slope sets most of the ladder's order.](images/explained-metal-ladder-carbon.jpg)
+Hilary Bauerman, who wrote a handbook on iron making around 1870, says that iron is used "under three several states", and that the difference is "mainly due to differences in the quantity of carbon present" (Bauerman p. 3).
 
-## Iron, three times over
+Cast iron has the most, from 2 to 6 parts in a hundred. It melts easily and fills a mold, but it is hard and breaks rather than bends. Wrought iron has almost none, never more than a quarter of one part in a hundred. It is soft and tough, and an ordinary furnace can't melt it, but at a white heat two pieces of it can be pressed into one, which is called welding. Steel lies between the two. You can harden it by heating it and cooling it quickly, and wrought iron stays soft when you do the same (Bauerman pp. 3-4).
 
-Iron "is employed in the arts under three several states", and the differences are "mainly due to differences in the quantity of
-carbon present" (Bauerman p. 3). Each class has its own use because of what it will and will not do.
+Very little carbon does a lot. With a third of one part in a hundred, a hardened steel point scratches glass. With two thirds it is good enough for common cutting tools, and with one part it is nearly as hard as steel gets. Beyond that it mostly becomes more brittle (Campbell p. 23).
 
-Wrought iron holds never more than 0.25% carbon. It is soft and tenacious, "infusible" in an ordinary furnace, and joined by
-welding at a white heat (Bauerman p. 4). Cast iron holds between 2% and 6%, is hard and comparatively brittle, and melts readily
-into a mould (Bauerman pp. 3-4). Steel lies between them, and its mark is that it can be hardened or softened at will by quenching
-and tempering (Bauerman p. 4).
+There was no sharp line between them. John Percy, who taught metallurgy in London, quotes an account in which soft iron passes into steel in a way "so gradual and insensible, that it is impossible to pronounce where one ends and the other begins" (Percy p. 112).
 
-The boundary is not sharp. In the quoted account Percy gives, the passage from steely iron into steel is "so gradual and insensible,
-that it is impossible to pronounce where one ends and the other begins" (Percy p. 112). The names were trade names for ranges.
+Carbon also decides how hot the fire has to be. In a diagram from 1907, pure iron melts at 1,600 degrees, iron with 3 parts of carbon in a hundred at about 1,240, and iron with 4 parts at about 1,160 (Campbell p. 312). So a fire that turns cast iron into a liquid leaves wrought iron solid, and most of this story follows from that.
 
-![Wrought iron under the microscope, along the bar: a drawing and a photograph at 100 diameters. The dark streaks are slag, drawn out by forging, which is what a fractured bar shows as fibre. The iron was never liquid, so its slag stayed in it and was drawn out with the bar.](images/explained-metal-ladder-wrought-section.jpg)
+## Iron that was hammered
 
-![What carbon does inside steel (Campbell Fig. XV-B, No. 4, described p. 300). Slowly cooled steel shows pearlite: thin alternate plates of soft iron, called ferrite, and of cementite, a hard compound of iron and carbon, "an intimate mixture" that is no compound itself (Campbell p. 297). More carbon means more of the hard plates. Quenched, the carbon is held in a harder form instead.](images/explained-metal-ladder-pearlite.jpg)
+The first iron makers never saw their iron run. They needed a small furnace, charcoal and an ore that gave up its iron easily, and Bauerman calls it "one of the simplest of all metallurgical operations" (Bauerman p. 5). What came out was a spongy lump, called a bloom, and it had to be hammered into something useful.
 
-Carbon in small amounts is enormously effective. A quenched point with a third of one percent scratches glass, two-thirds makes
-common cutting tools, and at one percent the hardness nears its limit; beyond that brittleness rises so fast that the use of the metal is
-limited (Campbell p. 23). Percy's account puts maximum hardness with maximum tenacity at 1.0% to 1.5% (Percy p. 112).
+That is the bloomery of the base game, and the bloom that you work on the anvil there. We left both as they are, and the iron you get from them is our wrought iron too.
 
-## Why the order is what it is
+Since such iron was never liquid, the slag, the molten waste of the ore, never quite left it. Hammering squeezed out a part and drew the rest into long threads, and you can still see them in a bar under the microscope.
 
-![The ladder in the order it was climbed, with what each rung needed and where the game has it. Each new metal is a new way of getting heat or carbon where it had not been before. Sources are in the text below; the two lower rows are planned.](images/explained-metal-ladder-order.png)
+![Wrought iron cut along the bar and seen under the microscope, in a drawing and in a photograph. The dark streaks are threads of slag.](images/explained-metal-ladder-wrought-section.jpg)
 
-**Bronze, and iron without melting.** A bloomery makes iron in "one of the simplest of all metallurgical operations": a small furnace,
-charcoal and easily reduced ore (Bauerman p. 5). Bronze takes two smeltings and skilled mould work (Swank p. 1). The iron comes out as
-a spongy lump that is hammered, never poured (Bauerman p. 6).
+## Iron that ran
 
-**Cast iron.** As furnaces grew taller the metal stayed longer in contact with the fuel, took up carbon, and more of it ran out molten
-(Bauerman p. 7). Pig has been known from time immemorial, but its systematic use for founding cannot be traced with certainty
-before the end of the fifteenth century (Bauerman p. 9). Coke replaced charcoal in the blast furnace with Darby, 1735 (Bauerman p. 10).
+In the Middle Ages furnaces grew taller. The iron took longer to come down through one, lay against the hot charcoal all that time, and took up more carbon from it. Now it melted, and more and more of it ran out as a liquid (Bauerman p. 7). This is pig iron.
 
-**Steel by carbon added.** The old way starts from wrought bar. Bars packed in charcoal in a closed chest take up carbon through the solid
-metal, come out as blister steel, and are hardest outside (Fairbairn Iron p. 208). In 1740 Huntsman at Sheffield melted it in pots
-and cast it (Swank p. 54), which is why a crucible steel is one piece of even metal.
+People had seen iron run before, but they only began to cast things from it regularly towards the end of the fifteenth century, as far as Bauerman could trace it (Bauerman p. 9). In 1735 Abraham Darby of Coalbrookdale learned to run a blast furnace on coke instead of charcoal (Bauerman p. 10).
 
-![A crucible steel furnace in section (Fairbairn Iron p. 208, Fig. 66). Pot c stands in the fuel on grate g; a is the stack, b the loose cover through which the pots go in and out. Melting in a closed pot made one even metal of the blister bars, a potful at a time.](images/explained-metal-ladder-crucible-fig66.jpg)
+Now a big piece of iron could be poured in one go, where a smith would have had to weld it together out of many small ones. The price was that it broke. Pulled apart, cast iron held about 1.1 tonnes on each square centimeter (Fairbairn Iron p. 230), and wrought iron plate about 3.5 (Fairbairn Iron p. 245). So it was best used where the load only pressed on it, as in the arch of a bridge.
 
-**Wrought iron in quantity.** Cort's puddling of 1784 replaced the open fire of the forge with a reverberatory furnace (Bauerman p. 10),
-so that pig was worked on a hearth apart from the fuel. See [puddling](../practices/puddling.md) and the
-[reverberatory furnace](../machines/reverberatory-furnace.md).
+![Coalport Bridge over the Severn in England. The arches are cast iron, and the weight of the road presses them together.](images/explained-metal-ladder-cast-bridge.jpg)
 
-**Steel by carbon taken out.** Bessemer's 1856 paper blew air through molten pig, one to five tons a charge (Bessemer p. 157). Blowing
-leaves the metal short of carbon, and his patent of 1855 already covered putting carbon back with molten pig (Bessemer p. 258). Bauerman,
-writing while it was new, calls the product "admirably adapted for use in railway and other engineering work in place of wrought iron" (Bauerman p. 11).
-The open hearth followed, with Siemens's experiments from 1861 and his works in 1865 (Swank pp. 419-420).
+Our [blast furnace](../machines/blast-furnace.md) makes pig iron, on charcoal or on coke. You can pour big plain parts straight from it, but most of it goes on to other furnaces. The [cupola](../machines/cupola.md) melts it again, together with scrap, and gives cast iron, which is what most machine parts are poured from. You can't forge either of them. If you put a pig under a helve hammer, it breaks into chunks.
 
-![A Bessemer converter at Kelham Island Museum, Sheffield. Used at Workington until 1975, and by the museum's account one of only three left in the world.](images/explained-metal-ladder-bessemer.jpg)
+## Getting the carbon out again
 
-## What an alloy is
+With tall furnaces there was plenty of iron that could be poured and not enough that could be forged. To make the one into the other, the carbon had to come out. This was done in an open fire at the forge, until Henry Cort brought in the puddling furnace in 1784 (Bauerman p. 10). There the fuel burned at one end and the iron lay in a bath at the other, so that only the flame touched it.
 
-Bauerman uses the word for carbon itself: iron "alloyed with a maximum" of carbon is cast iron (Bauerman p. 3). Carbon was singled out
-because "a given content of carbon will confer greater hardness and strength, with less accompanying brittleness, than any other
-element", with exceptions in hard steels made by manganese, chromium or tungsten (Campbell p. 344).
+While the carbon burned away, the iron needed more and more heat to stay liquid, and the furnace couldn't give it. The bath "becomes viscous, then pasty, and finally is worked into balls" (Campbell p. 85). The puddler stirred it, gathered it up, and sent the balls to the hammer.
 
-Those exceptions are the alloy steels. Manganese is the odd one: above about 1.5% to 2% the metal grows brittle and nearly worthless, and
-only at 6% or 7% and more does it become extremely hard and, strangely, tougher when quenched (Campbell p. 354). Nickel gives high elastic
-limit and toughness under shock for armour and forgings (Campbell p. 23). Tungsten was in patents by 1857 (Percy p. 192).
+Ours works in the same way, and you can see it in the numbers. The [puddling furnace](../machines/reverberatory-furnace.md) runs at 1,400 degrees. Pig iron melts at 1,150 and wrought iron at 1,482, so your pigs melt on the bed, and later the same metal stiffens in the same heat, until you can roll it into balls with the bar. The page on [puddling](../practices/puddling.md) tells more about that work.
 
-These elements arrive as iron-rich reagents, not as pure metal. The spiegeleisen used in England seldom exceeded 9% manganese (Bessemer p. 273),
-and the first ferromanganese, from a reverberatory gas furnace, ran 20% to 25% (Bessemer p. 288).
+## Steel from both sides
 
-## Period basis, and what is the game's own
+Since steel lies between wrought and cast iron, you can get to it from either end.
 
-- Period: three irons set apart by carbon, each made by a different route (Bauerman pp. 3-4). The game keeps them as separate
-  materials, each from its own furnace: pig and cast iron from the blast furnace and cupola, wrought iron from the puddling furnace, as
-  in the [blast furnace practice](../practices/running-a-blast-furnace.md).
-- Period: though other elements count, "the carbon usually determines the class in which the material belongs" (Campbell p. 344). The game has no
-  carbon figure on a metal. The grade is the metal's identity: a machine accepts it or refuses it.
-- The game's own: the ladder as a set of promises. Pig iron promises nothing and is only a feedstock. Cast iron can be poured and will
-  shatter in tension, so it builds the low-pressure machines. Wrought iron can be forged and passes for pressure work. A metal that promised
-  nothing new would not be on the ladder.
-- The game's own: bronze comes before iron because the base game puts it there. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-  The books do not agree that this was the real order; see below.
-- The game's own: blister and shear steel are the base game's and are left as they are. Crucible steel adds one step above them for the
-  length of a tool's life. It is planned to gain a smithing route; no survival route makes its tools today.
-- The game's own: planned, an alloy inherits the grade of the steel it is made from, so manganese steel made on a Bessemer base carries a
-  lower pressure limit than the same steel on an open-hearth base. It is a penalty and not a refusal. The books do not state such a rule.
+The older way starts from wrought iron and puts carbon in. Bars were packed in charcoal in a closed chest and kept hot. The carbon went into the solid metal from the outside, so the bars came out hardest on the outside, and only a few things, such as files and shovels, could be made of them as they were (Fairbairn Iron p. 208). This was called blister steel. The base game has it, with the chest and the charcoal, and there you hammer it out on the anvil to get proper steel.
 
-## The numbers
+Benjamin Huntsman, a clockmaker in Sheffield, went one step further in 1740 (Swank p. 54). In his process, blister steel was broken up, melted in closed pots and cast, and the whole piece came out alike. It is called crucible steel, after the pots.
 
-No carbon figure is simulated: these are the targets that fix each metal's character (see [how the numbers are scaled](../../foundations/how-we-scale.md)).
-Masses follow the drawn shape ([scale and units](../../foundations/scale-and-units.md)) and belong to the item pages. "Planned" is a value in design; others are in the game now.
+![A furnace for crucible steel, cut through the middle. The pot c stands in the burning fuel on the grate g, and the smoke goes off to the chimney a. The loose cover b is lifted to put the pot in and take it out (Fairbairn Iron p. 208, Fig. 66).](images/explained-metal-ladder-crucible-fig66.jpg)
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Wrought iron, carbon | Never more than 0.25% (Bauerman p. 4) | Not scaled | Under 0.1% |
-| Cast iron and pig, carbon | 2% to 6% (Bauerman p. 3) | Inside the period range | Cast about 3.0%, pig about 4.0% |
-| Crucible steel, carbon | Maximum hardness and tenacity at 1.0% to 1.5% (Percy p. 112) | Inside the period range | About 1.2% |
-| Shear steel, carbon | None found | The game's own | About 0.8% |
-| Mild steel, carbon | Nearer malleable iron, no figure (Bauerman p. 5) | The game's own | Planned about 0.2%, Bessemer and open-hearth |
-| Melting, pig iron | About 1160 C at 4.0%, read from the diagram (Campbell p. 312) | The game's own value, close to the diagram | 1150 C |
-| Melting, cast iron | About 1240 C at 3.0%, read from the diagram (Campbell p. 312) | The game's own value, a little under the diagram | 1200 C |
-| Melting, crucible steel | About 1440 C at 1.2%, read from the diagram (Campbell p. 312) | The game's own value, at the diagram's pure iron | 1600 C |
-| Cast iron in tension | About 7 tons a sq in (Fairbairn Iron p. 230) | Not a stat | Cast parts only; it builds the low-pressure machines |
-| Wrought plate in tension | Mean 22.5 tons a sq in with the fibre (Fairbairn Iron p. 245) | Not a stat | Passes for pressure work and boilers |
-| Cast iron, crushing against tension | 4.5 to 6.7 times, by iron (Fairbairn Iron p. 227) | Not a stat | Machine beds and frames |
-| Tool durability, crucible steel | None found | The game's own, a first number | 3300 against 2600 for the top preset |
-| Manganese steel, manganese | Above 6% or 7% (Campbell p. 354) | The game's own target | Planned about 12.5% |
-| Spiegeleisen, manganese | Seldom over 9% in England (Bessemer p. 273) | Period figure | Planned low, about 4.5% carbon, dose about 10% of a heat |
-| Tin bronze | None in the iron books | The base game's | About 88% copper, 12% tin |
+The newer way starts from pig iron and takes carbon out, but this time the metal stays liquid to the end. In 1856 Henry Bessemer told how he blew air through molten pig iron, and Bauerman, who saw the first years of it, already calls the new metal "admirably adapted for use in railway and other engineering work in place of wrought iron" (Bauerman p. 11). In 1865 William Siemens began to build a works for a second process, in which the steel was melted on an open bed, as in a puddling furnace, but in a much hotter one (Swank p. 420).
 
-## Open, and what you can tell us
+![A Bessemer converter outside the Kelham Island Museum in Sheffield. The pig iron was poured in at the top, and the air came in through the bottom.](images/explained-metal-ladder-bessemer.jpg)
 
-The order at the bottom of the ladder is disputed in the books here. Swank reports Percy arguing from the furnace that "the age of iron would have
-preceded the age of bronze", the bloomery being a much simpler thing than two smeltings and a founder's mould, and discredits a bronze age before iron
-(Swank p. 1). The game follows the base game's bronze first. The books at hand also give no date for shear steel. If you know a source on which came first
-in a given region, or on when shear steel was first made, we would like to read it.
+## Was there bronze before iron?
+
+In the game there is, because the base game begins with copper and bronze and we build on it. The books we have aren't so sure.
+
+Percy thought it should have been the other way round. For iron, he said in 1885, you only have to heat the ore strongly with charcoal. For bronze you have to smelt copper and tin separately, melt them together in the right amounts, and then know how to make a mold. So it seemed reasonable to him "that the age of iron would have preceded the age of bronze" (Swank p. 1). James Swank, who quotes him, didn't believe in a bronze age before iron either.
+
+Percy was judging by the furnaces, and Swank by old writings and by what had been dug up in his time. If you know a good newer book about which came first in some part of the world, we would like to read it.
+
+## What we left out
+
+Our metals don't carry a number for their carbon. A metal is what its name says, and a pattern or a machine either takes it or doesn't. So there is no iron that is nearly steel, as there was in Percy's time.
+
+You also can't spoil a grade. Real pig iron differed from furnace to furnace, and a founder had to know what he was buying. Ours is the same wherever it was made, and all cast iron is alike too. Only wrought iron comes in better and worse, because it gets better each time it is piled and welded, and the page on [shingling and piling](../practices/shingling-and-piling.md) is about that.
+
+## The real metals and ours in figures
+
+| | Real metals | Ours |
+|---|---|---|
+| **Pig iron** | 2 to 6 parts of carbon in a hundred (Bauerman p. 3), melts at about 1,160 C with 4 parts (Campbell p. 312) | melts at 1,150 C, from the blast furnace |
+| **Cast iron** | the same metal, melted again and poured, melts at about 1,240 C with 3 parts (Campbell p. 312) | melts at 1,200 C, from the cupola |
+| **Wrought iron** | up to 0.25 parts (Bauerman p. 4), pure iron melts at 1,600 C (Campbell p. 312) | the base game's iron, melts at 1,482 C |
+| **Blister steel** | bars baked in charcoal (Fairbairn Iron p. 208) | the base game's |
+| **Crucible steel** | hardest and toughest with 1 to 1.5 parts (Percy p. 112) | not in the game yet |
+
+## What comes after it
+
+Crucible steel is planned for Alpha 2, and it will be the best steel you can make in this mod. The page on [cementation and crucible steel](../practices/crucible-and-cementation-steel.md) shows how it was made. Bessemer's converter and Siemens' open bed belong to the steel mod that is to follow this one.
 
 ## Picture credits
 
-- [Sword, Late Bronze Age, City of Prague Museum](https://commons.wikimedia.org/wiki/File:Sword,_Late_Bronze_Age,_City_of_Prague_Museum,_175563.jpg): Zde, CC BY-SA 4.0, cropped.
-- [Coalport Bridge](https://commons.wikimedia.org/wiki/File:Coalport_br1.jpg): Peterlewis at English Wikipedia, public domain, cropped.
-- Fig. XV-H, with labels drawn over the plate from Bauerman p. 3 and the game's targets: Campbell, The Manufacture and Properties of Iron and Steel, p. 312, [Library page](/library/manufactureprop00camprich/).
 - [Puddled iron, longitudinal section](https://commons.wikimedia.org/wiki/File:Puddled_iron_Longitudinal_direction_metallography.PNG): Albert Sauveur, public domain.
-- Fig. XV-B, No. 4: Campbell, The Manufacture and Properties of Iron and Steel, described at Campbell p. 300, cropped, [Library page](/library/manufactureprop00camprich/).
-- The order of the ladder: drawn for this page from Swank pp. 1, 54 and 419, Bauerman pp. 3-10, Fairbairn Iron p. 208, Bessemer p. 157 and Campbell p. 354.
+- [Coalport Bridge](https://commons.wikimedia.org/wiki/File:Coalport_br1.jpg): Peterlewis at English Wikipedia, public domain, cropped.
 - Fig. 66: Fairbairn, Iron, its History, Properties and Processes of Manufacture, p. 208, cropped, [Library page](/library/ironitshistoryp00fairgoog/).
 - [Bessemer Converter, Kelham Island Industrial Museum](https://commons.wikimedia.org/wiki/File:Bessemer_Converter_-_Kelham_Island_Industrial_Museum.jpg): cooldudeandy01, CC BY 2.0.

@@ -165,7 +165,7 @@ describe("::plant", () => {
     const plant = fresh();
     const { html } = await render('::plant{page="Nowhere" recording="starter"}', plant);
     expect(plant.errors).toHaveLength(1);
-    expect(plant.errors[0]).toContain('page "Nowhere" is not in steelmaking.drawio');
+    expect(plant.errors[0]).toContain('page "Nowhere" is not in ppex-setups.drawio');
     expect(html).not.toContain("<figure");
   });
 
@@ -384,7 +384,7 @@ describe(":plant", () => {
       plant
     );
     expect(plant.errors).toEqual([]);
-    expect(html).toContain("<p>The boiler holds 3.1 atm under 5 atm.</p>");
+    expect(html).toContain("<p>The boiler holds 2.1 atm under 4 atm.</p>");
   });
 
   // Fails if a value is set at any decimals but its unit's: 2 for l/s and L, 1 for C, 3 for atm and the rest.
@@ -410,7 +410,7 @@ describe(":plant", () => {
       { text: "32.26 l/s" },
       { text: "106.9 C" },
       { text: "Steam" },
-      { text: "3.511 atm" },
+      { text: "2.511 atm" },
       { text: "0.751" }
     ]);
   });
@@ -496,7 +496,7 @@ describe("build with a plant directive", () => {
   it("collects a stale number as an error and main exits 1", async () => {
     const workspace = path.join(temp, "stale");
     await cp(plantWorkspace, workspace, { recursive: true });
-    const file = path.join(workspace, "legacy/docs/steelmaking.drawio");
+    const file = path.join(workspace, "wiki/drawings/ppex-setups.drawio");
     await writeFile(file, swap(await readFile(file, "utf8"), "32l/s steam out", "33l/s steam out"));
     const { result, opts } = await buildFixture(workspace, "stale");
     expect(result.errors).toHaveLength(1);

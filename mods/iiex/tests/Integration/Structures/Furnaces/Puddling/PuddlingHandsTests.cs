@@ -350,6 +350,32 @@ public class PuddlingHandsTests {
     Assert.Same(furnace, fire.ResolveOwningAnchor());
   }
 
+  // Fails when the complete line is told before the block's own actions are asked (mutant: TryTellComplete moved to
+  // the head of ClickPipeline.Answer).
+  [Fact]
+  public void The_gesture_on_a_finished_furnaces_door_moves_the_leaf() {
+    var (furnace, rig) = Built("n", false);
+    rig.Complete();
+    Assert.True(furnace.StructureComplete);
+    TestPlayer player = rig.World.Player();
+    player.ActiveSlot.Itemstack = null;
+    player.Entity.Controls.CtrlKey = true;
+    player.Entity.Controls.ShiftKey = true;
+    bool open = furnace.MainDoorOpen;
+
+    ((IFillerInteractionTarget)furnace.Block).OnFillerInteractStart(
+      rig.World.World,
+      player.Player,
+      new BlockSelection {
+        Position = Origin.Copy(),
+        SelectionBoxId = BlockPuddlingHearth.MainDoorControl,
+      },
+      Origin.UpCopy(2)
+    );
+
+    Assert.Equal(!open, furnace.MainDoorOpen);
+  }
+
   // Fails when a legend takes the part of either hand.
   [Theory]
   [InlineData(Roof, true)]

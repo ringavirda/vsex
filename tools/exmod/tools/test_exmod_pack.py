@@ -48,6 +48,10 @@ function Invoke-Test($Argv) {
   if (-not $env:TEST_NO_SNAPSHOT) {
     New-Item -ItemType Directory -Force (Join-Path $RepoRoot 'released') | Out-Null
     Set-Content (Join-Path $RepoRoot "released/$env:TEST_WRITE.json") "$env:TEST_SNAPSHOT"
+    if ($env:TEST_BENEATH) {
+      New-Item -ItemType Directory -Force (Join-Path $RepoRoot 'released/stages') | Out-Null
+      Set-Content (Join-Path $RepoRoot "released/stages/$env:TEST_WRITE.json") "$env:TEST_BENEATH"
+    }
   }
 }
 """
@@ -220,6 +224,20 @@ ConvertTo-Json -Compress -InputObject @($global:Cake)
         self.assertEqual("one\n", self.read("released/iiex-0.7.0.json"))
         self.assertEqual("two\n", self.read("released/iiex-0.7.0.2.json"))
 
+    def test_a_snapshot_s_files_in_folders_beneath_it_are_kept_by_the_same_rules(self):
+        # Fails if an unchanged copy beneath the folder is kept, a changed one is dropped with the unchanged
+        # codes, or a pack after that takes a name a file beneath already has.
+        self.manifest({"iiex": self.mod("iiex", "0.7.0")}, shippedCodes=["codes.txt"],
+                      releaseSnapshot={"folder": "released", "env": "TEST_WRITE", "filter": "F"})
+        self.zip("iiex_0.7.0.zip", "iiex")
+        stages = os.path.join(self.repo, "released", "stages")
+        for beneath, kept in (("a", [""]), ("a", [""]), ("b", ["", ".2"]), ("c", ["", ".2", ".3"])):
+            threw, _ = self.pack(TEST_SNAPSHOT="one", TEST_BENEATH=beneath)
+            self.assertIsNone(threw)
+            self.assertEqual(sorted(f"iiex-0.7.0{n}.json" for n in kept), sorted(os.listdir(stages)))
+        self.assertEqual("b\n", self.read("released/stages/iiex-0.7.0.2.json"))
+        self.assertFalse(os.path.exists(os.path.join(self.repo, "released", "iiex-0.7.0.3.json")))
+
     def test_a_pack_fails_when_the_snapshot_tests_write_nothing(self):
         # Fails if a filter that matches no test passes as a record.
         self.manifest({"iiex": self.mod("iiex", "0.7.0")}, shippedCodes=["codes.txt"],
@@ -347,6 +365,40 @@ ConvertTo-Json -Compress -InputObject @{{ threw = $threw; cake = @($global:Cake)
         self.zip("a_1.1.0.zip", "a", into=os.path.join(self.repo, "dist", "Releases", "1.22.0"))
         self.assertEqual("FAIL not in its history: 1.1.0", self.shipped_rows()["a"])
 
+    def test_release_asks_for_no_heading_that_is_unreleased_or_a_dev_version(self):
+        # Fails if a heading that says Unreleased or a -dev version counts as the last release, or the release
+        # below it is no longer asked for.
+        self.manifest({"a": self.mod("a", "0.8.0", history=["h.txt"])})
+        log = os.path.join(self.repo, "mods", "a", "CHANGELOG.md")
+        released = "## [0.7.0] - 2026-10-05\n"
+        for unreleased in ("## [0.8.0] - Unreleased\n", "## [0.8.0-dev.1] - 2026-12-29\n"):
+            touch(log, unreleased + released)
+            touch(os.path.join(self.repo, "h.txt"), "# a 0.7.0\n")
+            self.assertEqual("PASS 1 version(s) in its history", self.shipped_rows()["a"], unreleased)
+            touch(os.path.join(self.repo, "h.txt"), "# a 0.6.0\n")
+            self.assertEqual("FAIL not in its history: 0.7.0", self.shipped_rows()["a"], unreleased)
+        touch(log, "## [0.8.0] - 2026-12-30\n" + released)
+        self.assertEqual("FAIL not in its history: 0.8.0", self.shipped_rows()["a"])
+
+    def test_release_fails_a_tagged_version_left_out(self):
+        # Fails if the tags are not read, a preview's tag stands above its release's, another mod's tag counts, or
+        # firstVersion does not hold for a tag.
+        entry = self.mod("a", "0.8.0", history=["h.txt"])
+        self.manifest({"a": entry})
+        touch(os.path.join(self.repo, "mods", "a", "CHANGELOG.md"), "## [0.8.0] - Unreleased\n")
+        touch(os.path.join(self.repo, "h.txt"), "# a 0.7.0\n")
+        self.shipped_rows()
+        git = ["git", "-C", self.repo, "-c", "user.name=t", "-c", "user.email=t@t"]
+        subprocess.run([*git, "commit", "-q", "--allow-empty", "-m", "x"], check=True)
+        for tag in ("a/v0.7.0", "b/v0.9.0"):
+            subprocess.run([*git, "tag", tag], check=True)
+        self.assertEqual("PASS 1 version(s) in its history", self.shipped_rows()["a"])
+        for tag in ("a/v0.8.0", "a/v0.8.0-preview.1"):
+            subprocess.run([*git, "tag", tag], check=True)
+        self.assertEqual("FAIL not in its history: 0.8.0", self.shipped_rows()["a"])
+        self.manifest({"a": {**entry, "firstVersion": "0.9.0"}})
+        self.assertEqual("PASS 1 version(s) in its history", self.shipped_rows()["a"])
+
     def test_release_takes_no_heading_below_the_first_version(self):
         # Fails if firstVersion is not read.
         self.manifest({"a": self.mod("a", "0.7.0", "0.6.3", history=["h.txt"], firstVersion="0.7.0")})
@@ -358,7 +410,7 @@ ConvertTo-Json -Compress -InputObject @{{ threw = $threw; cake = @($global:Cake)
         # Fails if exmod.json's history path of a mod is wrong, or a mod's last release is in no file.
         self.repo = os.path.realpath(os.path.join(ROOT, "..", ".."))
         out = self.pwsh("""Get-ModManifests | ForEach-Object { "$($_.ModId)|$(Get-HistoryFault $_)" }""")
-        self.assertEqual(["exlib|", "iiex|", "bbm|"], out.stdout.split())
+        self.assertEqual(["exlib|", "iiex|", "bbm|", "ppex|", "smex|"], out.stdout.split())
 
     def test_the_listing_names_each_zip_from_an_output_folder_given_with_dot_segments(self):
         # Fails if a name is cut by the length of the folder as it was given.
@@ -564,10 +616,15 @@ class CakePackageTests(unittest.TestCase):
         touch(os.path.join(mod, "bin", "Release", "Mods", "mod", "publish", "a.dll"), "x")
         touch(os.path.join(self.tmp, "LICENSE"), "licence")
 
-    def package(self, target="Package", *extra):
+    def packed(self):
+        return os.path.join(self.tmp, "dist", "Releases", self.game, "a_1.0.0.zip")
+
+    def package(self, target="Package", *extra, home=None):
+        packages = os.environ.get("NUGET_PACKAGES", os.path.expanduser("~/.nuget/packages"))
+        env = dict(os.environ, **({"HOME": home, "NUGET_PACKAGES": packages} if home else {}))
         return subprocess.run([DOTNET, "run", "--project", os.path.join(ROOT, "pack"), "--", "--repo", self.tmp,
                                "--target=" + target, "--exclusive", *extra], capture_output=True, text=True,
-                              timeout=600)
+                              timeout=600, env=env)
 
     def samples(self, *names):
         """Adds built samples of those names to the manifest."""
@@ -608,6 +665,56 @@ class CakePackageTests(unittest.TestCase):
         out = self.package("Package", "--sample=s")
         self.assertNotIn("not trimmed", out.stdout)
         self.assertIn("leaving out later releases failed", out.stdout + out.stderr)
+
+    def test_a_mod_that_names_a_folder_of_this_machine_is_not_zipped(self):
+        # Fails if a file kind, the user's home, a spelling of the path or the names of a pdb's sources is not
+        # read, or a path that only ends like one of them is refused.
+        touch(os.path.join(self.tmp, "NOTICE"), "notice")
+        home = os.path.realpath(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home)
+        publish = os.path.join(self.tmp, "mods", "a", "bin", "Release", "Mods", "mod", "publish")
+        for name, content, held in (
+                ("a.dll", b"\x41" + self.tmp.encode() + b"/obj/a.pdb\0", self.tmp + "/obj/a.pdb"),
+                ("a.dll", b"x" + (home + "/a").encode("utf-16-le") + b"\0\0", home + "/a"),
+                ("a.dll", b"xx" + (home + "/a").encode("utf-16-le") + b"\0\0", home + "/a"),
+                ("a.pdb", b'{"documents":{"' + self.tmp.encode() + b'/*":"u"}}', self.tmp + "/*"),
+                (os.path.join("assets", "a", "b.json"), json.dumps({"k": home + "/c"}).encode(), home + "/c"),
+                ("a.deps.json", home.replace("/", "\\\\").encode(), home.replace("/", "\\\\"))):
+            with self.subTest(name=name, content=content):
+                path = os.path.join(publish, name)
+                before = open(path, "rb").read() if os.path.exists(path) else None
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "wb") as f:
+                    f.write(content)
+                out = self.package(home=home)
+                self.assertNotEqual(0, out.returncode)
+                self.assertIn(f"  {name}: {held}\n", out.stdout + out.stderr)
+                self.assertFalse(os.path.exists(self.packed()))
+                os.remove(path)
+                if before is not None:
+                    touch(path, before.decode())
+        touch(os.path.join(publish, "assets", "a", "b.json"), json.dumps({"k": "textures" + home + "/c"}))
+        out = self.package(home=home)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    def test_a_pdb_that_names_its_sources_in_full_is_not_zipped(self):
+        # Fails if the source names of a pdb, which it stores in parts, are not read.
+        touch(os.path.join(self.tmp, "NOTICE"), "notice")
+        built = os.path.join(self.tmp, "built")
+        touch(os.path.join(built, "S.cs"), "class S { int F() => 1; }")
+        touch(os.path.join(built, "S.csproj"),
+              '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework>'
+              '<EnableSourceLink>false</EnableSourceLink></PropertyGroup></Project>')
+        subprocess.run([DOTNET, "build", built, "-o", os.path.join(built, "out"), "-v:q"], check=True,
+                       capture_output=True, timeout=300)
+        pdb = os.path.join(built, "out", "S.pdb")
+        with open(pdb, "rb") as f:
+            self.assertNotIn(self.tmp.encode(), f.read())
+        shutil.copy(pdb, os.path.join(self.tmp, "mods", "a", "bin", "Release", "Mods", "mod", "publish", "a.pdb"))
+        out = self.package()
+        self.assertNotEqual(0, out.returncode)
+        self.assertIn(f"  a.pdb: {built}/S.cs\n", out.stdout + out.stderr)
+        self.assertFalse(os.path.exists(self.packed()))
 
     def test_a_packed_zip_holds_the_notice(self):
         # Fails if NOTICE is not copied into the stage folder.

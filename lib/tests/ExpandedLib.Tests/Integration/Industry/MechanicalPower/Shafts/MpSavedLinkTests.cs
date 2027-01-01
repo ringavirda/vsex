@@ -60,6 +60,30 @@ public class MpSavedLinkTests {
     Assert.False(written.HasAttribute("mpBeltFarX"));
   }
 
+  // Fails when either digit of the saved sizes is not held to 1..2: the read throws, and the game drops the entity.
+  [Theory]
+  [InlineData(31, 21)]
+  [InlineData(13, 12)]
+  [InlineData(0, 11)]
+  [InlineData(-5, 11)]
+  [InlineData(21, 21)]
+  public void A_belt_saved_with_a_size_no_pulley_has_is_read_at_the_nearest(
+    int saved,
+    int read
+  ) {
+    var tree = new TreeAttribute();
+    tree["mpBeltFarOff"] = new IntArrayAttribute([0, 2, 4]);
+    tree["mpBeltFromOff"] = new IntArrayAttribute([0, 0, 0]);
+    tree["mpBeltToOff"] = new IntArrayAttribute([0, 2, 4]);
+    tree.SetInt("mpBeltSizes", saved);
+    var belt = new BEBehaviorMpBelt(Entity(At));
+
+    belt.FromTreeAttributes(tree, new TestWorld().World);
+
+    Assert.Equal(new BlockPos(100, 62, -36, 1), belt.FarCell);
+    Assert.Equal(read, Saved(belt).GetInt("mpBeltSizes"));
+  }
+
   // Fails when a belt is read as fitted only by the older ints, or its ends are not read beside the new entity.
   [Fact]
   public void A_saved_belt_is_read_beside_the_entity_that_loads_it() {

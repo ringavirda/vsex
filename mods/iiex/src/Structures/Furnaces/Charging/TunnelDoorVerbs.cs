@@ -42,5 +42,6 @@ internal static class TunnelDoorVerbs {
     : click.Held?.Collectible is ItemTrowel
     && LiningCourse.OfPart(click.World.BlockAccessor, click.ClickedCell) != null
       ? ClickAnswer.Pass
+    : click is { Shift: true, Ctrl: true, Held: null } ? ClickAnswer.Pass
     : ClickAnswer.Taken;
 }

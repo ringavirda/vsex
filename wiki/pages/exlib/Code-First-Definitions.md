@@ -450,6 +450,9 @@ read time. A release the domain's order does not name is logged once as an error
 code of a shipped one, taken from the def's explicit variant groups less its own `skipVariants`; a def with a
 group sourced from a worldproperty contributes none, since its states are not known.
 
+`ExReleases.Ships("iiex", "later")` asks whether this process ships a release, for content that no def, page or
+asset file carries, such as a behaviour. It is false only while that release is later than the shipped one.
+
 Which release ships is decided, highest first, by the harness override, the `EXLIB_RELEASE` environment
 variable (`all` or a release name, read once per process, inherited by a server it starts) and the
 declaration. The test harness ships every release, so existing tests run unchanged; `TestWorld.LoadAsShipped`

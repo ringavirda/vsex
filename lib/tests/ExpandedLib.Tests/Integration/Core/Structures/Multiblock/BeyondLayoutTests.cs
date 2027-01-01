@@ -12,6 +12,7 @@ namespace ExpandedLib.Tests;
 
 /// <summary>A part a structure needs outside its layout counts, is listed and is owned through the
 /// block entity's two overrides; a layout cell out of the loaded world is not missing.</summary>
+[Collection("WorldState")]
 public class BeyondLayoutTests {
   /// <summary>A structure of the anchor and one brick, every layout cell satisfied.</summary>
   private static (
@@ -256,5 +257,41 @@ public class BeyondLayoutTests {
     machine.DriveMonitorTick();
 
     Assert.False(machine.StructureComplete);
+  }
+
+  // Fails when a block of another mod that throws ends the report or the outline (mutants: StandingName and
+  // OutlineColor asking the block itself).
+  [Fact]
+  public void A_block_that_throws_is_reported_and_outlined_all_the_same() {
+    var (world, machine, anchor) = Stand(new BlockPos(12175, 10, 0));
+    Block hostile = TestBlocks.Configure(
+      new ForeignAskTests.HostileBlock(),
+      "exlib:testtop",
+      4
+    );
+    world.Register(hostile);
+    ILogger? before = ExDefinitions.Logger;
+    var log = new RecordingLogger();
+    log.Expect(EnumLogType.Error, "exlib:testtop");
+    ExDefinitions.Logger = log;
+    try {
+      machine.Beyond = [Top(anchor.UpCopy(3)) with { Actual = world.Air }];
+      var (_, color, _) = Assert.Single(machine.IncompleteOutline());
+      Assert.Equal(ProjectionColors.Unknown, color);
+
+      machine.Beyond =
+      [
+        Top(anchor.UpCopy(3), "game:air") with
+        {
+          Actual = hostile,
+        },
+      ];
+      Assert.Equal(
+        [ExlibLang.StructureInthewayHeader, ExlibLang.StructureInthewayLine],
+        Report(world, machine)
+      );
+    } finally {
+      ExDefinitions.Logger = before;
+    }
   }
 }

@@ -1,15 +1,7 @@
-A shaft segment adds a little rotating mass of its own to whatever line it sits on,
-so a run of them rides jitter better without a dedicated flywheel to smooth it out. It runs
-north-south, east-west or straight up and down; a machine takes its drive from the two faces along
-its own shaft's axis.
+Cast iron shafts carry power from your water wheel to your machines. You can lay them north to south, east to west or straight up and down, and a machine connects to the end of the line. Each shaft also adds a little weight that keeps turning, so a long line runs a bit more evenly, even without a flywheel.
 
-A main shaft shows its own supports, the way vanilla's axle shows a stand against a wall: a wall box
-against a solid side, else a pedestal on a solid floor, else a hanger under a solid ceiling, with at least two
-shafts between supports on a run; a support stays where it was first drawn. No support stands over the shaft, pipe or port of the block beside it. A cell beside a machine port, a flywheel or a bevel junction shows none. When
-you take away the last thing that holds a stretch, the part without support falls and drops as items.
+A line needs something to rest on. If there's a solid block beside, under or over a shaft, it builds its own support there: a wall box on a wall, a pedestal on the floor or a hanger under the ceiling. You'll see at least two shafts between one support and the next, and there's none next to a machine, a flywheel or a bevel gear corner, or on a side where the next block has a shaft, pipe or port. If you take away the last block that holds part of the line, that part falls down and drops as items.
 
-Shafts laid round into a ring run when every turn agrees. A ring that cannot turn, through bevels set against each
-other or gears and belts whose ratios cannot agree, is not refused: the piece that closes it fits, and the ring stands
-still with each shaft reading "Jammed: a ring in this line cannot turn; take a piece of the ring out to free it" until a piece of the ring is taken off or broken.
+You can also lay shafts in a ring, as long as every part of it can turn. If bevel gears, gears or belts work against each other, the ring stands still, and its shafts say "Jammed: a ring in this line cannot turn; take a piece of the ring out to free it". Take out one piece, and the rest turns again.
 
 See [[Shaft power and the flywheel]].

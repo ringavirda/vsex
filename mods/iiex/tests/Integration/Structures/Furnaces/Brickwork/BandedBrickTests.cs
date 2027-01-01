@@ -221,6 +221,8 @@ public class BandedBrickTests {
         BlockFacing.EAST,
         BlockFacing.WEST
       );
+      // The strap of the brick beside it keeps the band of the course.
+      Set("iiex:bandedbrick-face-tier2-n", at.AddCopy(BlockFacing.EAST));
       BlockPos touching = Set(Lining, at.AddCopy(BlockFacing.NORTH));
       ((BlockBandedBrick)World.GetBlock(at)).OnNeighbourBlockChange(
         World.World,
@@ -560,13 +562,14 @@ public class BandedBrickTests {
       BlockPos at,
       int bands,
       TestPlayer? user = null,
-      bool hammer = true
+      bool hammer = true,
+      string code = "iiex:band"
     ) {
       var player = user ?? World.Player();
       if (hammer)
         HoldHammer(player);
       ItemStack stack = new(
-        World.World.GetItem(new AssetLocation("iiex:band")),
+        World.World.GetItem(new AssetLocation(code)),
         bands
       );
       player.ActiveSlot.Itemstack = stack;
@@ -987,6 +990,81 @@ public class BandedBrickTests {
       Assert.Equal(3, left);
     }
 
+    [Fact]
+    // Fails when a band asks the claim of the clicked brick alone (mutant: Changed returns the clicked cell only), or asks it
+    // without the game's word to the player (mutant: TestAccess for TryAccess in MayChange).
+    public void A_band_leaves_a_course_that_reaches_into_a_claim() {
+      BlockPos origin = Course(Lining, true, "XX");
+      var player = World.Player();
+      BlockPos far = origin.AddCopy(1, 0, 0);
+      World
+        .World.Claims.TryAccess(
+          player.Player,
+          Arg.Is<BlockPos>(p => p.Equals(far)),
+          EnumBlockAccessFlags.BuildOrBreak
+        )
+        .Returns(false);
+
+      int left;
+      string now;
+      try {
+        (left, now) = Band(origin, 3, player);
+      } finally {
+        World
+          .World.Claims.TryAccess(
+            player.Player,
+            Arg.Any<BlockPos>(),
+            EnumBlockAccessFlags.BuildOrBreak
+          )
+          .Returns(true);
+      }
+
+      Assert.Equal(Lining, now);
+      Assert.Equal(Lining, At(origin, 1, 0));
+      Assert.Equal(3, left);
+
+      (left, now) = Band(origin, 3, player);
+
+      Assert.NotEqual(Lining, now);
+      Assert.NotEqual(Lining, At(origin, 1, 0));
+    }
+
+    [Fact]
+    // Fails when a band asks the claims of the bricks it straps alone (mutant: Changed without the course).
+    public void A_band_asks_for_the_inner_brick_of_its_course() {
+      BlockPos origin = Course(Lining, false, "XXX", "XXX", "XXX");
+      var player = World.Player();
+      BlockPos inner = origin.AddCopy(1, 0, 1);
+      World
+        .World.Claims.TryAccess(
+          player.Player,
+          Arg.Is<BlockPos>(p => p.Equals(inner)),
+          EnumBlockAccessFlags.BuildOrBreak
+        )
+        .Returns(false);
+
+      int left;
+      string now;
+      try {
+        (left, now) = Band(origin, 3, player);
+      } finally {
+        World
+          .World.Claims.TryAccess(
+            player.Player,
+            Arg.Any<BlockPos>(),
+            EnumBlockAccessFlags.BuildOrBreak
+          )
+          .Returns(true);
+      }
+
+      Assert.Equal(Lining, now);
+      Assert.Equal(3, left);
+
+      (_, now) = Band(origin, 3, player);
+
+      Assert.NotEqual(Lining, now);
+    }
+
     private static readonly System.Lazy<Item> CrowbarItem = new(() =>
       CrowbarTool.In(World).Item
     );
@@ -1013,6 +1091,32 @@ public class BandedBrickTests {
         tool ?? new ItemStack(CrowbarItem.Value),
         seconds: seconds
       );
+
+    // The irons of the course codes that dropped since the count was started.
+    private static int Dropped(int from, string code) =>
+      World
+        .Drops.Skip(from)
+        .Where(d => d.Collectible.Code.ToString() == code)
+        .Sum(d => d.StackSize);
+
+    [Theory]
+    [InlineData("iiex:band")]
+    [InlineData("iiex:band-thin")]
+    // Fails when breaking one brick leaves the rest banded, so the parts of a split ring give a band each, or drops no band.
+    public void Breaking_a_ring_apart_gives_back_the_one_band(string band) {
+      BlockPos origin = Course(Lining, false, "XXX", "X.X", "XXX");
+      Assert.Equal(0, Band(origin, 1, code: band).Left);
+      TestPlayer player = Survivor();
+      int from = World.Drops.Count;
+
+      foreach ((int x, int z) in new[] { (1, 0), (0, 1), (2, 1), (1, 2) })
+        World.Accessor.BreakBlock(origin.AddCopy(x, 0, z), player.Player);
+      foreach ((int x, int z) in new[] { (0, 0), (2, 0), (0, 2), (2, 2) })
+        Crowbar(origin.AddCopy(x, 0, z), player);
+
+      Assert.Equal(Lining, At(origin, 0, 0));
+      Assert.Equal(1, Dropped(from, band) + Held(player, band));
+    }
 
     [Fact]
     // Fails when a crowbar leaves a banded ring banded, or the band the ring cost is not returned.

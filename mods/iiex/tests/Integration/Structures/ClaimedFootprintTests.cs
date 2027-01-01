@@ -1,3 +1,4 @@
+using ExpandedLib.Blocks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Networks.Pipes.Pumps;
@@ -86,11 +87,7 @@ public class ClaimedFootprintTests {
 
     Assert.Equal(
       foreign,
-      CellClaims.AnyForeign(
-        world.World,
-        at,
-        [new FillerCell(at.UpCopy(), false, null)]
-      )
+      LandClaims.AnyForeign(world.World, at, [at.UpCopy()])
     );
 
     void Claim(BlockPos cell, string? uid, int gid) =>

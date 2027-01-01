@@ -13,19 +13,41 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The shear's two casting kits, their patterns and the frame recipe and bench steps that take them.</summary>
+/// <summary>The shear's four casting kits, their patterns and the frame recipe and bench steps that take them.</summary>
 public class ShearCastingTests {
   private static readonly System.Reflection.Assembly Iiex =
     typeof(PatternItemDefinitions).Assembly;
 
   // Part to the units one piece holds and the pieces a pour yields.
   private static readonly Dictionary<string, (int Units, int Pieces)> Parts =
-    new() { ["soleplates"] = (3400, 1), ["bladestandard"] = (3665, 1) };
+    new() {
+      ["soleplates"] = (2220, 1),
+      ["bladestandard"] = (1435, 1),
+      ["sideframes"] = (1115, 1),
+      ["lever"] = (2510, 1),
+    };
 
   // The parts of a kit's drawing.
   private static readonly Dictionary<string, string[]> Kits = new() {
-    ["soleplates"] = ["SoleNest", "SoleMain", "SoleWest", "SoleGear"],
-    ["bladestandard"] = ["BladeStandard", "HousingNorth", "HousingSouth"],
+    ["soleplates"] = ["SoleJaw", "SoleDrive"],
+    ["bladestandard"] =
+    [
+      "BladeStandard",
+      "BackStandard",
+      "Pedestals",
+      "RestPostWest",
+      "RestPostEast",
+    ],
+    ["sideframes"] = ["MiddleFrame", "BackFrame", "TieWest", "TieEast"],
+    ["lever"] =
+    [
+      "Lever",
+      "Eccentric",
+      "ClutchSleeve",
+      "ClutchPlate",
+      "ClutchWeight",
+      "ClutchFork",
+    ],
   };
 
   public static TheoryData<string> PartNames() {
@@ -135,8 +157,8 @@ public class ShearCastingTests {
     return bill;
   }
 
-  // Fails when the frame recipe drops a casting or changes a count of the drawing's bill (3 bundles for its 24
-  // bolts, 12 rods, 1 turned rod), or stops giving the shear standing at stage 1.
+  // Fails when the frame recipe drops a casting or changes a count of the drawing's bill (5 bundles for its 37
+  // bolts, 2 rods, 2 turned rods), or stops giving the shear standing at stage 1.
   [Fact]
   public void The_frame_recipe_pays_the_drawings_castings_and_fittings() {
     JToken recipe = FormingRecipeDefinitions
@@ -148,9 +170,10 @@ public class ShearCastingTests {
       new Dictionary<string, int> {
         ["iiex:cast-shear-soleplates"] = 1,
         ["iiex:cast-shear-bladestandard"] = 1,
-        ["iiex:bolt"] = 3,
-        ["game:rod-*"] = 12,
-        ["iiex:turnedrod-iron"] = 1,
+        ["iiex:cast-shear-sideframes"] = 1,
+        ["iiex:bolt"] = 5,
+        ["game:rod-*"] = 2,
+        ["iiex:turnedrod-iron"] = 2,
       },
       Bill(recipe)
     );
@@ -172,8 +195,8 @@ public class ShearCastingTests {
     Assert.DoesNotContain("iiex:castplate-casing", Bill(recipes[0]).Keys);
   }
 
-  // Fails when a bench step of the frame is dropped or reordered, or changes its tool or hits: the joint faces are
-  // filed before the standards are wrenched to the bed.
+  // Fails when a bench step of the frame is dropped or reordered, or changes its tool or hits: the fulcrum bores and
+  // the blade seat are filed before the standards and frames are wrenched to the soles.
   [Fact]
   public void The_frame_is_filed_then_wrenched_down() {
     string path = Path.Combine(
@@ -197,7 +220,7 @@ public class ShearCastingTests {
 
   // Fails when a shear pattern is not carved from the shear's diagram, or the diagram has no variant of its own.
   [Fact]
-  public void The_two_patterns_are_carved_from_the_shear_diagram() {
+  public void The_four_patterns_are_carved_from_the_shear_diagram() {
     foreach (string part in Parts.Keys)
       Assert.Equal(
         ["shear"],

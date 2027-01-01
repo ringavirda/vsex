@@ -1,9 +1,11 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Text;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Machines.RollingMill;
 using IronIndustryExpanded.Structures.Machines.Stock;
+using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
@@ -139,13 +141,13 @@ public class RollingMillTextTests : IDisposable {
 
     mill.AdvancePass(1f, speed: 0f);
 
-    Assert.Contains("Jammed: no drive turns the rolls", Info(mill, player));
+    Assert.Contains("Jammed: the shaft is not turning", Info(mill, player));
     Assert.DoesNotContain(Info(mill, player), l => l.StartsWith("Rolling"));
 
-    mill.AdvancePass(1f, speed: 0f, availableNm: 500f);
+    mill.AdvancePass(1f, speed: 0f, driveNm: 500f);
 
     Assert.Contains(
-      "Jammed: the stand's load is more than the drive gives",
+      "Jammed: the rolls need more than the shaft gives",
       Info(mill, player)
     );
   }
@@ -178,6 +180,77 @@ public class RollingMillTextTests : IDisposable {
       RollingMillGapTests.LastError(player)[0]
     );
   }
+
+  // Fails when a jammed mill tells the next piece to wait (mutant: BusyCode answers busy while stalled), or names the gap
+  // before the jam (mutant: the rolling check dropped from Feed, seen at a screw off the piece's rung).
+  [Theory]
+  [InlineData(1, 500f, "iiex-rollingmill-jammed")]
+  [InlineData(1, 0f, "iiex-rollingmill-jammed-nodrive")]
+  [InlineData(5, 500f, "iiex-rollingmill-jammed")]
+  [InlineData(0, 500f, "iiex-rollingmill-jammed")]
+  public void Feeding_a_jammed_mill_is_told_of_the_jam(
+    int steps,
+    float driveNm,
+    string code
+  ) {
+    var (world, mill, block, pos) = WideMill(steps);
+    Assert.True(
+      mill.TryFeed(
+        RollingMillGapTests.HotPiece(world, Stock.Bloom, 2.0f),
+        0
+      ).Accepted
+    );
+    mill.AdvancePass(0.1f, speed: 0f, driveNm);
+    var player = TestPlayer.Create(world);
+    player.Hold(RollingMillGapTests.HotPiece(world, Stock.Bloom, 2.0f));
+
+    RollingMillGapTests.Click(
+      block,
+      world,
+      player,
+      pos,
+      mill.InputDeck,
+      RollingMillGapTests.FeedBox(mill)
+    );
+
+    Assert.Equal(code, RollingMillGapTests.LastError(player)[0]);
+  }
+
+  // Fails when a jam's cooling is not sent, so the client words the load of the moment it jammed (mutant: the resend
+  // dropped from AdvancePass), or is sent every tick (mutant: HeatSyncC 0).
+  [Fact]
+  public void A_jammed_mill_sends_its_cooling_in_steps() {
+    var (world, mill, _, _) = WideMill(steps: 1);
+    var twin = ClientTwin.Stand(world, mill)[0];
+    var player = TestPlayer.Create(world);
+    Assert.True(
+      mill.TryFeed(
+        RollingMillGapTests.HotPiece(world, Stock.Bloom, 2.0f),
+        0
+      ).Accepted
+    );
+    mill.AdvancePass(0.05f, speed: 0f, driveNm: 500f);
+    twin.Sync();
+    string jammed = Load((BlockEntityRollingMill)twin.Twin, player);
+
+    int sent = 0;
+    for (int i = 0; i < 6000; i++) {
+      mill.AdvancePass(0.05f, speed: 0f, driveNm: 500f);
+      if (twin.Sync())
+        sent++;
+    }
+
+    string cold = Load((BlockEntityRollingMill)twin.Twin, player);
+    Assert.NotEqual(jammed, cold);
+    Assert.Equal(Figure(Load(mill, player)), Figure(cold), 0.15 * Figure(cold));
+    Assert.InRange(sent, 10, 150);
+  }
+
+  private static string Load(BlockEntityRollingMill mill, TestPlayer player) =>
+    Info(mill, player).Single(l => l.StartsWith("Rolls need"));
+
+  private static double Figure(string line) =>
+    double.Parse(string.Concat(line.Where(char.IsDigit)));
 
   // Fails when the skid refusal names the end gauge of the route or the screw's gap instead of the piece's next rung.
   [Fact]
@@ -231,5 +304,27 @@ public class RollingMillTextTests : IDisposable {
     Assert.Equal("iiex-rollingmill-wrongset", args[0]);
     var named = Assert.IsType<object[]>(args[2]);
     Assert.Equal($"{needed} roll set", named[1]);
+  }
+
+  // Fails when a refusal of the jammed mill is worded past one line of the screen message, about 60 letters.
+  [Theory]
+  [InlineData("en")]
+  [InlineData("ru")]
+  [InlineData("uk")]
+  public void The_jam_refusals_fit_one_line(string language) {
+    JObject texts = JObject.Parse(
+      File.ReadAllText(
+        Path.Combine(RepoPaths.Assets("iiex"), "lang", language + ".json")
+      )
+    );
+
+    foreach (string code in new[] { "jammed", "jammed-nodrive" })
+      Assert.InRange(
+        texts
+          .Value<string>("game:ingameerror-iiex-rollingmill-" + code)!
+          .Length,
+        1,
+        59
+      );
   }
 }

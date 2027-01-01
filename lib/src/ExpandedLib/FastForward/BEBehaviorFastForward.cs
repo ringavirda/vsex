@@ -10,7 +10,7 @@ using Vintagestory.API.Server;
 
 namespace ExpandedLib.FastForwarding;
 
-/// <summary>Makes a block entity's server tick a member of its fast-forward group: the tick stands aside while the group replays or is frozen, and the replay steps it for the game time its real ticks did not cover. The member's cursor, coupling positions and peers are saved with the block entity as <c>ff_cursor</c>, <c>ff_portsOff</c> and <c>ff_peersOff</c>, the last two as offsets from its cell.</summary>
+/// <summary>Makes a block entity's server tick a member of its fast-forward group: the tick stands aside while the group replays or is frozen, covers twice its interval at most, and the replay steps it for the game time its real ticks did not cover. The member's cursor, coupling positions and peers are saved with the block entity as <c>ff_cursor</c>, <c>ff_portsOff</c> and <c>ff_peersOff</c>, the last two as offsets from its cell.</summary>
 /// <remarks>Registered as <c>exlib.FastForward</c>. A block entity that registers its own tick adds this behaviour in its constructor with <see cref="BEBehaviorFastForward(BlockEntity, Action{float}, int)"/>, in place of <c>RegisterGameTickListener</c>. Declared in JSON, the behaviour takes its tick, interval and couplings from the <see cref="IFastForwardMember"/> the block entity or one of its behaviours implements. With neither it does nothing.</remarks>
 [BlockEntityBehaviorRegister("FastForward")]
 public class BEBehaviorFastForward : BlockEntityBehavior {
@@ -21,6 +21,7 @@ public class BEBehaviorFastForward : BlockEntityBehavior {
   private readonly FastForwardRecord _record = new();
   private double _savedCursor = -1;
   private long _tickId;
+  private int _tickMs;
   private FastForwardDriver? _driver;
   private FastForwardMember? _member;
   private Action<float>? _step;
@@ -31,7 +32,7 @@ public class BEBehaviorFastForward : BlockEntityBehavior {
 
   /// <summary>Added by a block entity that registers its own tick.</summary>
   /// <param name="blockentity">The owning block entity.</param>
-  /// <param name="tick">The live tick; called with the seconds since its previous call.</param>
+  /// <param name="tick">The live tick; called with the seconds since its previous call, at most twice <paramref name="intervalMs"/>.</param>
   /// <param name="intervalMs">The tick's interval in milliseconds, at least 1.</param>
   public BEBehaviorFastForward(
     BlockEntity blockentity,
@@ -58,7 +59,7 @@ public class BEBehaviorFastForward : BlockEntityBehavior {
       _step = source.FastForwardStep;
     if (_step == null)
       return;
-    int interval = Math.Max(
+    _tickMs = Math.Max(
       1,
       _tick != null ? _intervalMs : source!.FastForwardIntervalMs
     );
@@ -70,16 +71,17 @@ public class BEBehaviorFastForward : BlockEntityBehavior {
         _savedCursor >= 0 ? _savedCursor : null,
         _record.Ports,
         _step,
-        interval,
+        _tickMs,
         () => _tickId != 0,
         _record.Peers,
         () => Source?.FastForwardCouplings ?? []
       );
     }
-    _tickId = Blockentity.RegisterGameTickListener(RunTick, interval);
+    _tickId = Blockentity.RegisterGameTickListener(RunTick, _tickMs);
   }
 
   private void RunTick(float dt) {
+    dt = FastForward.TickSeconds(dt, _tickMs);
     if (_driver == null || _member == null) {
       _step!(dt);
       return;

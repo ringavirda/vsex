@@ -23,19 +23,7 @@ public class CraftTests : LoadedTest {
 
   [Theory]
   [InlineData("blower")]
-  [InlineData("soleplate")]
-  [InlineData("crosssole")]
-  [InlineData("framehalf")]
-  [InlineData("throw")]
-  [InlineData("crankwheel")]
-  [InlineData("guide")]
-  [InlineData("toprail")]
-  [InlineData("deck")]
-  [InlineData("rod")]
-  [InlineData("crosshead")]
-  [InlineData("piston")]
-  [InlineData("barrel")]
-  [InlineData("cover")]
+  [InlineData("machinery")]
   public void Each_diagram_is_drawn_at_the_design_table(string part) {
     TestWorld world = World;
     TestPlayer player = world.Player();

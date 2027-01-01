@@ -73,6 +73,9 @@ internal sealed class BlockSignals {
   /// declares; 0 without one.</summary>
   internal int Stages { get; private init; }
 
+  /// <summary>The number of refits the block's construction declares; 0 without one.</summary>
+  internal int Refits { get; private init; }
+
   /// <summary>The network types the block joins, distinct, in the order found: a
   /// <see cref="BlockNetworkNode"/>'s own, each network membership of its entity or a hosted cell,
   /// and each footprint port.</summary>
@@ -112,6 +115,8 @@ internal sealed class BlockSignals {
       yield return "nosnow cells";
     if (Stages > 0)
       yield return "stages";
+    if (Refits > 0)
+      yield return "refits";
     if (Networks.Count > 0)
       yield return "network";
     if (MpEnergyMember)
@@ -222,6 +227,7 @@ internal sealed class BlockSignals {
           .CellsOf(CellRoles.NoSnow)
         : [],
       Stages = StagesOf(declared),
+      Refits = RefitLists.Of(block).Length,
       Networks = [.. networks.Where(n => n.Length > 0).Distinct()],
       MpConnector =
         (block is IMechanicalPowerBlock && block is not BlockStructureFiller)

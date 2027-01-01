@@ -1493,6 +1493,7 @@ public class ColdBlastHearthTests {
     world.Attach(furnace);
     PuddlingHearthBuildTests.Unbuild(furnace);
     furnace.Block.BlockBehaviors = [new TakesEveryClick(furnace.Block)];
+    furnace.Block.CollectibleBehaviors = [.. furnace.Block.BlockBehaviors];
     world.World.Side.Returns(client ? EnumAppSide.Client : EnumAppSide.Server);
     var player = world.Player();
     player.Hold(new ItemStack(world.RegisterItem("game:coke")));
@@ -1527,6 +1528,7 @@ public class ColdBlastHearthTests {
     world.Attach(furnace);
     PuddlingHearthBuildTests.Unbuild(furnace);
     furnace.Block.BlockBehaviors = [new TakesEveryClick(furnace.Block)];
+    furnace.Block.CollectibleBehaviors = [.. furnace.Block.BlockBehaviors];
     var player = world.Player();
     player.Hold(new ItemStack(world.RegisterItem("game:coke")));
 
@@ -1865,15 +1867,17 @@ public class ColdBlastHearthTests {
     );
     HoldHammer(world, player);
     int id = 9100;
-    foreach (string code in new[] { PlainPass, BandedEast, BandedWest })
-      world.Register(
-        TestBlocks.Configure(
-          new BlockPipePassthrough(),
-          code,
-          id++,
-          ("orientation", "we")
-        )
+    foreach (string code in new[] { PlainPass, BandedEast, BandedWest }) {
+      BlockPipePassthrough pass = TestBlocks.Configure(
+        new BlockPipePassthrough(),
+        code,
+        id++,
+        ("orientation", "we")
       );
+      pass.BlockBehaviors = [new BlockBehaviorCoursePassthrough(pass)];
+      pass.CollectibleBehaviors = [.. pass.BlockBehaviors];
+      world.Register(pass);
+    }
     BlockPos[] passes = [Cell(furnace, 0, 2, -3), Cell(furnace, 0, 2, 3)];
     foreach (BlockPos at in passes)
       world.Accessor.SetBlock(
@@ -1919,6 +1923,55 @@ public class ColdBlastHearthTests {
     Assert.Equal(
       [.. Level(furnace, 2).Concat(passes).Select(p => p.ToString()).Order()],
       [.. course.Select(p => p.ToString()).Order()]
+    );
+  }
+
+  // Fails when a band on the hearth asks the claim of the clicked cell alone (mutant: Band asks for ClickedCell only).
+  [Fact]
+  public void Band_LeavesACourseThatReachesIntoAClaim() {
+    var (furnace, world, player, passes) = Standing();
+    BlockPos cell = Cell(furnace, 3, 2, 1);
+    var band = new ItemStack(
+      world.World.GetItem(new AssetLocation("iiex:band"))
+    );
+    world
+      .World.Claims.TryAccess(
+        player.Player,
+        Arg.Any<BlockPos>(),
+        EnumBlockAccessFlags.BuildOrBreak
+      )
+      .Returns(c => !c.Arg<BlockPos>().Equals(passes[0]));
+
+    player.Interact(cell, band);
+
+    Assert.Equal(CourseIron.None, furnace.IronAt(cell));
+    Assert.Equal(PlainPass, world.GetBlock(passes[1]).Code.ToString());
+  }
+
+  // Fails when a broken pass-through takes the band off the part's course, or drops a band the course still wears.
+  [Fact]
+  public void Break_OfABandedPassThrough_LeavesTheBand() {
+    var (furnace, world, player, passes) = Standing();
+    BlockPos cell = Cell(furnace, 3, 2, 1);
+    player.Interact(
+      cell,
+      new ItemStack(world.World.GetItem(new AssetLocation("iiex:band")))
+    );
+    Assert.Equal(CourseIron.Band, furnace.IronAt(cell));
+    player.GameMode = EnumGameMode.Survival;
+    int from = world.Drops.Count;
+
+    world.Accessor.BreakBlock(passes[0], player.Player);
+
+    Assert.Equal(0, world.GetBlock(passes[0]).Id);
+    Assert.Equal(CourseIron.Band, furnace.IronAt(cell));
+    Assert.Equal(BandedWest, world.GetBlock(passes[1]).Code.ToString());
+    Assert.Equal(
+      0,
+      world
+        .Drops.Skip(from)
+        .Where(d => d.Collectible.Code.ToString() == "iiex:band")
+        .Sum(d => d.StackSize)
     );
   }
 
@@ -2194,5 +2247,42 @@ public class ColdBlastHearthTests {
     Assert.Contains("Band0/*", furnace.DrawnElements());
     Assert.DoesNotContain("Band1/*", furnace.DrawnElements());
     Assert.NotEqual(plain, furnace.MeshKey);
+  }
+
+  // Fails when the uid is lost between the click and the fire of the slag that falls on a wooden floor (mutants:
+  // FurnaceTapVerbs opens for nobody; FurnaceTapHole.DropToFloor passes nobody).
+  [Fact]
+  public void Slag_let_out_with_the_rabble_burns_in_the_clickers_name() {
+    var (furnace, world, _) = Stand(
+      DefinitionStages.Last(BlockColdBlastHearth.Definitions)
+    );
+    world.World.Side.Returns(EnumAppSide.Server);
+    world.RegisterItem("game:ingot-slag", 1500f);
+    TestPlayer opener = world.Player("opener");
+    opener.Hold(
+      new ItemStack(
+        world.RegisterItem("iiex:" + PuddlingToolItemDefinitions.RabbleCode)
+      )
+    );
+    BlockPos spout = furnace.SlagHole.SpoutPos()!;
+    SpillRig.LayPlanks(world, spout);
+
+    Assert.True(
+      ((IFillerInteractionTarget)furnace.Block).OnFillerInteractStart(
+        world.World,
+        opener.Player,
+        Sel(furnace),
+        furnace.SlagHole.Pos
+      )
+    );
+    ItemStack slag = MoltenMetal.CreateStack(
+      world.World,
+      "game:ingot-slag",
+      1450f
+    )!;
+    slag.StackSize = 20;
+
+    Assert.Equal(20, furnace.SlagHole.TryPourMetal(slag, 1450f));
+    Assert.Equal("opener", SpillRig.FireStarter(world, spout));
   }
 }

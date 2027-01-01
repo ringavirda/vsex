@@ -1,8 +1,8 @@
 # exwiki
 
-The wiki site for the Expanded family: a landing page of three cards ("For modders", "Current
-mods", "Coming next"), each opening a static, prerendered, searchable wiki built from the family's
-source tree.
+The wiki site for the Expanded family: a static, prerendered, searchable wiki built from the
+family's source tree, in three sections ("For modders", "Current mods", "Coming next") behind a
+landing page that leads into the current mod's guide and tiles the other mods.
 
 ## Commands
 
@@ -15,7 +15,7 @@ source tree.
 - `pnpm e2e` - check the built site (`apps/site/dist`, or `E2E_DIST`) as the production nginx serves it (`infra/nginx/exwiki.conf`): the click tests in every installed Playwright browser (`E2E_BROWSERS=chromium,firefox,webkit` to name them; search, navigation, tabs, Library, sidebar, lightbox, keyboard, a hit-test of every control; `E2E_ADD_CSS` injects CSS into every page), every URL in `apps/site/e2e/live-urls.txt` still answering (`live-urls.allowed.txt` lists the deliberate removals), caching, the 404 page, the search index and a size budget on the first load, and a crawl of every page at 1440 and 390 px for dead links and anchors, broken images, console errors, failed requests, overflow, a picture taller than 80% of the window at 1440 px, and missing title, description or h1.
 - `pnpm e2e:live` - a read-only smoke of the site at `E2E_BASE_URL` (under 30 requests; with none set it serves `E2E_DIST` locally). `infra/scripts/ship.sh` runs it against `EXWIKI_URL` once the stack is up.
 - `scripts/prerender.mts` is run by `scripts/dist.sh`; `scripts/exlib-shapes.sh` is the content build's default schematic tool.
-- `scripts/pictures.py [TREE]` renders the iiex wiki's machine, stage and scene pictures into `wiki/pages/iiex/images` from the tree's sources, and the Bagge Blowing Machine's into `wiki/pages/bbm/images`, its scratch under the tree's `.exmod/` (`PICS_WORK` moves it; see its docstring; `python -m pytest scripts/test_pictures.py`).
+- `scripts/pictures.py [TREE]` renders the iiex wiki's machine, stage and scene pictures into `wiki/pages/iiex/images` from the tree's sources, and the Bagge Blowing Machine's into `wiki/pages/bbm/images`, its scratch under the tree's `.exmod/` (`PICS_WORK` moves it; see its docstring; a shaft end is drawn with the one lip half the game shows, by the rule of `packages/content/src/fittedKeys.ts`; `python -m pytest scripts/test_pictures.py`).
 
 `EXWIKI_SITE_URL` (`https://host`, no trailing slash) makes the prerender write absolute canonical,
 `og:url` and `og:image` URLs; unset, they are root-relative.
@@ -28,9 +28,9 @@ opening it; any change to the bundle redraws every page, since the page texts ar
 
 `EXWIKI_WORKSPACE` overrides the tree root the content pipeline reads from; it defaults to the
 nearest ancestor of `packages/content` that holds `vsex.slnx`, and to five directories above
-`packages/content/src` when no ancestor has one. The previous mods are not in the tree: `EXWIKI_LEGACY`
-names a checkout of them (`exmods-legacy`), which every `legacy/` path below is read from; unset,
-their sections are empty. The shape tool is built from the tree's `tools/shapes`, and
+`packages/content/src` when no ancestor has one. The 0.7 reference is not in the tree: `EXWIKI_LEGACY`
+names a checkout of the previous mods' repository (`exmods-legacy`), which every `legacy/` path below is read from; unset,
+its section is empty. The shape tool is built from the tree's `tools/shapes`, and
 `infra/scripts/ship.sh --workspace PATH` ships a build of another tree. `pnpm dist` ends by rewriting
 the build machine's paths in the site's records and fails when a file still names a home directory
 (`scripts/site-paths.mjs`).
@@ -51,15 +51,16 @@ unset, there are none, and a file that does not read fails the build.
 |---|---|---|---|---|---|---|
 | modders | 0.9 | `wiki/pages/exlib` | `wiki/pages/exlib/_Sidebar.md` | none | none | none |
 | modders | 0.7 | `legacy/docs/wiki` | its `_Sidebar.md` | none | none | none |
-| current | smex | `legacy/wiki/smex` | optional | `legacy/smex/assets/smex/lang/en.json` | `legacy/smex/assets/smex` | none |
-| current | ppex | `legacy/wiki/ppex` | optional | `legacy/ppex/assets/ppex/lang/en.json` | `legacy/ppex/assets/ppex` | none |
-| current | exlib | `legacy/wiki/exlib` | optional | none | none | none |
+| current | smex | `wiki/pages/smex` | optional | `mods/smex/assets/smex/lang/en.json` | `mods/smex/assets/smex` | none |
+| current | ppex | `wiki/pages/ppex` | optional | `mods/ppex/assets/ppex/lang/en.json` | `mods/ppex/assets/ppex` | none |
+| current | exlib | `wiki/pages/current/exlib` | optional | none | none | none |
 | current | iiex | `wiki/pages/iiex` | optional | `mods/iiex/assets/iiex/lang/en.json` | `mods/iiex/assets/iiex` | `wiki/pages/iiex/design` |
-| preview | iiex | `wiki/pages/iiex-later` | optional | `mods/iiex/assets/iiex/lang/en.json` | `mods/iiex/assets/iiex` | `wiki/pages/iiex/design` |
 
-The Library is built from the books table and citations in `wiki/pages/library/books` and the notes in `wiki/pages/library/notes`. The two iiex rows read the same assets and lang file. `wiki/pages/iiex/_generated/releases.json` (`{ "later": [code wildcards] }`) lists the codes the release withholds: the current row shows the families it registers, the preview row (Coming next) the withheld ones, and a family withheld in part is on both with its own variants. The preview section also holds the planned mods: each `wiki/pages/planned/*.md` with `public: true`, `planned: <key>` and `order:` is built at `/preview/planned/<key>/`, listed on the front page and the section home by `order` with the first sentence of its first paragraph that opens with no bold label. Its relative `.md` links reach another planned page or a page of a mod's wiki, and it passes the gate of every public page. The preview row's `_redirects.md` (frontmatter `redirects`, old slug to whole route) answers the addresses whose page is gone, and every other page of the current row answers at its old preview address by a redirect.
+The Library is built from the books table and citations in `wiki/pages/library/books` and the notes in `wiki/pages/library/notes`. `wiki/pages/iiex/_generated/releases.json` (`{ "later": [code wildcards] }`) lists the codes the release withholds: the iiex row leaves their families, recipes, build stages and routes out, and shows a family withheld in part with its released variants alone. What a later release brings is on the Roadmap page, whose items link to a page of the key, a design page included. The preview section (Coming next) holds the planned mods: each `wiki/pages/planned/*.md` with `public: true`, `planned: <key>` and `order:` is built at `/preview/planned/<key>/`, listed on the front page and the section home by `order` with the first sentence of its first paragraph that opens with no bold label. Its relative `.md` links reach another planned page or a page of a mod's wiki, and it passes the gate of every public page. A row's `_redirects.md` answers the addresses whose page is gone: frontmatter `redirects` maps an old slug of the key to a whole route, and `former` an old slug under the row's `former` route (`/preview/iiex/`, where iiex answered before). Every page of the key, every family address its page table moved and every `redirects` slug answers under the former route too; the build writes them to `former.json` beside the key's index and the prerender turns each into a stub. A target must be a page, never another redirect. Any other address under `/preview/iiex/` is sent to the Roadmap by `infra/nginx/exwiki.conf`.
 
-A current source-based mod with a `_pages.md` at the root of its wiki directory builds its pages from that table: frontmatter `kinds` (`machines`, `stations`, `parts`, `materials`), each a list of `{ group, pages }`, each page a `slug`, an optional `title`, and `blocks` (selectors) or `states` (state id to selectors). A page is built at `<kind>/<slug>`; the file's order is the order of the sidebar and of Previous and Next. Every current family must be on exactly one page, and a selector that reaches no family or a page with no family fails the build, each error naming `_pages.md`. A key with the table shows one tab for each kind, then Mechanics and Design, and a link to the Library (strings block `pageTable`); the old family and structure addresses of the Coming next row redirect to the page and state of the table, and the rows of `_drawings.md` (a page, or `<page>#<state>` for one of its states, then the drawing's path and, to draw only some of its elements, `selective=<pattern>,<pattern>` in the game's `selectiveElements` form) and the targets of the preview row's `_redirects.md` name pages by that address (`parts/shaft`).
+A current source-based mod with a `_pages.md` at the root of its wiki directory builds its pages from that table: frontmatter `kinds` (`machines`, `stations`, `parts`, `materials`), each a list of `{ group, pages }`, each page a `slug`, an optional `title`, and `blocks` (selectors) or `states` (state id to selectors). A page is built at `<kind>/<slug>`; the file's order is the order of the sidebar and of Previous and Next. Every current family must be on exactly one page, and a selector that reaches no family or a page with no family fails the build, each error naming `_pages.md`. A key with the table shows one tab for each kind, then Mechanics and Design, and a link to the Library (strings block `pageTable`); the family and structure addresses under the former route redirect to the page and state of the table, and the rows of `_drawings.md` (a page, or `<page>#<state>` for one of its states, then the drawing's path and, to draw only some of its elements, `selective=<pattern>,<pattern>` in the game's `selectiveElements` form) and the targets of `_redirects.md` name pages by that address (`parts/shaft`).
+
+A page of the `parts` or `materials` kind opens with `<wiki>/<kind>/<slug>.md`, or, without that file, with the text of its first panel's item. Each panel shows its own item's text (`<wiki>/items/...` or `<wiki>/blocks/...`, named after the definition file) under its name, with the headings lowered and any `:::wrong` block of it under What goes wrong. A paragraph the page's opening already holds is left out of a panel. One that two panels hold is printed in both, since the browser shows one panel at a time; text that all the items share belongs in the page's own file. An item text that no page shows (its item is on a machine, station or tackle page) is a build warning naming the file and the page.
 
 A page of the `machines` or `stations` kind is the machine template: its build comes from the golden's construction stages, what it makes from `_generated/routes.json`, and its numbers from `_generated/values.json`. An optional `<wiki>/<kind>/<slug>.md` adds the writer's text: a lead, frontmatter `stages` (a block code, with or without its domain, to one name for each built stage, in order) and `numbers` (rows of `label`, `value` naming an entry of `values.json`, and an optional `unit`), and the blocks `:::before`, `:::build`, `:::run` and `:::wrong` (each opened and closed by a `:::` line; a run step may quote what the game prints as a blockquote). A block with nothing to show is left out and the jump bar names the ones that remain. A stage list of the wrong length and a `numbers` row naming no value fail the build; blocks with built stages and no list show "Stage N" and give one warning a build. The lead picture stands in the opening tile beside the lead, whether or not the page has a `:::before`; under Build it, the recipes that make the thing have their own heading (Craft it) and a family with neither stage nor recipe has none. A block of the page with two or more ways to make it in the route export (`waysOf`) lists them all under "Every way to make it" in its Craft it, and a thing the machine makes that no page holds does so under What it makes; a tackle page lists them under its table. The content build fails, naming the code and its steps, for a made code with two or more ways that no page draws or lists. The What it makes table names the scrap of a step in its piece's row and leaves the machine itself out; the line under it holds only scrap no row has. A process job and a machining job that ends on strokes print no seconds, since their machines read none. A picture at `<wiki>/images/<slug>.webp` stands in the opening, and a stage's at `images/<last segment of its stages key>-<stage index>.webp`.
 
@@ -74,8 +75,8 @@ names come from the game install's `assets/game/lang/en.json`: `VINTAGE_STORY`, 
 ## Editing the wiki
 
 A section's own Markdown tree is the table above: a mod's guide pages live under
-`wiki/pages/<mod>`, the framework's under `wiki/pages/exlib`, and the legacy keys' in the
-`exmods-legacy` checkout. Every rendered page carries an "Edit this page" link to the file its text
+`wiki/pages/<mod>`, the framework's under `wiki/pages/exlib`, the current section's own
+pages under `wiki/pages/current`, and the 0.7 reference's in the `exmods-legacy` checkout. Every rendered page carries an "Edit this page" link to the file its text
 came from, at the bottom of the article.
 
 A block or item page's text comes from the mod's lang file, not from a wiki page: the family's
@@ -150,6 +151,7 @@ A guide page names a fact instead of typing it; a name the source does not know 
 - `:msg[key]` - a message of a lang file. A bare key or `iiex:key` reads the mod's `en.json`, `exlib:key` exlib's `en.json` (`lib/src/ExpandedLib/assets/exlib/lang`), `game:key` the game's, else the `game:` key the mod's own `en.json` or exlib's adds (`game:ingameerror-iiex-ledger-full`). Only `en` is read. A message with `{0}`, `{1}` takes its arguments as numbered attributes, `:msg[iiex:limit]{0=30 1=999}` (quote a value with a space, `{0="the lathe"}`); a placeholder with no argument is a build error.
 - `::grid{recipe=<file> pick=<n or output code>}` - the crafting grid of a recipe file under `recipes/grid`. A file with one recipe needs no `pick`; a file with several needs it (the 1-based place in the file, or the code the recipe makes, with or without its domain), and without it, or with a pick that names none or two, the build error names the codes the file holds.
 - `::takes{block=<code> stage=<n>}` - what a construction stage takes; `::pic{...}` - a picture.
+- `:::need` holds a plain list, or for a long one tables of the columns `| Part | How many | Where made | What for |`: `:item[code]{pic}` or `:pic{item=code}` and words give the thing its picture, a `###` heading names a group and a paragraph is a remark. With a table, `:::have` stands below it. A group may leave out What for; any other columns are a build error.
 - `:::wrong` takes the page's first heading; a later `:::wrong` on the same page prints none, so several fault sections sit under one heading. `:::wrong{title="Words"}` replaces the heading of the first, and on a later one prints `Words` as a sub-heading. Each item opens with `:msg[...]`, an iiex, exlib or game message.
 
 ## The schematic directive

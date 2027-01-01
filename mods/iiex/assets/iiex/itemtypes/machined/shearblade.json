@@ -41,14 +41,29 @@
     ]
   },
   "textures": {
-    "all": {
-      "base": "game:block/metal/plate/iron"
+    "iron-forged": {
+      "base": "iiex:block/metal/iron-forged"
+    },
+    "cast-iron-turned1": {
+      "base": "iiex:block/metal/castiron-turned"
     }
   },
-  "attributes": {
-    "itemViews": {
-      "held": "hidden"
-    },
-    "exlibStorageExempt": "longer than 24 voxels, stays in inventories"
-  }
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "placeRemoveSound": "game:sounds/player/build",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.15625,
+          "z2": 1.0
+        }
+      }
+    }
+  ]
 }

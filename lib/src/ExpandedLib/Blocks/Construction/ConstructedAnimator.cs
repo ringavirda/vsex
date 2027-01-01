@@ -332,7 +332,7 @@ public sealed class ConstructedAnimator {
     return meshData;
   }
 
-  /// <summary>Tesselates, ahead of its first visit, the mesh of every construction stage so that a
+  /// <summary>Tesselates, ahead of its first visit, the mesh of every construction and refit stage so that a
   /// stage click finds it in the cache the animator reads and builds none on the main thread. Call
   /// once after <see cref="Initialize"/>, from a client block entity's <c>Initialize</c>.</summary>
   /// <remarks>The shape is parsed once and copied per stage; the live animator, its clips and its pose
@@ -365,7 +365,8 @@ public sealed class ConstructedAnimator {
     foreach (
       string[]? elements in MeshWarm.StageElements(
         _rcc.Construction.Stages,
-        _composeElements
+        _composeElements,
+        _rcc.RefittedStages()
       )
     ) {
       string key = MeshKey(elements, hidden);

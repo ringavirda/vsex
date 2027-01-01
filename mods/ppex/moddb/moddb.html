@@ -1,0 +1,193 @@
+<p>
+  Have you ever wanted to watch machines work and steam boil? This mod adds steam
+  power to Vintage Story: boilers that turn coal and water into steam, engines that
+  turn steam into mechanical power, and the pipes that carry it all between them.
+</p>
+<p>
+  The pipe network was originally built to move gases around the Blast Furnace
+  from my other mod
+  <a href="https://mods.vintagestory.at/smex">Steelmaking Expanded</a>. Since the
+  piping and steam power stand well on their own, I split them into this mod and
+  reworked them to be more immersive.
+</p>
+<p>
+  How each block works, with every number behind it, is on the
+  <a href="https://exwiki.felled-stars.org/current/ppex/">Pipes and Power Expanded wiki</a>.
+</p>
+
+<h2>Compatibility</h2>
+<ul>
+  <li><strong>Game version:</strong> Vintage Story 1.22. There are no more builds for 1.20 and 1.21: the last ones, 0.7.1, stay on the <a href="https://github.com/ringavirda/exmods-legacy/releases">GitHub releases page</a>.</li>
+  <li><strong>Multiplayer:</strong> works in singleplayer and on dedicated servers.</li>
+  <li><strong>Requires:</strong> <a href="https://mods.vintagestory.at/exlib">Expanded Library</a> (exlib) 0.10.0 or later. The mod does not load on an older one.</li>
+  <li><strong>Languages:</strong> English, Russian, Ukrainian.</li>
+  <li><strong>Save safety:</strong> safe to add to an existing world. Removing it leaves the placed machine and pipe blocks behind, so break them first if you uninstall. Make a copy of the world before updating. A world saved on 0.7.1 or later cannot go back to 0.6.9 or earlier.</li>
+</ul>
+<p>
+  <strong>Do not add Iron Industry Expanded to a world you play with this mod.</strong> It is a new mod, not an update. In
+  such a world it closes Pipes and Power Expanded and Steelmaking Expanded: machines already built keep working, but nothing
+  new can be built from the two mods, their blocks drop nothing of their own when broken, and
+  <strong>their items are deleted</strong> from the inventory of each player who joins, from chests, racks and other
+  containers as you come near them, and from the ground. Taking Iron Industry Expanded out again does not bring the items
+  back, so keep a copy of the world. Steel Industry Expanded, when it is released, will do the same.
+  <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/compatibility/">What closes and what stays</a>
+</p>
+
+<h2>Recent changes</h2>
+<p>Click a version to see what it brought.</p>
+<div class="spoiler">
+<div class="spoiler-toggle">0.7.2: steadier engines and boilers</div>
+<div class="spoiler-text">
+<p>
+  <strong>Before you update:</strong> this version needs Expanded Library 0.10.0, and if you play with Steelmaking Expanded,
+  update that to 0.10.2 at the same time. "Updating from an older version" below says what to look at in a plant that's
+  already built.
+</p>
+<ul>
+  <li>A steam engine no longer stops and starts while its boiler gives enough pressure, and a second engine or a long pipe doesn't change that.</li>
+  <li>A boiler no longer bursts because the server stalled, or because its relief valve stood in a part of the world that wasn't loaded yet.</li>
+  <li>Pressures are shown above the outside air, so every reading is one atmosphere lower. Everything still works and bursts at the same points.</li>
+  <li>An open pipe end empties a line that nothing feeds, and grass, snow, water or a torch no longer closes it. Cap your ends with a solid block.</li>
+  <li>A machine that stands still tells you what stops it.</li>
+  <li>A stranger can no longer turn a padlocked valve, and boilers, engines and pumps can't be built into a neighbour's land.</li>
+  <li>You can reinforce a finished machine with a plain right click, and it loses nothing until the reinforcement is worn through.</li>
+  <li>A valve no longer opens between water and gas, where it used to destroy one of them.</li>
+</ul>
+<p>The full list is in the <a href="https://github.com/ringavirda/vsex/blob/main/mods/ppex/CHANGELOG.md">changelog</a>.</p>
+</div>
+</div>
+<div class="spoiler">
+<div class="spoiler-toggle">0.7.1: pipes turn under the wrench</div>
+<div class="spoiler-text">
+<ul>
+  <li>You can turn pipes, valves, outlets and the other pipe blocks with a wrench.</li>
+  <li>A boiler with an open steam line loses its pressure instead of standing at its limit, and its fire needs a chimney or a smoke stack.</li>
+  <li>A running engine keeps going while the plant warms up.</li>
+  <li>Looking at an unfinished boiler, engine or pump no longer makes the game stutter.</li>
+</ul>
+<p>The full list is in the <a href="https://github.com/ringavirda/vsex/blob/main/mods/ppex/CHANGELOG.md">changelog</a>.</p>
+</div>
+</div>
+
+<h2>Quick start</h2>
+<p>The smallest steam plant that keeps itself running:</p>
+<ol>
+  <li>Set a Fluid Intake on a pond, over a full three-deep cube of water.</li>
+  <li>Build a Cornish Boiler, fill it through its lid with buckets of water, and stand a chimney on its exhaust outlet before you light the fire.</li>
+  <li>Pipe its steam to a Watt Engine, with a Pressure Valve hung off a T-junction in that line and gated at 2.5 atm.</li>
+  <li>Set a Fluid Pump in the engine's drive cell and pipe the intake through it into the boiler's feed, with a second Pressure Valve on the feed line gated at 0 atm to spill what the boiler does not take.</li>
+</ol>
+<p><a href="https://exwiki.felled-stars.org/current/ppex/Getting-started/">Getting started</a> walks through each step.</p>
+
+<h2>What is in the mod</h2>
+
+<h3>Pipe networks</h3>
+<p>
+  Iron and steel pipes, bends and junctions join into networks that carry air, exhaust,
+  steam or water under pressure. Gases compress and push on, water moves only where a pump
+  drives it, an open end leaks, and a pipe pushed past its limit bursts.
+  <code>.exmod network hi</code> colours each network so you can see where a run is joined
+  and where it is broken.
+  <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/pipes-and-pressure/">Pipes and pressure</a>
+</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/ppex/screenshots/fluid_pump.png?raw=true" alt="" width="840" height="472" />
+</p>
+
+<h3>Valves and fittings</h3>
+<p>
+  A hand valve cuts a run, a pressure valve holds a machine's feed at the pressure it needs,
+  a steam condenser turns steam back into feed water, and outlets and passthroughs carry a run
+  through a wall or into a machine. A fluid intake draws water from a pond.
+  <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/valves-and-outlets/">Valves and outlets</a>
+</p>
+
+<h3>Boilers</h3>
+<p>
+  Two coal-fired boilers, each a structure you build stage by stage around its vessel. The
+  <a href="https://exwiki.felled-stars.org/current/ppex/structures/cornish/">Cornish Boiler</a>
+  is the iron-age entry; the
+  <a href="https://exwiki.felled-stars.org/current/ppex/structures/lancashire/">Lancashire Boiler</a>
+  is the steel tier with the pressure the bigger engine wants. A boiler needs water, a fire and a
+  chimney to draw it, and one held at its top pressure with the fire lit explodes.
+  <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/boilers/">Boilers</a>
+</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/ppex/screenshots/lancashire_boilers_smoke.png?raw=true" alt="" width="841" height="473" />
+</p>
+
+<h3>Steam engines</h3>
+<p>
+  The Watt Engine runs on low-pressure steam; the Cornish Engine wants high pressure and can be
+  throttled up or down. An engine does its work through the sub-machine placed in its drive cell:
+  a Fluid Pump, a Mechanical Power Generator that drives axles, or the air blower from
+  Steelmaking Expanded. Every engine returns part of its steam as condensate, so a plant can feed
+  itself. <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/steam-engines/">Steam engines</a>
+</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/ppex/screenshots/cornish_engines.png?raw=true" alt="" width="839" height="472" />
+</p>
+
+<h3>Pumps</h3>
+<p>
+  A hand-cranked Manual Fluid Pump and an axle-driven Mechanical Fluid Pump move water before any
+  engine runs, enough to fill a first boiler.
+  <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/mechanical-power/">Mechanical power and pumps</a>
+</p>
+
+<h3>For players and server owners</h3>
+<p>
+  Gauges read in metric or imperial (<code>.exmod measure</code>), every gameplay value can be
+  changed live with <code>/exmod config ppex</code>, and a cheap recipe level lowers the build cost
+  for a lighter game.
+  <a href="https://exwiki.felled-stars.org/current/ppex/mechanics/commands-and-config/">Commands and config</a>
+</p>
+
+<h2>Updating from an older version</h2>
+<p>
+  <strong>0.7.2 needs Expanded Library 0.10.0, so update the two together.</strong> If you play with Steelmaking Expanded,
+  update it to 0.10.2 at the same time. Expanded Library 0.10.0 also runs 0.7.1, so the library can go first.
+</p>
+<p>In a plant that is already built:</p>
+<ul>
+  <li>Every pressure reads one atmosphere lower than before. Pipes and machines work and fail at the same points as they did.</li>
+  <li>Grass, snow, water or a torch no longer shuts a pipe end, and an open end empties a run that nothing feeds. Cap the ends with a solid block.</li>
+  <li>A steam condenser with a full water outlet takes no more steam. If yours was there to get rid of steam, the line needs a relief valve.</li>
+  <li>If the pressure valve stands between the boiler and the Watt Engine, move it to a T-junction in that line with its far side open. Where it stood, the engine can burst.</li>
+</ul>
+<p>
+  <a href="https://exwiki.felled-stars.org/current/Recent-changes/">Recent changes</a> lists what plays
+  differently in a world moved to a newer version. The full list of changes is the
+  <a href="https://exwiki.felled-stars.org/current/Changelog/">Changelog</a>.
+</p>
+
+<h2>Showcase</h2>
+<p>An excellent foundry build by Soria, showing how you can dress up the boilers and engines from this mod:</p>
+<p>
+  <img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/setups/soria_steel_foundry/0ro2PoE.png?raw=true" alt="" width="640" height="360" /><img src="https://github.com/ringavirda/exmods-legacy/blob/main/docs/setups/soria_steel_foundry/2k7bxxF.png?raw=true" alt="" width="640" height="360" />
+</p>
+
+<h2>Further reading</h2>
+<p>This mod loosely models real steam machinery. If you want to read more:</p>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Steam_engine">https://en.wikipedia.org/wiki/Steam_engine</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Watt_steam_engine">https://en.wikipedia.org/wiki/Watt_steam_engine</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Cornish_engine">https://en.wikipedia.org/wiki/Cornish_engine</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Cornish_boiler">https://en.wikipedia.org/wiki/Cornish_boiler</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Lancashire_boiler">https://en.wikipedia.org/wiki/Lancashire_boiler</a></li>
+</ul>
+
+<h2>Links and credits</h2>
+<ul>
+  <li><strong>Wiki:</strong> <a href="https://exwiki.felled-stars.org/current/ppex/">exwiki.felled-stars.org</a>, with an <a href="https://exwiki.felled-stars.org/current/ppex/FAQ/">FAQ</a></li>
+  <li><strong>Source and releases:</strong> <a href="https://github.com/ringavirda/vsex">github.com/ringavirda/vsex</a></li>
+  <li><strong>Bugs:</strong> please report them in the comments with your game version, and I will try to fix them quickly.</li>
+  <li><strong>Contact:</strong> discord fallenstar1975</li>
+  <li><strong>Logo art:</strong> <a href="https://x.com/ariburin_sfw">ariburin</a></li>
+</ul>
+<div class="spoiler">
+  <div class="spoiler-toggle">Video walkthrough</div>
+  <div class="spoiler-text">
+    <p><iframe src="//www.youtube-nocookie.com/embed/CK2DHt3eQig" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p>
+  </div>
+</div>

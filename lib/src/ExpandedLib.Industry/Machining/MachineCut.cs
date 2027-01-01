@@ -32,6 +32,10 @@ public enum MachineCutVerdict {
   /// <summary>The cut stands at the job's <see cref="MachiningJob.TurnAt"/> and the piece is not turned over yet.
   /// <see cref="BlockEntityMachineTool"/> answers it; <see cref="MachineCut.Verdict"/> never does.</summary>
   TurnDue,
+
+  /// <summary>The drive gives torque, but the loads on its run hold it still. <see cref="BlockEntityMachineTool"/>
+  /// answers it; <see cref="MachineCut.Verdict"/> answers <see cref="NoDrive"/>.</summary>
+  Overloaded,
 }
 
 /// <summary>

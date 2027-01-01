@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Util;
@@ -22,10 +23,18 @@ internal static class ExCarried {
   /// <param name="player">The player whose inventories are taken from.</param>
   /// <param name="code">Item code.</param>
   /// <param name="count">How many to take, at least 1.</param>
-  /// <returns>The taken items as one stack of <paramref name="count"/> (the first slot's attributes), or null with nothing taken when fewer are carried.</returns>
+  /// <returns>The taken items as one stack of <paramref name="count"/> (the first slot's attributes), or null with nothing taken when fewer are carried. A code that matches several items takes the first of them that covers <paramref name="count"/> alone; when none does they are taken together, as the first.</returns>
   public static ItemStack? Take(IPlayer player, string code, int count) {
     if (Count(player, code) < count)
       return null;
+    code =
+      Totals(player)
+        .Where(held =>
+          held.Value >= count && WildcardUtil.Match(code, held.Key)
+        )
+        .Select(held => held.Key)
+        .FirstOrDefault()
+      ?? code;
 
     ItemStack? taken = null;
     int remaining = count;

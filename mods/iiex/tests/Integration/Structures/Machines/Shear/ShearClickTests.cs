@@ -16,26 +16,18 @@ namespace IronIndustryExpanded.Tests;
 
 /// <summary>The shear's clicks while a piece is in it.</summary>
 public partial class ShearStationTests {
-  // A built, bladed shear holding a piece between two strokes, handed to `act`.
-  private static void WithWaitingPiece(
+  // A built, bladed shear holding a piece on a run that stopped in the cut, handed to `act`.
+  private static void WithHeldPiece(
     Action<TestWorld, BlockEntityShear, BlockShear, BlockPos> act
   ) {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
-      WholeItemRegistry(2)
-    );
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
     shear.TryFitBlades(Blades(world, 1), out _);
     Turning(world, pos);
-    StockForm probe = Probe(1f, 1f);
-    Tests.Stock.Register(probe);
-    try {
-      Assert.True(shear.TryCrop(Piece(world, probe, 1f, HotC)).Accepted);
-      for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
-        Roll(shear, 0.25f);
-      Assert.True(shear.IsWaiting);
-      act(world, shear, (BlockShear)world.GetBlock(pos), pos);
-    } finally {
-      Tests.Stock.Unregister(probe.Name);
-    }
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+    IntoCut(shear, 1f);
+    Stopped(world, pos);
+    Assert.True(shear.IsCutting);
+    act(world, shear, (BlockShear)world.GetBlock(pos), pos);
   }
 
   private static ItemStack Held(TestWorld world, string code) =>
@@ -54,12 +46,12 @@ public partial class ShearStationTests {
       .Range(0, TestPlayer.HotbarSlots)
       .Any(i => player.StackInSlot(i)?.Collectible.Code.ToString() == code);
 
-  // Fails when a wrench away from the blade leaves a waiting piece in the shear, on a filler or the principal.
+  // Fails when a wrench away from the blade leaves a held piece in the shear, on a filler or the principal.
   [Theory]
   [InlineData(true)]
   [InlineData(false)]
-  public void A_wrench_click_frees_a_waiting_piece(bool direct) =>
-    WithWaitingPiece(
+  public void A_wrench_click_frees_a_held_piece(bool direct) =>
+    WithHeldPiece(
       (world, shear, block, pos) => {
         TestPlayer player = world.Player();
         player.Hold(Held(world, "game:wrench-iron"));
@@ -75,8 +67,8 @@ public partial class ShearStationTests {
           );
 
         Assert.True(taken);
-        Assert.False(shear.IsWaiting);
         Assert.False(shear.IsStroking);
+        Assert.True(Has(player, StockCode));
       }
     );
 
@@ -104,15 +96,15 @@ public partial class ShearStationTests {
     Assert.True(Has(player, StockCode));
   }
 
-  // Fails when a waiting piece lets the blades out, or a machine cutter starts the next stroke.
+  // Fails when a held piece lets the blades out, or a machine cutter is taken for a blade set.
   [Theory]
   [InlineData(null, "iiex-bench-busy")]
   [InlineData("iiex:lathecutter-tier1", BlockShear.NeedsBladesError)]
-  public void Under_a_waiting_piece_tooling_is_refused(
+  public void Under_a_held_piece_tooling_is_refused(
     string? tool,
     string error
   ) =>
-    WithWaitingPiece(
+    WithHeldPiece(
       (world, shear, block, pos) => {
         TestPlayer player = world.Player();
         if (tool == null)
@@ -131,36 +123,14 @@ public partial class ShearStationTests {
           ((IFillerInteractionTarget)block).OnFillerInteractStart(
             world.World,
             player.Player,
-            new BlockSelection { Position = pos },
+            new BlockSelection { Position = pos, SelectionBoxId = "blades" },
             block.NestCell(pos)
           )
         );
 
         Assert.Equal([error], Told(player));
         Assert.True(shear.HasBlades);
-        Assert.False(shear.IsStroking);
-      }
-    );
-
-  // Fails when a click under the blade starts no stroke, or takes what is in the hand for it.
-  [Fact]
-  public void Stock_in_hand_begins_the_next_stroke_and_stays_in_the_hand() =>
-    WithWaitingPiece(
-      (world, shear, block, pos) => {
-        TestPlayer player = world.Player();
-        player.Hold(Stock(world));
-
-        Assert.True(
-          ((IFillerInteractionTarget)block).OnFillerInteractStart(
-            world.World,
-            player.Player,
-            new BlockSelection { Position = pos },
-            block.NestCell(pos)
-          )
-        );
-
-        Assert.True(shear.IsStroking);
-        Assert.Equal(1, player.ActiveSlot.StackSize);
+        Assert.True(shear.IsCutting);
       }
     );
 
@@ -169,11 +139,14 @@ public partial class ShearStationTests {
   [InlineData(true)]
   [InlineData(false)]
   public void Off_the_blade_an_item_of_no_use_is_left_to_act(bool direct) =>
-    WithWaitingPiece(
+    WithHeldPiece(
       (world, shear, block, pos) => {
         TestPlayer player = world.Player();
         player.Hold(Held(world, "game:stick"));
-        var sel = new BlockSelection { Position = pos };
+        var sel = new BlockSelection {
+          Position = pos,
+          SelectionBoxId = "blades",
+        };
 
         bool taken = direct
           ? block.OnBlockInteractStart(world.World, player.Player, sel)
@@ -185,14 +158,14 @@ public partial class ShearStationTests {
           );
 
         Assert.False(taken);
-        Assert.True(shear.IsWaiting);
+        Assert.True(shear.IsCutting);
       }
     );
 
-  // Fails when sneaking with a block on a filler under the blade begins the next stroke instead of placing.
+  // Fails when sneaking with a block on a filler under the blade takes the block instead of placing it.
   [Fact]
   public void Sneaking_with_a_block_under_the_blade_leaves_the_shear_alone() =>
-    WithWaitingPiece(
+    WithHeldPiece(
       (world, shear, block, pos) => {
         TestPlayer player = world.Player();
         player.Hold(
@@ -204,13 +177,13 @@ public partial class ShearStationTests {
           ((IFillerInteractionTarget)block).OnFillerInteractStart(
             world.World,
             player.Player,
-            new BlockSelection { Position = pos },
+            new BlockSelection { Position = pos, SelectionBoxId = "blades" },
             block.NestCell(pos)
           )
         );
 
-        Assert.False(shear.IsStroking);
-        Assert.True(shear.IsWaiting);
+        Assert.True(shear.IsCutting);
+        Assert.False(player.ActiveSlot.Empty);
       }
     );
 
@@ -218,9 +191,7 @@ public partial class ShearStationTests {
   // then cannot place beside it.
   [Fact]
   public void A_held_block_on_an_idle_built_shear_is_left_to_place() {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
-      WholeItemRegistry(2)
-    );
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
     shear.TryFitBlades(Blades(world, 1), out _);
     var block = (BlockShear)world.GetBlock(pos);
     block.BlockBehaviors = [new BlockBehaviorBlockEntityInteract(block)];
@@ -241,38 +212,9 @@ public partial class ShearStationTests {
       block.OnBlockInteractStart(
         world.World,
         player.Player,
-        new BlockSelection { Position = pos }
+        new BlockSelection { Position = pos, SelectionBoxId = "blades" }
       )
     );
-  }
-
-  // Fails when a bar clicked on the nest's or the blades' box is not the body's click (mutant:
-  // ControlRouter.GoesToBody is ids.Count == 0).
-  [Theory]
-  [InlineData("nest")]
-  [InlineData("blades")]
-  public void A_bar_clicked_on_a_named_box_is_cropped_and_freed(string box) {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
-    shear.TryFitBlades(Blades(world, 1), out _);
-    Turning(world, pos);
-    var block = (BlockShear)world.GetBlock(pos);
-    TestPlayer player = world.Player();
-    bool Click() =>
-      ((IFillerInteractionTarget)block).OnFillerInteractStart(
-        world.World,
-        player.Player,
-        new BlockSelection { Position = pos, SelectionBoxId = box },
-        block.NestCell(pos)
-      );
-
-    player.Hold(Stock(world));
-    Assert.True(Click());
-    Assert.True(shear.IsStroking);
-
-    player.Hold(Held(world, "game:wrench-iron"));
-    Assert.True(Click());
-    Assert.False(shear.IsStroking);
-    Assert.True(Has(player, StockCode));
   }
 
   // Fails when an unbuilt shear fits a blade set its construction did not take.

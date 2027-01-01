@@ -409,4 +409,141 @@ public class BoxServerTests : IDisposable {
     Assert.Same(s, p.Open("blk"));
     Assert.Throws<BoxOpException>(() => s.Save());
   }
+
+  // A row of three: the principal between no key and one, the middle cell with none, the end cell with an inner letter
+  // and a box list the box writer would rewrite.
+  private const string Faced = """
+    {
+      "schema": 1,
+      "stages": [{"name": "one", "elements": ["Base"]}],
+      "cells": [
+        {"at": [0, 0, 0], "attachFaces": "sn"},
+        {"at": [1, 0, 0]},
+        {"at": [2, 0, 0], "attachFaces": "w", "collision": []}
+      ]
+    }
+    """;
+
+  private BoxProject FacedProject() {
+    BoxProject project = Project();
+    File.WriteAllText(LayoutPath, Faced);
+    return project;
+  }
+
+  private static async Task<(int Status, JToken Body)> Toggle(
+    HttpClient c,
+    int x,
+    string face
+  ) =>
+    await Send(
+      c,
+      HttpMethod.Post,
+      "/api/op/blk",
+      $$$"""{"op": "toggleAttach", "args": {"cell": [{{{x}}}, 0, 0], "face": "{{{face}}}"}}"""
+    );
+
+  private static string?[] Letters(JToken document) =>
+    [.. document["cells"]!.Select(c => (string?)c["attachFaces"])];
+
+  // Fails when the file's letters are not read, or a face another cell stands against is offered.
+  [Fact]
+  public async Task A_cell_carries_its_letters_and_its_outer_faces() {
+    using BoxServer app = BoxServer.Start(FacedProject(), 0, null);
+    using var c = new HttpClient { BaseAddress = new Uri(app.Url) };
+    var boxes = await Send(c, HttpMethod.Get, "/api/boxes/blk");
+    Assert.Equal(["sn", null, "w"], Letters(boxes.Body));
+    Assert.Equal(
+      ["nswud", "nsud", "nesud"],
+      boxes.Body["cells"]!.Select(x => (string)x["outerFaces"]!)
+    );
+  }
+
+  // Fails when the letters are not written, a faces edit rewrites a box list or pins the cell, the draft or the undo
+  // drops them, or a cell left without a letter keeps the key.
+  [Fact]
+  public async Task A_face_toggle_writes_the_key_and_nothing_else() {
+    using BoxServer app = BoxServer.Start(FacedProject(), 0, null);
+    using var c = new HttpClient { BaseAddress = new Uri(app.Url) };
+    var on = await Toggle(c, 1, "u");
+    Assert.Equal(200, on.Status);
+    Assert.Equal(["sn", "u", "w"], Letters(on.Body["document"]!));
+    Assert.False((bool)on.Body["document"]!["cells"]![1]!["pinned"]!);
+    var both = await Toggle(c, 1, "n");
+    Assert.Equal(["sn", "nu", "w"], Letters(both.Body["document"]!));
+    Assert.Equal(
+      ["sn", "nu", "w"],
+      Project().Open("blk")!.Doc.Cells.Select(x => x.AttachFaces)
+    );
+    Assert.Equal(200, (await Send(c, HttpMethod.Post, "/api/save/blk")).Status);
+    Assert.Equal(
+      Faced.Replace(
+        "{\"at\": [1, 0, 0]}",
+        "{\"at\": [1, 0, 0], \"attachFaces\": \"nu\"}"
+      ),
+      File.ReadAllText(LayoutPath)
+    );
+    var undone = await Send(
+      c,
+      HttpMethod.Post,
+      "/api/op/blk",
+      """{"op": "undo"}"""
+    );
+    Assert.Equal(["sn", "u", "w"], Letters(undone.Body["document"]!));
+    await Toggle(c, 1, "u");
+    Assert.Equal(200, (await Send(c, HttpMethod.Post, "/api/save/blk")).Status);
+    Assert.Equal(Faced, File.ReadAllText(LayoutPath));
+  }
+
+  // Fails when an inner face is turned on, or one already in the file survives a change of the cell's letters.
+  [Fact]
+  public async Task A_face_between_two_cells_is_not_taken() {
+    using BoxServer app = BoxServer.Start(FacedProject(), 0, null);
+    using var c = new HttpClient { BaseAddress = new Uri(app.Url) };
+    var inner = await Toggle(c, 0, "e");
+    Assert.Equal(400, inner.Status);
+    Assert.Contains("another cell", (string)inner.Body["error"]!);
+    var bad = await Toggle(c, 0, "q");
+    Assert.Equal(400, bad.Status);
+    Assert.Contains("one of neswud", (string)bad.Body["error"]!);
+    Assert.Equal(400, (await Toggle(c, 7, "u")).Status);
+    var outer = await Toggle(c, 2, "u");
+    Assert.Equal(["sn", null, "u"], Letters(outer.Body["document"]!));
+    Assert.Equal(200, (await Send(c, HttpMethod.Post, "/api/save/blk")).Status);
+    Assert.Equal(
+      Faced.Replace("\"attachFaces\": \"w\"", "\"attachFaces\": \"u\""),
+      File.ReadAllText(LayoutPath)
+    );
+  }
+
+  // Fails when a cell saved for its boxes loses its letters, or unpin takes back the faces with the boxes.
+  [Fact]
+  public async Task A_box_edit_and_a_face_toggle_save_together() {
+    using BoxServer app = BoxServer.Start(FacedProject(), 0, null);
+    using var c = new HttpClient { BaseAddress = new Uri(app.Url) };
+    await Send(
+      c,
+      HttpMethod.Post,
+      "/api/op/blk",
+      """{"op": "addBox", "args": {"cell": [1, 0, 0], "kind": "selection", "box": [0, 0, 0, 8, 8, 8]}}"""
+    );
+    await Toggle(c, 1, "u");
+    var unpinned = await Send(
+      c,
+      HttpMethod.Post,
+      "/api/op/blk",
+      """{"op": "unpin", "args": {"cell": [1, 0, 0]}}"""
+    );
+    Assert.Equal(["sn", "u", "w"], Letters(unpinned.Body["document"]!));
+    await Send(
+      c,
+      HttpMethod.Post,
+      "/api/op/blk",
+      """{"op": "addBox", "args": {"cell": [0, 0, 0], "kind": "selection", "box": [0, 0, 0, 8, 8, 8]}}"""
+    );
+    await Toggle(c, 0, "u");
+    Assert.Equal(200, (await Send(c, HttpMethod.Post, "/api/save/blk")).Status);
+    JToken cell = JObject.Parse(File.ReadAllText(LayoutPath))["cells"]![0]!;
+    Assert.Equal("nsu", (string)cell["attachFaces"]!);
+    Assert.NotNull(cell["selection"]);
+  }
 }

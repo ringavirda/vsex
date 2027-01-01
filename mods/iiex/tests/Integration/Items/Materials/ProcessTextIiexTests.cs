@@ -37,6 +37,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
     ["iiex:squarebar"] = "Square bar",
     ["iiex:squarebarhalf"] = "Square bar half",
     ["iiex:smallsquare"] = "Small square",
+    ["iiex:smallsquarehalf"] = "Small square half",
     ["iiex:stock-pile4"] = "Four-bar pile",
     ["iiex:stock-pile2"] = "Two-bar pile",
     ["iiex:stock-rodpile"] = "Rod pile",
@@ -99,12 +100,14 @@ public class ProcessTextIiexTests(SharedIiex shared) {
   private static string? SayIf(string key, object[] args) {
     if (!Lang.TryGetValue(key, out string? value))
       return null;
-    int count = args.Length > 0 && args[0] is int n ? n : 0;
     value = Regex.Replace(
       value,
-      @"\{p0:([^}]*)\}",
+      @"\{p(\d):([^}]*)\}",
       m => {
-        string[] forms = m.Groups[1].Value.Split('|');
+        int at = int.Parse(m.Groups[1].Value);
+        int count =
+          at < args.Length && int.TryParse($"{args[at]}", out int n) ? n : 0;
+        string[] forms = m.Groups[2].Value.Split('|');
         return forms[
           count == 0 ? 0
           : count == 1 ? 1
@@ -209,7 +212,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
   [InlineData(
     "iiex:smallsquare",
     null,
-    "Roll hot, grooved set, then cut at the shear: 4 heading rods|Head hot at the heading machine: bolt blank|Cut at the shear: 2 shaft keys"
+    "Roll hot, grooved set, then cut at the shear: 4 heading rods|Head hot at the heading machine: bolt blank|Cut at the shear: 2 small square halves"
   )]
   [InlineData("iiex:platebar", null, "Cut at the shear: 2 nail plates")]
   [InlineData(
@@ -277,7 +280,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
   [Fact]
   public void Plate_bar_made_from_names_ten_passes() {
     Assert.Equal(
-      "Made from: a shingled bloom, rolled on the wide flat roll set in 10 passes, 2.0 to 0.25",
+      "Made from: 1x shingled bloom, rolled on the wide flat roll set in 10 passes, 2.0 to 0.25 thick",
       Built().MadeFrom("iiex:platebar", Words())
     );
   }
@@ -289,7 +292,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
     string? line = Built().UsedFor("iiex:stock-rodpile", Words());
 
     Assert.StartsWith(
-      "Used for: rolled on the grooved roll set in one welding pass at 2.0, into ",
+      "Used for: rolled on the grooved roll set in one welding pass, 2.0 thick, into ",
       line
     );
   }
@@ -409,7 +412,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
   [Fact]
   public void Bloom_used_for_names_the_branches_and_counts_the_rest() {
     Assert.Equal(
-      "Used for: rolled on the flat roll set in 8 passes, 2.0 to 0.5, into a merchant bar, or rolled on the wide flat roll set in 10 passes, 2.0 to 0.25, into a plate bar, and 1 more",
+      "Used for: rolled on the flat roll set in 8 passes, 2.0 to 0.5 thick, into 1x merchant bar, or rolled on the wide flat roll set in 10 passes, 2.0 to 0.25 thick, into 1x plate bar, and 1 more",
       Built().UsedFor("iiex:stock-bloom", Words())
     );
   }
@@ -427,7 +430,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
   [Fact]
   public void Casting_made_from_names_flask_and_pattern() {
     Assert.Equal(
-      "Made from: a lathe saddle pattern, moulded in the long flask, closed under the cope",
+      "Made from: 1x lathe saddle pattern, moulded in the long flask, closed under the cope; the pattern is kept",
       Built().MadeFrom("iiex:cast-lathe-saddle", Words())
     );
   }
@@ -437,7 +440,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
   [Fact]
   public void A_pattern_of_two_flasks_is_one_handbook_entry_and_two_lines() {
     string made = Built().MadeFrom("iiex:cast-bellyhelve-propstand", Words())!;
-    Assert.EndsWith("moulded in the floor flask", made);
+    Assert.EndsWith("moulded in the floor flask; the pattern is kept", made);
     Assert.DoesNotContain("drag", made);
     IReadOnlyList<string> lines = Lines(
       Item("iiex:pattern-castbellyhelvepropstand")
@@ -452,7 +455,7 @@ public class ProcessTextIiexTests(SharedIiex shared) {
   [Fact]
   public void Pattern_used_for_is_its_flask_line() {
     Assert.Equal(
-      "Used for: moulded in the long flask, closed under the cope, into a lathe saddle casting",
+      "Used for: moulded in the long flask, closed under the cope; the pattern is kept, into 1x lathe saddle casting",
       Built().UsedFor("iiex:pattern-castlathesaddle", Words())
     );
     Item pattern = World.GetItem(
@@ -477,11 +480,11 @@ public class ProcessTextIiexTests(SharedIiex shared) {
     ProcessWords words = Words();
 
     Assert.Equal(
-      "Made from: a nail plate, cut at the nail machine",
+      "Made from: 1x nail plate, cut at the nail machine",
       text.MadeFrom("game:metalnailsandstrips-iron", words)
     );
     Assert.Equal(
-      "Used for: headed at the heading machine, into a rivet",
+      "Used for: headed at the heading machine, into 1x rivet",
       text.UsedFor("iiex:headingrod", words)
     );
   }

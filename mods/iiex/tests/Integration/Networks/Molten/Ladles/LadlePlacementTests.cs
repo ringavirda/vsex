@@ -1,7 +1,9 @@
 using System.Linq;
 using ExpandedLib.Helpers;
+using ExpandedLib.Testing;
 using IronIndustryExpanded.Networks.Molten.Canals;
 using IronIndustryExpanded.Networks.Molten.Ladles;
+using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
@@ -77,5 +79,41 @@ public class LadlePlacementTests {
 
     Assert.Equal(0, held.PlacingLift(w.World.World, above));
     Assert.Equal(1, held.PlacingLift(w.World.World, FacingWorld.Pos));
+  }
+
+  // Fails when the server refuses the ladle for the canal its click is sent into, or takes the canal (mutant:
+  // ignoreServerReplaceableTest dropped from the ladle).
+  [Theory]
+  [InlineData(true)]
+  [InlineData(false)]
+  public void The_server_stands_a_ladle_over_a_canal(bool sentIntoCanal) {
+    var w = Stand();
+    w.PlaceGroundBelow();
+    Block canal = w.Defined.OfType<BlockMoltenCanalStart>().First();
+    w.World.Place(FacingWorld.Pos, canal);
+    TestPlayer player = w.World.Player();
+    player.Entity.LocalEyePos.Returns(new Vec3d());
+    player.Entity.Pos.SetPos(
+      FacingWorld.Pos.X + 5.5,
+      FacingWorld.Pos.Y + 0.5,
+      FacingWorld.Pos.Z + 0.5
+    );
+    player.Hold(new ItemStack(w.Held<BlockLadle>("side", "n")));
+
+    Assert.Null(
+      ServerPlacing.Refusal(
+        w.World,
+        player,
+        new BlockSelection {
+          Position = sentIntoCanal ? FacingWorld.Pos : FacingWorld.Pos.UpCopy(),
+          Face = sentIntoCanal ? BlockFacing.EAST : BlockFacing.UP,
+          HitPosition = new Vec3d(0.5, 0.5, 0.5),
+          DidOffset = true,
+        }
+      )
+    );
+
+    Assert.IsType<BlockLadle>(w.World.GetBlock(FacingWorld.Pos.UpCopy()));
+    Assert.Equal(canal, w.World.GetBlock(FacingWorld.Pos));
   }
 }

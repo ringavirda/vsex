@@ -35,7 +35,8 @@ public static class WikiRoutesExport {
   /// liquid), <c>byproducts</c>, <c>station</c> (a block code; absent for the hand and clay forming),
   /// <c>mode</c>, <c>work</c> and <c>heat</c>. Codes that differ only by facing or
   /// by hand are one. An edge that takes
-  /// nothing is left out, and so is a declared product of a code another edge works.</returns>
+  /// nothing is left out, and so are a declared product of a code another edge works and a refit, which makes no
+  /// code.</returns>
   public static JObject Build(
     IWorldAccessor world,
     string domain,
@@ -62,7 +63,8 @@ public static class WikiRoutesExport {
     var queue = new Queue<BillEdge>(
       all.Where(e => {
         string made = Plain(e.Output);
-        return !skip(made)
+        return e.Source != "refit"
+          && !skip(made)
           && !skip(e.Output)
           && !(e.Department == BillDepartment.Stores && worked.Contains(made))
           && (Own(made) || e.Inputs.Any(i => Own(Plain(i.Code))));

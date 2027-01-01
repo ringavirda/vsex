@@ -1,4 +1,5 @@
 using System.Linq;
+using ExpandedLib.Helpers;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
 
@@ -6,7 +7,7 @@ namespace ExpandedLib.Assembling;
 
 /// <summary>What a block declares under <c>attributes.handAssembly</c>: the tool that fixes it, the fasteners each joint spends and the cap that closes an open crossing.</summary>
 /// <param name="Tool">Item code of the tool held in the off hand, wildcards allowed.</param>
-/// <param name="Fastener">Item code of the fastener a joint spends; empty for a laid part, which spends none.</param>
+/// <param name="Fastener">Item code of the fastener a joint spends, or an any-of <c>@(a:b|a:c)</c> of whole codes when any one of them does; empty for a laid part, which spends none.</param>
 /// <param name="PerJoint">Count of <paramref name="Fastener"/> items one joint spends, at least 1; 0 for a laid part.</param>
 /// <param name="Cap">Item code of the cap held in the main hand, with the tool in the off hand, to close an open crossing of the part, wildcards allowed; null when the part takes no cap.</param>
 /// <param name="PerFit">Count of <paramref name="Fastener"/> items one fit onto the placed part spends through <see cref="IHandFitTarget"/>; 0 for a fit that spends none, though it still asks the tool.</param>
@@ -27,6 +28,10 @@ public sealed record HandAssemblySpec(
 
   /// <summary>The tool held in the main hand to take a part off: <see cref="TakeOff"/> when set, else <see cref="Tool"/>.</summary>
   public string TakeOffTool => TakeOff ?? Tool;
+
+  /// <summary>The first whole code <see cref="Fastener"/> names, given back where the one spent is not recorded; <see cref="Fastener"/> itself when it names none.</summary>
+  internal string FirstFastener =>
+    ExWildcards.WholeCodes(Fastener).FirstOrDefault() ?? Fastener;
 
   /// <summary>Reads the spec a block declares.</summary>
   /// <param name="block">The block to read; its <c>Attributes</c> may be null.</param>

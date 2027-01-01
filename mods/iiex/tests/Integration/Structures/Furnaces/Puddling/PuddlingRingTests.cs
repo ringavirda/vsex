@@ -4,6 +4,7 @@ using System.Linq;
 using ExpandedLib.Helpers;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
+using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -128,7 +129,7 @@ public class PuddlingRingTests : IClassFixture<PuddlingRingTests.Loaded> {
   private static Chimney Stand(string side = "n", BlockPos? at = null) {
     Block block = Get($"iiex:furnace-puddlinghearth-{side}");
     BlockPos hearth = at ?? Origin();
-    World.Accessor.SetBlock(block.BlockId, hearth);
+    World.Accessor.SetBlock(block.BlockId, hearth, new ItemStack(block));
     return new(hearth, block);
   }
 
@@ -453,6 +454,52 @@ public class PuddlingRingTests : IClassFixture<PuddlingRingTests.Loaded> {
     );
   }
 
+  [Theory]
+  [InlineData("iiex:furnace-puddlinghearth-n")]
+  [InlineData("iiex:furnace-puddlinghearth-e")]
+  [InlineData("iiex:furnace-puddlinghearth-s")]
+  [InlineData("iiex:furnace-puddlinghearth-w")]
+  [InlineData("iiex:furnace-puddlinghearthmirror-n")]
+  [InlineData("iiex:furnace-puddlinghearthmirror-e")]
+  [InlineData("iiex:furnace-puddlinghearthmirror-s")]
+  [InlineData("iiex:furnace-puddlinghearthmirror-w")]
+  // Fails when a height or a hand of the hearth is passed over, or a column beside its bore's counts (mutants:
+  // HearthTall 5; the mirrored frames dropped; the guards of Under on the filler's column and on the highest dropped).
+  public void Every_height_of_a_chimney_finds_its_hearth(string hearth) {
+    Block block = Get(hearth);
+    BlockPos at = Origin();
+    World.Accessor.SetBlock(block.BlockId, at, new ItemStack(block));
+    Vec3i off = PuddlingFrame.Of(block).Offset(new Vec3i(3, 0, -1));
+    BlockPos bore = at.AddCopy(off.X, 0, off.Z);
+
+    Assert.Equal(
+      Enumerable.Range(3, 14),
+      Enumerable
+        .Range(0, 24)
+        .Where(y =>
+          PuddlingCourse
+            .At(World.Accessor, bore.AddCopy(1, y, 0))
+            ?.Principal.Equals(at) == true
+        )
+    );
+    Assert.Equal(
+      Enumerable.Range(3, 30).Select(y => (int?)(y - 3)),
+      Enumerable
+        .Range(0, 40)
+        .Select(y =>
+          PuddlingCourse.CoursesUnder(World.Accessor, bore.UpCopy(y))
+        )
+        .Where(n => n != null)
+    );
+    Assert.All(
+      Places,
+      p =>
+        Assert.Null(
+          PuddlingCourse.CoursesUnder(World.Accessor, bore.AddCopy(p.X, 9, p.Z))
+        )
+    );
+  }
+
   [Fact]
   // Fails when a chimney top does not end the ring under it.
   public void The_ring_ends_under_a_top() {
@@ -528,6 +575,6 @@ public class PuddlingRingTests : IClassFixture<PuddlingRingTests.Loaded> {
 
     Assert.True(Iron(Band, ring[1]).Done);
 
-    Assert.Equal("iiex:bandedbrick-thin-red-n", CodeAt(ring[1]));
+    Assert.Equal("iiex:bandedbrick-step-red-n", CodeAt(ring[1]));
   }
 }

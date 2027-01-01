@@ -27,7 +27,8 @@ public interface IFurnaceTap {
   bool HasSinkBelow();
 
   /// <summary>Sets the plug state and republishes it; server-side only.</summary>
-  void SetPlugged(bool plugged);
+  /// <param name="byUid">The player who does it, to whom a fire of the falling metal is laid; empty for nobody.</param>
+  void SetPlugged(bool plugged, string byUid = "");
 
   /// <summary>Pushes molten metal into the ladle, canal start or ladle support under the spout.</summary>
   /// <returns>The amount consumed; 0 if plugged or nothing was transferred.</returns>

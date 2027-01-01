@@ -1,0 +1,1 @@
+The [rolling mill](/current/iiex/machines/rollingmill/) needs two safety caps, which sit under its screws. You make each one at the [[vice bench]] by drilling a finished chock, so make four chocks for one mill and not two.

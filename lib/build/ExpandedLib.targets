@@ -84,6 +84,16 @@
       >$(MSBuildProjectDirectory)</ExmodRepoRoot>
   </PropertyGroup>
 
+  <!-- A Release dll, pdb and source link name their sources from the repository root (/_/), not from the
+       build machine's folder. Debug keeps full paths for the debugger. The root is listed for a copy without
+       .git, where source control names none and the compiler has nothing to map. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DeterministicSourcePaths Condition="'$(DeterministicSourcePaths)' == ''">true</DeterministicSourcePaths>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DeterministicSourcePaths)' == 'true'">
+    <SourceRoot Include="$([MSBuild]::EnsureTrailingSlash('$(ExmodRepoRoot)'))" />
+  </ItemGroup>
+
   <!-- $(GamePath) = the game install the build uses. Priority:
          1. An explicit env-var override (its name is in $(GameInstallEnv)) - used by CI and by anyone
             pointing the build at an external install.

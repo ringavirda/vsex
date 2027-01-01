@@ -210,6 +210,26 @@ public static class SourceLaws {
     RegexOptions.Compiled
   );
 
+  private static readonly Regex BlockBroken = new(
+    @"\boverride\s+void\s+OnBlockBroken\s*\((?=[^()]*\bIWorldAccessor\b)(?![^()]*\bEnumHandling\b)[^()]*\)\s*(?<open>\{|=>)",
+    RegexOptions.Compiled
+  );
+
+  private static readonly Regex BreakAsked = new(
+    @"\bbase\s*\.\s*OnBlockBroken\s*\(|\bBlockBreak\s*\.\s*Refused\s*\(",
+    RegexOptions.Compiled
+  );
+
+  private static readonly Regex BreakAnswer = new(
+    @"\bBlockBreak\s*\.\s*(?:Stands|Refused)\s*\(",
+    RegexOptions.Compiled
+  );
+
+  private static readonly Regex GivenUp = new(
+    @"\b(?<deed>SpawnItemEntity|SetBlock|ExchangeBlock|RemoveBlockEntity|RemoveNode|RemoveFillers|Clear|TakeAll|MoltenSpill\s*\.\s*Land)\s*\(",
+    RegexOptions.Compiled
+  );
+
   private static readonly Regex SaveMethod = new(
     @"(?<!\b(?:return|await|new|else)\s+)(?<=[\w>\]?)]\s+)(?<name>ToTreeAttributes|DeclareState|(?:Save|Write)\w*)\s*(?:<[^<>;{}()]*>\s*)?\([^;{}]*?\)\s*(?<open>\{|=>)",
     RegexOptions.Compiled
@@ -1071,6 +1091,88 @@ public static class SourceLaws {
             )
           );
         }
+      }
+    }
+    return findings;
+  }
+
+  /// <summary>Every <c>OnBlockBroken</c> override of a block in <paramref name="sourceFiles"/> that gives something up
+  /// before it knows whether a block behaviour refused the break.</summary>
+  /// <remarks>What gives up is a call of <c>SpawnItemEntity</c>, <c>SetBlock</c>, <c>ExchangeBlock</c>,
+  /// <c>RemoveBlockEntity</c>, <c>RemoveNode</c>, <c>RemoveFillers</c>, <c>Clear</c>, <c>TakeAll</c> or
+  /// <c>MoltenSpill.Land</c> written in the override itself; one behind another method is not seen. It is judged by
+  /// its place in the text: after <c>base.OnBlockBroken</c> with <c>BlockBreak.Stands</c> between them, or after
+  /// <c>BlockBreak.Refused</c>. A behaviour's or an entity's override is not judged.</remarks>
+  /// <param name="sourceFiles">C# files to read; each is read whole.</param>
+  /// <returns>At most one line per override and reason, <c>file:line: Type; reason</c>; <see cref="Key"/> keys it.
+  /// Empty when clean.</returns>
+  /// <exception cref="IOException">A file cannot be read, or does not exist.</exception>
+  /// <exception cref="UnauthorizedAccessException">A file may not be read.</exception>
+  public static IReadOnlyList<string> UnaskedBreaks(
+    IEnumerable<string> sourceFiles
+  ) {
+    var findings = new List<string>();
+    foreach (string file in sourceFiles.OrderBy(f => f, StringComparer.Ordinal)) {
+      string code = HarnessUse.CodeOnly(File.ReadAllText(file));
+      foreach (Match method in BlockBroken.Matches(code)) {
+        int from = method.Index + method.Length;
+        string body = code[
+          from..HarnessUse.Close(
+            code,
+            from,
+            method.Groups["open"].Value == "{" ? '}' : ';'
+          )
+        ];
+        string type =
+          EnclosingType(code, method.Index)
+          ?? Path.GetFileNameWithoutExtension(file);
+        Match[] asked = BreakAsked.Matches(body).ToArray();
+        if (asked.Length == 0) {
+          findings.Add(
+            Finding(
+              file,
+              code,
+              method.Index,
+              type,
+              "never calls base.OnBlockBroken and never asks BlockBreak.Refused"
+            )
+          );
+          continue;
+        }
+        Match? early = null,
+          unasked = null;
+        foreach (Match deed in GivenUp.Matches(body))
+          if (deed.Index < asked[0].Index)
+            early ??= deed;
+          else {
+            int last = asked.Last(a => a.Index < deed.Index).Index;
+            if (
+              !BreakAnswer
+                .Matches(body)
+                .Any(a => a.Index >= last && a.Index < deed.Index)
+            )
+              unasked ??= deed;
+          }
+        if (early != null)
+          findings.Add(
+            Finding(
+              file,
+              code,
+              from + early.Index,
+              type,
+              $"calls {Squeeze(early.Groups["deed"].Value)} before the break is asked about"
+            )
+          );
+        if (unasked != null)
+          findings.Add(
+            Finding(
+              file,
+              code,
+              from + unasked.Index,
+              type,
+              $"calls {Squeeze(unasked.Groups["deed"].Value)} after the base call without BlockBreak.Stands"
+            )
+          );
       }
     }
     return findings;

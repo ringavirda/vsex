@@ -359,7 +359,11 @@ export function factSources(setup: FactSetup): FactSources {
       const code = attributes["block"] ?? attributes["item"];
       if (typeof code !== "string") return { error: "::pic needs name=, block= or item=" };
       const family = familyOfCode(context, code);
-      if (family === null) return { error: `::pic names no block or item ${code}` };
+      if (family === null) {
+        const picture = knownCode(context, code) ? await vanilla?.of(code, "the guide") : undefined;
+        if (picture !== undefined && picture !== null) return { html: picture.html };
+        return knownCode(context, code) ? { warning: `no picture of ${code}` } : { error: `::pic names no block or item ${code}` };
+      }
       return drawn(renders, family, attributes);
     }
   };

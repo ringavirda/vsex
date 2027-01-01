@@ -246,7 +246,14 @@ public class DiagramCatalogueTests(DiagramCatalogueTests.CatalogueWorld shared)
     IReadOnlyList<string> entries = DiagramCatalogue.Entries(World);
 
     Assert.Equal(
-      [.. DiagramTypes.TradeCodes, "kites:kites", "fanblower:fans", "other"],
+      [
+        .. DiagramTypes.TradeCodes.Where(t =>
+          DiagramCatalogue.InTrade(World, t).Count > 0
+        ),
+        "kites:kites",
+        "fanblower:fans",
+        "other",
+      ],
       entries
     );
     Assert.Equal([fan], DiagramCatalogue.InTrade(World, "fanblower:fans"));
@@ -254,6 +261,31 @@ public class DiagramCatalogueTests(DiagramCatalogueTests.CatalogueWorld shared)
     Assert.Equal([kite], DiagramCatalogue.InTrade(World, "kites:kites"));
     Assert.Contains(unknown, DiagramCatalogue.InTrade(World, "other"));
     Assert.Contains(none, DiagramCatalogue.InTrade(World, "other"));
+  }
+
+  // Fails when a trade of ours is listed with no diagram loaded in it, or its place is by a name in the code.
+  [Fact]
+  public void A_trade_with_no_diagram_is_not_listed() {
+    foreach (string empty in DiagramTypes.TradeCodes) {
+      List<Item> diagrams =
+      [
+        .. World.Items.Where(i =>
+          RecipeDiagram.IsDiagram(i) && DiagramTypes.Trade(World, i) != empty
+        ),
+      ];
+      ICoreAPI api = World.Api;
+      var world = Substitute.For<IWorldAccessor>();
+      world.Api.Returns(api);
+      world.Items.Returns(diagrams);
+
+      IReadOnlyList<string> entries = DiagramCatalogue.Entries(world);
+
+      Assert.DoesNotContain(empty, entries);
+      Assert.All(
+        entries,
+        t => Assert.NotEmpty(DiagramCatalogue.InTrade(World, t))
+      );
+    }
   }
 
   // Fails when a missing or unknown trade is dropped silently, the report leaves out the item or the field,
@@ -339,8 +371,7 @@ public class DiagramCatalogueTests(DiagramCatalogueTests.CatalogueWorld shared)
     foreach (string trade in DiagramCatalogue.Entries(World)) {
       Item diagram = DiagramCatalogue.InTrade(World, trade)[0];
 
-      IReadOnlyList<Item> hits = DiagramCatalogue.Search(
-        World,
+      IReadOnlyList<Item> hits = new DiagramSearch(World).Find(
         new ItemStack(diagram).GetName().ToUpperInvariant()
       );
 
@@ -348,8 +379,96 @@ public class DiagramCatalogueTests(DiagramCatalogueTests.CatalogueWorld shared)
     }
     Assert.Equal(
       World.Items.Count(RecipeDiagram.IsDiagram),
-      DiagramCatalogue.Search(World, " ").Count
+      new DiagramSearch(World).Find(" ").Count
     );
+  }
+
+  // Fails when the search reads the diagrams' own names alone, or a part of the drilling machine, the puddling
+  // furnace or the shaper is carved under another machine's diagram alone.
+  [Theory]
+  [InlineData(
+    "sole plate pattern",
+    "drillingpress,furnace-puddlinghearth,lathe,mpenergy-takeoff"
+  )]
+  [InlineData("handwheel", "mpenergy-breastwheel,pipe-fittings")]
+  [InlineData("coupling box", "mpenergy-disengagingcoupling,mpenergy-takeoff")]
+  [InlineData("SLIDE PATTERN", "lathe,shaper")]
+  [InlineData("riveted tuyere", "furnace-blast,furnace-cupola")]
+  [InlineData("tuyere core box", "furnace-blast,furnace-cupola")]
+  public void Search_finds_a_diagram_by_what_it_makes(string text, string types) {
+    using WindowRig rig = EnglishRig();
+
+    Assert.Equal(
+      types.Split(','),
+      new DiagramSearch(World)
+        .Find(text)
+        .Select(d => d.Variant["type"])
+        .Order(StringComparer.Ordinal)
+    );
+  }
+
+  // Fails when a recipe that takes the diagram as an ingredient is not read, or a withheld product is.
+  // Fails when the names are read again at a search: a product added later is found.
+  [Fact]
+  public void Search_reads_the_shipped_products_once() {
+    using WindowRig rig = EnglishRig();
+    ReleaseOverride.SetValue(null, "alpha");
+    Item canal = Canal_();
+    Item withheld = World.Items.First(i =>
+      i?.Code != null && ExReleases.WithheldCodes.Contains(i.Code.ToString())
+    );
+    Item casting = World.GetItem(new AssetLocation("iiex:castslide"));
+    var hidden = new GridRecipe {
+      Output = new CraftingRecipeIngredient {
+        ResolvedItemStack = new ItemStack(withheld),
+      },
+      ResolvedIngredients =
+      [
+        new CraftingRecipeIngredient { Code = canal.Code },
+      ],
+    };
+    var shown = new GridRecipe {
+      Output = new CraftingRecipeIngredient {
+        ResolvedItemStack = new ItemStack(casting),
+      },
+      ResolvedIngredients =
+      [
+        null!,
+        new CraftingRecipeIngredient { Code = canal.Code },
+      ],
+    };
+    var before = new DiagramSearch(World);
+    foreach (GridRecipe recipe in new[] { hidden, shown }) {
+      World.GridRecipes.Add(recipe);
+      _recipes.Add(recipe);
+    }
+    var after = new DiagramSearch(World);
+
+    Assert.DoesNotContain(canal, before.Find("slide casting"));
+    Assert.Contains(canal, after.Find("slide casting"));
+    Assert.DoesNotContain(canal, after.Find(new ItemStack(withheld).GetName()));
+  }
+
+  // Fails when a diagram is listed by the casting trade for its kind of casting instead of by what first spends it.
+  [Theory]
+  [InlineData("item-stock", "forming", 7)]
+  [InlineData("bellyhelve", "forming", 5)]
+  [InlineData("furnace-hollowfire", "furnaces", 7)]
+  [InlineData("furnace-hollowfireair", "furnaces", 7)]
+  [InlineData("smokestack", "furnaces", 7)]
+  [InlineData("ore-beddingfloor", "furnaces", 3)]
+  [InlineData("item-gearblank", "power", 4)]
+  [InlineData("bearing-plain", "power", 4)]
+  [InlineData("item-column", "casting", int.MaxValue)]
+  public void A_diagram_stands_where_its_products_are_first_spent(
+    string type,
+    string trade,
+    int stage
+  ) {
+    Item diagram = World.GetItem(new AssetLocation("iiex:diagram-" + type));
+
+    Assert.Equal(trade, DiagramTypes.Trade(World, diagram));
+    Assert.Equal(stage, DiagramTypes.Stage(World, diagram));
   }
 
   // Fails when item-rollersgrooved-top is left out of SchematicTypes: the diagram item is not loaded.

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ExpandedLib.Definitions;
 using ExpandedLib.Storage;
+using IronIndustryExpanded.Items.Fasteners;
 
 namespace IronIndustryExpanded.Structures.Machines.Stock;
 
@@ -32,6 +33,9 @@ public class RolledItemDefinitions : IExItemDefProvider {
   // 0.5x0.5x20 = 5 vx^3, one piece cut from a rolled 80; four off it conserve the 50 u stage.
   private const double SmallSquareUnits = 12.5;
 
+  // 0.5x0.5x10 = 2.5 vx^3, half a small square; two off one conserve it.
+  private const double SmallSquareHalfUnits = 6.25;
+
   // 0.25x0.25x20 = 1.25 vx^3, one piece; four off a rolled 80 conserve its 12.5 u.
   private const double HeadingRodUnits = 3.125;
 
@@ -49,6 +53,7 @@ public class RolledItemDefinitions : IExItemDefProvider {
     ["squarebar"] = SquareBarUnits,
     ["squarebarhalf"] = SquareBarHalfUnits,
     ["smallsquare"] = SmallSquareUnits,
+    ["smallsquarehalf"] = SmallSquareHalfUnits,
     ["headingrod"] = HeadingRodUnits,
   };
 
@@ -64,15 +69,23 @@ public class RolledItemDefinitions : IExItemDefProvider {
     ["squarebar"] = (20, 1, 1),
     ["squarebarhalf"] = (10, 1, 1),
     ["smallsquare"] = (20, 0.5, 0.5),
+    ["smallsquarehalf"] = (10, 0.5, 0.5),
     ["headingrod"] = (20, 0.25, 0.25),
   };
 
   /// <summary>The ground layout of the product <paramref name="code"/>, which stacks to
-  /// <paramref name="maxStack"/>.</summary>
+  /// <paramref name="maxStack"/>. The half that keys a shaft joint lies in a loose heap, as bolts do.</summary>
   public static StorageSpec GroundSpecOf(string code, int maxStack) {
     (double length, double width, double height) = Sizes[code];
     return ExStorage.Classify(
-      new StorageFacts(length, width, height, 1, maxStack)
+      new StorageFacts(
+        length,
+        width,
+        height,
+        1,
+        maxStack,
+        Fastener: code == FastenerItemDefinitions.KeyHalfCode
+      )
     );
   }
 
@@ -89,6 +102,7 @@ public class RolledItemDefinitions : IExItemDefProvider {
       SquareBar(domain),
       SquareBarHalf(domain),
       SmallSquare(domain),
+      SmallSquareHalf(domain),
       HeadingRod(domain),
     ];
 
@@ -156,6 +170,18 @@ public class RolledItemDefinitions : IExItemDefProvider {
     Product(domain, "smallsquare", "iiex:forming/pile", SmallSquareUnits)
       .Class<Structures.Machines.FastenerBenches.ItemBenchStock>()
       .ShapeSelectiveElements("SmallSquare/*")
+      .Attribute("forgable", true)
+      .Attribute("inForgeTransform", StockItemDefinitions.InForgeTransform);
+
+  /// <summary>Half a small square, as the shear cuts it; it keys a shaft joint as the shaft key does.</summary>
+  private static ExItemDef SmallSquareHalf(string domain) =>
+    Product(
+        domain,
+        FastenerItemDefinitions.KeyHalfCode,
+        "iiex:forming/pile",
+        SmallSquareHalfUnits
+      )
+      .ShapeSelectiveElements("SmallSquareHalf/*")
       .Attribute("forgable", true)
       .Attribute("inForgeTransform", StockItemDefinitions.InForgeTransform);
 

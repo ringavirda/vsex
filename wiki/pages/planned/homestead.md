@@ -42,7 +42,7 @@ The game already has the whole chain, a little at a time:
 
 The kiln makes the same quicklime by the load. It is a shaft kiln that runs without stopping: limestone and coke go
 in at the top, the coke burns through the stone at about 900 C, and quicklime is drawn from the bottom while the next
-charge goes in above it. It is a relative of iiex's [cupola](../iiex/structures/cupolacore.md), and would burn by the
+charge goes in above it. It is a relative of iiex's [cupola](../iiex/machines/cupola.md), and would burn by the
 same rules of heat as the family's other furnaces. It is fired with coke and needs no blast.
 
 Cement and concrete are what the kiln is for. Quicklime ground with slag makes cement, and cement makes concrete.

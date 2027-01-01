@@ -229,6 +229,25 @@ public class BoilerSafetyValveVerbTests {
     );
   }
 
+  // Fails when a refused break takes the fitted valve off (mutant: BlockBoiler drops it ahead of the base call).
+  [Fact]
+  public void A_refused_break_leaves_the_fitted_valve() {
+    var rig = Rig(1f, fitted: true);
+    rig.World.RegisterItem(ValveCode);
+    var player = Holding(rig, null);
+    ReflectionHelpers.SetField(rig.Block, "api", rig.World.Api);
+    var refusal = new BreakRefusal(rig.Block);
+    rig.Block.BlockBehaviors = [refusal];
+    rig.Block.CollectibleBehaviors = [.. rig.Block.BlockBehaviors];
+
+    rig.World.Accessor.BreakBlock(rig.Be.Pos, player.Player);
+
+    Assert.Equal(1, refusal.Asked);
+    Assert.Empty(rig.World.Drops);
+    Assert.True(rig.Be.SafetyValveFitted);
+    Assert.Same(rig.Block, rig.World.GetBlock(rig.Be.Pos));
+  }
+
   // Fails when a seat with no valve drops one.
   [Fact]
   public void Breaking_a_boiler_with_a_blank_seat_drops_no_valve() {

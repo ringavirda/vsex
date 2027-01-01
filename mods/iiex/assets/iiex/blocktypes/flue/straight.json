@@ -49,14 +49,22 @@
     {
       "code": "orientation",
       "states": [
+        "ns",
+        "we",
         "ud"
       ]
     }
   ],
-  "shape": {
-    "base": "iiex:furnace/flue-straight-ud"
-  },
+  "behaviors": [
+    {
+      "name": "HandAssembly"
+    }
+  ],
   "attributes": {
+    "handAssembly": {
+      "tool": "iiex:trowel-*",
+      "laid": true
+    },
     "itemViews": {
       "kind": "cube"
     },
@@ -68,10 +76,84 @@
   },
   "creativeinventory": {
     "general": [
-      "*"
+      "*-ns"
     ],
     "iiex": [
-      "*"
+      "*-ns"
+    ]
+  },
+  "dropsByType": {
+    "*-fire-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-fire-ns"
+      }
+    ],
+    "*-black-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-black-ns"
+      }
+    ],
+    "*-brown-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-brown-ns"
+      }
+    ],
+    "*-cream-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-cream-ns"
+      }
+    ],
+    "*-gray-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-gray-ns"
+      }
+    ],
+    "*-orange-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-orange-ns"
+      }
+    ],
+    "*-red-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-red-ns"
+      }
+    ],
+    "*-tan-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-tan-ns"
+      }
+    ],
+    "*-clinker-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-clinker-ns"
+      }
+    ],
+    "*-tier1-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-tier1-ns"
+      }
+    ],
+    "*-tier2-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-tier2-ns"
+      }
+    ],
+    "*-tier3-*": [
+      {
+        "type": "block",
+        "code": "iiex:flue-straight-tier3-ns"
+      }
     ]
   },
   "texturesByType": {
@@ -206,6 +288,27 @@
       "mainmaterial": {
         "base": "game:block/clay/refractory/tier3/front1"
       }
+    }
+  },
+  "shape": {
+    "base": "iiex:furnace/flue-straight-ud"
+  },
+  "shapebytype": {
+    "*-ns": {
+      "base": "iiex:furnace/flue-straight-ns"
+    },
+    "*-we": {
+      "base": "iiex:furnace/flue-straight-we"
+    }
+  },
+  "sidesolidByType": {
+    "*-ns": {
+      "up": true,
+      "down": true
+    },
+    "*-we": {
+      "up": true,
+      "down": true
     }
   },
   "particlesTextureCode": "mainmaterial"

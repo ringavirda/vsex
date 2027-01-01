@@ -1139,7 +1139,7 @@ public class ShankLadleTests {
     world.Register(world.Filler);
   }
 
-  private static (BlockShankLadle Block, BlockEntityShankLadle Be) Placed(
+  internal static (BlockShankLadle Block, BlockEntityShankLadle Be) Placed(
     TestWorld world
   ) {
     world.World.Side.Returns(EnumAppSide.Server);
@@ -1510,12 +1510,12 @@ public class ShankLadleTests {
 
   #region Slag
 
-  private static string Slag => MetalRegistry.MoltenItemOf("slag").ToString();
+  internal static string Slag => MetalRegistry.MoltenItemOf("slag").ToString();
 
   private static string SlagDrop =>
     MetalRegistry.SolidDropOf(MetalRegistry.MoltenItemOf("slag")).ToString();
 
-  private static TestWorld SlagWorld() {
+  internal static TestWorld SlagWorld() {
     TestWorld world = NewWorld();
     world.RegisterItem(Slag, 720f);
     world.RegisterItem(SlagDrop);
@@ -1523,7 +1523,7 @@ public class ShankLadleTests {
     return world;
   }
 
-  private static int Offer(
+  internal static int Offer(
     TestWorld world,
     BlockEntityShankLadle be,
     string code,

@@ -148,15 +148,15 @@ public class HollowFireLayoutTests {
   // Fails when coke's gain is dropped from the fire's temperature.
   [Fact]
   public void Fire_on_coke_800_and_1314() {
-    Assert.Equal(800f, FireTempC(0f), 1);
-    Assert.Equal(1314f, FireTempC(MaxBlast), 0);
+    Assert.Equal(800f, FireTempC(0f, false), 1);
+    Assert.Equal(1314f, FireTempC(MaxBlast, false), 0);
   }
 
   // Fails when the burn loses its (1 + x) factor.
   [Fact]
   public void Coke_burns_by_blast() {
-    Assert.Equal(0.5f, CokeBurnPerHour(0f), 3);
-    Assert.Equal(0.5f * (1f + MaxBlast), CokeBurnPerHour(MaxBlast), 3);
+    Assert.Equal(0.5f, CokeBurnPerHour(0f, false), 3);
+    Assert.Equal(0.5f * (1f + MaxBlast), CokeBurnPerHour(MaxBlast, false), 3);
   }
 
   // Fails when the tongues have a base of one at no blast.

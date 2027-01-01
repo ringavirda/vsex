@@ -1,1 +1,1 @@
-A single smithing pattern turns an ingot into one Iron or Steel Large Gear. No recipe reads it back as an ingredient.
+You can forge a large gear on the anvil from one iron ingot. There's nothing to use it for yet, because no recipe takes it.

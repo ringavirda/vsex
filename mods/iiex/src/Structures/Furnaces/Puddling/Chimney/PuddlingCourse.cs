@@ -28,6 +28,9 @@ internal static class PuddlingCourse {
   // The highest a top is sought over its hearth; above it the top is over no furnace.
   private const int SoughtUnder = 32;
 
+  // Cells of a standing hearth in the column over its principal, the principal's own included.
+  private const int HearthTall = 4;
+
   private static readonly AssetLocation _brick = new(IiexCodes.AnyLaidBrick);
 
   // The bore's column from the principal, in the hearth's frame.
@@ -39,6 +42,36 @@ internal static class PuddlingCourse {
     for (int angle = 0; angle < 360; angle += 90) {
       yield return new(angle, false);
       yield return new(angle, true);
+    }
+  }
+
+  // The hearths 3 to highest cells under the cell in the column its bore has in this frame, the nearest first. One
+  // cell in every HearthTall is read, as the hearth or a filler of it stands there.
+  private static IEnumerable<(
+    BlockPos Principal,
+    BlockPuddlingHearth Hearth
+  )> Under(
+    IBlockAccessor blocks,
+    BlockPos cell,
+    PuddlingFrame frame,
+    int highest
+  ) {
+    Vec3i off = Bore(frame);
+    for (int down = FootCourse; down <= highest; down += HearthTall) {
+      BlockPos at = cell.AddCopy(-off.X, -down, -off.Z);
+      Block block = blocks.GetBlock(at);
+      if (
+        block is BlockStructureFiller
+        && blocks.GetBlockEntity(at)
+          is BlockEntityStructureFiller { Principal: { } of }
+        && of.X == at.X
+        && of.Z == at.Z
+      ) {
+        at = of;
+        block = blocks.GetBlock(of);
+      }
+      if (block is BlockPuddlingHearth hearth && cell.Y - at.Y <= highest)
+        yield return (at, hearth);
     }
   }
 
@@ -54,17 +87,17 @@ internal static class PuddlingCourse {
       BlockPos bore = cell.AddCopy(x, 0, z);
       if (!CourseRing.IsOpenBore(blocks.GetBlock(bore)))
         continue;
-      foreach (PuddlingFrame frame in Frames()) {
-        Vec3i off = Bore(frame);
-        for (int up = FootCourse; up <= LastCourse; up++) {
-          BlockPos principal = bore.AddCopy(-off.X, -up, -off.Z);
-          if (
-            blocks.GetBlock(principal) is BlockPuddlingHearth hearth
-            && RingAt(blocks, principal, cell) is { } ring
+      foreach (PuddlingFrame frame in Frames())
+        foreach (
+          (BlockPos principal, BlockPuddlingHearth hearth) in Under(
+            blocks,
+            bore,
+            frame,
+            LastCourse
           )
+        )
+          if (RingAt(blocks, principal, cell) is { } ring)
             return (ring, hearth, principal);
-        }
-      }
     }
     return null;
   }
@@ -73,17 +106,17 @@ internal static class PuddlingCourse {
   /// height over the puddling hearth whose bore column it is in.</summary>
   /// <returns>Null when no hearth has the cell in its bore column.</returns>
   internal static int? CoursesUnder(IBlockAccessor blocks, BlockPos cell) {
-    foreach (PuddlingFrame frame in Frames()) {
-      Vec3i off = Bore(frame);
-      for (int up = FootCourse; up <= SoughtUnder; up++) {
-        BlockPos principal = cell.AddCopy(-off.X, -up, -off.Z);
-        if (
-          blocks.GetBlock(principal) is BlockPuddlingHearth hearth
-          && PuddlingFrame.Of(hearth) == frame
+    foreach (PuddlingFrame frame in Frames())
+      foreach (
+        (BlockPos principal, BlockPuddlingHearth hearth) in Under(
+          blocks,
+          cell,
+          frame,
+          SoughtUnder
         )
-          return up - FootCourse;
-      }
-    }
+      )
+        if (PuddlingFrame.Of(hearth) == frame)
+          return cell.Y - principal.Y - FootCourse;
     return null;
   }
 
@@ -188,9 +221,20 @@ internal static class PuddlingCourse {
     }
   }
 
+  /// <summary>Every cell the rings over <paramref name="hearth"/> at <paramref name="principal"/> may take, bricks or not.</summary>
+  internal static IEnumerable<BlockPos> Cells(BlockPos principal, Block hearth) {
+    CourseRing foot = Foot(principal, hearth);
+    return Enumerable
+      .Range(foot.FootY, foot.LastY - foot.FootY + 1)
+      .SelectMany(foot.Cells);
+  }
+
   // The ring at its lowest course, with the highest a chimney can reach.
-  private static CourseRing Foot(IBlockAccessor blocks, BlockPos principal) {
-    Vec3i off = Bore(PuddlingFrame.Of(blocks.GetBlock(principal)));
+  private static CourseRing Foot(IBlockAccessor blocks, BlockPos principal) =>
+    Foot(principal, blocks.GetBlock(principal));
+
+  private static CourseRing Foot(BlockPos principal, Block hearth) {
+    Vec3i off = Bore(PuddlingFrame.Of(hearth));
     BlockPos bore = principal.AddCopy(off.X, FootCourse, off.Z);
     return new(bore, bore.Y, principal.Y + LastCourse, true);
   }
@@ -235,7 +279,7 @@ internal static class PuddlingCourse {
     block switch {
       BlockHoopedBrick hooped when HoopedBrick.IsThin(hooped.Kind) =>
         CourseIron.ThinHoop,
-      BlockBandedBrick { Kind: BandedBrick.Thin or BandedBrick.ThinCorner } =>
+      BlockBandedBrick banded when BandedBrick.IsThin(banded.Kind) =>
         CourseIron.SmallBand,
       _ => CourseIron.None,
     };

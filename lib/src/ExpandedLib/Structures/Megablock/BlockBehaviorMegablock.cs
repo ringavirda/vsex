@@ -63,7 +63,12 @@ public class BlockBehaviorMegablock : BlockBehavior, IMegablockFootprint {
   /// <inheritdoc/>
   public List<FillerCell> ReservedCellsAt(IWorldAccessor world, BlockPos pos) {
     var host = (IFillerHost)block;
-    return StructureFillers.FootprintCells(host, pos, host.StructureAngle);
+    return RefitCells.Stand(
+      world,
+      block,
+      pos,
+      StructureFillers.FootprintCells(host, pos, host.StructureAngle)
+    );
   }
 
   /// <inheritdoc/>

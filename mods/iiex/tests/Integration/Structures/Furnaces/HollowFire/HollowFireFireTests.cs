@@ -102,7 +102,7 @@ public class HollowFireFireTests {
   }
 
   // A click on the coke heap's box in the middle cell, through the filler's entry as the engine makes it.
-  private static bool Fuel(HollowFireBlockTests.Rig rig, ItemStack? held) {
+  internal static bool Fuel(HollowFireBlockTests.Rig rig, ItemStack? held) {
     rig.Player.ActiveSlot.Itemstack = held;
     return ((IFillerInteractionTarget)rig.Block).OnFillerInteractStart(
       rig.World.World,
@@ -258,12 +258,13 @@ public class HollowFireFireTests {
         .Select(i => i.ActionLangCode),
     ];
 
-  // Fails when a fuel row stands where its click is refused: the light on an empty or a burning heap, coke on a full
-  // one, either behind shut leaves. Fails when the light line names no sneak.
+  // Fails when a fuel row stands where its click is refused: light on an empty or a burning heap, rake on an empty one,
+  // coke on a full one, any behind shut leaves. Fails when the light line names no sneak.
   [Fact]
   public void The_coke_heap_shows_only_the_rows_that_apply() {
     const string coke = "iiex:blockhelp-hollowfire-coke",
-      light = "iiex:blockhelp-hollowfire-light";
+      light = "iiex:blockhelp-hollowfire-light",
+      rake = "iiex:blockhelp-hollowfire-rake";
     var rig = HollowFireBlockTests.Stand();
     Assert.Empty(FuelHelp(rig));
     rig.Fire.ToggleWest();
@@ -271,7 +272,7 @@ public class HollowFireFireTests {
 
     var heap = new DummySlot(Coke(rig, CokeCapacity));
     rig.Fire.TryAddFuel(heap);
-    Assert.Equal([coke, light], FuelHelp(rig));
+    Assert.Equal([coke, light, rake], FuelHelp(rig));
     Assert.Equal(
       "shift",
       rig.Block.GetFillerInteractionHelp(
@@ -288,9 +289,9 @@ public class HollowFireFireTests {
     );
     while (heap.Itemstack is { StackSize: > 0 })
       rig.Fire.TryAddFuel(heap);
-    Assert.Equal([light], FuelHelp(rig));
+    Assert.Equal([light, rake], FuelHelp(rig));
     Assert.Equal(Refusal.None, rig.Fire.TryLight());
-    Assert.Empty(FuelHelp(rig));
+    Assert.Equal([rake], FuelHelp(rig));
   }
 
   private static int Sounded(
@@ -1071,8 +1072,8 @@ public class HollowFireFireTests {
   public void Soak_bloom_28s_at_full_blast() {
     double law =
       Math.Log(
-        (FireTempC(MaxBlast) - 20f)
-          / (FireTempC(MaxBlast) - IiexValues.RollingTempC)
+        (FireTempC(MaxBlast, false) - 20f)
+          / (FireTempC(MaxBlast, false) - IiexValues.RollingTempC)
       ) / (IiexValues.ReheatRateKPerHour * RollingPass.AreaOverVolume(2f, 2f));
     Assert.InRange(law * 120.0, 28.0, 29.0);
 
@@ -1117,7 +1118,11 @@ public class HollowFireFireTests {
     ReflectionHelpers.Invoke(rig.Fire, "OnServerTick", 0.5f);
 
     Assert.Equal(0f, rig.Fire.MainBlast);
-    Assert.Equal(CokeCapacity - CokeBurnPerHour(0f), rig.Fire.Coke, 0.01f);
+    Assert.Equal(
+      CokeCapacity - CokeBurnPerHour(0f, false),
+      rig.Fire.Coke,
+      0.01f
+    );
   }
 
   // Fails when a tongue is spawned at its old large size (mutant: PlumeQuads.Cap dropped from the tongue spawn in
@@ -1207,7 +1212,7 @@ public class HollowFireFireTests {
     return rig;
   }
 
-  private static System.Collections.Generic.List<SimpleParticleProperties> Puffed(
+  internal static System.Collections.Generic.List<SimpleParticleProperties> Puffed(
     HollowFireBlockTests.Rig rig
   ) {
     rig.World.World.ClearReceivedCalls();
@@ -1344,8 +1349,8 @@ public class HollowFireFireTests {
   public void Lifted_leaf_soaks_at_half() {
     double law =
       Math.Log(
-        (FireTempC(MaxBlast) - 20f)
-          / (FireTempC(MaxBlast) - IiexValues.RollingTempC)
+        (FireTempC(MaxBlast, false) - 20f)
+          / (FireTempC(MaxBlast, false) - IiexValues.RollingTempC)
       ) / (IiexValues.ReheatRateKPerHour * RollingPass.AreaOverVolume(2f, 2f));
 
     HollowFireBlockTests.Rig Lifted(double hours) {
@@ -1369,6 +1374,7 @@ public class HollowFireFireTests {
   public void Coke_runs_out_mid_soak() {
     var rig = HollowFireBlockTests.Stand();
     Charge(rig, Place.WestBack, Bloom, coke: 1, blast: 0f);
+    rig.Fire.ToggleEast();
 
     Pass(rig, 2.05);
 
@@ -1383,6 +1389,7 @@ public class HollowFireFireTests {
     var rig = HollowFireBlockTests.Stand();
     Seat(rig, Seated);
     Charge(rig, Place.WestBack, Bloom, coke: 4, blast: 0f);
+    rig.Fire.ToggleEast();
     for (int i = 0; i < 3; i++)
       Stroke(rig, Inner, BlockFacing.WEST);
 
@@ -1761,7 +1768,7 @@ public class HollowFireFireTests {
     Assert.Equal(800f * burnTempC / 1340f, fire.FireC, 1);
     Assert.Equal(
       800f * burnTempC / 1340f * (1f + MaxBlast),
-      FireTempC(MaxBlast, burnTempC),
+      FireTempC(MaxBlast, false, burnTempC),
       1
     );
   }

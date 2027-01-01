@@ -1,0 +1,60 @@
+{
+  "code": "hearth",
+  "class": "SetupRefitBlock",
+  "entityClass": "SetupRefitHearth",
+  "behaviors": [ { "name": "BlockEntityInteract" } ],
+  "attributes": {
+    "fillerOffsets": [ { "x": 1, "y": 0, "z": 0 } ]
+  },
+  "entityBehaviors": [
+    {
+      "name": "ExRightClickConstructable",
+      "properties": {
+        "stages": [
+          {},
+          {
+            "requireStacks": [
+              { "type": "item", "code": "game:stick", "quantity": 2 }
+            ]
+          }
+        ],
+        "refits": [
+          {
+            "name": "setuprefit:hood",
+            "slot": "smoke",
+            "diagram": "game:diagram-hood",
+            "stages": [
+              {
+                "name": "sheets",
+                "tool": "game:wrench-*",
+                "requireStacks": [
+                  { "type": "item", "code": "game:plate", "quantity": 3 }
+                ]
+              },
+              {
+                "name": "collar",
+                "requireStacks": [
+                  { "type": "item", "code": "game:stick", "quantity": 1 }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "setuprefit:cap",
+            "slot": "cap",
+            "need": "setuprefit:hood",
+            "diagram": "game:diagram-cap",
+            "stages": [
+              {
+                "name": "lid",
+                "requireStacks": [
+                  { "type": "item", "code": "game:plate", "quantity": 1 }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

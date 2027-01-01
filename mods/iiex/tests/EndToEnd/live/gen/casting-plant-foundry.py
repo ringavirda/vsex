@@ -49,7 +49,7 @@ SL = P.sl
 BUMP = {
     "game:metalplate-iron": 20, "game:refractorybrick-fired-tier1": 130, "game:refractorybricks-good-tier1": 15,
     "game:fat-rendered": 3, "game:leather-normal-plain": 4, "game:resin": 40, "game:rod-iron": 8, "game:plank-*": 99,
-    "game:ingot-brass": 1, "game:stone-*": 2, "game:charcoal": 14, "game:paper-parchment": 6, "game:ingot-iron": 22, "game:candle": 3,
+    "game:ingot-brass": 1, "game:stone-*": 2, "game:charcoal": 12, "game:paper-parchment": 4, "game:ingot-iron": 22, "game:candle": 3,
     "game:mortar": 53, "game:burnedbrick-fire": 300, "game:clay-fire": 307, "game:plank-aged": 58,
     "game:sand-granite": 297, "game:firepit-extinct": 1, "game:clay-blue": 41, "game:coke": 1244, "game:metalnailsandstrips-iron": 3,
 }
@@ -62,6 +62,7 @@ PACK_ENDS = {
     "iiex:castplate-casing": 2, "iiex:furnace-tuyere-tier1-s": 0,
     "iiex:cast-longflask-dragbar": 0, "iiex:cast-longflask-dragcornerl": 0, "iiex:cast-longflask-dragcornerr": 0,
     "iiex:cast-longflask-dragendnorth": 0, "iiex:cast-longflask-dragendsouth": 0, "iiex:cast-longflask-dragside": 0,
+    "iiex:diagram-item-longflaskcope": 0, "iiex:diagram-item-longflaskdrag": 0,
     "game:sand-granite": 0, "game:plank-*": 65, "iiex:greensand": 185, "iiex:metalbit-pigiron": 0, "iiex:rivet": 3, "iiex:screwplate-iron": 0,
 }
 
@@ -101,7 +102,6 @@ craft("iiex:patternboard", 20)
 DRAG = ("side", "cornerl", "cornerr", "endnorth", "endsouth", "bar")
 COPE = ("sideeast", "west", "sidemiddle", "endnorth", "endsouth", "bar", "hinge", "anchor")
 for kind, kinds in (("drag", DRAG), ("cope", COPE)):
-    craft("iiex:diagram-item-longflask" + kind, at={"of": "table"}, with_={"medium": "game:charcoal", "parchment": "game:paper-parchment"})
     for k in kinds:
         craft("iiex:pattern-castlongflask%s%s" % (kind, k), at={"of": "bench"})
 craft("iiex:pattern-castcasingplates", at={"of": "bench"})

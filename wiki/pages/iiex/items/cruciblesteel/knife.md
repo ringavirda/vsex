@@ -1,1 +1,1 @@
-Crucible Steel Knife carries 3300 uses at 2.5 attack power, trimming plants at speed 9.0. It has no recipe, forged or otherwise.
+There's no recipe for the crucible steel knife yet, so you can only take it from the creative inventory. It lasts for 3300 uses, cuts plants at speed 9, and hits for 2.5 damage.

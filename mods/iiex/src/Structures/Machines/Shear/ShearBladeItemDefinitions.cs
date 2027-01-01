@@ -35,8 +35,8 @@ public class ShearBladeItemDefinitions : IExItemDefProvider {
           spentCode: null,
           spentCount: 1
         )
-        .TextureAll("game:block/metal/plate/iron")
-        .HiddenInHand()
+        .Texture("iron-forged", "iiex:block/metal/iron-forged")
+        .Texture("cast-iron-turned1", "iiex:block/metal/castiron-turned")
         .RootKeyByType(
           "attributesByType",
           "*-iron",

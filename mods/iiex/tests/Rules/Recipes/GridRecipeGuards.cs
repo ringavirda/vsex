@@ -309,12 +309,7 @@ public class GridRecipeGuards(ITestOutputHelper output) {
           );
 
     Assert.Equal(
-      [
-        "game:metalplate-iron",
-        "game:metalplate-iron",
-        "game:metalplate-steel",
-        "iiex:metalplate-cruciblesteel",
-      ],
+      ["game:metalplate-steel", "iiex:metalplate-cruciblesteel"],
       plates.Order(StringComparer.Ordinal)
     );
   }

@@ -1,156 +1,106 @@
 ---
 public: true
 mods: [iiex]
-stage: "The casting plant"
-order: 90
+stage: "The blast furnace"
+order: 440
 covers: ["iiex:furnace-twintubblower-*"]
 ---
 
 # Blowing machines
 
-A blast furnace burns on the air forced into it, and it needs far more air, at far more pressure, than a person can
-pump. A blowing machine is a pump for that air, and the history of the machine is the history of making that pump
-bigger and stiffer: leather and wood first, wooden tubs, then cast iron, then steam. How the air is run in the game is in
-the [furnaces and heat guide](/preview/iiex/mechanics/furnaces-and-heat/), and the tubs are in the
-[catalogue](/preview/iiex/blocks/furnace/twintubblower/). This page is about the real machines and how the game's
-follow them.
+A smith can blow his fire by hand, but a blast furnace is a column of ore and fuel many meters high, and the air has to be pushed in at the bottom and up through all of it. No pair of arms can keep that up, so every furnace had a machine beside it that did nothing but pump air. In the game it is the [tub blast machine](/current/iiex/machines/twintubblower/). This page is about how such pumps grew from wooden tubs to iron cylinders and steam, and why ours starts with the tubs.
 
-![Overman's two-tub wooden machine of 1851, labelled from his text (Overman pp. 395-396). A waterwheel or engine turns the crank and wheel e; the beam f rocks in a pit and works the two pistons d, d alternately from below; each pushes air up through a flap into the receiver b. The receiver's piston g, loaded with a box of stones h, rides up and down on the air and steadies it, and the sheet-iron pipe c takes the blast to the furnace.](images/explained-blowing-machines-tub-plate.jpg)
+![The tub blast machine in the game. The two lower tubs pump, and the third on top of them gathers the air for the pipe on the left.](images/twintubblower.webp)
 
-::shape{file="furnace/twintubblower.json" views="iso" title="The game's Tub Blast Machine in its drawing, after Overman's Fig. 132: two glued wooden tubs with iron hoops, a receiver of the same size on their heads, a box of stones on its piston, and the beam in a pit below."}
+## Air, and the push behind it
 
-## Why a furnace needs a machine at all
+A furnace asks for two things. One is the amount of air. Frederick Overman, who wrote about American ironworks in 1851, gives 470 to 940 liters a second for a furnace on charcoal, and 1,400 to 2,400 for one on coke or hard coal (Overman p. 401). The other is pressure. A pump that moves plenty of air but can't push hard is of little use in front of a tall stack, because the air doesn't get through.
 
-A hearth fire is blown by hand. A blast furnace is a column of ore, fuel and flux many feet tall, and the air has to be
-pushed in at the bottom and up through all of it. Overman asks 400 to 500 cubic feet a minute for a charcoal forge, 1000 to
-2000 for a charcoal blast furnace and 3000 to 5000 for a coke or anthracite furnace (Overman p. 401). Pressure rises with
-the fuel: a charcoal furnace works on half a pound to a pound on the square inch, and hard charcoal, anthracite and coke
-want more than any wooden machine gives (Overman pp. 411, 426).
+How much push it takes depends on the fuel. A charcoal furnace worked at 3.4 to 6.9 kPa above the open air (Overman p. 411), while coke furnaces took 14 to 21 (Truran pp. 113-115). This second figure decided the history of the blowing machine, since every new kind could push harder than the last.
 
-![The smith's bellows grown up: the Swedish wooden bellows, or Widholm's bellows, in section (Overman p. 394, Fig. 131). The top a is the moving part, driven by a rod b from a crank; c, c are the valves and d the nozzle. It makes 10 to 12 strokes a minute, two to a fire, and is built all of wood. Overman shows it only because it is cheap and suits a Catalan forge.](images/explained-blowing-machines-bellows.jpg)
+It also saved power. Of the work put into a leather or wooden bellows, only 30 to 40% came out as blast. A wooden cylinder gave back 50 to 55%, and an iron one 60 to 65% (Overman p. 426).
 
-Leather or wooden bellows return only 30 to 40% of the power put into them, wooden cylinders 50 to 55%, and iron
-cylinders 60 to 65% (Overman p. 426). Each step of the ladder wasted less of the power put into it.
+## Two tubs and a beam
 
-## The wooden tubs
+A bellows folds, and folds leak and wear. The furnaces of Overman's country had given it up for something simpler, a round wooden tub with a piston in it, like a very wide syringe. One tub blows only while its piston rises, so there were two on the ends of a rocking beam, and while one piston sank the other was blowing.
 
-By 1851 the American charcoal furnace had settled on one form: two round tubs, the pistons working from below, and a
-dry receiver on top (Overman p. 395). The tubs and receiver were four to four and a half feet wide and four feet high,
-with a three-foot stroke, made eight to ten strokes a minute, and were built of glued segments of dry pine or ash with
-the grain running round the tub, because a tub made that way keeps its shape better (Overman p. 396). Tops and heads were
-three inches thick (Overman p. 397). The valves were wood lined with leather (Overman p. 396), and fat or oil was forbidden
-on the wood; the inside took a coat of glue and plumbago instead (Overman pp. 396-397).
+![Overman's machine of 1851, labelled from his text (Overman pp. 395-396, Fig. 132). Follow the blue arrow: the rising piston on the right pushes the air up through a flap into the tub on top, and from there it goes to the furnace.](images/explained-blowing-machines-tub-plate.jpg)
 
-Such a machine cost $250 to $350 and could blow one charcoal furnace or four to five forge fires, on 12 to 16 horse power
-from a wheel or an engine (Overman p. 396). Its limit was the wood. Five-eighths to three-quarters of a pound was as much
-as a wooden cylinder could hold, and coke "cannot be carried on to advantage without iron bellows" (Overman p. 426). Tubs were
-also "a temporary arrangement, to gain time and means after the works are just started" (Overman p. 396).
+::shape{file="furnace/twintubblower.json" views="west" selective="Beam/*,Drive/*,Pistons/*,Regulator/*,Sills/*,ReceiverHigh/RegPiston/*,TubsLow/TubAWall0/TubAWall00,TubsLow/TubAWall0/TubAWall01,TubsLow/TubAWall0/TubAWall02,TubsLow/TubAWall0/TubAWall03,TubsLow/TubAWall0/TubAWall04,TubsLow/TubAWall0/TubAWall012,TubsLow/TubAWall0/TubAWall013,TubsLow/TubAWall0/TubAWall014,TubsLow/TubAWall0/TubAWall015,TubsHigh/TubAWall1/TubAWall10,TubsHigh/TubAWall1/TubAWall11,TubsHigh/TubAWall1/TubAWall12,TubsHigh/TubAWall1/TubAWall13,TubsHigh/TubAWall1/TubAWall14,TubsHigh/TubAWall1/TubAWall112,TubsHigh/TubAWall1/TubAWall113,TubsHigh/TubAWall1/TubAWall114,TubsHigh/TubAWall1/TubAWall115,TubsLow/TubBWall0/TubBWall00,TubsLow/TubBWall0/TubBWall01,TubsLow/TubBWall0/TubBWall02,TubsLow/TubBWall0/TubBWall03,TubsLow/TubBWall0/TubBWall04,TubsLow/TubBWall0/TubBWall012,TubsLow/TubBWall0/TubBWall013,TubsLow/TubBWall0/TubBWall014,TubsLow/TubBWall0/TubBWall015,TubsHigh/TubBWall1/TubBWall10,TubsHigh/TubBWall1/TubBWall11,TubsHigh/TubBWall1/TubBWall12,TubsHigh/TubBWall1/TubBWall13,TubsHigh/TubBWall1/TubBWall14,TubsHigh/TubBWall1/TubBWall112,TubsHigh/TubBWall1/TubBWall113,TubsHigh/TubBWall1/TubBWall114,TubsHigh/TubBWall1/TubBWall115,ReceiverLow/ReceiverWall0/ReceiverWall00*,ReceiverLow/ReceiverWall0/ReceiverWall02*,ReceiverLow/ReceiverWall0/ReceiverWall03*,ReceiverLow/ReceiverWall0/ReceiverWall04*,ReceiverLow/ReceiverWall0/ReceiverWall012*,ReceiverLow/ReceiverWall0/ReceiverWall013*,ReceiverLow/ReceiverWall0/ReceiverWall014*,ReceiverLow/ReceiverWall0/ReceiverWall015*,ReceiverLow/ReceiverWall0/ReceiverWall01,ReceiverHigh/ReceiverWall1/ReceiverWall10,ReceiverHigh/ReceiverWall1/ReceiverWall11,ReceiverHigh/ReceiverWall1/ReceiverWall12,ReceiverHigh/ReceiverWall1/ReceiverWall13,ReceiverHigh/ReceiverWall1/ReceiverWall14,ReceiverHigh/ReceiverWall1/ReceiverWall112,ReceiverHigh/ReceiverWall1/ReceiverWall113,ReceiverHigh/ReceiverWall1/ReceiverWall114,ReceiverHigh/ReceiverWall1/ReceiverWall115,ReceiverLow/ReceiverDeck" title="Ours from the same side, with the near half of the tubs and the frame taken away. The crank on the right pulls the beam up and down, and the beam moves the two pistons by turns."}
 
-## The iron cylinder
+Ours is drawn after that picture, at the size Overman gives. The crank sits on your axle, the beam rocks below it, and one turn of the axle gives one stroke of each piston. When the machine runs, you see the pistons go and hear two puffs a turn.
 
-![The cast-iron machine with a beam, 1851 (Overman p. 398, Fig. 133). The wheel and crank at the left work the two wooden beams; the rod drops into a closed iron cylinder at the right, and the blast leaves at the arrow. The beams and the pitmans stay wood; cylinders, pistons, pipes, valves, wheels and cranks are iron (Overman pp. 398-399). Its objection, Overman says, was the price.](images/explained-blowing-machines-iron-cylinder.jpg)
+The tubs were glued up from small pieces of dry pine or ash with the grain running round, because a tub made that way keeps its shape (Overman p. 396). Oil and fat were kept away from them, since both soon spoiled the wood, and a wash of graphite and a little glue made the inside slippery instead (Overman p. 397). In the game you build the tubs from planks and seal them with resin, and after that they never dry out or leak. We left the upkeep out for play.
 
-![A cast cylinder laid on its side (Overman p. 399, Fig. 134). The piston rod runs through both heads to carry the piston's weight. It is cheap, but a heavy piston wears the lower side of its bore, and Overman thinks experience "rather bears against" it for general use; he does allow it with a waterwheel and one or two cylinders (Overman p. 400).](images/explained-blowing-machines-horizontal.jpg)
+## Smoothing the puffs
 
-An iron cylinder is the same pump with stiffer walls. It holds more pressure and returns more of the power
-(Overman p. 426). The piston was packed with a steel or wrought-iron hoop and hemp behind it (Overman p. 403), and the dead
-space at the ends still cost at least 10% of the air, up to 25% in poor machines (Overman p. 402). Valves are light flaps of sheet iron lined with leather, hung vertically so they
-shut by their own weight, and one-twelfth of the piston's area is enough for them (Overman pp. 399, 402).
+Two pistons still blow in puffs, because each stops for a moment at the end of its stroke. Overman thought that a waste. A blast that swings above and below the right pressure burns fuel for nothing (Overman p. 411).
 
-![A double-acting cylinder in section, from the 1911 Encyclopaedia Britannica. Air comes in by the flaps v along the top and the bottom; as the piston and its rod R rise and fall, each end draws on one stroke and blows on the other, through the flaps v' into the side chest B and away by the outlet O. One cylinder thus blows on both strokes.](images/explained-blowing-machines-section.jpg)
+That is what the third tub is for. It is called the receiver, and it has a piston too, but nothing drives it. A box of iron or stones hangs from its rod. When the pumps push more air than the furnace takes, the piston rises and makes room, and when they pause, the weight presses the stored air out (Overman p. 396).
 
-## The blowing engine
+You can find the box of stones on ours, hanging between the two pumping tubs. In the game it only shows how the real one worked, because our air flows evenly for as long as the axle turns.
 
-Early engines were put to raising water onto the furnace's wheel (Farey p. 280), then to blowing directly. In 1777 an
-engine was built with a steam cylinder of about 30 inches on one end of the great beam and a blowing cylinder of about
-36 inches on the other, closed at both ends so that it blew in both directions; Farey calls it the first double-acting
-air pump (Farey p. 328). Overman, on the iron side, sees no reason left for water at all: "There is no reason whatever for
-employing water power in the propelling of blast machines at blast furnaces" (Overman pp. 399-400), since the furnace's
-own waste heat can raise the steam.
+Overman wasn't satisfied with it either. It was good enough for forges, but for a furnace he called it "far from producing a uniform pressure" (Overman p. 411). He preferred a large closed drum of riveted sheet iron, so big that a single puff hardly changed the pressure in it (Overman pp. 411-413).
 
-The size climbed fast. The Boulton and Watt engine Farey draws, about 1807, has a 48-inch steam cylinder and an 84-inch
-blowing cylinder on an 8 foot stroke, runs 12 strokes a minute, and blows two furnaces at 3 lb, discharging about 6864
-cubic feet a minute (Farey pp. 724, 727-728). The largest engine in Truran's table, built in 1850, has a blowing cylinder of
-144 inches on a 12-foot stroke and gives 51,528 cubic feet a minute at 3 lb (Truran pp. 188-189). Truran wants every part of a
-blowing engine twice as strong as in any other engine, and expects one to run a month and then stop an hour, about 30 hours
-a year all told (Truran pp. 183, 188).
+## Where wood gives out
 
-![A blowing engine standing at Backbarrow Furnace in Cumbria, its air cylinder coupled directly to a single-cylinder steam engine. The round air cylinder is in front, with its header pipe over it.](images/explained-blowing-machines-backbarrow.jpg)
-![A late descendant, far past the game's period: a Mesta vertical blowing engine preserved in Pittsburgh, its air cylinder at the top, on a frame over the flywheels. Blowing engines of this kind were still at work in 1917 (Johnson, Construction p. 154).](images/explained-blowing-machines-mesta.jpg)
+The tubs were cheap. A pair cost 250 to 350 dollars and could blow a charcoal furnace (Overman p. 396), so they suited works that were just starting. Overman called them "but a temporary arrangement, to gain time and means" (Overman p. 396).
 
-::shape{file="engines/engine-blower/machine-pipe-block-engine-airblower-improved-proposed.json" views="iso" title="The blowing cylinder planned for the game's Watt engine: one vertical cylinder and a receiver, after Overman's one blast cylinder on a balance beam. Designed, not yet built in iiex."}
+Their limit was pressure. A wooden cylinder could give about 5 kPa at most, and that was enough for soft charcoal and no more: "Anthracite, coke, and hard charcoal furnaces cannot be carried on to advantage without iron bellows" (Overman p. 426).
 
-## The receiver: why a blast has to be smoothed
+This is the one limit we gave our tubs, and it explains how they behave on each fuel. On charcoal the furnace lets the air through easily, and the machine brings it to full heat. Coke needs more air and holds it back more, so at the tubs' highest pressure only about 440 L/s get into the furnace, and full heat takes 620. The furnace still runs, but slower and cooler. A faster axle or a second machine doesn't change that, because the pressure is what is missing.
 
-A pump delivers in pulses, and a furnace burns better on a steady wind. Overman's dry receiver, a loaded piston in a
-cylinder of a tub's size (Overman pp. 396, 411), is good enough for forges but "far from producing a uniform pressure"
-(Overman p. 411). For a furnace he prefers an air chamber: a riveted sheet-iron drum like a boiler, four to eight feet
-across, 10 times one cylinder's volume with two double-stroke cylinders and 20 to 30 times with one (Overman pp. 412-413).
-Three double-stroke cylinders blow steady enough to need none (Overman p. 412). Farey's Boulton and Watt engine keeps its
-blast steady with an inverted iron chest holding about 3780 cubic feet of air in a cistern of water (Farey pp. 726-727). The bigger the air
-store against the stroke, the steadier the wind at the tuyere.
+## The same pump in cast iron
 
-## How the game uses the ladder
+An iron cylinder is a tub that doesn't give. It could be closed at both ends as well, and then the piston blows on its way back too, so that one cylinder does the work of two tubs.
 
-The game keeps the ladder and the reason for it. A pair of wooden tubs on a vanilla axle is the first blower, enough
-to run a charcoal furnace at the small volume wood gave, and it reaches the coke furnace only at the small slow make its
-air and pressure allow. No furnace refuses the tubs' wind; a weak blast costs heat. The iron cylinder on the shafting and
-the steam blowing engine are the steps that lift that make, on charcoal and then on coke.
+![An iron blowing cylinder cut open, from the 1911 Encyclopaedia Britannica. The flaps marked v let air in at the top and the bottom. Whichever way the piston moves, it draws on one side and blows through the flaps v' on the other.](images/explained-blowing-machines-section.jpg)
 
-## Period basis, and what is the game's own
+It could stand under a beam or lie on its side. The lying one was simple to drive from a water wheel, but the heavy piston rubbed on the lower side of the cylinder. The answer was to lead the piston rod out through both ends, so that it carried the piston's weight (Overman pp. 399-400).
 
-- Period: two tubs, pistons from below by beam and crank, dry receiver with a loaded piston, wood valves lined with
-  leather (Overman pp. 395-396). The game draws this, and the tubs' size is Overman's.
-- Period: a charcoal furnace on tubs at 8 to 10 strokes a minute, 5/8 to 3/4 lb, wooden limit (Overman pp. 396, 426). The
-  game plans those strokes as a band of axle speed; the wooden ceiling is the tubs' limit.
-- Period: cast cylinder, horizontal on a waterwheel, rod through both heads, flaps of sheet iron lined with leather
-  (Overman pp. 399-400, 402). The game plans it on its iron shafting, sharing the Watt engine's 44-inch barrel and its
-  receiver.
-- Period: the steam blowing engine with a vertical cylinder and a receiver (Overman pp. 400-401). The game plans one
-  cylinder on the Watt's beam, single-acting, into a riveted drum.
-- The game's own: vanilla's bellows are pumped by hand and blow a small puff into whatever they face, with no pipe and no
-  pressure. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: the tubs turn from a vanilla axle, which has no measured horse-power, and the blast is one network of
-  air at one pressure. There is no leather to replace, no glue to renew and no dead-space loss beyond the rated figures.
-- The game's own: the iron cylinder's 3 lb safety valve is a limit no book gives for that machine. Coke furnaces took 2 to 3 lb
-  (Truran pp. 113-115), and the wheel's power is the real limit.
+![A lying cylinder with its crank and wheel (Overman p. 399, Fig. 134). The rod comes out at both ends.](images/explained-blowing-machines-horizontal.jpg)
 
-## The numbers
+::shape{file="mpenergy/blowers/machine-mpenergy-megablock-blower-proposed.json" views="west" selective="Soleplates/*,Motion/*,Cylinder/FrontHead/*,Cylinder/RearHead/*,Cylinder/Saddles/*,Cylinder/TailSlide/*,Drive/*,Delivery/*,Cylinder/Barrel/Barrel0_*,Cylinder/Barrel/Barrel1_*,Cylinder/Barrel/Barrel2_*,Cylinder/Barrel/Barrel3_*,Cylinder/Barrel/Barrel4_*,Cylinder/Barrel/Barrel12_*,Cylinder/Barrel/Barrel13_*,Cylinder/Barrel/Barrel14_*,Cylinder/Barrel/Barrel15_*" title="Our drawing of the coming machine, with the near half of the cylinder taken away. The rod runs through both ends and rests on a slide on the left. The pipe above takes the air from both ends."}
 
-Air is at true size in litres; pressures are real. Overman gives no delivered volume for his machines, so delivery is
-bore times stroke times strokes, less his dead-space loss. Scaling is covered on [the scaling page](../../foundations/how-we-scale.md)
-and [scale and units](../../foundations/scale-and-units.md). "Planned" is the rating in design; values without that word
-are what the game has now.
+This machine, the cylinder blast machine, isn't in the mod yet; it is planned for the next alpha. It will run from the iron shafts of your [breast wheel](water-wheel.md), and it will push harder than the tubs can, so a furnace on coke will get more air from it. It will blow into a drum like the one Overman preferred.
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Tub size | 4 to 4.5 ft wide, 4 ft high, 3 ft stroke (Overman p. 396) | Whole voxels at true size | 1.375 m across, 1.25 m high, 0.94 m stroke |
-| Tub strokes | 8 to 10 a minute (Overman p. 396) | Axle speed to strokes | 8 to 10 |
-| Tub delivery | Not stated; furnace needs 1000 to 2000 cu ft a minute (Overman p. 401) | Two tubs swept, less 10% (Overman p. 402) | 334 to 418 L/s |
-| Tub pressure | 5/8 to 3/4 lb a sq in (Overman p. 426) | The figure as written | 5.2 kPa over ambient |
-| Tub power | 12 to 16 hp (Overman p. 396) | Vanilla axle, no kW | A load of the game's own |
-| Iron cylinder bore and stroke | About 4 ft by 6 ft (Overman p. 403) | The Watt's blowing barrel | Planned 1.125 m by 1.26 m |
-| Iron cylinder speed | 3 ft a unit of time at 4 ft bore (Overman p. 401) | Read as per second | Planned 0.90 m/s |
-| Iron cylinder delivery | Not stated; bore x stroke, less 10 to 25% (Overman p. 402) | Swept volume less dead space | Planned 806 L/s |
-| Iron cylinder pressure | 1/2 to 1 lb charcoal (Overman p. 411); coke 2 to 3 lb (Truran pp. 113-115) | A 3 lb valve of the game's own | Planned 20.7 kPa |
-| Receiver | 20 to 30 times the cylinder (Overman p. 413) | The shared receiver | Planned 22.8 times a stroke |
-| Charcoal furnace air | 1000 to 2000 cu ft a minute (Overman p. 401) | Bottom of the range, in litres | Planned 472 L/s |
-| Coke furnace air | 3000 to 5000 cu ft a minute (Overman p. 401) | The game's own, below the period range | Planned 620 L/s |
-| Steam blowing engine | 12 strokes, 3 lb, two furnaces (Farey p. 727) | Watt's blowing barrel, Farey's 96% delivery (Farey p. 727) | Planned 979 L/s |
+::shape{file="mpenergy/blowers/machine-pipe-block-airreceiver-proposed.json" views="iso" title="Our drawing of the drum. It is riveted from plates like a boiler."}
 
-## Open, and what you can tell us
+## Steam takes over the blowing
 
-Overman's "stroke" for the tubs is not defined: read as one delivery a tub, the machine meets his own furnace demand, and
-read as one delivery for both tubs it does not, so the game takes the first reading (Overman pp. 396, 401). His
-"three feet" of piston speed prints no unit of time (Overman p. 401). And he says of the horizontal cylinder both that
-experience rather bears against it and that it presents many advantages with a waterwheel (Overman pp. 399-400). If you know
-a source that settles what a tub-machine maker meant by a stroke, or that times a horizontal blowing piston, we would
-like to read it.
+The first engines at ironworks didn't blow at all. They pumped water back up onto the wheel that did (Farey p. 280). In 1777 an engine was made with a steam cylinder at one end of its beam and an air cylinder at the other, and the wheel was no longer needed (Farey p. 328).
+
+At a blast furnace this made more sense than anywhere else, because the furnace throws away enough heat to raise the steam for its own blast. That was Overman's reason to say "There is no reason whatever for employing water power" there (Overman pp. 399-400).
+
+The machines grew quickly. About 1807 an air cylinder 2.1 m wide blew two furnaces (Farey pp. 724, 727-728). By 1850 there was one of 3.7 m, and it gave some 24,000 liters a second (Truran pp. 188-189).
+
+![The blowing engine at Backbarrow Furnace in Cumbria. The round air cylinder is in front, with its pipe over it.](images/explained-blowing-machines-backbarrow.jpg)
+
+::shape{file="engines/watt/machine-pipe-megablock-engine-watt-refit-blower-proposed.json" views="iso" title="Our drawing of the air cylinder for the Watt engine. The rods at the top will hang from the engine's beam. The brown strips are the leather flaps where the air goes in, and it leaves through the round opening on the left."}
+
+Ours will follow the engine of 1777. The [Watt engine](watt-engine.md) is planned for the next alpha as well, and you will be able to add an air cylinder under the free end of its beam. It should give one coke furnace all the air it can burn, and it won't tie the furnace to a stream.
+
+## The real machines and ours in figures
+
+Overman doesn't say how much air a pair of tubs gave. Ours is the room the two pistons sweep at ten strokes a minute, less a tenth for the air that stays behind in the ends of a cylinder (Overman p. 402).
+
+| | Real wooden tubs | Ours |
+|---|---|---|
+| **Width of a tub** | 1.2 to 1.4 m (Overman p. 396) | 1.4 m |
+| **Height of a tub** | 1.2 m (Overman p. 396) | 1.25 m |
+| **Stroke** | 0.9 m (Overman p. 396) | 0.94 m |
+| **Strokes a minute** | 8 to 10 (Overman p. 396) | 10 at full speed |
+| **Highest pressure** | 4.3 to 5.2 kPa (Overman p. 426) | 5.2 kPa |
+| **Share of the power that becomes blast** | 50 to 55% (Overman p. 426) | 52.5% |
+| **Air** | enough for one charcoal furnace (Overman p. 396) | 418 L/s |
+
+Your axle can turn faster than ten times a minute, and then the tubs give more air than this. A charcoal furnace gets its full heat at about eleven.
+
+What the furnace does with all this air is in [the blast furnace](blast-furnace.md), and warming the air before it goes in is in [hot blast](../practices/hot-blast.md).
 
 ## Picture credits
 
-- Figs. 131, 132, 133 and 134: Overman, The Manufacture of Iron, pp. 394, 395, 398 and 399, [Library page](/library/manufactureofiro00overrich/). Fig. 132 labelled for this site from pp. 395-396.
+- Figs. 132 and 134: Overman, The Manufacture of Iron, pp. 395 and 399, [Library page](/library/manufactureofiro00overrich/). Fig. 132 is labelled for this site, from pp. 395-396.
 - [Early blowing engine, section](https://commons.wikimedia.org/wiki/File:1911_Britannica-Bellows-Early_Blowing_Engine.png): Encyclopaedia Britannica, 1911, public domain.
 - [Backbarrow blowing engine](https://commons.wikimedia.org/wiki/File:Backbarrow_blowing_engine.jpg): Peterrivington, CC BY-SA 3.0, cropped.
-- [Blowing engine, Station Square](https://commons.wikimedia.org/wiki/File:Blowing_engine,_Station_Square,_2022-04-21,_02.jpg): Cbaile19, CC0, cropped.
-- The game's tubs and engine blower: the mod's drawings, the engine blower's planned.
+- The game's tubs: the shape the mod ships. The iron cylinder, the drum and the steam engine's air cylinder: our drawings of coming machines.

@@ -61,8 +61,8 @@ public sealed class ProcessTextListTests {
       text.CreatedBy("t:plate", ProcessTextWords.Of(Names))
     );
 
-    Assert.Equal("a blank, worked", entry.Head);
-    Assert.Equal(["in 3 steps", "with file"], entry.Details);
+    Assert.Equal("1x blank, worked", entry.Head);
+    Assert.Equal(["in 3 steps", "with 1x file"], entry.Details);
   }
 
   // Fails when a folded hand route's details are left out, or come before the machine's.
@@ -91,7 +91,7 @@ public sealed class ProcessTextListTests {
 
     Assert.Equal(["in 2 steps", "in 5 steps"], entry.Details);
     Assert.Equal(
-      "a blank, worked at the lathe or worked at the workbench",
+      "1x blank, worked at the lathe or worked at the workbench",
       entry.Head
     );
   }
@@ -111,7 +111,7 @@ public sealed class ProcessTextListTests {
     );
 
     Assert.Equal(
-      ["worked, into a plate", "worked, into a bar", "worked, into a rod"],
+      ["worked, into 1x plate", "worked, into 1x bar", "worked, into 1x rod"],
       entries.Select(e => e.Head)
     );
   }

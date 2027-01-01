@@ -20,8 +20,8 @@ internal static class MegablockPlacing {
   /// <param name="failureCode">Why the placement was refused.</param>
   /// <param name="askBehaviours">Whether the held block's other behaviours decide the placement first, as
   /// <c>Block.TryPlaceBlock</c> asks them; false for a caller that is itself one of them.</param>
-  /// <returns>What <c>DoPlaceBlock</c> returned; false when the placement is refused, with
-  /// <c>__ignore__</c> where <see cref="LeavesToOutline"/> holds for a block that is turned.</returns>
+  /// <returns>What <c>DoPlaceBlock</c> returned; false when the placement is refused and
+  /// <see cref="MegablockFootprint.GiveBack"/> run for its seat, with <c>__ignore__</c> where <see cref="LeavesToOutline"/> holds for a block that is turned.</returns>
   public static bool Try(
     IWorldAccessor world,
     IPlayer player,
@@ -36,6 +36,45 @@ internal static class MegablockPlacing {
       player,
       selection.Position
     );
+    if (
+      Placed(
+        world,
+        player,
+        held,
+        stack,
+        selection,
+        asked,
+        ref failureCode,
+        askBehaviours
+      )
+    )
+      return true;
+    BlockSelection placing = CollectibleBehaviorMegablockPreview.Lifted(
+      world,
+      held,
+      selection
+    );
+    if (MegablockStands.Shown(world, player, held, placing, asked) is { } shown)
+      MegablockFootprint.GiveBack(
+        world,
+        shown,
+        CollectibleBehaviorMegablockPreview
+          .Seated(world, held, shown, placing)
+          .Position
+      );
+    return false;
+  }
+
+  private static bool Placed(
+    IWorldAccessor world,
+    IPlayer player,
+    Block held,
+    ItemStack stack,
+    BlockSelection selection,
+    MegablockStandAsk? asked,
+    ref string failureCode,
+    bool askBehaviours
+  ) {
     if (
       LeavesToOutline(world, player, selection)
       && MegablockStands.Of(world, held, selection.Position).Count > 0

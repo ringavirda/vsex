@@ -41,6 +41,21 @@ public class ExDefinitionInjectionTests {
     Assert.True(origin.IsAllowedToAffectGameplay());
     Assert.Empty(origin.GetAssets(AssetCategory.blocktypes));
   }
+
+  // Fails when TryResolveAsset is a plain method: on game 1.23 it is a member of IAssetOrigin, which
+  // the runtime fills with a virtual method only, and none of exlib.dll loads without it.
+  [Fact]
+  public void The_origin_loads_on_a_game_that_resolves_file_paths() {
+    Assert.True(
+      typeof(ExDefinitionOrigin)
+        .GetMethod(nameof(ExDefinitionOrigin.TryResolveAsset))!
+        .IsVirtual
+    );
+    Assert.False(
+      new ExDefinitionOrigin().TryResolveAsset("any", out IAsset? asset)
+    );
+    Assert.Null(asset);
+  }
   #endregion
 
   #region ExDefinitions registry

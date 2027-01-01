@@ -31,21 +31,32 @@ public class BlockBehaviorMultiblockStructure : BlockBehavior {
   public static BlockEntityMultiblockStructure? ResolveIncompleteAnchor(
     IWorldAccessor world,
     BlockPos pos
+  ) =>
+    ResolveAnchor(world, pos) is { StructureComplete: false } anchor
+      ? anchor
+      : null;
+
+  private static BlockEntityMultiblockStructure? ResolveAnchor(
+    IWorldAccessor world,
+    BlockPos pos
   ) {
     BlockEntity? entity = world.BlockAccessor.GetBlockEntity(pos);
     if (entity is BlockEntityStructureFiller { Principal: { } principal })
       entity = world.BlockAccessor.GetBlockEntity(principal);
-    BlockEntityMultiblockStructure? anchor = entity switch {
+    return entity switch {
       BlockEntityMultiblockStructure structure => structure,
       IMultiblockComponent component => component.ResolveOwningAnchor(),
       _ => null,
     };
-    return anchor is { StructureComplete: false } ? anchor : null;
   }
 
-  // The incomplete layout check of an entity that is no BlockEntityMultiblockStructure, fillers
-  // followed as above.
   private static BEBehaviorMultiblockLayout? ResolveIncompleteLayout(
+    IWorldAccessor world,
+    BlockPos pos
+  ) => ResolveLayout(world, pos) is { Complete: false } layout ? layout : null;
+
+  // The layout check of an entity that is no BlockEntityMultiblockStructure, fillers followed as above.
+  private static BEBehaviorMultiblockLayout? ResolveLayout(
     IWorldAccessor world,
     BlockPos pos
   ) {
@@ -54,8 +65,37 @@ public class BlockBehaviorMultiblockStructure : BlockBehavior {
       entity = world.BlockAccessor.GetBlockEntity(principal);
     if (entity is BlockEntityMultiblockStructure)
       return null;
-    var layout = entity?.GetBehavior<BEBehaviorMultiblockLayout>();
-    return layout is { Complete: false } ? layout : null;
+    return entity?.GetBehavior<BEBehaviorMultiblockLayout>();
+  }
+
+  /// <summary>Shows a complete structure's complete line to a player who makes the build-outline gesture over it
+  /// with an empty hand. Asked last, when no other action took the click.</summary>
+  /// <returns>Whether the click was consumed.</returns>
+  internal static bool TryTellComplete(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockPos pos
+  ) {
+    if (
+      !IsProjectionGesture(byPlayer)
+      || byPlayer.InventoryManager?.ActiveHotbarSlot?.Itemstack != null
+    )
+      return false;
+    if (ResolveAnchor(world, pos) is { StructureComplete: true } anchor)
+      anchor.TellComplete();
+    else if (ResolveLayout(world, pos) is { Complete: true } layout)
+      layout.TellComplete();
+    else
+      return false;
+    Consume(byPlayer, pos);
+    return true;
+  }
+
+  private static void Consume(IPlayer byPlayer, BlockPos pos) {
+    ControlPress.Take(byPlayer, pos);
+    (byPlayer as IClientPlayer)?.TriggerFpAnimation(
+      EnumHandInteract.HeldItemInteract
+    );
   }
 
   /// <summary>The unfinished part whose outline this client shows and the player it is drawn for, null when
@@ -143,10 +183,7 @@ public class BlockBehaviorMultiblockStructure : BlockBehavior {
     } else
       return false;
 
-    ControlPress.Take(byPlayer, pos);
-    (byPlayer as IClientPlayer)?.TriggerFpAnimation(
-      EnumHandInteract.HeldItemInteract
-    );
+    Consume(byPlayer, pos);
     return true;
   }
 
@@ -175,7 +212,10 @@ public class BlockBehaviorMultiblockStructure : BlockBehavior {
     BlockSelection blockSel,
     ref EnumHandling handling
   ) {
-    if (TryToggleProjection(world, byPlayer, blockSel.Position)) {
+    if (
+      TryToggleProjection(world, byPlayer, blockSel.Position)
+      || TryTellComplete(world, byPlayer, blockSel.Position)
+    ) {
       handling = EnumHandling.PreventSubsequent;
       return true;
     }

@@ -1,0 +1,646 @@
+{
+  "setup": "converter-stalled-blow",
+  "description": "A converter holding 600 units of molten iron and 160 iron bits is blown at 2 atm, which carries 135 bits. The bath is too cold and the blow waits with the charge liquid. After 120 s the blast rises to 4 atm and the same charge is blown to steel. Stand-ins: the iron is put into the canal start as a furnace tap would, a creative rotor tilts the vessel and a fixed pressure of air stands for the Air Blower.",
+  "mods": [
+    "ppex",
+    "smex"
+  ],
+  "load": [
+    "game:toolmold-*"
+  ],
+  "game": "1.22",
+  "timeout": 3000,
+  "layout": {
+    "origin": [
+      10,
+      12
+    ],
+    "legend": {
+      "a": {
+        "run": "blast",
+        "code": "ppex:pipe-straight-we-steel"
+      },
+      "i": {
+        "run": "iron-in",
+        "code": "smex:moltencanal-straight-granite-we",
+        "family": [
+          "smex:moltencanal-straight-granite-*",
+          "smex:moltencanal-bend-granite-*",
+          "smex:moltencanal-tjunction-granite-*"
+        ]
+      },
+      "s": {
+        "run": "steel-run",
+        "code": "smex:moltencanal-straight-granite-we",
+        "family": [
+          "smex:moltencanal-straight-granite-*",
+          "smex:moltencanal-bend-granite-*",
+          "smex:moltencanal-tjunction-granite-*"
+        ]
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "5": [
+        " oiio"
+      ],
+      "4": [
+        "",
+        "",
+        "o",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a",
+        "o"
+      ],
+      "2": [
+        " osssss",
+        "   oooo"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "place": {
+        "id": "control",
+        "code": "smex:convertercontrol-south",
+        "at": [
+          10,
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "transmission",
+        "code": "smex:convertertransmission-south",
+        "at": [
+          10,
+          3,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "vessel",
+        "code": "game:tallgrass-short-free",
+        "at": [
+          10,
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "fillInventory": {
+        "code": "game:rod-iron"
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "control"
+        },
+        "with": {
+          "stack": "ppex:largegear-iron"
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "intake",
+        "code": "smex:converter-intake-south",
+        "at": [
+          10,
+          4,
+          14
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "cap",
+        "code": "ppex:pipe-outlet-fire-n",
+        "at": [
+          10,
+          4,
+          21
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "tap",
+        "code": "smex:moltencanal-tap-e",
+        "at": [
+          11,
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "steel-start",
+        "code": "smex:moltencanal-start-granite-e",
+        "at": [
+          11,
+          2,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "vessel"
+      }
+    },
+    {
+      "complete": {
+        "of": "control"
+      }
+    },
+    {
+      "place": {
+        "id": "iron-start",
+        "code": "smex:moltencanal-start-granite-w",
+        "at": [
+          14,
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "rotor",
+        "code": "game:creativerotor-north",
+        "at": [
+          10,
+          3,
+          9
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "rotor"
+        },
+        "tree": {
+          "p": 10,
+          "s": 10
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "m1",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          13,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "m2",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          14,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "m3",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          15,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "m4",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          16,
+          2,
+          13
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m1"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-doubleingot"
+        },
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m1"
+        },
+        "keys": [
+          "sprint"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m2"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-doubleingot"
+        },
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m2"
+        },
+        "keys": [
+          "sprint"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m3"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-doubleingot"
+        },
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m3"
+        },
+        "keys": [
+          "sprint"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m4"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-quadrod"
+        },
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "m4"
+        },
+        "keys": [
+          "sprint"
+        ]
+      }
+    },
+    {
+      "wait": 5
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "control"
+        },
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "tap"
+        },
+        "keys": [
+          "ctrl"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "tap"
+        },
+        "member": "IsPouring",
+        "equals": true
+      }
+    },
+    {
+      "repeat": {
+        "times": 12,
+        "steps": [
+          {
+            "call": {
+              "at": {
+                "of": "iron-start"
+              },
+              "method": "ReceiveLiquidMetal",
+              "args": [
+                {
+                  "stack": "game:ingot-iron"
+                },
+                50,
+                1550
+              ]
+            }
+          },
+          {
+            "wait": 1
+          }
+        ]
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "control"
+          },
+          "member": "_contentUnits",
+          "min": 600
+        },
+        "max": 60
+      }
+    },
+    {
+      "interact": {
+        "at": [
+          10,
+          5,
+          12
+        ],
+        "with": {
+          "stack": "game:metalbit-iron",
+          "count": 160
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "control"
+        },
+        "member": "_scrapUnits",
+        "equals": 800
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "control"
+        }
+      }
+    }
+  ],
+  "seconds": 340,
+  "during": [
+    {
+      "from": 0,
+      "every": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "blast"
+          },
+          "method": "TryProduce",
+          "args": [
+            2000,
+            20,
+            "Air",
+            3,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "from": 120,
+      "every": 1,
+      "step": {
+        "call": {
+          "at": {
+            "of": "blast"
+          },
+          "method": "TryProduce",
+          "args": [
+            2000,
+            20,
+            "Air",
+            5,
+            false
+          ]
+        }
+      }
+    }
+  ],
+  "steady": [
+    325,
+    340
+  ],
+  "record": {
+    "runs": {
+      "blast": {}
+    },
+    "machines": {
+      "control": {
+        "code": "smex:convertercontrol-south",
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_solidified",
+                  "equals": true
+                },
+                "word": "set"
+              },
+              {
+                "when": {
+                  "member": "_processSeconds",
+                  "min": 300
+                },
+                "word": "steel"
+              },
+              {
+                "when": {
+                  "member": "_blowing",
+                  "equals": true
+                },
+                "word": "blowing"
+              },
+              {
+                "when": {
+                  "member": "_processTemp",
+                  "min": 1,
+                  "max": 1499.9
+                },
+                "word": "stalled"
+              },
+              {
+                "member": "OpState",
+                "lower": true
+              }
+            ]
+          },
+          "charge": {
+            "member": "_contentUnits",
+            "unit": "u"
+          },
+          "scrap": {
+            "member": "_scrapUnits",
+            "unit": "u"
+          },
+          "progress": {
+            "member": "_processSeconds",
+            "unit": "s"
+          },
+          "rate": {
+            "member": "_convSpeed",
+            "unit": "x"
+          },
+          "blast": {
+            "member": "_blastPressure",
+            "unit": "atm"
+          },
+          "air": {
+            "member": "_airDrawn",
+            "unit": "l/s"
+          },
+          "bath": {
+            "member": "_processTemp",
+            "unit": "C"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "liquid",
+      "says": "the charge never sets, stalled or blowing",
+      "never": {
+        "at": {
+          "of": "control"
+        },
+        "member": "_solidified",
+        "equals": true
+      }
+    },
+    {
+      "id": "waits",
+      "says": "at 2 atm the bath stands under 1500 C and nothing of the blow is done",
+      "always": {
+        "any": [
+          {
+            "series": "control.blast",
+            "min": 4.5
+          },
+          {
+            "all": [
+              {
+                "series": "control.progress",
+                "equals": 0
+              },
+              {
+                "series": "control.bath",
+                "max": 1420
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "resumes",
+      "says": "at 4 atm the bath stands near 1610 C and the blow runs at 1.45x to 1.6x",
+      "always": {
+        "any": [
+          {
+            "not": {
+              "series": "control.state",
+              "equals": "blowing"
+            }
+          },
+          {
+            "all": [
+              {
+                "series": "control.rate",
+                "min": 1.45,
+                "max": 1.6
+              },
+              {
+                "series": "control.bath",
+                "min": 1590,
+                "max": 1630
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "steel",
+      "says": "the blow ends with the 800 units of scrap in the heat",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "control.state",
+            "equals": "steel"
+          },
+          {
+            "series": "control.charge",
+            "equals": 1400
+          },
+          {
+            "series": "control.scrap",
+            "equals": 0
+          }
+        ]
+      }
+    }
+  ]
+}

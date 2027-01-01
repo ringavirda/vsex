@@ -28,6 +28,12 @@ public readonly record struct HornWork(string Recipe, int Step, int Hits) {
       )
       : null;
 
+  /// <summary>The step the piece stands at in a route of <paramref name="steps"/>, counted from 1: the saved one, held to
+  /// the steps the route has now.</summary>
+  /// <param name="steps">The route's steps, at least one.</param>
+  public int StepIn(CraftStep[] steps) =>
+    System.Math.Max(1, System.Math.Min(Step, steps.Length));
+
   /// <summary>Writes this progress on <paramref name="stack"/>, replacing what it carried.</summary>
   /// <param name="stack">The stack that takes the progress.</param>
   public void WriteTo(ItemStack stack) {

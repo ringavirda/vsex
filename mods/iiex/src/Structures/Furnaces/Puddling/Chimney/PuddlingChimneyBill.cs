@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ExpandedLib.Bills;
 using IronIndustryExpanded.Items.Forgings;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 
 namespace IronIndustryExpanded.Structures.Furnaces.Puddling.Chimney;
 
@@ -15,7 +16,10 @@ internal static class PuddlingChimneyBill {
   /// code once.</summary>
   internal static IReadOnlyList<BillInput> Inputs() =>
     [
-      new("iiex:flue-straight-tier1-ud", PuddlingChimney.MinCourses),
+      new(
+        $"iiex:flue-straight-tier1-{BrickFlueDefinitions.ItemOrientation}",
+        PuddlingChimney.MinCourses
+      ),
       new("iiex:furnace-puddlingtop-n", 1),
       new(
         $"iiex:{ChainItemDefinitions.ChainCode}",

@@ -12,6 +12,7 @@ using ExpandedLib.Rendering;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Networks.Molten.Canals;
 using IronIndustryExpanded.Patches;
+using IronIndustryExpanded.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -984,6 +985,8 @@ public partial class BlockShankLadle
       return ClickAnswer.Taken;
 
     BlockPos pos = click.PrincipalSelection.Position;
+    if (!CellClaims.MayTake(click.World, click.Player, pos))
+      return ClickAnswer.Taken;
     ItemStack stack = ToStack(
       click.World,
       be.MetalContent,
@@ -1220,26 +1223,31 @@ public partial class BlockShankLadle
           be.Temperature,
           be.SlagUnits
         );
-      ExSounds.PlayAt(world, pos, ExSounds.Sizzle, range: 24f);
     }
 
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
 
-    if (spill is { } charge)
+    if (spill is { } charge) {
+      ExSounds.PlayAt(world, pos, ExSounds.Sizzle, range: 24f);
       MoltenSpill.Land(
         world,
         pos,
         charge.Metal,
         charge.Temperature,
-        charge.Units
+        charge.Units,
+        byPlayer?.PlayerUID ?? ""
       );
+    }
     if (slagSpill is { } floated)
       MoltenSpill.Land(
         world,
         pos,
         floated.Metal,
         floated.Temperature,
-        floated.Units
+        floated.Units,
+        byPlayer?.PlayerUID ?? ""
       );
   }
 

@@ -156,7 +156,7 @@ public class HearthTopAttachTests {
   }
 
   private static JArray Offsets(ExBlockDef def) =>
-    (JArray)def.ToJson()["attributes"]!["fillerOffsets"]!;
+    (JArray)DefinitionLayouts.Resolved(def)["attributes"]!["fillerOffsets"]!;
 
   // Fails when a footprint cell under a laid layout cell is '#' instead of '+' in a part of Parts.
   [Theory]

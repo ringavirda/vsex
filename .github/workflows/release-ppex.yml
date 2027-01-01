@@ -1,0 +1,76 @@
+name: release-ppex
+
+# Publishes a ppex/v* tag: the mod zip as a GitHub release asset.
+on:
+  push:
+    tags:
+      - 'ppex/v*'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/mods-tests.yml
+    with:
+      mod: ppex
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read versions.json
+        id: versions
+        uses: ./.github/actions/versions
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.versions.outputs.dotnet }}
+
+      - name: Cache Vintage Story install
+        uses: actions/cache@v4
+        with:
+          path: |
+            .game
+            !.game/.cache
+          key: vs-game-client-${{ steps.versions.outputs.game }}
+
+      - name: Provision Vintage Story (client)
+        run: bash scripts/exmod.sh provision game -Version "${{ steps.versions.outputs.game }}" -Kind client -Dest "${{ github.workspace }}/.game/${{ steps.versions.outputs.series }}"
+
+      - name: Package (mod zip)
+        run: bash scripts/exmod.sh pack -Mod ppex
+
+      - name: Collect release assets
+        run: |
+          mkdir -p dist/assets
+          cp dist/Releases/*/ppex_*.zip dist/assets/
+
+      - name: Upload the release assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: assets
+          path: dist/assets/
+          if-no-files-found: error
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - name: Download the release assets
+        uses: actions/download-artifact@v4
+        with:
+          name: assets
+          path: assets
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*
+          generate_release_notes: true

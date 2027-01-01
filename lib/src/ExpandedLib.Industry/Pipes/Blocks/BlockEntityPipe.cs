@@ -51,18 +51,36 @@ public class BlockEntityPipe : BlockEntityNetworkNode, IPipeNode {
   /// <summary>Client-synced maximum volume (L) of this pipe's network at its current node count.</summary>
   public float MaxVolume => _clientMaxVolume;
 
+  /// <summary>Client-synced flow (L/s) through this pipe's network, smoothed over a few seconds.</summary>
+  public float FlowRate => _clientFlowRate;
+
+  /// <summary>Client-synced count of open ends this pipe's network leaks from.</summary>
+  public int OpenEnds => _openingsCount;
+
   // Client-side display data populated from network broadcasts.
   protected float _clientVolume;
   protected float _clientMaxVolume;
   protected int _openingsCount;
   protected float _clientFlowRate;
+  private float _clientHeldPressure;
+  private float _clientPassedFlow;
 
-  // Throttle-check fields - skip MarkDirty when nothing meaningful changed.
-  private float _lastSyncVol = -1;
-  private float _lastSyncTemp = -1;
-  private string _lastSyncMedium = "";
-  private float _lastSyncFlow = -1;
-  private float _lastSyncPressure = -1;
+  // The run last synced; null before the first broadcast.
+  private PipeNetworkState? _lastSync;
+
+  /// <summary>The run as this pipe last synced it, what its readout prints.</summary>
+  protected PipeNetworkState ShownRun =>
+    new() {
+      Volume = _clientVolume,
+      MaxVolume = _clientMaxVolume,
+      Temperature = Temperature,
+      MediumType = Medium,
+      OpeningsCount = _openingsCount,
+      FlowRate = _clientFlowRate,
+      Pressure = Pressure,
+      HeldPressure = _clientHeldPressure,
+      PassedFlow = _clientPassedFlow,
+    };
 
   #region IPipeNode
 
@@ -261,46 +279,24 @@ public class BlockEntityPipe : BlockEntityNetworkNode, IPipeNode {
   public override void OnNetworkUpdate(object? state) {
     base.OnNetworkUpdate(state);
 
-    float newTemp = IndustryValues.PipeAmbientTemperature;
-    float newVol = 0;
-    string newMedium = "";
-    int newOpenings = 0;
-    float newFlow = 0;
-    float newPressure = 0;
-    float newMaxVol = 0;
+    PipeNetworkState run = state is PipeNetworkState broadcast
+      ? PipeReadout.Copy(broadcast)
+      : new() {
+        Temperature = IndustryValues.PipeAmbientTemperature,
+        MediumType = "",
+      };
+    Temperature = run.Temperature;
+    Medium = run.MediumType;
+    Pressure = run.Pressure;
 
-    if (state is PipeNetworkState netState) {
-      newTemp = netState.Temperature;
-      newVol = netState.Volume;
-      newMedium = netState.MediumType;
-      newOpenings = netState.OpeningsCount;
-      newFlow = netState.FlowRate;
-      newPressure = netState.Pressure;
-      newMaxVol = netState.MaxVolume;
-    }
-
-    Temperature = newTemp;
-    Medium = newMedium;
-    Pressure = newPressure;
-
-    if (
-      Math.Abs(_lastSyncVol - newVol) > 0.1f
-      || (_lastSyncVol > 0f) != (newVol > 0f)
-      || Math.Abs(_lastSyncTemp - newTemp) > 1f
-      || _lastSyncMedium != newMedium
-      || _openingsCount != newOpenings
-      || Math.Abs(_lastSyncFlow - newFlow) > 0.05f
-      || Math.Abs(_lastSyncPressure - newPressure) > 0.02f
-    ) {
-      _clientVolume = newVol;
-      _clientMaxVolume = newMaxVol;
-      _openingsCount = newOpenings;
-      _clientFlowRate = newFlow;
-      _lastSyncVol = newVol;
-      _lastSyncTemp = newTemp;
-      _lastSyncMedium = newMedium;
-      _lastSyncFlow = newFlow;
-      _lastSyncPressure = newPressure;
+    if (PipeReadout.Differs(_lastSync, run)) {
+      _clientVolume = run.Volume;
+      _clientMaxVolume = run.MaxVolume;
+      _openingsCount = run.OpeningsCount;
+      _clientFlowRate = run.FlowRate;
+      _clientHeldPressure = run.HeldPressure;
+      _clientPassedFlow = run.PassedFlow;
+      _lastSync = run;
       MarkDirty();
     }
   }
@@ -341,6 +337,8 @@ public class BlockEntityPipe : BlockEntityNetworkNode, IPipeNode {
       tree.SetFloat("flow", s.FlowRate);
       tree.SetFloat("pressure", s.Pressure);
       tree.SetFloat("feedPressure", s.FeedPressure);
+      tree.SetFloat("held", s.HeldPressure);
+      tree.SetFloat("passed", s.PassedFlow);
     }
   }
 
@@ -398,6 +396,8 @@ public class BlockEntityPipe : BlockEntityNetworkNode, IPipeNode {
     Medium = tree.GetString("medium", "");
     _openingsCount = tree.GetInt("openings");
     _clientFlowRate = tree.GetFloat("flow");
+    _clientHeldPressure = tree.GetFloat("held");
+    _clientPassedFlow = tree.GetFloat("passed");
     Pressure = tree.GetFloat("pressure");
 
     if (Api?.Side == EnumAppSide.Client && CapKey != _capKey) {
@@ -410,23 +410,10 @@ public class BlockEntityPipe : BlockEntityNetworkNode, IPipeNode {
 
   #region HUD
 
-  private static (string Key, object[] Args) FlowLine(
-    string medium,
-    string temperature
-  ) => ("exlib:pipe-info-medium", [medium, temperature]);
-
-  private void Info(StringBuilder dsc, string key, params object[] args) {
-    if (InfoLines.Writes(this, key))
-      dsc.AppendLine(Lang.Get(key, args));
-  }
-
-  private void Info(StringBuilder dsc, (string Key, object[] Args) line) =>
-    Info(dsc, line.Key, line.Args);
-
   /// <summary>Appends the run's readout, each line only where the block's <c>infoLines</c> allow it.
   /// The leaking line shows only while the run has open ends
   /// and holds air to lose, the condition under which <see cref="PipeNetwork"/> sprays leak particles; an empty open
-  /// run shows none.</summary>
+  /// run shows none. A block that answers <see cref="BlockPipe.WriteRunInfo"/> writes the readout instead.</summary>
   public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc) {
     foreach (var behavior in Behaviors) {
       try {
@@ -434,51 +421,10 @@ public class BlockEntityPipe : BlockEntityNetworkNode, IPipeNode {
       } catch { }
     }
 
-    if (_openingsCount > 0 && _clientVolume > 0f)
-      Info(dsc, "exlib:pipe-info-leaking");
+    if (Block is BlockPipe written && written.WriteRunInfo(this, dsc))
+      return;
 
-    if (IsLiquid) {
-      Info(
-        dsc,
-        FlowLine(
-          Lang.Get("exlib:pipe-medium-water"),
-          ExMeasure.Temperature(Temperature, "F1")
-        )
-      );
-      if (_clientVolume > 0f)
-        Info(
-          dsc,
-          "exlib:pipe-info-pressure",
-          ExMeasure.Pressure(ExMeasure.GaugeAtm(Pressure))
-        );
-    } else if (_clientMaxVolume > 0 && (Medium.Length > 0 || _clientFlowRate > 0)) {
-      // Gated on flow rate as well as the medium label.
-      Info(
-        dsc,
-        FlowLine(
-          Lang.Get(
-            Medium.Length > 0
-              ? "exlib:pipe-medium-" + Medium.ToLowerInvariant()
-              : "exlib:pipe-medium-unknown"
-          ),
-          ExMeasure.Temperature(Temperature, "F1")
-        )
-      );
-      if (_clientVolume > 0f)
-        Info(
-          dsc,
-          "exlib:pipe-info-pressure",
-          ExMeasure.Pressure(ExMeasure.GaugeAtm(Pressure))
-        );
-
-      if (
-        Block is BlockPipe bp
-        && bp.CanBurst
-        && Pressure >= bp.BurstPressure - 0.001f
-      )
-        Info(dsc, "exlib:pipe-info-overpressure");
-    } else
-      Info(dsc, "exlib:pipe-info-empty");
+    PipeReadout.Append(this, dsc, ShownRun);
   }
 
   #endregion

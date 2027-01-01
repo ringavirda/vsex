@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -224,11 +225,9 @@ public class StageListGuards(SharedIiex shared) {
       properties["stagesNumbered"]?.ToObject<string[]>()
     );
 
-  private Dictionary<string, JToken> Constructions() {
+  private static Dictionary<string, JToken> Constructions(TestWorld world) {
     var found = new Dictionary<string, JToken>();
-    foreach (
-      Block block in shared.World.World.Blocks.Where(b => b?.Code != null)
-    )
+    foreach (Block block in world.World.Blocks.Where(b => b?.Code != null))
       foreach (
         BlockEntityBehaviorType behaviour in block.BlockEntityBehaviors ?? []
       )
@@ -237,11 +236,57 @@ public class StageListGuards(SharedIiex shared) {
     return found;
   }
 
-  private static string[] Files() =>
-    Directory.GetFiles(
-      Path.Combine(RepoPaths.Mod("iiex"), "history", "stages"),
-      "*.json"
+  /// <summary>Writes the stage lists of <paramref name="world"/> as <c>history/stages/&lt;name&gt;.json</c>, those
+  /// of the block codes in <paramref name="shipped"/> alone.</summary>
+  internal static void Write(
+    TestWorld world,
+    IEnumerable<string> shipped,
+    string name
+  ) =>
+    File.WriteAllText(
+      Path.Combine(Folder, name + ".json"),
+      Text(Constructions(world), shipped.ToHashSet())
     );
+
+  /// <summary>The file of <paramref name="constructions"/>, block code to its behaviour's properties: one line
+  /// a stage, the codes in ordinal order without their sides.</summary>
+  private static string Text(
+    IReadOnlyDictionary<string, JToken> constructions,
+    HashSet<string> shipped
+  ) {
+    var lists = new SortedDictionary<string, string>(StringComparer.Ordinal);
+    foreach ((string code, JToken properties) in constructions)
+      if (shipped.Contains(code))
+        lists.TryAdd(
+          Side.Replace(code, ""),
+          string.Join(
+            ",\n",
+            properties["stages"]!.Select(s =>
+              $"    {{\"name\": {((string?)s["name"] is { } name ? JsonConvert.ToString(name) : "null")},"
+              + $"\"keys\": [{string.Join(", ", Stored(s).Select(k => JsonConvert.ToString(k)))}]}}"
+            )
+          )
+        );
+    return "{\n"
+      + string.Join(
+        ",\n",
+        lists.Select(l => $"  {JsonConvert.ToString(l.Key)}: [\n{l.Value}\n  ]")
+      )
+      + "\n}\n";
+  }
+
+  private static string Folder =>
+    Path.Combine(RepoPaths.Mod("iiex"), "history", "stages");
+
+  private static string[] Files() => Directory.GetFiles(Folder, "*.json");
+
+  // "iiex-0.7.0" of "exlib-0.9.1_iiex-0.7.0", whole where a name holds no version.
+  private static string ReleaseOf(string file) =>
+    Path.GetFileNameWithoutExtension(file) is var name
+    && Regex.Match(name, @"iiex-\d+\.\d+\.\d+(-[a-z]+\.\d+)?")
+      is { Success: true } release
+      ? release.Value
+      : name;
 
   private static Dictionary<string, Released[]> Read(string file) =>
     JsonConvert.DeserializeObject<Dictionary<string, Released[]>>(
@@ -253,7 +298,7 @@ public class StageListGuards(SharedIiex shared) {
   [Fact]
   public void Every_released_stage_loads_at_a_stage_of_the_tree() {
     var tree = new Dictionary<string, Current>();
-    foreach ((string code, JToken properties) in Constructions())
+    foreach ((string code, JToken properties) in Constructions(shared.World))
       tree.TryAdd(Side.Replace(code, ""), Read(properties));
 
     Assert.Empty(
@@ -268,6 +313,59 @@ public class StageListGuards(SharedIiex shared) {
         tree
       )
     );
+  }
+
+  // Fails when a release's codes are recorded and its stage lists are not, or a stage list is recorded beside no
+  // history of its file name.
+  [Fact]
+  public void Every_recorded_release_has_its_stage_lists() {
+    string[] histories = Directory.GetFiles(
+      Path.GetDirectoryName(Folder)!,
+      "*.json"
+    );
+
+    Assert.Equal(
+      Premise
+        .NotEmpty(histories, "released histories")
+        .Select(ReleaseOf)
+        .Distinct()
+        .Order(StringComparer.Ordinal),
+      Files().Select(ReleaseOf).Distinct().Order(StringComparer.Ordinal)
+    );
+    Assert.Empty(
+      Files()
+        .Select(Path.GetFileName)
+        .Except(histories.Select(Path.GetFileName))
+    );
+  }
+
+  // Fails when a written list lacks a stage, a stored key or an unnamed stage, keeps its side or takes in a
+  // code that did not ship.
+  [Fact]
+  public void A_written_list_is_read_back() {
+    JToken properties = JObject.Parse(
+      """
+      { "stages": [
+        { "name": "base" },
+        { "requireStacks": [ { "code": "a", "storeAs": "tier" }, { "code": "b", "storeWildCard": "metal" }, { "code": "c" } ] }
+      ] }
+      """
+    );
+    var lists = JsonConvert.DeserializeObject<Dictionary<string, Released[]>>(
+      Text(
+        new Dictionary<string, JToken> {
+          ["iiex:part-east"] = properties,
+          ["iiex:part-north"] = properties,
+          ["iiex:held-north"] = properties,
+        },
+        ["iiex:part-east", "iiex:part-north"]
+      )
+    )!;
+
+    (string code, Released[] stages) = Assert.Single(lists);
+    Assert.Equal("iiex:part", code);
+    Assert.Equal(["base", null], stages.Select(s => s.Name));
+    Assert.Equal(["tier", "metal"], stages[1].Keys);
   }
 
   // Fails when Unnumbered passes a list with a row and no order or another order, or an ordered list with

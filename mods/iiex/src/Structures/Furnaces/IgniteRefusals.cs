@@ -6,6 +6,8 @@ internal static class IgniteRefusals {
   public const string Choked = "iiex-ignitechoked";
   public const string Unbuilt = "iiex-igniteunbuilt";
   public const string Casing = "iiex-ignitecasing";
+  public const string FootBrick = "iiex-ignitefootbrick";
+  public const string FootUncased = "iiex-ignitefootuncased";
   public const string FootUnlined = "iiex-ignitefootunlined";
   public const string PartsUnlined = "iiex-ignitepartsunlined";
   public const string FootTwoBricks = "iiex-ignitefoottwobricks";

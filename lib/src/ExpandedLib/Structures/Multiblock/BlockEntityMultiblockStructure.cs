@@ -173,6 +173,17 @@ public abstract class BlockEntityMultiblockStructure
   /// <summary>Ensures <see cref="_structure"/> and <see cref="_currentAngle"/> are populated.</summary>
   protected void EnsureStructureLoaded() => _layout.EnsureStructureLoaded();
 
+  /// <summary>
+  /// Whether any cell of the layout lies in a chunk that is not loaded, where every block reads as
+  /// air. False while no layout has resolved. A machine that must not run on such a reading returns
+  /// this from <see cref="BlockEntityMultiblockMachine.StandsStill"/>.
+  /// </summary>
+  /// <returns>True when at least one cell is out of the loaded world.</returns>
+  protected bool AnyCellUnloaded() {
+    EnsureStructureLoaded();
+    return _layout.AnyCellUnloaded();
+  }
+
   /// <summary>Whether <paramref name="worldCell"/> is one of the cells this structure occupies at its placed rotation,
   /// its layout's or one <see cref="OwnsBeyondLayout"/> claims. False while no layout is loaded.</summary>
   public bool OwnsCell(BlockPos worldCell) => _layout.OwnsCell(worldCell);
@@ -227,6 +238,15 @@ public abstract class BlockEntityMultiblockStructure
 
   /// <summary>Re-checks completeness, fires the completed/lost callbacks, and shows or clears the build outline.</summary>
   public virtual void Interact(IPlayer byPlayer) => _layout.Interact(byPlayer);
+
+  /// <summary>Re-checks completeness at once instead of at the next <see cref="CompletionTickMs"/>, firing the
+  /// completed or lost callback on a change. Server only; does nothing on the client.</summary>
+  public void CheckStructure() {
+    if (Api?.Side == EnumAppSide.Server)
+      _layout.MonitorTick(0f);
+  }
+
+  internal void TellComplete() => _layout.TellComplete();
 
   /// <summary>Sorts every unsatisfied cell, by the first that fits: a cell with a <see cref="MissingCell.Reason"/>,
   /// a block with stages left, a connector turned out of its mark, a wanted block at another side, else a block to

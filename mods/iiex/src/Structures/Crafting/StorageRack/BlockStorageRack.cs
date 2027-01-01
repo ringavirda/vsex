@@ -212,14 +212,14 @@ public partial class BlockStorageRack
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1f
   ) {
-    if (
-      world.Side == EnumAppSide.Server
-      && world.BlockAccessor.GetBlockEntity(pos) is BlockEntityStorageRack rack
-    )
+    var rack =
+      world.BlockAccessor.GetBlockEntity(pos) as BlockEntityStorageRack;
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    if (rack != null && world.Side == EnumAppSide.Server)
       foreach (ItemStack stack in rack.TakeAll())
         world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.6, 0.5));
-
-    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
   }
 
   #endregion

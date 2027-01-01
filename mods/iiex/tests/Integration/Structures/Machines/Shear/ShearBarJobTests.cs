@@ -65,11 +65,10 @@ public partial class ShearStationTests {
     int count,
     float? stage = null,
     string? family = null,
-    int strokes = 1,
     float torque = 0f,
     int tier = 0
   ) {
-    var work = new JObject { ["strokes"] = strokes };
+    var work = new JObject();
     if (stage != null)
       work["stage"] = stage;
     if (family != null)
@@ -136,6 +135,7 @@ public partial class ShearStationTests {
   [Theory]
   [InlineData("iiex:merchantbar", "iiex:merchantbarhalf")]
   [InlineData("iiex:squarebar", "iiex:squarebarhalf")]
+  [InlineData("iiex:smallsquare", "iiex:smallsquarehalf")]
   public void A_whole_bar_is_cut_to_two_halves_at_any_gauge(
     string bar,
     string half
@@ -151,13 +151,14 @@ public partial class ShearStationTests {
   [Theory]
   [InlineData("iiex:merchantbarhalf")]
   [InlineData("iiex:squarebarhalf")]
+  [InlineData("iiex:smallsquarehalf")]
   public void A_bar_half_has_no_shear_job(string half) =>
     Assert.Null(CutOf(half, "grooved"));
 
-  // Fails when the cut of a whole merchant bar costs other than the 2 x 0.5 section cut 0.5 deep, 20 kJ hot (the
+  // Fails when the cut of a whole merchant bar costs other than the 2 x 0.5 section cut 0.5 deep, 5,250 J hot (the
   // bar's section not read from its form).
   [Fact]
-  public void A_hot_merchant_bar_cuts_on_20_kilojoules() {
+  public void A_hot_merchant_bar_cuts_on_5250_joules() {
     (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Shipped());
     Item bar = world.RegisterItem("iiex:merchantbar");
     world.RegisterItem("iiex:stock-merchantbar");
@@ -168,19 +169,18 @@ public partial class ShearStationTests {
 
     Assert.True(shear.TryCrop(stack).Accepted);
 
-    Assert.Equal(20_000f, shear.CutEnergyJ, 1);
+    Assert.Equal(5_250f, shear.CutEnergyJ, 1);
   }
 
-  // Fails when the two gauges of the four-bar pile share one cut, or the cut into piles loses its second stroke (mutant:
-  // "strokes" removed from stock-pile4-125-stock-pile2.json).
+  // Fails when the two gauges of the four-bar pile share one cut (mutant: the "stage"
+  // of stock-pile4-125-stock-pile2.json at 1.0).
   [Theory]
-  [InlineData(1.0f, "iiex:squarebar", 4, 1)]
-  [InlineData(1.25f, "iiex:stock-pile2", 2, 2)]
+  [InlineData(1.0f, "iiex:squarebar", 4)]
+  [InlineData(1.25f, "iiex:stock-pile2", 2)]
   public void A_four_bar_pile_is_cut_by_its_gauge(
     float gauge,
     string output,
-    int count,
-    int strokes
+    int count
   ) {
     StrokeJob job = StrokeJobs.For(
       Shipped(),
@@ -191,9 +191,6 @@ public partial class ShearStationTests {
       "grooved"
     )!;
 
-    Assert.Equal(
-      (output, count, strokes),
-      (job.Output, job.Count, job.Strokes)
-    );
+    Assert.Equal((output, count), (job.Output, job.Count));
   }
 }

@@ -75,3 +75,8 @@ jobs:
         run: |
           mods=$(printf '%s,' lib/src/ExpandedLib/bin/Debug/Mods/mod mods/iiex/src/bin/Debug/Mods/mod mods/bbm/src/bin/Debug/Mods/mod)
           bash scripts/exmod.sh smoke -Mods "${mods%,}"
+
+      - name: Smoke-test the boot of ppex and smex
+        run: |
+          mods=$(printf '%s,' lib/src/ExpandedLib/bin/Debug/Mods/mod mods/ppex/src/bin/Debug/Mods/mod mods/smex/src/bin/Debug/Mods/mod)
+          bash scripts/exmod.sh smoke -Mods "${mods%,}"

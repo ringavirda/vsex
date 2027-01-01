@@ -52,7 +52,7 @@ public class PipeNetwork : BlockNetwork {
   public override void RestoreState(object? state) {
     State = state as PipeNetworkState;
     if (State != null) {
-      State.SettledPressure = State.Pressure;
+      State.StartSettled();
       State.RestoredCapacity = State.MaxVolume;
     }
   }
@@ -144,7 +144,8 @@ public class PipeNetwork : BlockNetwork {
   /// Injects up to <paramref name="volume"/> L of gas, allowing overflow up to
   /// <paramref name="maxOutputPressure"/> x MaxVolume.
   /// </summary>
-  /// <returns><c>true</c> if gas was accepted or the type or temperature changed.</returns>
+  /// <returns><c>true</c> if gas was accepted, if it left by the open end of a full leaking run, or if the
+  /// type or temperature changed.</returns>
   public bool TryProduceGas(
     float volume,
     float temperature,
@@ -152,6 +153,30 @@ public class PipeNetwork : BlockNetwork {
     IBlockAccessor blockAccessor,
     float maxOutputPressure = 1f,
     bool bypassLeakCap = false
+  ) =>
+    ProduceGas(
+      volume,
+      temperature,
+      gasType,
+      blockAccessor,
+      maxOutputPressure,
+      bypassLeakCap,
+      null
+    );
+
+  /// <summary><see cref="TryProduceGas"/> on a run a consumer holds at an operating point: the gas counts, warms
+  /// the pool and names its medium as it does there, but fills the pool to <paramref name="settledPressure"/> at
+  /// most.</summary>
+  /// <param name="settledPressure">The run's operating point, absolute atm; null fills up to
+  /// <paramref name="maxOutputPressure"/>.</param>
+  internal bool ProduceGas(
+    float volume,
+    float temperature,
+    string gasType,
+    IBlockAccessor blockAccessor,
+    float maxOutputPressure,
+    bool bypassLeakCap,
+    float? settledPressure
   ) {
     State ??= new PipeNetworkState();
     // One medium per network; Volume > 0 guard lets a new medium claim pipes during the
@@ -183,16 +208,19 @@ public class PipeNetwork : BlockNetwork {
       callLimit
     );
 
+    float ventedThrough = 0f;
     if (
       State.IsLeaking
       && !bypassLeakCap
       && maxOutputPressure > 1f
       && volume > 0f
-    )
-      _ventedThroughAccum += Math.Max(
+    ) {
+      ventedThrough = Math.Max(
         0f,
         Math.Min(volume, callLimit) - Math.Max(0f, actualVolume)
       );
+      _ventedThroughAccum += ventedThrough;
+    }
 
     if (actualVolume > 0 || State.Volume <= 0) {
       float totalVol = State.Volume + actualVolume;
@@ -208,13 +236,19 @@ public class PipeNetwork : BlockNetwork {
         State.MediumType = _taxonomy.HigherPriority(State.MediumType, gasType);
 
       if (actualVolume > 0) {
-        State.Volume += actualVolume;
+        State.Volume += settledPressure is { } settled
+          ? Math.Min(
+            actualVolume,
+            Math.Max(0f, settled * State.MaxVolume - State.Volume)
+          )
+          : actualVolume;
         _producedAccum += actualVolume;
       }
       State.Pressure = PipeNetworkState.ComputeGasPressure(
         State.Volume,
         State.MaxVolume
       );
+      State.NoteFed();
       BroadcastUpdate(blockAccessor);
       return true;
     }
@@ -228,7 +262,7 @@ public class PipeNetwork : BlockNetwork {
       }
     }
 
-    return false;
+    return ventedThrough > 0f;
   }
 
   /// <summary>Like <see cref="TryProduceGas"/> but returns the litres actually accepted.</summary>
@@ -461,7 +495,7 @@ public class PipeNetwork : BlockNetwork {
           State.FeedPressure
         )
         : PipeNetworkState.ComputeGasPressure(State.Volume, State.MaxVolume);
-      State.SettledPressure = State.Pressure;
+      State.StartSettled();
       return;
     }
 
@@ -513,7 +547,7 @@ public class PipeNetwork : BlockNetwork {
         State.Volume,
         State.MaxVolume
       );
-    State.SettledPressure = State.Pressure;
+    State.StartSettled();
   }
 
   public override void OnSplitFragment(
@@ -558,7 +592,7 @@ public class PipeNetwork : BlockNetwork {
         )
         : PipeNetworkState.ComputeGasPressure(frag, maxVolume),
     };
-    State.SettledPressure = State.Pressure;
+    State.StartSettled();
   }
 
   #endregion
@@ -610,7 +644,7 @@ public class PipeNetwork : BlockNetwork {
     RepressureAfterVentLeak(state, pass);
     ApplyPassiveCooling(state, pass, dt);
     ClearIfEmptyAndIdle(state, pass);
-    if (State != null)
+    if (State != null) {
       State.SettledPressure = state.IsLiquid
         ? PipeNetworkState.ComputeLiquidPressure(
           state.Volume,
@@ -618,6 +652,8 @@ public class PipeNetwork : BlockNetwork {
           state.FeedPressure
         )
         : PipeNetworkState.ComputeGasPressure(state.Volume, state.MaxVolume);
+      pass.Changed |= State.CloseTick(instantFlow);
+    }
 
     if (pass.Changed)
       BroadcastUpdate(blockAccessor);
@@ -722,7 +758,10 @@ public class PipeNetwork : BlockNetwork {
           pass.AddVent(vent, ventPos);
           continue;
         }
-        if (neighbour.FirstCodePart() == "air")
+        bool shut = node is IPipeEndRule rule
+          ? rule.IsEndShut(blockAccessor, pos, face)
+          : neighbour.FirstCodePart() != "air";
+        if (!shut)
           openFaces[airOpen++] = face;
       }
       if (airOpen == 0)
@@ -843,13 +882,12 @@ public class PipeNetwork : BlockNetwork {
           state.Volume,
           state.MaxVolume
         );
+        float leak =
+          IndustryValues.GasLeakRate * pass.TotalLeaks * pressure * dt;
+        float overAmbient = Math.Max(0f, state.Volume - state.MaxVolume);
         float lost = Math.Min(
           state.Volume,
-          Math.Max(
-            0f,
-            IndustryValues.GasLeakRate * pass.TotalLeaks * pressure * dt
-              - pass.VentedThrough
-          )
+          Math.Max(leak - pass.VentedThrough, Math.Min(leak, overAmbient))
         );
         state.Volume -= lost;
         if (

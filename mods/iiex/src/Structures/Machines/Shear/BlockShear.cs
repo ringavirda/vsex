@@ -9,6 +9,7 @@ using ExpandedLib.Networks;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Items.Fasteners;
+using IronIndustryExpanded.Items.Forgings;
 using IronIndustryExpanded.Items.MachineParts;
 using IronIndustryExpanded.Items.Stock;
 using IronIndustryExpanded.Networks.Energy.Shafts;
@@ -47,10 +48,32 @@ public partial class BlockShear
   /// on top of it.</summary>
   public BlockShear() {
     PlacedPriorityInteract = true;
-    Clicks = new ClickPipeline().Controls(new ControlRouter().Body(Work));
+    Clicks = new ClickPipeline().Controls(
+      new ControlRouter()
+        .Verb(NestControl, UseNest)
+        .Verb(BladesControl, UseBlades)
+        .Verb(ClutchControl, UseClutch)
+        .Body(FreePiece)
+    );
   }
 
-  /// <summary>Error: a machine tool of another kind than a blade set offered to the nest.</summary>
+  /// <summary>The control a piece is laid on: the lower blade's block and the feed table.</summary>
+  internal const string NestControl = "nest";
+
+  /// <summary>The control a blade set is fitted at and taken back from.</summary>
+  internal const string BladesControl = "blades";
+
+  /// <summary>Error: stock laid or the lever pulled with no blade set fitted.</summary>
+  public const string NoBladesError = "iiex-shear-nobladeset";
+
+  /// <summary>The control of the clutch's hand lever, at its grip above the blade lever: one pull, one cut. Hidden
+  /// while the clutch is in.</summary>
+  internal const string ClutchControl = "clutch";
+
+  /// <summary>Told when the lever is pulled on a shaft at rest: the clutch waits for the shaft to turn.</summary>
+  public const string ShaftStandsError = "iiex-shear-shaftstands";
+
+  /// <summary>Error: a machine tool of another kind than a blade set offered to the blades.</summary>
   public const string NeedsBladesError = "iiex-shear-needsblades";
 
   public override string NetworkType => "mpshaft";
@@ -58,11 +81,11 @@ public partial class BlockShear
   /// <summary>The construction stage at which the blade nest and the blades take clicks: the cutter's.</summary>
   public const string CutterStage = ShearLayout.Stages.Cutter;
 
-  /// <summary>Bolts the shaft stage draws: one cap bolt and nut at each drive bearing, two at each crank bearing.</summary>
-  public const int ShaftBolts = 6;
+  /// <summary>Bolts the shaft stage draws: the two cap bolts of each of its seven bearings.</summary>
+  public const int ShaftBolts = 14;
 
-  /// <summary>Bolts the cutter stage draws: the five that hold the cutter mass.</summary>
-  public const int CutterBolts = 5;
+  /// <summary>Bolts the cutter stage draws: three at the moving blade and three at the fixed one.</summary>
+  public const int CutterBolts = 6;
 
   #region Code-first definition
 
@@ -119,7 +142,7 @@ public partial class BlockShear
             s =>
               s.Require(
                   $"{domain}:{PlainBearingItemDefinitions.BearingCode}-{PlainBearingItemDefinitions.Plain}",
-                  4,
+                  7,
                   $"{domain}:rcc-ingredient-shearbearing"
                 )
                 .Require(
@@ -130,17 +153,17 @@ public partial class BlockShear
                 )
                 .Require(
                   $"{domain}:{MachinedRodItemDefinitions.TurnedRodCode}",
-                  1,
+                  2,
                   $"{domain}:rcc-ingredient-shearcrank"
                 )
                 .Require(
                   $"{domain}:{SpurGearItemDefinitions.Code}",
-                  1,
+                  2,
                   $"{domain}:rcc-ingredient-transmissiongears"
                 )
                 .Require(
                   $"{domain}:{PinionItemDefinitions.Code}",
-                  1,
+                  2,
                   $"{domain}:rcc-ingredient-transmissionpinion"
                 )
                 .Require(
@@ -154,7 +177,17 @@ public partial class BlockShear
           .Stage(
             "cutter",
             s =>
-              s.RequireIronRod(domain, 2)
+              s.Require(
+                  $"{domain}:cast-shear-lever",
+                  1,
+                  $"{domain}:rcc-ingredient-shearlever"
+                )
+                .Require(
+                  $"{domain}:{ForgedPartItemDefinitions.LeverCode}",
+                  1,
+                  $"{domain}:rcc-ingredient-lever"
+                )
+                .RequireIronRod(domain, 1)
                 .Require(
                   $"{domain}:{FastenerItemDefinitions.BoltCode}",
                   BoltBundles.Of(CutterBolts),
@@ -218,13 +251,8 @@ public partial class BlockShear
   /// <summary>Whether this is the mirrored hand, its nest and bed east of the shaft in the <c>n</c> frame.</summary>
   public bool IsMirrored => Variant?["type"] == Mirror;
 
-  /// <summary>The blade-nest cell, in the <c>n</c> frame - where the player feeds stock and swaps
-  /// blades.</summary>
-  private Vec3i NestOffset => new(IsMirrored ? 1 : -1, 0, 0);
-
-  /// <summary>The bed cell past the nest, the other cell the fixed blade's edge runs over, in the <c>n</c>
-  /// frame.</summary>
-  private Vec3i FarEndOffset => new(IsMirrored ? 2 : -2, 0, 0);
+  /// <summary>The blade-nest cell, in the <c>n</c> frame, which holds both controls.</summary>
+  private Vec3i NestOffset => new(IsMirrored ? 2 : -2, 0, 0);
 
   /// <summary>The layout's cells, read by the shared helper.</summary>
   public JsonObject? FillerOffsets => BlockLayouts.FillerOffsets(this);
@@ -248,15 +276,14 @@ public partial class BlockShear
     return pos.AddCopy(r.X, r.Y, r.Z);
   }
 
-  /// <summary>Whether <paramref name="cell"/> is one the fixed blade's edge runs over, the nest or the far end of the
-  /// bed, for a shear at <paramref name="pos"/>: stock is offered at either.</summary>
-  public bool UnderBlade(BlockPos pos, BlockPos cell) {
-    Vec3i far = ExpandedLib.Helpers.ExOrientation.RotateOffset(
-      FarEndOffset,
+  /// <summary>The world position of the hand lever's cell for a shear at <paramref name="pos"/>, rotated into the
+  /// placed orientation.</summary>
+  public BlockPos LeverCell(BlockPos pos) {
+    Vec3i r = ExpandedLib.Helpers.ExOrientation.RotateOffset(
+      new Vec3i(IsMirrored ? 1 : -1, 1, 0),
       StructureAngle
     );
-    return cell.Equals(NestCell(pos))
-      || cell.Equals(pos.AddCopy(far.X, far.Y, far.Z));
+    return pos.AddCopy(r.X, r.Y, r.Z);
   }
 
   private BlockFacing? _positiveEnd;
@@ -318,8 +345,9 @@ public partial class BlockShear
 
   #region Interaction
 
-  /// <summary>A built shear lets a wrench free a held piece, a blade set fit itself, stock on the nest crop, and
-  /// sneaking empty-handed take the blades back. Until the last stage is paid the click is the
+  /// <summary>A built shear takes stock laid on the nest and gives it back there, cuts it once for a pull of the
+  /// clutch lever, fits a blade set or gives it back to a sneaking empty hand at the blades, and lets a wrench free a
+  /// piece under the blades from any box. Until the last stage is paid the click is the
   /// construction's.</summary>
   public ClickPipeline Clicks { get; }
 
@@ -329,52 +357,57 @@ public partial class BlockShear
     BlockSelection blockSel
   ) => Clicks.Run(world, byPlayer, blockSel, null);
 
-  private ClickAnswer Work(StructureClick click) {
-    IWorldAccessor world = click.World;
-    IPlayer byPlayer = click.Player;
-    BlockSelection sel = click.PrincipalSelection;
-    BlockPos clickedCell = click.ClickedCell;
-    if (
-      world.BlockAccessor.GetBlockEntity(sel.Position)
-      is not BlockEntityShear { IsConstructed: true } shear
-    )
+  private static BlockEntityShear? Built(StructureClick click) =>
+    click.World.BlockAccessor.GetBlockEntity(click.PrincipalSelection.Position)
+      is BlockEntityShear { IsConstructed: true } shear
+      ? shear
+      : null;
+
+  private static ClickAnswer UseNest(StructureClick click) {
+    if (Built(click) is not { } shear)
       return ClickAnswer.Pass;
-
-    ItemSlot? slot = byPlayer.InventoryManager?.ActiveHotbarSlot;
-    ItemStack? held = click.Held;
-
-    if (IsWrench(held) && (shear.IsStroking || shear.IsWaiting))
-      return Answered(FreeStuckPiece(world, byPlayer, shear));
-    if (
-      shear.IsWaiting
-      && UnderBlade(sel.Position, clickedCell)
-      && !ShearBladeItemDefinitions.IsBladeSet(held)
-      && !MachineTool.IsTool(held)
-      && !(held == null && click.Shift)
-    ) {
-      if (world.Side == EnumAppSide.Server)
-        shear.BeginNextStroke();
-      return ClickAnswer.Taken;
-    }
-    if (ShearBladeItemDefinitions.IsBladeSet(held))
-      return Answered(FitBlades(world, byPlayer, shear, slot!));
-    if (MachineTool.IsTool(held)) {
-      if (world.Side == EnumAppSide.Server)
-        (byPlayer as IServerPlayer)?.SendIngameError(
-          NeedsBladesError,
-          null,
-          held!.GetName()
-        );
-      return ClickAnswer.Taken;
-    }
-    if (held == null)
-      return Answered(click.Shift && TakeBlades(world, byPlayer, shear));
-
-    return Answered(
-      UnderBlade(sel.Position, clickedCell)
-        && Crop(world, byPlayer, shear, held)
-    );
+    if (shear.IsResting)
+      return Answered(TakePiece(click.World, click.Player, shear));
+    if (click.Held == null)
+      return ClickAnswer.Pass;
+    if (IsWrench(click.Held) && shear.IsCutting)
+      return FreePiece(click);
+    return Answered(Lay(click.World, click.Player, shear, click.Held));
   }
+
+  private static ClickAnswer UseClutch(StructureClick click) {
+    if (Built(click) is not { } shear)
+      return ClickAnswer.Pass;
+    return Answered(Pull(click.World, click.Player, shear));
+  }
+
+  private static ClickAnswer UseBlades(StructureClick click) {
+    if (Built(click) is not { } shear)
+      return ClickAnswer.Pass;
+    if (ShearBladeItemDefinitions.IsBladeSet(click.Held))
+      return Answered(
+        FitBlades(
+          click.World,
+          click.Player,
+          shear,
+          click.Player.InventoryManager.ActiveHotbarSlot
+        )
+      );
+    if (MachineTool.IsTool(click.Held))
+      return ClickAnswer.Refused(NeedsBladesError, click.Held!.GetName());
+    if (click.Held == null)
+      return Answered(
+        click.Shift
+          && shear.HasBlades
+          && TakeBlades(click.World, click.Player, shear)
+      );
+    return FreePiece(click);
+  }
+
+  private static ClickAnswer FreePiece(StructureClick click) =>
+    Built(click) is { IsCutting: true } shear && IsWrench(click.Held)
+      ? Answered(TakePiece(click.World, click.Player, shear))
+      : ClickAnswer.Pass;
 
   private static ClickAnswer Answered(bool taken) =>
     taken ? ClickAnswer.Taken : ClickAnswer.Pass;
@@ -382,15 +415,16 @@ public partial class BlockShear
   private static bool IsWrench(ItemStack? stack) =>
     stack?.Collectible?.Code?.FirstCodePart() == "wrench";
 
-  private static bool FreeStuckPiece(
+  private static bool TakePiece(
     IWorldAccessor world,
     IPlayer byPlayer,
     BlockEntityShear shear
   ) {
+    ControlPress.Take(byPlayer, shear.Pos);
     if (world.Side != EnumAppSide.Server)
       return true;
 
-    ItemStack? freed = shear.ReleaseStuckPiece();
+    ItemStack? freed = shear.ReleasePiece();
     world.GiveOrDrop(byPlayer, freed, byPlayer.Entity.Pos.XYZ);
     return true;
   }
@@ -431,40 +465,58 @@ public partial class BlockShear
       (byPlayer as IServerPlayer)?.SendIngameError(BusyError(shear));
       return true;
     }
-    if (previous == null) {
-      (byPlayer as IServerPlayer)?.SendIngameError("iiex-shear-nobladeset");
-      return true;
-    }
 
     world.GiveOrDrop(byPlayer, previous, byPlayer.Entity.Pos.XYZ);
     return true;
   }
 
-  private static bool Crop(
+  private static bool Lay(
     IWorldAccessor world,
     IPlayer byPlayer,
     BlockEntityShear shear,
     ItemStack held
   ) {
+    ControlPress.Take(byPlayer, shear.Pos);
     if (
       world.Side != EnumAppSide.Server
       || BlockEntityFastenerBench.RefusePartWorked(held, byPlayer)
     )
       return true;
 
-    ShearDecision decision = shear.TryCrop(held);
+    ShearDecision decision = shear.TryLay(held);
     if (!decision.Accepted) {
       Report(byPlayer, decision.Verdict, shear, held);
       return true;
     }
 
-    // Consumed one at a time; the piece under the blades is the machine's now.
+    // Consumed one at a time; the piece in the jaw is the machine's now.
     byPlayer.InventoryManager?.ActiveHotbarSlot?.TakeOut(1);
     byPlayer.InventoryManager?.ActiveHotbarSlot?.MarkDirty();
     return true;
   }
 
-  /// <summary>A crop is a single click, so neither hold step matters once the shear stands; until then the
+  private static bool Pull(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockEntityShear shear
+  ) {
+    ControlPress.Take(byPlayer, shear.Pos);
+    if (world.Side != EnumAppSide.Server)
+      return true;
+
+    switch (shear.PullLever()) {
+      case ShearVerdict.Ok:
+        if (!shear.StrokeRuns)
+          (byPlayer as IServerPlayer)?.SendIngameError(ShaftStandsError);
+        break;
+      case ShearVerdict.NoBladeSet:
+        (byPlayer as IServerPlayer)?.SendIngameError(NoBladesError);
+        break;
+    }
+    return true;
+  }
+
+  /// <summary>Each act is a single click, so neither hold step matters once the shear stands; until then the
   /// construction takes the hold.</summary>
   public bool OnFillerInteractStep(
     float secondsUsed,
@@ -492,7 +544,7 @@ public partial class BlockShear
     world.BlockAccessor.GetBlockEntity(pos)
       is BlockEntityShear { IsConstructed: true };
 
-  /// <summary>The help of the cell looked at: a built shear lists what a click there does now; an unbuilt one hands
+  /// <summary>The help of the box looked at: a built shear lists what a click there does now; an unbuilt one hands
   /// it to the construction.</summary>
   public WorldInteraction[] GetFillerInteractionHelp(
     IWorldAccessor world,
@@ -506,7 +558,13 @@ public partial class BlockShear
         world,
         (BlockEntityShear)
           world.BlockAccessor.GetBlockEntity(principalSel.Position),
-        UnderBlade(principalSel.Position, clickedCell),
+        ControlHit
+          .Of(
+            this,
+            world.BlockAccessor.GetBlockEntity(principalSel.Position),
+            principalSel
+          )
+          .Id,
         HeldStack(forPlayer)
       );
 
@@ -527,19 +585,23 @@ public partial class BlockShear
   private WorldInteraction[] BuiltHelp(
     IWorldAccessor world,
     BlockEntityShear shear,
-    bool nest,
+    string? control,
     ItemStack? held
   ) {
     var lines = new List<WorldInteraction>();
-    if (nest)
-      lines.Add(shear.IsWaiting ? NextStrokeLine : CropLine);
-    if (ShearBladeItemDefinitions.IsBladeSet(held))
-      lines.Add(FitBladesLine);
-    else if (!shear.HasBlades)
-      lines.Add(NeedBladesLine(world));
-    if (shear.HasBlades)
-      lines.Add(TakeBladesLine);
-    if (shear.IsStroking || shear.IsWaiting)
+    if (control == NestControl)
+      lines.Add(shear.IsResting ? TakePieceLine : CropLine);
+    if (control == ClutchControl)
+      lines.Add(PullLine);
+    if (control == BladesControl) {
+      if (ShearBladeItemDefinitions.IsBladeSet(held))
+        lines.Add(FitBladesLine);
+      else if (!shear.HasBlades)
+        lines.Add(NeedBladesLine(world));
+      if (shear.HasBlades)
+        lines.Add(TakeBladesLine);
+    }
+    if (shear.IsStalled)
       lines.Add(FreeLine(world));
     return [.. lines];
   }
@@ -549,8 +611,13 @@ public partial class BlockShear
     MouseButton = EnumMouseButton.Right,
   };
 
-  private static readonly WorldInteraction NextStrokeLine = new() {
-    ActionLangCode = "iiex:shear-help-nextstroke",
+  private static readonly WorldInteraction TakePieceLine = new() {
+    ActionLangCode = "iiex:shear-help-takepiece",
+    MouseButton = EnumMouseButton.Right,
+  };
+
+  private static readonly WorldInteraction PullLine = new() {
+    ActionLangCode = "iiex:shear-help-pull",
     MouseButton = EnumMouseButton.Right,
   };
 
@@ -590,15 +657,24 @@ public partial class BlockShear
       Itemstacks = ExItems.WrenchStacks(world),
     };
 
-  private static WorldInteraction[] NestHelp(IWorldAccessor world) =>
-    [CropLine, FitBladesLine, TakeBladesLine, FreeLine(world)];
-
   /// <inheritdoc/>
   public HandbookControl[] GetHandbookOperatingHelp(ICoreClientAPI capi) =>
-    [new("iiex:handbook-control-shear-nest", NestHelp(capi.World))];
+    [
+      new(
+        "iiex:handbook-control-shear-nest",
+        [CropLine, TakePieceLine, FreeLine(capi.World)]
+      ),
+      new("iiex:handbook-control-shear-clutch", [PullLine]),
+      new(
+        "iiex:handbook-control-shear-blades",
+        [FitBladesLine, TakeBladesLine]
+      ),
+    ];
 
   private static string BusyError(BlockEntityShear shear) =>
-    shear.StrokeRuns ? "iiex-bench-midstroke" : "iiex-bench-busy";
+    shear.HeldPiece != null && !shear.StrokeRuns
+      ? "iiex-bench-busy"
+      : "iiex-bench-midstroke";
 
   /// <summary>Tells the player which refusal they hit: <c>{0}</c> is the piece held, <c>{1}</c> what the shear takes.</summary>
   private static void Report(
@@ -609,7 +685,7 @@ public partial class BlockShear
   ) =>
     (byPlayer as IServerPlayer)?.SendIngameError(
       verdict switch {
-        ShearVerdict.NoBladeSet => "iiex-shear-nobladeset",
+        ShearVerdict.NoBladeSet => NoBladesError,
         ShearVerdict.NoJob => "iiex-shear-nojob",
         ShearVerdict.Spent => "iiex-shear-spent",
         ShearVerdict.BladeTooSoft => "iiex-shear-bladetoosoft",

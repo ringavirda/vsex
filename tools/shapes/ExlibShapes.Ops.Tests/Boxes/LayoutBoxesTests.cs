@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using ExpandedLib.Shapes.Ops.Assets;
+using ExpandedLib.Shapes.Ops.Boxes;
 using Newtonsoft.Json.Linq;
 using Xunit;
 
@@ -233,6 +234,42 @@ public sealed class LayoutBoxesTests : IDisposable {
     Assert.Null(Cell(2)["emptied"]);
     Assert.Equal("0,0,0,4,4,4", List(Cell(2)["collision"]));
     Assert.Empty((JArray)Cell(2)["selection"]!);
+  }
+
+  // Fails when a refit's box takes the mark of an emptied cell, is not read back beside it, or a base box leaves the mark.
+  [Fact]
+  public void AnEmptiedCellKeepsItsMarkBesideARefitsBoxes() {
+    Write(
+      Layout,
+      Text.Replace(
+        "{\"name\": \"c\", \"elements\": [\"Lid\"]}",
+        "{\"name\": \"c\", \"elements\": [\"Lid\"]}, {\"name\": \"demo:hood/on\", \"elements\": [\"Hood\"]}"
+      )
+    );
+    string blocktype = "assets/demo/blocktypes/lathe.json";
+    Write(
+      blocktype,
+      Read(blocktype)
+        .Replace(
+          "\"properties\": {",
+          "\"properties\": {\"refits\": [{\"name\": \"demo:hood\", \"stages\": [{\"name\": \"on\"}]}], "
+        )
+    );
+    Ok("add", "1,0,0", "collision", "0,0,0,4,4,4", "--stage", "demo:hood/on");
+    Ok("add", "1,0,0", "collision", "0,4,0,4,8,4", "--stage", "demo:hood/on");
+    Assert.True((bool?)Cell(2)["emptied"]);
+    Assert.Equal("0,0,0,4,4,4 0,4,0,4,8,4", List(Cell(2)["collision"]));
+    BoxDoc doc = LayoutDoc.Read(JObject.Parse(Read()), null);
+    JObject written = LayoutDoc.CellJson(
+      doc.Cells[doc.IndexOf(1, 0, 0)],
+      doc.Stages!,
+      Cell(2)
+    );
+    Assert.True((bool?)written["emptied"]);
+    Assert.Equal(List(Cell(2)["collision"]), List(written["collision"]));
+    Ok("add", "1,0,0", "collision", "0,8,0,4,9,4");
+    Assert.Null(Cell(2)["emptied"]);
+    Assert.Equal(3, Cell(2)["collision"]!.Count());
   }
 
   [Fact]

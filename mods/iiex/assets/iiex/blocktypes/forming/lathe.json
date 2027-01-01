@@ -29,8 +29,7 @@
               "flushPort": true
             }
           }
-        ],
-        "allowAttach": true
+        ]
       }
     ]
   },
@@ -176,9 +175,11 @@
               },
               {
                 "type": "item",
-                "code": "iiex:shaftkey",
+                "code": "@(iiex:shaftkey|iiex:smallsquarehalf)",
                 "quantity": 1,
-                "name": "iiex:rcc-ingredient-shaftkey"
+                "name": "iiex:rcc-ingredient-shaftkey",
+                "storeAs": "anyof2_4",
+                "formerCode": "iiex:shaftkey"
               }
             ],
             "tool": "game:hammer-*"

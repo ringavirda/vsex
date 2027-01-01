@@ -11,6 +11,7 @@ using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
+using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Xunit;
 
@@ -543,6 +544,80 @@ public class RunnerTests {
     Assert.Equal(
       first + 2 * PlotAllocator.Columns(16),
       plots.Next(16, 16).MinColumnX
+    );
+  }
+
+  /// <summary>Fails when a case starts on a plot where a case kept in an earlier session stands.</summary>
+  [Fact]
+  public void A_plot_built_on_is_passed_over() {
+    using var run = new Run();
+    run.WriteSample();
+    PlotBox first = new PlotAllocator(0, 0).Next(16, 16);
+    IBlockAccessor blocks = run.Api.World.BlockAccessor;
+    blocks.MapSizeY.Returns(256);
+    var kept = Substitute.For<IWorldChunk>();
+    kept.BlockEntities.Returns(
+      new System.Collections.Generic.Dictionary<BlockPos, BlockEntity> {
+        [new BlockPos(first.CenterX, 4, first.CenterZ)] =
+          Substitute.For<BlockEntity>(),
+      }
+    );
+    blocks
+      .GetChunk(
+        first.CenterX / PlotAllocator.ColumnSize,
+        0,
+        first.CenterZ / PlotAllocator.ColumnSize
+      )
+      .Returns(kept);
+    run.Api.WorldManager.When(m =>
+        m.LoadChunkColumnPriority(
+          Arg.Any<int>(),
+          Arg.Any<int>(),
+          Arg.Any<int>(),
+          Arg.Any<int>(),
+          Arg.Any<ChunkLoadOptions>()
+        )
+      )
+      .Do(call => call.Arg<ChunkLoadOptions>().OnLoaded());
+    var plots = new PlotAllocator(0, 0);
+
+    run.Start(["exlib/sample"], plots: plots);
+    run.Tick(2);
+
+    Assert.Equal(
+      first.MinColumnX + 2 * PlotAllocator.Columns(16),
+      plots.Next(16, 16).MinColumnX
+    );
+  }
+
+  /// <summary>Fails when a block entity beside the plot, or in its margin, counts as standing in it.</summary>
+  [Theory]
+  [InlineData(0, true)]
+  [InlineData(16, true)]
+  [InlineData(17, false)]
+  public void Only_what_stands_in_the_plot_takes_it(int east, bool taken) {
+    using var run = new Run();
+    PlotBox box = new PlotAllocator(0, 0).Next(16, 16);
+    IBlockAccessor blocks = run.Api.World.BlockAccessor;
+    blocks.MapSizeY.Returns(32);
+    var at = new BlockPos(box.CenterX + east, 4, box.CenterZ);
+    var chunk = Substitute.For<IWorldChunk>();
+    chunk.BlockEntities.Returns(
+      new System.Collections.Generic.Dictionary<BlockPos, BlockEntity> {
+        [at] = Substitute.For<BlockEntity>(),
+      }
+    );
+    blocks
+      .GetChunk(
+        at.X / PlotAllocator.ColumnSize,
+        0,
+        at.Z / PlotAllocator.ColumnSize
+      )
+      .Returns(chunk);
+
+    Assert.Equal(
+      taken,
+      new ScenarioPlot(box, [16, 16, 16]).BuiltOn(run.Api.World)
     );
   }
 

@@ -911,6 +911,19 @@ float kgPerHour = StackDraught.FuelKgPerHour(11f, 600f, 20f, 0.372f, 15f, 12f, r
 float airFactor = StackDraught.AirFactor(kgPerHour / needKgPerHour, rates);
 ```
 
+Use `MixedGasC` when several flues join one chimney. A `StackRun` is one flue with its turn into the bore, a
+`StackInlet` one way into it, listed run by run and in a run the farthest first. An inlet has a gas heat, a
+heat in kW it gives to outside air, or a fixed flow. It returns the heat of the mixed gas and sets the flow of
+each inlet; `GasKgPerSecond` turns fuel an hour into such a flow. Work it out when an inlet changes, not every tick.
+
+```csharp
+StackRun[] runs = [new(2, 1f)];
+StackInlet[] inlets = [new(288f, 0.96f, 13f, 24f, 5f), new(20f, 1f, 3.6f, 1f, 2f, HeatKw: 40f)];
+Span<float> flows = stackalloc float[2];
+float gasC = StackDraught.MixedGasC(new StackBore(9.75f, 1f, 0.6875f), 20f, 0.012f, runs, inlets, flows);
+float head = StackDraught.HeadPa(10f, gasC, 20f, rates);
+```
+
 ## `BEBehaviorFuelBed` - a bed of fuel in a block
 
 One cell's worth of a single fuel, drawn as stacked layers and burned down layer by layer. A blocktype names the behavior
@@ -982,11 +995,17 @@ the source; `MoltenSpill.Land` puddles them. `SinkLevel` lets the stream end on 
 `plugged` and the stream's keys, each behind the prefix the host gives. Set `RedrawOnPlug` when the block's mesh shows
 the plug.
 
+A wooden floor burns under spilled metal, so a spill needs to know whose it is. Give `SetPlugged(false, uid)` the player
+who opens the hole; `OpenedByUid` keeps him until the hole is plugged and is saved as `openedBy`. In `Floor`, pass it on as
+the last argument of `MoltenSpill.Land`. `Pour` and `Ignite` take one too. With no uid the fire belongs to nobody and is
+not set in a cell under a land claim. In every case a cell in a claim foreign to where the metal left its holder takes no
+metal and no fire; `LandClaims.AnyForeign` asks that question for your own code.
+
 ```csharp
 var tap = new TapPort(this, () => Pos.NorthCopy().Down(), cell => this.BlockEntityAt<MyMold>(cell));
 tap.Declare(state, "slag");
 
-tap.SetPlugged(false);
+tap.SetPlugged(false, byPlayer.PlayerUID);
 // Each drain tick on the server:
 int poured = tap.TryPour(stack, temperatureC);
 ```

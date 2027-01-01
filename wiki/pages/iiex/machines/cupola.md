@@ -31,44 +31,74 @@ numbers:
     unit: L/s
 ---
 
-Parts are poured from the cupola: cast pigs at the blast furnace, stockpile them and remelt them here when you want a part. The cupola melts pig iron, scrap, spoiled iron castings and cast iron parts back into cast iron, and it is small enough to stand right beside your flasks.
+You pour most of your parts from the cupola. It melts pig iron, scrap, spoiled castings and old cast iron parts back into cast iron. Cast pigs at the blast furnace, store them, and melt them here when you need a part. The cupola is small enough to stand right beside your flasks.
 
 :::before
-- The cupola diagram, and a vice bench to make the hearth and the top.
-- Hoops or bands, a hammer and a crowbar. The chimney takes thin hoops, with brick and mortar, or small bands.
-- A tub blast machine, with its pipe to both air ports of the hearth. The cupola runs on one, and with a second it melts faster.
-- A canal and flasks for the iron. The slag leaves by the same tap, after the iron.
-- A charging box, a rabbling bar, fire clay and a torch.
-- Pig iron, scrap or cast iron parts, and coke or charcoal.
+- The cupola diagram, and a vice bench to make the hearth and the top
+- Hoops or bands, a hammer and a crowbar. The chimney takes thin hoops, with some brick and mortar, or small bands
+- A tub blast machine, with its pipe to both air ports of the hearth. One is enough for the cupola, but it melts faster with two
+- A canal and flasks for the iron. The slag comes out of the same tap, after the iron
+- A charging box, a rabbling bar, fire clay and a torch
+- Pig iron, scrap or cast iron parts, and coke or charcoal
 
-The hearth goes down with its iron tap toward you. The air ports are to the left and the right. Stand where you want the canal to begin.
+When you place the hearth, its iron tap is on your side and the air ports are on the left and the right. So stand where you want the canal to begin.
 :::
 
 :::build
-The cupola is a hearth, two courses of brick that you lay yourself, and a top. Finish the hearth first. It is common brick of one kind, and its two courses round the bore are bare as built. Hold a trowel, carry refractory brick and mortar, and right click a brick of each course: one click lines the course, for 6 bricks and 1 mortar.
+The cupola is made of a hearth, two courses of brick that you lay yourself, and a top. A course is one layer of brick. The hollow down the middle is called the bore.
 
-Then lay two courses of brick on the hearth, eight blocks each, and leave the middle open. The brick in the middle of each side is refractory of any tier, or a brick of any colour lined with the trowel at the same price; the corners may be any brick. The cupola does not form while one of the five courses to line is bare: the hearth's two, these two and the lowest brick course of the top.
+To see what's still missing, hold sneak and sprint and right click the hearth.
 
-Each laid course needs a hoop or a band. Take it in your main hand and a hammer in the off hand, and right click a brick: one iron rings the whole course. Now set the top on the second course: aim at the middle brick of the side you want to charge from, and the door comes to that side. Or turn the held top with a right click to the side you want; then any brick of the course will take it. The top stands three blocks wide up to the head of its chimney, so keep that space clear. Once it is built, line its lowest brick course too, with the trowel on a brick beside the door, for 6 refractory bricks and 1 mortar.
+### The hearth
 
-The hearth's three courses and the top's first two take a hoop or a band the same way, each course on its own, and the furnace forms only when all nine courses wear their iron. The top's last two courses are the chimney: they take a thin hoop or a small band, the lower course first. A thin hoop also takes brick of the top's kind and mortar from your inventory, for the taper: 2 bricks and 1 mortar on the lower course, 7 and 1 on the upper. A small band costs only itself. One cupola wears hoops or bands, not both. Hold right click with a crowbar to take an iron off. It comes back with any brick and mortar it took, and the upper chimney course comes off before the lower.
+Finish the hearth first, in common brick of one kind. Its two courses round the bore are still bare then, so line them. Hold a trowel, carry refractory brick and mortar, and right click a brick of each course. One click lines the whole course and uses 6 bricks and 1 mortar.
 
-The cap is an optional sheet-iron roof over the chimney, which arrests sparks. Once the upper chimney course has its iron, take it in your main hand and a hammer in the off hand, and right click the head of the chimney. The cell over the head has to be free. Hold right click with a crowbar on the head to take the cap off; the upper course keeps its iron until it is off.
+### Two courses of your own
 
-To carry the smoke out over a roof, raise the finished chimney by up to six courses: with a hammer in the off hand, right click its head with a thin hoop on a hooped chimney or a small band on a banded one, and each course takes that iron, 4 or 3 bricks of the top's kind and 1 mortar. The three by three over the chimney has to be free, and with a cap on the cell above that too; the crowbar on the head takes the cap off first, then a course at a time, and gives it all back.
+Lay two courses of brick on the hearth, eight blocks each, and leave the middle open. The corners can be any brick. The brick in the middle of each side can be refractory brick of any tier, or a brick of any color that you line with the trowel. The lining costs the same as in the hearth.
 
-Hold sneak and sprint and right click the hearth to see what is still missing.
+Each of these courses needs a hoop or a band. Hold it in your main hand and a hammer in your off hand, then right click a brick. One hoop or band goes round the whole course.
+
+### The top
+
+Set the top on the second course. Aim at the middle brick of the side you want to charge from, and the door faces that side. You can also turn the top in your hand with right click first, and then set it on any brick of the course. It's three blocks wide all the way up to the head of its chimney, so keep that space clear.
+
+Once you've built it up, line its lowest brick course too. Use the trowel on a brick beside the door. It uses 6 refractory bricks and 1 mortar.
+
+### Iron on every course
+
+The cupola only forms when all nine courses have a hoop or a band and all five courses round the bore are lined: two in the hearth, the two you laid, and the lowest brick course of the top.
+
+The hearth's three courses and the top's first two take a hoop or a band in the same way as the ones you laid.
+
+The top's last two courses are the chimney. They take a thin hoop or a small band. Start with the lower one. The chimney gets narrower there, so a thin hoop also uses brick of the top's kind and mortar from your inventory: 2 bricks and 1 mortar on the lower course, 7 and 1 on the upper. A small band uses nothing else.
+
+Use either hoops or bands on one cupola, not both. To take one off, hold right click on the course with a crowbar. You get back everything you used. On the chimney, the upper course comes off first.
+
+### A cap, if you like
+
+The cap is a sheet-iron roof over the chimney that catches sparks. The cupola works without it. Once the upper chimney course has its iron, hold the cap in your main hand and a hammer in your off hand, then right click the head of the chimney. The block over the head has to be free.
+
+To take the cap off, hold right click on the head with a crowbar. You can't take the iron off the upper course until the cap is off.
+
+### A taller chimney, if you like
+
+You can add up to six courses to get the smoke out over a roof. Hold a hammer in your off hand and right click the head of the finished chimney, with a thin hoop if the chimney is hooped or a small band if it's banded. Each course also uses 1 mortar and bricks of the top's kind: 4 with hoops, 3 with bands.
+
+The space of three by three blocks over the chimney has to be free. If the cap is on, the block above that has to be free too.
+
+To take the courses off, hold right click on the head with a crowbar. The cap comes off first, then one course at a time, and you get everything back.
 :::
 
 :::run
-1. **Make ready below.** Start the canal under the spout of the iron tap. Start the blower.
-2. **Fill a charging box.** Hold the box in your main hand and the stock in the off hand, and right click anywhere but a charging door, which only takes a full box. A full box is 12 coke or charcoal, or 750 units of metal, which is ten pigs. Pigs, chunks and bits can share a box. Fuel goes alone.
-3. **Lay the bed.** Lift the shutter with an empty hand, then right click the door with a full box of fuel. Keep the shutter up until the door is empty: nothing falls into the shaft while it is down.
+1. **Get the ground ready.** Start the canal under the spout of the iron tap. Start the blower.
+2. **Fill a charging box.** Hold the box in your main hand and the fuel or metal in your off hand, then right click anywhere but a charging door. A full box is 12 coke or charcoal, or 750 units of metal, which is ten pigs. You can mix pigs, chunks and bits in one box, but fuel needs a box of its own. The door only takes full boxes.
+3. **Lay the bed.** The bed is the first layer of fuel. Lift the shutter with an empty hand, then right click the door with a full box of fuel. Leave the shutter up until the door is empty, because nothing falls into the furnace while it's down.
 
    > Door
    >
    > :msg[iiex:tunneldoor-due-coke]
-4. **Charge metal.** Tip in one box at a time, always the one the door asks for. When it asks for none, wait until the shaft has melted down.
+4. **Charge metal.** Tip in one box at a time, and always the kind that the door's block info names. If it says none is due, wait until the metal in the furnace has melted down.
 
    > Door
    >
@@ -76,8 +106,12 @@ Hold sneak and sprint and right click the hearth to see what is still missing.
    >
    > :msg[iiex:tunneldoor-due-none]
 
-   **Pieces go in by hand.** With the shutter up, right click the door with pig, chunk, bit, scrap, a cast iron part, coke or charcoal in your hand. One goes in at each click, lit or not. A cast iron part is a casting of pig or cast iron, one worked at the vice bench or on a machine tool, or a cast column, beam, bracket, grate stair or bolted pulley; any other assembly of several pieces is none, and the charging box takes no part. A part gives its casting's metal less what was cut off it, and the wrought bolts of a grate stair or a bolted pulley are lost. As with all metal charged, a little is lost in the melt: by default 100 units give 96 units of cast iron. Every 750 units of metal by hand count as one metal box, and every 12 coke or charcoal as one coke box. An empty door takes any piece, however large; a loaded door takes one only when it has room and metal does not meet fuel.
-5. **Light it.** Right click the iron tap with the rabbling bar to break the clay plug out. Start the blower first: with no air at the tuyeres the torch is refused. Then hold right click on the open tap with a lit torch, sneaking or not, for about three seconds, until the cupola catches; a firestarter does not light it.
+   **You can also charge by hand.** With the shutter up, right click the door with a pig, a chunk, an iron or steel bit, a piece of scrap, a cast iron part, coke or charcoal. One piece goes in per click, whether the cupola is lit or not. The door counts every 750 units of metal as one metal box, and every 12 coke or charcoal as one fuel box. An empty door takes any piece, however large. After that, a piece only goes in if there's room and you don't mix metal with fuel.
+
+   **What counts as a cast iron part.** Any casting of pig iron or cast iron counts, including ones you've worked at the vice bench or on a machine tool. So do cast columns, beams, brackets, grating stairs and bolted pulleys. Other things put together from several pieces don't. Parts only go in by hand, not in a charging box.
+
+   **What you get back.** You get the metal of the casting, less what you cut off it. The wrought iron bolts of a grating stair or a bolted pulley are lost. A little of all metal is lost in the melt. By default, 100 units give 96 units of cast iron.
+5. **Light it.** Right click the iron tap with the rabbling bar to break the clay plug out. Make sure the blower is running, because the torch won't light the furnace without air. Then hold right click on the open tap with a lit torch, sneaking or not, for about three seconds, until the cupola catches. A firestarter won't light it.
 
    > Open tap, before
    >
@@ -86,18 +120,18 @@ Hold sneak and sprint and right click the hearth to see what is still missing.
    > Open tap, after
    >
    > :msg[bf-state-firing]
-6. **Let the iron gather.** Right click the open tap with 4 fire clay to stop it. Look at the hearth to see how much iron stands in it and how much it can hold.
+6. **Let the iron collect.** Right click the open tap with 4 fire clay to close it. Look at the hearth to see how much iron is in it and how much it can hold.
 
    > Hearth
    >
    > :msg[bf-state-melting]
-7. **Tap it.** Open the iron tap with the rabbling bar when there is enough to fill your flask in one run. Stop it with fire clay when you are done.
-8. **Mind the slag.** The slag floats on the iron and runs from the iron tap after the last of it. Stop the tap before it, or let it run into a ladle, a canal or onto the floor. Slag left in the hearth takes room until it is let out.
+7. **Tap it.** When there's enough to fill your flask in one go, open the iron tap with the rabbling bar. Close it with fire clay when you're done.
+8. **Watch the slag.** Slag is the waste from the melt. It floats on the iron and runs out of the iron tap after the last of the iron. Close the tap before that, or let the slag run into a ladle, a canal or onto the floor. Slag you leave in the hearth takes up room until you let it out.
 
    > Hearth
    >
    > :msg[cupola-info-slagrunning]
-9. **Stop.** Charge no more metal, drain the hearth and stop the blower. The cupola cools and goes out by itself. Iron that you leave in the hearth sets there.
+9. **Stop.** Stop charging metal, drain the hearth and stop the blower. The cupola cools and goes out by itself. Iron you leave in the hearth sets there.
 
    > Hearth
    >
@@ -107,29 +141,29 @@ Hold sneak and sprint and right click the hearth to see what is still missing.
 :::wrong
 ### Before it burns
 
-- :msg[game:placefailure-entityintersecting] You or an animal stand where it would go. Step aside.
-- :msg[bf-info-toline]{0=1 1=5} Line the bare courses round the bore with the trowel.
-- :msg[bf-info-incomplete] A course of the hearth, of the laid brick or of the top has no hoop or band, a course is bare, a block is missing, or a part is not finished.
-- :msg[game:ingameerror-iiex-tunneldoor-shut] The door takes a box or a piece only while the shutter is up.
+- :msg[game:placefailure-entityintersecting] You or an animal is standing in the way. Step aside.
+- :msg[bf-info-toline]{0=1 1=5} Some courses round the bore are still bare. Line them with the trowel.
+- :msg[bf-info-incomplete] A course has no hoop or band, a course still needs lining, a block is missing, or the hearth or the top isn't finished.
+- :msg[game:ingameerror-iiex-tunneldoor-shut] Lift the shutter. The door only takes a box or a piece while it's up.
 - :msg[game:ingameerror-iiex-tunneldoor-boxpart] Fill the box to 12 fuel or 750 units of metal.
-- :msg[game:ingameerror-iiex-tunneldoor-noroom] Wait until the door has dripped down.
-- :msg[game:ingameerror-iiex-tunneldoor-wronggrade] The door holds another load, fuel or metal. Let it drip down first.
-- :msg[game:ingameerror-iiex-chargingbox-castpart] Drop the part in by hand.
-- :msg[game:ingameerror-iiex-tapnocoke] The bed is too thin. Charge more fuel.
-- :msg[cupola-info-metalattuyeres] Metal went in before the fuel. Dig it out, then begin again with a box of fuel.
+- :msg[game:ingameerror-iiex-tunneldoor-noroom] Wait until some of the load has dropped into the furnace.
+- :msg[game:ingameerror-iiex-tunneldoor-wronggrade] The door still holds the other kind of load, and you can't mix fuel and metal. Wait until it has dropped into the furnace.
+- :msg[game:ingameerror-iiex-chargingbox-castpart] Put the part in by hand.
+- :msg[game:ingameerror-iiex-tapnocoke] There isn't enough fuel at the bottom. Charge more.
+- :msg[cupola-info-metalattuyeres] The metal went in before the fuel. Dig it out, then start again with a box of fuel.
 
 ### While it burns
 
-- :msg[tap-err-nocanal] The tap is open, but the iron has nowhere to go. Start a canal under the spout, set a dry ladle there, or stand a [ladle support](/current/iiex/stations/ladlesupport/) under it.
-- :msg[bf-info-airstarved] Too little air comes in. Turn the blower faster.
-- :msg[bf-state-banked] No air comes in at all. Start the blower and check its pipe.
-- :msg[cupola-info-nometal] The bed burns and melts nothing.
-- :msg[cupola-info-beddeep] You laid too much fuel. Wait until it has burned down.
-- :msg[cupola-info-tuyeresnear] The hearth is nearly full. Draw the iron off at the iron tap.
+- :msg[tap-err-nocanal] The tap is open, but the iron has nowhere to go. Start a canal under the spout, put a dry ladle there, or build a [ladle support](/current/iiex/stations/ladlesupport/) under it.
+- :msg[bf-info-airstarved] The furnace isn't getting enough air. Turn the blower faster.
+- :msg[bf-state-banked] Banked means the furnace is lit but gets no air at all. Start the blower and check its pipe.
+- :msg[cupola-info-nometal] Only fuel is burning, and there's no metal to melt. Charge metal.
+- :msg[cupola-info-beddeep] There's too much fuel at the bottom. Wait until it has burned down.
+- :msg[cupola-info-tuyeresnear] The hearth is nearly full. Let iron out at the iron tap.
 
 ### When it has gone out
 
 - :msg[bf-info-floodedtuyeres] Drain the hearth, then light the cupola again at an open tap.
-- :msg[bf-info-outcokegone] Charge fuel until it lies in front of the tuyeres, then light it again.
-- :msg[bf-info-outbanked] It stood too long without air. Start the blower and light it again.
+- :msg[bf-info-outcokegone] Charge fuel until it reaches the tuyeres, then light it again.
+- :msg[bf-info-outbanked] It was without air for too long. Start the blower and light it again.
 :::

@@ -116,6 +116,9 @@ public static class HollowFireLayout {
 
     /// <summary>The fire is not yet built through its last construction stage.</summary>
     Unbuilt,
+
+    /// <summary>A refit is begun and not finished.</summary>
+    Refitting,
   }
 
   /// <summary>The box a heated item takes in a place, in voxels.</summary>
@@ -275,12 +278,21 @@ public static class HollowFireLayout {
   /// <summary>Coke's burn duration, in seconds a unit: the fuel the burn rate is counted against.</summary>
   public const float CokeBurnS = 40f;
 
+  /// <summary>A damped fire's temperature on coke, C.</summary>
+  public const float DampedTempC = 600f;
+
+  /// <summary>The share of its unblown rate a damped fire burns.</summary>
+  public const float DampedBurnShare = 1f / 3f;
+
   /// <summary>The item code the heap holds when no other kind is recorded, which is what saved worlds from before the
   /// heap took other fuels hold.</summary>
   public const string CokeCode = "game:coke";
 
   /// <summary>The most blast <c>x</c> a fire takes, vanilla's extra-oxygen unit (<c>BlockEntityForge.MaxExtraHeatRate</c>).</summary>
   public const float MaxBlast = 1150f / 700f - 1f;
+
+  /// <summary>The share of the blast that reaches the coke with the cleaning opening clear.</summary>
+  public const float OpenBlastShare = 0.5f;
 
   /// <summary>Blast one bellows stroke adds, as at vanilla's forge.</summary>
   public const float StrokeBlast = 0.2f;
@@ -717,6 +729,7 @@ public static class HollowFireLayout {
       Refusal.BothLeavesShut => "iiex-hollowfire-bothleavesshut",
       Refusal.MixedPile => "iiex-hollowfire-mixedpile",
       Refusal.Unbuilt => "iiex-hollowfire-unbuilt",
+      Refusal.Refitting => "exlib-refit-begun",
       _ => null,
     };
 
@@ -931,15 +944,49 @@ public static class HollowFireLayout {
 
   /// <summary>The fire's temperature at blast <paramref name="blast"/> on a fuel burning at
   /// <paramref name="burnTempC"/>: <c>(700 + 100) x (burnTempC / 1340) x (1 + x)</c>, in C; coke's 1340 C gives
-  /// vanilla's forge cap.</summary>
-  public static float FireTempC(float blast, float burnTempC = CokeBurnTempC) =>
-    (BaseTempC + CokeGainC) * (burnTempC / CokeBurnTempC) * (1f + blast);
+  /// vanilla's forge cap. A damped fire, <paramref name="shut"/> with no blast, gives <c>600 x (burnTempC /
+  /// 1340)</c>.</summary>
+  /// <param name="blast">The air in vanilla's extra-oxygen unit, 0 to <see cref="MaxBlast"/>.</param>
+  /// <param name="shut">Whether both leaves are shut.</param>
+  /// <param name="burnTempC">The fuel's burn temperature, C.</param>
+  public static float FireTempC(
+    float blast,
+    bool shut,
+    float burnTempC = CokeBurnTempC
+  ) =>
+    (Damped(blast, shut) ? DampedTempC : (BaseTempC + CokeGainC) * (1f + blast))
+    * (burnTempC / CokeBurnTempC);
 
   /// <summary>Fuel burned a game hour at blast <paramref name="blast"/> by a fuel lasting
   /// <paramref name="burnS"/> seconds a unit: <c>0.5 x (40 / burnS) x (1 + x)</c>, as coke's rate scaled by
-  /// burn time.</summary>
-  public static float CokeBurnPerHour(float blast, float burnS = CokeBurnS) =>
-    CokePerHour * (CokeBurnS / Math.Max(1f, burnS)) * (1f + blast);
+  /// burn time. A damped fire, <paramref name="shut"/> with no blast, burns a third of its unblown rate.</summary>
+  /// <param name="blast">The air in vanilla's extra-oxygen unit, 0 to <see cref="MaxBlast"/>.</param>
+  /// <param name="shut">Whether both leaves are shut.</param>
+  /// <param name="burnS">The fuel's burn time a unit, s; under 1 counts as 1.</param>
+  public static float CokeBurnPerHour(
+    float blast,
+    bool shut,
+    float burnS = CokeBurnS
+  ) =>
+    CokePerHour
+    * (CokeBurnS / Math.Max(1f, burnS))
+    * (Damped(blast, shut) ? DampedBurnShare : 1f + blast);
+
+  /// <summary>Whether a fire at blast <paramref name="blast"/> is damped: both leaves shut and no air.</summary>
+  /// <param name="blast">The air in vanilla's extra-oxygen unit.</param>
+  /// <param name="shut">Whether both leaves are shut.</param>
+  public static bool Damped(float blast, bool shut) => shut && blast <= 0f;
+
+  /// <summary>The air through the fire: the larger of the blast's, half of it lost in front with the cleaning opening
+  /// clear, and the stack's, which passes a clear opening only.</summary>
+  /// <param name="blast">The blast in vanilla's extra-oxygen unit.</param>
+  /// <param name="share">The share of its full draught the stack gives, 0 to 1.</param>
+  /// <param name="opened">Whether the door of the cleaning opening stands open.</param>
+  /// <returns>The air in vanilla's extra-oxygen unit.</returns>
+  public static float AirOf(float blast, float share, bool opened) =>
+    opened
+      ? Math.Max(blast * OpenBlastShare, IiexValues.HollowFireStackX * share)
+      : blast;
 
   /// <summary>Blast after one bellows stroke on <paramref name="blast"/>, held at <see cref="MaxBlast"/>.</summary>
   public static float Stroked(float blast) =>

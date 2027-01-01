@@ -4,6 +4,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using NSubstitute;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -173,5 +174,92 @@ public class MultiblockClientCheckTests {
     Assert.Equal(2, Outlines(world).Count);
     Assert.Empty(Outlines(world)[^1]);
     Assert.Empty(Refused(world)[^1]);
+  }
+
+  // A complete structure on the client, its player so many blocks off, and the notices shown to them.
+  private static (
+    TestWorld World,
+    TestMegablock Machine,
+    ExNoticeModSystem Notices
+  ) Watched(BlockPos anchor, int off) {
+    var (world, machine, _, _) = Broken(anchor);
+    var notices = new ExNoticeModSystem();
+    world.Mods.Register(notices);
+    world.ClientApi.ModLoader.Returns(world.Mods);
+    ((ICoreAPI)world.ClientApi).ModLoader.Returns(world.Mods);
+    TestPlayer player = world.Player();
+    player.Entity.Pos.SetPos(
+      anchor.X + 0.5 + off,
+      anchor.Y + 0.5,
+      anchor.Z + 0.5
+    );
+    IClientPlayer client = Substitute.For<IClientPlayer>();
+    client.Entity.Returns(player.Entity);
+    world.ClientApi.World.Player.Returns(client);
+    Sync(world, machine, false, 0);
+    return (world, machine, notices);
+  }
+
+  private static void Sync(
+    TestWorld world,
+    TestMegablock machine,
+    bool complete,
+    long atMs
+  ) {
+    world.ClientApi.World.ElapsedMilliseconds.Returns(atMs);
+    var tree = new TreeAttribute();
+    machine.ToTreeAttributes(tree);
+    tree.SetBool("structureComplete", complete);
+    machine.FromTreeAttributes(tree, world.ClientApi.World);
+  }
+
+  // Fails when a sync that completes it says nothing, or says it out of reach (mutant: IsPlayerNear dropped).
+  [Theory]
+  [InlineData(32, "complete")]
+  [InlineData(33, null)]
+  public void A_sync_that_completes_it_tells_a_player_near(
+    int off,
+    string? code
+  ) {
+    var (world, machine, notices) = Watched(
+      new BlockPos(9800 + off * 100, 10, 0),
+      off
+    );
+
+    Sync(world, machine, true, 20000);
+
+    Assert.Equal(code, notices.Line.Code);
+  }
+
+  // Fails when a tree read before the entity has its api, as at a chunk load, says it is complete.
+  [Fact]
+  public void A_load_that_finds_it_complete_says_nothing() {
+    var (world, machine, notices) = Watched(new BlockPos(14100, 10, 0), 1);
+    machine.Api = null;
+
+    Sync(world, machine, true, 20000);
+    machine.Api = world.ClientApi;
+    Sync(world, machine, true, 21000);
+
+    Assert.Null(notices.Line.Code);
+  }
+
+  // Fails when a structure complete again soon after its loss says so again (mutant: LostJustNow answers false),
+  // or a later completion says nothing (mutant: it answers true after any loss).
+  [Theory]
+  [InlineData(9999, null)]
+  [InlineData(10000, "complete")]
+  public void A_loss_made_good_at_once_says_nothing(int after, string? code) {
+    var (world, machine, notices) = Watched(
+      new BlockPos(14200 + after, 10, 0),
+      40
+    );
+    Sync(world, machine, true, 20000);
+    Sync(world, machine, false, 50000);
+    world.ClientApi.World.Player.Entity.Pos.SetPos(machine.Pos);
+
+    Sync(world, machine, true, 50000 + after);
+
+    Assert.Equal(code, notices.Line.Code);
   }
 }

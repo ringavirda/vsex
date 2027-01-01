@@ -857,22 +857,32 @@ public sealed partial class TestWorld {
   ];
 
   /// <summary>Finds the mod's compiled assembly under <c>modPath/bin/</c>: the first dll (recursive
-  /// search) whose file name matches <paramref name="modId"/> case-insensitively.</summary>
+  /// search) whose file name matches <paramref name="modId"/> case-insensitively, else the only dll
+  /// beside a built <c>modinfo.json</c>.</summary>
   private static string FindModAssembly(string modPath, string modId) {
     string binPath = Path.Combine(modPath, "bin");
     if (!Directory.Exists(binPath))
       throw new InvalidOperationException(
         $"No compiled assembly under '{binPath}' - build '{modPath}' first."
       );
-    return FixedOrder
-        .Files(binPath, "*.dll", SearchOption.AllDirectories)
-        .FirstOrDefault(p =>
-          string.Equals(
-            Path.GetFileNameWithoutExtension(p),
-            modId,
-            StringComparison.OrdinalIgnoreCase
-          )
+    List<string> dlls =
+    [
+      .. FixedOrder.Files(binPath, "*.dll", SearchOption.AllDirectories),
+    ];
+    return dlls.FirstOrDefault(p =>
+        string.Equals(
+          Path.GetFileNameWithoutExtension(p),
+          modId,
+          StringComparison.OrdinalIgnoreCase
         )
+      )
+      ?? dlls.Where(p =>
+          File.Exists(Path.Combine(Path.GetDirectoryName(p)!, "modinfo.json"))
+        )
+        .GroupBy(Path.GetDirectoryName)
+        .Where(folder => folder.Count() == 1)
+        .Select(folder => folder.First())
+        .FirstOrDefault()
       ?? throw new InvalidOperationException(
         $"No '{modId}.dll' under '{binPath}' - build '{modPath}' first."
       );

@@ -1,0 +1,3 @@
+With line gears you can carry power from one cast iron shaft to another beside it, and make the second one turn faster or slower. Each gear uses up one [shaft key](/current/iiex/parts/shaftkey/), which holds it on the shaft. There are three sizes, and the number in the name is how large the gear is.
+
+You cast a blank in the [floor flask](/current/iiex/stations/floorflask/) and drill it, and then you cut the teeth. You can do both by hand at the [[vice bench]], or drill on the [drilling machine](/current/iiex/machines/drillingpress/) and cut on the [shaping machine](/current/iiex/machines/shaper/). The largest gear, L21, is too big for the drilling machine, so you still need to drill that one by hand.

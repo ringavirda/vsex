@@ -1,0 +1,1 @@
+The [belly helve](/current/iiex/machines/bellyhelve/) needs one prop stand. It's a small casting: the [floor flask](/current/iiex/stations/floorflask/) gives you eight from one pour, so one pour is more than enough. It still needs its holes, which you can drill at the [[vice bench]] or on the [drilling machine](/current/iiex/machines/drillingpress/).

@@ -119,7 +119,7 @@ public class CastingJobReaderTests : IDisposable {
         faults.Add($"{pattern.Code}: {actual}, not {expected}");
     }
 
-    Assert.Equal(164, patterns);
+    Assert.Equal(166, patterns);
     Assert.Empty(faults);
   }
 }

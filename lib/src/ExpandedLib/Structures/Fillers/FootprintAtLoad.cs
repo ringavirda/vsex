@@ -11,8 +11,8 @@ namespace ExpandedLib.Structures;
 /// <summary>Brings the filler cells of a standing footprint up to what its block declares, as the principal's
 /// or a cell's chunk column loads on the server: a cell that differs is laid, and a filler the principal no
 /// longer reserves, or whose principal's cell holds air, is cleared. A declared cell that is gone or holds
-/// something else is left and logged. The fillers of an <see cref="OlderFillerHost"/> are left as they stand,
-/// but for the cells <see cref="OlderFootprint"/> gives back.</summary>
+/// something else is left and logged, but for the cells <see cref="OlderFootprint"/> gives back. The fillers of an
+/// <see cref="OlderFillerHost"/> are otherwise left as they stand.</summary>
 internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
   private const int RunIntervalMs = 200;
 
@@ -24,7 +24,8 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
   private readonly HashSet<BlockPos> _waiting = [];
   private readonly HashSet<BlockPos> _logged = [];
 
-  // A column is noted before its chunks can be read through the accessor, so the work waits for a tick.
+  // A footprint may reach into a column that loads after this one, so the work waits for a tick, and for a
+  // later column where one is still missing.
   protected override void OnStartedServer(ICoreServerAPI api) {
     api.Event.ChunkColumnLoaded += (_, _) => {
       _due.UnionWith(_waiting);
@@ -39,7 +40,10 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
       if (
         block is { Code: not null }
         && block is IFillerHost host
-        && StructureFillers.Offsets(host.FillerOffsets).Count > 0
+        && (
+          StructureFillers.Offsets(host.FillerOffsets).Count > 0
+          || !RefitCells.None(block)
+        )
       )
         _principalIds.Add(block.BlockId);
     return _fillerId != 0 && _principalIds.Count > 0;
@@ -87,11 +91,15 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
     Block block = world.BlockAccessor.GetBlock(principal);
     if (!_principalIds.Contains(block.BlockId))
       return;
-    if (OlderFillerHost.Is(block)) {
-      if (!OlderFootprint.Heal(_sapi, block, principal))
-        _waiting.Add(principal);
+    if (
+      OlderFootprint.MayHaveLostCells(block)
+      && !OlderFootprint.Heal(_sapi, block, principal)
+    ) {
+      _waiting.Add(principal);
       return;
     }
+    if (OlderFillerHost.Is(block))
+      return;
 
     var host = (IFillerHost)block;
     // Cells a block reserves beyond its declaration are laid by its own code and are not compared.
@@ -100,6 +108,7 @@ internal sealed class FootprintAtLoad : ChunkColumnSweeperModSystem {
       .. StructureFillers
         .FootprintCells(host, principal, host.StructureAngle)
         .Select(c => c.Pos),
+      .. RefitCells.All(block, principal).Select(c => c.Cell.Pos),
     ];
 
     List<FillerCell> extra = [];

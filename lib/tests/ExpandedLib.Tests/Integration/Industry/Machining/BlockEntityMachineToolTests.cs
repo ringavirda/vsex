@@ -198,11 +198,9 @@ public sealed class BlockEntityMachineToolTests : System.IDisposable {
     host.Inventory[BlockEntityMachineTool.WorkSlot]
       .Itemstack?.Collectible.Code.ToString();
 
-  private void Second(int times = 1) {
-    for (int i = 0; i < times; i++) {
-      _w.FireBlockEntityTicks(1f);
-    }
-  }
+  // Each second is four ticks of the machine's own 250 ms, as the server fires them.
+  private void Second(int times = 1) =>
+    _w.FireBlockEntityTicks(0.25f, 4 * times);
 
   private void Turn(MpShaftNetwork run, int ticks) {
     for (int i = 0; i < ticks; i++)
@@ -736,7 +734,7 @@ public sealed class BlockEntityMachineToolTests : System.IDisposable {
     _w.AdvanceHours(5d);
     Assert.Equal(24660d / Joules, reloaded.Progress, 4);
 
-    _w.FireBlockEntityTicks(1f);
+    Second();
     Assert.Equal(2 * 24660d / Joules, reloaded.Progress, 4);
     Assert.Equal("test:blank", Piece(reloaded));
   }
@@ -749,7 +747,7 @@ public sealed class BlockEntityMachineToolTests : System.IDisposable {
     Second(1);
 
     _w.AdvanceHours(5d);
-    _w.FireBlockEntityTicks(1f);
+    Second();
 
     Assert.Equal(2 * 24660d / Joules, host.Progress, 4);
     Assert.Equal("test:blank", Piece(host));
@@ -861,7 +859,52 @@ public sealed class BlockEntityMachineToolTests : System.IDisposable {
     Assert.Equal(MachineCutVerdict.ChipsFull, host.Verdict);
     Assert.Equal(0d, host.Progress);
     Assert.Contains("machine-tool-info-chips", host.InfoLine());
+    Assert.DoesNotContain("machine-tool-info-chips-other", host.InfoLine());
   }
+
+  // Fails when a refused cut reads as a running one until the first cut tick (mutants: the Judge call dropped from
+  // Hold; from TryStart).
+  [Theory]
+  [InlineData(true)]
+  [InlineData(false)]
+  public void A_refusal_is_told_as_the_cut_is_begun(bool held) {
+    Host host = Machine(
+      held ? HeldLathe : null,
+      jobs: Job(byproducts: [new MachiningByproduct("test:chips", 1)])
+    );
+    PutOtherChips(host);
+
+    if (held)
+      host.Hold("a");
+    else
+      host.TryStart();
+
+    Assert.True(host.IsRunning);
+    Assert.Contains("machine-tool-info-chips-other", host.InfoLine());
+  }
+
+  // Fails when chips put in the way while a machine is not ready to cut are told only once it is (mutant: the Judge
+  // call dropped from the BeforeCut branch).
+  [Fact]
+  public void A_refusal_is_told_while_the_machine_makes_ready() {
+    Host host = Machine(
+      jobs: Job(byproducts: [new MachiningByproduct("test:chips", 1)])
+    );
+    host.Gate = false;
+    host.TryStart();
+    Assert.Contains("machine-tool-info-cutting", host.InfoLine());
+
+    PutOtherChips(host);
+    Second();
+
+    Assert.Contains("machine-tool-info-chips-other", host.InfoLine());
+  }
+
+  private void PutOtherChips(Host host) =>
+    host.Inventory[BlockEntityMachineTool.ChipsSlot].Itemstack = new ItemStack(
+      _w.GetItem(new AssetLocation("test:spent"))!,
+      1
+    );
 
   // Fails when a job whose byproducts name two items is offered.
   [Fact]
@@ -883,20 +926,19 @@ public sealed class BlockEntityMachineToolTests : System.IDisposable {
     Assert.Contains("machine-tool-info-nojob", host.InfoLine());
   }
 
+  // Fails when chips of another item are told as a full slot (mutant: ChipsEntry always answers ChipsInfoKey).
   [Fact]
   public void Chips_of_another_item_hold_the_cut_back_even_when_there_is_room() {
     Host host = Machine(
       jobs: Job(byproducts: [new MachiningByproduct("test:chips", 1)])
     );
-    host.Inventory[BlockEntityMachineTool.ChipsSlot].Itemstack = new ItemStack(
-      _w.GetItem(new AssetLocation("test:spent"))!,
-      1
-    );
+    PutOtherChips(host);
     host.TryStart();
 
     Second();
 
     Assert.Equal(MachineCutVerdict.ChipsFull, host.Verdict);
+    Assert.Contains("machine-tool-info-chips-other", host.InfoLine());
   }
 
   [Fact]
@@ -910,6 +952,22 @@ public sealed class BlockEntityMachineToolTests : System.IDisposable {
     Assert.Equal(MachineCutVerdict.NoDrive, host.Verdict);
     Assert.Equal(0d, host.Progress);
     Assert.Contains("machine-tool-info-nodrive", host.InfoLine());
+  }
+
+  // Fails when a drive the loads hold still is told as no drive, on a machine that cuts or one released (mutants:
+  // Evaluate's Overloaded arm dropped; ReadDriveForInfo keeps 0 on a standing drive).
+  [Fact]
+  public void A_drive_held_still_by_its_load_is_told_as_overloaded() {
+    Host host = Machine(HeldLathe);
+    host.Drive = new MpRunReading(0f, 0f) { DriveNm = 640f };
+    Second();
+    Assert.Contains("machine-tool-info-overload", host.InfoLine());
+    Assert.Null(host.DriveLine());
+
+    host.Hold("a");
+
+    Assert.Equal(MachineCutVerdict.Overloaded, host.Verdict);
+    Assert.Contains("machine-tool-info-overload", host.InfoLine());
   }
 
   // Fails when a machine not cutting is judged as if its drive turned (mutant: InfoEntry evaluates at speed 1 again),

@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Catalogues;
 using ExpandedLib.Definitions;
+using ExpandedLib.Industry.Machining;
 using ExpandedLib.Machines;
+using IronIndustryExpanded.Structures.Casting.Beds;
 using IronIndustryExpanded.Structures.Crafting.Workbench;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -11,11 +14,12 @@ namespace IronIndustryExpanded.Structures.Crafting.DesignTable;
 
 /// <summary>A system or kind, the categories <see cref="DiagramCatalogue.Diagrams"/> lists under.</summary>
 /// <param name="Code">A system or kind code.</param>
-/// <param name="IsKind">True for one of the five kinds, false for one of the eight systems.</param>
+/// <param name="IsKind">True for one of the six kinds, false for one of the eight systems.</param>
 public sealed record DiagramCategory(string Code, bool IsKind);
 
-/// <summary>What a diagram makes at one place: a station, or the hand grid.</summary>
-/// <param name="Station">The block that holds the diagram slot; null for the hand grid.</param>
+/// <summary>What a diagram makes at one place: a station, a machine tool, or the hand grid.</summary>
+/// <param name="Station">The block that holds the diagram slot, or the machine tool that cuts to it; null for the
+/// hand grid.</param>
 /// <param name="Products">One entry per layout, in the load order of its first recipe; each holds the layout's
 /// distinct products, one per variant.</param>
 public sealed record DiagramProducts(
@@ -40,8 +44,8 @@ public enum DiagramFate {
 public static class DiagramCatalogue {
   /// <summary>The design table's column: the trades.</summary>
   /// <param name="world">The world whose diagrams are read.</param>
-  /// <returns>Ours in <see cref="DiagramTypes.TradeCodes"/> order, then every other mod's trade a loaded
-  /// diagram names, by name in the player's language, then <see cref="DiagramTypes.OtherTrade"/> when a
+  /// <returns>The trades a loaded diagram names: ours in <see cref="DiagramTypes.TradeCodes"/> order, then every
+  /// other mod's, by name in the player's language, then <see cref="DiagramTypes.OtherTrade"/> when a
   /// diagram is in it. A name is <see cref="TradeName"/>.</returns>
   public static IReadOnlyList<string> Entries(IWorldAccessor world) {
     HashSet<string> found =
@@ -50,11 +54,12 @@ public static class DiagramCatalogue {
         .Items.Where(RecipeDiagram.IsDiagram)
         .Select(i => DiagramTypes.Trade(world, i)),
     ];
+    string[] ours = [.. DiagramTypes.TradeCodes.Where(found.Contains)];
     bool other = found.Remove(DiagramTypes.OtherTrade);
     found.ExceptWith(DiagramTypes.TradeCodes);
     return
     [
-      .. DiagramTypes.TradeCodes,
+      .. ours,
       .. found.OrderBy(TradeName, StringComparer.CurrentCultureIgnoreCase),
       .. other ? [DiagramTypes.OtherTrade] : Array.Empty<string>(),
     ];
@@ -83,27 +88,6 @@ public static class DiagramCatalogue {
     IWorldAccessor world,
     string trade
   ) => Ordered(world, i => DiagramTypes.Trade(world, i) == trade);
-
-  /// <summary>The diagrams whose name contains a text, across every trade.</summary>
-  /// <param name="world">The world whose items are read.</param>
-  /// <param name="text">The text, matched without regard to case against the name in the player's
-  /// language.</param>
-  /// <returns>The matches in the order of <see cref="InTrade"/>, trade after trade; every diagram when
-  /// <paramref name="text"/> is empty.</returns>
-  public static IReadOnlyList<Item> Search(IWorldAccessor world, string text) =>
-    [
-      .. Entries(world)
-        .SelectMany(t =>
-          InTrade(world, t)
-            .Where(i =>
-              Name(i)
-                .Contains(
-                  text.Trim(),
-                  StringComparison.CurrentCultureIgnoreCase
-                )
-            )
-        ),
-    ];
 
   private static IReadOnlyList<Item> Ordered(
     IWorldAccessor world,
@@ -188,6 +172,59 @@ public static class DiagramCatalogue {
     return groups;
   }
 
+  /// <summary>The stations a diagram lays in a dug pit.</summary>
+  /// <param name="world">The world whose blocks are read.</param>
+  /// <param name="diagram">A diagram item.</param>
+  /// <returns>One block a form of <see cref="FlaskPits.Of"/>, facing north, in the order of the forms; empty for a
+  /// diagram that plans no pit. A station the running release withholds is left out.</returns>
+  public static IReadOnlyList<Block> Lays(IWorldAccessor world, Item diagram) =>
+    [
+      .. FlaskPits
+        .Of(world)
+        .Where(f => f.Diagram == diagram.Code.ToString())
+        .Select(f => f.Member.Replace("{side}", "n"))
+        .Where(c => !ExReleases.WithheldCodes.Contains(c))
+        .Select(c => world.GetBlock(new AssetLocation(c)))
+        .OfType<Block>(),
+    ];
+
+  /// <summary>What a diagram cuts at the machine tools: the outputs of the loaded jobs of
+  /// <see cref="JobRegistry.Shared"/> whose fixture it is.</summary>
+  /// <param name="world">The world whose blocks and items are read.</param>
+  /// <param name="diagram">A diagram item.</param>
+  /// <returns>One group a machine, its station the first block that works it, one entry each distinct output; empty
+  /// for a diagram no machine job names.</returns>
+  public static IReadOnlyList<DiagramProducts> Cuts(
+    IWorldAccessor world,
+    Item diagram
+  ) {
+    JobRegistry jobs = JobRegistry.Shared;
+    var groups = new List<DiagramProducts>();
+    foreach (JobMachine machine in jobs.Machines) {
+      if (
+        jobs.Schema(machine.Work) is not MachiningWork work
+        || world.Blocks.FirstOrDefault(machine.IsWorkedBy) is not { } station
+      )
+        continue;
+      var made = new List<List<ItemStack>>();
+      foreach (MachiningJob cut in work.JobsOf(machine.Key)) {
+        if (cut.Fixture != diagram.Code.ToString())
+          continue;
+        var code = new AssetLocation(cut.Output);
+        AddDistinctLayout(
+          made,
+          new ItemStack(
+            (CollectibleObject?)world.GetItem(code) ?? world.GetBlock(code),
+            cut.Count
+          )
+        );
+      }
+      if (made.Count > 0)
+        groups.Add(new DiagramProducts(station, made));
+    }
+    return groups;
+  }
+
   /// <summary>Whether a craft keeps the diagram.</summary>
   /// <param name="world">The world whose recipes are read.</param>
   /// <param name="diagram">A diagram item.</param>
@@ -222,7 +259,7 @@ public static class DiagramCatalogue {
       );
   }
 
-  private static string Name(Item diagram) =>
+  internal static string Name(Item diagram) =>
     diagram.GetHeldItemName(new ItemStack(diagram));
 
   private static bool TakesAsIngredient(

@@ -145,8 +145,8 @@ A third mode, `Loaded` (`"loaded"`), is for work that goes on only while the chu
 calendar's speed. The machine is no member of a group and keeps no cursor: its `LastTickHours` is -1
 and neither `pm_lastHours`, `ff_portsOff` nor `ff_peersOff` is saved. `TickGameHours` is the call's `dt`
 times `SpeedOfTime * CalendarSpeedMul` over 3600, so sleep speeds the work, while the time spent
-unloaded and a `/time add` count for nothing. Its `dt` is not clamped to twice the tick interval, unless
-its assembly or its block entity's was compiled against an exlib older than 0.9.0.
+unloaded and a `/time add` count for nothing. Its `dt` is clamped to twice the tick interval, as every
+mode's is.
 
 Every tick also knows how much calendar time it covers. `TickGameHours`, readable inside
 `OnProductionTick` and `OnIdleProductionTick`, is `dt` over 120 on a Replay machine, live and in a
@@ -656,7 +656,9 @@ attributes carry `diagramStation: true`. The handbook lists these recipes with t
 generator knows, under the page's Created by and Ingredient for headings.
 
 A block's page also gains sections generated from its loaded definition, after the process lists, in the order Guide,
-Operating, Drives or Driven by, Part of, Built in place. Built in place is read from the stages of the block's
+Operating, Drives or Driven by, Part of, Built in place, Refits. Refits names each refit the block declares,
+with its diagram; the diagram's own page has Refit bill, each refit it marks with the machines that take it, a row a stage and the total.
+Built in place is read from the stages of the block's
 `ExRightClickConstructable` entity behavior: one row per stage after the first, numbered from 1 because the
 placing recipe pays stage 0, each material a clickable stack of the stacks that satisfy it with its count and
 name, each tool by its kind (`construction-toolkind-*`), a stage that takes nothing reading none; a Total row

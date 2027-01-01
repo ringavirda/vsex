@@ -73,7 +73,7 @@ public class RecipeProfileCost
     public Dictionary<string, int>? Ingredients { get; set; }                  // grid: ingredient code -> qty
     public int? Quantity { get; set; }                                         // grid: output count (null keeps authored)
     public Dictionary<string, int>? ReturnedStacks { get; set; }               // grid: ingredient code -> returned stack count
-    public Dictionary<string, Dictionary<string, int>>? Stages { get; set; }   // rcc: stage index -> {ingredient -> qty}
+    public Dictionary<string, Dictionary<string, int>>? Stages { get; set; }   // rcc: stage index, or refit name/1 for its first paid stage -> {ingredient -> qty}
     public bool HasContent { get; }
 }
 ```

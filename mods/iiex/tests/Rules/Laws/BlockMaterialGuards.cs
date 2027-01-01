@@ -397,6 +397,7 @@ public class BlockMaterialGuards {
     "furnace/firebox",
     "furnace/heatingcore",
     "furnace/hoopedbrick",
+    "smokestack/intake",
     "molten/canal/brick/tap",
     "structural/floor",
     "structural/stairs",

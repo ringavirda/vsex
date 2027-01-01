@@ -112,12 +112,14 @@ internal static class MoldBath {
 
   /// <summary>Lets a ruined cast go where its mold is broken: liquid puddles at <paramref name="pos"/> by the
   /// spill rule, set drops as <see cref="Scrap"/>.</summary>
+  /// <param name="startedByUid">The breaking player, whose a fire is; empty for nobody.</param>
   internal static void Release(
     IWorldAccessor world,
     BlockPos pos,
     ItemStack? content,
     int units,
-    int slag
+    int slag,
+    string startedByUid
   ) {
     if (content?.Collectible == null || units <= 0)
       return;
@@ -128,10 +130,11 @@ internal static class MoldBath {
         pos,
         content.Collectible.Code.ToString(),
         temperature,
-        units
+        units,
+        startedByUid
       );
       if (slag > 0)
-        MoltenSpill.Land(world, pos, SlagCode, temperature, slag);
+        MoltenSpill.Land(world, pos, SlagCode, temperature, slag, startedByUid);
       return;
     }
     foreach (ItemStack stack in Scrap(world, content, units, slag))

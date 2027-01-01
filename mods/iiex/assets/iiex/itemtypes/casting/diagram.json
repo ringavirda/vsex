@@ -111,10 +111,18 @@
       },
       "diagram-furnace-hollowfire": {
         "trade": "furnaces",
+        "stage": 7,
         "kind": "megablock",
         "systems": [
           "fire",
           "air"
+        ]
+      },
+      "diagram-furnace-hollowfire-flue": {
+        "trade": "furnaces",
+        "kind": "refit",
+        "systems": [
+          "fire"
         ]
       },
       "diagram-furnace-twintubblower": {
@@ -126,13 +134,20 @@
           "air"
         ]
       },
+      "diagram-smokestack": {
+        "trade": "furnaces",
+        "stage": 7,
+        "kind": "multiblock",
+        "systems": []
+      },
       "diagram-hopper-top": {
         "trade": "benches",
         "kind": "block",
         "systems": []
       },
       "diagram-ore-beddingfloor": {
-        "trade": "benches",
+        "trade": "furnaces",
+        "stage": 3,
         "kind": "megablock",
         "systems": [
           "items"
@@ -177,7 +192,7 @@
       },
       "diagram-bellyhelve": {
         "trade": "forming",
-        "stage": 3,
+        "stage": 5,
         "kind": "megablock",
         "systems": [
           "mpenergy"
@@ -220,6 +235,7 @@
       },
       "diagram-furnace-hollowfireair": {
         "trade": "furnaces",
+        "stage": 7,
         "kind": "set",
         "systems": [
           "air"
@@ -324,20 +340,14 @@
         "systems": []
       },
       "diagram-item-stock": {
-        "trade": "casting",
-        "stage": 3,
-        "kind": "item",
-        "systems": []
-      },
-      "diagram-item-castshaft": {
-        "trade": "casting",
-        "stage": 3,
+        "trade": "forming",
+        "stage": 7,
         "kind": "item",
         "systems": []
       },
       "diagram-item-gearblank": {
-        "trade": "casting",
-        "stage": 3,
+        "trade": "power",
+        "stage": 4,
         "kind": "item",
         "systems": []
       },
@@ -347,37 +357,12 @@
         "kind": "item",
         "systems": []
       },
-      "diagram-item-castwallboxmain": {
-        "trade": "casting",
-        "stage": 3,
-        "kind": "item",
-        "systems": []
-      },
       "diagram-item-column": {
         "trade": "casting",
-        "stage": 3,
-        "kind": "item",
-        "systems": []
-      },
-      "diagram-item-longflaskcope": {
-        "trade": "casting",
-        "stage": 3,
-        "kind": "item",
-        "systems": []
-      },
-      "diagram-item-longflaskdrag": {
-        "trade": "casting",
-        "stage": 3,
         "kind": "item",
         "systems": []
       },
       "diagram-item-castanvil": {
-        "trade": "casting",
-        "stage": 3,
-        "kind": "item",
-        "systems": []
-      },
-      "diagram-item-bushblankbrass": {
         "trade": "casting",
         "stage": 3,
         "kind": "item",
@@ -419,7 +404,9 @@
         "furnace-blast",
         "furnace-cupola",
         "furnace-hollowfire",
+        "furnace-hollowfire-flue",
         "furnace-twintubblower",
+        "smokestack",
         "hopper-top",
         "ore-beddingfloor",
         "mpenergy-flywheel",
@@ -449,15 +436,10 @@
         "item-plate",
         "item-castingotmold",
         "item-stock",
-        "item-castshaft",
         "item-gearblank",
         "item-structural",
-        "item-castwallboxmain",
         "item-column",
-        "item-longflaskcope",
-        "item-longflaskdrag",
-        "item-castanvil",
-        "item-bushblankbrass"
+        "item-castanvil"
       ]
     }
   ],

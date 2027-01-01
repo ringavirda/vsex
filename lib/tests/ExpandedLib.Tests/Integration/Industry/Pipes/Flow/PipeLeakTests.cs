@@ -142,6 +142,26 @@ public class PipeLeakTests {
     Assert.True(run.State!.Volume > 0f);
   }
 
+  // Fails when a full leaking run answers that it refused the gas that left by its open end.
+  [Fact]
+  public void A_full_open_run_takes_exhaust_every_tick() {
+    var w = NewWorld(openEnds: 1);
+    PipeNetwork run = Fill(w, 1f * IndustryValues.LitresPerPipe, "Exhaust");
+
+    for (int i = 0; i < 20; i++) {
+      Assert.True(
+        run.TryProduceGas(
+          12f,
+          800f,
+          "Exhaust",
+          w.Accessor,
+          maxOutputPressure: 2f
+        )
+      );
+      w.Tick();
+    }
+  }
+
   // Fails when the floor clause moves out of the open-end block.
   [Fact]
   public void A_closed_gas_run_under_the_floor_keeps_its_air() {

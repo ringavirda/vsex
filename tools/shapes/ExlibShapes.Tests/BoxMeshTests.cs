@@ -58,7 +58,35 @@ public class BoxMeshTests : IDisposable {
         {"frame": 0, "elements": {"IronTapBrick": {"offsetY": 0}}}]}]}
     """;
 
-  private MeshSource Source(out BoxProject project, bool door = false) {
+  private static string MovedShape(params string[] clips) {
+    JObject shape = JObject.Parse(DoorShape);
+    shape["animations"] = new JArray(
+      clips.Select(c => {
+        string[] part = c.Split(':');
+        JObject Frame(int at, int y) =>
+          new() {
+            ["frame"] = at,
+            ["elements"] = new JObject {
+              [part[1]] = new JObject { ["offsetY"] = y },
+            },
+          };
+        return new JObject {
+          ["name"] = part[0],
+          ["code"] = part[0],
+          ["quantityframes"] = 30,
+          ["onAnimationEnd"] = "Hold",
+          ["keyframes"] = new JArray(Frame(0, 0), Frame(29, 7)),
+        };
+      })
+    );
+    return shape.ToString();
+  }
+
+  private MeshSource Source(
+    out BoxProject project,
+    bool door = false,
+    string? shape = null
+  ) {
     string iiex = Path.Combine(root, "mods", "iiex");
     string tests = Path.Combine(iiex, "tests");
     Directory.CreateDirectory(Path.Combine(tests, "boxsheets"));
@@ -76,7 +104,7 @@ public class BoxMeshTests : IDisposable {
     Directory.CreateDirectory(Path.Combine(assets, "shapes", "furnace"));
     File.WriteAllText(
       Path.Combine(assets, "shapes", "furnace", "cupolahearth.json"),
-      door ? DoorShape : Shape
+      shape ?? (door ? DoorShape : Shape)
     );
     if (door) {
       string path = Path.Combine(tests, golden, "cupolahearth.json");
@@ -208,6 +236,52 @@ public class BoxMeshTests : IDisposable {
       "/api/mesh/cupolahearth?stage=3&states=hatch:Open,tunneldoor:Open"
     );
     Assert.Equal(["hatch"], open["noOpenPose"]!.Select(v => (string)v!));
+  }
+
+  // Fails when no clip is taken by the element it moves, when a clip not named to end in "open" or one that moves
+  // another control's element is taken, or when one of two that fit is picked.
+  [Theory]
+  [InlineData(new[] { "cleanopen:IronTapBrick", "westopen:Slab" }, true)]
+  [InlineData(new[] { "stoke:IronTapBrick", "westopen:Slab" }, false)]
+  [InlineData(
+    new[] { "cleanopen:IronTapBrick", "frontopen:IronTapBrick" },
+    false
+  )]
+  public void A_door_with_no_clip_of_its_name_opens_by_the_one_that_moves_it(
+    string[] clips,
+    bool posed
+  ) {
+    MeshSource mesh = Source(out _, shape: MovedShape(clips));
+    Sheet sheet = Sheet.Read(
+      Path.Combine(root, "mods/iiex/tests/boxsheets/cupolahearth.json")
+    );
+    ControlInfo[] controls =
+    [
+      new(
+        "stopping",
+        "door",
+        3,
+        null,
+        false,
+        Elements: ["Stage3/IronTapBrick"]
+      ),
+      new("doorW", "door", 3, null, false, Elements: ["Stage0/Slab"]),
+    ];
+    JObject open = mesh.Mesh(
+      sheet,
+      3,
+      new Dictionary<string, ControlState> { ["stopping"] = ControlState.Open },
+      controls
+    );
+    Assert.Equal(
+      posed ? 0.5 + 7.0 / 16 : 0.5,
+      Ys(open, "Stage3/IronTapBrick").Min(),
+      5
+    );
+    Assert.Equal(
+      posed ? [] : ["stopping"],
+      open["noOpenPose"]!.Select(v => (string)v!)
+    );
   }
 
   [Fact]

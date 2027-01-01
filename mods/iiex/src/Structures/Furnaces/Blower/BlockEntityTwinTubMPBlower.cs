@@ -76,6 +76,21 @@ public class BlockEntityTwinTubMPBlower : BlockEntityPipe, IMotionSource {
   // Window reads in a full running mean.
   internal const int RunningFullReads = (int)(RunningMeanMs / MeanWindowMs);
 
+  // Seconds over which the load of a drive that hunts follows the main's gauge.
+  internal const float LoadFollowSeconds = 15f;
+
+  // A blow at under this share of the last one's speed is a drive its load stalls.
+  internal const float StallShare = 0.5f;
+
+  // Whether the drive has been stalled by its load: loaded at the last stroke's gauge it stands on a full main and races
+  // on an empty one. Never cleared.
+  [Persist("blowerHunts")]
+  private bool _hunts;
+
+  // The gauge in kPa the axle is loaded at; null before the first blow and on an open connector.
+  private float? _loadKPa;
+  private float _loadSpeed;
+
   private float? _lastAngle;
   private float? _meanAngle;
   private float? _meanSpeed;
@@ -202,8 +217,7 @@ public class BlockEntityTwinTubMPBlower : BlockEntityPipe, IMotionSource {
     );
 
   private bool Mirrored =>
-    Block?.GetBehavior<BlockBehaviorExSideChoice>() is { } hands
-    && Block.Variant?[hands.VariantKey] == hands.Mirror;
+    Block?.GetBehavior<BlockBehaviorExSideChoice>() is { IsMirrored: true };
 
   private void OnClientTick(float dt) {
     BEBehaviorMPFillerPort? port = Port();
@@ -312,8 +326,24 @@ public class BlockEntityTwinTubMPBlower : BlockEntityPipe, IMotionSource {
 
   private void LoadAndBlow(float speed, float dt) {
     if (Port() is { } axle)
-      axle.Resistance = PortLoad(MainGaugeKPa(dt));
+      axle.Resistance = PortLoad(LoadGaugeKPa(MainGaugeKPa(dt), speed, dt));
     Blow(speed, dt);
+  }
+
+  // The main's gauge as it stands; on a drive that hunts, the last load's gauge moved toward it for dt seconds.
+  private float LoadGaugeKPa(float gaugeKPa, float speed, float dt) {
+    if (speed < _loadSpeed * StallShare && _loadKPa is > 0f)
+      _hunts = true;
+    _loadSpeed = speed;
+    if (gaugeKPa < 0f) {
+      _loadKPa = null;
+      return 0f;
+    }
+    if (_hunts && _loadKPa is { } held)
+      gaugeKPa =
+        held + (gaugeKPa - held) * (1f - MathF.Exp(-dt / LoadFollowSeconds));
+    _loadKPa = gaugeKPa;
+    return gaugeKPa;
   }
 
   /// <summary>Strokes the pistons make in a minute at axle speed <paramref name="speed"/>.</summary>
@@ -427,9 +457,10 @@ public class BlockEntityTwinTubMPBlower : BlockEntityPipe, IMotionSource {
     }
     ProduceAir(speed, dt);
     PipeNetwork? net = BlastNetwork();
-    // The blower's own node joins no main, so its pipe readout shows the main's state it blows into.
+    // The blower's own node joins no main, so its pipe readout shows the main's state it blows into; a connector with no
+    // pipe on it shows none.
     if (net?.State != null && Api.Side == EnumAppSide.Server)
-      OnNetworkUpdate(net.State);
+      OnNetworkUpdate(net.Nodes.Count < 2 ? null : net.State);
   }
 
   /// <summary>
@@ -596,15 +627,13 @@ public class BlockEntityTwinTubMPBlower : BlockEntityPipe, IMotionSource {
     if (!IsConstructed)
       return;
 
-    float fraction = SpeedFraction(_lastSpeed);
-    dsc.AppendLine(
-      _lastSpeed <= 0f
-        ? Lang.Get("iiex:blower-info-idle")
-        : Lang.Get(
-          "iiex:blower-info-blowing",
-          ExMeasure.FlowRate(DeliveredPerSecond(_lastSpeed)),
-          (int)(fraction * 100f)
-        )
+    BlowerReadout.Append(
+      dsc,
+      "iiex",
+      ShownRun,
+      DeliveredPerSecond(_lastSpeed),
+      SpeedFraction(_lastSpeed),
+      CeilingPressure
     );
   }
 

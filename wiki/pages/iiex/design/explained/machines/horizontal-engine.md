@@ -1,113 +1,98 @@
 ---
 public: true
 mods: [iiex]
-stage: "The horizontal engine"
-order: 520
+stage: "Steam engines"
+order: 1030
 covers: ["iiex:enginehorizontal-*"]
 ---
 
 # Simple horizontal engine
 
-A horizontal engine lays the cylinder on its side and joins the piston to the crank by one straight rod, with a single sliding
-valve to work the steam. How to build and run one in the game is in the [steam engines guide](/preview/iiex/mechanics/steam-engines/), and
-its parts are in the [catalogue](/preview/iiex/blocks/engine/horizontal/). This page is about the real one and how the game's follows it.
+A [Watt engine](watt-engine.md) turns a shaft, but it needs a rocking beam, a tall frame to carry it and a steady supply of cold water. With the cylinder laid on its side it can push the crank directly, and the engine becomes smaller and cheaper. Our engine of this kind isn't in the mod yet; it is planned for Alpha 2. This page is about what was gained by laying the engine down, and how much of the real one ours will keep.
 
-![A horizontal mill engine at Quarry Bank Mill, running. Everything sits on one long cast bed: the cylinder at the far end, the crosshead and its guides along the bed, the crank in a disc, and the flywheel turning in its pit against the wall. No beam, no tower and no wall of masonry to carry a pivot.](images/explained-horizontal-engine-quarry-bank.jpg)
+::shape{file="engines/horizontal/machine-mpenergy-megablock-engine-horizontal-proposed.json" views="iso" title="Our drawing of the coming engine. The cylinder lies at the far right with the valve box on its near side, and the crank and the flywheel are at the left. The belt drives the governor, the two balls on the pillar."}
 
-![The form as Thurston's History shows it, an engine by Tangye, with its parts named over the plate (Thurston History p. 312, Fig. 95). Thurston calls it "simple, strong, and efficient". Frame, front cylinder head, crosshead guides and crank bearing are one casting, and the cylinder is bolted against the end of it (Thurston History p. 311). The governor is belt-driven from the shaft. Such an engine with a 10 in bore and 20 in stroke was rated by its makers at about 25 horse-power, and one of 30 in at 225 to 250 (Thurston History pp. 311, 313).](images/explained-horizontal-engine-plate-tangye.jpg)
+## Leaving out the beam
 
-::shape{file="engine/horizontal-proposed.json" views="iso" title="The game's horizontal engine in its planned drawing: the cast bed with its two box girders, the cylinder and valve chest at one end, the crosshead between its bars, the crank at the height of a line shaft, and the governor beside it."}
+The beam came from the mines. The first steam engines worked pumps, with the piston on one end of a lever and the pump rods on the other. When Watt's engines began to turn mills the beam stayed, although all it did there was carry the push of the piston over to the crank.
 
-## Why the beam went
+A cylinder lying at the height of the crank doesn't need it. The piston rod comes straight out of the cylinder and ends in a sliding block, the crosshead. A second rod, the connecting rod, joins the crosshead to the crank, and there is nothing else between the steam and the shaft. Such an engine is called direct-acting.
 
-The [Watt engine](watt-engine.md) needs a beam because it began as a pump: a rocking lever over a wall, chains to the rods in the shaft.
-Put a crank on it and the beam stays as a heavy way of turning a push into a turn. Laying the cylinder flat removes it. The piston rod
-ends in a crosshead that slides in straight guides, the connecting rod runs from there to the crank pin, and nothing else stands between
-the steam and the shaft.
+One difficulty stays. The connecting rod swings up and down as the crank goes round, so it pushes the crosshead sideways as well as along. Watt had answered this with the links of his parallel motion. Here the crosshead simply runs between straight iron bars, the guides, and they take the sideways push.
 
-The reasons the period gave were about money and speed. Fairbairn, writing of iron works, says the horizontal non-condensing engine "from
-its compact form and convenience of handling, is admirably adapted for giving motion to the machinery of iron works", that it is "superior
-to the beam engine" there, and "much cheaper in its original cost"; and "all its parts being fixed upon a large bed plate", it "requires a
-comparatively small amount of masonry" (Fairbairn pt. II pp. 257-258). In 1870 an article on mill engines puts it the same way: less first
-cost, less expensive foundations and engine house, "a greatly higher speed" and, if properly built, "at least equally durable". It adds that
-"mill-owners had a strong prejudice against horizontal engines", now "rapidly dying out" (Van Nostrand p. 34).
+![A horizontal engine by Tangye, with its parts named. The cylinder is on the left, the crosshead slides in the middle of the bed, and the connecting rod runs from it to a crank made as a heavy disc.](images/explained-horizontal-engine-plate-tangye.jpg)
 
-![A horizontal rolling-mill engine of about 1890 from the Atlas Forge, Bolton, where wrought iron was last made in 1975, now at Blists Hill: it drives a mill that rolls hot blooms into bar. Cylinder cover, guides and bearings are all bolted to the one painted bed. Thurston says that a forward-running engine, which turns the top of the wheel away from the cylinder, is the one to prefer, because the thrust of the connecting rod then falls on the lower guides, "always stiffer and better lubricated than the upper" (Thurston Manual p. 92).](images/explained-horizontal-engine-blists-hill.jpg)
+::shape{file="engines/horizontal/machine-mpenergy-megablock-engine-horizontal-proposed.json" views="west" selective="Bed/*,Cylinder/*,Piston/*,Guides/*,Crosshead/*,ConRod/*,Bearings/*,Crankshaft/Crank/*,Crankshaft/Shaft/*" title="Ours from the same side, with the flywheel and the valves taken away. The crosshead is the block with brass above and below it, between the two guides, and the connecting rod rises from it to the crank on the right."}
 
-By the end of the period the question was closed. "Where much power is required, the stationary engine is usually an horizontal direct-acting
-engine" (Thurston History p. 311). The modern mill engine, Thurston says in his manual, "is commonly a direct-acting, horizontal engine", at least for moderate
-and large powers (Thurston Manual p. 82). Horizontal direct action had also gone to sea early: the "Charlotte Dundas" of 1801-2 had a paddle wheel near
-the stern driven by "a direct acting horizontal engine, with a connecting rod and crank" (Rankine pp. xxiv-xxv).
+Ours is laid out the same way, only its crank is a pair of forged arms with a pin between them. We drew it after an engine that Ransomes and Sims made in 1862.
 
-The independent frame came from smaller work. Murdoch and Southern, meeting a demand for engines of 2 to 8 horse-power, began to build ones
-"all the parts of which are supported one by another", standing "quite independently of the building" (Farey p. 677). A bed plate is that idea made into one iron
-casting.
+## Everything on one bed
 
-## The slide valve
+A beam engine leaned on its house, and the house had to be built for it. Around 1800 Murdock and Southern, who worked for Boulton and Watt, began to make small engines "all the parts of which are supported one by another", or by a frame standing "quite independently of the building" (Farey p. 677).
 
-![A slide-valve cylinder, with the parts named over the plate of 1913; the engine here stands upright, and a horizontal cylinder is this drawing laid on its side. The chest is full of boiler steam. The valve slides up and down on a flat face over three openings: the port to one end of the cylinder, the exhaust in the middle, and the port to the other end. Its hollow underside joins whichever port it covers to the exhaust, so steam goes into one end of the cylinder while the other end empties.](images/explained-horizontal-engine-slide-valve.png)
+The horizontal engine took this furthest. Its cylinder, guides and crank bearings all sit on one long iron casting, the bed-plate, so they stay in line with each other wherever the engine is put. Fairbairn recommended it for iron works because it was compact and handy, "much cheaper in its original cost", and because an engine on "a large bed plate" needs "a comparatively small amount of masonry" (Fairbairn Mills II p. 258).
 
-Watt's engine has four valves and the working gear to open them in pairs. The slide does it with one moving part driven by an eccentric on the shaft. Farey credits Murdoch's
-patent of 1799: the sliding valve "produces the distribution of the steam, to and from the cylinder, in a more simple manner than the four valves and working gear of
-Mr. Watt's original engine", and "is now universally adopted" (Farey p. 677). Thurston names the common three-ported slide "invented by Murdoch, while with Watt, about 1799"
-(Thurston Manual p. 41).
+Mill-owners took longer to be convinced. An article of 1870 lists the same savings and adds that a horizontal engine can run at "a greatly higher speed". The owners' "strong prejudice" against such engines, it says, is "rapidly dying out" (Van Nostrand p. 34), but it doesn't tell what they had against them. By the time Thurston wrote, an engine for large power was "usually an horizontal direct-acting engine" (Thurston History p. 311).
 
-A plain slide opens and shuts the port at set moments. To stop the steam before the end of the stroke, so that it goes on pushing by its own expansion, the valve is made wider than the port: the
-"extension of the face is called lap or cover" (Bourne p. 184). Bourne gives the proportions: with an 18-inch valve stroke, 4 1/2 inches of lap on the steam side cuts the steam off
-with a quarter of the stroke still to go (Bourne p. 189). Boulton and Watt put enough lap on their valves to cut off at two-thirds of the stroke as the least expansion (Bourne p. 376).
+![A horizontal mill engine running at Quarry Bank Mill. The cylinder is at the far end of the red bed, the bright disc in front is the crank, and the flywheel turns in its pit beside the bed.](images/explained-horizontal-engine-quarry-bank.jpg)
 
-Expansion is why this matters. Steam stopped at half stroke does 1.7 times the work of the same steam let in for the whole stroke, at a quarter stroke 2.4 times (Bourne p. 183). A fixed lap, though, cannot follow the load, and what the governor does about that is the plain engine's weak point. On the small horizontal engine with a separate cut-off valve, Thurston counts it a disadvantage that setting the cut-off by the governor means "the heavy work which it throws upon the governor"; the best examples set the expansion valve by a screw and regulated through the throttle (Thurston History p. 311). Rankine prefers the other course, cutting off earlier rather than narrowing the opening and lowering the pressure by wire-drawing: "The former method makes the engine more economical, the latter less" (Rankine p. 417).
+You will notice the difference as soon as you choose a place for it. Our Watt engine stands in a tall house, while this one will be only two blocks high above the floor, with a pit beside the bed for the lower part of the flywheel. Its crank turns at the height of the [line shaft](line-shafting.md), so the engine will join the shaft without any gears between them. We plan it with less than half the cast iron of the Watt.
 
-![Why the numbers are what they are, drawn for this site from the game's planned engine and Bourne's rule (Bourne p. 183): steam at 64.7 psi absolute, 50 on the gauge, in a cylinder of 0.3068 square metres by 0.625 m at 73 turns a minute. The area under each curve above the back-pressure line is the work of one stroke. Cut off at 1/4 and the steam does most of its work on expansion, for 0.267 kg/s of steam against 0.712 at 2/3. Blowing it into a jet condenser instead of the air lowers the floor of the diagram.](images/explained-horizontal-engine-indicator.png)
+## One valve in place of four
 
-## Where this engine stands against the Watt
+Steam has to be let in at one end of the cylinder while the other end empties, and then the other way round. Watt's engine did this with four separate valves and the gear to work them. Murdock's patent of 1799 did it with one sliding piece, "in a more simple manner than the four valves and working gear", and some thirty years later Farey could write that it was "now universally adopted" (Farey p. 677).
 
-The planned rule is the same arithmetic period engineers used: boiler pressure, Bourne's law of expansion, a real back pressure, a stroke at the piston speed Fairbairn gives. Lying down adds
-no efficiency by itself. The gain over the Watt comes from using the boiler's pressure and cutting the steam off early, and the design rates it at about 1.85 times the Watt's work for each kilogram of steam.
+This is the slide valve. An iron box, the steam chest, is fixed to the side of the cylinder and kept full of steam from the boiler. In its wall are three openings side by side: one leads to each end of the cylinder, and the middle one leads out. The valve is a hollow block that slides over them. When it uncovers one of the outer openings, steam goes in there, and at the same time its hollow joins the other outer opening to the middle one, so the used steam can leave.
 
-In the plan a single [Cornish boiler](cornish-boiler.md) open makes 0.264 kg/s, and the engine at its rated cut-off wants 0.267. It carries the engine to within 1% of full working, at 55.7 kW vented. Most of what sets this engine
-apart in play is that it starts without a condenser. A [jet condenser](jet-condenser.md) on its exhaust is a choice the player can make later: it lifts the same engine to 94.8 kW.
+![A cylinder with a slide valve, cut open. This engine stands upright, so ours is the same thing laid on its side. The valve is on the right in its chest, and the two curved passages lead from it to the two ends of the cylinder.](images/explained-horizontal-engine-slide-valve.png)
 
-## Period basis, and what is the game's own
+The valve is moved by an eccentric, a round disc fixed on the shaft off its centre. As the shaft turns, the disc pushes a ring around it back and forth, and a rod carries that movement to the valve.
 
-- Period: the horizontal direct-acting engine on a large iron bed, cylinder at one end and crank at the other, with a slide valve and a governor (Fairbairn pt. II p. 258, Thurston History p. 311). The game draws a cast bed, cylinder, valve chest with a slide valve, crosshead on bars, crank, flywheel and governor.
-- Period: Fairbairn's iron-works engine is non-condensing (Fairbairn pt. II p. 257). The game plans it to run vented, and a condenser on the exhaust is optional.
-- Period: the best small horizontal engines regulated through the throttle and set the expansion by hand (Thurston History p. 311), and a fixed lap gives a fixed cut-off (Bourne p. 189). The game plans the governor to set the cut-off between 1/4 and 2/3, and draws the governor working a throttle. A plain slide valve could not do that: the cut-off range is the game's own, for the sake of one rating rule.
-- Period: cylinder condensation cost a good part of the steam, near 37% in one engine (Bourne p. 367). The game's own: the plan leaves it out.
-- The game's own: today the block can be placed and shows its shape, but does not run, and it has no recipe. Every rating here is planned.
-- The game's own: the base game has no steam engine. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: an overloaded engine labours and stalls and does not cut out, and a governor droop of 4% sets how fast it falls off above its rated speed.
+## Letting the steam expand
 
-## The numbers
+Steam at the pressure of a boiler goes on pushing after the boiler is shut off from it, because it expands. If it is let in for the whole stroke, this push is lost. If it is stopped at a quarter of the stroke instead, each kilogram of it does about 2.4 times as much work (Bourne p. 183). This moment is called the cut-off.
 
-Engines keep period figures (see [the scaling page](../../foundations/how-we-scale.md)), drawn at true size ([scale and units](../../foundations/scale-and-units.md)). Every value below is planned: the engine does not run today.
-Fuller context for all the engines is on the [ratings page](../numbers/engine-ratings.md).
+A plain slide valve can stop the steam a little early if its edges are made wider, but then it always stops it at the same point. For anything better a second valve was added, a plate that slides on the back of the first and shuts the steam off by itself. Thurston calls such an engine "a very effective machine", though he sees one weakness. If the governor has to set the cut-off, the plate is "heavy work" for it. On the best of them the cut-off was set by a screw, and the governor worked a throttle in the steam pipe (Thurston History p. 311).
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Piston speed | 300 ft a minute (Fairbairn pt. II p. 101) | The true value on the drawn 10-voxel stroke | Planned 73 rpm, 7.7 rad/s |
-| Bore and stroke | 10 in by 20 in to 30 in bore (Thurston History pp. 311, 313) | Whole voxels at true size | Planned 0.625 m bore, 0.625 m stroke |
-| Steam | 49 lb on Allen's engine (Bourne p. 356) | Round 50 psi, 3.4 atm gauge | Planned 50 psi; it breaks above 100 psi, the game's own limit |
-| Cut-off | 1/4 gives 2.4 times the steam's work (Bourne p. 183) | Period rule, the rated setting | Planned rated 1/4, latest 2/3 |
-| Back pressure | 18 psi absolute open, 4 psi condensing (Rankine p. 409) | True value | Planned the same |
-| Friction | 12 to 15% of indicated power (Bourne p. 367) | 15% | Planned indicated 66.4 kW at 1/4 |
-| Useful power, cut-off 1/4 vented | No test of this engine; the rule above | Mean pressure x piston x stroke x strokes, less friction | Planned 56.4 kW, 75.7 hp, 0.267 kg/s |
-| Useful power, cut-off 1/4 condensing | Same | Same | Planned 94.8 kW |
-| Useful power, cut-off 2/3 vented | Same | Same | Planned 117 kW, 0.712 kg/s |
-| Torque | None given | Power over speed | Planned 7.3, 12.3 and 15.2 kN*m for the three settings above |
-| Governor droop | None given | The game's own | Planned 4% |
+But a throttle wastes something too, because it slows the engine by making the steam weaker. Rankine compares the two and finds that cutting off earlier "makes the engine more economical" (Rankine p. 417).
 
-## Open, and what you can tell us
+::shape{file="engines/horizontal/machine-mpenergy-megablock-engine-horizontal-proposed.json" views="iso" selective="GovStand/*,Governor/*,GovCross/*,Lever/*,LinkRod/*,SpindleCut/*,SpindleMain/*,RodCut/*,RodMain/*,Belt/*,Crankshaft/Crank/*,Crankshaft/Shaft/*,Crankshaft/Eccentrics/*,Crankshaft/DrivePulley/*" title="Only the shaft, the valves and the governor of ours. The two brass rings at the front go round the eccentrics, and their rods run back to the two flat valves at the far right, one lying on the other. The belt turns the governor, and the governor moves the slotted link where the upper rod ends."}
 
-The books at hand do not say why mill-owners distrusted the horizontal cylinder, only that they did (Van Nostrand p. 34). They also do not name the first stationary horizontal
-engine or date its adoption. And they give two dates for the sliding valve: Thurston has Murdoch using "D-slide valves" on his oscillating engine of 1785 (Thurston History p. 133), and his
-manual and Farey both date the three-ported valve to 1799, Farey by its patent. If you know a source that says what the objection was, or who first built one for a mill, we would like to read it.
+Ours will have the two valves, and there we give the cut-off to the governor in spite of Thurston's warning. The balls will raise and lower a slotted link between the eccentric's rod and the plate, and the plate will shut the steam off sooner or later. You will be able to see it at work: when the engine has little to do, the balls spin high, the puffs of the exhaust get short and less steam is used.
+
+Expansion makes the push uneven, strong at the start of the stroke and weak at the end. The heavy flywheel evens it out by carrying the shaft over the weak part. Ours will be nearly three blocks across, in the same proportion to the stroke as on the engines of 1862.
+
+## Running without cold water
+
+In a Watt engine most of the push comes from the vacuum in its condenser. This engine is pushed by the pressure of its steam, at about 3.4 atmospheres, so it can simply blow the used steam out into the air. Fairbairn's engine for iron works did the same, and he calls it "non-condensing" (Fairbairn Mills II p. 257).
+
+This makes it our engine for a dry place. Only its [boiler](cornish-boiler.md) will need water, where the Watt stops as soon as its cold water runs out. A vacuum still helps, though, because the piston then doesn't have to push against the air outside. If there is water nearby, you will be able to lead the exhaust to a [jet condenser](jet-condenser.md) and get about two thirds more power from the same cylinder.
+
+Starting it will be a small job of its own. A cold cylinder turns the first steam back into water, and the piston can't squeeze water out of its way. So there will be two small taps under the cylinder, the drain cocks. You will let in a little steam until it blows out of them clear, shut them, and then open the steam valve fully.
+
+One loss we leave out. Even in a warm cylinder, part of the steam turned to water at every stroke, and in one set of trials about 37 percent of what left the boilers couldn't be accounted for in the cylinder (Bourne p. 367). Ours will do better than a real engine for that reason.
+
+## The real engine and ours in figures
+
+The real figures come from several engines. Ours are the ones we plan with, and they stand beside our other engines on the [ratings page](../numbers/engine-ratings.md).
+
+| | Real engines | Ours, planned |
+|---|---|---|
+| **Width of the cylinder** | 250 to 760 mm (Thurston History pp. 311, 313) | 625 mm |
+| **Power** | 19 kW from the smallest of these, 170 to 190 kW from the largest (Thurston History pp. 311, 313) | 56 kW, or 95 kW with a condenser |
+| **Pressure of the steam, above the open air** | 3.3 atm in the boiler, on Allen's engine of 1862 (Bourne p. 356) | 3.4 atm |
+| **Speed of the piston** | 2.4 m a second in a large mill engine (Van Nostrand p. 34) | 1.5 m a second |
+| **Turns of the shaft a minute** | 48 in the same engine, with a stroke of 1.5 m (Van Nostrand p. 34) | 73 with a stroke of 0.625 m |
+
+Without a condenser that is 1.7 times the power of our plain Watt engine, on slightly less steam. One Cornish boiler fired hard will be enough for 53 kW.
+
+## What comes after it
+
+The Watt engine isn't finished when this one arrives. A refit planned for the same alpha will let it do more work for its coal than the horizontal engine does, so the choice will be between saving coal and saving iron and room. Much later, in the steel mod, comes the [Corliss engine](corliss-engine.md), which also lies flat.
 
 ## Picture credits
 
 - [Horizontal Steam Engine, Quarry Bank Mill](https://commons.wikimedia.org/wiki/File:Horizontal_Steam_Engine,_Quarry_Bank_Mill_-_geograph.org.uk_-_5908152.jpg): David Dixon, CC BY-SA 2.0.
-- [Horizontal rolling mill engine (c1890), Blists Hill](https://commons.wikimedia.org/wiki/File:Horizontal_rolling_mill_engine_(c1890)_Blists_Hill,_Ironbridge_25.11.1994_Scans075_(11076051613).jpg): Gillett's Crossing, CC BY 2.0.
-- [Slide-valve cylinder, section (Heat Engines, 1913)](https://commons.wikimedia.org/wiki/File:Slide-valve_cylinder,_section_(Heat_Engines,_1913).jpg): public domain, scanned by Andy Dingley; words added over the plate.
-- Fig. 95: Thurston, A History of the Growth of the Steam-Engine, p. 312, [Library page](/library/historyofgrowtho00thuriala/); turned upright, words added over the plate.
-- The stroke diagram: drawn for this page from the game's planned figures and Bourne p. 183.
-- The game's engine: the mod's planned drawing.
+- [Slide-valve cylinder, section (Heat Engines, 1913)](https://commons.wikimedia.org/wiki/File:Slide-valve_cylinder,_section_(Heat_Engines,_1913).jpg): public domain, scanned by Andy Dingley. Labelled for this site.
+- Fig. 95: Thurston, A History of the Growth of the Steam-Engine, p. 312, [Library page](/library/historyofgrowtho00thuriala/). Turned upright and labelled for this site.
+- The game's engine: our drawing of the coming machine.

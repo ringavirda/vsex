@@ -26,6 +26,7 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
   private ExCoursePreview? _preview;
   private string? _aimKey;
   private IWorldAccessor? _world;
+  private ICoreClientAPI? _capi;
 
   /// <summary>The cells a placement of <paramref name="held"/> aimed at <paramref name="selection"/> would
   /// reserve, split by what the room check decides.</summary>
@@ -204,7 +205,9 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
     IPlayer player,
     BlockSelection? selection
   ) {
-    if (selection == null || MegablockFootprint.Of(held) == null)
+    if (selection == null)
+      return null;
+    if (MegablockFootprint.Of(held) == null)
       return null;
     if (Claimed(world, held, player, selection))
       return null;
@@ -522,6 +525,30 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
     return lifted;
   }
 
+  /// <summary>Turns the held block. The game comes here with a plain or sprint right
+  /// click only when the aimed block took no part in it.</summary>
+  public override void OnHeldInteractStart(
+    ItemSlot slot,
+    EntityAgent byEntity,
+    BlockSelection blockSel,
+    EntitySelection entitySel,
+    bool firstEvent,
+    ref EnumHandHandling handHandling,
+    ref EnumHandling handling
+  ) {
+    if (
+      handHandling != EnumHandHandling.NotHandled
+      || _capi == null
+      || (byEntity as EntityPlayer)?.Player is not { } player
+      || _capi.ModLoader.GetModSystem<MegablockStandModSystem>()?.Control
+        is not { } control
+      || !control.TakeUnanswered(byEntity.World, player)
+    )
+      return;
+    handHandling = EnumHandHandling.PreventDefault;
+    handling = EnumHandling.PreventDefault;
+  }
+
   /// <summary>The lines of a machine turned by hand: turn, mirror where it has two hands, and place unless
   /// another behaviour of the block gives the game's own place line. Empty for any other block, and before
   /// <see cref="Attach"/> has run.</summary>
@@ -557,11 +584,10 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
     foreach (CollectibleBehavior other in block.CollectibleBehaviors) {
       if (other == this)
         continue;
-      EnumHandling handling = EnumHandling.PassThrough;
       if (
-        other
-          .GetHeldInteractionHelp(inSlot, ref handling)
-          ?.Any(line => line.ActionLangCode == "heldhelp-place") == true
+        ForeignAsk
+          .HeldHelp(other, inSlot)
+          .Any(line => line.ActionLangCode == "heldhelp-place")
       )
         return true;
     }
@@ -618,6 +644,7 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
       block.CollectibleBehaviors = [.. block.CollectibleBehaviors, behavior];
     }
     behavior._world = capi.World;
+    behavior._capi = capi;
     MegablockShapePreview? shape = null;
     if (MegablockFootprint.Of(block) is { PreviewsPlacedShape: true }) {
       shape = new MegablockShapePreview(capi, block);
@@ -650,14 +677,15 @@ public class CollectibleBehaviorMegablockPreview(CollectibleObject collObj)
 
 /// <summary>What a shape preview draws: the variant placed, the cell it stands in, whether a footprint cell refuses
 /// it with the lang key that names why (set whenever refused), and the ports of the variant over its footprint
-/// with whether each joins, and the mesh drawn in place of the variant's own (null for that).</summary>
+/// with whether each joins, the mesh drawn in place of the variant's own (null for that), and whether it is washed pale as a part about to be fitted.</summary>
 internal readonly record struct ShapeAim(
   Block Placed,
   BlockPos Cell,
   bool Refused,
   string? Reason,
   IReadOnlyList<PreviewPort> Ports,
-  MeshData? Mesh = null
+  MeshData? Mesh = null,
+  bool Fitted = false
 );
 
 /// <summary>A ring a shape preview draws: the footprint cell, in world coordinates, the face of it the connector

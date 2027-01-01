@@ -161,15 +161,15 @@ public class ProductionMachineTests {
     Assert.Equal(LoadedSecond, machine.LastTickGameHours, 9);
   }
 
-  // Fails when a Loaded tick's dt is clamped to twice the interval.
+  // Fails when a Loaded tick's dt is not clamped to twice the interval.
   [Fact]
-  public void A_loaded_tick_keeps_its_whole_dt() {
+  public void A_stalled_loaded_tick_covers_two_seconds() {
     var (_, machine) = Loaded();
 
-    machine.DriveProductionTick(5f);
+    machine.DriveProductionTick(40f);
 
-    Assert.Equal(5f, machine.LastProductionDt);
-    Assert.Equal(5 * LoadedSecond, machine.LastTickGameHours, 9);
+    Assert.Equal(2f, machine.LastProductionDt);
+    Assert.Equal(2 * LoadedSecond, machine.LastTickGameHours, 9);
   }
 
   // Fails when the Loaded tick bypasses the readiness gate.

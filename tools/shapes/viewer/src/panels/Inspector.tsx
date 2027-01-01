@@ -6,6 +6,7 @@ import type {
   DocBox,
   DocCell,
   Finding,
+  Upgrade,
 } from "../api";
 import {
   SWITCHES,
@@ -21,16 +22,28 @@ import {
   withControl,
 } from "../role";
 import { KIND_COLOR } from "../scene/viewport";
-import { hiddenBy, sizeText } from "../state";
+import {
+  type Built,
+  goneFrom,
+  hiddenBy,
+  ownBox,
+  sizeText,
+  stageLabel,
+} from "../state";
 
 interface Props {
   /** The cell actions, shown under the cell header when the cells column is folded away. */
   actions: React.ReactNode;
   cell: DocCell | undefined;
   composed: ComposedCell | undefined;
+  /** What the Faces mode says of the chosen cell; null outside the mode. */
+  faceLine: string | null;
   selected: DocBox | null;
   controls: ControlInfo[];
-  stage: number;
+  stage: Built;
+  stageNames: string[];
+  /** The refit whose boxes the edits go to, null for the base build. */
+  editing: Upgrade | null;
   states: Record<string, ControlState>;
   /** The chosen set holds a cell other than the selected box's own. */
   hasTargets: boolean;
@@ -45,6 +58,7 @@ interface Props {
   onRole(role: Role, rebind: boolean): void;
   onDoorFlag(on: boolean): void;
   onBox(box: number[]): void;
+  onUntil(until: number | null): void;
   onCopyTo(): void;
   onMoveTo(): void;
   onCopy(): void;
@@ -164,7 +178,8 @@ function Num(p: {
 /** What is chosen: the cell with its boxes, and the selected box's role, geometry and copy to cells. */
 export function Inspector(p: Props) {
   const { cell, selected, controls } = p;
-  const off = p.readOnly;
+  const foreign = selected !== null && !ownBox(selected, p.editing);
+  const off = p.readOnly || foreign;
   if (!cell) return <aside id="inspector" />;
   const index = selected
     ? cell.boxes.findIndex((b) => b.uid === selected.uid)
@@ -174,6 +189,9 @@ export function Inspector(p: Props) {
   const ctl = controls.find((c) => c.id === role?.control);
   const collides =
     cell.doors.find((d) => d.control === role?.control)?.openCollides ?? false;
+  const gone = selected ? goneFrom(selected, p.stageNames, p.editing) : [];
+  const short = (stage: number) =>
+    stageLabel(p.stageNames, stage).split("/").at(-1);
   const box = selected?.box ?? [];
   const six = `[${box.join(", ")}]`;
   const game = p.composed
@@ -181,6 +199,15 @@ export function Inspector(p: Props) {
     : "";
   return (
     <aside id="inspector">
+      {p.faceLine != null ? (
+        <section>
+          <h3>Faces</h3>
+          <p id="faceline">{p.faceLine}</p>
+          <p className="muted small">
+            Click a square: yellow takes a block, grey does not.
+          </p>
+        </section>
+      ) : null}
       <section>
         <div className="cellhead">
           <h3 id="cellhead">Cell {cell.at.join(", ")}</h3>
@@ -211,7 +238,13 @@ export function Inspector(p: Props) {
           <table className="boxes" id="boxlist">
             <tbody>
               {cell.boxes.map((b, i) => {
-                const why = hiddenBy(b, controls, p.stage, p.states);
+                const why = hiddenBy(
+                  b,
+                  controls,
+                  p.stage,
+                  p.states,
+                  p.stageNames,
+                );
                 const r = reaches(b.box);
                 return (
                   <tr
@@ -227,7 +260,15 @@ export function Inspector(p: Props) {
                     <td>{kindText(b)}</td>
                     <td>{b.control ?? ""}</td>
                     <td className="muted">{sizeText(b.box)}</td>
-                    <td className="muted">{r.length ? "reaches out" : ""}</td>
+                    <td className="muted">
+                      {[
+                        ...(r.length ? ["reaches out"] : []),
+                        ...(b.stage ? [`from ${short(b.stage)}`] : []),
+                        ...(b.until !== null
+                          ? [`gone from ${short(b.until)}`]
+                          : []),
+                      ].join(", ")}
+                    </td>
                   </tr>
                 );
               })}
@@ -259,6 +300,41 @@ export function Inspector(p: Props) {
               Delete <kbd>Del</kbd>
             </button>
           </div>
+
+          {foreign ? (
+            <div className="hint" id="foreign">
+              Not a box of {p.editing?.name}. Press off to edit it here for
+              every state, or set the stage it is gone from below.
+            </div>
+          ) : null}
+          {gone.length || selected.until !== null ? (
+            <div className="field">
+              <span className="muted">Gone from</span>
+              <select
+                id="gonefrom"
+                className="fake"
+                disabled={p.readOnly}
+                value={selected.until ?? ""}
+                onChange={(e) =>
+                  p.onUntil(
+                    e.target.value === "" ? null : Number(e.target.value),
+                  )
+                }
+              >
+                <option value="">never, it stays</option>
+                {selected.until !== null && !gone.includes(selected.until) ? (
+                  <option value={selected.until} disabled>
+                    {stageLabel(p.stageNames, selected.until)}
+                  </option>
+                ) : null}
+                {gone.map((i) => (
+                  <option key={i} value={i}>
+                    {stageLabel(p.stageNames, i)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
 
           {door ? (
             <>
@@ -349,7 +425,7 @@ export function Inspector(p: Props) {
               <option value="">Block (no control)</option>
               {controls.map((c) => (
                 <option key={c.id} value={c.id} disabled={c.tracked}>
-                  {c.id} - {c.kind}, stage {c.stage}
+                  {c.id} - {c.kind}, stage {short(c.stage)}
                   {c.tracked ? " (tracked, read-only)" : ""}
                 </option>
               ))}
@@ -363,7 +439,8 @@ export function Inspector(p: Props) {
               {role.collides
                 ? `Collides and selects, and is ${ctl.id}'s part.`
                 : `Selects only; the player uses ${ctl.id} here.`}{" "}
-              Hidden while {ctl.id} is Hidden or the stage is below {ctl.stage}.
+              Hidden while {ctl.id} is Hidden or the stage is below{" "}
+              {short(ctl.stage)}.
             </div>
           ) : null}
           {door ? (
@@ -474,7 +551,7 @@ export function Inspector(p: Props) {
           <div className="actions">
             <button
               id="copyto"
-              disabled={off || !p.hasTargets}
+              disabled={p.readOnly || !p.hasTargets}
               onClick={p.onCopyTo}
             >
               Copy to chosen cells

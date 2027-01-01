@@ -52,6 +52,8 @@ public class FurnaceCoreInfoTests {
       "north"
     );
     LoadFireboxes(rig, furnace, units, lit: false, cased: cased);
+    if (!cased)
+      CasingRig.SeatFoot(rig.World, furnace, false);
     rig.World.World.ElapsedMilliseconds.Returns(10000L);
     var sb = new StringBuilder();
     furnace.GetBlockInfo(rig.World.Player().Player, sb);

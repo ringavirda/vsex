@@ -134,13 +134,13 @@ public class NailCuttersTests {
     Assert.NotNull(lang["item-nailcutters"]);
   }
 
-  // Fails when the English refusals stop naming the machine's stock: nail plate, heading rod and small square, blank
-  // bundles.
+  // Fails when the English refusals stop naming the machine's stock: nail plate, heading rods and small squares, bolt
+  // blanks.
   [Theory]
   [InlineData("nailcutter", "nail plate")]
-  [InlineData("riveter", "heading rod")]
+  [InlineData("riveter", "Heading rods")]
   [InlineData("riveter", "small square")]
-  [InlineData("boltcutter", "blank bundles")]
+  [InlineData("boltcutter", "bolt blanks")]
   public void The_english_refusals_name_the_machines_stock(
     string machine,
     string stock

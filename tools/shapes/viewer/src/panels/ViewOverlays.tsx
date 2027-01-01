@@ -17,9 +17,11 @@ interface Props {
   off: ReadonlySet<Kind>;
   axes: { away: Step; right: Step };
   hasBox: boolean;
+  faces: boolean;
   note: string;
   toast: string;
   status: string;
+  onFaces(on: boolean): void;
   onAllBoxes(on: boolean): void;
   onMesh(mode: MeshMode): void;
   onCut(on: boolean): void;
@@ -67,6 +69,26 @@ export function ViewOverlays(p: Props) {
   return (
     <>
       <div className="over" id="viewopts">
+        <span>
+          Edit{" "}
+          <span className="seg">
+            <button
+              id="edit-boxes"
+              className={p.faces ? "" : "on"}
+              onClick={() => p.onFaces(false)}
+            >
+              Boxes
+            </button>
+            <button
+              id="edit-faces"
+              className={p.faces ? "on" : ""}
+              onClick={() => p.onFaces(true)}
+            >
+              Faces
+            </button>
+          </span>
+          <kbd>A</kbd>
+        </span>
         <span>
           Boxes{" "}
           <span className="seg">

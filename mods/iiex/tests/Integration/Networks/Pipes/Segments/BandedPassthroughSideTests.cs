@@ -97,6 +97,31 @@ public class BandedPassthroughSideTests {
     );
   }
 
+  // Fails when a neighbour whose chunk is not loaded reads as open air (mutant: SideOf without the chunk test). The
+  // passthrough stands on its chunk's west edge.
+  [Theory]
+  [InlineData(false, "e")]
+  [InlineData(true, "w")]
+  public void An_unloaded_neighbour_is_taken_only_when_no_other_side_is_open(
+    bool eastSolid,
+    string side
+  ) {
+    var (world, pass) = Stand("we");
+    BlockPos edge = new(64, 10, 10);
+    world.Place(edge, pass);
+    if (eastSolid) {
+      Block wall = TestBlocks.Configure(new Block(), "game:wall", 901);
+      wall.SideSolid = new SmallBoolArray(0x3F);
+      world.Place(edge.AddCopy(BlockFacing.EAST), wall);
+    }
+    world.UnloadChunkAt(edge.AddCopy(BlockFacing.WEST));
+
+    Assert.Equal(
+      side,
+      BandedPassthrough.SideOf(world.Accessor, edge, pass, null)
+    );
+  }
+
   // Fails when the plain code loses its side or keeps it: the crowbar would exchange for a code that is no block.
   [Fact]
   public void PlainOf_DropsTheSide() {

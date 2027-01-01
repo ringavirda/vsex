@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text.RegularExpressions;
 using ExpandedLib.Blocks;
@@ -18,6 +19,13 @@ public sealed class ConstructionStages {
   private JObject? _paidTextures;
   private JObject? _gone;
   private string[]? _numbered;
+  private JArray? _refits;
+  private readonly int _first;
+
+  /// <summary>An empty list.</summary>
+  public ConstructionStages() { }
+
+  internal ConstructionStages(int first) => _first = first;
 
   /// <summary>Appends one build stage configured through <paramref name="configure"/>. Stage order
   /// is the build order.</summary>
@@ -27,12 +35,12 @@ public sealed class ConstructionStages {
   /// so the first paid stage asking for metal picks the construction's one metal.</remarks>
   public ConstructionStages Stage(Action<ConstructionStage> configure) {
     var stage = new ConstructionStage(
-      _stages.Count == 0 ? [] : [.. _stored],
-      _stages.Count
+      _first + _stages.Count == 0 ? [] : [.. _stored],
+      _first + _stages.Count
     );
     configure(stage);
     JObject built = stage.Build();
-    if (_stages.Count > 0 && built["requireStacks"] is JArray required)
+    if (_first + _stages.Count > 0 && built["requireStacks"] is JArray required)
       foreach (JToken ingredient in required)
         if (
           (string?)(ingredient["storeAs"] ?? ingredient["storeWildCard"]) is { } key
@@ -139,6 +147,29 @@ public sealed class ConstructionStages {
     return this;
   }
 
+  /// <summary>Appends a refit the finished machine takes. Order counts: elements are added and removed
+  /// base first, then refit by refit as declared.</summary>
+  /// <param name="name">The full name, <c>domain:name</c>, unique on the block; the save keeps it.</param>
+  /// <param name="slot">The slot of the machine it takes; a slot holds one refit.</param>
+  /// <param name="diagram">The full item code of the diagram that marks it.</param>
+  /// <param name="configure">Adds its stages, its need and whether it comes off.</param>
+  /// <remarks>The rules of <see cref="ExRefit"/> are checked when the block entity initialises.</remarks>
+  public ConstructionStages Refit(
+    string name,
+    string slot,
+    string diagram,
+    Action<ConstructionRefit> configure
+  ) {
+    var refit = new ConstructionRefit();
+    configure(refit);
+    JObject row = refit.Build();
+    row["name"] = name;
+    row["slot"] = slot;
+    row["diagram"] = diagram;
+    (_refits ??= []).Add(row);
+    return this;
+  }
+
   internal JObject Build() {
     var properties = new JObject { ["stages"] = _stages };
     if (_placed.Count > 0)
@@ -155,7 +186,96 @@ public sealed class ConstructionStages {
       properties["stagesGone"] = _gone;
     if (_numbered != null)
       properties["stagesNumbered"] = new JArray(_numbered);
+    if (_refits != null)
+      properties["refits"] = _refits;
     return properties;
+  }
+}
+
+/// <summary>Typed builder for one refit of
+/// <see cref="ConstructionStages.Refit(string, string, string, Action{ConstructionRefit})"/>.</summary>
+public sealed class ConstructionRefit {
+  private readonly ConstructionStages _stages = new(1);
+  private readonly JArray _opens = [];
+  private readonly JArray _closes = [];
+  private string? _need;
+  private bool _comesOff;
+
+  internal ConstructionRefit() { }
+
+  /// <summary>Appends one paid stage; the first is stage 1. A stage reads only the variants the refit's
+  /// own earlier stages stored, not those of the base build.</summary>
+  /// <param name="configure">Configures the stage as
+  /// <see cref="ConstructionStages.Stage(Action{ConstructionStage})"/> does.</param>
+  public ConstructionRefit Stage(Action<ConstructionStage> configure) {
+    _stages.Stage(configure);
+    return this;
+  }
+
+  /// <summary>Appends one paid stage under <paramref name="name"/>, unique in the refit, by which the save
+  /// keeps it.</summary>
+  /// <param name="name">The stage's name.</param>
+  /// <param name="configure">Configures the stage as
+  /// <see cref="ConstructionStages.Stage(Action{ConstructionStage})"/> does.</param>
+  public ConstructionRefit Stage(
+    string name,
+    Action<ConstructionStage> configure
+  ) {
+    _stages.Stage(name, configure);
+    return this;
+  }
+
+  /// <summary>Names the refit that has to be complete first.</summary>
+  /// <param name="refit">The full name of a refit declared before this one.</param>
+  public ConstructionRefit Needs(string refit) {
+    _need = refit;
+    return this;
+  }
+
+  /// <summary>Keeps the port of a cell the machine holds without the refit shut until the refit's last
+  /// stage is paid: <see cref="ExRefit.OpensPortsAt"/>.</summary>
+  /// <param name="x">Cells east of the principal, north frame.</param>
+  /// <param name="y">Cells above it.</param>
+  /// <param name="z">Cells south of it.</param>
+  public ConstructionRefit OpensPortAt(int x, int y, int z) {
+    _opens.Add(Cell(x, y, z));
+    return this;
+  }
+
+  /// <summary>Shuts the port of a cell when the refit's last stage is paid:
+  /// <see cref="ExRefit.ClosesPortsAt"/>.</summary>
+  /// <param name="x">Cells east of the principal, north frame.</param>
+  /// <param name="y">Cells above it.</param>
+  /// <param name="z">Cells south of it.</param>
+  public ConstructionRefit ClosesPortAt(int x, int y, int z) {
+    _closes.Add(Cell(x, y, z));
+    return this;
+  }
+
+  private static JObject Cell(int x, int y, int z) =>
+    new() {
+      ["x"] = x,
+      ["y"] = y,
+      ["z"] = z,
+    };
+
+  /// <summary>Lets the refit come off once complete.</summary>
+  public ConstructionRefit ComesOff() {
+    _comesOff = true;
+    return this;
+  }
+
+  internal JObject Build() {
+    var row = new JObject { ["stages"] = _stages.Build()["stages"] };
+    if (_need != null)
+      row["need"] = _need;
+    if (_comesOff)
+      row["comesOff"] = true;
+    if (_opens.Count > 0)
+      row[ExRefit.OpensKey] = _opens;
+    if (_closes.Count > 0)
+      row[ExRefit.ClosesKey] = _closes;
+    return row;
   }
 }
 
@@ -329,7 +449,38 @@ public sealed class ConstructionStage {
     string? storeWildCard,
     string[]? allowedVariants
   ) =>
-    Require(code, quantity, name, type, storeWildCard, allowedVariants, null);
+    Require(
+      code,
+      quantity,
+      name,
+      type,
+      storeWildCard,
+      allowedVariants,
+      null,
+      false
+    );
+
+  /// <summary>The overload mods built against exlib 0.9 call.</summary>
+  [EditorBrowsable(EditorBrowsableState.Never)]
+  public ConstructionStage Require(
+    string code,
+    int quantity,
+    string? name,
+    string type,
+    string? storeWildCard,
+    string[]? allowedVariants,
+    string? storeAs
+  ) =>
+    Require(
+      code,
+      quantity,
+      name,
+      type,
+      storeWildCard,
+      allowedVariants,
+      storeAs,
+      false
+    );
 
   /// <summary>Requires <paramref name="quantity"/> of an ingredient to advance this stage.
   /// Accumulates across calls.</summary>
@@ -337,6 +488,8 @@ public sealed class ConstructionStage {
   /// <paramref name="storeWildCard"/> group is stored under for later <c>{key}</c> stages and
   /// drops. Needed when that group and the key differ, as when a block's own variant group has the
   /// paid item's group name; null stores it under <paramref name="storeWildCard"/>.</param>
+  /// <param name="spent">Whether the work uses the material up, as clay and mortar: a refit's stage taken back
+  /// does not give it.</param>
   public ConstructionStage Require(
     string code,
     int quantity,
@@ -344,7 +497,8 @@ public sealed class ConstructionStage {
     string type = "item",
     string? storeWildCard = null,
     string[]? allowedVariants = null,
-    string? storeAs = null
+    string? storeAs = null,
+    bool spent = false
   ) {
     var ingredient = new JObject {
       ["type"] = type,
@@ -359,6 +513,8 @@ public sealed class ConstructionStage {
       ingredient["storeWildCard"] = storeWildCard;
     if (storeAs != null)
       ingredient["storeAs"] = storeAs;
+    if (spent)
+      ingredient["spent"] = true;
 
     _requireStacks ??= new JArray();
     _requireStacks.Add(ingredient);
@@ -378,6 +534,23 @@ public sealed class ConstructionStage {
         "Skipping follows the Require it narrows."
       );
     last["skipVariants"] = new JArray(variants);
+    // The stage may hold a copy of the list, not the list itself.
+    _stage["requireStacks"] = _requireStacks;
+    return this;
+  }
+
+  /// <summary>Names the code the ingredient last required asked alone before it took an any-of, given back when
+  /// a stage paid then is broken. Writes the ingredient's <c>formerCode</c>.</summary>
+  /// <param name="code">The whole code with its domain.</param>
+  /// <returns>This stage.</returns>
+  /// <exception cref="InvalidOperationException">The stage has required nothing yet.</exception>
+  public ConstructionStage Formerly(string code) {
+    JToken last =
+      _requireStacks?.Last
+      ?? throw new InvalidOperationException(
+        "Formerly follows the RequireAnyOf it completes."
+      );
+    last["formerCode"] = code;
     // The stage may hold a copy of the list, not the list itself.
     _stage["requireStacks"] = _requireStacks;
     return this;

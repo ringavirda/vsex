@@ -812,7 +812,7 @@ public sealed class ExBlockDef : IExDef {
 
   /// <summary>Declares this block as placed only by hand assembly: writes <c>attributes.handAssembly</c>, puts the <c>HandAssembly</c> behaviour first among the block's behaviours so it runs ahead of any behaviour that places the block, and adds <see cref="Assembling.BEBehaviorAssembled"/> to the block entity. A def with no <c>entityClass</c> gets <see cref="Assembling.BlockEntityAssembled"/> to carry it. Call it after <see cref="EntityClass(string)"/>.</summary>
   /// <param name="tool">Item code of the tool held in the off hand, wildcards allowed.</param>
-  /// <param name="fastener">Item code of the fastener a joint spends.</param>
+  /// <param name="fastener">Item code of the fastener a joint spends, or a <see cref="ConstructionStage.AnyOfCode"/> of whole codes when any one of them does; the first is given back where the one spent is not recorded.</param>
   /// <param name="perJoint">Count of <paramref name="fastener"/> items one joint spends, at least 1.</param>
   /// <param name="cap">Item code of the cap held in the main hand, with the tool in the off hand, to close an open crossing of the part, wildcards allowed; null, the default, when the part takes no cap.</param>
   /// <param name="perFit">Count of <paramref name="fastener"/> items one fit onto the placed part spends, 0 by default.</param>
@@ -1235,7 +1235,8 @@ public sealed class ExBlockDef : IExDef {
   /// <remarks>Beside it the definition sets no <see cref="PrincipalCell"/>, <see cref="Controls"/> or stage
   /// element, names every construction stage (<see cref="ConstructionStages.Stage(string, Action{ConstructionStage})"/>), and
   /// gives <see cref="FillerOffsets"/> only the cells that attach, host a behaviour or carry a port, with no
-  /// box. Anything else fails the block's layout at load.</remarks>
+  /// box. Anything else fails the block's layout at load. A cell's face letters are the layout's: <see cref="ToJson"/>
+  /// writes no <c>allowAttach</c> for a block with a layout, whatever its footprint's symbols give.</remarks>
   /// <param name="reference"><c>domain:group/name</c> for the asset
   /// <c>domain:layouts/group/name.json</c>.</param>
   /// <exception cref="LayoutException">The reference is of another form.</exception>
@@ -1540,6 +1541,7 @@ public sealed class ExBlockDef : IExDef {
   public JObject ToJson() {
     var json = (JObject)_root.DeepClone();
     ShapeEntries.SpreadSelectiveElements(json);
+    DropAttachBesideLayout(json);
     ExReleases.MergeSkips(
       json,
       _domain,
@@ -1547,6 +1549,23 @@ public sealed class ExBlockDef : IExDef {
       _variantReleases
     );
     return json;
+  }
+
+  private static void DropAttachBesideLayout(JObject json) {
+    List<JObject> sets =
+    [
+      .. ((json["attributesByType"] as JObject)?.PropertyValues() ?? [])
+        .Append(json["attributes"])
+        .OfType<JObject>(),
+    ];
+    if (sets.All(set => set["layout"] == null))
+      return;
+    foreach (
+      JObject row in sets.SelectMany(set =>
+        (set["fillerOffsets"] as JArray ?? []).OfType<JObject>()
+      )
+    )
+      row.Remove("allowAttach");
   }
 
   // Explicit implementation: an implicit one cannot covary the return type to JObject.

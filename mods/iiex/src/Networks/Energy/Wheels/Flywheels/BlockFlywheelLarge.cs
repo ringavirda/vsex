@@ -123,8 +123,8 @@ public partial class BlockFlywheelLarge : BlockFlywheel, IExBlockDefProvider {
         .CreativeCommon("*-ns")
         .Layout("iiex:mpenergy/flywheellarge")
         .FillerOffsets([
-          new FillerCellSpec(0, 2, 0, AllowAttach: true, Behaviors: [LargeHub]),
-          new FillerCellSpec(0, 2, 1, AllowAttach: true, Behaviors: [LargeHub]),
+          new FillerCellSpec(0, 2, 0, Behaviors: [LargeHub]),
+          new FillerCellSpec(0, 2, 1, Behaviors: [LargeHub]),
         ])
         .LightAbsorption(0)
         // The disc overhangs its cell; the placed cell must not cull neighbour faces around it.

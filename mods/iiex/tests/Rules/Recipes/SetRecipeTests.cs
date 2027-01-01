@@ -235,13 +235,18 @@ public class SetRecipeTests(SharedIiex shared) {
   public void The_hand_grid_refuses_each_cast_pipe_member(string output) =>
     HandGridRefuses(CastPipeDiagram, output);
 
+  // A pattern's boards may lie anywhere.
   // Fails when a set recipe's centre cell is left empty: the centre ingredient is null at the Assert.
   [Theory]
   [InlineData(CanalDiagram)]
   [InlineData(SmallFlaskDiagram)]
   [InlineData(RivetedPipeDiagram)]
   public void No_set_recipe_leaves_its_centre_cell_empty(string diagram) {
-    GridRecipe[] set = [.. SetOf(shared.World, diagram)];
+    GridRecipe[] set =
+    [
+      .. SetOf(shared.World, diagram)
+        .Where(r => !r.Output.Code.Path.StartsWith("pattern-")),
+    ];
 
     Assert.NotEmpty(set);
     Assert.All(

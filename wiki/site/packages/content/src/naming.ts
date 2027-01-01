@@ -58,17 +58,12 @@ export interface RenderContext {
 
 // The pages of another key a selector names, in the order that key holds
 // them. Empty when the run builds no key of that domain, which leaves the
-// code to be named as a vanilla or unpaged one or prettified. A key of the
-// preview section also reads the other row of its own domain, the current
-// side; a current key never reads the preview one.
+// code to be named as a vanilla or unpaged one or prettified; empty too for a
+// selector of the key's own domain.
 export function foreignForSelector(context: RenderContext, selector: string): ForeignPage[] {
   const { domain } = domainOf(selector);
-  const own = domain === context.catalogue.domain;
-  if (own && context.section !== "preview") return [];
-  const here = `/${context.section}/${context.key}/`;
-  return (context.foreign.get(domain) ?? []).filter(
-    (page) => (!own || !page.route.startsWith(here)) && matchesFamily(selector, page.family)
-  );
+  if (domain === context.catalogue.domain) return [];
+  return (context.foreign.get(domain) ?? []).filter((page) => matchesFamily(selector, page.family));
 }
 
 // The title of a family's page.

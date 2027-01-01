@@ -1,8 +1,7 @@
-A three-way fork, splitting one run into two so a single tap can feed two stations
-at once, a mold and a ladle side by side for instance. There is no routing built into it: metal
-crosses toward whichever branch holds less, so an unwanted branch has to be plated shut
-rather than simply left alone.
+A molten canal is an open brick channel that carries liquid metal from the furnace tap to your mold, casting bed or ladle. You put it together from separate pieces, which you make at the [[Vice Bench]], and the metal runs from each piece into the next one that holds less. You can use bricks of any color or fire brick, because it only changes how the canal looks.
 
-Lay it with the piece in your main hand and a trowel in the off hand: right-click steps its see-through shape to the next placement and sneak plus right-click lays the one shown, for one use of the trowel. A laid piece is never turned again, by a wrench or by what stands beside it; break it with a pickaxe and it drops whole.
+The T-junction splits one canal into two, so that you can fill two things from one tap, for example a mold and a ladle side by side. The metal always runs into both branches. If you want one of them to stay empty, you need to close its joint with a canal plate.
+
+To lay a piece, hold it in your main hand and a trowel in your off hand. You'll see it see-through where it's going to lie. If you want it another way round, right click to go to the next position, and once it's right, sneak and right click to lay it, which wears the trowel by one use. You can't turn a piece after that, not even with a wrench. If you got one wrong, break it with a pickaxe, and it drops whole so that you can lay it again.
 
 See [[Molten metal and casting]].

@@ -28,4 +28,14 @@ public sealed record StructureClick(
   /// <summary>Whether the click offers a held block to the engine for placing: shift with a block in the
   /// active hand.</summary>
   internal bool PlacesBlock => Shift && Held?.Class == EnumItemClass.Block;
+
+  /// <summary>Whether the click is meant for the next stage of an unfinished principal: the hand holds the tool
+  /// the stage names, or the player is creative and holds Ctrl. The materials are not asked. A
+  /// <see cref="ClickPipeline.Before"/> rule that refuses work on an unfinished machine passes such a click
+  /// on.</summary>
+  public bool PaysStage =>
+    World
+      .BlockAccessor.GetBlockEntity(PrincipalSelection.Position)
+      ?.GetBehavior<ExRightClickConstructable>()
+      ?.PaysByHand(Player) == true;
 }

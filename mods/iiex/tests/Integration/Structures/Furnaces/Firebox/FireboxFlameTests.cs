@@ -344,8 +344,8 @@ public class FireboxFlameTests {
     );
   }
 
-  // Fails when a stack with no damper loses its smoke or throws it from the ring (mutant: the no-damper branch
-  // removed, so the ring is always used).
+  // Fails when a stack with no damper loses its smoke, throws it from the ring (mutant: the no-damper branch
+  // removed, so the ring is always used) or starts it at another height (mutant: 1 in EmitFlame's rim changed to 0.6).
   [Fact]
   public void A_stack_with_no_damper_smokes_from_the_bore() {
     var (furnace, rig) = Puddler();
@@ -356,8 +356,20 @@ public class FireboxFlameTests {
     furnace.EmitFlame();
 
     SimpleParticleProperties smoke = Spawned(rig)
-      .Single(p => p.Color == ExParticles.Smoke);
-    Assert.InRange(smoke.MinPos.Y, top.Y, top.Y + 1);
+      .First(p => p.Color == ExParticles.Smoke);
+    Assert.Equal(
+      furnace
+        .CellsWithRole(FurnaceCellRoles.Flue)
+        .Where(c => c.X == top.X && c.Z == top.Z)
+        .Min(c => c.Y),
+      smoke.MinPos.Y,
+      3
+    );
+    Assert.Equal(
+      top.Y + 1 - PlumeQuads.BoreDepth,
+      smoke.MinPos.Y + smoke.AddPos.Y,
+      3
+    );
     Assert.InRange(smoke.MinPos.X, top.X, top.X + 1);
     Assert.InRange(smoke.MinPos.Z, top.Z, top.Z + 1);
   }

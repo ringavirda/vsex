@@ -183,3 +183,34 @@ def test_a_furnace_scene_stands_on_no_block_that_paints_over_its_brick(scene, tm
     monkeypatch.setattr(pictures, "WORK", tmp_path)
     codes = [cell["code"] for cell in getattr(pictures, scene)()]
     assert not [c for c in codes if "firebox" in c or "cream" in c]
+
+
+@pytest.mark.parametrize(("port", "turn", "kept"), [("CouplingN", 0, "LipS"), ("CouplingE", 0, "LipN"), ("EndN", 0, "LipN"), ("EndS", 0, "LipS"),
+                                                     ("CouplingN", 180, "LipN")])
+def test_a_shaft_end_keeps_the_lip_half_the_game_draws(port, turn, kept):
+    def part(name):
+        return {"name": name, "from": [0, 0, 0], "to": [1, 1, 1], "faces": {"up": {}}}
+
+    shape = {"elements": [{"name": "Shaft", "children": [part(f"{port}LipN"), part(f"{port}LipS"), part("Bar")]}]}
+    drawn, left_out = pictures.one_lip(shape, turn)
+    assert [e["name"] for e in drawn["elements"][0]["children"] if e["faces"]] == [f"{port}{kept}", "Bar"]
+    assert len(left_out) == 1
+
+
+def test_a_single_lip_stays():
+    shape = {"elements": [{"name": "CouplingNLipN"}]}
+    assert pictures.one_lip(shape) == (shape, [])
+
+
+def test_the_hollow_fire_wears_its_flue_only_on_the_stack():
+    source = pictures.R / "mods/iiex/assets/iiex/shapes/furnace/hollowfire.json"
+
+    def flue_groups(cells):
+        name = next(c["shape"] for c in cells if "hollowfire" in c.get("shape", "")).split("pic-")[1]
+        shape = pictures.drop(json.loads(source.read_text()), pictures.SHAPES[name][1])
+        return sorted(
+            child["name"] for top in shape["elements"] for child in top.get("children", [])
+            if child["name"] in ("Flue", "FlueIrons"))
+
+    assert flue_groups(pictures.hollowfire_scene()) == []
+    assert flue_groups(pictures.smokestack_scene()) == ["Flue", "FlueIrons"]

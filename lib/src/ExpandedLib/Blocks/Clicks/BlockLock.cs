@@ -35,13 +35,23 @@ public static class BlockLock {
     )
       return false;
 
-    (world.Api as ICoreClientAPI)?.TriggerIngameError(
-      block,
-      "locked",
-      Lang.Get("ingameerror-locked")
-    );
+    if (world.Api is ICoreClientAPI client)
+      TellLocked(client, block);
     return true;
   }
+
+  // The line the game's own Lockable shows for a click it stops.
+  internal static void TellLocked(ICoreClientAPI client, Block block) =>
+    client.TriggerIngameError(block, "locked", Lang.Get("ingameerror-locked"));
+
+  /// <summary>Whether <paramref name="player"/> holds the game's plumb and square or a padlock in the active
+  /// hand: a finished machine leaves such a click to the item.</summary>
+  /// <param name="player">The clicking player.</param>
+  /// <returns>False for an empty hand and any other item.</returns>
+  public static bool HoldsProtection(IPlayer player) =>
+    player.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Collectible
+      is ItemPlumbAndSquare
+        or ItemPadlock;
 
   /// <summary>What keeps <paramref name="player"/> from an act that takes work away from the block at
   /// <paramref name="pos"/>, as dismantling it does: the padlock of the game's <c>Lockable</c> behavior, or

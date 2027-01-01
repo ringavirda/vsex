@@ -97,6 +97,9 @@ authored turned from that variant. A host whose turn comes from elsewhere overri
 it off for the body of a machine, so a player cannot hang a ladder off thin air; turn it on where
 the shape is a platform or a wall you want treated as real.
 
+A code-first definition with a layout file (below) drops every `allowAttach` of its `fillerOffsets` rows, those
+from the `Attach`, `'+'` and `Host` glyphs included. List the faces that take a block in the layout instead.
+
 `attachFaces` narrows that to chosen faces: a string of the letters `n e s w u d`, each at most once,
 written in the north frame and turned with the block. `"eu"` lets blocks attach on the east and top
 faces only, `""` on no face, and an absent key leaves `allowAttach` to decide all six. When both keys
@@ -167,7 +170,7 @@ if (StructureFillers.EntityInTheWay(world, this, blockSel.Position, cells) != nu
 // ...place the controller block, then:
 StructureFillers.PlaceFillers(world, blockSel.Position, cells);
 
-// In OnBlockBroken: clear the fillers linked to this controller.
+// In OnBlockRemoved, which only a block that is really gone reaches: clear the fillers linked to this controller.
 StructureFillers.RemoveFillers(world, pos, cells);
 ```
 
@@ -260,6 +263,39 @@ Breaking any filler runs the controller's `OnBlockBroken`, then clears the struc
 controller's block is gone. A controller that keeps itself through its own break, such as a shovel
 dig that leaves the structure standing, keeps every filler, the struck one included. A cell the break
 handed to a filler of another controller is left alone.
+
+### A break may be refused
+
+A reinforcement, or any behaviour another mod puts on your block, can stop a break, and `Block.OnBlockBroken` then
+returns with the block still in place. An `OnBlockBroken` of yours that drops or clears what the block holds reads it
+before the base call and acts after it, only where the block is gone:
+
+```csharp
+ItemStack[] held = Held(world, pos);
+base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+if (BlockBreak.Stands(this, world, pos))
+  return;
+foreach (ItemStack stack in held)
+  world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+```
+
+An `OnBlockExploded` asks `BlockBreak.StandsBlast` after its base call instead. A blast only stages the removal, so what
+the block holds can still be read then.
+
+A break that never calls the base, such as a dig that takes one layer, asks `BlockBreak.Refused` once before it takes
+anything. A block entity's `OnBlockBroken` runs only for a break nothing refused. `BlockLaws`' `refused break` law
+strikes every block of a mod so.
+
+### One reinforcement for the whole structure
+
+A structure of fillers needs reinforcing only once. Whichever cell a player uses the plumb and square or a padlock on,
+the game's reinforcement is kept at the controller's cell, so it protects every cell of the structure, and a hit on any
+of them wears down the same strength. You write nothing for it: exlib turns each read and write of the reinforcement at
+a filler to its controller. A padlock needs the game's `Lockable` behaviour on the controller's block.
+
+An explosion takes strength from the structure once, however many of its cells it reaches. In a world where players
+reinforced the cells one by one before, the strengths are added up at the controller, unless they belong to different
+owners. Then they stay where they are and the strongest one counts.
 
 ### Controls and selection boxes
 
@@ -364,8 +400,9 @@ are read once per world on both sides, after the JSON patches. Code-first the re
 `ExBlockDef.Layout(reference)`, or `LayoutByType(typeWildcard, reference)` per variant.
 
 The layout holds every cell the block occupies, its boxes and controls and the elements each construction
-stage draws. Beside it the definition keeps what a cell does: `fillerOffsets` rows of `x`, `y`, `z` and
-`allowAttach`, `attachFaces`, `behaviors`, `portFace` or `portNetwork`, for the cells that have one. It
+stage draws, and it may list the faces of a cell that take a block. Beside it the definition keeps what a cell
+does: `fillerOffsets` rows of `x`, `y`, `z` and `allowAttach`, `attachFaces`, `behaviors`, `portFace` or
+`portNetwork`, for the cells that have one. It
 names every construction stage (`ConstructionStages.Stage(name, configure)`), since the layout refers to a
 stage by name. A box key in a row, a row of a cell the layout lacks, `principalCell`, `controls`, a
 stage's `addElements` or `removeElements`, or a stage with no name fails the layout.
@@ -381,16 +418,28 @@ A layout that no `attributes.layout` names is no footprint: `BlockLayouts.ReadFi
 code that places its cells itself, and throws `LayoutException` for a file that is missing or fails its
 check.
 
+A cell's `attachFaces` in the layout is the same string as a row's, and says which faces of the cell take a
+block on a plain right click, `""` for none. On a filler cell it stands in place of the row's keys, and a row
+with `attachFaces` or `allowAttach: true` for that cell fails the layout, as does a letter outside `neswud`, a
+repeated one or a value that is no string. For example, `{ "at": [1, 0, 0], "attachFaces": "eu" }` takes a
+block on its east and top faces. On the cell `[0, 0, 0]` it covers the principal of a
+`BlockFilledMegastructure`: without the key the principal takes blocks as any block does, and with it a block
+that needs a support stands on a listed face the cell's collision boxes cover whole. A plain click with a block
+on a face left out places nothing. A sneaking click places it, and a click that the machine or a fire answers,
+or that turns the held block, does that. `BlockLayouts.PrincipalAttachFaces(block)`
+reads the principal's letters, in the north frame.
+
 The file is schema 1, `"schema": 1` at its root (`build/schemas/layout.1.json` in the package):
 
 - `cells`: every cell the block occupies, a cell with no box key a full cube:
-  `[{ at, collision, selection, particle, controls, doors, reach, pinned, emptied }]`. `collision`,
+  `[{ at, collision, selection, particle, controls, doors, reach, attachFaces, pinned, emptied }]`. `collision`,
   `selection` and `particle` are lists of boxes, each `{ box: [x1, y1, z1, x2, y2, z2], stage, until, pinned }`,
   its `box` in sixteenths of the cell, north frame. `stage` and `until` are stage names of the definition: the
   first stage the box stands at and the first it is gone at. A `pinned` box, door or cell was set by hand, not
   derived. An entry of `controls` is a control's `id` and its `box`. `reach` entries are offsets (`at`) into
   cells the layout does not occupy, with their own boxes. `emptied` marks a cell that has no collision and no
-  selection.
+  selection; boxes may stand beside it when each starts at a refit's stage, and the machine then holds the cell from its first stage
+  while the refit only gives it boxes.
 - `doors`: the door leaves of a cell. `control` is the door's control id, `shut` and `open` are the leaves in
   either state and `opening` the opening the door clears, each a list of bare six-number boxes. `openCollides`
   keeps collision on the open leaves, and `within` names the control of the door this one is set in.
@@ -403,6 +452,12 @@ The file is schema 1, `"schema": 1` at its root (`build/schemas/layout.1.json` i
   of the shape's elements it draws (`Root/Base`), and in `removes` those it draws no more. A stage named on one side only
   fails the check, as does an element the shape lacks, of a stage or of a control.
 - `moving`: the parts that move, an object by name, so a patch can add one. See [Moving parts](#moving-parts).
+
+The box editor of the shape tool (`python3 tools/shapes/boxedit` in the repository, `exlib-shapes serve` with a built
+page) draws the machine at a stage and edits the boxes of this file. For a machine with
+[refits](Construction) press a refit's stage in its row under the stage slider: the boxes added then start at that
+stage. A box of the base that the refit replaces is chosen and its `Gone from` set to the refit's stage, which
+writes `until`.
 
 `LayoutAsset.ToCellBoxes` gives the cells as `CellBoxes.Read` gives them from `fillerOffsets` rows, and
 `ToControls` the control table. `LayoutNamesGenerator` emits `<Name>Layout.Controls.<Id>` and
@@ -510,6 +565,22 @@ default.
 ends the click. A machine whose block carries `Lockable` and is padlocked against the player passes
 the click after step 1 and asks nothing else (`BlockLock.Refuses`).
 
+A finished machine passes a click made with the plumb and square or a padlock in hand after step 1, so the item answers
+it. An unfinished one asks its steps as for any other item. A block that answers a click itself asks
+`BlockLock.HoldsProtection(player)` and returns false.
+
+A block that does an act of its own asks `Protection` whether the player may, over land claims, padlocks and
+reinforcement together. The act is `Use` for a click that works the block and `BuildOrBreak` for laying cells or taking
+work away; reinforcement without a padlock stops only the second.
+
+```csharp
+if (Protection.Refuses(world, player, EnumBlockAccessFlags.BuildOrBreak, pos))
+  return true;
+```
+
+Ask `Use` on both sides: only the client shows the line. Ask `BuildOrBreak` on the side that does the act. `Refusal`
+answers the same without telling the player.
+
 A pipeline given `LeavesToPlacement(predicate)` passes, between the padlock and step 2, every click the predicate
 answers true for: one the held item answers itself, as a crucible that pours, or a held block the engine places
 against the machine, which an unfinished construction would otherwise take.
@@ -532,7 +603,8 @@ refusal swallows the click on both sides, and the server sends the player the li
 arguments. Give the same answer on both sides: the server never sees a click the client passed on.
 
 A pipeline given `IgnoresLock()` does not ask the block's `Lockable` behavior about a click, so a padlock bars
-none of the machine's work.
+none of the machine's work. Taking a part of the machine away is still the owner's, so the step that does it asks
+`Protection` for `BuildOrBreak`.
 
 A finished host leaves a click nothing takes to the held item, on every cell. An optional stage is paid by a verb
 that calls `Clicks.Construct(click)`, which passes once every stage is built.
@@ -555,9 +627,9 @@ A click on a moving control is accepted only when its hit point lies inside the 
 part that sweeps the hull of its boxes since one server tick back, grown by `ControlHold.ClickToleranceVoxels`
 (1.5 voxels) on each face; `ControlRouter.Route` refuses it otherwise, and latches the hold of a taken click on the
 control's id in `Controls.HandUsingBlockSel`. While the hold runs `ControlHold.Keeps` says whether a step stays on
-the control: the server when the step's box id is the latch, the client when the aim's id is the latch or the pick
-ray passes a box of the control grown by `ControlHold.AimGraceVoxels` (1 voxel). When the aim only crosses into
-another cell of the control the game cancels with `MovedAway`; `BlockStructureFiller.OnBlockInteractCancel` asks
+the control: the server when the step's box id is the latch, the client when the aim's id is the latch, when the
+control moves and the aim is on any cell of the same machine, or when the pick ray passes a box of the control grown
+by `ControlHold.AimGraceVoxels` (1 voxel). When the aim only crosses into another cell of the machine the game cancels with `MovedAway`; `BlockStructureFiller.OnBlockInteractCancel` asks
 `ControlHold.Relatch`, which refuses that cancel and moves the latch to the new cell, and passes every other cancel
 to the principal as for any filler.
 
@@ -654,8 +726,8 @@ the block's stands.
 ### A two-handed block
 
 A machine with a part on one side only, such as a gear at one end of its axle, has two hands: two blocks, mirror
-images of each other. They are two states of one variant group, each with its own shape and layout, both declaring
-`ExOrientable` in the player mode and `ExSideChoice` with the same properties.
+images of each other, each with its own shape and layout. They are two states of one variant group, or two block types
+with the same variant groups. Both declare `ExOrientable` in the player mode and `ExSideChoice` with the same properties.
 
 ```json
 "behaviors": [
@@ -664,7 +736,8 @@ images of each other. They are two states of one variant group, each with its ow
 ]
 ```
 
-- `key`: the variant group that tells the hands apart. The orientation group stays the last one.
+- `key`: the variant group that tells the hands apart. The orientation group stays the last one. Leave it out when the
+  hands are two block types.
 - `drawn`: the state of the hand that is held, dropped, picked and placed. Give only this one a recipe and a creative
   tab.
 - `mirror`: the state of the other hand.
@@ -674,6 +747,18 @@ A placement puts down the drawn hand wherever the player aims, unless the player
 block its other hand (see [Turning a held machine](#turning-a-held-machine)) or `StandAllowed` takes no state of the
 drawn hand but one of the mirrored hand. A block whose mirrored state is missing logs an error
 once at its first placement.
+
+Without a `key`, `drawn` and `mirror` name the first part of each block type's code. Use this for a block that is
+already released without a group for its hands, because its codes then stay as they are and only the mirrored block type
+is new:
+
+```json
+{ "name": "ExSideChoice", "properties": { "drawn": "press", "mirror": "pressmirror", "face": "north" } }
+```
+
+`press-red-n` and `pressmirror-red-n` are then the two hands of one stand. `BlockBehaviorExSideChoice.IsMirrored` says
+in both forms whether a block is the mirrored hand. `MirrorLaw` checks that the mirrored shape and layout are the drawn
+ones reflected (see [Testing API Reference](Testing-API-Reference)).
 
 A network node turns itself by its neighbours. Its `PlacedBlock` answers `BlockNetworkNode.PlacedVariant` for the
 orientation it picks; the node's own placement puts down the same block.
@@ -771,6 +856,7 @@ public abstract class BlockEntityMultiblockStructure : BlockEntity, IProductionR
     protected virtual bool StopsProductionOnStructureLost { get; }  // false keeps a breached machine ticking
 
     public virtual void Interact(IPlayer byPlayer);          // toggle the build-outline projection
+    public void CheckStructure();                            // check now, not at the next monitor tick
 
     // You implement these:
     protected abstract void UpdateStructureRotation();
@@ -784,6 +870,7 @@ public abstract class BlockEntityMultiblockStructure : BlockEntity, IProductionR
     protected virtual BlockPos GetGlobalPos(int localX, int localY, int localZ);
 
     protected void SetStructureAngle(int angle, int initAngleOffset = 0);   // canonical UpdateStructureRotation body
+    protected bool AnyCellUnloaded();                        // a layout cell lies in an unloaded chunk
 }
 ```
 
@@ -896,7 +983,8 @@ process that should move through a sleep; `GameStepHours` and `MaxGameHoursPerTi
 it as described under [Production Machines](Production-Machines). `StandsStill` is for a machine whose
 parts reach into a chunk that may be unloaded while its own is loaded: while it is true no tick runs,
 the time stamp stays and the fast-forward group is frozen, and the machine catches up as after a load
-once it is false again. A minimal subclass:
+once it is false again. `AnyCellUnloaded()` answers it for the cells of the layout:
+`protected override bool StandsStill => AnyCellUnloaded();`. A minimal subclass:
 
 ```csharp
 [BlockEntityRegister]
@@ -924,7 +1012,8 @@ all `UpdateStructureRotation` is for. `SetStructureAngle` is its canonical body:
 calls the engine's `InitForUse` at the angle you give, and clears any stale projection so a rotated
 machine does not keep showing the old one. From there the monitor tick re-checks completeness every
 `CompletionTickMs` and calls `OnStructureCompleted` or `OnStructureLost` only on a transition, never
-on every tick, so those two are safe places to play a sound or send a message.
+on every tick, so those two are safe places to play a sound or send a message. `CheckStructure()` runs the same
+check at once on the server, for a machine that knows one of its cells has just changed.
 
 A WorldEdit paste calls `Initialize` before it reads the saved tree. The first check after such a read calls
 `OnReadWhileStanding`, then starts the production tick of each process that would have started on load. It
@@ -987,7 +1076,10 @@ any other consumer of right-click, or that consumer swallows the click first:
 ```
 
 It calls back into the block entity's `Interact`, which re-checks completeness and then either shows
-the outline of the missing parts or, if the structure has since been finished, clears it. The
+the outline of the missing parts or, if the structure has since been finished, clears it. On a complete structure
+the gesture shows the text of `GetCompleteMessage`, when the hand is empty and no door, hopper or other action of the
+block takes the click. The same line comes once by itself to a player within 32 blocks when the structure becomes
+complete, not when its chunk loads, and not when it is complete again within 10 seconds of its loss. The
 highlighting is a reimplementation rather than a call into vanilla's, and the reason is a crash:
 vanilla's `HighlightIncompleteParts` throws `IndexOutOfRange` when a wanted `blockNumbers` code
 resolves to no block at all, taking the client down. The base class falls back to a neutral tint.

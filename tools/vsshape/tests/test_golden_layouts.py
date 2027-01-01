@@ -153,3 +153,28 @@ def test_to_asset_reads_through_the_layout(tmp_path, capsys):
     assert asset.run([str(g), "--stages", "base,top"]) == 0
     got = json.loads(capsys.readouterr().out)
     assert got["cells"] == LAYOUT["cells"] and got["stages"] == LAYOUT["stages"]
+
+
+FACES = {
+    "schema": 1,
+    "stages": LAYOUT["stages"],
+    "cells": [{"at": [0, 0, 0], "attachFaces": "sn"}, {"at": [1, 0, 0], "attachFaces": "u"}],
+}
+
+
+# A cell's face letters go to its row, the principal's beside its boxes. Mutation: `row["attachFaces"]` not written
+# in `_Join.write`, or `principalAttachFaces` not written.
+def test_face_letters_read_as_the_rows_and_the_principals(tmp_path):
+    g = mod(tmp_path, {"box": FACES}, plain=block(layout="demo:box"))["plain"]
+    a = resolved_golden(g)["attributes"]
+    assert a["principalAttachFaces"] == "sn"
+    assert [row["attachFaces"] for row in a["fillerOffsets"]] == ["u"]
+
+
+# Letters beside a row's own are refused. Mutation: the clash check dropped.
+@pytest.mark.parametrize("key, value", [("attachFaces", "s"), ("allowAttach", True)])
+def test_face_letters_beside_a_rows_own_refused(tmp_path, key, value):
+    rows = [{"x": 1, "y": 0, "z": 0, key: value}]
+    g = mod(tmp_path, {"box": FACES}, rowed=block(layout="demo:box", fillerOffsets=rows))["rowed"]
+    with pytest.raises(LayoutFileError, match=r"cells \(1, 0, 0\)\.attachFaces"):
+        resolved_golden(g)

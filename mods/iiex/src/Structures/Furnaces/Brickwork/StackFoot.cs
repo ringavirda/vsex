@@ -165,7 +165,7 @@ public static class StackFoot {
 
   /// <summary>What a foot cell holds.</summary>
   /// <param name="At">The index of the fit in the kind's <see cref="FurnaceCasing.Kind.ReachableFits"/>, or -1 for a
-  /// brick as laid, plain banded or lined with no iron.</param>
+  /// brick with no iron of the casing: as laid, banded, hooped or lined.</param>
   /// <param name="Brick">An element of <see cref="Bricks"/>.</param>
   /// <param name="Lined">Whether the cell is lined, a refractory brick included.</param>
   public readonly record struct Held(int At, string Brick, bool Lined);
@@ -190,11 +190,10 @@ public static class StackFoot {
       location.Domain == "game" ? BandedBrick.BrickOf(location.Path) : null;
     foreach (string brick in Bricks) {
       bool refractory = BandedBrick.RefractoryBricks.Contains(brick);
-      if (
-        laid == brick
-        || code == BandedBrick.Code(BandedBrick.Plain, brick, "n")
-      )
+      if (laid == brick || Straps(block, brick, lined: false))
         return new(-1, brick, refractory);
+      if (row.Wall && Straps(block, brick, lined: true))
+        return new(-1, brick, true);
       if (
         row.Lines
         && BandedBrick.Sides.Any(s =>
@@ -221,6 +220,20 @@ public static class StackFoot {
     }
     return null;
   }
+
+  // Whether a block is the brick under a band or a hoop, a plain kind of either included.
+  private static bool Straps(Block block, string brick, bool lined) =>
+    block switch {
+      BlockBandedBrick banded => banded.Brick == brick
+        && (
+          lined
+            ? banded.Kind == BandedBrick.LinedFace
+            : !BandedBrick.IsLined(banded.Kind)
+        ),
+      BlockHoopedBrick hooped => hooped.Brick == brick
+        && lined == (hooped.Kind == HoopedBrick.LinedFace),
+      _ => false,
+    };
 
   /// <summary>The common bricks the cells hold, the one in most cells first; more than one makes a foot that takes
   /// no iron and is not whole.</summary>

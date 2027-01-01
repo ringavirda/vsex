@@ -11,6 +11,7 @@ using IronIndustryExpanded.Structures.Furnaces.Charging;
 using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using NSubstitute;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Xunit;
 
@@ -316,6 +317,95 @@ public class ShaftTopSeatTests {
       Assert.Equal("notenoughspace", failure);
       Assert.Null(scene.TopAt(throat));
     }
+  }
+
+  // Fails when the server refuses a top for the block in the shaft's mouth it is aimed at, or takes that block
+  // (mutant: ignoreServerReplaceableTest dropped from the tops).
+  [Theory]
+  [InlineData(false, false)]
+  [InlineData(false, true)]
+  [InlineData(true, false)]
+  [InlineData(true, true)]
+  public void The_server_lays_a_top_aimed_into_the_mouth(
+    bool cupola,
+    bool taken
+  ) {
+    var scene = new Scene(cupola);
+    var (_, throat) = scene.Hearth("n");
+    BlockPos mouth = throat.DownCopy();
+    var (_, placing) = scene.Click(mouth, true);
+    if (taken)
+      scene.World.Accessor.SetBlock(scene.Wall.BlockId, mouth);
+    int stood = scene.World.GetBlock(mouth).Id;
+    scene.Stand(mouth, ClickPlacementLawGuards.Looks[0].Eye);
+    scene.Player.Hold(new ItemStack(scene.Held));
+
+    Assert.Null(ServerPlacing.Refusal(scene.World, scene.Player, placing));
+
+    Assert.NotNull(scene.TopAt(throat));
+    Assert.Equal(stood, scene.World.GetBlock(mouth).Id);
+  }
+
+  // Fails when a taken, claimed or entered cell is built in, or one is not given back (mutants: Refusal answers
+  // null, GiveBack dropped from MegablockPlacing.Try, or the principal alone given back).
+  [Theory]
+  [InlineData(false, "notenoughspace")]
+  [InlineData(false, "claimed")]
+  [InlineData(false, "entityintersecting")]
+  [InlineData(true, "notenoughspace")]
+  [InlineData(true, "claimed")]
+  [InlineData(true, "entityintersecting")]
+  public void The_server_gives_back_every_cell_of_a_refused_top(
+    bool cupola,
+    string refusal
+  ) {
+    var scene = new Scene(cupola);
+    var (_, throat) = scene.Hearth("n");
+    BlockPos mouth = throat.DownCopy();
+    var (_, placing) = scene.Click(mouth, true);
+    scene.World.Accessor.SetBlock(scene.Wall.BlockId, mouth);
+    scene.Stand(mouth, ClickPlacementLawGuards.Looks[0].Eye);
+    scene.Choose("n");
+    scene.Player.Hold(new ItemStack(scene.Held));
+    var top = (BlockShaftTop)scene.Top("n");
+    BlockPos seat = top.PlacingCell(scene.World.World, top, placing);
+    BlockPos[] cells =
+    [
+      seat,
+      .. top.ReservedCellsAt(scene.World.World, seat).Select(c => c.Pos),
+    ];
+    BlockPos corner = throat.AddCopy(1, 0, 1);
+    if (refusal == "notenoughspace")
+      scene.World.Accessor.SetBlock(scene.Wall.BlockId, corner);
+    else if (refusal == "claimed")
+      scene
+        .World.World.Claims.TestAccess(
+          Arg.Any<IPlayer>(),
+          Arg.Is<BlockPos>(p => p.Equals(corner)),
+          Arg.Any<EnumBlockAccessFlags>()
+        )
+        .Returns(EnumWorldAccessResponse.LandClaimed);
+    else
+      scene
+        .World.World.GetIntersectingEntities(
+          Arg.Any<BlockPos>(),
+          Arg.Any<Cuboidf[]>(),
+          Arg.Any<ActionConsumable<Entity>>()
+        )
+        .Returns(call =>
+          call.ArgAt<BlockPos>(0).Equals(corner) ? new Entity[1] : []
+        );
+    scene.World.Accessor.ClearReceivedCalls();
+
+    Assert.Equal(
+      refusal,
+      ServerPlacing.Refusal(scene.World, scene.Player, placing)
+    );
+
+    Assert.Null(scene.TopAt(throat));
+    Assert.Contains(corner, cells);
+    foreach (BlockPos cell in cells)
+      scene.World.Accessor.Received().MarkBlockDirty(cell);
   }
 
   // Fails when the outline shown for a missing top leaves out a cell of its chimney or names one twice (mutant:

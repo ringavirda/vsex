@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Bills;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Crafting.Ledger;
 using NSubstitute;
@@ -123,6 +124,41 @@ public class LedgerBeTests {
     Assert.Equal(["iiex-ledger-full"], Refusals(ann));
     Assert.Equal(30, ledger.OpenCount);
     Assert.Equal(2, medium.StackSize);
+  }
+
+  // Fails when a draft with no room for a product, or an order with none for a choice, is left as it was without a word
+  // (mutants: ManyHeads or ManyChoices not told to the player), or a line the full draft has says it too.
+  [Fact]
+  public void A_full_draft_says_so() {
+    var world = new TestWorld();
+    BlockEntityLedger ledger = Ledger(world);
+    TestPlayer ann = world.Player("ann", "Ann");
+    for (int i = 0; i < LedgerBook.MaxHeads; i++)
+      ledger.Book.AddHead("ann", "iiex:p" + i, 1);
+    world.RegisterItem("iiex:p0");
+    ledger.Choose(
+      ann.Player,
+      0,
+      [
+        .. Enumerable
+          .Range(0, LedgerBook.MaxChoices)
+          .Select(i => new BillChoice("iiex:c" + i, "iiex:t")),
+      ]
+    );
+
+    ledger.AddHead(ann.Player, "iiex:p0", 1);
+    Assert.Empty(Refusals(ann));
+
+    ledger.AddHead(ann.Player, Part, 1);
+    ledger.Choose(ann.Player, 0, [new BillChoice("iiex:more", "iiex:t")]);
+
+    Assert.Equal(
+      ["iiex-ledger-manyproducts", "iiex-ledger-manychoices"],
+      Refusals(ann)
+    );
+    LedgerDraft draft = ledger.Book.Draft("ann")!;
+    Assert.Equal(LedgerBook.MaxHeads, draft.Heads.Count);
+    Assert.Equal(LedgerBook.MaxChoices, draft.Choices.Count);
   }
 
   // Fails when a code no collectible has is written into a draft.

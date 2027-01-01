@@ -1,6 +1,6 @@
-// Shared section labels and the preview section's development note, read by
-// the header, the section homes and the breadcrumbs alike. The text itself
-// lives in packages/content/src/strings.json.
+// Shared section labels, read by the header, the section homes and the
+// breadcrumbs alike. The text itself lives in
+// packages/content/src/strings.json.
 import { STRINGS } from "@exwiki/content/strings";
 import type { Section } from "@exwiki/content";
 
@@ -9,7 +9,6 @@ export interface SectionMeta {
   // The landing card's one sentence: fixed copy for the section as a whole,
   // not derived from any one key's Home page.
   blurb: string;
-  note?: string;
 }
 
 export const SECTION_META: Record<Section, SectionMeta> = STRINGS.sections;

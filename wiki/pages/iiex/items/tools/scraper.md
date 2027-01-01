@@ -3,25 +3,25 @@ title: Scraper
 covers: ["iiex:scraper-*"]
 ---
 
-A flat blade on a handle, for taking the last of the metal off a bearing surface by hand. It is held in the active hand
-for the scraping steps of work at the [[Vice Bench]] and in its vice. It stays in your hand when it is used, and each
-finished step costs it one point of durability.
+With a scraper you take the last bit of metal off a sliding surface, so that two parts fit. Hold it in your main hand for the scraping steps at the [[Vice Bench]] and in its vice. Most scraping steps wear it by one point. A brass bush takes nine points and a lathe bed section six.
 
-| Scraper | Forged from | Steps it lasts |
+| Scraper | Forged from | Durability |
 |---|---|---|
-| Scraper - Iron | 1 iron ingot, as a bit | 120 |
-| Scraper - Steel | 1 steel ingot, as a bit | 300 |
+| Iron scraper | 1 iron ingot, as a bit | 120 |
+| Steel scraper | 1 steel ingot, as a bit | 300 |
 
-The two do the same work. A step asks for a scraper of any metal, so steel only lasts longer.
+Both do the same work. You can use either for every step, and the steel one just lasts longer.
 
-## What it is used on
+## What you use it for
 
-- On the bench: the Plain Bearing.
-- At the vice: the Brass Bush.
+- **Bearings:** the plain bearing and the brass bush.
+- **The lathe:** its frame, bed sections, saddle, cross slide, poppet and spindle set.
+- **The drilling machine:** its column, table and spindle set.
+- **The shaping machine:** its frame, ways, saddle, ram, tool head and crank set.
+- **The rolling mill:** its chocks and standards.
 
 ## What goes wrong
 
-**The scraper is gone.** It used its last point of durability on the step it just finished, and that step still
-counts. Bring another scraper for the next step that asks for one.
+**The scraper is gone.** It wore out. The work you've done still counts, so make another one and carry on.
 
-**The anvil does not offer the plan.** Only iron and steel ingots make a scraper.
+**You can't smith a scraper from this ingot.** Only iron and steel ingots work.

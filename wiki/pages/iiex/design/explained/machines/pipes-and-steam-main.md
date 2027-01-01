@@ -1,146 +1,110 @@
 ---
 public: true
 mods: [iiex]
-stage: "Steam power"
-order: 410
+stage: "Boilers and pipes"
+order: 940
 covers: ["iiex:pipe-cast-*", "siex:pipe-rolled-*"]
 ---
 
 # Pipes and the steam main
 
-A steam main is the plumbing between the boilers and the engine, and for most of the period it was cast iron, bolted up in
-lengths. How to lay one in the game is in the [pipe networks guide](/preview/iiex/mechanics/pipe-networks/), and the blocks
-are in the [catalogue](/preview/iiex/blocks/pipe/cast/straight/). This page is about the real pipe, how it was made and joined, and why
-higher pressure moved to welded tube.
+A blast furnace needs its air at the bottom, and the machine that blows it can rarely stand right beside it. Something has to carry the air across the yard, and that is the first work of a pipe. In the game you start with [riveted pipe](/current/iiex/parts/pipe-riveted/) and can go over to [cast pipe](/current/iiex/parts/pipe-cast/), and the guide has [a chapter](/current/iiex/guide/castpipes/) on casting it. This page is about how the real pipes were made and joined, and what the steam engine asked of them later. In the mod they carry only air for now; steam is planned for the next alpha.
 
-![Old iron pipes left over a mine shaft at Lane End. The flange at each end is part of the pipe, not a piece added to it: the joint was made in the mould, and only the bolts were left to fit.](images/explained-pipes-and-steam-main-lane-end.jpg)
+::shape{file="pipe/cast/straight.json" views="iso" title="One block of our cast pipe. The flange at each end carries the bolts."}
 
-::shape{file="pipe/cast/straight.json" views="iso" title="The game's cast main in its planned drawing: a one-block straight with a flange at each end and holes for the bolts that hold it to its neighbour."}
+## Sheet iron or cast iron
 
-## How a cast pipe was made
+A small forge could lead its air through tin plate. A furnace needed something stronger, and Frederick Overman names two choices: "pipes of sheet iron one-eighth of an inch thick, or of cast iron" (Overman p. 413). Sheet iron is bent round and riveted along its edge, which is work for a smith. A cast pipe is work for a foundry.
 
-Bolland, writing for iron-founders in 1892, shows a trade that cast every pipe whole around a core, flange or socket included.
-The bore is the core's surface and nothing is bored afterwards (Bolland pp. 209-232).
+::shape{file="pipe/riveted/straight.json" views="iso" title="Our riveted pipe. The plates are bent round to a tube, and the ring in the middle covers the place where two lengths meet."}
 
-![Bolland's core for a large elbow pipe, cast standing on its end (Bolland p. 228, Fig. 193). This is a core, the part that forms the bore: bottom plate A and plate B are bound together by hook bolts through courses of brick, and the curved outside is struck in loam. The whole is built in a pit, around which the cope is built and closed. Bolland's example is an elbow 5 ft across (Bolland p. 227).](images/explained-pipes-and-steam-main-elbow-core.jpg)
+We kept both, in that order. Riveted pipe takes iron plates and rivets, which you have before you can cast anything. Cast pipe takes pig iron or cast iron instead, so it leaves your plates for other work, and what it costs you is time with the sand.
 
-Most pipe was made in one of three ways, by size and by how many were wanted. Some shops kept "six to ten men" constantly on
-jobbing pipes from 2 to 24 in (Bolland p. 142). Pipes up to 18 in of any form could be rammed in green sand from a kit of
-wedge-shaped half rings (Bolland pp. 324-332). Very large elbows were made in short lengths lying "on the flat", but a long
-piece with an elbow on one end was better built standing up (Bolland p. 227).
+For air the two do the same job, and you can join them in one run. Cast pipe is meant to be the stronger one, but that will only count when there is steam to hold.
 
-The straight pipe of the waterworks trade went on end. At the Vauxhall Foundry in Liverpool, about 1863, "large numbers of
-straight lengths were being swept on end in loam" for the corporation's order, and a new arrangement was being built for
-socket pipes 3 ft across and 10 ft long (Bolland p. 335). In loam a sweep turning on a spindle strikes the round face (Bolland
-p. 227), and where patterns were practicable the same foundry rammed others in green sand (Bolland p. 335). Later the "great and increasing demand" brought plants built only for pipe (Bolland
-p. 336). A core mixture that let a casting be run from the top was "an absolute necessity sometimes where a sound casting is
-required" (Bolland p. 125).
+## A hole made of sand
 
-The game's cast straight comes 1, 2, 3 or 4 m long, cast whole with a flange only at each end, so a long run spends fewer
-bolts; the longer pieces come at stage 8. Not in the alpha.
+A pipe is mostly a hole, and the founders didn't drill it. They made a core, a body of sand or loam in the shape of the hole, and stood it in the mold. The iron ran round it, and when the core was broken out, the pipe was hollow. Flanges and sockets were cast on in the same pour, and the inside was left as it came (Bolland pp. 209-232).
 
-## Joining it
+![The core for a large bend, cut through (Bolland p. 228, Fig. 193). It is built of brick on iron plates, and only its curved outside has to be smooth, because that becomes the inside of the pipe.](images/explained-pipes-and-steam-main-elbow-core.jpg)
 
-Before the wrought-iron tube, a joint was a thing to be made tight on site, with what the fitter could caulk or bolt.
+Small pipes were everyday work, and some shops kept "six to ten men" on nothing else (Bolland p. 142). Long straight pipes for the waterworks were made standing on end, as at the Vauxhall Foundry in Liverpool about 1863 (Bolland p. 335).
 
-![Two older cast-iron joints (Hawkins p. 248). Above, Fig. 115: the hub and spigot, with iron borings caulked into the ring, "probably the oldest kind of joint", still used for hot water and formerly for low-pressure steam. Below, Fig. 116: the flanged joint, with a wrought-iron ring A wrapped in yarn between the flanges, sometimes dipped in red and white lead, and a rust joint B caulked outside it. Facing the flanges came after this (Hawkins p. 248).](images/explained-pipes-and-steam-main-joints-cast.jpg)
+Ours is made in the same way. You ram a core of sand for each pipe and let it dry, and the pipe is poured standing in the pit flask. The holes for the bolts are cast with it. That's why nothing has to be drilled or bored afterwards, and a few blows with a hammer at the vice bench are enough to finish it. A pipe poured without its core is a solid lump, and in the game it comes out as scrap.
 
-Iron borings mixed with sal-ammoniac rust together into a solid joint, and the rust joint between flanges is described in the
-engine books (Tredgold pp. 254-255, Farey p. 487, Bourne 1846 p. 227). Bolts draw the flanges up; the packing is what holds the
-steam. Hawkins's next step is the facing or turning up of the flanges, with a gasket of rubber, copper, paper or cement between
-them, and for some work a lip and recess to keep the gasket from being blown out (Hawkins pp. 248-249).
+## A tight joint
 
-Wilson explains why cast iron was trusted here and not in the boiler. Cast iron "is almost invariably used, except with marine
-boilers, for pipes to carry the steam to the engine cylinders at the full boiler pressure" (Wilson p. 27), and the engine cylinders
-were of cast iron too, though he called it foolhardy to make a boiler of the same material to work at the same pressure. His
-reason is the fire: in the cylinder the heat is evenly spread, with no furnace and no cold draught through the doors, where a
-horizontal vessel with a fierce fire under it is severely strained by the unequal expansion (Wilson p. 27).
-The danger was always the casting itself. "A very slight hidden or surface defect, in an unsound casting, is sometimes sufficient
-to lead to a sudden explosive fracture" (Wilson p. 26).
+A long pipe is only as good as its joints, and there is one every few steps. What is probably the oldest kind has no bolts at all (Hawkins p. 248). One pipe ends in a wide socket, the next is pushed into it, and the ring between them is packed. For cold air Overman thought "the best joint we can use is the leaden one" (Overman p. 414). Lead would melt out of a pipe that carried hot blast, so there the packing was iron filings with sal ammoniac, which rust together into one hard mass.
 
-![A battery of boilers on one main, as Hawkins recommends it (Hawkins p. 277, Figs. 153 and 154). Each boiler has a riser from its nozzle, turned over to run backwards into the main steam pipe, with its own stop valve C. The valves have flanged ends F and F', so one can be taken out for repair without disturbing the rest of the piping. The stem should lie horizontal or nearly so, Hawkins adds, "in order that the valve may not trap water".](images/explained-pipes-and-steam-main-steam-range.jpg)
+The other kind is the flange, a flat rim at the end of each pipe. Bolts pull two of them together with a packing in between.
 
-A main also has to move. Wrought iron was reckoned to grow 1/150,000 of an inch for each inch of length and each degree, so a
-100 ft pipe heated to 338 degrees wants 2.7 in of play in an expansion joint (Hawkins pp. 276-277).
+![Old iron pipes at a mine shaft at Lane End. The rims at their ends were cast in one piece with the pipe.](images/explained-pipes-and-steam-main-lane-end.jpg)
 
-## Why higher pressure moved to welded tube
+![The two joints cut through (Hawkins p. 248). Above is the socket with its packed ring. Below is the flanged joint, with a wrapped iron ring A between the flanges and a rust joint B outside it.](images/explained-pipes-and-steam-main-joints-cast.jpg)
 
-Wrought iron cannot be poured, so a tube of it has to be made from a strip by bringing the edges together and welding them. For
-a long time this was the gunsmith's job, a "skelp" bent round a mandrel and hammered up piecemeal (Marks p. 2).
+We took the flange for both of our pipes. Two flanged pipes can be bolted together and taken apart again, so the wrench is the tool for all of it, and you get the pipe and its bolts back when you change your mind. We left the packing out. A joint of ours is tight as soon as it is bolted, and air only escapes where the end of a run is open.
 
-![Cornelius Whitehouse's butt-welding apparatus of 1825 (Marks pp. 5-6, Figs. 6 and 7, labelled for this page). A strip already bent round is brought to the point of fusion in a hollow fire, then gripped and drawn out by a chain through dies in the screw press, which press the edges together and weld them. Whitehouse's specification was for "tubes for gas and other purposes"; Marks says the process was still in use in all such tube works at the time he wrote.](images/explained-pipes-and-steam-main-butt-weld.jpg)
+## Resting on rollers
 
-Lap welding came next for the larger sizes: Russell's specification of 1845 rolls the overlapped seam against a mandrel (Marks p.
-122). The processes in use were "evolved and established in and around Wednesbury" between 1827 and 1850 (Marks p. 122). By
-Hawkins's day the trade divided pipe at about 1 1/4 in, butt-welded below and lap-welded above (Hawkins p. 248). Marks sets the
-limit for steam tube at 2 in, and in some cases less (Marks p. 124).
+Iron grows when it is hot. A steam pipe of 30 metres becomes about 7 centimetres longer when it is heated (Hawkins pp. 276-277), and if it's held fast, it breaks its joints or whatever it is bolted to. So the long pipes for hot blast had sliding pieces in them, and they were not fixed to the ground but "rested upon rollers", short pieces of round bar or of thin cast pipe (Overman p. 414).
 
-![A lap-welding line of 1918, with the white-hot pipe coming off the welding rolls at Youngstown Sheet and Tube, Ohio. The strip has been turned into a tube with an overlapped seam before this, and the seam is pressed together by a roller over a mandrel, the method of Russell's specification (Marks p. 122).](images/explained-pipes-and-steam-main-lap-weld.jpg)
+::shape{file="pipe/cast/supportrollers.json" views="iso" title="The roller under our cast pipe, a round bar lying in a low iron chair."}
 
-Hawkins gives the welded pipe's advantages as "lightness, the ease with which various lengths can be obtained and its strength"
-(Hawkins p. 249). Wrought iron should have an ultimate strength of 20 tons a square inch (Marks p. 124) against about 6 for cast
-iron (Wilson p. 26). The weld is the weak line: scale caught in it can leave a tube "not even gas tight", and the screw cut on
-its end thins the wall, so every tube was given a hydraulic test before it left the works, seldom less than 300 lb a square inch
-for steam (Marks p. 124).
+When you lay a run along the ground, some of the pipes get such a roller under them. Along a wall they get a bracket and under a ceiling a hanger. They come by themselves and cost nothing, and you'll see them only where the run isn't already held by its neighbours or by a wall. They are there for the look, since our pipes don't grow with heat and never sag.
 
-![The joints of the welded pipe (Hawkins p. 249, Figs. 118 to 120). Fig. 118 is the plain coupling, a wrought-iron sleeve with tapered threads at both ends, the pipes not quite meeting in it. Fig. 119 is a pipe into a cast fitting, with a large recess inside for the tapping, which raises the friction. Fig. 120 is a union. Above 4 or 5 in, a flange union was generally used for valves and such, so the old flange survived on the new pipe (Hawkins p. 251).](images/explained-pipes-and-steam-main-joints-wrought.jpg)
+## Wide enough for the air
 
-## Period basis, and what is the game's own
+Air rubs along the inside of a pipe and loses pressure on the way. Overman's rule was a pipe of 25 centimetres for every 470 litres of air a second, and a wider one if the furnace was more than 30 metres off (Overman p. 414). At a large works the pipes grew with that: one engine at Dowlais blew into a main a metre and a half across (Truran p. 191).
 
-- Period: cast pipe with flanges cast on, the bore cored and never bored (Bolland pp. 209-232). The game's cast segments are
-  made from a cast part with a core. The bolt holes are cored with it, and the bore is left as cast.
-- Period: straight pipe swept on end, large elbows lying or on end by size (Bolland pp. 227, 335). The game casts a one-block
-  straight on end in the pit flask, and two-, three- and four-block lengths lying in a closed long flask, planned. Not in the alpha. The choice of on-end is
-  the sand the flasks hold, a limit of the game's own.
-- Period: a rust joint caulked between the flanges, then faced flanges with a gasket (Hawkins p. 248, Tredgold pp. 254-255).
-  The game plans the same two grades: flanges as cast for air and water, and flanges faced at the lathe for a steam main. No book
-  gives a pressure for either joint, so the grades are the game's own.
-- Period: wrought pipe screwed into couplings and fittings, with the flange union on the largest sizes (Hawkins pp. 249-251). The
-  game's welded tube is planned with screwed ends and no flange, so a run of it joins only its own kind and machine ports.
-- Period: butt- and lap-welded tubes of wrought iron, drawn from rolled strip (Marks pp. 5-6, 122). The game plans the same: a draw
-  bench that pulls hot strip through a die and welds it. It belongs to iiex but stays out until the water or the thermal mod needs
-  it, so it is not in Alpha 2.
-- The game's own: cast small pipe, planned for Alpha 2, for feed water and small steam. It is laid on any surface, floor, wall or
-  ceiling, in one of three positions side by side, so three lines can run along one block. One bend serves every turn. Where a wall
-  meets a floor, the two positions nearest the corner cannot both be used. Stop valves and check valves are pieces of their own.
-- Period: mains on rollers, short pieces of round bar or two-inch cast pipe (Overman p. 414, for blast mains). The game plans
-  drawn supports on the same lines.
-- The game's own: pipes do not grow with heat, and a main needs no expansion joint.
-- The game's own: steam stays steam in a pipe. A run sheds temperature, but water is made only at a device that condenses.
-  There is no water hammer and no drip pipe.
-- The game's own: an over-pressure run does not crack without warning. A pipe past its rating is given a grace of 30 seconds and
-  then one segment goes, with no chance of a hidden flaw. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
+Our pipe has one width, and it's this same 25 centimetres. For now it takes all the air you send into it, and the length makes no difference either. The blowing machine can stand at the water and the furnace a long way off.
 
-## The numbers
+To shut off a branch, you need a valve. For riveted pipe it is a blast gate, a plain iron plate that slides across the pipe in a frame.
 
-Pipe ratings are the game's own ladder ([the scaling page](../../foundations/how-we-scale.md)); the books give materials and test
-pressures, not a working pressure for a pipe line. "Planned" is the rating in design. The boiler each one has to carry is on
-[the Cornish boiler page](cornish-boiler.md).
+::shape{file="pipe/riveted/valve.json" views="iso" title="Our blast gate. The dark frame stands across the pipe, and the plate with the handle slides in it."}
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Riveted pipe, bursts at | None for a pipe line | The game's own | 2.5 atm |
-| Cast pipe, rough, works / bursts at | None for a pipe line; rust and packed joints (Hawkins p. 248) | The game's own, set against the Cornish boiler's working pressure | 3.6 / 4.5 atm |
-| Cast pipe, faced, works / bursts at | 80 to 90 lb, a boiler of vertical cast pipes 4 or 6 in across (Wilson p. 27) | The boiler's figure, taken to the pipe | Planned 6.0 / 7.5 atm |
-| Cast small pipe, works / bursts at | None for a pipe line | The game's own | Planned 7.0 / 8.75 atm |
-| Welded tube, bursts at | Hydraulic test seldom under 300 lb, about 20 atm, for steam tube (Marks p. 124) | A test pressure, not a working one; the rating is the game's own | Planned about 20 atm, not in Alpha 2 |
-| Flow, riveted / cast / welded tube | None | The game's own | 50 / 120 / 250 L/s |
-| Strength of the metal | 6 tons a sq in cast (Wilson p. 26), 20 tons a sq in wrought (Marks p. 124) | Not used directly | Differs by tier only through the ratings above |
-| Expansion | 2.7 in on 100 ft at 338 degrees (Hawkins pp. 276-277) | Not modelled | None |
+## When a pipe carries steam
 
-## Open, and what you can tell us
+Steam presses much harder than blown air, and people trusted cast iron with it all the same. Robert Wilson says it "is almost invariably used" for the pipes from the boiler to the engine, "at the full boiler pressure" (Wilson p. 27). He called it foolhardy to make the boiler itself of cast iron. The difference is the fire. A boiler is heated hard on one side and strains itself, while a pipe is warm all round.
 
-Bolland describes straight pipe swept on end and large work built standing, and never says why, and neither does any other book
-here. Plain physics offers a reason: gas and dross float, and in a mould stood on end they gather at the top end instead of along
-one whole side of the pipe. If you know a founder's source that states it, or that gives a working pressure for a cast steam main
-as a line, we would like to read it. The books at hand also do not say how the bolt holes of a pipe flange were made; the game
-cores them in the mould.
+The danger was a flaw nobody could see. One small hollow in the casting could be enough for "a sudden explosive fracture" (Wilson p. 26). We are leaving that out. No pipe of ours can burst today, whatever you do with it. When steam comes, each kind will have a limit. A pipe pressed past it will first leak at a joint, where you can hear it, and only well above that will it burst.
+
+![Two boilers on one steam main, from above and from the side (Hawkins p. 277, Figs. 153 and 154). Each has its own stop valve, C, so that one boiler can be shut off and mended while the other works.](images/explained-pipes-and-steam-main-steam-range.jpg)
+
+The flanged joint got better in those years too. The faces were turned flat on a lathe, and then a gasket of rubber, copper or paper between them was enough (Hawkins pp. 248-249).
+
+## How fast steam may go
+
+Steam needs a wide pipe too, and the width was found from its speed. John Farey's rule for the low steam of 1827 comes to 13 centimetres for an engine of twenty horse-power and 20 for one of fifty. The steam then goes through at about 25 metres a second, and half as fast again in the middle of a stroke (Farey pp. 589-590). Rankine set the limit at about 30 (Rankine pp. 413-414). The air in Overman's pipe goes at nine.
+
+A pipe much wider than that has more surface, which "causes increased loss of heat from radiation" (Bourne p. 218).
+
+Steam under more pressure is denser, so the same pipe carries more of it at the same speed. That's why a small cast pipe is planned beside the main, about 8 centimetres wide inside. At 3.6 atm and Farey's speed it carries what one [Cornish boiler](cornish-boiler.md) makes when it is fired hard, and the main carries ten times that. At the low pressure inside a [Watt engine](watt-engine.md) the small pipe would bring only a quarter of what the engine takes. So it will lead up to the throttle, and behind that the engine has a wide pipe of its own.
+
+## The pipes in figures
+
+The books give no pressure that a whole line of pipes could work at. The limits below are therefore mostly our own, and all of them are planned: they start to count when steam goes into the pipes. The first figure is what a pipe can work at, the second is where it bursts.
+
+| | Real pipes | Ours |
+|---|---|---|
+| **Width inside** | 25 cm for each 470 L/s of air (Overman p. 414) | 25 cm |
+| **Riveted pipe** | | 1.5 and 1.9 atm |
+| **Cast pipe, flanges left rough** | | 3.6 and 4.5 atm |
+| **Cast pipe, flanges turned** | worked at 5.4 to 6.1 atm in one kind of boiler (Wilson p. 27) | 6.0 and 7.5 atm |
+| **Small cast pipe** | | 7.0 and 8.8 atm |
+| **Growth with heat** | about 7 cm on 30 m of steam pipe (Hawkins pp. 276-277) | none |
+
+## What comes next
+
+With steam, cast pipe will get its second grade, with the flanges turned flat on the lathe, and that one will be the steam main. The small cast pipe comes with it, for water and for a single engine.
+
+Later works went over to wrought iron, which is over three times as strong for the same thickness (Marks p. 124, Wilson p. 26). It can't be poured, so a strip was bent round, heated until it was nearly melting and pulled through a die that pressed its edges together and welded them. Cornelius Whitehouse had this machine in 1825 (Marks pp. 5-6). We plan a welded pipe made in the same way, but not for the next alpha.
+
+![Whitehouse's machine for welded tube (Marks p. 6, Figs. 6 and 7). The strip comes out of the furnace on the left, and a chain pulls it through the die.](images/explained-pipes-and-steam-main-butt-weld.jpg)
 
 ## Picture credits
 
 - [Cast iron pipes over Lane End mine shaft](https://commons.wikimedia.org/wiki/File:Cast_iron_pipes_over_Lane_End_mine_shaft_-_geograph.org.uk_-_1752469.jpg): Chris Twigg, CC BY-SA 2.0.
-- [Welding lap-weld pipe, Youngstown Sheet and Tube, 1918](https://commons.wikimedia.org/wiki/File:Industries_of_War_-_Piping_-_Manufacturing_steel_pipe_for_the_government_at_the_Youngstown_Sheet_and_Tube_Company_plant,_Youngstown,_Ohio._Welding_lap-weld_pipe_-_NARA_-_45488915.jpg): US National Archives, photographer not recorded, public domain, cropped.
 - Fig. 193: Bolland, The Iron-Founder, p. 228, [Library page](/library/ironfoundercompr00boll/).
-- Figs. 115 and 116, Figs. 118 to 120, Figs. 153 and 154: Hawkins, Maxims and Instructions for the Boiler Room, pp. 248, 249 and 277, [Library page](/library/maximsinstructio00hawk/).
+- Figs. 115 and 116, Figs. 153 and 154: Hawkins, Maxims and Instructions for the Boiler Room, pp. 248 and 277, [Library page](/library/maximsinstructio00hawk/).
 - Figs. 6 and 7: Marks, The Manufacture of Iron and Steel Tubes, p. 6, labelled for this page, [Library page](/library/manufactureofiro00markrich/).
-- The game's cast main: the mod's planned drawing.
+- The game's pipes, valve and roller: the shapes the mod ships.

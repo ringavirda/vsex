@@ -1,7 +1,120 @@
 #nullable enable
+ExpandedLib.Blocks.BlockBehaviorExSideChoice.IsMirrored.get -> bool
+ExpandedLib.Blocks.StructureClick.PaysStage.get -> bool
+*REMOVED*ExpandedLib.Definitions.ConstructionStage.Require(string! code, int quantity, string? name = null, string! type = "item", string? storeWildCard = null, string![]? allowedVariants = null, string? storeAs = null) -> ExpandedLib.Definitions.ConstructionStage!
+ExpandedLib.Definitions.ConstructionStage.Require(string! code, int quantity, string? name, string! type, string? storeWildCard, string![]? allowedVariants, string? storeAs) -> ExpandedLib.Definitions.ConstructionStage!
+ExpandedLib.Blocks.ExConstructionIngredient.FormerCode -> string?
+ExpandedLib.Blocks.ExConstructionIngredient.Spent -> bool
+ExpandedLib.Definitions.ConstructionStage.Formerly(string! code) -> ExpandedLib.Definitions.ConstructionStage!
+ExpandedLib.Blocks.ExRefit
+ExpandedLib.Blocks.ExRefit.ClosesPortsAt -> Vintagestory.API.MathTools.Vec3i![]!
+ExpandedLib.Blocks.ExRefit.ComesOff -> bool
+ExpandedLib.Blocks.ExRefit.Diagram -> string!
+ExpandedLib.Blocks.ExRefit.DisplayName.get -> string!
+ExpandedLib.Blocks.ExRefit.ExRefit() -> void
+ExpandedLib.Blocks.ExRefit.Name -> string!
+ExpandedLib.Blocks.ExRefit.Need -> string?
+ExpandedLib.Blocks.ExRefit.OpensPortsAt -> Vintagestory.API.MathTools.Vec3i![]!
+ExpandedLib.Blocks.ExRefit.Slot -> string!
+ExpandedLib.Blocks.ExRefit.Stages -> ExpandedLib.Blocks.ExConstructionStage![]!
+ExpandedLib.Blocks.ExRefitState
+ExpandedLib.Blocks.ExRefitState.Begun = 2 -> ExpandedLib.Blocks.ExRefitState
+ExpandedLib.Blocks.ExRefitState.Complete = 3 -> ExpandedLib.Blocks.ExRefitState
+ExpandedLib.Blocks.ExRefitState.Marked = 1 -> ExpandedLib.Blocks.ExRefitState
+ExpandedLib.Blocks.ExRefitState.None = 0 -> ExpandedLib.Blocks.ExRefitState
+ExpandedLib.Blocks.ExRightClickConstructable.GetDiagramInteractionHelp(Vintagestory.API.Common.IPlayer! player) -> Vintagestory.API.Client.WorldInteraction?
+ExpandedLib.Blocks.ExRightClickConstructable.MarkRefit(string! name, Vintagestory.API.Common.IPlayer? player = null) -> ExpandedLib.Blocks.ClickAnswer
+ExpandedLib.Blocks.ExRightClickConstructable.OpenRefit.get -> ExpandedLib.Blocks.ExRefit?
+ExpandedLib.Blocks.ExRightClickConstructable.RefitRefusal(string! name, Vintagestory.API.Common.IPlayer? player = null) -> ExpandedLib.Blocks.ClickAnswer
+ExpandedLib.Blocks.ExRightClickConstructable.RefitStagesBuilt(string! name) -> int
+ExpandedLib.Blocks.ExRightClickConstructable.RefitStateOf(string! name) -> ExpandedLib.Blocks.ExRefitState
+ExpandedLib.Blocks.ExRightClickConstructable.Refits.get -> System.Collections.Generic.IReadOnlyList<ExpandedLib.Blocks.ExRefit!>!
+ExpandedLib.Blocks.ExRightClickConstructable.UnmarkRefit(string! name) -> bool
+ExpandedLib.Blocks.IRefitHost
+ExpandedLib.Blocks.IRefitHost.RefitHeldBy(ExpandedLib.Blocks.ExRefit! refit, ExpandedLib.Blocks.ExConstructionStage! stage) -> string?
+ExpandedLib.Blocks.IRefitHost.RefitNeedsMending.get -> bool
+ExpandedLib.Definitions.ConstructionRefit
+ExpandedLib.Definitions.ConstructionRefit.ClosesPortAt(int x, int y, int z) -> ExpandedLib.Definitions.ConstructionRefit!
+ExpandedLib.Definitions.ConstructionRefit.ComesOff() -> ExpandedLib.Definitions.ConstructionRefit!
+ExpandedLib.Definitions.ConstructionRefit.Needs(string! refit) -> ExpandedLib.Definitions.ConstructionRefit!
+ExpandedLib.Definitions.ConstructionRefit.OpensPortAt(int x, int y, int z) -> ExpandedLib.Definitions.ConstructionRefit!
+ExpandedLib.Definitions.ConstructionRefit.Stage(System.Action<ExpandedLib.Definitions.ConstructionStage!>! configure) -> ExpandedLib.Definitions.ConstructionRefit!
+ExpandedLib.Definitions.ConstructionRefit.Stage(string! name, System.Action<ExpandedLib.Definitions.ConstructionStage!>! configure) -> ExpandedLib.Definitions.ConstructionRefit!
+ExpandedLib.Definitions.ConstructionStage.Require(string! code, int quantity, string? name = null, string! type = "item", string? storeWildCard = null, string![]? allowedVariants = null, string? storeAs = null, bool spent = false) -> ExpandedLib.Definitions.ConstructionStage!
+ExpandedLib.Definitions.ConstructionStages.Refit(string! name, string! slot, string! diagram, System.Action<ExpandedLib.Definitions.ConstructionRefit!>! configure) -> ExpandedLib.Definitions.ConstructionStages!
+const ExpandedLib.ExlibLang.HandassemblyEither = "exlib:handassembly-either" -> string!
+const ExpandedLib.ExlibLang.IncompatibleMod = "exlib:incompatible-mod" -> string!
+const ExpandedLib.ExlibLang.IncompatibleModNeed = "exlib:incompatible-mod-need" -> string!
+const ExpandedLib.ExlibLang.IncompatibleModsKeep = "exlib:incompatible-mods-keep" -> string!
+const ExpandedLib.ExlibLang.IncompatibleModsNotOpened = "exlib:incompatible-mods-not-opened" -> string!
+const ExpandedLib.ExlibLang.IncompatibleModsRemedy = "exlib:incompatible-mods-remedy" -> string!
+const ExpandedLib.ExlibLang.BlockhelpRefitMark = "exlib:blockhelp-refit-mark" -> string!
+const ExpandedLib.ExlibLang.BlockhelpRefitTakeback = "exlib:blockhelp-refit-takeback" -> string!
+const ExpandedLib.ExlibLang.BlockhelpRefitUnmark = "exlib:blockhelp-refit-unmark" -> string!
+const ExpandedLib.ExlibLang.HandbookRefitbill = "exlib:handbook-refitbill" -> string!
+const ExpandedLib.ExlibLang.HandbookRefits = "exlib:handbook-refits" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitBegun = "game:ingameerror-exlib-refit-begun" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitBroken = "game:ingameerror-exlib-refit-broken" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitClaimed = "game:ingameerror-exlib-refit-claimed" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitHas = "game:ingameerror-exlib-refit-has" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitNeed = "game:ingameerror-exlib-refit-need" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitOpen = "game:ingameerror-exlib-refit-open" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitRoom = "game:ingameerror-exlib-refit-room" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitSlot = "game:ingameerror-exlib-refit-slot" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitStays = "game:ingameerror-exlib-refit-stays" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitUnfinished = "game:ingameerror-exlib-refit-unfinished" -> string!
+const ExpandedLib.ExlibLang.IngameerrorExlibRefitWrong = "game:ingameerror-exlib-refit-wrong" -> string!
+const ExpandedLib.ExlibLang.ProcesstextBuildingRefit = "exlib:processtext-building-refit" -> string!
+const ExpandedLib.ExlibLang.ProcesstextFitted = "exlib:processtext-fitted" -> string!
+const ExpandedLib.ExlibLang.RefitInfoBegun = "exlib:refit-info-begun" -> string!
+const ExpandedLib.ExlibLang.RefitInfoMarked = "exlib:refit-info-marked" -> string!
+const ExpandedLib.ExlibLang.RefitInfoOffered = "exlib:refit-info-offered" -> string!
+const ExpandedLib.ExlibLang.WrongGameSeries = "exlib:wrong-game-series" -> string!
+ExpandedLib.Config.ExConfigDocument.RemoveKeys(string! modId, System.Collections.Generic.IEnumerable<string!>! keys) -> void
 const ExpandedLib.ExlibLang.UnitKpa = "exlib:unit-kpa" -> string!
+override ExpandedLib.Blocks.ExRefit.ToString() -> string!
+override ExpandedLib.Structures.CollectibleBehaviorMegablockPreview.OnHeldInteractStart(Vintagestory.API.Common.ItemSlot! slot, Vintagestory.API.Common.EntityAgent! byEntity, Vintagestory.API.Common.BlockSelection! blockSel, Vintagestory.API.Common.EntitySelection! entitySel, bool firstEvent, ref Vintagestory.API.Common.EnumHandHandling handHandling, ref Vintagestory.API.Common.EnumHandling handling) -> void
+static ExpandedLib.Blocks.ExRefit.MachinesFor(Vintagestory.API.Common.ICoreAPI! api, string! diagram) -> System.Collections.Generic.IReadOnlyList<Vintagestory.API.Common.Block!>!
+static ExpandedLib.Definitions.ExReleases.Ships(string! domain, string! release) -> bool
 ExpandedLib.Structures.IMegablockFootprint.HasRoomAt(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.MathTools.BlockPos! pos, Vintagestory.API.Common.IPlayer? player) -> bool
+override ExpandedLib.Migrations.BlockMigrationModSystem.ShouldVisit(int blockId) -> bool
+static ExpandedLib.Rendering.HeatGlow.Burning(float tempC) -> float
 static ExpandedLib.Structures.StructureFillers.CanPlace(Vintagestory.API.Common.IWorldAccessor! world, System.Collections.Generic.IEnumerable<ExpandedLib.Structures.FillerCell>! cells, Vintagestory.API.Common.IPlayer? player) -> bool
 static ExpandedLib.Structures.StructureFillers.ClaimedCells(Vintagestory.API.Common.IWorldAccessor! world, System.Collections.Generic.IEnumerable<ExpandedLib.Structures.FillerCell>! cells, Vintagestory.API.Common.IPlayer? player) -> System.Collections.Generic.List<Vintagestory.API.MathTools.BlockPos!>!
 ExpandedLib.Definitions.MultiblockLayoutBuilder.MirrorX() -> ExpandedLib.Definitions.MultiblockLayoutBuilder!
 static ExpandedLib.Structures.StructureFootprint.MirrorX(this System.Collections.Generic.IReadOnlyList<ExpandedLib.Structures.FillerCellSpec>! cells) -> System.Collections.Generic.IReadOnlyList<ExpandedLib.Structures.FillerCellSpec>!
+ExpandedLib.Structures.BlockEntityMultiblockStructure.CheckStructure() -> void
+ExpandedLib.Blocks.LandClaims
+static ExpandedLib.Blocks.LandClaims.AnyForeign(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.MathTools.BlockPos! from, System.Collections.Generic.IEnumerable<Vintagestory.API.MathTools.BlockPos!>! cells) -> bool
+ExpandedLib.Structures.BlockEntityMultiblockStructure.AnyCellUnloaded() -> bool
+ExpandedLib.Blocks.BlockBreak
+static ExpandedLib.Blocks.BlockLock.HoldsProtection(Vintagestory.API.Common.IPlayer! player) -> bool
+static ExpandedLib.Blocks.BlockBreak.Refused(Vintagestory.API.Common.Block! block, Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.MathTools.BlockPos! pos, Vintagestory.API.Common.IPlayer? byPlayer, float dropQuantityMultiplier) -> bool
+static ExpandedLib.Blocks.BlockBreak.Stands(Vintagestory.API.Common.Block! block, Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.MathTools.BlockPos! pos) -> bool
+static ExpandedLib.Blocks.BlockBreak.StandsBlast(Vintagestory.API.Common.Block! block, Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.MathTools.BlockPos! pos) -> bool
+const ExpandedLib.ExlibLang.MachineToolInfoChipsOther = "exlib:machine-tool-info-chips-other" -> string!
+const ExpandedLib.ExlibLang.MachineToolInfoOverload = "exlib:machine-tool-info-overload" -> string!
+static ExpandedLib.Structures.MegablockFootprint.GiveBack(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.Common.Block! block, Vintagestory.API.MathTools.BlockPos! pos) -> void
+ExpandedLib.Structures.LayoutAssetCell.AttachFaces.get -> string?
+ExpandedLib.Structures.LayoutAssetCell.AttachFaces.init -> void
+override ExpandedLib.Structures.BlockFilledMegastructure.CanAttachBlockAt(Vintagestory.API.Common.IBlockAccessor! blockAccessor, Vintagestory.API.Common.Block! block, Vintagestory.API.MathTools.BlockPos! pos, Vintagestory.API.MathTools.BlockFacing! blockFace, Vintagestory.API.MathTools.Cuboidi? attachmentArea = null) -> bool
+static ExpandedLib.Structures.BlockLayouts.PrincipalAttachFaces(Vintagestory.API.Common.Block! block) -> string?
+ExpandedLib.Blocks.Protection
+ExpandedLib.Blocks.ProtectionReason
+ExpandedLib.Blocks.ProtectionReason.Claim = 0 -> ExpandedLib.Blocks.ProtectionReason
+ExpandedLib.Blocks.ProtectionReason.Padlock = 1 -> ExpandedLib.Blocks.ProtectionReason
+ExpandedLib.Blocks.ProtectionReason.Reinforcement = 2 -> ExpandedLib.Blocks.ProtectionReason
+ExpandedLib.Blocks.ProtectionRefusal
+ExpandedLib.Blocks.ProtectionRefusal.Act.get -> Vintagestory.API.Common.EnumBlockAccessFlags
+ExpandedLib.Blocks.ProtectionRefusal.Cell.get -> Vintagestory.API.MathTools.BlockPos!
+ExpandedLib.Blocks.ProtectionRefusal.Code.get -> string!
+ExpandedLib.Blocks.ProtectionRefusal.Reason.get -> ExpandedLib.Blocks.ProtectionReason
+ExpandedLib.Blocks.ProtectionRefusal.Tell(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.Common.IPlayer! player) -> void
+static ExpandedLib.Blocks.Protection.Refusal(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.Common.IPlayer? player, Vintagestory.API.Common.EnumBlockAccessFlags act, Vintagestory.API.MathTools.BlockPos! cell) -> ExpandedLib.Blocks.ProtectionRefusal?
+static ExpandedLib.Blocks.Protection.Refusal(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.Common.IPlayer? player, Vintagestory.API.Common.EnumBlockAccessFlags act, System.Collections.Generic.IEnumerable<Vintagestory.API.MathTools.BlockPos!>! cells) -> ExpandedLib.Blocks.ProtectionRefusal?
+static ExpandedLib.Blocks.Protection.Refuses(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.Common.IPlayer? player, Vintagestory.API.Common.EnumBlockAccessFlags act, Vintagestory.API.MathTools.BlockPos! cell) -> bool
+static ExpandedLib.Blocks.Protection.Refuses(Vintagestory.API.Common.IWorldAccessor! world, Vintagestory.API.Common.IPlayer? player, Vintagestory.API.Common.EnumBlockAccessFlags act, System.Collections.Generic.IEnumerable<Vintagestory.API.MathTools.BlockPos!>! cells) -> bool
+ExpandedLib.Assembling.IHandAssemblyFaces
+ExpandedLib.Assembling.IHandAssemblyFaces.JoinedAt(Vintagestory.API.Common.IBlockAccessor! world, Vintagestory.API.MathTools.BlockPos! cell, Vintagestory.API.MathTools.BlockFacing! face) -> Vintagestory.API.MathTools.BlockPos?
+ExpandedLib.Assembling.IHandAssemblyFaces.OpenFaces.get -> System.Collections.Generic.IReadOnlyList<Vintagestory.API.MathTools.BlockFacing!>!
+ExpandedLib.Assembling.IHandAssemblyFaces.Placements(Vintagestory.API.Common.IWorldAccessor! world) -> System.Collections.Generic.IEnumerable<Vintagestory.API.Common.Block!>!

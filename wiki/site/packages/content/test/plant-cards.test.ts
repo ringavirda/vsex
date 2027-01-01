@@ -267,7 +267,7 @@ describe("card state line", () => {
       { state: [[0, "heating"], [180, "boiling"]], water: [[0, 500]], pressure: [[0, 0], [181, 3.511]] },
       { water: "L", pressure: "atm" }
     );
-    expect(stateLine(boiler, 1200)).toBe("boiling, 3.5 atm");
+    expect(stateLine(boiler, 1200)).toBe("boiling, 2.5 atm");
     expect(stateLine(boiler, 10)).toBe("heating, 0 atm");
   });
 
@@ -553,7 +553,7 @@ describe("a port's lines", () => {
 
   // Fails if the port's series is ignored for the run's flow.
   it("reads the run's named series in place of its flow", () => {
-    expect(portLine(port({ run: "iron", series: "pressure" }), recording, 5)).toBe("1.5 atm");
+    expect(portLine(port({ run: "iron", series: "pressure" }), recording, 5)).toBe("50.7 kPa");
   });
 
   // Fails if a machine or run the recording lacks prints anything.

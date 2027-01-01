@@ -3569,7 +3569,7 @@
       "takes": [
         {
           "code": "iiex:hearthmetal-castiron",
-          "count": 515,
+          "count": 630,
           "unit": "u"
         },
         {
@@ -5438,11 +5438,65 @@
       "takes": [
         {
           "code": "iiex:hearthmetal-castiron",
-          "count": 3665,
+          "count": 1435,
           "unit": "u"
         },
         {
           "code": "iiex:pattern-castshearbladestandard",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-shear-lever@casting-longflask-fire-n",
+      "makes": {
+        "code": "iiex:cast-shear-lever",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 2510,
+          "unit": "u"
+        },
+        {
+          "code": "iiex:pattern-castshearlever",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "iiex:casting-longflask-fire-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:casting-longflask-fire-n",
+      "mode": "hand",
+      "heat": 1300
+    },
+    {
+      "id": "cast-shear-sideframes@casting-longflask-fire-n",
+      "makes": {
+        "code": "iiex:cast-shear-sideframes",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:hearthmetal-castiron",
+          "count": 1115,
+          "unit": "u"
+        },
+        {
+          "code": "iiex:pattern-castshearsideframes",
           "count": 1,
           "kept": true
         },
@@ -5465,7 +5519,7 @@
       "takes": [
         {
           "code": "iiex:hearthmetal-castiron",
-          "count": 3400,
+          "count": 2220,
           "unit": "u"
         },
         {
@@ -11684,7 +11738,7 @@
           "count": 3
         },
         {
-          "code": "iiex:diagram-pipe-cast",
+          "code": "iiex:diagram-furnace-hollowfireair",
           "count": 1,
           "kept": true
         },
@@ -11715,7 +11769,7 @@
           "count": 3
         },
         {
-          "code": "iiex:diagram-pipe-cast",
+          "code": "iiex:diagram-furnace-hollowfireair",
           "count": 1,
           "kept": true
         },
@@ -11746,7 +11800,7 @@
           "count": 3
         },
         {
-          "code": "iiex:diagram-pipe-cast",
+          "code": "iiex:diagram-furnace-hollowfireair",
           "count": 1,
           "kept": true
         },
@@ -11777,7 +11831,7 @@
           "count": 3
         },
         {
-          "code": "iiex:diagram-pipe-cast",
+          "code": "iiex:diagram-furnace-hollowfireair",
           "count": 1,
           "kept": true
         },
@@ -12025,7 +12079,38 @@
           "count": 3
         },
         {
-          "code": "iiex:diagram-pipe-cast",
+          "code": "iiex:diagram-furnace-blast",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "corebox-casttuyere@crafting-workbench-x-2",
+      "makes": {
+        "code": "iiex:corebox-casttuyere",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 3
+        },
+        {
+          "code": "iiex:diagram-furnace-cupola",
           "count": 1,
           "kept": true
         },
@@ -13118,37 +13203,6 @@
       "mode": "machine"
     },
     {
-      "id": "cuttings-castiron@forming-lathe-n-7",
-      "makes": {
-        "code": "iiex:cuttings-castiron",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:shaped-rollingmill-chock",
-          "count": 1
-        },
-        {
-          "code": "iiex:forming-lathe-n",
-          "count": 1,
-          "kept": true
-        }
-      ],
-      "byproducts": [
-        {
-          "code": "iiex:rollingmill-chock",
-          "count": 1
-        }
-      ],
-      "station": "iiex:forming-lathe-n",
-      "mode": "machine",
-      "work": [
-        {
-          "seconds": 1.15
-        }
-      ]
-    },
-    {
       "id": "cuttings-castiron@forming-horizontalboring-n",
       "makes": {
         "code": "iiex:cuttings-castiron",
@@ -13176,6 +13230,37 @@
       "work": [
         {
           "seconds": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cuttings-castiron@forming-lathe-n-7",
+      "makes": {
+        "code": "iiex:cuttings-castiron",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:shaped-rollingmill-chock",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-lathe-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:rollingmill-chock",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-lathe-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.15
         }
       ]
     },
@@ -13372,6 +13457,29 @@
       "mode": "hand"
     },
     {
+      "id": "diagram-furnace-hollowfire-flue",
+      "makes": {
+        "code": "iiex:diagram-furnace-hollowfire-flue",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
       "id": "diagram-furnace-hollowfireair",
       "makes": {
         "code": "iiex:diagram-furnace-hollowfireair",
@@ -13441,78 +13549,9 @@
       "mode": "hand"
     },
     {
-      "id": "diagram-item-bushblankbrass",
-      "makes": {
-        "code": "iiex:diagram-item-bushblankbrass",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:crafting-designtable-*",
-          "count": 1,
-          "kept": true
-        },
-        {
-          "code": "game:paper-parchment",
-          "count": 1
-        },
-        {
-          "code": "game:charcoal",
-          "count": 1
-        }
-      ],
-      "mode": "hand"
-    },
-    {
       "id": "diagram-item-castanvil",
       "makes": {
         "code": "iiex:diagram-item-castanvil",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:crafting-designtable-*",
-          "count": 1,
-          "kept": true
-        },
-        {
-          "code": "game:paper-parchment",
-          "count": 1
-        },
-        {
-          "code": "game:charcoal",
-          "count": 1
-        }
-      ],
-      "mode": "hand"
-    },
-    {
-      "id": "diagram-item-castshaft",
-      "makes": {
-        "code": "iiex:diagram-item-castshaft",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:crafting-designtable-*",
-          "count": 1,
-          "kept": true
-        },
-        {
-          "code": "game:paper-parchment",
-          "count": 1
-        },
-        {
-          "code": "game:charcoal",
-          "count": 1
-        }
-      ],
-      "mode": "hand"
-    },
-    {
-      "id": "diagram-item-castwallboxmain",
-      "makes": {
-        "code": "iiex:diagram-item-castwallboxmain",
         "count": 1
       },
       "takes": [
@@ -13559,52 +13598,6 @@
       "id": "diagram-item-gearblank",
       "makes": {
         "code": "iiex:diagram-item-gearblank",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:crafting-designtable-*",
-          "count": 1,
-          "kept": true
-        },
-        {
-          "code": "game:paper-parchment",
-          "count": 1
-        },
-        {
-          "code": "game:charcoal",
-          "count": 1
-        }
-      ],
-      "mode": "hand"
-    },
-    {
-      "id": "diagram-item-longflaskcope",
-      "makes": {
-        "code": "iiex:diagram-item-longflaskcope",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:crafting-designtable-*",
-          "count": 1,
-          "kept": true
-        },
-        {
-          "code": "game:paper-parchment",
-          "count": 1
-        },
-        {
-          "code": "game:charcoal",
-          "count": 1
-        }
-      ],
-      "mode": "hand"
-    },
-    {
-      "id": "diagram-item-longflaskdrag",
-      "makes": {
-        "code": "iiex:diagram-item-longflaskdrag",
         "count": 1
       },
       "takes": [
@@ -14226,6 +14219,29 @@
       "id": "diagram-shear",
       "makes": {
         "code": "iiex:diagram-shear",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:crafting-designtable-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:paper-parchment",
+          "count": 1
+        },
+        {
+          "code": "game:charcoal",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "diagram-smokestack",
+      "makes": {
+        "code": "iiex:diagram-smokestack",
         "count": 1
       },
       "takes": [
@@ -15127,9 +15143,9 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-black-ud",
+      "id": "flue-junction-black-neswud",
       "makes": {
-        "code": "iiex:flue-straight-black-ud",
+        "code": "iiex:flue-junction-black-neswud",
         "count": 4
       },
       "takes": [
@@ -15145,9 +15161,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-brown-ud",
+      "id": "flue-junction-black-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-brown-ud",
+        "code": "iiex:flue-junction-black-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-black",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-brown-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-brown-neswud",
         "count": 4
       },
       "takes": [
@@ -15163,9 +15203,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-clinker-ud",
+      "id": "flue-junction-brown-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-clinker-ud",
+        "code": "iiex:flue-junction-brown-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-brown",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-clinker-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-clinker-neswud",
         "count": 4
       },
       "takes": [
@@ -15181,9 +15245,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-cream-ud",
+      "id": "flue-junction-clinker-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-cream-ud",
+        "code": "iiex:flue-junction-clinker-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-clinker",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-cream-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-cream-neswud",
         "count": 4
       },
       "takes": [
@@ -15199,9 +15287,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-fire-ud",
+      "id": "flue-junction-cream-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-fire-ud",
+        "code": "iiex:flue-junction-cream-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-cream",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-fire-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-fire-neswud",
         "count": 4
       },
       "takes": [
@@ -15217,9 +15329,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-gray-ud",
+      "id": "flue-junction-fire-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-gray-ud",
+        "code": "iiex:flue-junction-fire-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-fire",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-gray-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-gray-neswud",
         "count": 4
       },
       "takes": [
@@ -15235,9 +15371,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-orange-ud",
+      "id": "flue-junction-gray-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-orange-ud",
+        "code": "iiex:flue-junction-gray-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-gray",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-orange-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-orange-neswud",
         "count": 4
       },
       "takes": [
@@ -15253,9 +15413,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-red-ud",
+      "id": "flue-junction-orange-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-red-ud",
+        "code": "iiex:flue-junction-orange-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-orange",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-red-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-red-neswud",
         "count": 4
       },
       "takes": [
@@ -15271,9 +15455,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-tan-ud",
+      "id": "flue-junction-red-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-tan-ud",
+        "code": "iiex:flue-junction-red-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-red",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-tan-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-tan-neswud",
         "count": 4
       },
       "takes": [
@@ -15289,9 +15497,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-tier1-ud",
+      "id": "flue-junction-tan-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-tier1-ud",
+        "code": "iiex:flue-junction-tan-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-tan",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-tier1-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-tier1-neswud",
         "count": 4
       },
       "takes": [
@@ -15307,9 +15539,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-tier2-ud",
+      "id": "flue-junction-tier1-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-tier2-ud",
+        "code": "iiex:flue-junction-tier1-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier1",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-tier2-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-tier2-neswud",
         "count": 4
       },
       "takes": [
@@ -15325,9 +15581,33 @@
       "mode": "hand"
     },
     {
-      "id": "flue-straight-tier3-ud",
+      "id": "flue-junction-tier2-neswud@crafting-workbench-x",
       "makes": {
-        "code": "iiex:flue-straight-tier3-ud",
+        "code": "iiex:flue-junction-tier2-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier2",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-tier3-neswud",
+      "makes": {
+        "code": "iiex:flue-junction-tier3-neswud",
         "count": 4
       },
       "takes": [
@@ -15340,6 +15620,534 @@
           "count": 1
         }
       ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-junction-tier3-neswud@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-junction-tier3-neswud",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier3",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-black-ns",
+      "makes": {
+        "code": "iiex:flue-straight-black-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-black",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-black-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-black-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-black",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-brown-ns",
+      "makes": {
+        "code": "iiex:flue-straight-brown-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-brown",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-brown-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-brown-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-brown",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-clinker-ns",
+      "makes": {
+        "code": "iiex:flue-straight-clinker-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-clinker",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-clinker-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-clinker-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-clinker",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-cream-ns",
+      "makes": {
+        "code": "iiex:flue-straight-cream-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-cream",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-cream-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-cream-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-cream",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-fire-ns",
+      "makes": {
+        "code": "iiex:flue-straight-fire-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-fire",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-fire-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-fire-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-fire",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-gray-ns",
+      "makes": {
+        "code": "iiex:flue-straight-gray-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-gray",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-gray-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-gray-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-gray",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-orange-ns",
+      "makes": {
+        "code": "iiex:flue-straight-orange-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-orange",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-orange-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-orange-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-orange",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-red-ns",
+      "makes": {
+        "code": "iiex:flue-straight-red-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-red",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-red-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-red-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-red",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tan-ns",
+      "makes": {
+        "code": "iiex:flue-straight-tan-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-tan",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tan-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-tan-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:burnedbrick-tan",
+          "count": 4
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tier1-ns",
+      "makes": {
+        "code": "iiex:flue-straight-tier1-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier1",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tier1-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-tier1-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier1",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tier2-ns",
+      "makes": {
+        "code": "iiex:flue-straight-tier2-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier2",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tier2-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-tier2-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier2",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tier3-ns",
+      "makes": {
+        "code": "iiex:flue-straight-tier3-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier3",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "flue-straight-tier3-ns@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:flue-straight-tier3-ns",
+        "count": 4
+      },
+      "takes": [
+        {
+          "code": "game:refractorybrick-fired-tier3",
+          "count": 8
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
       "mode": "hand"
     },
     {
@@ -15994,7 +16802,7 @@
           "count": 1
         },
         {
-          "code": "iiex:shaftkey",
+          "code": "@(iiex:shaftkey|iiex:smallsquarehalf)",
           "count": 1
         },
         {
@@ -16611,16 +17419,20 @@
           "count": 1
         },
         {
+          "code": "iiex:cast-shear-sideframes",
+          "count": 1
+        },
+        {
           "code": "iiex:bolt",
-          "count": 5
+          "count": 8
         },
         {
           "code": "game:rod-iron",
-          "count": 14
+          "count": 3
         },
         {
           "code": "iiex:turnedrod-iron",
-          "count": 2
+          "count": 4
         },
         {
           "code": "iiex:diagram-shear",
@@ -16639,7 +17451,7 @@
         },
         {
           "code": "iiex:bearing-plain",
-          "count": 4
+          "count": 7
         },
         {
           "code": "iiex:mpenergy-shaft-main-ns",
@@ -16647,10 +17459,18 @@
         },
         {
           "code": "iiex:spurgear",
-          "count": 1
+          "count": 2
         },
         {
           "code": "iiex:pinion",
+          "count": 2
+        },
+        {
+          "code": "iiex:cast-shear-lever",
+          "count": 1
+        },
+        {
+          "code": "iiex:lever",
           "count": 1
         }
       ],
@@ -16672,16 +17492,20 @@
           "count": 1
         },
         {
+          "code": "iiex:cast-shear-sideframes",
+          "count": 1
+        },
+        {
           "code": "iiex:bolt",
-          "count": 3
+          "count": 5
         },
         {
           "code": "game:rod-iron",
-          "count": 12
+          "count": 2
         },
         {
           "code": "iiex:turnedrod-iron",
-          "count": 1
+          "count": 2
         },
         {
           "code": "iiex:diagram-shear",
@@ -17288,6 +18112,10 @@
           "count": 13
         },
         {
+          "code": "game:mortar",
+          "count": 4
+        },
+        {
           "code": "iiex:diagram-furnace-hollowfire",
           "count": 1,
           "kept": true
@@ -17310,7 +18138,7 @@
         },
         {
           "code": "game:rod-iron",
-          "count": 19
+          "count": 20
         },
         {
           "code": "iiex:bolt",
@@ -17390,6 +18218,10 @@
           "count": 13
         },
         {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
           "code": "iiex:diagram-furnace-hollowfire",
           "count": 1,
           "kept": true
@@ -17410,6 +18242,10 @@
           "count": 13
         },
         {
+          "code": "game:mortar",
+          "count": 2
+        },
+        {
           "code": "iiex:diagram-furnace-hollowfire",
           "count": 1,
           "kept": true
@@ -17428,6 +18264,10 @@
         {
           "code": "game:refractorybrick-fired-tier3",
           "count": 13
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         },
         {
           "code": "iiex:diagram-furnace-hollowfire",
@@ -17892,7 +18732,7 @@
           "count": 52
         },
         {
-          "code": "iiex:flue-straight-tier1-ud",
+          "code": "iiex:flue-straight-tier1-ns",
           "count": 7
         },
         {
@@ -19895,6 +20735,1302 @@
       "mode": "hand"
     },
     {
+      "id": "hoopedbrick-step-black-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-black",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-brown-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-brown",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-clinker-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-clinker",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-cream-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-cream",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-fire-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:claybricks-good-fire",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-gray-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-gray",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-orange-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-orange",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-red-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-red",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-tan-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-tan",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-tier1-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-tier1-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier1",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-tier2-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-tier2-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier2",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-step-tier3-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-step-tier3-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier3",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-black-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-black",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-brown-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-brown",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-clinker-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-clinker",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-cream-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-cream",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-fire-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:claybricks-good-fire",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-gray-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-gray",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-orange-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-orange",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-red-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-red",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-tan-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-tan",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-tier1-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-tier1-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier1",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-tier2-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-tier2-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier2",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-stepcorner-tier3-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-stepcorner-tier3-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier3",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-black-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-black",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-brown-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-brown",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-clinker-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-clinker",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-cream-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-cream",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-fire-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:claybricks-good-fire",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-gray-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-gray",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-orange-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-orange",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-red-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-red",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-tan-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-tan",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-tier1-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-tier1-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier1",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-tier2-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-tier2-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier2",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1-tier3-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1-tier3-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier3",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-black-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-black",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-brown-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-brown",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-clinker-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-clinker",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-cream-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-cream",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-fire-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:claybricks-good-fire",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-gray-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-gray",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-orange-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-orange",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-red-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-red",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-tan-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-tan",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-tier1-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-tier1-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier1",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-tier2-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-tier2-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier2",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper1corner-tier3-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper1corner-tier3-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier3",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-black-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-black",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-brown-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-brown",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-clinker-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-clinker",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-cream-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-cream",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-fire-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:claybricks-good-fire",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-gray-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-gray",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-orange-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-orange",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-red-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-red",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-tan-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-tan",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-tier1-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-tier1-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier1",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-tier2-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-tier2-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier2",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2-tier3-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2-tier3-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier3",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-black-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-black",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-brown-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-brown",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-clinker-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-clinker",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-cream-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-cream",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-fire-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:claybricks-good-fire",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-gray-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-gray",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-orange-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-orange",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-red-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-red",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-tan-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:brickcourse-four-running-tan",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-tier1-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-tier1-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier1",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-tier2-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-tier2-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier2",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "hoopedbrick-taper2corner-tier3-n",
+      "makes": {
+        "code": "iiex:hoopedbrick-taper2corner-tier3-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:refractorybricks-good-tier3",
+          "count": 1
+        },
+        {
+          "code": "iiex:hoop-thin",
+          "count": 1
+        }
+      ],
+      "mode": "hand"
+    },
+    {
       "id": "hoopedbrick-thin-black-n",
       "makes": {
         "code": "iiex:hoopedbrick-thin-black-n",
@@ -21834,21 +23970,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-brown-nw@crafting-workbench-x",
@@ -21873,21 +23998,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-cream-nw@crafting-workbench-x",
@@ -21912,21 +24026,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-fire-nw@crafting-workbench-x",
@@ -21951,21 +24054,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-fire-nw@crafting-workbench-x-2",
@@ -21990,21 +24082,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-fire-nw@crafting-workbench-x-3",
@@ -22029,21 +24110,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-fire-nw@crafting-workbench-x-4",
@@ -22068,21 +24138,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-gray-nw@crafting-workbench-x",
@@ -22107,21 +24166,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-orange-nw@crafting-workbench-x",
@@ -22146,21 +24194,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-red-nw@crafting-workbench-x",
@@ -22185,21 +24222,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-bend-tan-nw@crafting-workbench-x",
@@ -22224,21 +24250,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-black-n@crafting-workbench-x",
@@ -22263,21 +24278,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-brown-n@crafting-workbench-x",
@@ -22302,21 +24306,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-cream-n@crafting-workbench-x",
@@ -22341,21 +24334,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-fire-n@crafting-workbench-x",
@@ -22380,21 +24362,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-fire-n@crafting-workbench-x-2",
@@ -22419,21 +24390,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-fire-n@crafting-workbench-x-3",
@@ -22458,21 +24418,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-fire-n@crafting-workbench-x-4",
@@ -22497,21 +24446,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-gray-n@crafting-workbench-x",
@@ -22536,21 +24474,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-orange-n@crafting-workbench-x",
@@ -22575,21 +24502,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-red-n@crafting-workbench-x",
@@ -22614,21 +24530,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-slope-tan-n@crafting-workbench-x",
@@ -22653,21 +24558,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-black-n@crafting-workbench-x",
@@ -22692,21 +24586,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-brown-n@crafting-workbench-x",
@@ -22731,21 +24614,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-cream-n@crafting-workbench-x",
@@ -22770,21 +24642,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-fire-n@crafting-workbench-x",
@@ -22809,21 +24670,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-fire-n@crafting-workbench-x-2",
@@ -22848,21 +24698,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-fire-n@crafting-workbench-x-3",
@@ -22887,21 +24726,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-fire-n@crafting-workbench-x-4",
@@ -22926,21 +24754,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-gray-n@crafting-workbench-x",
@@ -22965,21 +24782,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-orange-n@crafting-workbench-x",
@@ -23004,21 +24810,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-red-n@crafting-workbench-x",
@@ -23043,21 +24838,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-start-tan-n@crafting-workbench-x",
@@ -23082,21 +24866,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-black-ns@crafting-workbench-x",
@@ -23121,21 +24894,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-brown-ns@crafting-workbench-x",
@@ -23160,21 +24922,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-cream-ns@crafting-workbench-x",
@@ -23199,21 +24950,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-fire-ns@crafting-workbench-x",
@@ -23238,21 +24978,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-fire-ns@crafting-workbench-x-2",
@@ -23277,21 +25006,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-fire-ns@crafting-workbench-x-3",
@@ -23316,21 +25034,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-fire-ns@crafting-workbench-x-4",
@@ -23355,21 +25062,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-gray-ns@crafting-workbench-x",
@@ -23394,21 +25090,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-orange-ns@crafting-workbench-x",
@@ -23433,21 +25118,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-red-ns@crafting-workbench-x",
@@ -23472,21 +25146,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-straight-tan-ns@crafting-workbench-x",
@@ -23511,21 +25174,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-black-n@crafting-workbench-x",
@@ -23550,21 +25202,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-brown-n@crafting-workbench-x",
@@ -23589,21 +25230,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-cream-n@crafting-workbench-x",
@@ -23628,21 +25258,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-fire-n@crafting-workbench-x",
@@ -23667,21 +25286,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-fire-n@crafting-workbench-x-2",
@@ -23706,21 +25314,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-fire-n@crafting-workbench-x-3",
@@ -23745,21 +25342,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-fire-n@crafting-workbench-x-4",
@@ -23784,21 +25370,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-gray-n@crafting-workbench-x",
@@ -23823,21 +25398,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-orange-n@crafting-workbench-x",
@@ -23862,21 +25426,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-red-n@crafting-workbench-x",
@@ -23901,21 +25454,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tap-tan-n@crafting-workbench-x",
@@ -23940,21 +25482,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-black-esw@crafting-workbench-x",
@@ -23979,21 +25510,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-brown-esw@crafting-workbench-x",
@@ -24018,21 +25538,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-cream-esw@crafting-workbench-x",
@@ -24057,21 +25566,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-fire-esw@crafting-workbench-x",
@@ -24096,21 +25594,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-fire-esw@crafting-workbench-x-2",
@@ -24135,21 +25622,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-fire-esw@crafting-workbench-x-3",
@@ -24174,21 +25650,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-fire-esw@crafting-workbench-x-4",
@@ -24213,21 +25678,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-gray-esw@crafting-workbench-x",
@@ -24252,21 +25706,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-orange-esw@crafting-workbench-x",
@@ -24291,21 +25734,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-red-esw@crafting-workbench-x",
@@ -24330,21 +25762,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-tjunction-tan-esw@crafting-workbench-x",
@@ -24369,21 +25790,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-black-nswe@crafting-workbench-x",
@@ -24408,21 +25818,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-brown-nswe@crafting-workbench-x",
@@ -24447,21 +25846,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-cream-nswe@crafting-workbench-x",
@@ -24486,21 +25874,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-fire-nswe@crafting-workbench-x",
@@ -24525,21 +25902,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-fire-nswe@crafting-workbench-x-2",
@@ -24564,21 +25930,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-fire-nswe@crafting-workbench-x-3",
@@ -24603,21 +25958,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-fire-nswe@crafting-workbench-x-4",
@@ -24642,21 +25986,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-gray-nswe@crafting-workbench-x",
@@ -24681,21 +26014,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-orange-nswe@crafting-workbench-x",
@@ -24720,21 +26042,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-red-nswe@crafting-workbench-x",
@@ -24759,21 +26070,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-canal-xjunction-tan-nswe@crafting-workbench-x",
@@ -24798,21 +26098,10 @@
           "code": "iiex:diagram-molten-canal",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "game:hammer-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "game:hammer-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "molten-ladle-n",
@@ -24860,6 +26149,10 @@
         {
           "code": "game:refractorybrick-fired-*",
           "count": 10
+        },
+        {
+          "code": "game:mortar",
+          "count": 3
         },
         {
           "code": "iiex:trowel-*",
@@ -25268,21 +26561,10 @@
           "code": "iiex:diagram-mpenergy-breastwheel",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 3
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "mpenergy-breastwheel-normal-brown-n",
@@ -25401,21 +26683,10 @@
           "code": "iiex:diagram-mpenergy-breastwheel",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 3
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "mpenergy-breastwheel-normal-cream-n",
@@ -25534,21 +26805,10 @@
           "code": "iiex:diagram-mpenergy-breastwheel",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 3
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "mpenergy-breastwheel-normal-gray-n",
@@ -25667,21 +26927,10 @@
           "code": "iiex:diagram-mpenergy-breastwheel",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 3
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "mpenergy-breastwheel-normal-orange-n",
@@ -25800,21 +27049,10 @@
           "code": "iiex:diagram-mpenergy-breastwheel",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 3
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "mpenergy-breastwheel-normal-red-n",
@@ -25933,21 +27171,10 @@
           "code": "iiex:diagram-mpenergy-breastwheel",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 3
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "mpenergy-breastwheel-normal-tan-n",
@@ -26066,21 +27293,10 @@
           "code": "iiex:diagram-mpenergy-breastwheel",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 3
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "mpenergy-disengagingcoupling-n-drawn@crafting-workbench-x",
@@ -26768,21 +27984,10 @@
           "code": "iiex:diagram-ore-beddingfloor",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "ore-beddingfloor-brown-n",
@@ -26831,21 +28036,10 @@
           "code": "iiex:diagram-ore-beddingfloor",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "ore-beddingfloor-cream-n",
@@ -26894,21 +28088,10 @@
           "code": "iiex:diagram-ore-beddingfloor",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "ore-beddingfloor-ebony-n",
@@ -27020,21 +28203,10 @@
           "code": "iiex:diagram-ore-beddingfloor",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "ore-beddingfloor-kapok-n",
@@ -27335,21 +28507,10 @@
           "code": "iiex:diagram-ore-beddingfloor",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "ore-beddingfloor-pine-n",
@@ -27524,21 +28685,10 @@
           "code": "iiex:diagram-ore-beddingfloor",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "ore-beddingfloor-redwood-n",
@@ -27650,21 +28800,10 @@
           "code": "iiex:diagram-ore-beddingfloor",
           "count": 1,
           "kept": true
-        },
-        {
-          "code": "iiex:trowel-*",
-          "count": 1,
-          "kept": true
         }
       ],
       "station": "iiex:crafting-workbench-*",
-      "mode": "hand",
-      "work": [
-        {
-          "tool": "iiex:trowel-*",
-          "hits": 2
-        }
-      ]
+      "mode": "hand"
     },
     {
       "id": "ore-beddingfloor-walnut-n",
@@ -27741,7 +28880,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-bushblankbrass",
+          "code": "iiex:diagram-bearing-plain",
           "count": 1,
           "kept": true
         },
@@ -28753,6 +29892,37 @@
       ]
     },
     {
+      "id": "pattern-castcouplingbox@crafting-workbench-x-2",
+      "makes": {
+        "code": "iiex:pattern-castcouplingbox",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "iiex:diagram-mpenergy-takeoff",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
       "id": "pattern-castdrillpressbasecone@crafting-workbench-x",
       "makes": {
         "code": "iiex:pattern-castdrillpressbasecone",
@@ -29323,6 +30493,37 @@
         },
         {
           "code": "iiex:diagram-mpenergy-breastwheel",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-casthandwheel@crafting-workbench-x-2",
+      "makes": {
+        "code": "iiex:pattern-casthandwheel",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "iiex:diagram-pipe-fittings",
           "count": 1,
           "kept": true
         },
@@ -30004,7 +31205,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30035,7 +31236,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30066,7 +31267,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30097,7 +31298,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30128,7 +31329,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30159,7 +31360,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30190,7 +31391,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30221,7 +31422,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskcope",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30252,7 +31453,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskdrag",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30283,7 +31484,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskdrag",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30314,7 +31515,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskdrag",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30345,7 +31546,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskdrag",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30376,7 +31577,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskdrag",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -30407,7 +31608,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-longflaskdrag",
+          "code": "iiex:diagram-molten-smallflask",
           "count": 1,
           "kept": true
         },
@@ -31368,7 +32569,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-castshaft",
+          "code": "iiex:diagram-item-gearblank",
           "count": 1,
           "kept": true
         },
@@ -31667,6 +32868,68 @@
       ]
     },
     {
+      "id": "pattern-castshearlever@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:pattern-castshearlever",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "iiex:diagram-shear",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-castshearsideframes@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:pattern-castshearsideframes",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "iiex:diagram-shear",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
       "id": "pattern-castshearsoleplates@crafting-workbench-x",
       "makes": {
         "code": "iiex:pattern-castshearsoleplates",
@@ -31729,6 +32992,37 @@
       ]
     },
     {
+      "id": "pattern-castslide@crafting-workbench-x-2",
+      "makes": {
+        "code": "iiex:pattern-castslide",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "iiex:diagram-shaper",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
       "id": "pattern-castsoleplatefull@crafting-workbench-x",
       "makes": {
         "code": "iiex:pattern-castsoleplatefull",
@@ -31741,6 +33035,68 @@
         },
         {
           "code": "iiex:diagram-mpenergy-takeoff",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-castsoleplatefull@crafting-workbench-x-2",
+      "makes": {
+        "code": "iiex:pattern-castsoleplatefull",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "iiex:diagram-furnace-puddlinghearth",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:knife-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:knife-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-castsoleplatefull@crafting-workbench-x-3",
+      "makes": {
+        "code": "iiex:pattern-castsoleplatefull",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:patternboard",
+          "count": 2
+        },
+        {
+          "code": "iiex:diagram-drillingpress",
           "count": 1,
           "kept": true
         },
@@ -32112,7 +33468,7 @@
           "count": 2
         },
         {
-          "code": "iiex:diagram-item-castwallboxmain",
+          "code": "iiex:diagram-item-structural",
           "count": 1,
           "kept": true
         },
@@ -32405,6 +33761,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32428,6 +33788,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32451,6 +33815,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32474,6 +33842,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32497,6 +33869,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32520,6 +33896,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32543,6 +33923,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32566,6 +33950,10 @@
         {
           "code": "iiex:pipe-cast-straight-*",
           "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32589,6 +33977,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32612,6 +34004,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32635,6 +34031,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32658,6 +34058,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32681,6 +34085,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32704,6 +34112,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32727,6 +34139,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -32750,6 +34166,10 @@
           "code": "game:hammer-*",
           "count": 1,
           "kept": true
+        },
+        {
+          "code": "game:mortar",
+          "count": 2
         }
       ],
       "mode": "hand"
@@ -34469,37 +35889,6 @@
       ]
     },
     {
-      "id": "rollingmill-chock@forming-lathe-n",
-      "makes": {
-        "code": "iiex:rollingmill-chock",
-        "count": 1
-      },
-      "takes": [
-        {
-          "code": "iiex:shaped-rollingmill-chock",
-          "count": 1
-        },
-        {
-          "code": "iiex:forming-lathe-n",
-          "count": 1,
-          "kept": true
-        }
-      ],
-      "byproducts": [
-        {
-          "code": "iiex:cuttings-castiron",
-          "count": 1
-        }
-      ],
-      "station": "iiex:forming-lathe-n",
-      "mode": "machine",
-      "work": [
-        {
-          "seconds": 1.15
-        }
-      ]
-    },
-    {
       "id": "rollingmill-chock@forming-horizontalboring-n",
       "makes": {
         "code": "iiex:rollingmill-chock",
@@ -34527,6 +35916,37 @@
       "work": [
         {
           "seconds": 1.0
+        }
+      ]
+    },
+    {
+      "id": "rollingmill-chock@forming-lathe-n",
+      "makes": {
+        "code": "iiex:rollingmill-chock",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "iiex:shaped-rollingmill-chock",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-lathe-n",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "byproducts": [
+        {
+          "code": "iiex:cuttings-castiron",
+          "count": 1
+        }
+      ],
+      "station": "iiex:forming-lathe-n",
+      "mode": "machine",
+      "work": [
+        {
+          "seconds": 1.15
         }
       ]
     },
@@ -35254,26 +36674,6 @@
       "mode": "hand"
     },
     {
-      "id": "shaftkey@forming-shear-x",
-      "makes": {
-        "code": "iiex:shaftkey",
-        "count": 2
-      },
-      "takes": [
-        {
-          "code": "iiex:smallsquare",
-          "count": 1
-        },
-        {
-          "code": "iiex:forming-shear-*",
-          "count": 1,
-          "kept": true
-        }
-      ],
-      "station": "iiex:forming-shear-*",
-      "mode": "machine"
-    },
-    {
       "id": "shankladle-bowl@castanvil-x",
       "makes": {
         "code": "iiex:shankladle-bowl",
@@ -35638,12 +37038,8 @@
       },
       "takes": [
         {
-          "code": "game:metalplate-iron",
-          "count": 2
-        },
-        {
           "code": "game:metalplate-steel",
-          "count": 2
+          "count": 1
         },
         {
           "code": "game:hammer-*",
@@ -35661,12 +37057,8 @@
       },
       "takes": [
         {
-          "code": "game:metalplate-iron",
-          "count": 2
-        },
-        {
           "code": "iiex:metalplate-cruciblesteel",
-          "count": 2
+          "count": 1
         },
         {
           "code": "game:hammer-*",
@@ -35822,6 +37214,737 @@
       ],
       "station": "iiex:forming-shear-*",
       "mode": "machine"
+    },
+    {
+      "id": "smallsquarehalf@forming-shear-x",
+      "makes": {
+        "code": "iiex:smallsquarehalf",
+        "count": 2
+      },
+      "takes": [
+        {
+          "code": "iiex:smallsquare",
+          "count": 1
+        },
+        {
+          "code": "iiex:forming-shear-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:forming-shear-*",
+      "mode": "machine"
+    },
+    {
+      "id": "smokestack-intake-black-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-black",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-black-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-black-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-black",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-brown-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-brown",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-brown-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-brown-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-brown",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-clinker-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-clinker",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-clinker-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-clinker-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-clinker",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-cream-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-cream",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-cream-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-cream-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-cream",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-fire-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-fire",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-fire-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-fire-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-fire",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-gray-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-gray",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-gray-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-gray-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-gray",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-orange-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-orange",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-orange-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-orange-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-orange",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-red-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-red",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-red-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-red-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-red",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "id": "smokestack-intake-tan-n",
+      "makes": {
+        "code": "iiex:smokestack-intake-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-tan",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "@(game:brickcourse-four-running-black|game:brickcourse-four-running-brown|game:brickcourse-four-running-cream|game:brickcourse-four-running-gray|game:brickcourse-four-running-orange|game:brickcourse-four-running-red|game:brickcourse-four-running-tan|game:claybricks-good-fire)",
+          "count": 96
+        },
+        {
+          "code": "iiex:band",
+          "count": 8
+        }
+      ],
+      "mode": "hand"
+    },
+    {
+      "id": "smokestack-intake-tan-n@crafting-workbench-x",
+      "makes": {
+        "code": "iiex:smokestack-intake-tan-n",
+        "count": 1
+      },
+      "takes": [
+        {
+          "code": "game:rod-iron",
+          "count": 1
+        },
+        {
+          "code": "game:burnedbrick-tan",
+          "count": 1
+        },
+        {
+          "code": "game:mortar",
+          "count": 1
+        },
+        {
+          "code": "iiex:diagram-smokestack",
+          "count": 1,
+          "kept": true
+        },
+        {
+          "code": "game:hammer-*",
+          "count": 1,
+          "kept": true
+        }
+      ],
+      "station": "iiex:crafting-workbench-*",
+      "mode": "hand",
+      "work": [
+        {
+          "tool": "game:hammer-*",
+          "hits": 2
+        }
+      ]
     },
     {
       "id": "spurgear@crafting-workbench-x",
@@ -38598,45 +40721,45 @@
     "iiex:assembly-shapercrank": "Shaper crank set",
     "iiex:band": "Band",
     "iiex:band-thin": "Small band",
-    "iiex:bandedbrick-cornerleft-black-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-brown-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-clinker-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-clinkerrough-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-cream-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-fire-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-gray-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-orange-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-red-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-tan-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-tier1-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-tier2-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerleft-tier3-n": "Banded brick (left door corner)",
-    "iiex:bandedbrick-cornerright-black-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-brown-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-clinker-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-clinkerrough-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-cream-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-fire-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-gray-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-orange-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-red-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-tan-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-tier1-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-tier2-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-cornerright-tier3-n": "Banded brick (right door corner)",
-    "iiex:bandedbrick-face-black-n": "Banded brick",
-    "iiex:bandedbrick-face-brown-n": "Banded brick",
-    "iiex:bandedbrick-face-clinker-n": "Banded brick",
-    "iiex:bandedbrick-face-clinkerrough-n": "Banded brick",
-    "iiex:bandedbrick-face-cream-n": "Banded brick",
-    "iiex:bandedbrick-face-fire-n": "Banded brick",
-    "iiex:bandedbrick-face-gray-n": "Banded brick",
-    "iiex:bandedbrick-face-orange-n": "Banded brick",
-    "iiex:bandedbrick-face-red-n": "Banded brick",
-    "iiex:bandedbrick-face-tan-n": "Banded brick",
-    "iiex:bandedbrick-face-tier1-n": "Banded brick",
-    "iiex:bandedbrick-face-tier2-n": "Banded brick",
-    "iiex:bandedbrick-face-tier3-n": "Banded brick",
+    "iiex:bandedbrick-cornerleft-black-n": "Banded black brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-brown-n": "Banded brown brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-clinker-n": "Banded clinker brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-clinkerrough-n": "Banded rough clinker brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-cream-n": "Banded cream brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-fire-n": "Banded fire brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-gray-n": "Banded gray brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-orange-n": "Banded orange brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-red-n": "Banded red brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-tan-n": "Banded tan brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-tier1-n": "Banded tier 1 refractory brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-tier2-n": "Banded tier 2 refractory brick (left door corner)",
+    "iiex:bandedbrick-cornerleft-tier3-n": "Banded tier 3 refractory brick (left door corner)",
+    "iiex:bandedbrick-cornerright-black-n": "Banded black brick (right door corner)",
+    "iiex:bandedbrick-cornerright-brown-n": "Banded brown brick (right door corner)",
+    "iiex:bandedbrick-cornerright-clinker-n": "Banded clinker brick (right door corner)",
+    "iiex:bandedbrick-cornerright-clinkerrough-n": "Banded rough clinker brick (right door corner)",
+    "iiex:bandedbrick-cornerright-cream-n": "Banded cream brick (right door corner)",
+    "iiex:bandedbrick-cornerright-fire-n": "Banded fire brick (right door corner)",
+    "iiex:bandedbrick-cornerright-gray-n": "Banded gray brick (right door corner)",
+    "iiex:bandedbrick-cornerright-orange-n": "Banded orange brick (right door corner)",
+    "iiex:bandedbrick-cornerright-red-n": "Banded red brick (right door corner)",
+    "iiex:bandedbrick-cornerright-tan-n": "Banded tan brick (right door corner)",
+    "iiex:bandedbrick-cornerright-tier1-n": "Banded tier 1 refractory brick (right door corner)",
+    "iiex:bandedbrick-cornerright-tier2-n": "Banded tier 2 refractory brick (right door corner)",
+    "iiex:bandedbrick-cornerright-tier3-n": "Banded tier 3 refractory brick (right door corner)",
+    "iiex:bandedbrick-face-black-n": "Banded black brick",
+    "iiex:bandedbrick-face-brown-n": "Banded brown brick",
+    "iiex:bandedbrick-face-clinker-n": "Banded clinker brick",
+    "iiex:bandedbrick-face-clinkerrough-n": "Banded rough clinker brick",
+    "iiex:bandedbrick-face-cream-n": "Banded cream brick",
+    "iiex:bandedbrick-face-fire-n": "Banded fire brick",
+    "iiex:bandedbrick-face-gray-n": "Banded gray brick",
+    "iiex:bandedbrick-face-orange-n": "Banded orange brick",
+    "iiex:bandedbrick-face-red-n": "Banded red brick",
+    "iiex:bandedbrick-face-tan-n": "Banded tan brick",
+    "iiex:bandedbrick-face-tier1-n": "Banded tier 1 refractory brick",
+    "iiex:bandedbrick-face-tier2-n": "Banded tier 2 refractory brick",
+    "iiex:bandedbrick-face-tier3-n": "Banded tier 3 refractory brick",
     "iiex:bearing-plain": "Plain bearing",
     "iiex:bellyhelve-anvil": "Belly helve anvil",
     "iiex:bellyhelve-camring": "Belly helve cam ring",
@@ -38696,7 +40819,7 @@
     "iiex:cast-flywheel-standardsole": "Flywheel standard and sole casting",
     "iiex:cast-hollowfire-cock": "Hollow fire blast valve casting",
     "iiex:cast-hollowfire-doorpost": "Hollow fire door post casting",
-    "iiex:cast-hollowfire-frame": "Hollow fire lintel, fore plate and brackets casting",
+    "iiex:cast-hollowfire-frame": "Hollow fire lintel, fore plate, cleaning door and brackets casting",
     "iiex:cast-hollowfire-front": "Hollow fire front plate and door guides casting",
     "iiex:cast-hollowfire-hearthplates": "Hollow fire fire plates and lintels casting",
     "iiex:cast-hollowfire-nozzle": "Hollow fire nozzle casting",
@@ -38719,7 +40842,7 @@
     "iiex:cast-longflask-copehinge": "Cope hinge leaf casting",
     "iiex:cast-longflask-copesideeast": "Cope east side half casting",
     "iiex:cast-longflask-copesidemiddle": "Cope plain side casting",
-    "iiex:cast-longflask-copewest": "Long flask cope west side half and staple half casting",
+    "iiex:cast-longflask-copewest": "Cope west side half and staple casting",
     "iiex:cast-longflask-dragbar": "Drag cross bar",
     "iiex:cast-longflask-dragcornerl": "Drag left corner",
     "iiex:cast-longflask-dragcornerr": "Drag right corner",
@@ -38752,7 +40875,9 @@
     "iiex:cast-shaper-table": "Shaper table casting",
     "iiex:cast-shaper-toolhead": "Shaper toolhead swivel, slide and clapper casting",
     "iiex:cast-shaper-ways": "Shaper ways casting",
-    "iiex:cast-shear-bladestandard": "Shear blade standard and housings casting",
+    "iiex:cast-shear-bladestandard": "Shear blade standard and pedestals casting",
+    "iiex:cast-shear-lever": "Shear lever and eccentric casting",
+    "iiex:cast-shear-sideframes": "Shear side frames casting",
     "iiex:cast-shear-soleplates": "Shear sole plates casting",
     "iiex:cast-takeoff-pitwheel": "Pit wheel casting",
     "iiex:cast-takeoff-standard": "Axle drive standard casting",
@@ -38784,14 +40909,14 @@
     "iiex:casthandwheel": "Cast handwheel",
     "iiex:casting-floorflask-floor-n": "Floor flask",
     "iiex:casting-floorflask-pit-n": "Pit flask",
-    "iiex:casting-longflask-black-n": "Long flask",
-    "iiex:casting-longflask-brown-n": "Long flask",
-    "iiex:casting-longflask-cream-n": "Long flask",
-    "iiex:casting-longflask-fire-n": "Long flask",
-    "iiex:casting-longflask-gray-n": "Long flask",
-    "iiex:casting-longflask-orange-n": "Long flask",
-    "iiex:casting-longflask-red-n": "Long flask",
-    "iiex:casting-longflask-tan-n": "Long flask",
+    "iiex:casting-longflask-black-n": "Black brick long flask",
+    "iiex:casting-longflask-brown-n": "Brown brick long flask",
+    "iiex:casting-longflask-cream-n": "Cream brick long flask",
+    "iiex:casting-longflask-fire-n": "Fire brick long flask",
+    "iiex:casting-longflask-gray-n": "Gray brick long flask",
+    "iiex:casting-longflask-orange-n": "Orange brick long flask",
+    "iiex:casting-longflask-red-n": "Red brick long flask",
+    "iiex:casting-longflask-tan-n": "Tan brick long flask",
     "iiex:casting-sandbed-n": "Sand casting bed",
     "iiex:casting-smallflask-n": "Small flask",
     "iiex:castiron-beam-n": "Cast-iron beam",
@@ -38802,64 +40927,64 @@
     "iiex:castiron-column-square-base": "Square column base",
     "iiex:castiron-column-square-head": "Square column head",
     "iiex:castiron-column-square-shaft": "Square column shaft",
-    "iiex:castiron-floor-black": "Cast-iron floor",
-    "iiex:castiron-floor-brown": "Cast-iron floor",
-    "iiex:castiron-floor-cream": "Cast-iron floor",
-    "iiex:castiron-floor-fire": "Cast-iron floor",
-    "iiex:castiron-floor-gray": "Cast-iron floor",
-    "iiex:castiron-floor-orange": "Cast-iron floor",
-    "iiex:castiron-floor-red": "Cast-iron floor",
-    "iiex:castiron-floor-slag": "Cast-iron floor",
-    "iiex:castiron-floor-tan": "Cast-iron floor",
+    "iiex:castiron-floor-black": "Black brick cast-iron floor",
+    "iiex:castiron-floor-brown": "Brown brick cast-iron floor",
+    "iiex:castiron-floor-cream": "Cream brick cast-iron floor",
+    "iiex:castiron-floor-fire": "Fire brick cast-iron floor",
+    "iiex:castiron-floor-gray": "Gray brick cast-iron floor",
+    "iiex:castiron-floor-orange": "Orange brick cast-iron floor",
+    "iiex:castiron-floor-red": "Red brick cast-iron floor",
+    "iiex:castiron-floor-slag": "Slag brick cast-iron floor",
+    "iiex:castiron-floor-tan": "Tan brick cast-iron floor",
     "iiex:castiron-gratestairs-north": "Grating stairs",
     "iiex:castiron-grating": "Floor grating",
     "iiex:castiron-railing-straight": "Railing",
-    "iiex:castiron-stairs-black-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-brown-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-cream-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-fire-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-gray-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-orange-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-red-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-slag-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-stairs-tan-up-north-free": "Iron-tread stairs",
-    "iiex:castiron-wallbox-black-n": "Wall box",
-    "iiex:castiron-wallbox-brown-n": "Wall box",
-    "iiex:castiron-wallbox-cream-n": "Wall box",
-    "iiex:castiron-wallbox-fire-n": "Wall box",
-    "iiex:castiron-wallbox-gray-n": "Wall box",
-    "iiex:castiron-wallbox-orange-n": "Wall box",
-    "iiex:castiron-wallbox-red-n": "Wall box",
-    "iiex:castiron-wallbox-slag-n": "Wall box",
-    "iiex:castiron-wallbox-tan-n": "Wall box",
+    "iiex:castiron-stairs-black-up-north-free": "Black brick iron-tread stairs",
+    "iiex:castiron-stairs-brown-up-north-free": "Brown brick iron-tread stairs",
+    "iiex:castiron-stairs-cream-up-north-free": "Cream brick iron-tread stairs",
+    "iiex:castiron-stairs-fire-up-north-free": "Fire brick iron-tread stairs",
+    "iiex:castiron-stairs-gray-up-north-free": "Gray brick iron-tread stairs",
+    "iiex:castiron-stairs-orange-up-north-free": "Orange brick iron-tread stairs",
+    "iiex:castiron-stairs-red-up-north-free": "Red brick iron-tread stairs",
+    "iiex:castiron-stairs-slag-up-north-free": "Slag brick iron-tread stairs",
+    "iiex:castiron-stairs-tan-up-north-free": "Tan brick iron-tread stairs",
+    "iiex:castiron-wallbox-black-n": "Black brick wall box",
+    "iiex:castiron-wallbox-brown-n": "Brown brick wall box",
+    "iiex:castiron-wallbox-cream-n": "Cream brick wall box",
+    "iiex:castiron-wallbox-fire-n": "Fire brick wall box",
+    "iiex:castiron-wallbox-gray-n": "Gray brick wall box",
+    "iiex:castiron-wallbox-orange-n": "Orange brick wall box",
+    "iiex:castiron-wallbox-red-n": "Red brick wall box",
+    "iiex:castiron-wallbox-slag-n": "Slag brick wall box",
+    "iiex:castiron-wallbox-tan-n": "Tan brick wall box",
     "iiex:castiron-wallboxmain-andesite-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-basalt-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-bauxite-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-black-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-brown-ns": "Main through-wall box",
+    "iiex:castiron-wallboxmain-black-ns": "Black brick main through-wall box",
+    "iiex:castiron-wallboxmain-brown-ns": "Brown brick main through-wall box",
     "iiex:castiron-wallboxmain-chalk-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-chert-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-claystone-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-conglomerate-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-cream-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-fire-ns": "Main through-wall box",
+    "iiex:castiron-wallboxmain-cream-ns": "Cream brick main through-wall box",
+    "iiex:castiron-wallboxmain-fire-ns": "Fire brick main through-wall box",
     "iiex:castiron-wallboxmain-granite-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-gray-ns": "Main through-wall box",
+    "iiex:castiron-wallboxmain-gray-ns": "Gray brick main through-wall box",
     "iiex:castiron-wallboxmain-greenmarble-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-kimberlite-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-limestone-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-obsidian-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-orange-ns": "Main through-wall box",
+    "iiex:castiron-wallboxmain-orange-ns": "Orange brick main through-wall box",
     "iiex:castiron-wallboxmain-peridotite-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-phyllite-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-red-ns": "Main through-wall box",
+    "iiex:castiron-wallboxmain-red-ns": "Red brick main through-wall box",
     "iiex:castiron-wallboxmain-redmarble-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-sandstone-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-shale-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-slag-ns": "Main through-wall box",
+    "iiex:castiron-wallboxmain-slag-ns": "Slag brick main through-wall box",
     "iiex:castiron-wallboxmain-slate-ns": "Main through-wall box",
     "iiex:castiron-wallboxmain-suevite-ns": "Main through-wall box",
-    "iiex:castiron-wallboxmain-tan-ns": "Main through-wall box",
+    "iiex:castiron-wallboxmain-tan-ns": "Tan brick main through-wall box",
     "iiex:castiron-wallboxmain-whitemarble-ns": "Main through-wall box",
     "iiex:castlinegearblank-11": "L11 line gear casting",
     "iiex:castlinegearblank-16": "L16 line gear casting",
@@ -38929,24 +41054,20 @@
     "iiex:cuttings-brass": "Brass cuttings",
     "iiex:cuttings-castiron": "Cast iron cuttings",
     "iiex:cuttings-iron": "Iron cuttings",
-    "iiex:diagram-bearing-plain": "Plain bearing diagram",
+    "iiex:diagram-bearing-plain": "Bearing and bush diagram",
     "iiex:diagram-bellyhelve": "Belly helve diagram",
     "iiex:diagram-boltcutter": "Bolt cutter diagram",
     "iiex:diagram-drillingpress": "Drilling machine diagram",
     "iiex:diagram-furnace-blast": "Blast furnace diagram",
     "iiex:diagram-furnace-cupola": "Cupola diagram",
     "iiex:diagram-furnace-hollowfire": "Hollow fire forge diagram",
+    "iiex:diagram-furnace-hollowfire-flue": "Hollow fire flue diagram",
     "iiex:diagram-furnace-hollowfireair": "Hollow fire forge air diagram",
     "iiex:diagram-furnace-puddlinghearth": "Puddling furnace diagram",
     "iiex:diagram-furnace-twintubblower": "Tub blast machine diagram",
-    "iiex:diagram-item-bushblankbrass": "Brass bush blank diagram",
     "iiex:diagram-item-castanvil": "Cast anvil diagram",
-    "iiex:diagram-item-castshaft": "Shaft blank diagram",
-    "iiex:diagram-item-castwallboxmain": "Main wall box diagram",
     "iiex:diagram-item-column": "Column casting diagram",
-    "iiex:diagram-item-gearblank": "Gear blank diagram",
-    "iiex:diagram-item-longflaskcope": "Long flask cope diagram",
-    "iiex:diagram-item-longflaskdrag": "Long flask drag diagram",
+    "iiex:diagram-item-gearblank": "Shaft and gear blank diagram",
     "iiex:diagram-item-plate": "Cast plate diagram",
     "iiex:diagram-item-rollersflat-bottom": "Flat bottom roller diagram",
     "iiex:diagram-item-rollersflat-top": "Flat top roller diagram",
@@ -38974,6 +41095,7 @@
     "iiex:diagram-shankladle": "Shank ladle diagram",
     "iiex:diagram-shaper": "Shaper diagram",
     "iiex:diagram-shear": "Shearing machine diagram",
+    "iiex:diagram-smokestack": "Smoke stack diagram",
     "iiex:die-bolt": "Bolt die",
     "iiex:die-rivet": "Rivet die",
     "iiex:drillpress-basecone": "Drilling machine base cone",
@@ -39006,18 +41128,30 @@
     "iiex:file-steel": "Steel file",
     "iiex:filebit-iron": "Iron file bit",
     "iiex:filebit-steel": "Steel file bit",
-    "iiex:flue-straight-black-ud": "Brick flue",
-    "iiex:flue-straight-brown-ud": "Brick flue",
-    "iiex:flue-straight-clinker-ud": "Brick flue",
-    "iiex:flue-straight-cream-ud": "Brick flue",
-    "iiex:flue-straight-fire-ud": "Brick flue",
-    "iiex:flue-straight-gray-ud": "Brick flue",
-    "iiex:flue-straight-orange-ud": "Brick flue",
-    "iiex:flue-straight-red-ud": "Brick flue",
-    "iiex:flue-straight-tan-ud": "Brick flue",
-    "iiex:flue-straight-tier1-ud": "Brick flue",
-    "iiex:flue-straight-tier2-ud": "Brick flue",
-    "iiex:flue-straight-tier3-ud": "Brick flue",
+    "iiex:flue-junction-black-neswud": "Black brick flue junction",
+    "iiex:flue-junction-brown-neswud": "Brown brick flue junction",
+    "iiex:flue-junction-clinker-neswud": "Clinker brick flue junction",
+    "iiex:flue-junction-cream-neswud": "Cream brick flue junction",
+    "iiex:flue-junction-fire-neswud": "Fire brick flue junction",
+    "iiex:flue-junction-gray-neswud": "Gray brick flue junction",
+    "iiex:flue-junction-orange-neswud": "Orange brick flue junction",
+    "iiex:flue-junction-red-neswud": "Red brick flue junction",
+    "iiex:flue-junction-tan-neswud": "Tan brick flue junction",
+    "iiex:flue-junction-tier1-neswud": "Tier 1 refractory brick flue junction",
+    "iiex:flue-junction-tier2-neswud": "Tier 2 refractory brick flue junction",
+    "iiex:flue-junction-tier3-neswud": "Tier 3 refractory brick flue junction",
+    "iiex:flue-straight-black-ns": "Black brick flue",
+    "iiex:flue-straight-brown-ns": "Brown brick flue",
+    "iiex:flue-straight-clinker-ns": "Clinker brick flue",
+    "iiex:flue-straight-cream-ns": "Cream brick flue",
+    "iiex:flue-straight-fire-ns": "Fire brick flue",
+    "iiex:flue-straight-gray-ns": "Gray brick flue",
+    "iiex:flue-straight-orange-ns": "Orange brick flue",
+    "iiex:flue-straight-red-ns": "Red brick flue",
+    "iiex:flue-straight-tan-ns": "Tan brick flue",
+    "iiex:flue-straight-tier1-ns": "Tier 1 refractory brick flue",
+    "iiex:flue-straight-tier2-ns": "Tier 2 refractory brick flue",
+    "iiex:flue-straight-tier3-ns": "Tier 3 refractory brick flue",
     "iiex:flywheel-boss": "Flywheel boss",
     "iiex:forming-bellyhelve-n": "Belly helve",
     "iiex:forming-boltcutter-n": "Bolt cutter",
@@ -39112,6 +41246,78 @@
     "iiex:hoopedbrick-plain-tier1-n": "Hooped tier 1 refractory brick",
     "iiex:hoopedbrick-plain-tier2-n": "Hooped tier 2 refractory brick",
     "iiex:hoopedbrick-plain-tier3-n": "Hooped tier 3 refractory brick",
+    "iiex:hoopedbrick-step-black-n": "Stepped hooped black brick",
+    "iiex:hoopedbrick-step-brown-n": "Stepped hooped brown brick",
+    "iiex:hoopedbrick-step-clinker-n": "Stepped hooped clinker brick",
+    "iiex:hoopedbrick-step-cream-n": "Stepped hooped cream brick",
+    "iiex:hoopedbrick-step-fire-n": "Stepped hooped fire brick",
+    "iiex:hoopedbrick-step-gray-n": "Stepped hooped gray brick",
+    "iiex:hoopedbrick-step-orange-n": "Stepped hooped orange brick",
+    "iiex:hoopedbrick-step-red-n": "Stepped hooped red brick",
+    "iiex:hoopedbrick-step-tan-n": "Stepped hooped tan brick",
+    "iiex:hoopedbrick-step-tier1-n": "Stepped hooped tier 1 refractory brick",
+    "iiex:hoopedbrick-step-tier2-n": "Stepped hooped tier 2 refractory brick",
+    "iiex:hoopedbrick-step-tier3-n": "Stepped hooped tier 3 refractory brick",
+    "iiex:hoopedbrick-stepcorner-black-n": "Stepped hooped black brick",
+    "iiex:hoopedbrick-stepcorner-brown-n": "Stepped hooped brown brick",
+    "iiex:hoopedbrick-stepcorner-clinker-n": "Stepped hooped clinker brick",
+    "iiex:hoopedbrick-stepcorner-cream-n": "Stepped hooped cream brick",
+    "iiex:hoopedbrick-stepcorner-fire-n": "Stepped hooped fire brick",
+    "iiex:hoopedbrick-stepcorner-gray-n": "Stepped hooped gray brick",
+    "iiex:hoopedbrick-stepcorner-orange-n": "Stepped hooped orange brick",
+    "iiex:hoopedbrick-stepcorner-red-n": "Stepped hooped red brick",
+    "iiex:hoopedbrick-stepcorner-tan-n": "Stepped hooped tan brick",
+    "iiex:hoopedbrick-stepcorner-tier1-n": "Stepped hooped tier 1 refractory brick",
+    "iiex:hoopedbrick-stepcorner-tier2-n": "Stepped hooped tier 2 refractory brick",
+    "iiex:hoopedbrick-stepcorner-tier3-n": "Stepped hooped tier 3 refractory brick",
+    "iiex:hoopedbrick-taper1-black-n": "Tapered hooped black brick",
+    "iiex:hoopedbrick-taper1-brown-n": "Tapered hooped brown brick",
+    "iiex:hoopedbrick-taper1-clinker-n": "Tapered hooped clinker brick",
+    "iiex:hoopedbrick-taper1-cream-n": "Tapered hooped cream brick",
+    "iiex:hoopedbrick-taper1-fire-n": "Tapered hooped fire brick",
+    "iiex:hoopedbrick-taper1-gray-n": "Tapered hooped gray brick",
+    "iiex:hoopedbrick-taper1-orange-n": "Tapered hooped orange brick",
+    "iiex:hoopedbrick-taper1-red-n": "Tapered hooped red brick",
+    "iiex:hoopedbrick-taper1-tan-n": "Tapered hooped tan brick",
+    "iiex:hoopedbrick-taper1-tier1-n": "Tapered hooped tier 1 refractory brick",
+    "iiex:hoopedbrick-taper1-tier2-n": "Tapered hooped tier 2 refractory brick",
+    "iiex:hoopedbrick-taper1-tier3-n": "Tapered hooped tier 3 refractory brick",
+    "iiex:hoopedbrick-taper1corner-black-n": "Tapered hooped black brick",
+    "iiex:hoopedbrick-taper1corner-brown-n": "Tapered hooped brown brick",
+    "iiex:hoopedbrick-taper1corner-clinker-n": "Tapered hooped clinker brick",
+    "iiex:hoopedbrick-taper1corner-cream-n": "Tapered hooped cream brick",
+    "iiex:hoopedbrick-taper1corner-fire-n": "Tapered hooped fire brick",
+    "iiex:hoopedbrick-taper1corner-gray-n": "Tapered hooped gray brick",
+    "iiex:hoopedbrick-taper1corner-orange-n": "Tapered hooped orange brick",
+    "iiex:hoopedbrick-taper1corner-red-n": "Tapered hooped red brick",
+    "iiex:hoopedbrick-taper1corner-tan-n": "Tapered hooped tan brick",
+    "iiex:hoopedbrick-taper1corner-tier1-n": "Tapered hooped tier 1 refractory brick",
+    "iiex:hoopedbrick-taper1corner-tier2-n": "Tapered hooped tier 2 refractory brick",
+    "iiex:hoopedbrick-taper1corner-tier3-n": "Tapered hooped tier 3 refractory brick",
+    "iiex:hoopedbrick-taper2-black-n": "Tapered hooped black brick",
+    "iiex:hoopedbrick-taper2-brown-n": "Tapered hooped brown brick",
+    "iiex:hoopedbrick-taper2-clinker-n": "Tapered hooped clinker brick",
+    "iiex:hoopedbrick-taper2-cream-n": "Tapered hooped cream brick",
+    "iiex:hoopedbrick-taper2-fire-n": "Tapered hooped fire brick",
+    "iiex:hoopedbrick-taper2-gray-n": "Tapered hooped gray brick",
+    "iiex:hoopedbrick-taper2-orange-n": "Tapered hooped orange brick",
+    "iiex:hoopedbrick-taper2-red-n": "Tapered hooped red brick",
+    "iiex:hoopedbrick-taper2-tan-n": "Tapered hooped tan brick",
+    "iiex:hoopedbrick-taper2-tier1-n": "Tapered hooped tier 1 refractory brick",
+    "iiex:hoopedbrick-taper2-tier2-n": "Tapered hooped tier 2 refractory brick",
+    "iiex:hoopedbrick-taper2-tier3-n": "Tapered hooped tier 3 refractory brick",
+    "iiex:hoopedbrick-taper2corner-black-n": "Tapered hooped black brick",
+    "iiex:hoopedbrick-taper2corner-brown-n": "Tapered hooped brown brick",
+    "iiex:hoopedbrick-taper2corner-clinker-n": "Tapered hooped clinker brick",
+    "iiex:hoopedbrick-taper2corner-cream-n": "Tapered hooped cream brick",
+    "iiex:hoopedbrick-taper2corner-fire-n": "Tapered hooped fire brick",
+    "iiex:hoopedbrick-taper2corner-gray-n": "Tapered hooped gray brick",
+    "iiex:hoopedbrick-taper2corner-orange-n": "Tapered hooped orange brick",
+    "iiex:hoopedbrick-taper2corner-red-n": "Tapered hooped red brick",
+    "iiex:hoopedbrick-taper2corner-tan-n": "Tapered hooped tan brick",
+    "iiex:hoopedbrick-taper2corner-tier1-n": "Tapered hooped tier 1 refractory brick",
+    "iiex:hoopedbrick-taper2corner-tier2-n": "Tapered hooped tier 2 refractory brick",
+    "iiex:hoopedbrick-taper2corner-tier3-n": "Tapered hooped tier 3 refractory brick",
     "iiex:hoopedbrick-thin-black-n": "Thin hooped black brick",
     "iiex:hoopedbrick-thin-brown-n": "Thin hooped brown brick",
     "iiex:hoopedbrick-thin-clinker-n": "Thin hooped clinker brick",
@@ -39186,14 +41392,14 @@
     "iiex:molten-canal-bend-orange-nw": "Molten canal (bend)",
     "iiex:molten-canal-bend-red-nw": "Molten canal (bend)",
     "iiex:molten-canal-bend-tan-nw": "Molten canal (bend)",
-    "iiex:molten-canal-slope-black-n": "Molten canal (slope runner)",
-    "iiex:molten-canal-slope-brown-n": "Molten canal (slope runner)",
-    "iiex:molten-canal-slope-cream-n": "Molten canal (slope runner)",
-    "iiex:molten-canal-slope-fire-n": "Molten canal (slope runner)",
-    "iiex:molten-canal-slope-gray-n": "Molten canal (slope runner)",
-    "iiex:molten-canal-slope-orange-n": "Molten canal (slope runner)",
-    "iiex:molten-canal-slope-red-n": "Molten canal (slope runner)",
-    "iiex:molten-canal-slope-tan-n": "Molten canal (slope runner)",
+    "iiex:molten-canal-slope-black-n": "Molten canal (slope runner, Black Brick)",
+    "iiex:molten-canal-slope-brown-n": "Molten canal (slope runner, Brown Brick)",
+    "iiex:molten-canal-slope-cream-n": "Molten canal (slope runner, Cream Brick)",
+    "iiex:molten-canal-slope-fire-n": "Molten canal (slope runner, Fireclay Brick)",
+    "iiex:molten-canal-slope-gray-n": "Molten canal (slope runner, Gray Brick)",
+    "iiex:molten-canal-slope-orange-n": "Molten canal (slope runner, Orange Brick)",
+    "iiex:molten-canal-slope-red-n": "Molten canal (slope runner, Red Brick)",
+    "iiex:molten-canal-slope-tan-n": "Molten canal (slope runner, Tan Brick)",
     "iiex:molten-canal-start-black-n": "Molten canal (start)",
     "iiex:molten-canal-start-brown-n": "Molten canal (start)",
     "iiex:molten-canal-start-cream-n": "Molten canal (start)",
@@ -39240,13 +41446,13 @@
     "iiex:molten-shankladle-cast-wet-n": "Undried shank ladle (cast)",
     "iiex:molten-shankladle-riveted-dried-n": "Shank ladle (riveted)",
     "iiex:molten-shankladle-riveted-wet-n": "Undried shank ladle (riveted)",
-    "iiex:mpenergy-breastwheel-normal-black-n": "Breast wheel",
-    "iiex:mpenergy-breastwheel-normal-brown-n": "Breast wheel",
-    "iiex:mpenergy-breastwheel-normal-cream-n": "Breast wheel",
-    "iiex:mpenergy-breastwheel-normal-gray-n": "Breast wheel",
-    "iiex:mpenergy-breastwheel-normal-orange-n": "Breast wheel",
-    "iiex:mpenergy-breastwheel-normal-red-n": "Breast wheel",
-    "iiex:mpenergy-breastwheel-normal-tan-n": "Breast wheel",
+    "iiex:mpenergy-breastwheel-normal-black-n": "Black brick breast wheel",
+    "iiex:mpenergy-breastwheel-normal-brown-n": "Brown brick breast wheel",
+    "iiex:mpenergy-breastwheel-normal-cream-n": "Cream brick breast wheel",
+    "iiex:mpenergy-breastwheel-normal-gray-n": "Gray brick breast wheel",
+    "iiex:mpenergy-breastwheel-normal-orange-n": "Orange brick breast wheel",
+    "iiex:mpenergy-breastwheel-normal-red-n": "Red brick breast wheel",
+    "iiex:mpenergy-breastwheel-normal-tan-n": "Tan brick breast wheel",
     "iiex:mpenergy-disengagingcoupling-n-drawn": "Disengaging coupling",
     "iiex:mpenergy-flywheel-normal-ns": "Cast iron flywheel",
     "iiex:mpenergy-flywheel-normal-we": "Cast iron flywheel",
@@ -39258,21 +41464,21 @@
     "iiex:ore-beddingfloor-acacia-n": "Bedding floor (timber)",
     "iiex:ore-beddingfloor-baldcypress-n": "Bedding floor (timber)",
     "iiex:ore-beddingfloor-birch-n": "Bedding floor (timber)",
-    "iiex:ore-beddingfloor-black-n": "Bedding floor (brick)",
-    "iiex:ore-beddingfloor-brown-n": "Bedding floor (brick)",
-    "iiex:ore-beddingfloor-cream-n": "Bedding floor (brick)",
+    "iiex:ore-beddingfloor-black-n": "Black brick bedding floor",
+    "iiex:ore-beddingfloor-brown-n": "Brown brick bedding floor",
+    "iiex:ore-beddingfloor-cream-n": "Cream brick bedding floor",
     "iiex:ore-beddingfloor-ebony-n": "Bedding floor (timber)",
-    "iiex:ore-beddingfloor-gray-n": "Bedding floor (brick)",
+    "iiex:ore-beddingfloor-gray-n": "Gray brick bedding floor",
     "iiex:ore-beddingfloor-kapok-n": "Bedding floor (timber)",
     "iiex:ore-beddingfloor-larch-n": "Bedding floor (timber)",
     "iiex:ore-beddingfloor-maple-n": "Bedding floor (timber)",
     "iiex:ore-beddingfloor-oak-n": "Bedding floor (timber)",
-    "iiex:ore-beddingfloor-orange-n": "Bedding floor (brick)",
+    "iiex:ore-beddingfloor-orange-n": "Orange brick bedding floor",
     "iiex:ore-beddingfloor-pine-n": "Bedding floor (timber)",
     "iiex:ore-beddingfloor-purpleheart-n": "Bedding floor (timber)",
-    "iiex:ore-beddingfloor-red-n": "Bedding floor (brick)",
+    "iiex:ore-beddingfloor-red-n": "Red brick bedding floor",
     "iiex:ore-beddingfloor-redwood-n": "Bedding floor (timber)",
-    "iiex:ore-beddingfloor-tan-n": "Bedding floor (brick)",
+    "iiex:ore-beddingfloor-tan-n": "Tan brick bedding floor",
     "iiex:ore-beddingfloor-walnut-n": "Bedding floor (timber)",
     "iiex:pattern-bushblankbrass": "Brass bush blank pattern",
     "iiex:pattern-castanvil": "Cast anvil pattern",
@@ -39328,7 +41534,7 @@
     "iiex:pattern-casthandwheel": "Handwheel pattern",
     "iiex:pattern-casthollowfirecock": "Hollow fire blast valve pattern",
     "iiex:pattern-casthollowfiredoorpost": "Hollow fire door post pattern",
-    "iiex:pattern-casthollowfireframe": "Hollow fire lintel, fore plate and brackets pattern",
+    "iiex:pattern-casthollowfireframe": "Hollow fire lintel, fore plate, cleaning door and brackets pattern",
     "iiex:pattern-casthollowfirefront": "Hollow fire front plate and door guides pattern",
     "iiex:pattern-casthollowfirehearthplates": "Hollow fire fire plates and lintels pattern",
     "iiex:pattern-casthollowfirenozzle": "Hollow fire nozzle pattern",
@@ -39354,7 +41560,7 @@
     "iiex:pattern-castlongflaskcopehinge": "Cope hinge leaf pattern",
     "iiex:pattern-castlongflaskcopesideeast": "Cope east side half pattern",
     "iiex:pattern-castlongflaskcopesidemiddle": "Cope plain side pattern",
-    "iiex:pattern-castlongflaskcopewest": "Long flask cope west side half and staple half pattern",
+    "iiex:pattern-castlongflaskcopewest": "Cope west side half and staple pattern",
     "iiex:pattern-castlongflaskdragbar": "Drag cross bar pattern",
     "iiex:pattern-castlongflaskdragcornerl": "Drag left corner pattern",
     "iiex:pattern-castlongflaskdragcornerr": "Drag right corner pattern",
@@ -39400,7 +41606,9 @@
     "iiex:pattern-castshapertable": "Shaper table pattern",
     "iiex:pattern-castshapertoolhead": "Shaper toolhead swivel, slide and clapper pattern",
     "iiex:pattern-castshaperways": "Shaper ways pattern",
-    "iiex:pattern-castshearbladestandard": "Shear blade standard and housings pattern",
+    "iiex:pattern-castshearbladestandard": "Shear blade standard and pedestals pattern",
+    "iiex:pattern-castshearlever": "Shear lever and eccentric pattern",
+    "iiex:pattern-castshearsideframes": "Shear side frames pattern",
     "iiex:pattern-castshearsoleplates": "Shear sole plates pattern",
     "iiex:pattern-castslide": "Slide pattern",
     "iiex:pattern-castsoleplatefull": "Sole plate pattern",
@@ -39520,6 +41728,16 @@
     "iiex:slag-pathstairs-up-north-free": "Slag path stairs",
     "iiex:slagbrick": "Slag brick",
     "iiex:smallsquare": "Iron small square",
+    "iiex:smallsquarehalf": "Iron small square half",
+    "iiex:smokestack-intake-black-n": "Black brick smoke stack intake",
+    "iiex:smokestack-intake-brown-n": "Brown brick smoke stack intake",
+    "iiex:smokestack-intake-clinker-n": "Clinker brick smoke stack intake",
+    "iiex:smokestack-intake-cream-n": "Cream brick smoke stack intake",
+    "iiex:smokestack-intake-fire-n": "Fire brick smoke stack intake",
+    "iiex:smokestack-intake-gray-n": "Gray brick smoke stack intake",
+    "iiex:smokestack-intake-orange-n": "Orange brick smoke stack intake",
+    "iiex:smokestack-intake-red-n": "Red brick smoke stack intake",
+    "iiex:smokestack-intake-tan-n": "Tan brick smoke stack intake",
     "iiex:spurgear": "Spur gear",
     "iiex:squarebar": "Iron square bar",
     "iiex:squarebarhalf": "Iron square bar half",
@@ -39560,17 +41778,17 @@
     "iiex:woodenaxlewall-basalt-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-bauxite-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-birch-ud": "Wooden thru-wall axle (Birch)",
-    "iiex:woodenaxlewall-black-ud": "Timber through-wall box",
-    "iiex:woodenaxlewall-brown-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-black-ud": "Black brick timber through-wall box",
+    "iiex:woodenaxlewall-brown-ud": "Brown brick timber through-wall box",
     "iiex:woodenaxlewall-chalk-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-chert-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-claystone-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-conglomerate-ud": "Timber through-wall box",
-    "iiex:woodenaxlewall-cream-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-cream-ud": "Cream brick timber through-wall box",
     "iiex:woodenaxlewall-ebony-ud": "Wooden thru-wall axle (Ebony)",
-    "iiex:woodenaxlewall-fire-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-fire-ud": "Fire brick timber through-wall box",
     "iiex:woodenaxlewall-granite-ud": "Timber through-wall box",
-    "iiex:woodenaxlewall-gray-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-gray-ud": "Gray brick timber through-wall box",
     "iiex:woodenaxlewall-greenmarble-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-kapok-ud": "Wooden thru-wall axle (Kapok)",
     "iiex:woodenaxlewall-kimberlite-ud": "Timber through-wall box",
@@ -39579,21 +41797,21 @@
     "iiex:woodenaxlewall-maple-ud": "Wooden thru-wall axle (Maple)",
     "iiex:woodenaxlewall-oak-ud": "Wooden thru-wall axle (Oak)",
     "iiex:woodenaxlewall-obsidian-ud": "Timber through-wall box",
-    "iiex:woodenaxlewall-orange-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-orange-ud": "Orange brick timber through-wall box",
     "iiex:woodenaxlewall-peridotite-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-phyllite-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-pine-ud": "Wooden thru-wall axle (Pine)",
     "iiex:woodenaxlewall-purpleheart-ud": "Wooden thru-wall axle (Purpleheart)",
-    "iiex:woodenaxlewall-red-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-red-ud": "Red brick timber through-wall box",
     "iiex:woodenaxlewall-redmarble-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-redwood-ud": "Wooden thru-wall axle (Redwood)",
     "iiex:woodenaxlewall-rottenebony-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-sandstone-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-shale-ud": "Timber through-wall box",
-    "iiex:woodenaxlewall-slag-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-slag-ud": "Slag brick timber through-wall box",
     "iiex:woodenaxlewall-slate-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-suevite-ud": "Timber through-wall box",
-    "iiex:woodenaxlewall-tan-ud": "Timber through-wall box",
+    "iiex:woodenaxlewall-tan-ud": "Tan brick timber through-wall box",
     "iiex:woodenaxlewall-veryaged-ud": "Timber through-wall box",
     "iiex:woodenaxlewall-walnut-ud": "Wooden thru-wall axle (Walnut)",
     "iiex:woodenaxlewall-whitemarble-ud": "Timber through-wall box"

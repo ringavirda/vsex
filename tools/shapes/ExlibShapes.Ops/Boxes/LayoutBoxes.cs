@@ -228,7 +228,7 @@ internal sealed class LayoutBoxes {
     JObject written = LayoutDoc.CellJson(after, Doc.Stages ?? []);
     bool emptied = (bool?)was["emptied"] ?? false;
     var inserted = new HashSet<string>();
-    if (emptied && after.Boxes.Count > 0) {
+    if (emptied && !LayoutDoc.OfRefits(after, Doc.Stages ?? [])) {
       changes.Add(new(pointer + "/emptied", "true", null));
       doc = JsonEdit.RemoveMember(doc, pointer + "/emptied");
     }

@@ -206,8 +206,8 @@ public class FurnaceRecipeDefinitions : IExRecipeDefProvider {
       // The diagram, brick for the plinth and platform place the fire at its first stage; the castings, brick and iron are paid in its stages.
       .Grid(r =>
         r.Name("Hollow Fire")
-          .Pattern("B")
-          .Size(1, 1)
+          .Pattern("BM")
+          .Size(2, 1)
           .Diagram("iiex:diagram-furnace-hollowfire")
           .Ingredient(
             "B",
@@ -216,6 +216,7 @@ public class FurnaceRecipeDefinitions : IExRecipeDefProvider {
                 .Named("tier", "tier1", "tier2", "tier3")
                 .Quantity(HollowFireBuild.PlatformBricks)
           )
+          .Ingredient("M", Mortar(2))
           .OutputBlock("iiex:furnace-hollowfire-n")
       )
       // The reheat hearth: the same bed two cells deep.
@@ -230,9 +231,10 @@ public class FurnaceRecipeDefinitions : IExRecipeDefProvider {
       // The coke oven's drawing door: a leaf in an iron frame with its lever post beside it, hung on two chains.
       .Grid(r =>
         r.Name("Coke Oven Door")
-          .Pattern("PRC,BSB")
-          .Size(3, 2)
+          .Pattern("PRC,BSB,_M_")
+          .Size(3, 3)
           .Ingredient("B", Refractory(2))
+          .Ingredient("M", Mortar(1))
           .Ingredient("P", IronPlate(3))
           .Ingredient("R", IronRod(2))
           .Ingredient("S", IronNails(8))
@@ -242,9 +244,10 @@ public class FurnaceRecipeDefinitions : IExRecipeDefProvider {
       // The plain door: one leaf, no working hatch. Shared by the reheat furnace.
       .Grid(r =>
         r.Name("Heating Furnace Door")
-          .Pattern("_H_,PSP,BBB")
+          .Pattern("MH_,PSP,BBB")
           .Size(3, 3)
           .Ingredient("B", Refractory(2))
+          .Ingredient("M", Mortar(1))
           .Ingredient("P", IronPlate(1))
           .Ingredient("S", IronNails(2))
           .Ingredient("H", Hammer)
@@ -253,10 +256,11 @@ public class FurnaceRecipeDefinitions : IExRecipeDefProvider {
       // The fuel bed both reverberatory furnaces stand on: firebars set in brick.
       .Grid(r =>
         r.Name("Firebox")
-          .Pattern("BBB,RRR,BBB")
+          .Pattern("BBB,MR_,BBB")
           .Size(3, 3)
           .Ingredient("B", RefractoryTiered(2))
-          .Ingredient("R", i => i.Item("iiex:castgratebar").Quantity(1))
+          .Ingredient("M", Mortar(2))
+          .Ingredient("R", i => i.Item("iiex:castgratebar").Quantity(3))
           .OutputBlock("iiex:furnace-firebox-{tier}-n")
       );
 
@@ -290,27 +294,30 @@ public class FurnaceRecipeDefinitions : IExRecipeDefProvider {
       // A beehive of brick round a void.
       .Grid(r =>
         r.Name("Coke Oven Core")
-          .Pattern("BBB,BHB,BBB")
-          .Size(3, 3)
-          .Ingredient("B", FireBrick(1))
+          .Pattern("BHB,BMB")
+          .Size(3, 2)
+          .Ingredient("B", FireBrick(2))
+          .Ingredient("M", Mortar(1))
           .Ingredient("H", Trowel)
           // `n`, the letter, is the creative default variant.
           .OutputBlock("iiex:furnace-cokeovencore-n")
       )
       .Grid(r =>
         r.Name("Coke Oven Core (Refractory Brick)")
-          .Pattern("BBB,BHB,BBB")
-          .Size(3, 3)
-          .Ingredient("B", RefractoryBrickItems(1))
+          .Pattern("BHB,BMB")
+          .Size(3, 2)
+          .Ingredient("B", RefractoryBrickItems(2))
+          .Ingredient("M", Mortar(1))
           .Ingredient("H", Trowel)
           .OutputBlock("iiex:furnace-cokeovencore-n")
       )
       // The crown lid: the charge door's chassis laid flat over a charging hole, in refractory.
       .Grid(r =>
         r.Name("Charge Lid")
-          .Pattern("_P_,BSB,_H_")
+          .Pattern("MP_,BSB,_H_")
           .Size(3, 3)
           .Ingredient("B", Refractory(2))
+          .Ingredient("M", Mortar(1))
           .Ingredient("P", IronPlate(1))
           .Ingredient("S", IronNails(2))
           .Ingredient("H", Hammer)
@@ -397,12 +404,9 @@ public class FurnaceRecipeDefinitions : IExRecipeDefProvider {
           .OutputBlock("iiex:furnace-kilnhead")
       );
 
-  /// <summary>The kiln core's layout without its brick: <c>B</c> the two bricks, the trowel and the diagram, which is kept.</summary>
+  /// <summary>The kiln core's layout without its brick: <c>B</c> the two bricks and the diagram, which is kept.</summary>
   private static GridRecipeBuilder KilnCore(GridRecipeBuilder r) =>
-    r.Pattern("BT")
-      .Size(2, 1)
-      .Diagram("iiex:diagram-furnace-kiln")
-      .Ingredient("T", Trowel);
+    r.Pattern("B").Size(1, 1).Diagram("iiex:diagram-furnace-kiln");
 
   // Vanilla's fired fire-brick, the item behind `claybricks-good-fire`.
   private static Func<IngredientBuilder, IngredientBuilder> FireBrick(

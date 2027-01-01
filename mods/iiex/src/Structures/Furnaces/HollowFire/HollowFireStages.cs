@@ -36,6 +36,13 @@ internal static class HollowFireStages {
     int number
   ) => stage.RequireRefractory(domain, quantity, $"brick{number}");
 
+  public static ConstructionStage RequireMortar(
+    this ConstructionStage stage,
+    string domain,
+    int quantity
+  ) =>
+    stage.Require("game:mortar", quantity, $"{domain}:rcc-ingredient-mortar");
+
   public static ConstructionStage RequireChains(
     this ConstructionStage stage,
     string domain,

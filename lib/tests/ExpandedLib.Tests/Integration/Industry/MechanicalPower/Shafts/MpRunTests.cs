@@ -112,6 +112,35 @@ public class MpRunTests {
     Assert.Equal(1000f - 350f, net.Read(Key(2)).AvailableTorqueNm, 2);
   }
 
+  // Fails when the drive before any load is less a node's load, or a run with no drive reads one (mutants: RestTorque
+  // less Opposing; DriveNm read from AvailableTorque).
+  [Fact]
+  public void Read_TellsADriveItsLoadTakesWholeFromNone() {
+    var w = new TestWorld();
+    var held = Wire(
+      w,
+      (0, new DriveNode()),
+      (1, new LoadNode { Load = 1500f }),
+      (2, new LoadNode { Load = 1500f })
+    );
+    Seed(held, 0f);
+    var still = new TestWorld();
+    var bare = Wire(
+      still,
+      (0, new LoadNode { Load = 1500f }),
+      (1, new LoadNode())
+    );
+    Seed(bare, 0f);
+
+    held.OnTick(w.Accessor, 0.2f, w.Networks);
+    bare.OnTick(still.Accessor, 0.2f, still.Networks);
+
+    Assert.Equal(0f, held.Read(Key(1)).AvailableTorqueNm);
+    Assert.Equal(1000f, held.Read(Key(1)).DriveNm, 2);
+    Assert.Equal(0f, bare.Read(Key(1)).DriveNm);
+    Assert.Equal(0f, MpRunReading.None.DriveNm);
+  }
+
   // Fails when the drive is read at the run's present speed, which leaves a settled run offering only the reader's own draw.
   [Fact]
   public void Read_SettledRunOffersItsDriveHeadroom() {

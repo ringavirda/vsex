@@ -357,14 +357,15 @@ public partial class BlockMoltenCanal
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1
   ) {
-    // Reads BE state ahead of base.OnBlockBroken, which calls RemoveNode and tears the network down.
+    // The entity is gone after the base call.
     var spills = MoltenSpill.LiquidAt(world, [pos]);
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+
     if (spills.Count > 0)
       ExSounds.PlayAt(world, pos, ExSounds.Sizzle);
-
-    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
-
-    MoltenSpill.Land(world, spills);
+    MoltenSpill.Land(world, spills, byPlayer?.PlayerUID ?? "");
   }
 
   public override ItemStack[] GetDrops(
@@ -375,7 +376,6 @@ public partial class BlockMoltenCanal
   ) {
     var drops = base.GetDrops(world, pos, byPlayer, dropQuantityMultiplier);
 
-    // Reads cached state from the still-alive BE; the network is already torn down here.
     if (world.BlockAccessor.GetBlockEntity(pos) is BlockEntityMoltenCanal be) {
       var solidifiedDrop = be.GetSolidifiedDrop(world);
       if (solidifiedDrop != null)

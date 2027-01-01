@@ -1,9 +1,9 @@
 [
   {
     "name": "Coke Oven Core",
-    "ingredientPattern": "BBB,BHB,BBB",
+    "ingredientPattern": "BHB,BMB",
     "width": 3,
-    "height": 3,
+    "height": 2,
     "output": {
       "type": "block",
       "code": "iiex:furnace-cokeovencore-n"
@@ -12,6 +12,11 @@
       "B": {
         "type": "item",
         "code": "game:burnedbrick-fire",
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
         "quantity": 1
       },
       "H": {
@@ -23,9 +28,9 @@
   },
   {
     "name": "Coke Oven Core (Refractory Brick)",
-    "ingredientPattern": "BBB,BHB,BBB",
+    "ingredientPattern": "BHB,BMB",
     "width": 3,
-    "height": 3,
+    "height": 2,
     "output": {
       "type": "block",
       "code": "iiex:furnace-cokeovencore-n"
@@ -40,6 +45,11 @@
           "tier2",
           "tier3"
         ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
         "quantity": 1
       },
       "H": {
@@ -51,7 +61,7 @@
   },
   {
     "name": "Charge Lid",
-    "ingredientPattern": "_P_,BSB,_H_",
+    "ingredientPattern": "MP_,BSB,_H_",
     "width": 3,
     "height": 3,
     "output": {
@@ -63,6 +73,11 @@
         "type": "item",
         "code": "game:refractorybrick-fired-tier3",
         "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
       },
       "P": {
         "type": "item",

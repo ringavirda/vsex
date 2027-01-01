@@ -173,12 +173,12 @@ public class OfficeTableChangeTests {
 
   private static void Deny(TestWorld world) =>
     world
-      .World.Claims.TryAccess(
+      .World.Claims.TestAccess(
         Arg.Any<IPlayer>(),
         Arg.Any<BlockPos>(),
         Arg.Any<EnumBlockAccessFlags>()
       )
-      .Returns(false);
+      .Returns(EnumWorldAccessResponse.LandClaimed);
 
   private static void Crowd(TestWorld world, TestPlayer player) =>
     world

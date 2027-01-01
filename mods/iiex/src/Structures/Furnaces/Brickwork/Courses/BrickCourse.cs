@@ -112,19 +112,35 @@ public static class BrickCourse {
     ];
   }
 
-  /// <summary>The bounding rectangle of the rectangular course holding <paramref name="start"/>, or null when that course is no rectangle of 2 x 2 or more or is wider than <see cref="Reach"/>.</summary>
+  /// <summary>The bounding rectangle of the rectangular course holding <paramref name="start"/>, or null when <see cref="RectOf(IReadOnlyCollection{BlockPos})"/> gives none or the course is wider than <see cref="Reach"/>.</summary>
   /// <param name="start">A member cell; the search runs in its horizontal plane.</param>
   /// <param name="member">Whether the cell at a position is a brick of the course.</param>
   public static CourseRect? RectOf(BlockPos start, Func<BlockPos, bool> member) {
     List<BlockPos>? course = Find(start, member);
-    if (course == null || Outline(course) == null)
+    return course == null ? null : RectOf(course);
+  }
+
+  /// <summary>The bounding rectangle of a course whose outline is whole but for openings one cell wide; a corner is no opening.</summary>
+  /// <param name="course">A course from <see cref="Find"/>.</param>
+  /// <returns>Null when the rectangle is under 2 x 2, or lacks a corner or two outline cells side by side.</returns>
+  public static CourseRect? RectOf(IReadOnlyCollection<BlockPos> course) {
+    if (course.Count == 0)
       return null;
-    return new CourseRect(
+    CourseRect box = new(
       course.Min(p => p.X),
       course.Min(p => p.Z),
       course.Max(p => p.X),
       course.Max(p => p.Z)
     );
+    HashSet<(int, int)> cells = [.. course.Select(p => (p.X, p.Z))];
+    bool IsOpening(BlockPos p) =>
+      p.X > box.X0 && p.X < box.X1
+        ? cells.Contains((p.X - 1, p.Z)) && cells.Contains((p.X + 1, p.Z))
+        : p.Z > box.Z0
+          && p.Z < box.Z1
+          && cells.Contains((p.X, p.Z - 1))
+          && cells.Contains((p.X, p.Z + 1));
+    return Outline(course, IsOpening) == null ? null : box;
   }
 
   /// <summary>The bounding rectangle of the course holding <paramref name="start"/>, whether or not its outline is complete.</summary>

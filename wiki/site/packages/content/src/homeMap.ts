@@ -19,8 +19,9 @@ export function leadPicture(html: string): string | null {
 }
 
 /**
- * Sets `picture` on each page of `index` that shows one. A guide page with none stands for the page `strip` names
- * for it, and takes that page's picture, or the image itself where `strip` gives a public path.
+ * Sets `picture` on each page of `index` that shows one. A guide page that `strip` names takes the picture of the page
+ * given there, or the image itself where `strip` gives a public path, and not the first one it shows, which is often
+ * the icon of an item it asks for.
  *
  * @param index The key's index; its pages are changed in place.
  * @param strip Guide page name to the slug of the page whose picture stands for it, or to a public image path
@@ -40,7 +41,6 @@ export function placePictures(index: PageIndex, strip: Record<string, string>, r
       errors.push(`${rel}: strip names ${name}, which is no guide page`);
       continue;
     }
-    if (guide.picture !== undefined) continue;
     const picture = target.startsWith("/") ? target : index.pages.find((page) => page.slug === target)?.picture;
     if (picture === undefined) errors.push(`${rel}: strip gives ${name} the page ${target}, which has no picture`);
     else guide.picture = picture;

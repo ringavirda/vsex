@@ -173,6 +173,30 @@ public class HandbookSectionsTests : IDisposable {
     );
   }
 
+  // Fails when a comma is a part of its own, which can start a line of the page (mutant: Separated yielding ", "
+  // between the parts).
+  [Fact]
+  public void A_comma_stays_with_the_part_before_it() {
+    _world.RegisterItem("game:chisel-iron").Tool = EnumTool.Chisel;
+    _world.RegisterItem("game:hammer-iron").Tool = EnumTool.Hammer;
+
+    HandbookSection built = HandbookSections.BuiltInPlace(
+      _world.World,
+      Machine(s =>
+        s.Stage(_ => { })
+          .Stage(x => x.Tool("game:chisel-*").Require("game:rod-iron", 1))
+      )
+    )!;
+
+    Assert.Collection(
+      built.Lines[0],
+      label => Assert.IsType<TextPart>(label),
+      rod => Assert.EndsWith("], ", Assert.IsType<StackPart>(rod).Text),
+      chisel => Assert.EndsWith("], ", Assert.IsType<TextPart>(chisel).Text),
+      hammer => Assert.EndsWith("]", Assert.IsType<TextPart>(hammer).Text)
+    );
+  }
+
   // Fails when a declared off-hand tool reads through the tool line, or the main-hand tool is dropped.
   [Fact]
   public void A_declared_off_hand_tool_is_listed_after_the_tool_in_its_own_line() {
@@ -190,6 +214,73 @@ public class HandbookSectionsTests : IDisposable {
         + $"{OffHandLine}[exlib:construction-toolkind-hammer]",
       page[1]
     );
+  }
+
+  // Fails when the machine's page leaves its refits out, or the diagram's page the bill by stage with its tools.
+  [Fact]
+  public void A_refit_is_named_on_the_machines_page_and_billed_by_stage_on_its_diagrams() {
+    Block machine = Machine(s =>
+      s.Stage(_ => { })
+        .Refit(
+          "stub:hood",
+          "smoke",
+          "stub:diagram-hood",
+          r =>
+            r.Stage(x => x.RequireMetalPlate("stub", 2).Tool("wrench"))
+              .Stage(x => x.RequireMetalPlate("stub", 1))
+        )
+    );
+    _world.Register(machine);
+    Item diagram = _world.RegisterItem("stub:diagram-hood");
+
+    string[] page = Page(machine);
+    string[] bill = HandbookText.Lines(
+      _world.ClientApi,
+      new ItemStack(diagram)
+    );
+
+    int refits = Array.IndexOf(page, "exlib:handbook-refits");
+    Assert.True(refits >= 0, string.Join(" / ", page));
+    Assert.Contains("stub:refit-hood", page[refits + 1]);
+    Assert.True(bill.Length > 4, string.Join(" / ", bill));
+    Assert.True(
+      bill[0] == "exlib:handbook-refitbill",
+      string.Join(" / ", bill)
+    );
+    Assert.StartsWith("stub:refit-hood (", bill[1]);
+    Assert.StartsWith($"{StageKey}[1]: {Stack}[2,{Plate}], ", bill[2]);
+    Assert.Contains("wrench", bill[2]);
+    Assert.Equal($"{StageKey}[2]: {Stack}[1,{Plate}]", bill[3]);
+    Assert.Equal(
+      $"exlib:handbook-builtinplace-total: {Stack}[3,{Plate}]",
+      bill[4]
+    );
+  }
+
+  // Fails when the machine's page names a refit whose diagram the running release withholds, or drops the one beside
+  // it (mutant: the withheld filter dropped).
+  [Fact]
+  public void A_refit_with_a_withheld_diagram_is_not_named() {
+    using var scope = new ReleaseScope();
+    ExReleases.Declare("stub", "alpha", ["alpha", "later"]);
+    ExDefinitions.RegisterItem(
+      ExItemDef.Create("stub", "diagram-hood").Release("later")
+    );
+    static void Stage(ConstructionRefit r) =>
+      r.Stage(x => x.RequireMetalPlate("stub", 1));
+    Block Rig(params string[] refits) =>
+      Machine(s => {
+        s.Stage(_ => { });
+        foreach (string refit in refits)
+          s.Refit($"stub:{refit}", refit, $"stub:diagram-{refit}", Stage);
+      });
+
+    string[] both = Page(Rig("hood", "stack"));
+
+    Assert.Contains("exlib:handbook-refits", both);
+    Assert.Contains(both, l => l.Contains("stub:refit-stack"));
+    Assert.DoesNotContain(both, l => l.Contains("stub:refit-hood"));
+    Assert.DoesNotContain("exlib:handbook-refits", Page(Rig("hood")));
   }
 
   // Fails when a stage that takes nothing loses its row: stage 3 would be numbered 2.

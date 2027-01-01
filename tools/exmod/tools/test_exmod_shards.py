@@ -18,8 +18,8 @@ TESTS = ["Mod.Tests.Law.A", "Mod.Tests.Law.B", "Mod.Tests.Law.C", "Mod.Tests.Law
          "Mod.Tests.Rows.Other", "Mod.Tests.Lone.Only", "Mod.Tests.LawTwo.X", "Mod.Tests.LawTwo.Y"]
 
 # A dotnet that knows TESTS (display names; a name's fully qualified name is the part before `(`). `vstest <dll>
-# --ListFullyQualifiedTests --ListTestsTargetPath:<file> [--TestCaseFilter:<f>]` writes the distinct fully qualified
-# names the filter selects, appending its argv to TEST_LISTS; TEST_LIST_FAIL makes it exit 1 writing nothing.
+# --ListTests [--TestCaseFilter:<f>]` prints the display names the filter selects, and TEST_LIST_EXTRA, appending its
+# argv to TEST_LISTS; TEST_LIST_FAIL makes it exit 1 writing nothing.
 # `test ... [--filter <f>]` evaluates f (terms <Property>[!]~|=<value>, `\` escapes, `&`, `|` and parentheses), appends
 # its argv to TEST_ARGV, writes the trx its logger names (every test 1 s) and prints the VSTest summary, failing the
 # test TEST_FAIL names. `vstest <dll> --TestCaseFilter:<f> --ResultsDirectory:<d> --logger:trx;LogFileName=<n>` runs the
@@ -84,7 +84,7 @@ def select(f):
 def opt(prefix):
     return ([x[len(prefix):] for x in a if x.startswith(prefix)] or [""])[0]
 
-if a[:1] == ["vstest"] and "--ListFullyQualifiedTests" not in a:
+if a[:1] == ["vstest"] and "--ListTests" not in a:
     f, rd, lg = opt("--TestCaseFilter:"), opt("--ResultsDirectory:"), opt("--logger:trx;LogFileName=")
     open(os.environ["TEST_REMOTE"], "a").write(json.dumps({"argv": a, "cwd": os.getcwd(), "game": os.environ.get("VINTAGE_STORY"),
                                                           "docs": os.environ.get("EXDOCS_ROOT")}) + "\n")
@@ -98,13 +98,10 @@ elif a[:1] == ["vstest"]:
     if os.environ.get("TEST_LIST_FAIL"):
         print("listing failed")
         sys.exit(1)
-    target = [x.split(":", 1)[1] for x in a if x.startswith("--ListTestsTargetPath:")][0]
-    f = ([x.split(":", 1)[1] for x in a if x.startswith("--TestCaseFilter:")] or [""])[0]
-    names = []
-    for n in select(f):
-        if n.split("(")[0] not in names:
-            names.append(n.split("(")[0])
-    open(target, "w").write("".join(n + "\n" for n in names))
+    f = opt("--TestCaseFilter:")
+    names = select(f) + [x for x in [os.environ.get("TEST_LIST_EXTRA")] if x]
+    print("The following Tests are available:" if names else "No test matches the given testcase filter `%%s` in a.dll" %% f)
+    print("".join("    " + n + "\n" for n in names))
     sys.exit(0)
 elif a[:1] != ["test"]:
     sys.exit(0)
@@ -328,6 +325,52 @@ class ShardRunTests(unittest.TestCase):
         self.assertEqual(2, len(r.runs), r.out)
         self.assertRegex(r.out, r"PASS  1\.22/A\.Tests\s+3 tests in 2 shards")
         self.assertIn("FullyQualifiedName=Mod.Tests.Rows.Case", " ".join(r.filters()))
+
+    def test_the_rows_a_display_name_term_selects_run_in_a_shard(self):
+        # Fails when the listing asks `--ListFullyQualifiedTests`, which knows no DisplayName: rows a and b then run nowhere.
+        r = Run(r"'-Filter', 'FullyQualifiedName~.Law.|DisplayName~row: a|DisplayName~row: b', '-Shards', '2'")
+        self.assertRegex(r.out, r"PASS  1\.22/A\.Tests\s+7 tests in 2 shards")
+        self.assertEqual(1, sum("FullyQualifiedName~Mod.Tests.Rows." in f for f in r.filters()), r.out)
+
+    def test_a_listed_test_no_shard_runs_fails_the_run_and_is_named(self):
+        # Fails when Set-ExmodTestsNotRun is not called: the run then passes.
+        r = Run(self.LAW, {"TEST_LIST_EXTRA": "Mod.Tests.Rows.Case(row: lost)"})
+        self.assertIn("1.22/A.Tests: 1 of 6 selected test(s) did not run", r.out)
+        self.assertIn("Mod.Tests.Rows.Case(row: lost): selected, and run by no test host", r.out)
+        self.assertRegex(r.out, r"FAIL  1\.22/A\.Tests")
+        self.assertIn("1 test run(s) failed", r.out)
+
+    def test_the_tests_not_run_are_told_by_name_and_count(self):
+        # Fails when a name counts once however often it is listed (`twice`), when a bare theory asks for its own name
+        # (`Free`), or when a character the console changed is compared (`mark`).
+        body = ("$l = @('N.C.twice(a)', 'N.C.twice(a)', 'N.C.Free', 'N.C.mark(x\u00b7)', 'N.C.gone'); "
+                "$r = @('N.C.twice(a)', 'N.C.Free(1)', 'N.C.mark(x?)', 'N.C.other'); "
+                "Write-Host \"LOST $(@(Get-ExmodTestsNotRun $l $r) -join ' ')\"; return")
+        self.assertIn("LOST N.C.twice(a) N.C.gone\n", Run("", body=body).out)
+
+    def test_a_display_name_that_is_not_its_methods_runs_one_host(self):
+        # Fails when such a name is taken for a method: a shard's filter then selects nothing.
+        r = Run(self.LAW, {"TEST_LIST_EXTRA": "a name of its own"})
+        self.assertIn("'a name of its own' does not begin with its method's name", r.out)
+        self.assertEqual(["FullyQualifiedName~.Law."], r.filters())
+
+    def test_a_row_the_filter_names_and_no_test_has_fails_the_run(self):
+        # Fails when Get-ExmodDeadNames is not asked, or takes one of several terms that matched for all of them.
+        for more, code in (("", "0"), (r"|DisplayName~row: gone\)", "1")):
+            for shards in ("1", "2"):
+                r = Run(r"'-Filter', 'FullyQualifiedName~.Law.|DisplayName~row: a\)" + more + f"', '-Shards', '{shards}'")
+                self.assertEqual(more != "", "no test that ran has 'row: gone)' in its name" in r.out, r.out)
+                self.assertNotIn("'row: a)'", r.out)
+                self.assertEqual(code == "0", "All 1 test run(s) passed." in r.out)
+
+    def test_a_parked_row_the_filter_names_fails_the_run_and_says_so(self):
+        # Fails when the line leaves out that the setup is parked.
+        def prepare(d, repo):
+            touch(os.path.join(d, "parked.txt"), "some rows: a\n")
+            return {"EXMOD_PARKED": os.path.join(d, "parked.txt")}
+        r = Run(r"'-Filter', 'FullyQualifiedName~.Law.|DisplayName~row: a\)'", prepare=prepare)
+        self.assertIn("no test that ran has 'row: a)' in its name: the setup is parked", r.out)
+        self.assertNotIn("All 1 test run(s) passed.", r.out)
 
     def test_a_filter_that_selects_one_test_runs_as_one_host_under_that_filter(self):
         # Fails when one listed method still shards: the host then runs under a shard filter.

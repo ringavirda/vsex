@@ -1057,7 +1057,8 @@ internal static class ViewGates {
     );
   }
 
-  // The unit normal, in the shape's frame, of the box side under SheetVoxels; null when no side is.
+  // The unit normal, in the shape's frame, of the box side under SheetVoxels; null when no side is, or when two sides
+  // are the thinnest alike: a square rod has no broad face.
   private static Vec3d? SheetNormal(ViewGroup group) {
     double[] side =
     [
@@ -1066,7 +1067,10 @@ internal static class ViewGates {
       group.Box.To.Z - group.Box.From.Z,
     ];
     int thin = Array.IndexOf(side, side.Min());
-    return side[thin] < SheetVoxels ? group.Box.Axes[thin] : null;
+    return
+      side[thin] < SheetVoxels && side.Count(s => s - side[thin] < 0.01) == 1
+      ? group.Box.Axes[thin]
+      : null;
   }
 
   // Degrees between a sheet's held normal and the line of sight, either face toward it. Third person looks along the

@@ -63,7 +63,7 @@ public static class BreakLaw {
       );
       if (itself != null)
         findings.Add(
-          $"{broken.Key} broken at stage {itself.Stage} refunds its paid stages and also drops "
+          $"{broken.Key} broken at {(itself.Refit is { } refit ? $"refit {refit} " : "")}stage {itself.Stage} refunds its paid stages and also drops "
             + "its own code"
         );
       StructureBreaks.Spawn? filler = broken.FirstOrDefault(s =>

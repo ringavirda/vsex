@@ -1,0 +1,2447 @@
+{
+  "schema": 1,
+  "stages": [
+    {
+      "name": "bed",
+      "elements": [ "S1Bed" ]
+    },
+    {
+      "name": "walls",
+      "elements": [ "S2Walls" ]
+    },
+    {
+      "name": "soles",
+      "elements": [ "S3Soles" ]
+    },
+    {
+      "name": "bearings",
+      "elements": [ "S4Bearings" ]
+    },
+    {
+      "name": "driveshaft",
+      "elements": [ "S5Caps", "S5Drive" ]
+    },
+    {
+      "name": "crank",
+      "elements": [ "S6Caps", "S6Crank" ]
+    },
+    {
+      "name": "frames",
+      "elements": [ "S7Frames" ]
+    },
+    {
+      "name": "gears",
+      "elements": [ "S8Pinion", "S8Wheel" ]
+    },
+    {
+      "name": "guides",
+      "elements": [ "S9Guides", "S9Rails" ]
+    },
+    {
+      "name": "rods",
+      "elements": [ "S10Rods", "S10Cross" ]
+    },
+    {
+      "name": "deck",
+      "elements": [ "S11Deck" ]
+    },
+    {
+      "name": "pistons",
+      "elements": [ "S12Pistons" ]
+    },
+    {
+      "name": "barrels",
+      "elements": [ "S13Barrels" ]
+    },
+    {
+      "name": "covers",
+      "elements": [ "S14Covers" ]
+    },
+    {
+      "name": "chest",
+      "elements": [ "S15Chest" ]
+    }
+  ],
+  "cells": [
+    {
+      "at": [ 0, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 10, 9, 0, 15, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 10, 9, 0, 15, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 0, -1 ],
+      "collision": [
+        {
+          "box": [ 8, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 8, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 8, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 8, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 8, 0, 7, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 8, 0, 7, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 8, 0, 7, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 8, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 4, 9, 0, 9, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 4, 9, 0, 9, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 9, 0, 3, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 9, 0, 3, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 14, 9, 0, 16, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "crank"
+        },
+        {
+          "box": [ 14, 9, 0, 16, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 0, 0 ],
+      "collision": [
+        {
+          "box": [ 8, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "bearings"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 11, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 8, 10, 4, 13, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 3, 9, 4, 16, 16, 16 ],
+          "stage": "crank",
+          "until": "gears"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        },
+        {
+          "box": [ 2, 3, 0, 8, 26, 23 ],
+          "stage": "gears"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 8, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "bearings"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 11, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 8, 10, 4, 13, 15, 16 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 3, 9, 4, 16, 16, 16 ],
+          "stage": "crank",
+          "until": "gears"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "crank"
+        },
+        {
+          "box": [ 2, 3, 0, 8, 26, 23 ],
+          "stage": "gears"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 0, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 10, 10, 0, 15, 15, 3 ],
+          "stage": "bearings",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 10, 10, 0, 15, 15, 3 ],
+          "stage": "bearings",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 0, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 4, 10, 0, 9, 15, 3 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 8, 0, 9, 15, 4 ],
+          "stage": "crank",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 4, 10, 0, 9, 15, 3 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 8, 0, 9, 15, 4 ],
+          "stage": "crank",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 0, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 10, 0, 3, 15, 3 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 15, 16 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 10, 0, 3, 15, 3 ],
+          "stage": "bearings",
+          "until": "crank"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 15, 16 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 0, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 14, 10, 0, 16, 15, 3 ],
+          "stage": "bearings",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 4, 16 ],
+          "until": "walls"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "frames"
+        },
+        {
+          "box": [ 14, 10, 0, 16, 15, 3 ],
+          "stage": "bearings",
+          "until": "frames"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 0, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 16, 5, 16 ],
+          "until": "bearings"
+        },
+        {
+          "box": [ 8, 3, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 8, 3, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "bearings"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 15, 16 ],
+          "stage": "bearings",
+          "until": "gears"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        },
+        {
+          "box": [ 3, 4, 4, 8, 12, 12 ],
+          "stage": "gears"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 16, 5, 16 ],
+          "until": "bearings"
+        },
+        {
+          "box": [ 8, 3, 0, 16, 10, 16 ],
+          "stage": "walls",
+          "until": "soles"
+        },
+        {
+          "box": [ 8, 3, 0, 16, 12, 16 ],
+          "stage": "soles",
+          "until": "bearings"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 15, 16 ],
+          "stage": "bearings",
+          "until": "gears"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "frames"
+        },
+        {
+          "box": [ 3, 4, 4, 8, 12, 12 ],
+          "stage": "gears"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -5, 0, 1 ],
+      "attachFaces": "nswud",
+      "collision": [
+        {
+          "box": [ 3, 4, 0, 16, 8, 16 ],
+          "stage": "bearings",
+          "until": "driveshaft"
+        },
+        {
+          "box": [ 0, 0, 0, 19, 4, 16 ]
+        },
+        {
+          "box": [ 0, 4, 2, 19, 12, 14 ],
+          "stage": "driveshaft"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 3, 4, 0, 16, 8, 16 ],
+          "stage": "bearings",
+          "until": "driveshaft"
+        },
+        {
+          "box": [ 0, 0, 0, 19, 4, 16 ]
+        },
+        {
+          "box": [ 0, 4, 2, 19, 12, 14 ],
+          "stage": "driveshaft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 1, -1 ],
+      "collision": [
+        {
+          "box": [ 8, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 8, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 9, 15, 8, 14 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 11, 8, 0, 14, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 8, 0, 14, 16, 16 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 9, 15, 8, 14 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 11, 8, 0, 14, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 8, 0, 14, 16, 16 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 9, 16, 8, 14 ],
+          "stage": "crank",
+          "until": "guides"
+        },
+        {
+          "box": [ 5, 8, 0, 8, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 9, 16, 8, 14 ],
+          "stage": "crank",
+          "until": "guides"
+        },
+        {
+          "box": [ 5, 8, 0, 8, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 9, 16, 3, 14 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 8, 0, 2, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 9, 16, 3, 14 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 8, 0, 2, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 9, 16, 3, 14 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 15, 8, 0, 16, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 9, 16, 3, 14 ],
+          "stage": "crank",
+          "until": "rods"
+        },
+        {
+          "box": [ 15, 8, 0, 16, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 8, 0, 16, 16, 16 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 1, 0 ],
+      "collision": [
+        {
+          "box": [ 3, 0, 9, 16, 3, 14 ],
+          "stage": "crank",
+          "until": "guides"
+        },
+        {
+          "box": [ 9, 8, 0, 12, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 3, 0, 9, 16, 3, 14 ],
+          "stage": "crank",
+          "until": "guides"
+        },
+        {
+          "box": [ 9, 8, 0, 12, 16, 16 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 1, 1 ],
+      "collision": [
+        {
+          "box": [ 11, 0, 0, 14, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 11, 0, 0, 14, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 1, 1 ],
+      "collision": [
+        {
+          "box": [ 5, 0, 0, 8, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 5, 0, 0, 8, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 1, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 2, 16, 14 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 2, 10, 2, 16, 16, 6 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 2, 16, 14 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 2, 10, 2, 16, 16, 6 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 1, 1 ],
+      "collision": [
+        {
+          "box": [ 15, 0, 0, 16, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 15, 0, 0, 16, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 1, 1 ],
+      "collision": [
+        {
+          "box": [ 9, 0, 0, 12, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 9, 0, 0, 12, 16, 14 ],
+          "stage": "frames",
+          "until": "guides"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "guides"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 2, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 2, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 2, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 2, -1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 2, -1 ],
+      "collision": [
+        {
+          "box": [ 8, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 8, 0, 7, 16, 16, 16 ],
+          "stage": "frames"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 11, 0, 0, 14, 15, 16 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 11, 15, 5 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 14, 16, 16 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 11, 0, 0, 14, 15, 16 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 11, 15, 5 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 14, 16, 16 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 5, 0, 0, 8, 15, 16 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 11, 0, 16, 15, 4 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 5, 0, 0, 8, 15, 16 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 11, 0, 16, 15, 4 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 2, 15, 16 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 2, 0, 0, 16, 15, 5 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 2, 15, 16 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 2, 0, 0, 16, 15, 5 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 15, 0, 0, 16, 15, 16 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 15, 15, 5 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 15, 0, 0, 16, 15, 16 ],
+          "stage": "frames",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 15, 15, 5 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "rods"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 2, 0 ],
+      "collision": [
+        {
+          "box": [ 9, 0, 0, 12, 15, 16 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 12, 12, 0, 16, 15, 4 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 9, 0, 0, 12, 15, 16 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 12, 12, 0, 16, 15, 4 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 2, 1 ],
+      "collision": [
+        {
+          "box": [ 11, 0, 0, 14, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 2, 11, 15, 7 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 11, 16, 7 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 11, 0, 0, 14, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 2, 11, 15, 7 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 11, 16, 7 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 2, 1 ],
+      "collision": [
+        {
+          "box": [ 5, 0, 0, 8, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 11, 3, 16, 15, 7 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 5, 0, 0, 8, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 11, 3, 16, 15, 7 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 2, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 2, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 2, 0, 2, 16, 15, 7 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 2, 0, 0, 16, 15, 7 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 2, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 2, 0, 2, 16, 15, 7 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 2, 0, 0, 16, 15, 7 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 2, 1 ],
+      "collision": [
+        {
+          "box": [ 15, 0, 0, 16, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 2, 15, 15, 7 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 15, 15, 7 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 15, 0, 0, 16, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 2, 15, 15, 7 ],
+          "stage": "guides",
+          "until": "rods"
+        },
+        {
+          "box": [ 0, 0, 0, 15, 15, 7 ],
+          "stage": "rods",
+          "until": "deck"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 2, 1 ],
+      "collision": [
+        {
+          "box": [ 9, 0, 0, 12, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 12, 12, 3, 16, 15, 7 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 9, 0, 0, 12, 15, 10 ],
+          "stage": "frames",
+          "until": "deck"
+        },
+        {
+          "box": [ 12, 12, 3, 16, 15, 7 ],
+          "stage": "guides",
+          "until": "deck"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "deck"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 3, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 10, 3, 16, 13 ],
+          "stage": "rods",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 14, 2, 11, 16, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 10, 3, 16, 13 ],
+          "stage": "rods",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 14, 2, 11, 16, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 3, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 2, 2, 16, 16, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 2, 2, 16, 16, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 3, 0 ],
+      "collision": [
+        {
+          "box": [ 10, 0, 10, 13, 6, 13 ],
+          "stage": "rods",
+          "until": "barrels"
+        },
+        {
+          "box": [ 2, 2, 2, 16, 6, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 10, 0, 10, 13, 6, 13 ],
+          "stage": "rods",
+          "until": "barrels"
+        },
+        {
+          "box": [ 2, 2, 2, 16, 6, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 3, 0 ],
+      "collision": [
+        {
+          "box": [ 4, 0, 10, 7, 6, 13 ],
+          "stage": "rods",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 2, 2, 15, 6, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 4, 0, 10, 7, 6, 13 ],
+          "stage": "rods",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 2, 2, 15, 6, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 3, 0 ],
+      "collision": [
+        {
+          "box": [ 12, 2, 4, 16, 6, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 12, 2, 4, 16, 6, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 3, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 14, 0, 10, 16, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 14, 0, 10, 16, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 3, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 2, 0, 16, 16, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 2, 0, 16, 16, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 3, 1 ],
+      "collision": [
+        {
+          "box": [ 3, 2, 0, 16, 6, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 3, 2, 0, 16, 6, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 3, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 2, 0, 14, 6, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 2, 0, 14, 6, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 3, 1 ],
+      "collision": [
+        {
+          "box": [ 13, 2, 0, 16, 6, 3 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 13, 2, 0, 16, 6, 3 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 7 ],
+          "stage": "barrels"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 4, 0 ],
+      "attachFaces": "neu",
+      "collision": [
+        {
+          "box": [ 0, 0, 2, 11, 1, 16 ],
+          "stage": "pistons",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 13, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 2, 11, 1, 16 ],
+          "stage": "pistons",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 13, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 4, 0 ],
+      "collision": [
+        {
+          "box": [ 8, 0, 2, 16, 1, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 8, 0, 2, 16, 1, 16 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 4, 0 ],
+      "collision": [
+        {
+          "box": [ 1, 0, 1, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 1, 0, 1, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 4, 0 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 1, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 1, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 4, 0 ],
+      "collision": [
+        {
+          "box": [ 11, 0, 3, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 10, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 11, 0, 3, 16, 2, 16 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 10, 0, 1, 16, 4, 16 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 16 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ 0, 4, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 10, 1, 5 ],
+          "stage": "pistons",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 13, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 10, 1, 5 ],
+          "stage": "pistons",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 13, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -1, 4, 1 ],
+      "collision": [
+        {
+          "box": [ 9, 0, 0, 16, 1, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 2, 6 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 9, 0, 0, 16, 1, 5 ],
+          "stage": "pistons",
+          "until": "barrels"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 2, 6 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -2, 4, 1 ],
+      "collision": [
+        {
+          "box": [ 2, 0, 0, 16, 2, 6 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 2, 0, 0, 16, 2, 6 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -3, 4, 1 ],
+      "collision": [
+        {
+          "box": [ 0, 0, 0, 15, 2, 6 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 0, 0, 0, 15, 2, 6 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 4, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 0, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "at": [ -4, 4, 1 ],
+      "collision": [
+        {
+          "box": [ 12, 0, 0, 16, 2, 4 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 10, 0, 0, 16, 3, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "selection": [
+        {
+          "box": [ 12, 0, 0, 16, 2, 4 ],
+          "stage": "barrels",
+          "until": "covers"
+        },
+        {
+          "box": [ 10, 0, 0, 16, 3, 6 ],
+          "stage": "covers",
+          "until": "chest"
+        },
+        {
+          "box": [ 8, 0, 0, 16, 16, 7 ],
+          "stage": "chest"
+        }
+      ],
+      "pinned": true
+    }
+  ]
+}

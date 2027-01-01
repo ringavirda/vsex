@@ -220,6 +220,113 @@
   color: var(--accent-2);
 }
 
+/* A long need: a row a thing, in columns shared by every group of the list. */
+.need.tabled {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.need .need-group {
+  margin: 0.9rem 0 0.15rem;
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.need .need-note {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.92em;
+}
+
+.need .need-list {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.94em;
+  line-height: 1.35;
+}
+
+.need .need-list :is(th, td) {
+  box-sizing: border-box;
+  width: auto;
+  padding: 0.1rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.need .need-list :is(th, td):nth-child(1) {
+  width: 33%;
+}
+
+.need .need-list :is(th, td):nth-child(2) {
+  width: 6rem;
+  padding-right: 0.85rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A table without a fourth column gives the third its room. */
+.need .need-list :is(th, td):nth-child(3):where(:not(:last-child)) {
+  width: 30%;
+  padding-right: 0.6rem;
+}
+
+.need .need-list td:nth-child(n + 3) {
+  font-size: 0.93em;
+}
+
+.need .need-list td:nth-child(2) {
+  color: var(--heading);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.need .need-list th {
+  color: var(--muted);
+  font-size: 0.88em;
+  font-weight: 400;
+}
+
+/* In the flow at no height: the first row sets the columns of a fixed table. */
+.need .need-list.unnamed th {
+  padding-block: 0;
+  border: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+.need .need-list tbody tr,
+.need .need-list tbody tr:nth-child(even) {
+  background: none;
+}
+
+.need .need-list td:first-child {
+  position: relative;
+  height: 1.9rem;
+  padding-left: 2.4rem;
+}
+
+.need .need-list th:first-child {
+  padding-left: 2.4rem;
+}
+
+.need .need-list td:first-child .item {
+  display: inline;
+}
+
+.need .need-list td:first-child .pic {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  translate: 0 -50%;
+}
+
 .pair {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -240,6 +347,12 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--surface);
+}
+
+@media (min-width: 701px) {
+  .guide-steps .steps > li:not(:has(> .side)) {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+  }
 }
 
 .guide-steps .steps > li::before {
@@ -538,6 +651,54 @@ kbd {
   .turn {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  .need .need-list thead {
+    display: none;
+  }
+
+  .need .need-list,
+  .need .need-list tbody {
+    display: block;
+  }
+
+  .need .need-list tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .need .need-list tr > td {
+    width: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+    border: 0;
+  }
+
+  .need .need-list tr > td:nth-child(1) {
+    width: auto;
+    height: auto;
+    min-height: 1.75rem;
+    align-content: center;
+  }
+
+  .need .need-list tr > td:nth-child(2) {
+    width: auto;
+    padding-right: 0;
+    align-content: center;
+  }
+
+  .need .need-list tr > td:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    width: auto;
+    padding-left: 2.4rem;
+  }
+
+  .need .need-list td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--muted);
   }
 
   .guide-steps .steps > li {

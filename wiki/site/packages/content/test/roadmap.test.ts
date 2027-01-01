@@ -421,7 +421,7 @@ describe("roadmap by release", () => {
 });
 
 describe("roadmap item pages", () => {
-  function roadmapOf(pages: Record<string, string | undefined>, release = "alpha"): Roadmap {
+  function roadmapOf(pages: Record<string, string | undefined>): Roadmap {
     const errors: string[] = [];
     const parsed = parseRoadmap(
       JSON.stringify({
@@ -430,7 +430,7 @@ describe("roadmap item pages", () => {
           {
             title: "The shop",
             summary: "Machines.",
-            release,
+            release: "alpha",
             items: Object.entries(pages).map(([name, page]) => ({ name, state: "planned", page }))
           }
         ]
@@ -442,38 +442,13 @@ describe("roadmap item pages", () => {
     return parsed as Roadmap;
   }
 
-  // Fails if an alpha item's page on the Coming next side goes unreported, or a beta item's is reported.
-  it("is an error for an alpha item whose page is on the Coming next side only", () => {
+  // Fails if a page the key does not answer is accepted, or one it answers or an item with no page is reported.
+  it("is an error for a page the key does not answer, and not for an item with no page", () => {
     const errors: string[] = [];
     checkRoadmapPages(
-      roadmapOf({ Lathe: "machines/lathe", Planer: "blocks/forming/planer" }),
+      roadmapOf({ Lathe: "machines/lathe", Gone: "machines/gone", Plain: undefined }),
       SOURCE,
       new Set(["machines/lathe"]),
-      new Set(["blocks/forming/planer"]),
-      errors
-    );
-    expect(errors).toEqual([
-      `roadmap ${SOURCE}: stage 1 "The shop", item "Planer" is alpha but its page "blocks/forming/planer" is on the Coming next side`
-    ]);
-    const later: string[] = [];
-    checkRoadmapPages(
-      roadmapOf({ Planer: "blocks/forming/planer" }, "beta"),
-      SOURCE,
-      new Set(),
-      new Set(["blocks/forming/planer"]),
-      later
-    );
-    expect(later).toEqual([]);
-  });
-
-  // Fails if a page that no side answers is accepted, or an item with no page is reported.
-  it("is an error for a page that neither side answers, and not for an item with no page", () => {
-    const errors: string[] = [];
-    checkRoadmapPages(
-      roadmapOf({ Gone: "machines/gone", Plain: undefined }),
-      SOURCE,
-      new Set(["machines/lathe"]),
-      new Set(),
       errors
     );
     expect(errors).toEqual([
@@ -481,24 +456,15 @@ describe("roadmap item pages", () => {
     ]);
   });
 
-  // Fails if the build does not run the page check over the key's current and Coming next indexes.
-  it("fails the build for an alpha item whose page only the Coming next side has", async () => {
-    await mkdir(path.join(root, "wiki/pages/iiex/_generated"), { recursive: true });
-    await writeFile(
-      path.join(root, "wiki/pages/iiex/_generated/releases.json"),
-      JSON.stringify({ later: [] })
-    );
-    await mkdir(path.join(root, "wiki/pages/iiex-later"), { recursive: true });
-    await writeFile(path.join(root, "wiki/pages/iiex-later/Home.md"), "# Coming next\n\nLater.\n");
-    await writeFile(path.join(root, "wiki/pages/iiex-later/Planer.md"), "# Planer\n\nA planer.\n");
+  // Fails if the build does not run the page check over the key's index.
+  it("fails the build for an item whose page the key lacks", async () => {
     const stages = structuredClone(FIXTURE);
     (stages.stages[0]?.items[0] as { page?: string }).page = "Planer";
-    (stages.stages[2]?.items[0] as { page?: string }).page = "Planer";
     await fixtureFile(stages);
     await writeWiki({ "Home.md": "# Home\n\nIron.\n", "Roadmap.md": "# Roadmap\n\n::roadmap\n" });
     const { errors } = await buildIiex();
     expect(errors.filter((error) => error.includes("roadmap"))).toEqual([
-      `roadmap wiki/pages/iiex/roadmap.json: stage 1 "First fire", item "Charcoal pit" is alpha but its page "Planer" is on the Coming next side`
+      `roadmap wiki/pages/iiex/roadmap.json: stage 1 "First fire", item "Charcoal pit" names page "Planer", which no page answers`
     ]);
   });
 });

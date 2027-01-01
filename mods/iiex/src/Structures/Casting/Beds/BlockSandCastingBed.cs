@@ -288,11 +288,16 @@ public partial class BlockSandCastingBed
     float dropQuantityMultiplier = 1f
   ) {
     var spills = MoltenSpill.LiquidAt(world, [pos, .. FootprintPositions(pos)]);
-    (
-      world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySandCastingBed
-    )?.ShakeOutOnBreak();
+    List<(ItemStack Stack, BlockPos Cell)> castings =
+      (
+        world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySandCastingBed
+      )?.BreakHarvest() ?? [];
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
-    MoltenSpill.Land(world, spills);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    foreach ((ItemStack stack, BlockPos cell) in castings)
+      world.SpawnItemEntity(stack, cell.ToVec3d().Add(0.5, 0.6, 0.5));
+    MoltenSpill.Land(world, spills, byPlayer?.PlayerUID ?? "");
   }
 
   #region Drops

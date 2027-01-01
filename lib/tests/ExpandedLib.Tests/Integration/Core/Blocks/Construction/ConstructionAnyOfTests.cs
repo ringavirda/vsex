@@ -223,6 +223,109 @@ public class ConstructionAnyOfTests {
     Assert.Equal(2, drop.StackSize);
   }
 
+  // Fails when a stage kept without its paid code returns one nobody paid, or not the code it asked before (mutant:
+  // ExRightClickConstruction.PaidStacks falls back on the first of the codes for FormerCode).
+  [Theory]
+  [InlineData("game:burnedbrick-fire", "game:burnedbrick-fire 2")]
+  [InlineData(null, null)]
+  public void Breaking_with_no_stored_code_returns_the_former_one_alone(
+    string? former,
+    string? returned
+  ) {
+    Site site = Brickwork(
+      new ConstructionStages()
+        .Stage(_ => { })
+        .Stage(s => {
+          s.RequireAnyOf(
+            ["game:burnedbrick-blue", "game:burnedbrick-fire"],
+            2,
+            "stub:brick"
+          );
+          if (former != null)
+            s.Formerly(former);
+        })
+        .Build()
+    );
+    Offer(site, "game:burnedbrick-blue 2");
+    Assert.Equal(1, Interact(site));
+    Stored(site.Behavior).Clear();
+
+    Assert.Equal(
+      returned == null ? [] : [returned],
+      site.Behavior.GetConstructionDrops(1f, new Random(1))
+        .Select(s => $"{s.Collectible.Code} {s.StackSize}")
+    );
+  }
+
+  // Fails when a free stage returns an any-of (no freeStages test in PaidStacks), a load forgets it (freeStages not
+  // written or read), or a paid stage after it returns nothing (every any-of left out once a stage is free).
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_stage_built_free_returns_no_any_of(bool reloaded) {
+    string[] whole = ["game:burnedbrick-blue", "game:burnedbrick-fire"];
+    Site site = Brickwork(
+      new ConstructionStages()
+        .Stage(_ => { })
+        .Stage(s => s.RequireAnyOf(whole, 2, "stub:brick"))
+        .Stage(s => s.RequireAnyOf(whole, 2, "stub:brick"))
+        .Build()
+    );
+    Offer(site);
+    site.Payer.GameMode = EnumGameMode.Creative;
+    site.Payer.CtrlHeld = true;
+    Assert.Equal(1, Interact(site));
+    site.Payer.GameMode = EnumGameMode.Survival;
+    site.Payer.CtrlHeld = false;
+    if (reloaded)
+      Reload(site);
+
+    Assert.Empty(site.Behavior.GetConstructionDrops(1f, new Random(1)));
+
+    Offer(site, "game:burnedbrick-fire 2");
+    Assert.Equal(2, Interact(site));
+    ItemStack drop = Assert.Single(
+      site.Behavior.GetConstructionDrops(1f, new Random(1))
+    );
+    Assert.Equal(
+      "game:burnedbrick-fire 2",
+      $"{drop.Collectible.Code} {drop.StackSize}"
+    );
+  }
+
+  // Fails when a stage taken back and paid anew still counts as free (mutant: OnInteract does not take it from
+  // freeStages).
+  [Fact]
+  public void A_free_stage_taken_back_and_paid_returns_what_was_paid() {
+    Site site = Brickwork();
+    Offer(site);
+    site.Payer.GameMode = EnumGameMode.Creative;
+    site.Payer.CtrlHeld = true;
+    Assert.Equal(1, Interact(site));
+    Rcc(site.Behavior).TakeLastStage(site.Payer.Player);
+    site.Payer.GameMode = EnumGameMode.Survival;
+    site.Payer.CtrlHeld = false;
+    Offer(site, "game:burnedbrick-fire 2");
+
+    Assert.Equal(1, Interact(site));
+    ItemStack drop = Assert.Single(
+      site.Behavior.GetConstructionDrops(1f, new Random(1))
+    );
+    Assert.Equal(
+      "game:burnedbrick-fire 2",
+      $"{drop.Collectible.Code} {drop.StackSize}"
+    );
+  }
+
+  private static void Reload(Site site) {
+    var tree = new TreeAttribute();
+    site.Behavior.ToTreeAttributes(tree);
+    site.Behavior.FromTreeAttributes(
+      TreeAttribute.CreateFromBytes(tree.ToBytes()),
+      site.World.World
+    );
+  }
+
   // Fails when an any-of ingredient resolves to no stacks: the hint then lists nothing or only
   // one family.
   [Fact]

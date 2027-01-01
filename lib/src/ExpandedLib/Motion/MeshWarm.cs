@@ -54,12 +54,20 @@ internal sealed class MeshWarm : IDisposable {
   /// <param name="compose">The machine's refinement of a stage's elements; null for none.</param>
   internal static IEnumerable<string[]?> StageElements(
     ExConstructionStage[] stages,
-    System.Func<string[]?, string[]?>? compose
+    System.Func<string[]?, string[]?>? compose,
+    IEnumerable<ExConstructionStage[]>? refitted = null
   ) {
     for (int stage = 0; stage < stages.Length; stage++) {
       string[] elements = ExRightClickConstruction.ShapeElementsThrough(
         stages,
         stage
+      );
+      yield return compose == null ? elements : compose(elements);
+    }
+    foreach (ExConstructionStage[] built in refitted ?? []) {
+      string[] elements = ExRightClickConstruction.ShapeElementsThrough(
+        built,
+        built.Length
       );
       yield return compose == null ? elements : compose(elements);
     }

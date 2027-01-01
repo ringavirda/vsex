@@ -41,8 +41,9 @@ public static class ControlHold {
   }
 
   /// <summary>Whether a step of the hold stays on its control.</summary>
-  /// <remarks>Client: the aim's box id is the latch, or the player's pick ray passes any box of the latched
-  /// control, in any cell, grown by <see cref="AimGraceVoxels"/>; no aim is false. Server: the step's box id
+  /// <remarks>Client: the aim's box id is the latch, or the latched control moves and the aim is on any cell of
+  /// the same machine, or the player's pick ray passes any box of the latched control, in any cell, grown by
+  /// <see cref="AimGraceVoxels"/>; no aim is false. Server: the step's box id
   /// is the latch; the hit point is not tested. False on either side when the latched control is
   /// <see cref="ControlState.Hidden"/> or unknown, or there is no latch.</remarks>
   /// <param name="principal">The principal's block.</param>
@@ -73,11 +74,17 @@ public static class ControlHold {
       return false;
     if (aim.SelectionBoxId == latch)
       return true;
+    if (
+      aim.Position != null
+      && MovingBoxes.Carries(principal, latch)
+      && ControlHit.OnStructure(world, principalPos, aim.Position)
+    )
+      return true;
     return RayPasses(principal, entity, principalPos, player, latch);
   }
 
   /// <summary>Refuses the game's cancel of a hold whose aim only crossed into another cell of the same
-  /// control, and keeps the hold's latch moving with it.</summary>
+  /// machine, and keeps the hold's latch moving with it.</summary>
   /// <remarks>
   /// Acts on <see cref="EnumItemUseCancelReason.MovedAway"/> and on a moving latched control only. Mutates
   /// <c>player.Entity.Controls.HandUsingBlockSel</c>: on the client it is set to a copy of the aim carrying

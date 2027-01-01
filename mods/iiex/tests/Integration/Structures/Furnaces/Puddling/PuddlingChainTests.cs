@@ -59,13 +59,23 @@ public class PuddlingChainTests {
           .Single(),
         BlockPuddlingTop.Definitions("iiex").Single(),
         BlockPuddlingPull.Definitions("iiex").Single(),
-        BrickFlueDefinitions.Definitions("iiex").Single(),
       }
+        .Concat(BrickFlueDefinitions.Definitions("iiex"))
         .Concat(BlockCastIronShaft.Definitions("iiex"))
         .Concat(BlockCastIronBevel.Definitions("iiex"))
         .Concat(HoopedBrickDefinitions.Definitions("iiex"))
     )
-      foreach (DefinitionCodes.Registered variant in DefinitionCodes.Expand(def))
+      // A flue's other forms drop its item, which has to stand first.
+      foreach (
+        DefinitionCodes.Registered variant in DefinitionCodes
+          .Expand(def)
+          .OrderByDescending(v =>
+            v.Code.EndsWith($"-{BrickFlueDefinitions.AllOpen}")
+          )
+          .ThenByDescending(v =>
+            v.Code.EndsWith($"-{BrickFlueDefinitions.ItemOrientation}")
+          )
+      )
         world.DefineBlock(def, variant);
     world.RegisterItem("iiex:bolt");
     world.RegisterItem(ChainItem);
@@ -346,17 +356,20 @@ public class PuddlingChainTests {
     string Text(string code) =>
       (string)lang[$"game:ingameerror-iiex-chain-{code}"]!;
 
-    Assert.Equal("Bolt the pull on first", Text("nopull"));
+    Assert.Equal("Bolt the damper pull on first", Text("nopull"));
     Assert.Equal(
-      "No chimney top straight above, facing this way",
+      "There is no chimney top straight above that faces this way",
       Text("notop")
     );
     Assert.Equal("Finish the chimney top first", Text("topunbuilt"));
     Assert.Equal(
-      "Something thicker than a roof stands in the chain's way",
+      "Two solid blocks in a row stand in the chain's way",
       Text("blocked")
     );
-    Assert.Equal("The chain needs {0} lengths, {1} in hand", Text("toofew"));
+    Assert.Equal(
+      "This chain is {0} lengths long, and there are only {1} in hand",
+      Text("toofew")
+    );
   }
 
   // Mutation: ChainBlocked returns false.

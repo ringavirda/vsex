@@ -1,0 +1,217 @@
+[
+  {
+    "block": "iiex:mpenergy-shaft-linegear16-ns",
+    "beside": {
+      "0 0 -1": "iiex:mpenergy-shaft-main-ns",
+      "0 0 1": "iiex:mpenergy-shaft-main-ns",
+      "-1 0 0": "iiex:mpenergy-shaft-linegear16-ns"
+    },
+    "entities": {
+      "0 0 -1": {
+        "posx:int": 4232,
+        "posy:int": 5,
+        "posz:int": 4102,
+        "blockCode:string": "iiex:mpenergy-shaft-main-ns",
+        "asmFixed:bool": true,
+        "turnRun": {
+          "s0": {
+            "off:intarray": [-1, 0, 0],
+            "sl:int": 0,
+            "r:float": 1.0
+          }
+        },
+        "pulleySize:int": 0,
+        "pulleyBore:string": "",
+        "pulleyBeltSlipping:bool": false,
+        "pulleyBeltSlipMs:float": 0.0,
+        "pulleyBeltLoadNm:float": 0.0,
+        "pulleyBeltDragNm:float": 0.0,
+        "mpBeltWear:float": 0.0,
+        "mpBeltBroken:bool": false,
+        "mpMeshCount:int": 0,
+        "lineGearDragNm:float": 0.0,
+        "networkType:string": "mpshaft",
+        "orientation:string": "ns",
+        "possibleOrientations:stringarray": ["ns"],
+        "strain:float": 0.0,
+        "sheared:bool": false,
+        "jammed:bool": false,
+        "ends:int": 1,
+        "support:int": 5,
+        "mpReading": {
+          "t:float": 0.0,
+          "r:float": 17000.0,
+          "s:float": 0.0,
+          "w:float": 0.0,
+          "z:int": 2
+        }
+      },
+      "0 0 1": {
+        "posx:int": 4232,
+        "posy:int": 5,
+        "posz:int": 4104,
+        "blockCode:string": "iiex:mpenergy-shaft-main-ns",
+        "asmFixed:bool": true,
+        "turnRun": {
+          "s0": {
+            "off:intarray": [-1, 0, -2],
+            "sl:int": 0,
+            "r:float": 1.0
+          }
+        },
+        "pulleySize:int": 0,
+        "pulleyBore:string": "",
+        "pulleyBeltSlipping:bool": false,
+        "pulleyBeltSlipMs:float": 0.0,
+        "pulleyBeltLoadNm:float": 0.0,
+        "pulleyBeltDragNm:float": 0.0,
+        "mpBeltWear:float": 0.0,
+        "mpBeltBroken:bool": false,
+        "mpMeshCount:int": 0,
+        "lineGearDragNm:float": 0.0,
+        "networkType:string": "mpshaft",
+        "orientation:string": "ns",
+        "possibleOrientations:stringarray": ["ns"],
+        "strain:float": 0.0,
+        "sheared:bool": false,
+        "jammed:bool": false,
+        "ends:int": 0,
+        "support:int": -1,
+        "mpReading": {
+          "t:float": 0.0,
+          "r:float": 17000.0,
+          "s:float": 0.0,
+          "w:float": 0.0,
+          "z:int": 2
+        }
+      },
+      "-1 0 0": {
+        "posx:int": 4231,
+        "posy:int": 5,
+        "posz:int": 4103,
+        "blockCode:string": "iiex:mpenergy-shaft-linegear16-ns",
+        "asmFixed:bool": true,
+        "asmFastnorth:itemstack": {
+          "item": "iiex:shaftkey",
+          "size": 1,
+          "attributes": {}
+        },
+        "asmFastsouth:itemstack": {
+          "item": "iiex:shaftkey",
+          "size": 1,
+          "attributes": {}
+        },
+        "turnRun": {
+          "s0": {
+            "off:intarray": [0, 0, -1],
+            "sl:int": 0,
+            "r:float": -1.0
+          }
+        },
+        "pulleySize:int": 0,
+        "pulleyBore:string": "",
+        "pulleyBeltSlipping:bool": false,
+        "pulleyBeltSlipMs:float": 0.0,
+        "pulleyBeltLoadNm:float": 0.0,
+        "pulleyBeltDragNm:float": 0.0,
+        "mpBeltWear:float": 0.0,
+        "mpBeltBroken:bool": false,
+        "mpMeshCount:int": 1,
+        "mpMesh0": {
+          "fromOff:intarray": [1, 0, 0],
+          "fromSlot:int": 0,
+          "toOff:intarray": [0, 0, 0],
+          "toSlot:int": 0,
+          "back:bool": true,
+          "teeth:int": 24024,
+          "rating:float": 13100.0,
+          "ultimate:float": 131000.0,
+          "efficiency:float": 0.98,
+          "strain:float": 0.0,
+          "start:float": 0.25,
+          "slipped:bool": false
+        },
+        "lineGearDragNm:float": 0.0,
+        "networkType:string": "mpshaft",
+        "orientation:string": "ns",
+        "possibleOrientations:stringarray": ["ns"],
+        "strain:float": 0.0,
+        "sheared:bool": false,
+        "jammed:bool": false,
+        "ends:int": 1,
+        "support:int": -1,
+        "mpReading": {
+          "t:float": 0.0,
+          "r:float": 17000.0,
+          "s:float": 0.0,
+          "w:float": -0.0,
+          "z:int": 2
+        }
+      }
+    },
+    "tree": {
+      "posx:int": 4232,
+      "posy:int": 5,
+      "posz:int": 4103,
+      "blockCode:string": "iiex:mpenergy-shaft-linegear16-ns",
+      "asmFixed:bool": true,
+      "asmFastnorth:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 1,
+        "attributes": {}
+      },
+      "asmFastsouth:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 1,
+        "attributes": {}
+      },
+      "turnRun": {
+        "s0": {
+          "off:intarray": [-1, 0, -1],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "pulleySize:int": 0,
+      "pulleyBore:string": "",
+      "pulleyBeltSlipping:bool": false,
+      "pulleyBeltSlipMs:float": 0.0,
+      "pulleyBeltLoadNm:float": 0.0,
+      "pulleyBeltDragNm:float": 0.0,
+      "mpBeltWear:float": 0.0,
+      "mpBeltBroken:bool": false,
+      "mpMeshCount:int": 1,
+      "mpMesh0": {
+        "fromOff:intarray": [0, 0, 0],
+        "fromSlot:int": 0,
+        "toOff:intarray": [-1, 0, 0],
+        "toSlot:int": 0,
+        "back:bool": false,
+        "teeth:int": 24024,
+        "rating:float": 13100.0,
+        "ultimate:float": 131000.0,
+        "efficiency:float": 0.98,
+        "strain:float": 0.25,
+        "start:float": 0.25,
+        "slipped:bool": false
+      },
+      "lineGearDragNm:float": 0.0,
+      "lineGearStrain:float": 0.25,
+      "networkType:string": "mpshaft",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": ["ns"],
+      "strain:float": 0.0,
+      "sheared:bool": false,
+      "jammed:bool": false,
+      "ends:int": 1,
+      "support:int": -1,
+      "mpReading": {
+        "t:float": 0.0,
+        "r:float": 17000.0,
+        "s:float": 0.0,
+        "w:float": 0.0,
+        "z:int": 2
+      }
+    }
+  }
+]

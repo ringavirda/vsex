@@ -1,0 +1,1 @@
+The [shaping machine](/current/iiex/machines/shaper/) needs one saddle. It doesn't have a casting of its own: you make it at the [[vice bench]] from a [[slide casting]], and the lathe's cross slide starts from the same casting.

@@ -1,0 +1,1 @@
+Grate bars are the floor of the firebox in a [puddling furnace](/current/iiex/machines/puddlingfurnace/). The coal lies on them, and the air comes up between them. You need four, and that's exactly what one pour in the [floor flask](/current/iiex/stations/floorflask/) gives you. They're ready to use as they come out of the sand.

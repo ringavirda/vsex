@@ -7,6 +7,7 @@ using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using NSubstitute;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
@@ -14,8 +15,8 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The puddling roof's seat over the fire bridge: a click on a face of the firebox or hearth that looks
-/// at the seat places the roof and no other block, and the roof goes down turned to the furnace.</summary>
+/// <summary>The puddling roof in the hand at the firebox or hearth: a plain click on a part turns the roof and lays
+/// nothing, any other block is swallowed, and a sneak click lays the roof turned to the furnace.</summary>
 public class PuddlingRoofSeatTests {
   private static readonly BlockPos Origin = new(64, 64, 64);
 
@@ -77,6 +78,8 @@ public class PuddlingRoofSeatTests {
     TestWorld world = Stand();
     world.RegisterItem("game:mortar");
     world.RegisterItem("game:refractorybrick-fired-tier1");
+    world.RegisterItem("iiex:castsoleplate-full");
+    world.RegisterItem("iiex:castplate-casing");
     TestPlayer player = world.Player();
     player.Entity.LocalEyePos.Returns(new Vec3d());
     Block block = world.World.GetBlock(
@@ -131,25 +134,45 @@ public class PuddlingRoofSeatTests {
         new BlockSelection { Position = cell.Copy(), Face = face }
       );
 
-  // Fails when the part's AttachesHeldBlock answers false, or reads another cell than the seat: the roof held on
-  // a face looking at the seat is swallowed.
+  private static MegablockStandControl Control() =>
+    new(Substitute.For<IClientNetworkChannel>());
+
+  // Fails when a cell of the part swallows the click, or when the game goes on to lay the roof after it (mutant:
+  // Chooses answers false).
   [Theory]
-  [InlineData("puddlingfirebox", "n", 3)]
-  [InlineData("puddlingfirebox", "e", 3)]
-  [InlineData("puddlingfireboxmirror", "n", 3)]
-  [InlineData("puddlingfireboxmirror", "e", 3)]
-  [InlineData("puddlinghearth", "n", 0)]
-  public void The_roof_is_not_swallowed_on_a_face_looking_at_its_seat(
+  [InlineData("puddlingfirebox", "n")]
+  [InlineData("puddlingfirebox", "e")]
+  [InlineData("puddlingfireboxmirror", "n")]
+  [InlineData("puddlingfireboxmirror", "e")]
+  [InlineData("puddlinghearth", "n")]
+  public void A_plain_click_on_any_face_of_a_part_goes_to_the_roof_in_the_hand(
     string part,
-    string side,
-    int expected
+    string side
   ) {
     var (world, player, _) = Furnace(part, side);
-    var cells = SeatNeighbours(world, part, side);
+    MegablockStandControl control = Control();
+    BlockSelection? aim = null;
+    player.Player.CurrentBlockSelection.Returns(_ => aim);
+    var cells = new List<BlockPos>();
+    world.World.BlockAccessor.WalkBlocks(
+      Origin.AddCopy(-4, 0, -4),
+      Origin.AddCopy(4, 4, 4),
+      (block, x, y, z) => {
+        if (block is BlockStructureFiller)
+          cells.Add(new BlockPos(x, y, z));
+      }
+    );
 
-    Assert.Equal(expected, cells.Count);
-    foreach (var (cell, face) in cells)
-      Assert.False(Swallowed(world, player, cell, face), $"{cell} {face}");
+    Assert.NotEmpty(cells);
+    foreach (BlockPos cell in cells)
+      foreach (BlockFacing face in BlockFacing.ALLFACES) {
+        aim = new BlockSelection { Position = cell, Face = face };
+        Assert.False(Swallowed(world, player, cell, face), $"{cell} {face}");
+        Assert.True(
+          control.TakeUnanswered(world.World, player.Player),
+          $"{cell} {face}"
+        );
+      }
   }
 
   // Fails when the roof check is dropped: a brick held on the same faces is let through.
@@ -166,17 +189,47 @@ public class PuddlingRoofSeatTests {
       new ItemStack(TestBlocks.Configure(new Block(), "game:brick", 903))
     );
 
-    foreach (var (cell, face) in SeatNeighbours(world, part, side))
+    var cells = SeatNeighbours(world, part, side);
+    Assert.Equal(3, cells.Count);
+    foreach (var (cell, face) in cells)
       Assert.True(Swallowed(world, player, cell, face), $"{cell} {face}");
   }
 
-  // Fails when a face that does not look at the seat lets the roof through: the bridge's side face.
+  // Fails when the click on the bridge's side face is swallowed and the roof keeps its turn (mutant: Chooses dropped
+  // from the filler's OnBlockInteractStart).
   [Fact]
-  public void The_roof_is_swallowed_on_a_face_not_looking_at_its_seat() {
-    var (world, player, _) = Furnace("puddlingfirebox", "n");
+  public void A_plain_click_on_the_bridges_side_face_turns_the_roof_in_the_hand() {
+    var (world, player, roof) = Furnace("puddlingfirebox", "n");
     BlockPos bridge = Origin.AddCopy(1, 1, -1);
+    var aim = new BlockSelection {
+      Position = bridge,
+      Face = BlockFacing.NORTH,
+      HitPosition = new Vec3d(0.5, 0.5, 0),
+    };
+    player.Player.CurrentBlockSelection.Returns(aim);
+    player.Entity.Pos.SetPos(bridge.X + 0.5, bridge.Y, bridge.Z - 4);
+    string? Shown() =>
+      CollectibleBehaviorMegablockPreview
+        .Aim(world.World, roof, player.Player, aim)
+        ?.Placed.Variant["side"];
+    MegablockStands.ResetForWorld();
+    MegablockStandControl control = Control();
+    EnumHandling handled = EnumHandling.PassThrough;
+    string? before = Shown();
+    control.OnAction(
+      world.World,
+      player.Player,
+      EnumEntityAction.InWorldRightMouseDown,
+      true,
+      ref handled
+    );
 
-    Assert.True(Swallowed(world, player, bridge, BlockFacing.NORTH));
+    Assert.False(Swallowed(world, player, bridge, BlockFacing.NORTH));
+    Assert.True(control.TakeUnanswered(world.World, player.Player));
+
+    Assert.NotNull(before);
+    Assert.NotEqual(before, Shown());
+    MegablockStands.ResetForWorld();
   }
 
   private static string PlacedSide(
@@ -211,12 +264,13 @@ public class PuddlingRoofSeatTests {
     return world.World.BlockAccessor.GetBlock(seat).Variant["side"];
   }
 
-  // Fails when the roof's click on the bridge top does not end with the roof standing at its seat, turned east.
+  // Fails when the roof's sneak click on the bridge top does not end with the roof standing at its seat, turned east.
   [Fact]
-  public void A_click_on_the_bridge_top_places_the_roof_at_its_seat() {
+  public void A_sneak_click_on_the_bridge_top_places_the_roof_at_its_seat() {
     var (world, player, roof) = Furnace("puddlingfirebox", "e");
     BlockPos seat = SeatOf("puddlingfirebox", "e");
     Vec3i bridge = ExOrientation.RotateOffset(1, 1, -1, 90);
+    player.Entity.Controls.ShiftKey = true;
 
     Assert.False(
       Swallowed(

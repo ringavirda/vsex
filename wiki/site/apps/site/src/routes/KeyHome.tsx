@@ -8,6 +8,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs.js";
 import { Article } from "../components/Article.js";
 import { WikiFrame } from "../components/WikiFrame.js";
 import { HomeMap } from "../components/HomeMap.js";
+import { Notice } from "../components/Notice.js";
 import { stagesOf } from "../components/GuideGrid.js";
 import { SECTION_META } from "../sectionMeta.js";
 import { hasKindTabs } from "../navOrder.js";
@@ -45,6 +46,7 @@ export function KeyHome({ section }: { section: Section }) {
   if (key === undefined || pageIndex === undefined) return <NotFound />;
 
   const home = pageIndex.pages.find((page) => page.slug === "Home");
+  const oldWorlds = STRINGS.oldWorlds[`${section}/${pageIndex.key}`];
   const mapped = hasKindTabs(pageIndex) && stagesOf(pageIndex).length > 0;
 
   return (
@@ -60,6 +62,12 @@ export function KeyHome({ section }: { section: Section }) {
           />
           <h1>{pageIndex.title}</h1>
           {pageIndex.status !== undefined && <ReleaseLine status={pageIndex.status} />}
+          {section === "current" && <Notice />}
+          {oldWorlds !== undefined && (
+            <p className="key-roadmap">
+              <Link to={oldWorlds.to}>{oldWorlds.link}</Link>
+            </p>
+          )}
           {pageIndex.pages.some((page) => page.slug === "Roadmap") && (
             <p className="key-roadmap">
               <Link to={pageHref(section, pageIndex.key, "Roadmap")}>{STRINGS.front.roadmapLink}</Link>

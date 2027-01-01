@@ -226,7 +226,7 @@ describe("langLookup", () => {
 });
 
 describe("readCatalogue blocks and items", () => {
-  // Fails when a mirrored hand (mill/handmillmirror in the fixture) is read as a block of its own.
+  // Fails when a mirrored hand (mill/handmillmirror by its key, furnace/coremirror by its code) is read as a block of its own.
   it("reads every blocktype and itemtype of the mod's tree but a mirrored hand", () => {
     expect(catalogue.domain).toBe("iiex");
     expect(catalogue.families.map((entry) => `${entry.kind}:${entry.relPath}`).sort()).toEqual([

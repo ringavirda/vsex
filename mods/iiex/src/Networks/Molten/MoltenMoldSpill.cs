@@ -18,16 +18,16 @@ public static class MoltenMoldSpill {
     block is BlockCastMold
     || (IiexValues.EnhanceVanillaMolds && block is BlockToolMold);
 
-  /// <summary>
-  /// Strips a slotted mold's molten contents and notifies the player; returns true if it spilled. With
+  /// <summary>Strips a slotted mold's molten contents and notifies the player; returns true if it spilled. With
   /// <paramref name="feet"/> set, the metal puddles there when an iron floor lies under it
-  /// (<see cref="MoltenSpill.Land"/>) and is lost otherwise.
-  /// </summary>
+  /// (<see cref="MoltenSpill.Land"/>) and is lost otherwise; a fire there is laid to
+  /// <paramref name="startedByUid"/>, empty for nobody.</summary>
   public static bool SpillIfMolten(
     ItemSlot? slot,
     IWorldAccessor world,
     IServerPlayer? notify,
-    BlockPos? feet = null
+    BlockPos? feet = null,
+    string startedByUid = ""
   ) {
     if (slot?.Itemstack is not { } stack || !IsHandledMold(stack.Block))
       return false;
@@ -51,7 +51,8 @@ public static class MoltenMoldSpill {
         feet,
         contents.Collectible.Code.ToString(),
         MoltenMetal.GetTemperature(world, contents),
-        fill
+        fill,
+        startedByUid
       );
     notify?.SendIngameError(ErrorCode);
     return true;

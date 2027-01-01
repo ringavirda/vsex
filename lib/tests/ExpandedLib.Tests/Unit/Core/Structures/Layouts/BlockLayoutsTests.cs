@@ -55,6 +55,14 @@ public class BlockLayoutsTests {
     }
     """;
 
+  // Fixture with letters on the principal and on (1, 0, 0).
+  private static readonly string Lettered = Fixture
+    .Replace("\"at\": [0, 0, 0],", "\"at\": [0, 0, 0], \"attachFaces\": \"s\",")
+    .Replace(
+      "\"at\": [1, 0, 0],",
+      "\"at\": [1, 0, 0], \"attachFaces\": \"nu\","
+    );
+
   private const string Stages =
     """[{ "name": "frame" }, { "name": "blade" }]""";
 
@@ -251,6 +259,29 @@ public class BlockLayoutsTests {
     }
   }
 
+  // Fails when a cell's letters do not reach its row (mutant: Merged writes none).
+  [Fact]
+  public void Layout_face_letters_reach_the_filler_cells() {
+    List<FillerOffset> cells = StructureFillers.ReadOffsets(
+      BlockLayouts.FillerOffsets(
+        Bench(
+          json: Lettered,
+          rows: """[{ "x": 1, "y": 0, "z": 0, "allowAttach": false }]"""
+        )
+      )
+    );
+
+    Assert.Equal("nu", cells.Single(c => c.Offset.X == 1).AttachFaces);
+    Assert.Null(cells.Single(c => c.Offset.X == 2).AttachFaces);
+  }
+
+  // Fails when the principal's letters are not taken from cell [0, 0, 0] (mutant: PrincipalFaces null).
+  [Fact]
+  public void Principal_face_letters_come_from_its_own_cell() {
+    Assert.Equal("s", BlockLayouts.PrincipalAttachFaces(Bench(json: Lettered)));
+    Assert.Null(BlockLayouts.PrincipalAttachFaces(Bench()));
+  }
+
   #endregion
 
   #region Attributes only
@@ -332,6 +363,21 @@ public class BlockLayoutsTests {
   )]
   public void Stage_the_layout_cannot_take_fails(string stages, string field) =>
     Assert.Equal(field, FieldOf(Bench(stages: stages)));
+
+  // Fails when the letters are accepted beside a row's (mutant: no clash check).
+  [Theory]
+  [InlineData("\"attachFaces\": \"s\"")]
+  [InlineData("\"allowAttach\": true")]
+  public void Face_letters_beside_a_rows_own_fail(string key) =>
+    Assert.Equal(
+      "cells (1, 0, 0).attachFaces",
+      FieldOf(
+        Bench(
+          json: Lettered,
+          rows: $$"""[{ "x": 1, "y": 0, "z": 0, {{key}} }]"""
+        )
+      )
+    );
 
   // Fails when a missing file is not a failure that names the reference.
   [Fact]
@@ -486,6 +532,156 @@ public class BlockLayoutsTests {
         .SelectTokens("$..stages[1].addElements[*]")
         .Select(e => (string)e!)
     );
+  }
+
+  // Fails when a refit's elements are looked for among the base's stages, or its cells are written as the base's.
+  [Fact]
+  public void Definition_resolves_a_layout_with_a_refit() {
+    ExBlockDef def = ExBlockDef
+      .Create("layouttest", "bench")
+      .Layout(
+        Named(
+          """
+          {
+            "schema": 1,
+            "stages": [
+              { "name": "bed", "elements": ["Bed"] },
+              { "name": "layouttest:hood/bed", "elements": ["Hood"], "removes": ["Bed"] }
+            ],
+            "cells": [
+              { "at": [1, 0, 0] },
+              { "at": [0, 1, 0], "collision": [{ "box": [0, 0, 0, 16, 8, 16], "stage": "layouttest:hood/bed" }] }
+            ]
+          }
+          """
+        )
+      )
+      .Construction(c =>
+        c.Stage("bed", _ => { })
+          .Refit(
+            "layouttest:hood",
+            "top",
+            "test:diagram",
+            r => r.Stage("bed", _ => { })
+          )
+      );
+
+    JObject resolved = DefinitionLayouts.Resolved(def);
+
+    JToken build = resolved.SelectToken("$.entityBehaviors[0].properties")!;
+    Assert.Equal(
+      ["Bed"],
+      build["stages"]![0]!["addElements"]!.Values<string>()
+    );
+    JToken hood = build["refits"]![0]!["stages"]![0]!;
+    Assert.Equal(["Hood"], hood["addElements"]!.Values<string>());
+    Assert.Equal(["Bed"], hood["removeElements"]!.Values<string>());
+    Assert.Equal(
+      1,
+      (int)resolved["attributes"]!["fillerOffsets"]!.Single()["x"]!
+    );
+  }
+
+  // Fails when an emptied cell is taken for the refit's own, or its boxes cannot be selected; without the mark it is the
+  // refit's.
+  [Theory]
+  [InlineData("", 1)]
+  [InlineData("\"emptied\": true, ", 2)]
+  public void Emptied_cell_with_a_refits_boxes_is_the_machines(
+    string mark,
+    int held
+  ) {
+    var attributes = new JObject {
+      ["layout"] = Named(
+        $$"""
+        { "schema": 1, "stages": [
+          { "name": "bed", "elements": ["Bed"] },
+          { "name": "layouttest:a/on", "elements": ["A"] }],
+          "cells": [{ "at": [1, 0, 0] },
+          { "at": [0, 1, 0], {{mark}}"collision": [{ "box": [0, 0, 0, 16, 8, 16], "stage": "layouttest:a/on" }] }] }
+        """
+      ),
+    };
+
+    BlockLayouts.Tables tables = BlockLayouts.Resolve(
+      attributes,
+      JArray.Parse("""[{ "name": "bed" }]"""),
+      JArray.Parse(
+        """[{ "name": "layouttest:a", "stages": [{ "name": "on" }] }]"""
+      )
+    );
+
+    Assert.Equal(held, tables.Fillers!.Count);
+    Assert.Equal(2 - held, tables.RefitOwners.Count);
+    if (held == 1)
+      return;
+    JToken row = tables.Fillers.Single(r => (int)r["y"]! == 1);
+    Assert.Equal(StagePoint.Of(0, 1), (int)row["collisionBox"]!["stage"]!);
+    Assert.Null(row["selectionBoxes"]);
+  }
+
+  // Fails when a cell of refits in two slots, or a port named where there is none, is let in.
+  [Theory]
+  [InlineData("top", null, null, "is taken by")]
+  [InlineData("top", "layouttest:a", null, null)]
+  [InlineData("side", null, null, null)]
+  [InlineData("side", null, 1, null)]
+  [InlineData("side", null, 2, "has no port")]
+  [InlineData("side", null, 0, "opens unnamed")]
+  public void Refit_cells_and_ports_are_checked(
+    string slot,
+    string? need,
+    int? opensAt,
+    string? fault
+  ) {
+    var attributes = new JObject {
+      ["layout"] = Named(
+        """
+        { "schema": 1, "stages": [
+          { "name": "bed", "elements": ["Bed"] },
+          { "name": "layouttest:a/on", "elements": ["A"] },
+          { "name": "layouttest:b/on", "elements": ["B"] }],
+          "cells": [
+          { "at": [1, 0, 0] }, { "at": [2, 0, 0] },
+          { "at": [0, 1, 0], "collision": [
+            { "box": [0, 0, 0, 16, 8, 16], "stage": "layouttest:a/on" },
+            { "box": [0, 0, 0, 16, 16, 16], "stage": "layouttest:b/on" }] }] }
+        """
+      ),
+      ["fillerOffsets"] = JArray.Parse(
+        """[{ "x": 1, "y": 0, "z": 0, "portFace": "e" }, { "x": 0, "y": 1, "z": 0, "portFace": "u" }]"""
+      ),
+    };
+    var second = new JObject {
+      ["name"] = "layouttest:b",
+      ["slot"] = slot,
+      ["need"] = need,
+      ["stages"] = JArray.Parse("""[{ "name": "on" }]"""),
+    };
+    if (opensAt is { } x)
+      second["opensPortsAt"] = new JArray(
+        new JObject {
+          ["x"] = x,
+          ["y"] = x == 0 ? 1 : 0,
+          ["z"] = 0,
+        }
+      );
+    var refits = new JArray(
+      JObject.Parse(
+        """{ "name": "layouttest:a", "slot": "side", "stages": [{ "name": "on" }] }"""
+      ),
+      second
+    );
+    var stages = JArray.Parse("""[{ "name": "bed" }]""");
+
+    var thrown = Record.Exception(() =>
+      BlockLayouts.Resolve(attributes, stages, refits)
+    );
+
+    if (fault == null)
+      Assert.Null(thrown?.Message);
+    else
+      Assert.Contains(fault, Assert.IsType<LayoutException>(thrown).Message);
   }
 
   // Fails when the layout of one type is not read under that type.

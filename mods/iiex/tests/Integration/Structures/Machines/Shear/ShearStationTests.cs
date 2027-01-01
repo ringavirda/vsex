@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using ExpandedLib.Blocks;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Definitions;
@@ -40,19 +41,21 @@ public partial class ShearStationTests {
     JobRegistry? jobs = null,
     int completed = Stages - 1,
     string orientation = "ns",
-    string hand = "shear"
+    string hand = "shear",
+    string? facing = null
   ) {
     var world = new TestWorld();
     world.RegisterNetwork("mpshaft", n => new MpShaftNetwork(n));
     world.RegisterItem(StockCode);
     world.RegisterItem(ProductCode);
 
+    string token = facing ?? FormerOrientations.Shear(orientation);
     Block block = TestBlocks.Configure(
       new BlockShear(),
-      $"iiex:forming-{hand}-" + FormerOrientations.Shear(orientation),
+      $"iiex:forming-{hand}-" + token,
       1,
       ("type", hand),
-      ("orientation", FormerOrientations.Shear(orientation))
+      ("orientation", token)
     );
     var pos = new BlockPos(0, 1, 0);
     var shear = new TestShear(jobs);
@@ -114,7 +117,7 @@ public partial class ShearStationTests {
         Jobs = jobs;
     }
 
-    // The sense a shear placed with its shaft's positive end north or west would draw its crank in.
+    // The sense a shear placed with its shaft's positive end north or west would draw its wheel in.
     internal int? Sign;
 
     protected override int DrawSign => Sign ?? base.DrawSign;
@@ -197,8 +200,8 @@ public partial class ShearStationTests {
     (TestWorld world, _, BlockPos pos) = Shear();
     var authored = (BlockShear)world.GetBlock(pos);
 
-    // ns is the authored frame; the nest sits one cell west of the principal.
-    Assert.Equal(pos.AddCopy(-1, 0, 0), authored.NestCell(pos));
+    // ns is the authored frame; the nest sits two cells west of the principal.
+    Assert.Equal(pos.AddCopy(-2, 0, 0), authored.NestCell(pos));
 
     Block rotated = TestBlocks.Configure(
       new BlockShear(),
@@ -242,26 +245,29 @@ public partial class ShearStationTests {
     Assert.Equal(["Base"], Added(0));
   }
 
-  // Fails when the shafts stage drops a part its drawing carries (four bearing blocks, the drive shaft with its
-  // pinion, the crankshaft with its spur), pays another count of one, or stops drawing both ports' lip halves.
+  // Fails when the shafts stage drops a part its drawing carries (seven bearings, the drive shaft, the second and
+  // third shaft with their two spurs and two pinions), pays another count of one, or stops drawing both ports' lip halves.
   [Fact]
   public void The_shafts_stage_pays_what_the_shaft_group_draws() {
     Assert.Equal(
       [
-        ("iiex:bearing-plain", 4),
+        ("iiex:bearing-plain", 7),
         ("iiex:mpenergy-shaft-main-ns", 1),
-        ("iiex:turnedrod-iron", 1),
-        ("iiex:spurgear", 1),
-        ("iiex:pinion", 1),
+        ("iiex:turnedrod-iron", 2),
+        ("iiex:spurgear", 2),
+        ("iiex:pinion", 2),
         ("iiex:bolt", BoltBundles.Of(BlockShear.ShaftBolts)),
       ],
       Bill(1)
     );
     Assert.Equal(
       [
-        "ShaftGroup/DriveBearingN",
-        "ShaftGroup/DriveBearingS",
         "ShaftGroup/CrankBearingN",
+        "ShaftGroup/DriveBearingN",
+        "ShaftGroup/DriveBearingM",
+        "ShaftGroup/MiddleBearingN",
+        "ShaftGroup/DriveBearingS",
+        "ShaftGroup/MiddleBearingS",
         "ShaftGroup/CrankBearingS",
       ],
       Added(1).Where(e => e.Contains("Bearing"))
@@ -316,13 +322,24 @@ public partial class ShearStationTests {
     Assert.Equal(ShaftElements.Length - 2, shown.Length);
   }
 
-  // Fails when the cutter stage takes another count of rods or bolt bundles or adds the cutter before the shafts.
+  // Fails when the cutter stage stops taking the lever casting, stops taking the forged lever, takes another count of rods or bolt bundles or adds the cutter before the shafts.
   [Fact]
-  public void The_cutter_stage_pays_two_rods_and_a_bundle() {
-    Assert.Equal([("game:rod-iron", 2), ("iiex:bolt", 1)], Bill(2));
+  public void The_cutter_stage_pays_both_levers_a_rod_and_a_bundle() {
+    Assert.Equal(
+      [
+        ("iiex:cast-shear-lever", 1),
+        ("iiex:lever", 1),
+        ("game:rod-iron", 1),
+        ("iiex:bolt", 1),
+      ],
+      Bill(2)
+    );
     Assert.Equal(1, BoltBundles.Of(BlockShear.CutterBolts));
-    Assert.Equal(1, BoltBundles.Of(BlockShear.ShaftBolts));
-    Assert.Equal(["CutterGroup"], Added(2));
+    Assert.Equal(2, BoltBundles.Of(BlockShear.ShaftBolts));
+    Assert.Equal(
+      ["CutterGroup", "WheelGroup", "EccentricGroup"],
+      Added(2).Select(Top).Distinct()
+    );
   }
 
   // The element names the stages up to `stage` reveal, each group with its whole subtree.
@@ -361,24 +378,32 @@ public partial class ShearStationTests {
   private static readonly string[] BearingGroups =
   [
     "DriveBearingN",
+    "DriveBearingM",
     "DriveBearingS",
+    "MiddleBearingN",
+    "MiddleBearingS",
     "CrankBearingN",
     "CrankBearingS",
   ];
 
-  // Fails when the frame's stage draws a bearing block, or the shafts stage that pays the four bearings draws fewer
-  // than the four with their crank bushes.
+  // Fails when the frame's stage draws more than the fulcrum's two bearings, or the shafts stage that pays the seven
+  // shaft bearings draws another number of them.
   [Fact]
   public void The_bearings_are_drawn_at_the_stage_that_pays_them() {
     HashSet<string> frame = Drawn(0);
     HashSet<string> shafts = Drawn(1);
 
-    Assert.Empty(
-      frame.Where(n => n.Contains("Bearing") || n.StartsWith("CrankBush"))
+    Assert.Equal(
+      ["BackBearing", "FrontBearing"],
+      frame.Where(n => n.EndsWith("Bearing")).Order()
     );
-    foreach (string name in BearingGroups.Concat(["CrankBushN", "CrankBushS"]))
+    Assert.DoesNotContain(frame, BearingGroups.Contains);
+    foreach (string name in BearingGroups)
       Assert.Contains(name, shafts);
-    Assert.Equal(4, shafts.Count(n => n.Contains("Bearing")));
+    Assert.Equal(
+      BearingGroups.Length,
+      shafts.Except(frame).Count(n => Regex.IsMatch(n, "Bearing[NMS]$"))
+    );
   }
 
   // Fails when a stage adds a group the runtime shape does not have, or the shape gains a group no stage adds.
@@ -549,7 +574,7 @@ public partial class ShearStationTests {
     Turning(world, pos);
     shear.TryCrop(Stock(world, cropped: 1));
 
-    ItemStack? freed = shear.ReleaseStuckPiece();
+    ItemStack? freed = shear.ReleasePiece();
 
     Assert.NotNull(freed);
     Assert.False(shear.IsStroking);
@@ -619,11 +644,7 @@ public partial class ShearStationTests {
 
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
     Advance(shear, seconds: 5f);
-    Assert.Equal(
-      BlockEntityShear.CrankRatio * (ShearCrank.CloseRad - shear.Crank),
-      shear.Remaining,
-      3
-    );
+    Assert.Equal(BlockEntityShear.StrokeAngleRad, shear.Remaining, 3);
     float held = shear.Remaining;
 
     Turning(world, pos);
@@ -631,6 +652,8 @@ public partial class ShearStationTests {
     Assert.True(shear.Remaining < held);
   }
 
+  // Fails when the lever's rise to the piece or its way down again loads the run (mutant: LoadTorque without
+  // CutShareNow).
   [Fact]
   public void The_load_is_on_only_in_the_cut() {
     (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
@@ -640,11 +663,36 @@ public partial class ShearStationTests {
     Turning(world, pos, speed: 2f, torque: 1f);
     shear.TryCrop(Stock(world));
 
-    Assert.Equal(0f, shear.LoadTorque(2f));
-    IntoCut(shear, speed: 2f);
-    Assert.True(shear.LoadTorque(2f) > 0f);
-    Advance(shear, seconds: 1.5f);
-    Assert.Equal(0f, shear.LoadTorque(2f));
+    float end = BlockEntityShear.StrokeAngleRad / 2f;
+    float start =
+      end
+      + StrokeCut.Arc(
+        1f,
+        BlockEntityShear.BladeTravelVx,
+        BlockEntityShear.CrankRatio
+      );
+    // Radians the run turns in one of its steps, which the load looks ahead.
+    const float step = 2f;
+    int rising = 0;
+    int cutting = 0;
+    int sinking = 0;
+    while (shear.IsStroking) {
+      float left = shear.Remaining;
+      float load = shear.LoadTorque(2f);
+      if (left > start + step) {
+        rising++;
+        Assert.Equal(0f, load);
+      } else if (left < start && left > end + 0.01f) {
+        cutting++;
+        Assert.True(load > 0f, $"{left} left");
+      } else if (left < end - 0.01f) {
+        sinking++;
+        Assert.Equal(0f, load);
+        Assert.Equal(0f, shear.LoadTorque(0f));
+      }
+      Roll(shear, 0.25f);
+    }
+    Assert.True(rising > 0 && cutting > 0 && sinking > 0);
   }
 
   // Fails when the cut's share is taken from the signed speed: a backward run at a tick that only starts into the cut
@@ -792,6 +840,7 @@ public partial class ShearStationTests {
     ItemStack stock = Stock(world, thickness: thickness);
     stock.Collectible.SetTemperature(world.World, stock, tempC);
     shear.TryCrop(stock);
+    IntoCut(shear, speed: 2f);
     Assert.DoesNotContain("stroke-held", Info(shear));
     Stopped(world, pos);
     if (beltSlips) {
@@ -823,17 +872,20 @@ public partial class ShearStationTests {
     public float DriveTorque(float speed) => Drive;
   }
 
-  private static BlockCastIronShaft ShaftBlock() {
+  private static BlockCastIronShaft ShaftBlock(
+    string orientation = "ns",
+    int id = 703
+  ) {
     var block = TestBlocks.Configure(
       new BlockCastIronShaft(),
-      "iiex:mpenergy-shaft-main-ns",
-      703,
+      $"iiex:mpenergy-shaft-main-{orientation}",
+      id,
       ("type", "shaft"),
       ("size", "main"),
-      ("orientation", "ns")
+      ("orientation", orientation)
     );
     block.SetNetworkTypeForTest("shaft");
-    block.ApplyOrientationForTest("ns");
+    block.ApplyOrientationForTest(orientation);
     return block;
   }
 
@@ -1070,9 +1122,10 @@ public partial class ShearStationTests {
     BlockShear Block,
     Recorder Construction,
     TestPlayer Player
-  ) Clicked(int completed) {
+  ) Clicked(int completed, string hand = "shear") {
     (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
-      completed: completed
+      completed: completed,
+      hand: hand
     );
     shear.Behaviors.Add(Constructable(shear, completed));
     var block = (BlockShear)world.GetBlock(pos);
@@ -1100,6 +1153,45 @@ public partial class ShearStationTests {
     );
 
     Assert.Equal(1, construction.Starts);
+  }
+
+  // Fails when a shear short of its cutter stage keeps a click on a nest box from the construction, or shows the
+  // nest's help.
+  [Theory]
+  [InlineData("shear", 0)]
+  [InlineData("shear", 1)]
+  [InlineData("shearmirror", 0)]
+  [InlineData("shearmirror", 1)]
+  public void A_nest_box_takes_the_stages_payment_before_the_cutter(
+    string hand,
+    int completed
+  ) {
+    var (world, pos, block, construction, player) = Clicked(completed, hand);
+    var sel = new BlockSelection { Position = pos, SelectionBoxId = "nest" };
+
+    Assert.True(
+      ((IFillerInteractionTarget)block).OnFillerInteractStart(
+        world.World,
+        player.Player,
+        sel,
+        block.NestCell(pos)
+      )
+    );
+
+    Assert.Equal(1, construction.Starts);
+    Assert.Equal(
+      "construction-help",
+      Assert
+        .Single(
+          block.GetFillerInteractionHelp(
+            world.World,
+            sel,
+            player.Player,
+            block.NestCell(pos)
+          )
+        )
+        .ActionLangCode
+    );
   }
 
   // Fails when a built shear hands a click on its filler to the construction.
@@ -1182,7 +1274,7 @@ public partial class ShearStationTests {
       builtBlock
         .GetFillerInteractionHelp(
           builtWorld.World,
-          new BlockSelection { Position = builtPos },
+          new BlockSelection { Position = builtPos, SelectionBoxId = "blades" },
           builtPlayer.Player,
           builtPos.AddCopy(1, 0, 0)
         )
@@ -1194,7 +1286,8 @@ public partial class ShearStationTests {
     TestWorld world,
     BlockPos pos,
     BlockPos cell,
-    ItemStack? held = null
+    ItemStack? held = null,
+    string? box = "nest"
   ) {
     TestPlayer player = world.Player();
     if (held != null)
@@ -1204,7 +1297,7 @@ public partial class ShearStationTests {
       .. ((BlockShear)world.GetBlock(pos))
         .GetFillerInteractionHelp(
           world.World,
-          new BlockSelection { Position = pos },
+          new BlockSelection { Position = pos, SelectionBoxId = box },
           player.Player,
           cell
         )
@@ -1212,27 +1305,24 @@ public partial class ShearStationTests {
     ];
   }
 
-  // Fails when the take-blades line shows with no blades fitted, or the crop line shows off the cells under the
-  // blade.
+  // Fails when the take-blades line shows with no blades fitted, or the crop line shows off the
+  // nest.
   [Fact]
   public void The_take_blades_line_shows_only_with_blades_fitted() {
     (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
     BlockPos nest = ((BlockShear)world.GetBlock(pos)).NestCell(pos);
 
     Assert.Equal(
-      ["iiex:shear-help-crop", "iiex:shear-help-needblades"],
-      HelpAt(world, pos, nest)
-    );
-    Assert.Equal(
       ["iiex:shear-help-needblades"],
-      HelpAt(world, pos, pos.AddCopy(1, 0, 0))
+      HelpAt(world, pos, nest, box: "blades")
     );
+    Assert.Equal(["iiex:shear-help-crop"], HelpAt(world, pos, nest));
 
     shear.TryFitBlades(Blades(world, 1), out _);
 
     Assert.Equal(
-      ["iiex:shear-help-crop", "iiex:shear-help-takeblades"],
-      HelpAt(world, pos, nest)
+      ["iiex:shear-help-takeblades"],
+      HelpAt(world, pos, nest, box: "blades")
     );
   }
 
@@ -1244,179 +1334,24 @@ public partial class ShearStationTests {
     BlockPos nest = ((BlockShear)world.GetBlock(pos)).NestCell(pos);
 
     Assert.Equal(
-      ["iiex:shear-help-crop", "iiex:shear-help-fitblades"],
-      HelpAt(world, pos, nest, Blades(world, 1))
+      ["iiex:shear-help-fitblades"],
+      HelpAt(world, pos, nest, Blades(world, 1), "blades")
     );
     Assert.DoesNotContain(
       "iiex:shear-help-fitblades",
-      HelpAt(world, pos, nest, Stock(world))
+      HelpAt(world, pos, nest, Stock(world), "blades")
     );
 
     shear.TryFitBlades(Blades(world, 1), out _);
 
     Assert.Equal(
-      [
-        "iiex:shear-help-crop",
-        "iiex:shear-help-fitblades",
-        "iiex:shear-help-takeblades",
-      ],
-      HelpAt(world, pos, nest, Blades(world, 2))
+      ["iiex:shear-help-fitblades", "iiex:shear-help-takeblades"],
+      HelpAt(world, pos, nest, Blades(world, 2), "blades")
     );
     Assert.DoesNotContain(
       "iiex:shear-help-needblades",
-      HelpAt(world, pos, nest)
+      HelpAt(world, pos, nest, box: "blades")
     );
-  }
-
-  // Fails when the crop line shows at the nest alone (mutant: the far end left out of UnderBlade) or at a cell the
-  // blade does not run over.
-  [Theory]
-  [InlineData("ns", -1, true)]
-  [InlineData("ns", -2, true)]
-  [InlineData("ns", 1, false)]
-  [InlineData("we", -1, true)]
-  [InlineData("we", -2, true)]
-  [InlineData("we", 1, false)]
-  public void The_crop_line_shows_at_every_cell_under_the_blade(
-    string orientation,
-    int along,
-    bool shown
-  ) {
-    (TestWorld world, _, BlockPos pos) = Shear(
-      Registry(),
-      orientation: orientation
-    );
-    var block = (BlockShear)world.GetBlock(pos);
-    BlockPos nest = block.NestCell(pos);
-    BlockPos cell = new(
-      pos.X + (nest.X - pos.X) * -along,
-      pos.Y,
-      pos.Z + (nest.Z - pos.Z) * -along,
-      pos.dimension
-    );
-
-    Assert.Equal(
-      shown,
-      HelpAt(world, pos, cell).Contains("iiex:shear-help-crop")
-    );
-  }
-
-  // Fails when a click with stock at the far end of the blade is dropped (mutant: the far end left out of
-  // UnderBlade) or one at the gear cell is taken.
-  [Theory]
-  [InlineData("ns", -1, true)]
-  [InlineData("ns", -2, true)]
-  [InlineData("ns", 1, false)]
-  [InlineData("we", -1, true)]
-  [InlineData("we", -2, true)]
-  [InlineData("we", 1, false)]
-  public void Stock_is_taken_at_every_cell_under_the_blade(
-    string orientation,
-    int along,
-    bool taken
-  ) {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
-      Registry(),
-      orientation: orientation
-    );
-    shear.TryFitBlades(Blades(world, 1), out _);
-    Turning(world, pos);
-    var block = (BlockShear)world.GetBlock(pos);
-    BlockPos nest = block.NestCell(pos);
-    BlockPos cell = new(
-      pos.X + (nest.X - pos.X) * -along,
-      pos.Y,
-      pos.Z + (nest.Z - pos.Z) * -along,
-      pos.dimension
-    );
-    TestPlayer player = world.Player();
-    player.Hold(Stock(world));
-
-    bool handled = ((IFillerInteractionTarget)block).OnFillerInteractStart(
-      world.World,
-      player.Player,
-      new BlockSelection { Position = pos },
-      cell
-    );
-
-    Assert.Equal(taken, shear.IsStroking);
-    Assert.Equal(taken, handled);
-  }
-
-  // Fails when the next-stroke line shows with no piece waiting, or the crop line stays while one waits, or the free
-  // line is missing between strokes.
-  [Fact]
-  public void The_next_stroke_line_shows_only_between_strokes() {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
-      WholeItemRegistry(2)
-    );
-    shear.TryFitBlades(Blades(world, 1), out _);
-    Turning(world, pos);
-    BlockPos nest = ((BlockShear)world.GetBlock(pos)).NestCell(pos);
-    StockForm probe = Probe(1f, 1f);
-    Tests.Stock.Register(probe);
-    try {
-      Assert.True(shear.TryCrop(Piece(world, probe, 1f, HotC)).Accepted);
-      Assert.DoesNotContain(
-        "iiex:shear-help-nextstroke",
-        HelpAt(world, pos, nest)
-      );
-      for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
-        Roll(shear, 0.25f);
-
-      string[] waiting = HelpAt(world, pos, nest);
-
-      Assert.Contains("iiex:shear-help-nextstroke", waiting);
-      Assert.DoesNotContain("iiex:shear-help-crop", waiting);
-      Assert.Contains("iiex:shear-help-free", waiting);
-    } finally {
-      Tests.Stock.Unregister(probe.Name);
-    }
-  }
-
-  // Fails when the click for the next stroke is taken at the nest alone (mutant: the second-stroke test in
-  // Work asks the nest cell).
-  [Theory]
-  [InlineData(-1, true)]
-  [InlineData(-2, true)]
-  [InlineData(1, false)]
-  public void The_next_stroke_is_begun_from_every_cell_under_the_blade(
-    int along,
-    bool begun
-  ) {
-    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(
-      WholeItemRegistry(2)
-    );
-    shear.TryFitBlades(Blades(world, 1), out _);
-    Turning(world, pos);
-    var block = (BlockShear)world.GetBlock(pos);
-    BlockPos nest = block.NestCell(pos);
-    BlockPos cell = new(
-      pos.X + (nest.X - pos.X) * -along,
-      pos.Y,
-      pos.Z + (nest.Z - pos.Z) * -along,
-      pos.dimension
-    );
-    StockForm probe = Probe(1f, 1f);
-    Tests.Stock.Register(probe);
-    try {
-      Assert.True(shear.TryCrop(Piece(world, probe, 1f, HotC)).Accepted);
-      for (int tick = 0; tick < 240 && shear.IsStroking; tick++)
-        Roll(shear, 0.25f);
-      Assert.True(shear.IsWaiting);
-      Assert.False(shear.StrokeRuns);
-
-      ((IFillerInteractionTarget)block).OnFillerInteractStart(
-        world.World,
-        world.Player().Player,
-        new BlockSelection { Position = pos },
-        cell
-      );
-
-      Assert.Equal(begun, shear.IsStroking);
-    } finally {
-      Tests.Stock.Unregister(probe.Name);
-    }
   }
 
   // Fails when stock offered during a turning stroke is told to take the piece out, or a standing one to wait.
@@ -1433,13 +1368,14 @@ public partial class ShearStationTests {
     var block = (BlockShear)world.GetBlock(pos);
     TestPlayer player = world.Player();
     player.Hold(Stock(world));
-    var sel = new BlockSelection { Position = pos };
+    var sel = new BlockSelection { Position = pos, SelectionBoxId = "nest" };
     ((IFillerInteractionTarget)block).OnFillerInteractStart(
       world.World,
       player.Player,
       sel,
       block.NestCell(pos)
     );
+    shear.PullLever();
     Assert.True(shear.IsStroking);
     player.Hold(Stock(world));
 
@@ -1481,14 +1417,6 @@ public partial class ShearStationTests {
     Assert.Equal(1, shear.BladeTier);
   }
 
-  // Fails when taking blades from an empty nest says nothing.
-  [Fact]
-  public void Taking_blades_from_an_empty_nest_says_none_are_fitted() {
-    (TestWorld world, BlockEntityShear _, BlockPos pos) = Shear(Registry());
-
-    Assert.Equal("iiex-shear-nobladeset", BladeClick(world, pos, null));
-  }
-
   // Right-clicks the nest with `held`, sneaking when it is null, and returns the one error's code.
   private static object? BladeClick(
     TestWorld world,
@@ -1504,7 +1432,7 @@ public partial class ShearStationTests {
     ((IFillerInteractionTarget)block).OnFillerInteractStart(
       world.World,
       player.Player,
-      new BlockSelection { Position = pos },
+      new BlockSelection { Position = pos, SelectionBoxId = "blades" },
       block.NestCell(pos)
     );
 
@@ -1516,9 +1444,10 @@ public partial class ShearStationTests {
       .GetArguments()[0];
   }
 
-  // Fails when the free line shows with no piece under the blades, or is missing while one is.
+  // Fails when the free line shows in a cut that runs or waits for the shaft (mutant: BuiltHelp asks IsCutting), or is
+  // missing in a stall.
   [Fact]
-  public void The_free_line_shows_only_while_stroking() {
+  public void The_free_line_shows_only_while_a_piece_is_stuck() {
     (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
     shear.TryFitBlades(Blades(world, 1), out _);
     Turning(world, pos);
@@ -1527,8 +1456,29 @@ public partial class ShearStationTests {
     Assert.DoesNotContain("iiex:shear-help-free", HelpAt(world, pos, nest));
 
     Assert.True(shear.TryCrop(Stock(world)).Accepted);
+    Stopped(world, pos);
+    Assert.DoesNotContain("iiex:shear-help-free", HelpAt(world, pos, nest));
 
+    Turning(world, pos);
+    IntoCut(shear, speed: 2f);
+    Assert.DoesNotContain("iiex:shear-help-free", HelpAt(world, pos, nest));
+
+    Stopped(world, pos);
     Assert.Contains("iiex:shear-help-free", HelpAt(world, pos, nest));
+  }
+
+  // Fails when a lever pulled on a standing shaft reads as a stall (mutant: IsStalled without StrokeMoved).
+  [Fact]
+  public void A_lever_pulled_on_a_standing_shaft_says_the_cut_waits() {
+    (TestWorld world, BlockEntityShear shear, BlockPos pos) = Shear(Registry());
+    shear.TryFitBlades(Blades(world, 1), out _);
+    Stopped(world, pos);
+    Assert.True(shear.TryCrop(Stock(world)).Accepted);
+
+    string info = Info(shear);
+
+    Assert.Contains("iiex:shear-cut-waits", info);
+    Assert.DoesNotContain("-held", info);
   }
 
   // Fails when a refused piece is reported without its own name or without what the shear takes.
@@ -1544,7 +1494,7 @@ public partial class ShearStationTests {
     ((IFillerInteractionTarget)world.GetBlock(pos)).OnFillerInteractStart(
       world.World,
       player.Player,
-      new BlockSelection { Position = pos },
+      new BlockSelection { Position = pos, SelectionBoxId = "nest" },
       ((BlockShear)world.GetBlock(pos)).NestCell(pos)
     );
 
@@ -1611,7 +1561,7 @@ public partial class ShearStationTests {
   ) => MpRunSeed.Turn(world, pos, speed, torque * 1000f, angle: angle);
 
   private static void Stopped(TestWorld world, BlockPos pos) =>
-    Turning(world, pos, speed: 0f, torque: 0f);
+    Turning(world, pos, speed: 0f, torque: 0f, angle: AngleAt(world, pos));
 
   private static string Info(BlockEntityShear shear) {
     var info = new System.Text.StringBuilder();
@@ -1619,14 +1569,29 @@ public partial class ShearStationTests {
     return info.ToString();
   }
 
-  // Runs the stroke on to the middle of its cut, which ends at the close the stroke ends on.
+  // Runs the stroke on to the middle of its cut, which ends with half the eccentric's turn left.
   private static void IntoCut(BlockEntityShear shear, float speed) {
     float arc = StrokeCut.Arc(
       1f,
       BlockEntityShear.BladeTravelVx,
       BlockEntityShear.CrankRatio
     );
-    Advance(shear, (shear.Remaining - arc / 2f) / speed);
+    Advance(
+      shear,
+      (shear.Remaining - BlockEntityShear.StrokeAngleRad / 2f - arc / 2f)
+        / speed
+    );
+  }
+
+  // Rolls while `going` holds; fails when it still does after 800 ticks.
+  private static void RollWhile(
+    BlockEntityShear shear,
+    System.Func<bool> going,
+    float dt
+  ) {
+    for (int i = 0; i < 800 && going(); i++)
+      Roll(shear, dt);
+    Assert.False(going());
   }
 
   // Steps in 250 ms increments, matching the production clock.
@@ -1654,7 +1619,7 @@ public partial class ShearStationTests {
   #endregion
 
   // Fails when the shear crops a square the heading machine began (mutant: the RefusePartWorked call dropped from
-  // Crop). The unmarked square is the control: it is cut.
+  // Lay). The unmarked square is the control: it is cut.
   [Theory]
   [InlineData(2)]
   [InlineData(0)]
@@ -1688,11 +1653,11 @@ public partial class ShearStationTests {
     ((IFillerInteractionTarget)block).OnFillerInteractStart(
       world.World,
       player.Player,
-      new BlockSelection { Position = pos },
+      new BlockSelection { Position = pos, SelectionBoxId = "nest" },
       block.NestCell(pos)
     );
 
-    Assert.Equal(strokes == 0, shear.IsStroking);
+    Assert.Equal(strokes == 0, shear.IsResting);
     Assert.Equal(strokes == 0, player.ActiveSlot.Empty);
     player
       .ServerPlayer!.Received(strokes > 0 ? 1 : 0)
@@ -1714,11 +1679,11 @@ public partial class ShearStationTests {
     ((IFillerInteractionTarget)block).OnFillerInteractStart(
       world.World,
       player.Player,
-      new BlockSelection { Position = pos },
+      new BlockSelection { Position = pos, SelectionBoxId = "nest" },
       block.NestCell(pos)
     );
 
-    Assert.True(shear.IsStroking);
+    Assert.True(shear.IsResting);
     Assert.Equal(2, player.ActiveSlot.Itemstack!.StackSize);
   }
 }

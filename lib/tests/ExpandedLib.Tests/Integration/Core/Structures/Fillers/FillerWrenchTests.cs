@@ -1,5 +1,6 @@
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
@@ -80,7 +81,11 @@ public class FillerWrenchTests {
     IIgnitable? ignitable = world
       .GetBlock(EastCell)
       .GetInterface<IIgnitable>(world.World, EastCell);
-    EnumIgniteState state = ignitable!.OnTryIgniteBlock(null!, EastCell, 2f);
+    EnumIgniteState state = ignitable!.OnTryIgniteBlock(
+      world.Player().Entity,
+      EastCell,
+      2f
+    );
     EnumHandling handling = EnumHandling.PassThrough;
     ignitable.OnTryIgniteBlockOver(null!, EastCell, 2f, ref handling);
 
@@ -113,6 +118,51 @@ public class FillerWrenchTests {
     Assert.Null(
       world.GetBlock(EastCell).GetInterface<IIgnitable>(world.World, EastCell)
     );
+  }
+
+  // Fails when the flame asks no protection, asks it at the filler it is held to, or tells the player again at a
+  // later step of the hold.
+  [Theory]
+  [InlineData("owner", EnumIgniteState.IgniteNow, 0)]
+  [InlineData("stranger", EnumIgniteState.NotIgnitablePreventDefault, 1)]
+  public void A_flame_held_outside_the_claim_leaves_a_claimed_principal_unlit(
+    string who,
+    EnumIgniteState state,
+    int told
+  ) {
+    var burner = new Burner();
+    TestWorld world = NewWorld(burner);
+    IWorldAccessor client = world.ClientApi.World;
+    client
+      .Claims.TestAccess(
+        Arg.Any<IPlayer>(),
+        PrincipalPos,
+        EnumBlockAccessFlags.Use
+      )
+      .Returns(c =>
+        c.Arg<IPlayer>().PlayerUID == "stranger"
+          ? EnumWorldAccessResponse.LandClaimed
+          : EnumWorldAccessResponse.Granted
+      );
+    TestPlayer player = world.Player(who);
+    player.Entity.World = client;
+    IIgnitable ignitable = world
+      .GetBlock(EastCell)
+      .GetInterface<IIgnitable>(world.World, EastCell)!;
+
+    Assert.Equal(
+      state,
+      ignitable.OnTryIgniteBlock(player.Entity, EastCell, 0f)
+    );
+    Assert.Equal(
+      state,
+      ignitable.OnTryIgniteBlock(player.Entity, EastCell, 1f)
+    );
+
+    Assert.Equal(told == 0, burner.TriedAt != null);
+    client
+      .Claims.Received(told)
+      .TryAccess(player.Player, PrincipalPos, EnumBlockAccessFlags.Use);
   }
 
   // Fails when the filler answers no bellows receiver, or hands the principal another cell or face

@@ -134,6 +134,16 @@ public sealed class RecipeDiagramTests {
     Assert.False(RecipeDiagram.IsDiagram(null));
   }
 
+  // Fails when a diagram that only the save remembers still counts (mutant: IsMissing not read).
+  [Fact]
+  public void A_diagram_that_only_the_save_remembers_is_none() {
+    using var world = new TestWorld();
+    Item gone = world.RegisterItem(Canal);
+    gone.IsMissing = true;
+
+    Assert.False(RecipeDiagram.IsDiagram(gone));
+  }
+
   private static ItemSlot Held(Item item) =>
     new DummySlot(new ItemStack(item, 1));
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using ExpandedLib.Blocks;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Industry.Metals;
 using Vintagestory.API.Common;
@@ -146,8 +147,8 @@ public static class MoltenSpill {
       : null;
 
   /// <summary>Lands <paramref name="units"/> of a stream that fell from <paramref name="source"/> at
-  /// <paramref name="cell"/> by <see cref="Land(IWorldAccessor, BlockPos, string, float, int)"/> and, when any landed,
-  /// plays the pour's sound at <paramref name="source"/>.</summary>
+  /// <paramref name="cell"/> by <see cref="Land(IWorldAccessor, BlockPos, string, float, int)"/>, the land claims asked
+  /// from <paramref name="source"/>, and, when any landed, plays the pour's sound there.</summary>
   /// <param name="lastSoundMs">The caller's clock of the last sound, which throttles the next one.</param>
   /// <returns>The units that landed in puddles.</returns>
   public static int Pour(
@@ -158,8 +159,32 @@ public static class MoltenSpill {
     float temperature,
     int units,
     ref long lastSoundMs
+  ) =>
+    Pour(api, source, cell, metalType, temperature, units, ref lastSoundMs, "");
+
+  /// <summary><see cref="Pour(ICoreAPI, BlockPos, BlockPos, string, float, int, ref long)"/> of a stream a player
+  /// opened.</summary>
+  /// <param name="startedByUid">The player a fire is laid to, see <see cref="Ignite(IWorldAccessor, List{BlockPos}, string)"/>.</param>
+  /// <returns>The units that landed in puddles.</returns>
+  public static int Pour(
+    ICoreAPI api,
+    BlockPos source,
+    BlockPos cell,
+    string metalType,
+    float temperature,
+    int units,
+    ref long lastSoundMs,
+    string startedByUid
   ) {
-    int landed = Land(api.World, cell, metalType, temperature, units);
+    int landed = Land(
+      api.World,
+      cell,
+      metalType,
+      temperature,
+      units,
+      startedByUid,
+      source
+    );
     if (landed <= 0)
       return 0;
     ExSounds.PlayThrottled(
@@ -232,9 +257,25 @@ public static class MoltenSpill {
   public static int Land(
     IWorldAccessor world,
     IEnumerable<(BlockPos Pos, Charge Charge)> spills
+  ) => Land(world, spills, "");
+
+  /// <summary>Lands each of <paramref name="spills"/> at its own cell by <see cref="Land(IWorldAccessor, BlockPos, string, float, int, string)"/>.</summary>
+  /// <param name="startedByUid">The player a fire is laid to, see <see cref="Ignite(IWorldAccessor, List{BlockPos}, string)"/>.</param>
+  /// <returns>The units that landed in puddles.</returns>
+  public static int Land(
+    IWorldAccessor world,
+    IEnumerable<(BlockPos Pos, Charge Charge)> spills,
+    string startedByUid
   ) =>
     spills.Sum(s =>
-      Land(world, s.Pos, s.Charge.Metal, s.Charge.Temperature, s.Charge.Units)
+      Land(
+        world,
+        s.Pos,
+        s.Charge.Metal,
+        s.Charge.Temperature,
+        s.Charge.Units,
+        startedByUid
+      )
     );
 
   /// <summary>The cell a player's feet stand in, one up when the position rounds into the floor itself.</summary>
@@ -245,11 +286,10 @@ public static class MoltenSpill {
     return cell;
   }
 
-  /// <summary>
-  /// Puddles <paramref name="units"/> of liquid metal at <paramref name="at"/> over a floor: that cell to capacity, the
+  /// <summary>Puddles <paramref name="units"/> of liquid metal at <paramref name="at"/> over a floor: that cell to capacity, the
   /// rest over at most <see cref="MaxCells"/> nearby floor cells, slag as the <see cref="IMoltenPuddleBlock"/> that
   /// takes it. A cell not air or holding another metal takes none, what has no room is lost, a burning floor is lit.
-  /// </summary>
+  /// A cell in a land claim foreign to the spill point (<see cref="LandClaims.AnyForeign"/>) takes and burns nothing.</summary>
   /// <param name="world">The world; nothing happens off the server.</param>
   /// <param name="at">The spill point: the cell above the floor.</param>
   /// <param name="metalType">Item code of the molten metal.</param>
@@ -262,6 +302,29 @@ public static class MoltenSpill {
     string metalType,
     float temperature,
     int units
+  ) => Land(world, at, metalType, temperature, units, "");
+
+  /// <summary><see cref="Land(IWorldAccessor, BlockPos, string, float, int)"/> of metal a player let go.</summary>
+  /// <param name="startedByUid">The player a fire is laid to, see <see cref="Ignite(IWorldAccessor, List{BlockPos}, string)"/>.</param>
+  /// <returns>The units that landed in puddles.</returns>
+  public static int Land(
+    IWorldAccessor world,
+    BlockPos at,
+    string metalType,
+    float temperature,
+    int units,
+    string startedByUid
+  ) => Land(world, at, metalType, temperature, units, startedByUid, at);
+
+  // The claims are asked from source, where the metal left its holder.
+  private static int Land(
+    IWorldAccessor world,
+    BlockPos at,
+    string metalType,
+    float temperature,
+    int units,
+    string startedByUid,
+    BlockPos source
   ) {
     if (
       world.Side != EnumAppSide.Server
@@ -289,6 +352,8 @@ public static class MoltenSpill {
       BlockPos pos = queue.Dequeue();
       SpillFloor floor = FloorOf(blocks.GetBlock(pos.DownCopy()));
       if (floor == SpillFloor.None)
+        continue;
+      if (LandClaims.AnyForeign(world, source, [pos]))
         continue;
       Block here = blocks.GetBlock(pos);
       if (here is not IMoltenPuddleBlock && !IsOpen(here))
@@ -322,7 +387,7 @@ public static class MoltenSpill {
       foreach (BlockFacing face in BlockFacing.HORIZONTALS)
         RefreshMask(blocks, pos.AddCopy(face), puddle);
     }
-    Ignite(world, burning);
+    Ignite(world, burning, startedByUid);
     return units - left;
   }
 
@@ -345,10 +410,25 @@ public static class MoltenSpill {
   }
 
   /// <summary>Sets one fire in the first air cell beside one of <paramref name="floorCells"/> whose own floor burns;
-  /// vanilla's fire spreads from there.</summary>
+  /// vanilla's fire spreads from there. A cell in any land claim is passed over, for nobody is known to have lit
+  /// it.</summary>
   /// <param name="world">The world; call it on the server.</param>
   /// <param name="floorCells">The cells above the burning floor; with none nothing is lit.</param>
-  public static void Ignite(IWorldAccessor world, List<BlockPos> floorCells) {
+  public static void Ignite(IWorldAccessor world, List<BlockPos> floorCells) =>
+    Ignite(world, floorCells, "");
+
+  /// <summary>Sets one fire in the first air cell beside one of <paramref name="floorCells"/> whose own floor burns, a
+  /// cell in a land claim foreign to its floor cell passed over. Vanilla's fire spreads from there, into a claim only
+  /// where the claim lets that player build.</summary>
+  /// <param name="world">The world; call it on the server.</param>
+  /// <param name="floorCells">The cells above the burning floor; with none nothing is lit.</param>
+  /// <param name="startedByUid">The uid of the player the fire is laid to; empty for nobody known, whose fire is
+  /// never set inside a land claim but spreads into one.</param>
+  public static void Ignite(
+    IWorldAccessor world,
+    List<BlockPos> floorCells,
+    string startedByUid
+  ) {
     IBlockAccessor blocks = world.BlockAccessor;
     if (floorCells.Count == 0 || world.GetBlock(FireCode) is not { } fire)
       return;
@@ -358,13 +438,17 @@ public static class MoltenSpill {
         if (
           blocks.GetBlock(next).Id != 0
           || FloorOf(blocks.GetBlock(next.DownCopy())) != SpillFloor.Burnt
+          || LandClaims.AnyForeign(world, pos, [next])
+          || (
+            startedByUid.Length == 0 && world.Claims?.Get(next) is { Length: > 0 }
+          )
         )
           continue;
         blocks.SetBlock(fire.Id, next);
         blocks
           .GetBlockEntity(next)
           ?.GetBehavior<BEBehaviorBurning>()
-          ?.OnFirePlaced(BlockFacing.UP, "");
+          ?.OnFirePlaced(BlockFacing.UP, startedByUid);
         return;
       }
   }

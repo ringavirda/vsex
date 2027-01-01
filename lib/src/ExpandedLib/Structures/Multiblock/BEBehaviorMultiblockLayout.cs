@@ -33,6 +33,12 @@ public class BEBehaviorMultiblockLayout
     IProductionReadiness {
   internal const int DefaultCompletionTickMs = 3000;
 
+  // In blocks from the structure's principal cell.
+  private const int CompleteLineReach = 32;
+
+  // A structure complete again within this time of its loss tells nothing.
+  private const long CompleteLineQuietMs = 10000;
+
   /// <summary>The highlight slot of the outline's wrong cells. The game draws no face between two cells of one
   /// slot, so a wrong block under cells still to build shows only in a slot of its own.</summary>
   internal static readonly int RefusedSlotId = ExHighlightSlots.Reserve(
@@ -94,6 +100,9 @@ public class BEBehaviorMultiblockLayout
   private MultiblockConnectors _connectors = MultiblockConnectors.None;
   private MultiblockFreeTurns _freeTurns = MultiblockFreeTurns.None;
   private long _completionTickId;
+
+  // The client's clock when it saw the structure lost; null before the first loss.
+  private long? _lostAtMs;
 
   // A tree was read after Initialize, as a schematic paste or a WorldEdit undo reads one.
   private bool _readWhileStanding;
@@ -166,6 +175,36 @@ public class BEBehaviorMultiblockLayout
       ClearOutline(capi.World, capi.World.Player);
       HighlightedStructure = null;
     }
+
+    // A chunk load reads the tree before the entity has its api.
+    NoteLoss(wasComplete);
+    if (!wasComplete && Complete && !LostJustNow() && IsPlayerNear())
+      TellComplete();
+  }
+
+  private void NoteLoss(bool wasComplete) {
+    if (wasComplete && !Complete && Blockentity.Api is ICoreClientAPI capi)
+      _lostAtMs = capi.World.ElapsedMilliseconds;
+  }
+
+  private bool LostJustNow() =>
+    _lostAtMs is { } at
+    && Blockentity.Api is ICoreClientAPI capi
+    && capi.World.ElapsedMilliseconds - at < CompleteLineQuietMs;
+
+  private bool IsPlayerNear() =>
+    (Blockentity.Api as ICoreClientAPI)?.World.Player?.Entity?.Pos is { } at
+    && at.SquareDistanceTo(Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5)
+      <= CompleteLineReach * CompleteLineReach;
+
+  /// <summary>Shows the structure's complete line on this client; nothing on the server.</summary>
+  internal void TellComplete() {
+    if (Blockentity.Api is ICoreClientAPI capi)
+      ExNotice.Show(
+        capi,
+        "complete",
+        Owner?.GetCompleteMessage() ?? CompleteMessage(Blockentity.Block)
+      );
   }
 
   private void ClearOutline(IWorldAccessor world, IPlayer player) {
@@ -301,7 +340,7 @@ public class BEBehaviorMultiblockLayout
   private HashSet<(int X, int Y, int Z)>? _ownedOffsets;
 
   // A cell in an unloaded chunk reads as air, so the check cannot tell it from a missing block.
-  private bool AnyCellUnloaded() =>
+  internal bool AnyCellUnloaded() =>
     Structure?.TransformedOffsets.Any(o =>
       Blockentity.Api.World.BlockAccessor.GetChunkAtBlockPos(
         Pos.AddCopy(o.X, o.Y, o.Z)
@@ -417,6 +456,7 @@ public class BEBehaviorMultiblockLayout
     int missingCount = tally.Count;
     bool wasComplete = Complete;
     Complete = incomplete == 0;
+    NoteLoss(wasComplete);
 
     if (Blockentity.Api.Side == EnumAppSide.Server) {
       if (Complete && !wasComplete) {
@@ -443,11 +483,7 @@ public class BEBehaviorMultiblockLayout
         );
         HighlightIncompleteSafe(byPlayer);
       } else {
-        ExNotice.Show(
-          clientApi,
-          "complete",
-          Owner?.GetCompleteMessage() ?? CompleteMessage(Blockentity.Block)
-        );
+        TellComplete();
         ClearOutline(Blockentity.Api.World, byPlayer);
         HighlightedStructure = null;
       }
@@ -491,6 +527,7 @@ public class BEBehaviorMultiblockLayout
   internal int IncompleteBlockCount(
     Action<BlockEntityMultiblockStructure.MissingCell>? onMissing = null
   ) {
+    EnsureStructureLoaded();
     if (Structure?.TransformedOffsets is not { } transformed)
       return 0;
 
@@ -887,9 +924,11 @@ public class BEBehaviorMultiblockLayout
         matches.FirstOrDefault(m => m.Code.Path.Split('-').Contains(laid))
         ?? shown;
 
-    return ProjectionColors.Of(
-      shown.GetColor(Blockentity.Api as ICoreClientAPI, Pos)
-    );
+    return
+      ForeignAsk.Color(shown, Blockentity.Api as ICoreClientAPI, Pos)
+        is { } color
+      ? ProjectionColors.Of(color)
+      : ProjectionColors.Unknown;
   }
 
   // The anchor's "multiblockOutlineVariant": "key" names a stored value or a variant, "bare" stands in while
@@ -983,7 +1022,7 @@ public class BEBehaviorMultiblockLayout
         sb.Append(
           Lang.Get(
             ExlibLang.StructureMissingStage,
-            new ItemStack(cell.Actual).GetName(),
+            ForeignAsk.NameOf(cell.Actual),
             part.CurrentCompletedStage,
             part.StageCount
           )
@@ -1042,7 +1081,7 @@ public class BEBehaviorMultiblockLayout
 
   private string StandingName(
     BlockEntityMultiblockStructure.MissingCell cell
-  ) => cell.Actual.GetPlacedBlockName(Blockentity.Api.World, cell.At);
+  ) => ForeignAsk.NameAt(Blockentity.Api.World, cell.Actual, cell.At);
 
   /// <summary>The player-facing name of an outward face letter.</summary>
   private static string FaceName(string? letter) =>
@@ -1061,12 +1100,12 @@ public class BEBehaviorMultiblockLayout
   // the first block it matches, else "unknown".
   private string ResolveBlockName(AssetLocation wantBlockCode) {
     if (Blockentity.Api.World.GetBlock(wantBlockCode) is { } exact)
-      return new ItemStack(exact).GetName();
+      return ForeignAsk.NameOf(exact);
     string key = LegendLangKey(Block.Code.Domain, wantBlockCode);
     if (Lang.HasTranslation(key))
       return Lang.Get(key);
     return LegendBlock(Blockentity.Api.World, wantBlockCode) is { } block
-      ? new ItemStack(block).GetName()
+      ? ForeignAsk.NameOf(block)
       : Lang.GetWithFallback(key, "unknown");
   }
 

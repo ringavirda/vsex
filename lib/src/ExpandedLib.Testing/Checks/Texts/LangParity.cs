@@ -10,11 +10,16 @@ namespace ExpandedLib.Testing;
 /// <summary>
 /// Localization guard over one shipped lang tree: each translated locale must carry the same key
 /// set as English, and every shared value must reference the same placeholder set (<c>{0}</c>,
-/// <c>{1:F0}</c>).
+/// <c>{1:F0}</c>). A plural block <c>{p1:...}</c> may stand for <c>{1}</c>, and be in one locale alone.
 /// </summary>
 public static class LangParity {
   private static readonly Regex Placeholder = new(
     @"\{(\d+)(?::[^}]*)?\}",
+    RegexOptions.Compiled
+  );
+
+  private static readonly Regex Plural = new(
+    @"\{p(\d+):[^}]*\}",
     RegexOptions.Compiled
   );
 
@@ -67,7 +72,10 @@ public static class LangParity {
           continue;
         HashSet<int> enIx = Indices(enVal);
         HashSet<int> locIx = Indices(locVal);
-        if (!enIx.SetEquals(locIx))
+        if (
+          !enIx.IsSubsetOf(locIx.Union(Indices(locVal, Plural)))
+          || !locIx.IsSubsetOf(enIx.Union(Indices(enVal, Plural)))
+        )
           drift.Add($"{key} (en:[{Join(enIx)}] loc:[{Join(locIx)}])");
       }
       if (drift.Count > 0)
@@ -109,9 +117,9 @@ public static class LangParity {
 
   private static string Join(HashSet<int> ix) => string.Join(",", ix.Order());
 
-  private static HashSet<int> Indices(string value) {
+  private static HashSet<int> Indices(string value, Regex? form = null) {
     HashSet<int> set = [];
-    foreach (Match m in Placeholder.Matches(value))
+    foreach (Match m in (form ?? Placeholder).Matches(value))
       set.Add(int.Parse(m.Groups[1].Value));
     return set;
   }

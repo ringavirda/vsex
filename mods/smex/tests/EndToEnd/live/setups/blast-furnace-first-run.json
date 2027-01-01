@@ -1,0 +1,1041 @@
+{
+  "setup": "blast-furnace-first-run",
+  "description": "A blast furnace is built, its hoppers filled by hand with hematite, coke and lime, and lit on cold blast from a Twin-Tub Blower. It melts, the iron tap fills a double ingot, a plate and a rod mold. Stand-ins: the walls are raised by the setup and a creative rotor turns the blower.",
+  "mods": [
+    "ppex",
+    "smex"
+  ],
+  "load": [
+    "game:toolmold-*",
+    "game:rock-granite",
+    "game:ingot-iron"
+  ],
+  "game": "1.22",
+  "timeout": 3000,
+  "layout": {
+    "origin": [
+      2,
+      5
+    ],
+    "legend": {
+      "m": {
+        "run": "main",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "f": {
+        "run": "exhaust",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "c": {
+        "run": "iron-run",
+        "code": "smex:moltencanal-straight-granite-we",
+        "family": [
+          "smex:moltencanal-straight-granite-*",
+          "smex:moltencanal-bend-granite-*",
+          "smex:moltencanal-tjunction-granite-*"
+        ]
+      },
+      "s": {
+        "run": "slag-run",
+        "code": "smex:moltencanal-straight-granite-we",
+        "family": [
+          "smex:moltencanal-straight-granite-*",
+          "smex:moltencanal-bend-granite-*",
+          "smex:moltencanal-tjunction-granite-*"
+        ]
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "6": [
+        "",
+        "",
+        "",
+        "",
+        "        fffff",
+        "        f   f",
+        "        o   f",
+        "            fffffff",
+        "        o   f",
+        "        f   f",
+        "        fffff"
+      ],
+      "5": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "                  f"
+      ],
+      "4": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "                  f"
+      ],
+      "3": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "                  f"
+      ],
+      "2": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "                  f"
+      ],
+      "1": [
+        "        o",
+        "        m",
+        "        m",
+        "mmmmmmmmm",
+        "m       m",
+        "m       m",
+        "m       o",
+        "m osso            fo",
+        "m       o",
+        "m       m",
+        "m       m",
+        "mmmmmmmmm"
+      ],
+      "0": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "           occcc",
+        "             ooo"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "place": {
+        "id": "furnace",
+        "code": "smex:blastfurnacedoor-tier1",
+        "at": [
+          10,
+          3,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "tuyere-front",
+        "code": "smex:blastfurnace-tuyere-tier1-n",
+        "at": [
+          10,
+          1,
+          11
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "tuyere-back",
+        "code": "smex:blastfurnace-tuyere-tier1-s",
+        "at": [
+          10,
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "iron-tap",
+        "code": "smex:blastfurnacetap-tier1-west",
+        "at": [
+          12,
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "slag-tap",
+        "code": "smex:blastfurnacetap-tier1-east",
+        "at": [
+          8,
+          2,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flue-front",
+        "code": "ppex:pipe-outlet-fire-n",
+        "at": [
+          10,
+          6,
+          11
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flue-back",
+        "code": "ppex:pipe-outlet-fire-s",
+        "at": [
+          10,
+          6,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bell",
+        "code": "smex:hopperbell",
+        "at": [
+          10,
+          7,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "hopper",
+        "code": "smex:hopperreinforced",
+        "at": [
+          10,
+          8,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "furnace"
+      }
+    },
+    {
+      "place": {
+        "id": "stack",
+        "code": "smex:smokestack-intake-tier1-w",
+        "at": [
+          21,
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "stack"
+      }
+    },
+    {
+      "place": {
+        "id": "blower",
+        "code": "smex:mpblower-south",
+        "at": [
+          10,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "place": {
+        "id": "iron-start",
+        "code": "smex:moltencanal-start-granite-e",
+        "at": [
+          13,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "ped-ingot",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          15,
+          0,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "ped-plate",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          16,
+          0,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "ped-rod",
+        "code": "smex:moltencanal-moldpedestal-granite-n",
+        "at": [
+          17,
+          0,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "slag-start",
+        "code": "smex:moltencanal-start-granite-w",
+        "at": [
+          7,
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          4,
+          0,
+          12
+        ],
+        "to": [
+          6,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "slag-canal-tap",
+        "code": "smex:moltencanal-tap-e",
+        "at": [
+          4,
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "slag-canal-tap"
+        },
+        "with": {
+          "stack": "smex:moltenbarrel"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "slag-canal-tap"
+        },
+        "member": "IsBarrel",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "slag-canal-tap"
+        },
+        "keys": [
+          "ctrl"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ped-ingot"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-doubleingot"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ped-plate"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-plate"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ped-rod"
+        },
+        "with": {
+          "stack": "smex:toolmold-fire-fired-quadrod"
+        },
+        "face": "u",
+        "keys": [
+          "sneak"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ped-ingot"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ped-plate"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "ped-rod"
+        },
+        "member": "IsMold",
+        "equals": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 4,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 5,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 2,
+          "stack": "game:coke",
+          "count": 40
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 6,
+          "stack": "game:coke",
+          "count": 40
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 3,
+          "stack": "game:lime",
+          "count": 20
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 7,
+          "stack": "game:lime",
+          "count": 20
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "close": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "_cachedBurdenCount",
+          "min": 320
+        },
+        "max": 300
+      }
+    },
+    {
+      "place": {
+        "id": "rotor",
+        "code": "game:creativerotor-east",
+        "at": [
+          11,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "rotor"
+        },
+        "tree": {
+          "p": 10,
+          "s": 10
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "_blastPressure",
+          "min": 1.6
+        },
+        "max": 120
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          10,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "State",
+          "equals": "Firing"
+        },
+        "max": 240
+      }
+    }
+  ],
+  "seconds": 600,
+  "during": [
+    {
+      "at": 160,
+      "step": {
+        "expect": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "State",
+          "equals": "Melting"
+        }
+      }
+    },
+    {
+      "when": [
+        {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "_moltenIron",
+          "min": 400
+        },
+        {
+          "at": {
+            "of": "iron-tap"
+          },
+          "member": "IsPouring",
+          "equals": false
+        }
+      ],
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "iron-tap"
+            }
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "slag-tap"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": {
+            "of": "ped-ingot"
+          },
+          "member": "MoldCurrentUnits",
+          "min": {
+            "at": {
+              "of": "ped-ingot"
+            },
+            "member": "MoldMaxUnits"
+          }
+        },
+        {
+          "at": {
+            "of": "ped-ingot"
+          },
+          "member": "IsMoldHardened()",
+          "equals": true
+        }
+      ],
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "ped-ingot"
+            },
+            "face": "u",
+            "keys": [
+              "sneak"
+            ],
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "smex:toolmold-fire-fired-doubleingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": {
+            "of": "ped-plate"
+          },
+          "member": "MoldCurrentUnits",
+          "min": {
+            "at": {
+              "of": "ped-plate"
+            },
+            "member": "MoldMaxUnits"
+          }
+        },
+        {
+          "at": {
+            "of": "ped-plate"
+          },
+          "member": "IsMoldHardened()",
+          "equals": true
+        }
+      ],
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "ped-plate"
+            },
+            "face": "u",
+            "keys": [
+              "sneak"
+            ],
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "smex:toolmold-fire-fired-plate",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        {
+          "at": {
+            "of": "ped-rod"
+          },
+          "member": "MoldCurrentUnits",
+          "min": {
+            "at": {
+              "of": "ped-rod"
+            },
+            "member": "MoldMaxUnits"
+          }
+        },
+        {
+          "at": {
+            "of": "ped-rod"
+          },
+          "member": "IsMoldHardened()",
+          "equals": true
+        }
+      ],
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "ped-rod"
+            },
+            "face": "u",
+            "keys": [
+              "sneak"
+            ],
+            "keep": true
+          }
+        },
+        {
+          "expect": {
+            "code": "smex:toolmold-fire-fired-quadrod",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ],
+  "record": {
+    "runs": {
+      "main": {},
+      "exhaust": {}
+    },
+    "machines": {
+      "furnace": {
+        "code": "smex:blastfurnacedoor-tier1",
+        "series": {
+          "state": {
+            "member": "State"
+          },
+          "choked": {
+            "when": {
+              "member": "IsChoked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "unit": ""
+          },
+          "temp": {
+            "member": "_internalTemp",
+            "unit": "C"
+          },
+          "iron": {
+            "member": "_moltenIron",
+            "unit": "u"
+          },
+          "slag": {
+            "member": "_moltenSlag",
+            "unit": "u"
+          },
+          "tap": {
+            "when": {
+              "at": {
+                "of": "iron-tap"
+              },
+              "member": "IsPouring",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "unit": ""
+          },
+          "speed": {
+            "member": "_meltSpeed",
+            "unit": "x"
+          },
+          "blast": {
+            "member": "_blastPressure",
+            "unit": "atm"
+          }
+        }
+      },
+      "slag-canal-tap": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "IsBarrel",
+                  "equals": true
+                },
+                "word": "barrel"
+              },
+              "empty"
+            ]
+          },
+          "units": {
+            "member": "BarrelCurrentUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "ped-ingot": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "ped-ingot"
+                  },
+                  "member": "IsMold",
+                  "equals": true
+                },
+                "word": "mold"
+              },
+              "empty"
+            ]
+          },
+          "units": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "ped-plate": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "ped-plate"
+                  },
+                  "member": "IsMold",
+                  "equals": true
+                },
+                "word": "mold"
+              },
+              "empty"
+            ]
+          },
+          "units": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      },
+      "ped-rod": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "at": {
+                    "of": "ped-rod"
+                  },
+                  "member": "IsMold",
+                  "equals": true
+                },
+                "word": "mold"
+              },
+              "empty"
+            ]
+          },
+          "units": {
+            "member": "MoldCurrentUnits",
+            "unit": "u"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "choke",
+      "says": "one smoke stack clears both gas outlets",
+      "never": {
+        "series": "furnace.choked",
+        "equals": 1
+      }
+    },
+    {
+      "id": "lit",
+      "says": "the furnace stays lit",
+      "never": {
+        "series": "furnace.state",
+        "equals": "Idle"
+      }
+    },
+    {
+      "id": "blast",
+      "says": "the blower holds the main over 0.5 atm on the gauge",
+      "always": {
+        "series": "furnace.blast",
+        "min": 1.5
+      }
+    },
+    {
+      "id": "intact",
+      "says": "no pipe bursts",
+      "intact": [
+        "main",
+        "exhaust"
+      ]
+    },
+    {
+      "id": "rate",
+      "says": "cold blast melts at 0.61x",
+      "window": "steady",
+      "mean": {
+        "series": "furnace.speed",
+        "equals": 0.61,
+        "within": 0.03
+      }
+    },
+    {
+      "id": "ceiling",
+      "says": "cold blast heats the hearth to 1540 C",
+      "window": "steady",
+      "always": {
+        "series": "furnace.temp",
+        "min": 1535,
+        "max": 1545
+      }
+    },
+    {
+      "id": "reservoir",
+      "says": "the hearth holds no more than 4800 u of iron",
+      "never": {
+        "series": "furnace.iron",
+        "min": 4800.1
+      }
+    },
+    {
+      "id": "molds",
+      "says": "the three molds are filled and lifted",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "ped-ingot.state",
+            "equals": "empty"
+          },
+          {
+            "series": "ped-plate.state",
+            "equals": "empty"
+          },
+          {
+            "series": "ped-rod.state",
+            "equals": "empty"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using ExpandedLib.Helpers;
@@ -11,7 +12,9 @@ namespace ExpandedLib.Migrations;
 /// <summary>
 /// Server-side base for systems that act on individual cells across every loaded chunk column: one
 /// sweep at <see cref="EnumServerRunPhase.RunGame"/>, then one pass per column as the world streams
-/// in. A subclass supplies the work table, an optional per-id reject and the per-cell action.
+/// in, when its blocks can be read and set and its block entities are initialized. The columns beside it
+/// may not be loaded: a cell there reads as air and takes no block. A subclass supplies the work table, an
+/// optional per-id reject and the per-cell action.
 /// </summary>
 [EditorBrowsable(EditorBrowsableState.Never)]
 public abstract class ChunkColumnSweeperModSystem : ModSystem {
@@ -25,15 +28,16 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
   private bool _initialized;
   private bool _hasWork;
 
+  // Columns swept this session, by chunk x, chunk z and dimension; kept only when OncePerSession is set.
+  private readonly HashSet<(int X, int Z, int Dimension)> _swept = [];
+
   // Only the server owns world block/BE data; the client has nothing to sweep.
   public override bool ShouldLoad(EnumAppSide side) =>
     side == EnumAppSide.Server;
 
   public override void StartServerSide(ICoreServerAPI api) {
     _sapi = api;
-    // Spawn-area chunks need one RunGame sweep; every later column arrives through the event.
     api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, RunStartupSweep);
-    api.Event.ChunkColumnLoaded += OnChunkColumnLoaded;
     OnStartedServer(api);
   }
 
@@ -49,6 +53,9 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
 
   // False skips the voxel walk of a chunk that holds no cell ShouldVisit would pass.
   private protected virtual bool MayHold(IWorldChunk chunk) => true;
+
+  // True skips a column loaded again that was swept earlier in the session.
+  private protected virtual bool OncePerSession => false;
 
   /// <summary>Acts on one non-air cell that passed <see cref="ShouldVisit"/>; returns how many changes it made.</summary>
   protected abstract int VisitCell(
@@ -96,7 +103,6 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
     if (!EnsureInitialized())
       return 0;
 
-    int chunksTall = _sapi.WorldManager.MapSizeY / GlobalConstants.ChunkSize;
     int total = 0;
 
     // Copies the keys: VisitCell can mutate chunks during enumeration.
@@ -104,11 +110,12 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
       long index2d in _sapi.WorldManager.AllLoadedMapchunks.Keys.ToArray()
     ) {
       Vec2i coord = _sapi.WorldManager.MapChunkPosFromChunkIndex2D(index2d);
-      IWorldChunk?[] chunks = new IWorldChunk?[chunksTall];
-      for (int cy = 0; cy < chunksTall; cy++)
-        chunks[cy] = _sapi.WorldManager.GetChunk(coord.X, cy, coord.Y);
-
-      int changed = SweepColumn(coord.X, coord.Y, chunks);
+      int changed = SweepColumn(
+        coord.X,
+        coord.Y,
+        LoadedColumn(coord.X, coord.Y, 0),
+        0
+      );
       if (changed > 0)
         OnColumnSwept(coord.X, coord.Y, changed);
       total += changed;
@@ -117,28 +124,67 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
     return total;
   }
 
+  private int ChunksTall =>
+    _sapi.WorldManager.MapSizeY / GlobalConstants.ChunkSize;
+
+  // One column's chunk sections, bottom to top; null where none is loaded.
+  private IWorldChunk?[] LoadedColumn(int chunkX, int chunkZ, int dimension) {
+    var chunks = new IWorldChunk?[ChunksTall];
+    for (int cy = 0; cy < chunks.Length; cy++)
+      chunks[cy] = _sapi.WorldManager.GetChunk(
+        chunkX,
+        cy + dimension * GlobalConstants.DimensionSizeInChunks,
+        chunkZ
+      );
+    return chunks;
+  }
+
   private void RunStartupSweep() {
+    if (!EnsureInitialized())
+      return;
+
+    _sapi.Event.ChunkDirty += OnChunkDirty;
     int total = SweepAllLoadedChunks();
     if (total > 0)
       OnStartupSweepComplete(total);
   }
 
-  private void OnChunkColumnLoaded(Vec2i chunkCoord, IWorldChunk[] chunks) {
-    if (!EnsureInitialized()) {
-      // No column can need work; stops listening entirely.
-      _sapi.Event.ChunkColumnLoaded -= OnChunkColumnLoaded;
+  // The game raises NewlyLoaded for each section of a column, bottom to top, once that section is loaded and its
+  // block entities are initialized. ChunkColumnLoaded comes before the column can be read or set.
+  private void OnChunkDirty(
+    Vec3i coord,
+    IWorldChunk chunk,
+    EnumChunkDirtyReason reason
+  ) {
+    if (
+      reason != EnumChunkDirtyReason.NewlyLoaded
+      || coord.Y % GlobalConstants.DimensionSizeInChunks != ChunksTall - 1
+    )
       return;
-    }
 
-    int changed = SweepColumn(chunkCoord.X, chunkCoord.Y, chunks);
+    int dimension = coord.Y / GlobalConstants.DimensionSizeInChunks;
+    if (_swept.Contains((coord.X, coord.Z, dimension)))
+      return;
+
+    int changed = SweepColumn(
+      coord.X,
+      coord.Z,
+      LoadedColumn(coord.X, coord.Z, dimension),
+      dimension
+    );
     if (changed > 0)
-      OnColumnStreamedIn(chunkCoord.X, chunkCoord.Y, changed);
+      OnColumnStreamedIn(coord.X, coord.Z, changed);
   }
 
   /// <summary>Scans one column's already-fetched chunk sections and returns how many changes were
   /// made; skips the scan and returns 0 when <see cref="Version"/> is set and the column already
   /// carries the current-version marker.</summary>
-  private int SweepColumn(int chunkX, int chunkZ, IWorldChunk?[] chunks) {
+  private int SweepColumn(
+    int chunkX,
+    int chunkZ,
+    IWorldChunk?[] chunks,
+    int dimension
+  ) {
     bool versioned = !string.IsNullOrEmpty(Version);
     IWorldChunk? marker = chunks.Length > 0 ? chunks[0] : null;
 
@@ -151,7 +197,7 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
 
     int changed = 0;
     for (int cy = 0; cy < chunks.Length; cy++)
-      changed += ScanChunk(chunkX, cy, chunkZ, chunks[cy]);
+      changed += ScanChunk(chunkX, cy, chunkZ, dimension, chunks[cy]);
 
     if (versioned && marker != null) {
       ExChunkData.Set(marker, Mod.Info.ModID, MarkerKey, true);
@@ -159,12 +205,20 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
       marker.MarkModified();
     }
 
+    if (OncePerSession && marker != null)
+      _swept.Add((chunkX, chunkZ, dimension));
     return changed;
   }
 
   /// <summary>Scans one chunk section: visits every non-air cell that passes <see cref="ShouldVisit"/>,
   /// then runs the optional block-entity pass.</summary>
-  private int ScanChunk(int chunkX, int chunkY, int chunkZ, IWorldChunk? chunk) {
+  private int ScanChunk(
+    int chunkX,
+    int chunkY,
+    int chunkZ,
+    int dimension,
+    IWorldChunk? chunk
+  ) {
     if (chunk == null)
       return 0;
     chunk.Unpack();
@@ -184,7 +238,12 @@ public abstract class ChunkColumnSweeperModSystem : ModSystem {
       int x = i % cs;
       int z = i / cs % cs;
       int y = i / (cs * cs);
-      BlockPos pos = new(chunkX * cs + x, chunkY * cs + y, chunkZ * cs + z);
+      BlockPos pos = new(
+        chunkX * cs + x,
+        chunkY * cs + y,
+        chunkZ * cs + z,
+        dimension
+      );
 
       changed += VisitCell(ba, pos, id);
     }

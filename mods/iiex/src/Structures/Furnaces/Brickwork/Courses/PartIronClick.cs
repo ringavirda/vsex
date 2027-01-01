@@ -56,13 +56,7 @@ internal static class PartIronClick {
         is not { } part
     )
       return ClickAnswer.Pass;
-    if (
-      !click.World.Claims.TryAccess(
-        click.Player,
-        click.ClickedCell,
-        EnumBlockAccessFlags.BuildOrBreak
-      )
-    )
+    if (!BrickUnhoop.MayChange(click.World, click.Player, [click.ClickedCell]))
       return ClickAnswer.Taken;
     CourseIron iron = CourseIrons.Of(item);
     bool creative =

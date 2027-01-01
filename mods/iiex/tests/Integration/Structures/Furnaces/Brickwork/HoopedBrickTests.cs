@@ -17,6 +17,8 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
+using Vintagestory.API.Util;
+using Vintagestory.GameContent;
 using Xunit;
 
 namespace IronIndustryExpanded.Tests;
@@ -521,7 +523,7 @@ public class HoopedBrickTests {
 
       (int left, _) = Hoop(origin, 3);
 
-      Assert.Equal(2, left);
+      Assert.Equal(3, left);
       Assert.True(
         Drift(origin, "mended").Count == 0,
         string.Join("\n", Drift(origin, "mended"))
@@ -1036,6 +1038,148 @@ public class HoopedBrickTests {
     }
 
     [Fact]
+    // Fails when a hoop asks the claim of the clicked brick alone and changes the rest of a course over a border (mutant:
+    // Changed returns the clicked cell only).
+    public void A_hoop_leaves_a_course_that_reaches_into_a_claim() {
+      BlockPos origin = Course(Lining, false, "XX", "XX");
+      var player = Survivor();
+      BlockPos far = origin.AddCopy(1, 0, 1);
+      World
+        .World.Claims.TryAccess(
+          player.Player,
+          Arg.Is<BlockPos>(p => p.Equals(far)),
+          EnumBlockAccessFlags.BuildOrBreak
+        )
+        .Returns(false);
+
+      try {
+        Hoop(origin, 5, user: player);
+      } finally {
+        World
+          .World.Claims.TryAccess(
+            player.Player,
+            Arg.Any<BlockPos>(),
+            EnumBlockAccessFlags.BuildOrBreak
+          )
+          .Returns(true);
+      }
+
+      Assert.Equal(5, player.ActiveSlot.StackSize);
+      Assert.Equal(Lining, At(origin, 0, 0));
+      Assert.Equal(Lining, At(origin, 1, 1));
+    }
+
+    [Fact]
+    // Fails when a hoop asks the claims of the bricks it changes alone, and not of one the course wears already (mutant:
+    // Changed without plan.Course).
+    public void A_hoop_over_a_mended_brick_asks_for_the_whole_course() {
+      BlockPos origin = Course(Lining, false, "XX", "XX");
+      Hoop(origin, 1);
+      var player = Survivor();
+      World.Accessor.BreakBlock(origin, player.Player);
+      World.Accessor.SetBlock(Get(Lining).BlockId, origin);
+      BlockPos far = origin.AddCopy(1, 0, 1);
+      Assert.NotEqual(Lining, At(origin, 1, 1));
+      World
+        .World.Claims.TryAccess(
+          player.Player,
+          Arg.Is<BlockPos>(p => p.Equals(far)),
+          EnumBlockAccessFlags.BuildOrBreak
+        )
+        .Returns(false);
+
+      try {
+        Hoop(origin, 5, user: player);
+      } finally {
+        World
+          .World.Claims.TryAccess(
+            player.Player,
+            Arg.Any<BlockPos>(),
+            EnumBlockAccessFlags.BuildOrBreak
+          )
+          .Returns(true);
+      }
+
+      Assert.Equal(Lining, At(origin, 0, 0));
+
+      Hoop(origin, 5, user: player);
+
+      Assert.NotEqual(Lining, At(origin, 0, 0));
+      Assert.Equal(5, player.ActiveSlot.StackSize);
+    }
+
+    [Fact]
+    // Fails when the crowbar asks the claim of the clicked brick alone and changes a course over a border, or
+    // claims the click (mutants: MayChange dropped from Start alone; from Start and Stop).
+    public void A_crowbar_leaves_a_course_that_reaches_into_a_claim() {
+      BlockPos origin = Course(Lining, false, "XX", "XX");
+      Hoop(origin, 1);
+      (string, string) hooped = (At(origin, 0, 0), At(origin, 1, 1));
+      var player = Survivor();
+      BlockPos far = origin.AddCopy(1, 0, 1);
+      World
+        .World.Claims.TryAccess(
+          player.Player,
+          Arg.Is<BlockPos>(p => p.Equals(far)),
+          EnumBlockAccessFlags.BuildOrBreak
+        )
+        .Returns(false);
+
+      try {
+        Assert.False(Crowbar(origin, player));
+      } finally {
+        World
+          .World.Claims.TryAccess(
+            player.Player,
+            Arg.Any<BlockPos>(),
+            EnumBlockAccessFlags.BuildOrBreak
+          )
+          .Returns(true);
+      }
+
+      Assert.Equal(hooped, (At(origin, 0, 0), At(origin, 1, 1)));
+      Assert.NotEqual(Lining, hooped.Item1);
+    }
+
+    [Fact]
+    // Fails when a crowbar let go turns a course back that a claim has closed since the hold began (mutant: MayChange
+    // dropped from Stop alone).
+    public void A_crowbar_let_go_asks_the_claims_again() {
+      BlockPos origin = Course(Lining, false, "XX", "XX");
+      Hoop(origin, 1);
+      string hooped = At(origin, 0, 0);
+      var player = Survivor();
+      player.ActiveSlot.Itemstack = new ItemStack(CrowbarItem.Value);
+      var aimed = new BlockSelection { Position = origin };
+      Assert.True(BrickUnhoop.Start(World.World, player.Player, aimed));
+      BlockPos far = origin.AddCopy(1, 0, 1);
+      World
+        .World.Claims.TryAccess(
+          player.Player,
+          Arg.Is<BlockPos>(p => p.Equals(far)),
+          EnumBlockAccessFlags.BuildOrBreak
+        )
+        .Returns(false);
+
+      try {
+        World
+          .GetBlock(origin)
+          .OnBlockInteractStop(1f, World.World, player.Player, aimed);
+      } finally {
+        World
+          .World.Claims.TryAccess(
+            player.Player,
+            Arg.Any<BlockPos>(),
+            EnumBlockAccessFlags.BuildOrBreak
+          )
+          .Returns(true);
+      }
+
+      Assert.Equal(hooped, At(origin, 0, 0));
+      Assert.NotEqual(Lining, hooped);
+    }
+
+    [Fact]
     // Fails when a hoop rings a course in a claim its holder cannot build in.
     public void A_hoop_leaves_a_course_in_anothers_claim() {
       BlockPos origin = Course(Lining, false, "XX", "XX");
@@ -1092,6 +1236,134 @@ public class HoopedBrickTests {
         tool ?? new ItemStack(CrowbarItem.Value),
         seconds: seconds
       );
+
+    // The irons of the course codes that dropped since the count was started.
+    private static int Dropped(int from, string code) =>
+      World
+        .Drops.Skip(from)
+        .Where(d => d.Collectible.Code.ToString() == code)
+        .Sum(d => d.StackSize);
+
+    [Theory]
+    [InlineData(false, "iiex:hoop")]
+    [InlineData(true, "iiex:hoop-thin")]
+    // Fails when breaking one brick leaves the rest hooped, so the four corners of a ring give a hoop each, or drops no hoop.
+    public void Breaking_a_ring_apart_gives_back_the_one_hoop(
+      bool thin,
+      string hoop
+    ) {
+      BlockPos origin = Course(Lining, false, "XXX", "X.X", "XXX");
+      Hoop(origin, 1, thin: thin);
+      TestPlayer player = Survivor();
+      int from = World.Drops.Count;
+
+      foreach ((int x, int z) in new[] { (1, 0), (0, 1), (2, 1), (1, 2) })
+        World.Accessor.BreakBlock(origin.AddCopy(x, 0, z), player.Player);
+      foreach ((int x, int z) in new[] { (0, 0), (2, 0), (0, 2), (2, 2) })
+        Crowbar(origin.AddCopy(x, 0, z), player);
+
+      Assert.Equal(Lining, At(origin, 0, 0));
+      Assert.Equal(1, Dropped(from, hoop) + Held(player, hoop));
+      Assert.Equal(4, Dropped(from, Lining));
+    }
+
+    [Fact]
+    // Fails when a hit a reinforcement stops bares the ring or drops its hoop.
+    public void A_hit_a_reinforcement_takes_leaves_the_ring_hooped() {
+      BlockPos origin = Course(Lining, false, "XXX", "X.X", "XXX");
+      Hoop(origin, 1);
+      BlockPos at = origin.AddCopy(1, 0, 0);
+      Block brick = World.Accessor.GetBlock(at);
+      string corner = At(origin, 0, 0);
+      _ =
+        World.Api.ModLoader.GetModSystem<ModSystemBlockReinforcement>()
+        ?? World.StartModSystem<ModSystemBlockReinforcement>();
+      IWorldChunk chunk = World.Accessor.GetChunkAtBlockPos(at);
+      chunk
+        .GetModdata("reinforcements")
+        .Returns(
+          SerializerUtil.Serialize(
+            new Dictionary<int, BlockReinforcement> {
+              [(at.Y % 32 << 16) | (at.Z % 32 << 8) | (at.X % 32)] = new() {
+                PlayerUID = "owner",
+                Strength = 2,
+              },
+            }
+          )
+        );
+      BlockBehavior[] own = brick.BlockBehaviors;
+      brick.BlockBehaviors = [.. own, new BlockBehaviorReinforcable(brick)];
+      brick.CollectibleBehaviors = [.. brick.BlockBehaviors];
+      int from = World.Drops.Count;
+      try {
+        World.Accessor.BreakBlock(at, Survivor().Player);
+      } finally {
+        brick.BlockBehaviors = own;
+        brick.CollectibleBehaviors = [.. brick.BlockBehaviors];
+        chunk.GetModdata("reinforcements").Returns((byte[])null!);
+      }
+
+      Assert.Equal(brick.Id, World.Accessor.GetBlock(at).Id);
+      Assert.Equal(corner, At(origin, 0, 0));
+      Assert.NotEqual(Lining, corner);
+      Assert.Equal(0, Dropped(from, "iiex:hoop"));
+    }
+
+    [Fact]
+    // Fails when a creative player's break drops the hoop, or takes it off the bricks that stand.
+    public void A_creative_break_drops_no_hoop() {
+      BlockPos origin = Course(Lining, false, "XXX", "X.X", "XXX");
+      Hoop(origin, 1);
+      TestPlayer player = World.Player();
+      player.GameMode = EnumGameMode.Creative;
+      int from = World.Drops.Count;
+
+      List<BlockPos> ring =
+      [
+        .. from x in Enumerable.Range(0, 3)
+        from z in Enumerable.Range(0, 3)
+        where (x, z) != (1, 1)
+        select origin.AddCopy(x, 0, z),
+      ];
+      World.Accessor.BreakBlock(ring[0], player.Player);
+
+      Assert.All(
+        ring.Skip(1),
+        at => Assert.IsType<BlockHoopedBrick>(World.GetBlock(at))
+      );
+      foreach (BlockPos at in ring.Skip(1))
+        World.Accessor.BreakBlock(at, player.Player);
+      Assert.All(ring, at => Assert.Equal(0, World.GetBlock(at).Id));
+      Assert.Equal(0, Dropped(from, "iiex:hoop"));
+    }
+
+    [Fact]
+    // Fails when a blast that parts a ring leaves a hoop on both pieces, or drops the one a piece still wears.
+    public void A_blast_leaves_the_one_hoop_on_one_piece_of_the_ring() {
+      BlockPos origin = Course(Lining, false, "XXX", "X.X", "XXX");
+      Hoop(origin, 1);
+      int from = World.Drops.Count;
+
+      foreach (BlockPos at in new[] { origin, origin.AddCopy(2, 0, 2) }) {
+        Block brick = Get("iiex:hoopedbrick-corner-tier2-n");
+        brick.OnBlockExploded(
+          World.World,
+          at,
+          at,
+          EnumBlastType.RockBlast,
+          null!
+        );
+      }
+      World.World.BulkBlockAccessor.Commit();
+      World.FireBlockEntityTicks(0.05f);
+
+      Assert.Equal(0, Dropped(from, "iiex:hoop"));
+      bool Hooped(int x, int z) =>
+        World.GetBlock(origin.AddCopy(x, 0, z)) is BlockHoopedBrick;
+      Assert.Equal(Hooped(1, 0), Hooped(2, 1));
+      Assert.Equal(Hooped(0, 1), Hooped(1, 2));
+      Assert.NotEqual(Hooped(1, 0), Hooped(1, 2));
+    }
 
     [Fact]
     // Fails when a crowbar leaves a hooped ring hooped, or the hoop the ring cost is not returned.

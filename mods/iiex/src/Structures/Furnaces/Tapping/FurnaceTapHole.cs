@@ -108,7 +108,8 @@ public sealed class FurnaceTapHole : IFurnaceTap {
   public void Refresh() => _port.Refresh();
 
   /// <inheritdoc/>
-  public void SetPlugged(bool plugged) => _port.SetPlugged(plugged);
+  public void SetPlugged(bool plugged, string byUid = "") =>
+    _port.SetPlugged(plugged, byUid);
 
   #endregion
 
@@ -152,7 +153,13 @@ public sealed class FurnaceTapHole : IFurnaceTap {
   ) {
     if (MoltenSpill.FallCell(_host.Api!.World.BlockAccessor, spout) is null)
       return 0;
-    SpillToFloor(_host.Api.World, spout, moltenMetal, temperature);
+    SpillToFloor(
+      _host.Api.World,
+      spout,
+      moltenMetal,
+      temperature,
+      _port.OpenedByUid
+    );
     return moltenMetal.StackSize;
   }
 
@@ -162,12 +169,14 @@ public sealed class FurnaceTapHole : IFurnaceTap {
   /// <param name="from">The cell the stream enters.</param>
   /// <param name="moltenMetal">The molten stack; its size is the units spilled.</param>
   /// <param name="temperature">Metal temperature in degrees Celsius.</param>
+  /// <param name="startedByUid">The player a fire is laid to; empty for nobody.</param>
   /// <returns>The units that landed; 0 when the cell is neither open nor a puddle or heap.</returns>
   public static int SpillToFloor(
     IWorldAccessor world,
     BlockPos from,
     ItemStack moltenMetal,
-    float temperature
+    float temperature,
+    string startedByUid
   ) =>
     MoltenSpill.FallCell(world.BlockAccessor, from) is { } cell
       ? MoltenSpill.Land(
@@ -175,7 +184,8 @@ public sealed class FurnaceTapHole : IFurnaceTap {
         cell,
         moltenMetal.Collectible.Code.ToString(),
         temperature,
-        moltenMetal.StackSize
+        moltenMetal.StackSize,
+        startedByUid
       )
       : 0;
 

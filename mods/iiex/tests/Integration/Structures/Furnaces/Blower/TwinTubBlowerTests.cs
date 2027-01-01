@@ -18,6 +18,7 @@ using Newtonsoft.Json.Linq;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Xunit;
 
@@ -278,9 +279,7 @@ public class TwinTubBlowerTests {
   /// the copy of the main's state into the blower's readout dropped.</summary>
   [Fact]
   public void A_blower_on_a_main_reads_the_air_the_main_carries() {
-    var (world, _, blower) = Rig();
-    world.AddNode(new BlockPos(0, 1, -2), "pipe");
-    RccFake.Complete(blower);
+    var (world, _, blower, _) = PortRig(true);
 
     ReflectionHelpers.Invoke(
       blower,
@@ -628,6 +627,71 @@ public class TwinTubBlowerTests {
   }
 
   private sealed class PortHost : BlockEntity;
+
+  // Fails when the smoothed flow is read, one tick is enough, or a pipe's tree leaves out what the line reads: the
+  // stroke that fills the main never reads as blocked, and only a shut main does, after two ticks that pass nothing.
+  [Theory]
+  [InlineData(true)]
+  [InlineData(false)]
+  public void The_tubs_read_blocked_on_a_shut_main_alone(bool shut) {
+    var (world, _, blower, _) = PortRig(true);
+    Block rock = TestBlocks.Configure(new Block(), "game:rock-granite", 10);
+    world.Place(new BlockPos(0, 1, -1), rock);
+    if (shut)
+      world.Place(new BlockPos(0, 1, -4), rock);
+    var client = new BlockEntityTwinTubMPBlower {
+      Pos = blower.Pos,
+      Block = blower.Block,
+    };
+    world.Attach(client);
+    RccFake.Complete(client);
+    IPlayer player = world.Player().Player;
+
+    for (int stroke = 1; stroke <= 12; stroke++) {
+      ReflectionHelpers.Invoke(
+        blower,
+        "Blow",
+        BlockEntityTwinTubMPBlower.RatedSpeed,
+        1f
+      );
+      var tree = new TreeAttribute();
+      blower.ToTreeAttributes(tree);
+      client.FromTreeAttributes(tree, world.World);
+
+      string key =
+        shut && stroke > 3 ? "blower-info-blocked" : "blower-info-blowing";
+      foreach (BlockEntityTwinTubMPBlower side in new[] { blower, client }) {
+        var info = new StringBuilder();
+        side.GetBlockInfo(player, info);
+        Assert.True(info.ToString().Contains(key), $"stroke {stroke}: {info}");
+      }
+      world.Tick();
+    }
+  }
+
+  // Fails when the connector's own state is shown: it stands full at the ceiling with no pipe on it.
+  [Fact]
+  public void The_tubs_with_no_pipe_read_blowing_and_an_empty_pipe() {
+    var (world, main, blower, _) = PortRig(false);
+    Block rock = TestBlocks.Configure(new Block(), "game:rock-granite", 10);
+    world.Place(new BlockPos(0, 1, -1), rock);
+    world.Place(new BlockPos(0, 1, -3), rock);
+    IPlayer player = world.Player().Player;
+
+    for (int stroke = 1; stroke <= 8; stroke++) {
+      Tick(blower);
+      var info = new StringBuilder();
+      blower.GetBlockInfo(player, info);
+      Assert.Contains("blower-info-blowing", info.ToString());
+      Assert.Contains("exlib:pipe-info-empty", info.ToString());
+      world.Tick();
+    }
+    Assert.Equal(
+      BlockEntityTwinTubMPBlower.CeilingPressure,
+      main!.State!.HeldPressure,
+      0.002f
+    );
+  }
 
   private static void Tick(BlockEntityTwinTubMPBlower blower) =>
     ReflectionHelpers.Invoke(
@@ -1042,7 +1106,7 @@ public class TwinTubBlowerTests {
       (string)behaviors[0]!["code"]!
     );
     Assert.Equal("west", (string)behaviors[0]!["face"]!);
-    Assert.True((bool)port["allowAttach"]!);
+    Assert.Contains("w", (string)port["attachFaces"]!);
   }
 
   // Fails when one of the four top cells at y 5 leaves the footprint, its box table entry takes a

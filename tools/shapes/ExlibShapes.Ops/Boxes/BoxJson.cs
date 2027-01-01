@@ -10,7 +10,9 @@ public static class BoxJson {
   /// <summary>A block's summary: stages, controls, plan name, <c>layout</c> (the file the block is saved to, its type,
   /// the other types that share it; null when it has none), the dirty flag, the cells that differ from the saved layout
   /// (<c>unsavedCells</c>), when the draft was first written (<c>draftSince</c>, null when none) and each refit slot
-  /// with its choices and the choice the finished stage draws (<c>refits: [{slot, choices, drawn}]</c>).</summary>
+  /// with its choices and the choice the finished stage draws (<c>refits: [{slot, choices, drawn}]</c>) and each refit
+  /// of the construction with its stages, each at its index in <c>stageNames</c>
+  /// (<c>upgrades: [{name, slot, need, stages: [{name, index}]}]</c>).</summary>
   public static JObject Machine(BoxSession s) =>
     new() {
       ["machine"] = s.Doc.Machine,
@@ -42,6 +44,19 @@ public static class BoxJson {
           ]),
         })
       ),
+      ["upgrades"] = new JArray(
+        s.Refits.Select(r => new JObject {
+          ["name"] = r.Name,
+          ["slot"] = r.Slot,
+          ["need"] = r.Need,
+          ["stages"] = new JArray(
+            r.Stages.Select(t => new JObject {
+              ["name"] = t.Name,
+              ["index"] = t.Index,
+            })
+          ),
+        })
+      ),
       ["controls"] = new JArray(
         s.Doc.Controls.Select(c => new JObject {
           ["id"] = c.Id,
@@ -57,8 +72,8 @@ public static class BoxJson {
       ),
     };
 
-  /// <summary>The document: every cell with its boxes and uids; a pinned cell also carries <c>generated</c>, the boxes
-  /// it was opened with.</summary>
+  /// <summary>The document: every cell with its boxes and uids, and <c>outerFaces</c>, the letters of the faces no
+  /// other cell stands against; a pinned cell also carries <c>generated</c>, the boxes it was opened with.</summary>
   public static JObject Document(BoxSession s) =>
     new() {
       ["machine"] = s.Doc.Machine,
@@ -70,6 +85,7 @@ public static class BoxJson {
         s.Doc.Cells.Select(
           (c, i) => {
             JObject o = Cell(c);
+            o["outerFaces"] = BoxOps.OuterFaces(s.Doc, c);
             o["generated"] = c.Pinned ? Cell(s.Doc.Measured[i])["boxes"] : null;
             return o;
           }
@@ -77,12 +93,13 @@ public static class BoxJson {
       ),
     };
 
-  /// <summary>One cell with its boxes and door flags; a box carries its three switches. A Particle box that is another
+  /// <summary>One cell with its boxes, door flags and <c>attachFaces</c> (null without the key); a box carries its three switches. A Particle box that is another
   /// box's particle switch is not listed.</summary>
   public static JObject Cell(Cell c) =>
     new() {
       ["at"] = new JArray(c.X, c.Y, c.Z),
       ["pinned"] = c.Pinned,
+      ["attachFaces"] = c.AttachFaces,
       ["boxes"] = new JArray(
         c.Boxes.Where(b => !BoxDoes.IsRecord(c, b))
           .Select(b => new JObject {
@@ -110,7 +127,7 @@ public static class BoxJson {
   public static JObject Composed(
     BoxSession s,
     Func<string, ControlState> state,
-    int stage = int.MaxValue
+    Built? stage = null
   ) {
     JArray Placed(IEnumerable<Placed> boxes) =>
       new(

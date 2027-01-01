@@ -1,1 +1,3 @@
-Crushing a cold blister-steel ingot on the anvil yields 3 Crushed Blister Steel chunks (25 units each) and 5 bits, a hundred units recovered whole. That charge, 110 units of it, is what one pot of Crucible furnace work asks for; heat the same ingot first and it forges into shear steel instead of crushing, so temperature alone decides which route it takes. See [[Iron and its grades]].
+Crushed blister steel is what you melt in the pots of the crucible furnace. To get it, lay a cold blister steel ingot on the anvil and let the helve hammer crush it. One ingot gives you 3 chunks of 25 units and 5 bits, so nothing is lost. A pot takes 110 units, a little more than one ingot.
+
+Make sure the ingot is cold. If you heat it first, you forge it into shear steel instead. See [[Iron and its grades]].

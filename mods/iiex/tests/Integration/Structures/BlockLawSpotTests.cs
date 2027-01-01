@@ -69,6 +69,8 @@ public class BlockLawSpotTests {
     "flue/straight"
   )]
   [InlineData("draw", "furnace/hollowfire")]
+  [InlineData("draw", "forming/shear", "forming/shearmirror")]
+  [InlineData("box purpose", "forming/shear", "forming/shearmirror")]
   [InlineData("help", "forming/shaper")]
   [InlineData("help", "forming/drillingpress")]
   [InlineData("control", "forming/nailcutter")]
@@ -203,7 +205,6 @@ public class BlockLawSpotTests {
   [InlineData("control", "furnace/puddlingtop")]
   [InlineData("control", "furnace/kilneye")]
   [InlineData("control", "furnace/cupolatop")]
-  [InlineData("control", "furnace/coldblasttop")]
   [InlineData("control", "furnace/puddlinghearth")]
   [InlineData("control", "furnace/twintubblower")]
   [InlineData("control", "crafting/workbench")]
@@ -321,6 +322,16 @@ public class BlockLawSpotTests {
   [InlineData("break", "mpenergy/breastwheellargemirror")]
   [InlineData("draw", "forming/bellyhelve", "mpenergy/shaft")]
   [InlineData("facing", "forming/bellyhelve", "mpenergy/shaft")]
+  [InlineData("control", "furnace/hollowfire")]
+  [InlineData("neighbour", "flue/straight", "flue/junction")]
+  [InlineData("interaction", "casting/castanvil")]
+  [InlineData("box purpose", "forming/shear")]
+  [InlineData("box purpose", "forming/shearmirror")]
+  [InlineData("empty cell", "forming/shear")]
+  [InlineData("empty cell", "forming/shearmirror")]
+  [InlineData("break", "furnace/coldblasttop")]
+  [InlineData("break", "furnace/cupolatop")]
+  [InlineData("break", "furnace/cupolahearth")]
   public void A_law_finds_nothing_off_its_lists(
     string law,
     params string[] blocks
@@ -329,6 +340,25 @@ public class BlockLawSpotTests {
 
     Assert.True(found.Length == 0, string.Join("\n", found));
   }
+
+  // Fails when a wheel's own block is passed over past stage 0, in another count or as another stack
+  // (mutants: the stage left out of the pattern; the count left out).
+  [Theory]
+  [InlineData("0", "iiex:mpenergy-breastwheel-large-black-e x1", true)]
+  [InlineData("1", "iiex:mpenergy-breastwheel-large-black-e x1", false)]
+  [InlineData("0", "iiex:mpenergy-breastwheel-large-black-e x2", false)]
+  [InlineData("0", "game:stick x1", false)]
+  public void Only_a_bare_wheels_own_block_is_passed_over(
+    string stage,
+    string drop,
+    bool passed
+  ) =>
+    Assert.Equal(
+      passed,
+      BlockLawGuards.IsWheelItselfAlone(
+        $"iiex:mpenergy-breastwheel-large-black-e at stage {stage} broken from filler cell 3 dropped {drop} (expected: 0..0)"
+      )
+    );
 
   // Fails when a law's help still names the tools of an earlier world (mutants: each of Prepare's two resets
   // dropped).

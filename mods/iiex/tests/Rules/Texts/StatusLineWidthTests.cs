@@ -63,11 +63,7 @@ public class StatusLineWidthTests {
       "a step of a bench order, worded past the width",
     ["iiex:craftstep-shaper-toolhead-3"] =
       "a step of a bench order, worded past the width",
-    ["iiex:hearthmetal-setfirst"] = "worded past the width",
     ["iiex:hollowfire-unlit"] = "worded past the width",
-    ["iiex:ladle-info-outlet-blocked"] = "worded past the width",
-    ["iiex:ladle-info-outlet-no-floor"] = "worded past the width",
-    ["iiex:shaft-jammed"] = "worded past the width",
   };
 
   // The help key of every step a job or craft sequence file of iiex declares, and its progress companion: a bench
@@ -201,7 +197,7 @@ public class StatusLineWidthTests {
   [InlineData("iiex:stroke-held-cold")]
   [InlineData("iiex:shear-held-cold")]
   [InlineData("iiex:shear-held-cold-noheater")]
-  [InlineData("iiex:shear-waiting")]
+  [InlineData("iiex:shear-cut-waits")]
   public void A_stall_line_fits_the_width_in_every_language(string key) {
     foreach (string language in ShippedLang.Languages) {
       string line = ShippedLang.Words(language, c => c).Say(key, [10, 10]);

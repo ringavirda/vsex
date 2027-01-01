@@ -34,6 +34,15 @@
       <HintPath>$(GamePath)/Mods/VSEssentials.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GamePath)/Lib/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- ModFloor reads what the mod's binary refers to. -->
+    <Reference Include="Mono.Cecil">
+      <HintPath>$(GamePath)/Lib/Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
@@ -66,6 +75,10 @@
     />
   </ItemGroup>
   <ItemGroup>
+    <Compile
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Rules\Released\ReleasedModsUse.cs;..\..\..\lib\tests\ExpandedLib.Tests\Rules\Released\ModFloor.cs"
+      Link="Support\Released\%(Filename)%(Extension)"
+    />
     <Compile
       Include="..\..\iiex\tests\Support\Definitions\DrawnFootprint.cs"
       Link="Fixtures\DrawnFootprint.cs"

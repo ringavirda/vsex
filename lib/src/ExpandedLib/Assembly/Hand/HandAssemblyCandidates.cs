@@ -21,7 +21,7 @@ public static class HandAssemblyCandidates {
   }
 
   /// <summary>The placements of <paramref name="part"/> at the aim, first-offered first.</summary>
-  /// <remarks>A network node offers the tokens of its scheme (and, with a <c>turn</c> variant group, each turn), an <see cref="BlockBehaviorExOrientable"/> block its facings with the one toward the player first, any other block itself. A placement is offered when none of its arms meets a forbidden crossing or another joint family, it has an arm on the anchor when the anchor is joinable, <see cref="Block.CanPlaceBlock"/> passes and <see cref="IHandAssemblyPart.Allows"/> accepts it. The list is then stable-sorted by the sum of <see cref="IHandAssemblyPart.CandidateRank"/> over the part's refiners, lowest first. Variants missing from the registry are skipped.</remarks>
+  /// <remarks>A network node offers the tokens of its scheme (and, with a <c>turn</c> variant group, each turn), an <see cref="IHandAssemblyFaces"/> block its placements, an <see cref="BlockBehaviorExOrientable"/> block its facings with the one toward the player first, any other block itself. A placement is offered when none of its arms meets a forbidden crossing or another joint family, it has an arm on the anchor when the anchor is joinable, <see cref="Block.CanPlaceBlock"/> passes and <see cref="IHandAssemblyPart.Allows"/> accepts it. The list is then stable-sorted by the sum of <see cref="IHandAssemblyPart.CandidateRank"/> over the part's refiners, lowest first. Variants missing from the registry are skipped.</remarks>
   /// <param name="world">The world read; a loaded neighbourhood of the target cell is assumed.</param>
   /// <param name="player">The placing player; its position and look order the list.</param>
   /// <param name="part">The held block.</param>
@@ -141,7 +141,9 @@ public static class HandAssemblyCandidates {
     ) {
       declared++;
       IReadOnlyList<BlockFacing> arms =
-        (block as BlockNetworkNode)?.GetConnectorFaces() ?? [];
+        (block as BlockNetworkNode)?.GetConnectorFaces()
+        ?? (block as IHandAssemblyFaces)?.OpenFaces
+        ?? [];
 
       string failure = "";
       bool placeable = block.CanPlaceBlock(
@@ -245,11 +247,11 @@ public static class HandAssemblyCandidates {
       && accessor.GetBlockEntity(cell)
         is BlockEntityStructureFiller { Principal: { } owner }
     )
-      return $"exlib-handassembly-cellheld|{accessor.GetBlock(owner).GetPlacedBlockName(world, owner)}";
+      return $"exlib-handassembly-cellheld|{ForeignAsk.NameAt(world, owner)}";
     return string.IsNullOrEmpty(failure) ? HandAssemblyServer.Refused : failure;
   }
 
-  /// <summary>The number of joints a placement makes now: one per arm whose neighbour has a connector back and shares its joint family, whether or not anything passes through it, or draws a port there that is not live yet. A block that is not a network node makes one.</summary>
+  /// <summary>The number of joints a placement makes now: one per arm whose neighbour has a connector back and shares its joint family, whether or not anything passes through it, or draws a port there that is not live yet. An <see cref="IHandAssemblyFaces"/> block makes one per open face that joins; any other block makes one.</summary>
   /// <param name="world">The accessor to read the neighbours from.</param>
   /// <param name="cell">The cell the placement would fill.</param>
   /// <param name="candidate">The variant that would stand there.</param>
@@ -262,7 +264,9 @@ public static class HandAssemblyCandidates {
       ? (node.GetConnectorFaces() ?? []).Count(face =>
         CrossingAt(world, cell, face, candidate) == Crossing.Mates
       )
-      : 1;
+    : candidate is IHandAssemblyFaces faced
+      ? faced.OpenFaces.Count(face => faced.JoinedAt(world, cell, face) != null)
+    : 1;
 
   /// <summary>Whether the block across <paramref name="face"/> of <paramref name="cell"/> offers a crossing <paramref name="part"/> mates: the same network type, a connector back, and a shared joint family.</summary>
   /// <param name="world">The accessor to read the neighbour from.</param>
@@ -283,6 +287,10 @@ public static class HandAssemblyCandidates {
     BlockFacing face,
     Block part
   ) {
+    if (part is IHandAssemblyFaces faced and not BlockNetworkNode)
+      return faced.JoinedAt(world, cell, face) != null
+        ? Crossing.Mates
+        : Crossing.None;
     if (part is not INetworkConnector connector)
       return Crossing.None;
 
@@ -325,6 +333,10 @@ public static class HandAssemblyCandidates {
     Block candidate,
     IReadOnlyList<BlockFacing> arms
   ) {
+    if (candidate is IHandAssemblyFaces and not BlockNetworkNode)
+      return !target.Joinable || arms.Contains(target.Anchor)
+        ? null
+        : CrossRefusal(world, target.Cell, target.Anchor, "noanchor");
     if (candidate is not BlockNetworkNode node)
       return null;
 
@@ -350,7 +362,7 @@ public static class HandAssemblyCandidates {
     string kind = "crossrefused"
   ) {
     BlockPos at = cell.AddCopy(face);
-    return $"exlib-handassembly-{kind}|{world.BlockAccessor.GetBlock(at).GetPlacedBlockName(world, at)}";
+    return $"exlib-handassembly-{kind}|{ForeignAsk.NameAt(world, at)}";
   }
 
   /// <summary>The refusal <paramref name="part"/> gives a placement through <see cref="IHandAssemblyPart.Allows"/>.</summary>
@@ -426,6 +438,13 @@ public static class HandAssemblyCandidates {
             yield return (variant, token, turn);
         }
       }
+    } else if (part is IHandAssemblyFaces faced) {
+      foreach (Block variant in faced.Placements(world))
+        yield return (
+          variant,
+          variant.Variant[BlockBehaviorExOrientable.OrientationVariant] ?? "",
+          null
+        );
     } else if (orientable != null) {
       string first = orientable.TokenFor(player, selection);
       foreach (

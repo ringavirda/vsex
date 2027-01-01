@@ -239,28 +239,6 @@ describe("Wiki", () => {
     );
   });
 
-  // Fails if the withheld-content line is dropped, or shown on a preview mod that has no released side.
-  it("opens a coming-next page of a released mod with the line that it is not in the alpha", () => {
-    const released: PageIndex = {
-      ...modders09,
-      section: "current",
-      key: "iiex",
-      releases: [{ id: "alpha", title: "Alpha", line: "The workshop." }]
-    };
-    setIndexesForTest([previewIiex, released]);
-    const router = createMemoryRouter(routes, { initialEntries: ["/preview/iiex/mechanics/hot-blast/"] });
-    render(<RouterProvider router={router} />);
-    expect(screen.getByText("Not in this alpha.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Which release brings it" })).toHaveAttribute("href", "/current/iiex/Roadmap/");
-    cleanup();
-    render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: ["/current/iiex/Getting-Started/"] })} />);
-    expect(screen.queryByText("Not in this alpha.")).toBeNull();
-    cleanup();
-    setIndexesForTest([previewIiex]);
-    render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: ["/preview/iiex/mechanics/hot-blast/"] })} />);
-    expect(screen.queryByText("Not in this alpha.")).toBeNull();
-  });
-
   // Fails if a part page keeps a right column (card or headings list), or drops what the column held.
   it("gives a part page the whole width and its card as lines under the article", () => {
     setIndexesForTest([previewIiex]);

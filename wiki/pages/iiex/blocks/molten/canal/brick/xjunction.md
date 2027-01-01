@@ -1,7 +1,7 @@
-A four-way crossing, for two canal runs that meet rather than merge into one pool:
-each of the four cells still owns only what is standing in it, and metal moves toward whichever
-neighbour holds less.
+A molten canal is an open brick channel that carries liquid metal from the furnace tap to your mold, casting bed or ladle. You put it together from separate pieces, which you make at the [[Vice Bench]], and the metal runs from each piece into the next one that holds less. You can use bricks of any color or fire brick, because it only changes how the canal looks.
 
-Lay it with the piece in your main hand and a trowel in the off hand: right-click steps its see-through shape to the next placement and sneak plus right-click lays the one shown, for one use of the trowel. A laid piece is never turned again, by a wrench or by what stands beside it; break it with a pickaxe and it drops whole.
+The X-junction joins four canals in one piece. Metal that comes in on one side runs out on all the others that hold less, so if you want a side to stay empty, you need to close its joint with a canal plate.
+
+To lay a piece, hold it in your main hand and a trowel in your off hand. You'll see it see-through where it's going to lie. If you want it another way round, right click to go to the next position, and once it's right, sneak and right click to lay it, which wears the trowel by one use. You can't turn a piece after that, not even with a wrench. If you got one wrong, break it with a pickaxe, and it drops whole so that you can lay it again.
 
 See [[Molten metal and casting]].

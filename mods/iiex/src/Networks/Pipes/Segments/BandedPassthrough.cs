@@ -114,7 +114,7 @@ public static class BandedPassthrough {
       );
   }
 
-  /// <summary>The side of the plain passthrough <paramref name="block"/> at <paramref name="pos"/> that is outside its course: of its two pipe faces the first open to the outside, of the four sides of a <c>ud</c> one the first open in the order north, west, south, east. A face toward a cell of <paramref name="course"/> is never open.</summary>
+  /// <summary>The side of the plain passthrough <paramref name="block"/> at <paramref name="pos"/> that is outside its course: of its two pipe faces the first open to the outside, of the four sides of a <c>ud</c> one the first open in the order north, west, south, east. A face toward a cell of <paramref name="course"/> is never open, and one toward a chunk that is not loaded is taken only when no other is open.</summary>
   /// <param name="course">The cells of the course the passthrough stands in; null for none.</param>
   /// <returns>A letter of <see cref="Sides"/>; the first of the candidate faces when none is open.</returns>
   public static string SideOf(
@@ -128,14 +128,17 @@ public static class BandedPassthrough {
       "we" => ["w", "e"],
       _ => ["n", "w", "s", "e"],
     };
-    foreach ((BlockFacing face, string side) in Faces)
-      if (
-        candidates.Contains(side)
-        && !(course?.Contains(pos.AddCopy(face)) ?? false)
-        && BlockBandedBrick.IsOpen(blocks, pos, face)
-      )
+    string? unread = null;
+    foreach ((BlockFacing face, string side) in Faces) {
+      BlockPos beside = pos.AddCopy(face);
+      if (!candidates.Contains(side) || (course?.Contains(beside) ?? false))
+        continue;
+      if (blocks.GetChunkAtBlockPos(beside) == null)
+        unread ??= side;
+      else if (BlockBandedBrick.IsOpen(blocks, pos, face))
         return side;
-    return candidates[0];
+    }
+    return unread ?? candidates[0];
   }
 
   /// <summary>The banded form of the plain passthrough <paramref name="block"/> with its band on <paramref name="side"/>.</summary>

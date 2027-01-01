@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Structures;
@@ -50,20 +49,10 @@ internal sealed class LiningCourse {
     Cells = CellsAt(furnace, hearth, y);
   }
 
-  private static readonly object Gate = new();
-
-  private static readonly Dictionary<
-    (EnumAppSide Side, int X, int Y, int Z),
-    LiningFurnace
-  > Claims = [];
-
-  private static volatile FrozenDictionary<
-    (EnumAppSide Side, int X, int Y, int Z),
-    (BlockFacing First, BlockFacing Second)?
-  > _corners = FrozenDictionary<
-    (EnumAppSide Side, int X, int Y, int Z),
-    (BlockFacing First, BlockFacing Second)?
-  >.Empty;
+  private static readonly HearthClaims<(
+    BlockFacing First,
+    BlockFacing Second
+  )> Claims = new();
 
   /// <summary>Claims the corner cells of <paramref name="furnace"/> on the hearth part at
   /// <paramref name="hearth"/> on <paramref name="api"/>'s side, replacing that hearth's earlier claim. On the
@@ -73,34 +62,22 @@ internal sealed class LiningCourse {
     BlockPos hearth,
     LiningFurnace furnace
   ) {
-    lock (Gate) {
-      Claims[Key(api.Side, hearth)] = furnace;
-      Publish();
-    }
-    Redraw(api, hearth, furnace);
+    Claims.Claim(
+      api.Side,
+      hearth,
+      furnace.Corners.Select(c => (c.At, (c.First, c.Second)))
+    );
+    Redraw(api, hearth, furnace.Corners.Select(c => c.At));
   }
 
   /// <summary>Lets go of the corner cells claimed by the hearth part at <paramref name="hearth"/> on
   /// <paramref name="api"/>'s side and, on the client, marks them for a redraw. Does nothing for a hearth that
   /// claimed none.</summary>
-  public static void ReleaseCorners(ICoreAPI api, BlockPos hearth) {
-    LiningFurnace? furnace;
-    lock (Gate) {
-      if (!Claims.Remove(Key(api.Side, hearth), out furnace))
-        return;
-      Publish();
-    }
-    Redraw(api, hearth, furnace);
-  }
+  public static void ReleaseCorners(ICoreAPI api, BlockPos hearth) =>
+    Redraw(api, hearth, Claims.Release(api.Side, hearth));
 
   /// <summary>Drops every corner claim of <paramref name="side"/>.</summary>
-  public static void ClearCorners(EnumAppSide side) {
-    lock (Gate) {
-      foreach (var key in Claims.Keys.Where(k => k.Side == side).ToList())
-        Claims.Remove(key);
-      Publish();
-    }
-  }
+  public static void ClearCorners(EnumAppSide side) => Claims.Clear(side);
 
   /// <summary>The corner of a lining course at <paramref name="cell"/>, by place; what stands there or beside it
   /// is not read. Takes no lock and is safe on the tesselation thread.</summary>
@@ -109,40 +86,16 @@ internal sealed class LiningCourse {
   public static (BlockFacing First, BlockFacing Second)? CornerAt(
     EnumAppSide side,
     BlockPos cell
-  ) => _corners.GetValueOrDefault(Key(side, cell));
-
-  private static (EnumAppSide Side, int X, int Y, int Z) Key(
-    EnumAppSide side,
-    BlockPos pos
-  ) => (side, pos.X, pos.InternalY, pos.Z);
-
-  private static void Publish() {
-    var corners =
-      new Dictionary<
-        (EnumAppSide Side, int X, int Y, int Z),
-        (BlockFacing First, BlockFacing Second)?
-      >();
-    foreach (((EnumAppSide side, int x, int y, int z), var furnace) in Claims)
-      foreach (
-        (Vec3i at, BlockFacing first, BlockFacing second) in furnace.Corners
-      ) {
-        var key = (side, x + at.X, y + at.Y, z + at.Z);
-        corners[key] =
-          corners.TryGetValue(key, out var was) && was != (first, second)
-            ? null
-            : (first, second);
-      }
-    _corners = corners.ToFrozenDictionary();
-  }
+  ) => Claims.At(side, cell).Distinct().ToArray() is [var only] ? only : null;
 
   private static void Redraw(
     ICoreAPI api,
     BlockPos hearth,
-    LiningFurnace furnace
+    IEnumerable<Vec3i> corners
   ) {
     if (api.Side != EnumAppSide.Client)
       return;
-    foreach ((Vec3i at, _, _) in furnace.Corners)
+    foreach (Vec3i at in corners)
       api.World.BlockAccessor.MarkBlockDirty(hearth.AddCopy(at.X, at.Y, at.Z));
   }
 

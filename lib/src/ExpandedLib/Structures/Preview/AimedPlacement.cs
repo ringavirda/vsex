@@ -35,6 +35,9 @@ public sealed class AimedPlacement(
   /// instance once, so an answer that does not change returns the same instance.</summary>
   public MeshData? Mesh { get; } = mesh;
 
+  /// <summary>Whether the ghost is washed pale, as a part about to be fitted.</summary>
+  internal bool Fitted { get; init; }
+
   /// <summary>Draws the ghost of what <paramref name="aims"/> answers while the player holds
   /// <paramref name="held"/>, in the look of the hand assembly ghost. Client side only; run it once per
   /// collectible from its <c>OnLoaded</c>.</summary>
@@ -87,7 +90,8 @@ public sealed class AimedPlacement(
         aim.Refusal != null,
         null,
         [],
-        aim.Mesh
+        aim.Mesh,
+        aim.Fitted
       )
       : null;
   }

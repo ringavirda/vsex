@@ -34,6 +34,19 @@
       "kind": "control",
       "stage": "air-fittings",
       "elements": ["Cock/CockPlug", "Cock/Boss"]
+    },
+    {
+      "id": "stopping",
+      "kind": "door",
+      "stage": "doors",
+      "elements": ["Frame/CleanDoorLeaf"]
+    },
+    {"id": "cleanleaf", "kind": "door", "stage": "doors"},
+    {
+      "id": "hood",
+      "kind": "part",
+      "stage": "iiex:flue/hood",
+      "elements": ["Masonry/Flue"]
     }
   ],
   "stages": [
@@ -65,8 +78,7 @@
         "Hearth/BearerE2",
         "Masonry/LowerW",
         "Masonry/LowerE",
-        "Masonry/Fire",
-        "Masonry/Stopping"
+        "Masonry/Fire"
       ]
     },
     {
@@ -80,6 +92,8 @@
         "Frame/ForePlate",
         "Frame/Bracket1",
         "Frame/Bracket2",
+        "Frame/CleanDoorFrame",
+        "Frame/CleanDoorLeaf",
         "Frame/Ties",
         "Frame/Heads/Head1",
         "Frame/Heads/Head2",
@@ -103,9 +117,31 @@
     },
     {
       "name": "walls-and-roof",
-      "elements": ["Masonry/West", "Masonry/East", "Masonry/Back", "Frame/Roof"]
+      "elements": [
+        "Masonry/West",
+        "Masonry/East",
+        "Masonry/Back",
+        "Frame/Roof/PlateA1",
+        "Frame/Roof/PlateA2",
+        "Frame/Roof/PlateB1",
+        "Frame/Roof/PlateB2",
+        "Frame/Roof/PlateC1",
+        "Frame/Roof/PlateC2",
+        "Frame/Roof/PlateD1",
+        "Frame/Roof/PlateD2"
+      ]
     },
-    {"name": "top-course", "elements": ["Masonry/Top"]},
+    {
+      "name": "top-course",
+      "elements": [
+        "Masonry/Top/Top1",
+        "Masonry/Top/Top2",
+        "Masonry/Top/Top3",
+        "Masonry/Top/Top4",
+        "Masonry/Top/Top5",
+        "Masonry/Top/Top6"
+      ]
+    },
     {
       "name": "front-plate",
       "elements": [
@@ -131,22 +167,53 @@
         "Door/East/HandChainE",
         "Door/East/DoorE"
       ]
-    }
+    },
+    {
+      "name": "iiex:flue/mouth",
+      "elements": [
+        "Frame/Roof/PlateB1a",
+        "Frame/Roof/PlateB1b",
+        "Frame/Roof/PlateB2a",
+        "Frame/Roof/PlateB2b",
+        "Frame/Roof/PlateC1a",
+        "Frame/Roof/PlateC1b",
+        "Frame/Roof/PlateC2a",
+        "Frame/Roof/PlateC2b",
+        "Masonry/Top/TopC1",
+        "Masonry/Top/TopC2",
+        "Masonry/Top/TopC2B",
+        "Masonry/Top/TopC3",
+        "Masonry/Top/TopC3B",
+        "Masonry/Top/TopC4"
+      ],
+      "removes": [
+        "Frame/Roof/PlateB1",
+        "Frame/Roof/PlateB2",
+        "Frame/Roof/PlateC1",
+        "Frame/Roof/PlateC2",
+        "Masonry/Top/Top3",
+        "Masonry/Top/Top4"
+      ]
+    },
+    {"name": "iiex:flue/hood", "elements": ["Masonry/Flue"]},
+    {"name": "iiex:flue/irons", "elements": ["Frame/FlueIrons"]}
   ],
   "cells": [
     {
       "at": [0, 0, 0],
       "collision": [
-        {"box": [3, 4, 0, 13, 12, 7]},
-        {"box": [3, 12, 0, 13, 19, 7], "stage": "air-fittings"}
+        {"box": [3, 3, 0, 13, 12, 7]},
+        {"box": [3, 12, 0, 13, 19, 7], "stage": "air-fittings"},
+        {"box": [3, 0, 0, 13, 3, 16], "stage": "iiex:flue/irons"}
       ],
-      "selection": [{"box": [3, 4, 0, 13, 12, 7]}],
+      "selection": [{"box": [3, 3, 0, 13, 12, 7]}, {"box": [3, 0, 0, 13, 3, 16], "stage": "iiex:flue/irons"}],
       "controls": [
         {
           "id": "cock",
           "box": {"box": [3, 12, 0, 13, 19, 7], "stage": "air-fittings"}
         }
-      ]
+      ],
+      "pinned": true
     },
     {
       "at": [-1, 0, 0],
@@ -165,28 +232,71 @@
     },
     {
       "at": [0, 0, 1],
-      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
-      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+      "collision": [{"box": [0, 0, 0, 16, 16, 15]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 15]}],
+      "controls": [
+        {
+          "id": "stopping",
+          "box": {
+            "box": [3, 10, 14, 13, 19, 17],
+            "stage": "doors"
+          }
+        }
+      ],
+      "doors": [
+        {
+          "control": "cleanleaf",
+          "shut": [],
+          "open": [[13, 11, 14, 23, 18, 17]],
+          "opening": []
+        }
+      ],
+      "pinned": true
     },
     {
       "at": [1, 0, 1],
-      "collision": [{"box": [0, 0, 0, 16, 16, 16]}],
-      "selection": [{"box": [0, 0, 0, 16, 16, 16]}]
+      "collision": [{"box": [0, 0, 0, 16, 16, 15]}],
+      "selection": [{"box": [0, 0, 0, 16, 16, 15]}],
+      "pinned": true
     },
     {
       "at": [-1, 1, 0],
-      "collision": [{"box": [0, 0, 0, 19, 16, 8]}, {"box": [0, 0, 8, 4, 16, 16]}],
-      "selection": [{"box": [0, 0, 0, 19, 16, 8]}, {"box": [0, 0, 8, 4, 16, 16]}]
+      "collision": [
+        {"box": [0, 0, 0, 19, 16, 8]},
+        {"box": [0, 0, 8, 4, 16, 16]},
+        {"box": [4, 12.5, 8, 16, 16, 16], "stage": "walls-and-roof"}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 19, 16, 8]},
+        {"box": [0, 0, 8, 4, 16, 16]},
+        {"box": [4, 12.5, 8, 16, 16, 16], "stage": "walls-and-roof"}
+      ]
     },
     {
       "at": [0, 1, 0],
-      "collision": [{"box": [3, 6, 0, 13, 16, 8]}, {"box": [3, -4, 5, 13, 6, 8]}],
-      "selection": [{"box": [3, 6, 0, 13, 16, 8]}, {"box": [3, -4, 5, 13, 6, 8]}]
+      "collision": [
+        {"box": [3, 6, 0, 13, 16, 8]},
+        {"box": [3, -4, 5, 13, 6, 8]},
+        {"box": [0, 12.5, 8, 16, 16, 16], "stage": "walls-and-roof"}
+      ],
+      "selection": [
+        {"box": [3, 6, 0, 13, 16, 8]},
+        {"box": [3, -4, 5, 13, 6, 8]},
+        {"box": [0, 12.5, 8, 16, 16, 16], "stage": "walls-and-roof"}
+      ]
     },
     {
       "at": [1, 1, 0],
-      "collision": [{"box": [-3, 0, 0, 16, 16, 8]}, {"box": [12, 0, 8, 16, 16, 16]}],
-      "selection": [{"box": [-3, 0, 0, 16, 16, 8]}, {"box": [12, 0, 8, 16, 16, 16]}]
+      "collision": [
+        {"box": [-3, 0, 0, 16, 16, 8]},
+        {"box": [12, 0, 8, 16, 16, 16]},
+        {"box": [0, 12.5, 8, 12, 16, 16], "stage": "walls-and-roof"}
+      ],
+      "selection": [
+        {"box": [-3, 0, 0, 16, 16, 8]},
+        {"box": [12, 0, 8, 16, 16, 16]},
+        {"box": [0, 12.5, 8, 12, 16, 16], "stage": "walls-and-roof"}
+      ]
     },
     {
       "at": [-1, 1, 1],
@@ -194,12 +304,14 @@
         {"box": [0, 0, 0, 4, 16, 16]},
         {"box": [4, 0, 12, 24, 4, 16]},
         {"box": [4, 2, -8, 19, 5, 13]},
-        {"box": [-2, 0, 14, 1, 24, 19], "stage": "doors"}
+        {"box": [-2, 0, 14, 1, 24, 19], "stage": "doors"},
+        {"box": [4, 12.5, 0, 16, 16, 14.5], "stage": "walls-and-roof"}
       ],
       "selection": [
         {"box": [0, 0, 0, 4, 16, 16]},
         {"box": [4, 0, 12, 24, 4, 16]},
-        {"box": [4, 2, -8, 19, 5, 13]}
+        {"box": [4, 2, -8, 19, 5, 13]},
+        {"box": [4, 12.5, 0, 16, 16, 14.5], "stage": "walls-and-roof"}
       ],
       "controls": [
         {"id": "mouth", "box": {"box": [4, 2, -8, 19, 5, 13]}},
@@ -219,9 +331,22 @@
     },
     {
       "at": [0, 1, 1],
-      "collision": [{"box": [3, 0, -8, 13, 4, 12]}],
-      "selection": [{"box": [3, 0, -8, 13, 4, 12]}],
-      "controls": [{"id": "fuel", "box": {"box": [3, 0, -8, 13, 4, 12]}}]
+      "collision": [
+        {"box": [3, 0, -8, 13, 4, 12]},
+        {"box": [0, 12.5, 5.5, 16, 16, 14.5], "stage": "walls-and-roof"},
+        {"box": [0, 12.5, 0, 16, 16, 5.5], "stage": "walls-and-roof", "until": "iiex:flue/mouth"},
+        {"box": [0, 12.5, 0, 4, 16, 5.5], "stage": "iiex:flue/mouth"},
+        {"box": [12, 12.5, 0, 16, 16, 5.5], "stage": "iiex:flue/mouth"}
+      ],
+      "selection": [
+        {"box": [3, 0, -8, 13, 4, 12]},
+        {"box": [0, 12.5, 5.5, 16, 16, 14.5], "stage": "walls-and-roof"},
+        {"box": [0, 12.5, 0, 16, 16, 5.5], "stage": "walls-and-roof", "until": "iiex:flue/mouth"},
+        {"box": [0, 12.5, 0, 4, 16, 5.5], "stage": "iiex:flue/mouth"},
+        {"box": [12, 12.5, 0, 16, 16, 5.5], "stage": "iiex:flue/mouth"}
+      ],
+      "controls": [{"id": "fuel", "box": {"box": [3, 0, -8, 13, 4, 12]}}],
+      "pinned": true
     },
     {
       "at": [1, 1, 1],
@@ -229,12 +354,14 @@
         {"box": [12, 0, 0, 16, 16, 16]},
         {"box": [-8, 0, 12, 12, 4, 16]},
         {"box": [-3, 2, -8, 12, 5, 13]},
-        {"box": [15, 0, 14, 18, 24, 19], "stage": "doors"}
+        {"box": [15, 0, 14, 18, 24, 19], "stage": "doors"},
+        {"box": [0, 12.5, 0, 12, 16, 14.5], "stage": "walls-and-roof"}
       ],
       "selection": [
         {"box": [12, 0, 0, 16, 16, 16]},
         {"box": [-8, 0, 12, 12, 4, 16]},
-        {"box": [-3, 2, -8, 12, 5, 13]}
+        {"box": [-3, 2, -8, 12, 5, 13]},
+        {"box": [0, 12.5, 0, 12, 16, 14.5], "stage": "walls-and-roof"}
       ],
       "controls": [
         {"id": "mouth", "box": {"box": [-3, 2, -8, 12, 5, 13]}},
@@ -254,49 +381,192 @@
     },
     {
       "at": [-1, 2, 0],
-      "collision": [],
-      "selection": []
+      "emptied": true,
+      "collision": [
+        {"box": [4, 0, 2, 16, 6, 16], "stage": "iiex:flue/hood"},
+        {"box": [8, 6, 2, 16, 12, 16], "stage": "iiex:flue/hood"},
+        {"box": [14, 12, 0, 16, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [14, 0, 0, 16, 12, 2], "stage": "iiex:flue/hood"}
+      ],
+      "selection": [
+        {"box": [4, 0, 2, 16, 6, 16], "stage": "iiex:flue/hood"},
+        {"box": [8, 6, 2, 16, 12, 16], "stage": "iiex:flue/hood"},
+        {"box": [14, 12, 0, 16, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [14, 0, 0, 16, 12, 2], "stage": "iiex:flue/hood"}
+      ],
+      "controls": [
+        {
+          "id": "hood",
+          "box": {"box": [4, 0, 2, 16, 6, 16], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [8, 6, 2, 16, 12, 16], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [14, 12, 0, 16, 16, 16], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [14, 0, 0, 16, 12, 2], "stage": "iiex:flue/hood"}
+        }
+      ],
+      "pinned": true
     },
     {
       "at": [0, 2, 0],
-      "collision": [],
-      "selection": []
+      "emptied": true,
+      "collision": [
+        {"box": [0, 0, 0, 2, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [14, 0, 0, 16, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [2, 0, 0, 14, 2, 16], "stage": "iiex:flue/hood"},
+        {"box": [2, 14, 0, 14, 16, 16], "stage": "iiex:flue/hood"}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 2, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [14, 0, 0, 16, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [2, 0, 0, 14, 2, 16], "stage": "iiex:flue/hood"},
+        {"box": [2, 14, 0, 14, 16, 16], "stage": "iiex:flue/hood"}
+      ],
+      "controls": [
+        {"id": "hood", "box": {"box": [0, 0, 0, 2, 16, 16], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [14, 0, 0, 16, 16, 16], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [2, 0, 0, 14, 2, 16], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [2, 14, 0, 14, 16, 16], "stage": "iiex:flue/hood"}}
+      ]
     },
     {
       "at": [1, 2, 0],
-      "collision": [],
-      "selection": []
+      "emptied": true,
+      "collision": [
+        {"box": [0, 0, 2, 12, 6, 16], "stage": "iiex:flue/hood"},
+        {"box": [0, 6, 2, 8, 12, 16], "stage": "iiex:flue/hood"},
+        {"box": [0, 12, 0, 2, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [0, 0, 0, 2, 12, 2], "stage": "iiex:flue/hood"}
+      ],
+      "selection": [
+        {"box": [0, 0, 2, 12, 6, 16], "stage": "iiex:flue/hood"},
+        {"box": [0, 6, 2, 8, 12, 16], "stage": "iiex:flue/hood"},
+        {"box": [0, 12, 0, 2, 16, 16], "stage": "iiex:flue/hood"},
+        {"box": [0, 0, 0, 2, 12, 2], "stage": "iiex:flue/hood"}
+      ],
+      "controls": [
+        {
+          "id": "hood",
+          "box": {"box": [0, 0, 2, 12, 6, 16], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [0, 6, 2, 8, 12, 16], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [0, 12, 0, 2, 16, 16], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [0, 0, 0, 2, 12, 2], "stage": "iiex:flue/hood"}
+        }
+      ],
+      "pinned": true
     },
     {
       "at": [-1, 2, 1],
       "collision": [
-        {"box": [-2, 8, 14, 16, 20, 19], "stage": "doors"}
+        {"box": [-2, 8, 14, 16, 20, 19], "stage": "doors"},
+        {"box": [4, 0, 0, 16, 6, 10], "stage": "iiex:flue/hood"},
+        {"box": [8, 6, 0, 16, 12, 10], "stage": "iiex:flue/hood"},
+        {"box": [14, 12, 0, 16, 16, 7], "stage": "iiex:flue/hood"}
       ],
-      "selection": [],
+      "selection": [
+        {"box": [4, 0, 0, 16, 6, 10], "stage": "iiex:flue/hood"},
+        {"box": [8, 6, 0, 16, 12, 10], "stage": "iiex:flue/hood"},
+        {"box": [14, 12, 0, 16, 16, 7], "stage": "iiex:flue/hood"}
+      ],
       "controls": [
         {
           "id": "leverW",
           "box": {"box": [-2, 8, 14, 16, 20, 19], "stage": "doors"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [4, 0, 0, 16, 6, 10], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [8, 6, 0, 16, 12, 10], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [14, 12, 0, 16, 16, 7], "stage": "iiex:flue/hood"}
         }
-      ]
+      ],
+      "pinned": true
     },
     {
       "at": [0, 2, 1],
-      "collision": [],
-      "selection": []
+      "emptied": true,
+      "collision": [
+        {"box": [0, 0, 0, 2, 14, 6], "stage": "iiex:flue/hood"},
+        {"box": [14, 0, 0, 16, 14, 6], "stage": "iiex:flue/hood"},
+        {"box": [0, 14, 0, 16, 16, 7], "stage": "iiex:flue/hood"},
+        {"box": [0, 0, 6, 16, 12, 10], "stage": "iiex:flue/hood"},
+        {"box": [2, 0, 0, 4, 2, 6], "stage": "iiex:flue/hood"},
+        {"box": [12, 0, 0, 14, 2, 6], "stage": "iiex:flue/hood"},
+        {"box": [-2, 12, 7, 18, 16, 10], "stage": "iiex:flue/irons"}
+      ],
+      "selection": [
+        {"box": [0, 0, 0, 2, 14, 6], "stage": "iiex:flue/hood"},
+        {"box": [14, 0, 0, 16, 14, 6], "stage": "iiex:flue/hood"},
+        {"box": [0, 14, 0, 16, 16, 7], "stage": "iiex:flue/hood"},
+        {"box": [0, 0, 6, 16, 12, 10], "stage": "iiex:flue/hood"},
+        {"box": [2, 0, 0, 4, 2, 6], "stage": "iiex:flue/hood"},
+        {"box": [12, 0, 0, 14, 2, 6], "stage": "iiex:flue/hood"}
+      ],
+      "controls": [
+        {"id": "hood", "box": {"box": [0, 0, 0, 2, 14, 6], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [14, 0, 0, 16, 14, 6], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [0, 14, 0, 16, 16, 7], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [0, 0, 6, 16, 12, 10], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [2, 0, 0, 4, 2, 6], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [12, 0, 0, 14, 2, 6], "stage": "iiex:flue/hood"}},
+        {"id": "hood", "box": {"box": [-2, 12, 7, 18, 16, 10], "stage": "iiex:flue/irons"}}
+      ],
+      "pinned": true
     },
     {
       "at": [1, 2, 1],
       "collision": [
-        {"box": [0, 8, 14, 18, 20, 19], "stage": "doors"}
+        {"box": [0, 8, 14, 18, 20, 19], "stage": "doors"},
+        {"box": [0, 0, 0, 12, 6, 10], "stage": "iiex:flue/hood"},
+        {"box": [0, 6, 0, 8, 12, 10], "stage": "iiex:flue/hood"},
+        {"box": [0, 12, 0, 2, 16, 7], "stage": "iiex:flue/hood"}
       ],
-      "selection": [],
+      "selection": [
+        {"box": [0, 0, 0, 12, 6, 10], "stage": "iiex:flue/hood"},
+        {"box": [0, 6, 0, 8, 12, 10], "stage": "iiex:flue/hood"},
+        {"box": [0, 12, 0, 2, 16, 7], "stage": "iiex:flue/hood"}
+      ],
       "controls": [
         {
           "id": "leverE",
           "box": {"box": [0, 8, 14, 18, 20, 19], "stage": "doors"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [0, 0, 0, 12, 6, 10], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [0, 6, 0, 8, 12, 10], "stage": "iiex:flue/hood"}
+        },
+        {
+          "id": "hood",
+          "box": {"box": [0, 12, 0, 2, 16, 7], "stage": "iiex:flue/hood"}
         }
-      ]
+      ],
+      "pinned": true
     }
   ]
 }

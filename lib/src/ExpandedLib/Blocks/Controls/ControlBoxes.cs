@@ -51,9 +51,9 @@ public static class ControlBoxes {
 
   /// <summary>The stage a principal's construction has built.</summary>
   /// <returns><see cref="int.MaxValue"/> when <paramref name="principal"/> is null or has no construction,
-  /// so every box stands.</returns>
+  /// so every box of the base build stands; above 255 when a stage of a refit is built.</returns>
   public static int BuiltStage(BlockEntity? principal) =>
-    principal?.GetBehavior<ExRightClickConstructable>()?.CurrentCompletedStage
+    principal?.GetBehavior<ExRightClickConstructable>()?.BuiltKey
     ?? int.MaxValue;
 
   /// <summary>As the public Compose; <paramref name="keepEmpty"/> leaves an emptied selection empty instead
@@ -365,12 +365,16 @@ public static class ControlBoxes {
   }
 
   /// <summary>The cells of <paramref name="principal"/> that serve their own part of the extra boxes: its own
-  /// and each <c>fillerOffsets</c> row with boxes, as north-frame offsets.</summary>
-  private static HashSet<(int, int, int)> StructureCells(Block principal) {
+  /// and each <c>fillerOffsets</c> row with boxes, a refit's once begun, as north-frame offsets.</summary>
+  private static HashSet<(int, int, int)> StructureCells(
+    Block principal,
+    BlockEntity? entity
+  ) {
     var cells = new HashSet<(int, int, int)> { (0, 0, 0) };
     if (principal is IFillerHost host)
       foreach ((int, int, int) key in TableOf(principal, host).North.Keys)
         cells.Add(key);
+    cells.ExceptWith(RefitCells.Vacant(principal, entity));
     return cells;
   }
 
@@ -387,7 +391,7 @@ public static class ControlBoxes {
     var found = new List<(Vec3i, Cuboidf, string)>();
     if (!HasExtras(entity))
       return found;
-    HashSet<(int, int, int)> held = StructureCells(principal);
+    HashSet<(int, int, int)> held = StructureCells(principal, entity);
     foreach (BlockControl control in BlockControls.Of(principal)) {
       if (!every && StateOf(entity, control.Id) == ControlState.Hidden)
         continue;
@@ -576,7 +580,7 @@ public static class ControlBoxes {
       !_staged
         ? _plain
         : _stages.GetOrAdd(
-          System.Math.Min(BuiltStage(principal), _lastChange),
+          StagePoint.Clamp(BuiltStage(principal), _lastChange),
           static (stage, a) => new View(a.Boxes.At(stage), a.KeepEmpty),
           (Boxes, KeepEmpty: _keepEmpty)
         );
@@ -604,7 +608,11 @@ public static class ControlBoxes {
       _ => {
         var north = new Dictionary<(int, int, int), CellBoxes>();
         foreach (
-          FillerOffset off in StructureFillers.ReadOffsets(host.FillerOffsets)
+          FillerOffset off in StructureFillers
+            .ReadOffsets(host.FillerOffsets)
+            .Concat(
+              StructureFillers.Offsets(BlockLayouts.RefitCells(principal).Rows)
+            )
         )
           if (off.Boxes != null)
             north[(off.Offset.X, off.Offset.Y, off.Offset.Z)] = off.Boxes;
@@ -886,7 +894,7 @@ public static class ControlBoxes {
     return
     [
       .. Compose(
-        turned.At(System.Math.Min(stage, turned.LastChange)),
+        turned.At(StagePoint.Clamp(stage, turned.LastChange)),
         _ => ControlState.Shown,
         table.KeepEmpty
       ).Collision,

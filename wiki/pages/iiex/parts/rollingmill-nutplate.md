@@ -1,0 +1,1 @@
+The [rolling mill](/current/iiex/machines/rollingmill/) needs two nut plates. You smith a blank for each from an iron ingot at the anvil and drill it, by hand at the [[vice bench]] or on the [drilling machine](/current/iiex/machines/drillingpress/).

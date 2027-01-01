@@ -766,10 +766,13 @@ public class GuiDialogWorkbench : GuiDialogBlockEntity {
           if (stack == null)
             break;
           _drawSlot.Itemstack = stack;
-          _capi.Render.RenderItemstackToGui(
+          SlotStack.Draw(
+            _capi,
             _drawSlot,
-            b.renderX + (b.OuterWidth / 2),
-            b.renderY + (b.OuterHeight / 2),
+            b.renderX,
+            b.renderY,
+            b.OuterWidth,
+            b.OuterHeight,
             200,
             (float)
               GuiElement.scaled(GuiElementPassiveItemSlot.unscaledItemSize),

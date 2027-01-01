@@ -1,142 +1,90 @@
 ---
 public: true
 mods: [iiex]
-stage: "Puddling"
-order: 270
-covers: ["iiex:puddled-ironball", "iiex:stock-shingledbar", "iiex:stock-shingledslab"]
+stage: "Wrought iron"
+order: 730
+covers: ["iiex:puddled-ironball", "iiex:stock-bloom", "iiex:stock-bloompile*", "iiex:stock-pile*", "iiex:stock-rodpile"]
 ---
 
 # Shingling and piling
 
-A puddled ball is not yet iron anyone can use. It is a sponge of iron with liquid cinder through it, and two separate jobs
-turn it into stock: shingling closes it into a solid lump, and piling welds finished bars into better ones. How to do it in
-the game is in the [rolling guide](/preview/iiex/mechanics/rolling/) and the [iron grades guide](/preview/iiex/mechanics/iron-grades/), and how the ball is made is on the
-[puddling page](puddling.md). This page follows the real work in the order the workers did it, then says what the game keeps of it.
+The ball that comes out of a puddling furnace is iron already, but nobody could make anything of it yet. It first had to be hammered solid, which was called shingling, and then the bars rolled from it were cut up, stacked and welded together again, which was called piling. This page is about why the ironworks took iron apart only to put it back together, and how much of that you do yourself. The work in the game is told in the guide's chapter on [the puddling furnace](/current/iiex/guide/puddlingfurnace/).
 
-![The whole road, from the books cited on this page. The ball is shingled to a bloom and rolled once to a puddle bar, which is No. 1 iron. Sheared bars are piled, brought to a welding heat and rolled: that is No. 2. Piled and rolled again, No. 3, or best. Each step adds a heat and takes iron.](images/explained-shingling-and-piling-ladder.png)
+![The whole road of the iron, drawn for this page from Truran, Overman and Bauerman. The upper row is the forge, where the ball became a flat bar. The lower row is the mill, where such bars were stacked and welded into better iron.](images/explained-shingling-and-piling-ladder.png)
 
-![A 70-cwt shingling helve for a water-powered forge (Bauerman p. 290, Fig. 28). The cam ring beside the big fly wheel lifts the iron head five times a turn, 16 in each time, and it falls on the ball lying on the anvil. The bed is timber on masonry, to take the shock.](images/explained-shingling-and-piling-helve.jpg)
+## A sponge full of slag
 
-::shape{file="forming/bellyhelve.json" views="iso" title="The game's belly helve: a cast head lifted by a cam ring on the power main, striking a cast anvil of its own. The cams act between the pivot and the head, the arrangement that leaves the anvil free on three sides."}
+In the puddling furnace the iron never melts at the end. It comes together out of the bath in soft grains, and the puddler gathers these into a ball with his bar. So the ball is "a spongy mass, consisting of particles of malleable iron feebly cohering", and all the holes in it are full of liquid slag, which the ironworkers called cinder (Percy p. 693).
 
-## The forge: from ball to puddle bar
+Both faults had one cure. While the ball is still hot enough, a heavy blow welds the grains to each other and presses the liquid slag out between them. Once it has cooled, the slag is stiff and stays in. That is why the ball went from the furnace to the hammer at once, and why the job was so short: a ball got 15 to 25 blows in 18 to 30 seconds (Truran p. 219). The man who did it was the shingler, and the solid lump he made was a bloom.
 
-The ball came out of the furnace to the shingler. Percy gives the reason in a sentence: the ball is "a spongy mass, consisting
-of particles of malleable iron feebly cohering, and infiltrated throughout with liquid cinder" (Percy p. 693). Hammering
-welds the particles into an oblong slab and squeezes the cinder out, more or less completely, and the books call the man who
-did it the shingler (Percy p. 693). No ball, from a finery or a puddling furnace, went to the rolls without this first
-(Percy p. 693). Ironworks kept the words apart: the forge took the ball as far as the puddled bar, and the mill made the
-finished iron (Percy p. 693, Bauerman p. 287).
+It is the same in the game. The ball has to be hot, and it needs a hammer driven by power, because a hand hammer does nothing to it. One ball gives you one bloom. How the hammer itself came to be is told on the page of [the belly helve](../machines/belly-helve.md).
 
-The work was short. Truran's helve lifted about 16 in at 72 to 76 blows a minute and gave a ball 15 to 25 blows in 18 to
-30 seconds (Truran p. 219). A ball weighed about 80 lb (Percy p. 656), or 70 to 80 lb at 12 to 15 in across (Overman p. 268),
-and left as a bloom about 5 in across and 18 in long (Truran p. 219). The man kept turning it, and the ends were closed by
-setting the bloom on end and pressing it, called upsetting (Truran p. 219, Bauerman p. 297).
+## Pressed instead of struck
 
-The hammer did not stay alone. Helves ran to 10 tons, usually 30 cwt to 5 tons, at 70 to 100 strokes a minute
-(Bauerman p. 289). A tilt hammer, with its pivot between cam and head, was small and fast, used for drawing out rather than
-for a first shingling (Bauerman p. 288). A belly helve had its cam midway between pivot and head, under the floor, which
-leaves the anvil free on three sides (Bauerman p. 288, Percy pp. 694-695).
+A hammer was dear to buy and to keep, so the forges looked for something cheaper. They found it in the squeezer, a pair of heavy iron jaws that opened and shut all day. The ball went in at the wide end, where the jaws had the most room, and was moved towards the pivot as it grew thinner.
 
-![A double squeezer at Dowlais (Bauerman p. 297, Fig. 31, after Truran). A cast lever rocks on a centre gudgeon, driven by the crank at the right, and each arm closes on a fixed anvil plate. The ball goes in at the wide end and works toward the fulcrum as it thins.](images/explained-shingling-and-piling-squeezer.jpg)
+![A double squeezer at Dowlais (Bauerman p. 297, Fig. 31, after Truran). The long lever rocks on the pivot in the middle, and the crank at the right drives it. The ball lay between the lever and the fixed plate below, and there is a place for one on either side.](images/explained-shingling-and-piling-squeezer.jpg)
 
-Squeezers pressed instead of striking. The common lever squeezer cost less than half of a hammer and, in Truran's day, had
-"almost entirely supplanted the hammer in the forge" (Truran p. 219). The ball reached its bloom in 15 to 20 strokes, about
-25 seconds (Truran pp. 219-220). Truran also says that no squeezer "can improve the quality of the iron", which depends on
-the iron and the puddler (Truran p. 222). Rotary squeezers that took everything alike tore apart a badly worked ball, which
-gave the master a check on his men (Truran p. 222).
+It cost less than half as much as a hammer and got through more iron, and in Truran's day it had "almost entirely supplanted the hammer in the forge" (Truran p. 219). What it could not do was make the iron better. No squeezer can, he wrote, because the quality depends on the iron and on the puddler (Truran p. 222).
 
-The steam hammer, first made practical by Nasmyth in 1842 (Percy p. 695), was the one tool that could be gentle. Its blow
-could be stopped anywhere in the stroke, so a ball could be consolidated with short, light strokes and then struck harder
-as it firmed up (Bauerman p. 292). "Balls, which would crumble to pieces under the helve" could be wrought sound under it
-(Percy p. 695). In new forges Bauerman found it generally preferred to the helve (Bauerman p. 291).
+Later squeezers rolled the ball round between moving surfaces and treated every one alike. A well-made ball passed through, and a badly made one was torn to pieces. That wasted iron, but it also showed the masters which of their puddlers worked badly (Truran p. 222).
 
-From the hammer the bloom went straight on through the grooved rolls, at the same heat (Bauerman p. 287), to a flat puddle
-bar 3 to 7 in wide (Truran p. 223). The bars were generally sheared hot (Truran p. 224).
+We have no squeezer. The helve does this work in the game, and the [steam hammer](../machines/steam-hammer.md), which could be gentle with a poor ball, is planned for the next alpha. Bad balls are left out as well: every ball you gather makes a sound bloom.
 
-## The mill: piling and welding
+## Why cut up a good bar?
 
-The mill took the puddle bar from there. Bars cut to lengths, generally 3 to 4 ft, were placed together to form
-a pile, its section chosen by the iron ordered, from 3 to 10 in square (Truran p. 226). Piles for railway bars and larger
-merchant iron were commonly 3 ft 6 in by 7 in by 8 in, about 4 cwt, charged four at a time on a flat bar called a peeler
-(Truran pp. 226-227). All the bars had their ends cut square, and every surface in contact was kept clean of scale and rust
-(Bauerman p. 314).
+From the hammer the bloom went straight to the rolls, still in the same heat, and came out as a long flat bar (Bauerman p. 287). This was the puddle bar, solid at last, but still the lowest grade of iron an ironworks made.
 
-The pile went into the balling furnace until it reached a welding heat, turned so it heated evenly. A cinder flowed over
-its surface and briefly protected the iron; held too long, the flow stopped and the iron began to lose its tenacity and
-its power to weld (Truran pp. 226-227). The pile then went to the rolls and became one bar, and the bars of which it was
-made were gone as separate pieces.
+To get better iron from it, the bars were cut into lengths of about a metre and laid on each other in a stack, and the stack was heated until the bars would weld (Truran p. 226). The rolls then pressed it into a single bar. This stack was the pile. Every time iron went through it, it was heated and drawn out once more, and by this "the fibre and general quality of some irons are considerably improved" (Truran p. 228).
 
-![Sections of piles, labelled on the plate (Bauerman p. 314, Fig. 38). The dark parts are reworked No. 2 iron or scrap bars, the light parts puddled bars. A is one of many rail piles; B and C are Belgian piles for T iron and girders, with the finished section drawn in the centre; D is Beattie's axle, a ring of segments round a central bar, wire-bound for the furnace (Bauerman p. 315).](images/explained-shingling-and-piling-pile-sections.jpg)
+Heating a pile well was a trade of its own. Near the welding heat a little slag ran over the iron and kept the air away from it, but only for a short time. If the pile stayed in too long, the iron began to burn and would no longer weld (Truran pp. 226-227). The bars also had to be of one thickness, or the thin ones were spoiled before the thick ones were hot (Truran pp. 229-230). And they had to be clean, with their ends cut square (Bauerman p. 314).
 
-What a pile was built from depended on what it was for. Common merchant iron was made of puddle bars laid one on the other
-(Truran p. 228). A rail pile had a bottom and a top of No. 2 iron with 18 or 20 pieces of puddle iron between (Truran p. 228),
-because butt joints do not weld properly unless they are covered and the outsides must come out clean (Bauerman p. 314).
-Numbered iron counted rollings: puddle bar No. 1, a pile of those No. 2, a pile of No. 2 bars No. 3, called best, and then
-best best and treble best (Bauerman p. 314, Truran p. 228). Truran warns that the number describes how often a bar was rolled
-and only modifies its quality, the No. 2 of one maker being able to beat the No. 3 of another (Truran p. 227, footnote).
+![Four piles seen from the end (Bauerman p. 314, Fig. 38). In B and C the finished iron is drawn inside the pile it was rolled from. The dark bars are better iron than the light ones.](images/explained-shingling-and-piling-pile-sections.jpg)
 
-Thickness governed the fire. A pile 6 in thick, in two widths of puddle iron, took about 52 minutes to reach a welding heat
-where a single width took 27 (Truran pp. 229-230), so the bars of a pile had to be of a single thickness or the thin ones
-overheated while the thick did not weld. Truran thought unequal bars were behind more than half the lamination in railway iron
-(Truran p. 229). A short, thick pile made a dense fibrous bar, but its outside burned before its centre reached heat (Truran p. 228).
+A pile could be laid to suit the thing that was to come out of it. Joints between bars don't weld well at the surface, so a rail had one whole bar of better iron at the top and one at the bottom, and only the middle was made of plain puddle bars. An axle was laid as a ring of wedges round a core and tied with wire for the furnace (Bauerman pp. 314-315). For boiler plate the layers were laid crosswise, because iron is weakest across the way it was rolled (Truran p. 230 and p. 238). What came of that is on the page about [making boiler plate](making-boiler-plate.md).
 
-![Laying the bars one way or crosswise, drawn from Truran's description (Truran p. 230). Bars all lying together give a bar strong in its length. Cross-piling, with layers laid crosswise in turn, resists a lateral strain and was the rule for boiler plate of best iron. A cheaper way hammered two blooms together and rolled them straight to plate: void of fibre, it came out equally strong both ways, but no better than No. 2.](images/explained-shingling-and-piling-crosspile.png)
+::shape{file="forming/pile.json" views="iso" selective="Pile4/*" title="Our pile of four merchant bars, laid one on the other, as it goes to the rolling mill."}
 
-Faggots were a rougher relation. A box of iron plates was filled with clippings, old chains and other scrap, heated and rolled,
-or better hammered first (Truran p. 230), and Fairbairn uses the word for reheated, piled bars generally (Fairbairn Iron p. 131).
+In the game all bars of a kind have the same thickness, so there is nothing to go wrong in the laying. You put the pile together in the hand grid, and it lies on the mill or on the anvil as one piece. We kept the heat: a pile that has gone cold has to go back to the fire before it can be welded.
 
-Every heat was paid for. In a South Staffordshire forge in 1861, a 100 lb pile for 1 in square bar lost about 15% in all, 5 to
-6% in the furnace and the rest in crop ends and waste in the rolls (Bauerman p. 315). A pile for 4 in round bars lost 30 to 32%,
-two thirds of it in the crops (Bauerman p. 316). Truran weighed bars before and after and got less, 80 lb a ton on large piles
-(Truran p. 227).
+## Counting the rollings
 
-## What the game keeps of it
+The ironworks numbered their iron. The puddle bar was No. 1. A pile of those, welded and rolled, was No. 2, and a pile made of No. 2 bars was No. 3, which was sold as "best". After that came "best best" and "treble best" (Bauerman pp. 313-314).
 
-The ball drops to a period-sized lump shingled under the helve to a bloom one for one, and the bloom
-rolls to bar. Piling arrives with the [rolling mill](../machines/rolling-mill.md): bars cut and laid up as a pile, rolled, with
-the piled forms coming from piles; a pile's weld raises the iron's grade, as the iron was counted. The helve keeps what it can do early, before any
-roll set exists: it welds two blooms into an iron ingot and flattens four into an iron plate. The [belly helve page](../machines/belly-helve.md) and the [steam hammer page](../machines/steam-hammer.md)
-cover the two machines.
+The numbers sound like a promise, but they only told how many times the iron had been rolled. Truran complained about the railway companies, who ordered rails by the number and thought they were ordering quality. The No. 2 of one maker, he said, could be stronger than the No. 3 of another (Truran p. 227, footnote).
 
-## Period basis, and what is the game's own
+We took the numbers and made them the promise that the railway companies wanted. A pile counts as the lowest grade among its bars, and welding it raises that by one. No. 1 is the same iron as in the base game, a tool of No. 2 lasts 1.15 times as long, and a tool of No. 3 lasts 1.3 times as long. We stop at No. 3, and only tools, weapons and armour are the better for it. Machine parts and fasteners have no grade. All the figures are in [iron and its grades](/current/iiex/mechanics/iron-grades/).
 
-- Period: the ball is a cinder-filled sponge closed by hammering (Percy p. 693). The game's ball must be struck hot and will not work below half its melting point.
-- Period: a helve was struck by the cam and could not vary its blow (Bauerman p. 292, Percy p. 695). The game's helve runs by itself on its pile, with no blows chosen.
-- Period: piles of cut bars welded in the balling furnace and rolled (Truran pp. 226-227). The game's pile is laid on the mill's seat and rolled.
-- Period: numbered iron by the count of pilings (Bauerman p. 314). The game's pile is one grade above its lowest piece, to No. 3, and tools from No. 2 and No. 3 last longer ([the iron grades guide](/preview/iiex/mechanics/iron-grades/)).
-- Period: boiler plate from crossed piles (Truran p. 230). Planned: the boiler plate's pile is laid from plate bars in crosswise layers.
-- Period: faggots of scrap reworked under a hammer (Truran p. 230). Planned, on paper only: a part heavier than a 4-bar pile is forged from a faggot the helve welds, a heat a pile, and no part drawn so far needs one.
-- The game's own: nothing is lost. Iron in equals iron out, where the books lost 15% or more ([scaling](../../foundations/how-we-scale.md)); the cinder is accounted for at the puddling hearth, and planned hammer slag comes back as fettle stock.
-- The game's own: a fixed count of blows stands in for the shingler's judgement, and there is no risk in the job.
-- The game's own: a pile is whole bars cut to 5, 10 or 20 voxels, and four bars at most at the anvil, chosen to divide cleanly.
-- As in period practice, where the steam hammer replaced the helve for shingling, the game's steam hammer does the helve's jobs on a ball and on blooms as the later, faster route; the helve is the earlier one.
+## Two hammers and a mill
 
-## The numbers
+There was a shorter way than the bar and the pile. For plates, some works laid two blooms on each other, hammered them into one and rolled that out directly. It was cheaper, and the plate was "no higher than No. 2 iron" (Truran p. 230). The outer bars of rail piles were sometimes made so too (Bauerman p. 314).
 
-Lengths follow [scale and units](../../foundations/scale-and-units.md), a unit being 0.70 kg of iron. "Planned" is the design; other values are what the game has.
+::shape{file="forming/bloom.json" views="iso" selective="BloomPile4/*" title="Our pile of four blooms. Under the belly helve it becomes an iron plate."}
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Ball | 80 lb (Percy p. 656); 70-80 lb, 12-15 in across (Overman p. 268) | Taken as a period weight, 0.70 kg a unit | 50 u, 6 voxels across, about 35 kg |
-| Bloom | About 5 in by 18 in (Truran p. 219); 60 to 100 lb forged (Overman p. 334) | Whole voxels at true size | Bloom 2 x 2 x 5, 50 u from one ball |
-| Blows on a ball | 15 to 25 at 72 to 76 a minute, 18 to 30 s (Truran p. 219) | The game's own, not scaled | 15 blows, 16 s a ball at the helve's 57 a minute (30 steps, two a blow) |
-| Hammer rate | Up to 60 a minute, Mersey belly helve (Percy p. 694); 70 to 100 for helves (Bauerman p. 289) | Three cams on a turning shaft | 57 a minute at 2 rad/s |
-| Puddle bar | 3 to 7 in wide (Truran p. 223), 3-4 ft for piling (Truran p. 226) | Whole voxels at true size | Merchant bar 2 x 0.5 x 20, plate bar 4 x 0.25 x 20, 50 u each |
-| Pile | 3 to 10 in square, about 4 cwt at 3 ft 6 by 7 by 8 in (Truran p. 226) | The game's own, whole bars | 1, 2 or 4 bars cut to 5, 10 or 20 voxels |
-| Pile loss | 15% and 30 to 32%, two thirds in the crops at the top end (Bauerman pp. 315-316); less with care (Truran p. 227) | The game's own: not modelled | None |
-| Grades | No. 1, 2, 3 by rolling (Truran p. 227, footnote) | The game's own, anchored to meteoric iron | No. 1 is iron's own, No. 2 halfway and No. 3 all the way to meteoric iron's durability, mining speed and attack for the item |
+This is the way you begin with, because it needs no rolls. Two blooms welded under a helve become an ingot, and four become a plate. The belly helve makes No. 2 iron of them, while the wooden helve of the base game leaves them No. 1.
 
-## Open, and what you can tell us
+No. 3 has to wait for the [rolling mill](../machines/rolling-mill.md). There you roll a pile of four merchant bars, cut it into No. 2 square bars, and weld four of these once more. So a No. 3 tool has been through the fire and the rolls as often as the real best iron, and you have done each of the steps yourself.
 
-Truran has the squeezer almost displacing the hammer; Bauerman, later, finds the steam hammer generally preferred in new
-forges, and neither gives figures for how the works divided. Truran's large pile is 3 ft 6 in by 7 by 8 in at about 4 cwt, but
-that section solid works out nearer 6 cwt, and he does not say whether the difference is the gaps between bars or a lighter
-mix. If you know a works' records or a source that settles either, we would like to read it.
+## What was lost on the way
+
+Every heat burned some of the iron, and the ragged ends of each bar were cut off. A forge in South Staffordshire weighed it in 1861. Of a pile for thin square bars about 15% was gone at the end, and of a pile for thick round bars almost a third, most of it in the cut ends (Bauerman pp. 315-316). The ends were not wasted, since scrap was piled and welded again as well (Truran p. 230), but that took coal and work a second time.
+
+In the game nothing is lost. A ball of 50 units makes a bloom of 50 units, and a pile weighs as much after the weld as before. What better iron costs you is fuel, time at the mill and the work of piling.
+
+## The real work and ours in figures
+
+| | In the ironworks | Ours |
+|---|---|---|
+| **Weight of a ball** | about 36 kg (Percy p. 656) | about 35 kg, 50 units |
+| **Blows on a ball** | 15 to 25 (Truran p. 219) | 15 |
+| **Section of a pile** | 8 to 25 cm square (Truran p. 226) | four merchant bars |
+| **Time to heat a pile** | about an hour for four large ones (Truran p. 227) | as long as your fire takes |
+| **Iron lost from pile to bar** | 15% to 32% (Bauerman pp. 315-316) | none |
+| **Highest grade** | treble best (Bauerman p. 314) | No. 3 |
 
 ## Picture credits
 
-- Fig. 28, Fig. 31 and Fig. 38 (labelled for this site): Bauerman, A Treatise on the Metallurgy of Iron, pp. 290, 297 and 314, [Library page](/library/treatiseonmetall00bauerich/).
+- Fig. 31 and Fig. 38 (labelled for this site): Bauerman, A Treatise on the Metallurgy of Iron, p. 297 and p. 314, [Library page](/library/treatiseonmetall00bauerich/).
 - The road from ball to best iron: drawn for this site from Truran pp. 219, 223, 224 and 226 to 228, Overman p. 268 and Bauerman p. 314.
-- Straight and crossed piles: drawn for this site from Truran p. 230.
-- The game's belly helve: the mod's drawing.
+- The game's piles: the shapes the mod ships.

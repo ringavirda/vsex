@@ -239,11 +239,12 @@ public partial class BlockLathe
                   1,
                   $"{domain}:rcc-ingredient-lathegearspur"
                 )
-                .Require(
-                  $"{domain}:{FastenerItemDefinitions.ShaftKeyCode}",
+                .RequireAnyOf(
+                  FastenerItemDefinitions.KeyCodes(domain),
                   GearKeys,
                   $"{domain}:rcc-ingredient-shaftkey"
                 )
+                .Formerly(FastenerItemDefinitions.KeyCodes(domain)[0])
                 .Tool(StageTools.Hammer)
           )
           .Stage(
@@ -309,7 +310,6 @@ public partial class BlockLathe
           mirrored ? -1 : 1,
           0,
           0,
-          AllowAttach: true,
           Behaviors: [mirrored ? ShaftWest : ShaftEast]
         ),
       ])
@@ -663,10 +663,6 @@ public partial class BlockLathe
   private static readonly HelpLine[] TurretHelp =
   [
     new(Help("iiex:lathe-help-feed"), (lathe, _) => Mounted(lathe)),
-    new(
-      Help("iiex:lathe-help-diagram"),
-      (lathe, _) => Mounted(lathe) && lathe.DiagramsNeeded().Count > 0
-    ),
   ];
 
   private static readonly HelpLine[] TailstockHelp =

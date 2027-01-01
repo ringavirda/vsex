@@ -499,6 +499,13 @@ public partial class BlockStructureFiller
       out var pp,
       out var pb
     );
+    if (
+      hasPrincipal
+      && Protection.RefusesClaim(world, byPlayer, EnumBlockAccessFlags.Use, pp)
+    ) {
+      _swallowed.Add(byPlayer.PlayerUID);
+      return true;
+    }
     bool forwards =
       !placingBlock
       || held?.Block?.HasBehavior<BlockBehaviorCanIgnite>() == true
@@ -566,11 +573,10 @@ public partial class BlockStructureFiller
     )
       return false;
 
-    // Unhandled, non-buildable cell: swallow the click. A sneak click is not swallowed: the engine
-    // places the held block next. A flame the principal's fire answers is left to the flame.
+    // Unhandled, non-buildable cell: swallow the click, unless the engine places the held block next (sneak),
+    // the principal's fire answers a held flame, or the click turns the held block.
     if (placingBlock)
-      return !byPlayer.Entity.Controls.ShiftKey
-        && !FireAnswers(world, byPlayer, held!.Block, blockSel.Position);
+      return Swallows(this, world, byPlayer, held!.Block, blockSel);
 
     if (HoldsArtPigment(byPlayer)) {
       _swallowed.Add(byPlayer.PlayerUID);
@@ -580,16 +586,30 @@ public partial class BlockStructureFiller
     return base.OnBlockInteractStart(world, byPlayer, blockSel);
   }
 
+  /// <summary>Whether a click with a held block on a face that takes none ends there: not with sneak, not where the
+  /// fire of <paramref name="clicked"/> answers a held flame, nor where the click turns the held block.</summary>
+  internal static bool Swallows(
+    Block clicked,
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    Block held,
+    BlockSelection blockSel
+  ) =>
+    !byPlayer.Entity.Controls.ShiftKey
+    && !FireAnswers(clicked, world, byPlayer, held, blockSel.Position)
+    && !MegablockStandControl.Chooses(world, byPlayer, blockSel);
+
   // Whether the held flame's ignite here lights or is refused. The server must not ask: OnTryIgniteBlock may light
   // or refuse there, and it gets this click only where the client's answer kept it from the flame.
-  private bool FireAnswers(
+  private static bool FireAnswers(
+    Block clicked,
     IWorldAccessor world,
     IPlayer byPlayer,
     Block held,
     BlockPos pos
   ) =>
     held.HasBehavior<BlockBehaviorCanIgnite>()
-    && GetInterface<IIgnitable>(world, pos) is { } fire
+    && clicked.GetInterface<IIgnitable>(world, pos) is { } fire
     && (
       world.Side == EnumAppSide.Server
       || fire.OnTryIgniteBlock(byPlayer.Entity, pos, 0f)
@@ -737,7 +757,28 @@ public partial class BlockStructureFiller
       EntityAgent byEntity,
       BlockPos pos,
       float secondsIgniting
-    ) => principal.OnTryIgniteBlock(byEntity, principalPos, secondsIgniting);
+    ) {
+      IWorldAccessor world = byEntity.World;
+      IPlayer? player = (byEntity as EntityPlayer)?.Player;
+      if (
+        Protection.Refusal(
+          world,
+          player,
+          EnumBlockAccessFlags.Use,
+          principalPos
+        )
+        is not { } refusal
+      )
+        return principal.OnTryIgniteBlock(
+          byEntity,
+          principalPos,
+          secondsIgniting
+        );
+      // The hold asks every step, and the player is told once.
+      if (secondsIgniting <= 0f)
+        refusal.Tell(world, player!);
+      return EnumIgniteState.NotIgnitablePreventDefault;
+    }
 
     public void OnTryIgniteBlockOver(
       EntityAgent byEntity,
@@ -794,6 +835,7 @@ public partial class BlockStructureFiller
   /// this principal's filler. A principal that keeps itself through its own break (a shovel dig that
   /// leaves the structure standing) keeps every filler, the struck one included. A cell the break
   /// handed to a filler of another principal is left as it is.</summary>
+  /// <remarks>A player whom a land claim over the principal keeps from building breaks nothing.</remarks>
   public override void OnBlockBroken(
     IWorldAccessor world,
     BlockPos pos,
@@ -802,6 +844,18 @@ public partial class BlockStructureFiller
   ) {
     if (!TryGetPrincipal(world, pos, out var pp, out var pb)) {
       base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+      return;
+    }
+    if (
+      byPlayer != null
+      && Protection.RefusesClaim(
+        world,
+        byPlayer,
+        EnumBlockAccessFlags.BuildOrBreak,
+        pp
+      )
+    ) {
+      world.BlockAccessor.MarkBlockDirty(pos);
       return;
     }
     pb.OnBlockBroken(world, pp, byPlayer, dropQuantityMultiplier);

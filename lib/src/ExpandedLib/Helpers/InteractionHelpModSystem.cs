@@ -3,6 +3,7 @@ using System.Reflection;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.Client.NoObf;
 
 namespace ExpandedLib.Helpers;
 
@@ -14,6 +15,7 @@ internal sealed class InteractionHelpModSystem : ModSystem {
   private int _slot;
   private ItemStack? _held;
   private Action? _compose;
+  private Action? _clear;
 
   public override bool ShouldLoad(EnumAppSide forSide) =>
     forSide == EnumAppSide.Client;
@@ -48,12 +50,30 @@ internal sealed class InteractionHelpModSystem : ModSystem {
   private void Refresh() {
     if (!Changed())
       return;
-    _compose ??= Composer(
-      _api!.Gui.LoadedGuis.Find(g =>
+    if (_compose == null) {
+      object? hud = _api!.Gui.LoadedGuis.Find(g =>
         g.GetType().Name == "HudElementInteractionHelp"
+      );
+      _compose = Composer(hud);
+      _clear = Clearer(hud);
+    }
+    if (_compose == null)
+      return;
+    IClientPlayer player = _api!.World.Player;
+    if (
+      !ForeignAsk.Of(
+        player.CurrentEntitySelection?.Entity?.Code
+          ?? player.CurrentBlockSelection?.Block?.Code,
+        "interaction help",
+        _compose,
+        static compose => {
+          compose();
+          return true;
+        },
+        false
       )
-    );
-    _compose?.Invoke();
+    )
+      _clear?.Invoke();
   }
 
   // Whether the active slot or its stack differs from the last call's; remembers both.
@@ -93,4 +113,16 @@ internal sealed class InteractionHelpModSystem : ModSystem {
         BindingFlags.NonPublic | BindingFlags.Instance
       )
       ?.CreateDelegate<Action>(hud);
+
+  /// <summary>Takes the lines off the game's help HUD.</summary>
+  /// <param name="hud">The help HUD, or null.</param>
+  /// <returns>Null for a null HUD or one without the field that draws them.</returns>
+  internal static Action? Clearer(object? hud) =>
+    hud
+      ?.GetType()
+      .GetField("wiUtil", BindingFlags.NonPublic | BindingFlags.Instance)
+      ?.GetValue(hud)
+      is DrawWorldInteractionUtil lines
+      ? () => lines.ComposeBlockWorldInteractionHelp([])
+      : null;
 }

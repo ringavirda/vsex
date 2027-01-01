@@ -5,7 +5,7 @@ on:
   workflow_call:
     inputs:
       mod:
-        description: The mod whose tests run, iiex or bbm; empty for both.
+        description: The mod whose tests run, iiex, bbm, ppex or smex; empty for all.
         type: string
         default: ''
 
@@ -37,6 +37,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # ModFloorTests reads the public API of released exlib versions from their tags.
+          fetch-depth: 0
 
       - name: Read versions.json
         id: versions

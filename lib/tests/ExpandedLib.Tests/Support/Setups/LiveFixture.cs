@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using ExpandedLib.DevTools;
 using ExpandedLib.Scenarios;
 using ExpandedLib.Testing;
@@ -66,6 +67,57 @@ internal sealed class LiveFixture {
       Lines.Add,
       "case.json"
     );
+  }
+
+  /// <summary>Has the construction clicks of <see cref="Context"/> made by a survival player of the fake
+  /// world, the scenario player left unset.</summary>
+  /// <returns>The list each click adds its hotbar to, as <c>count path</c> pairs.</returns>
+  public List<string> HandClicks() {
+    TestPlayer player = Test.Player();
+    player.GameMode = EnumGameMode.Survival;
+    var clicks = new List<string>();
+    Context.Construct = (
+      BlockPos at,
+      IReadOnlyList<ItemStack> supply,
+      ItemStack? tool,
+      ItemStack? offHand,
+      out string left,
+      out ItemStack? toolLeft
+    ) => {
+      ItemStack?[] laid = SetupConstruction.Lay(
+        player.Hotbar.Count,
+        player.ActiveNumber,
+        supply,
+        tool
+      );
+      for (int i = 0; i < laid.Length; i++)
+        player.Hotbar[i].Itemstack = laid[i];
+      clicks.Add(
+        string.Join(
+          ", ",
+          laid.OfType<ItemStack>()
+            .Select(s => $"{s.StackSize} {s.Collectible.Code.Path}")
+        )
+      );
+      player.HoldOffHand(offHand);
+      bool answered = player.Interact(
+        at,
+        null,
+        false,
+        false,
+        false,
+        0f,
+        BlockFacing.SOUTH,
+        null
+      );
+      left = "";
+      toolLeft =
+        tool == null ? null : player.Hotbar[player.ActiveNumber].Itemstack;
+      foreach (ItemSlot slot in player.Hotbar)
+        slot.Itemstack = null;
+      return answered;
+    };
+    return clicks;
   }
 
   /// <summary>A scenario file text whose steps are <paramref name="steps"/> (a JSON array),

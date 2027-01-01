@@ -114,7 +114,8 @@ public partial class BlockHeatingHearth
   /// <inheritdoc/>
   public ClickPipeline Clicks => _clicks;
 
-  // A sneak with a block in hand on the principal's own cell is left to the placement.
+  // A sneak with a block in hand on the principal's own cell is left to the placement, an empty-handed build-outline
+  // gesture to the structure.
   private ClickAnswer Rows(StructureClick click) {
     BlockPos principal = click.PrincipalSelection.Position;
     IWorldAccessor world = click.World;
@@ -123,6 +124,7 @@ public partial class BlockHeatingHearth
         click.ClickedCell.Equals(principal)
         && StationClick.PlacesBlock(click.Player)
       )
+      || click is { Shift: true, Ctrl: true, Held: null }
       || world.BlockAccessor.GetBlockEntity(principal)
         is not BlockEntityHeatingHearth be
     )

@@ -496,4 +496,23 @@ public class CupolaTopTests {
 
     Assert.Equal(expected == "" ? [] : [expected], codes);
   }
+
+  // Fails when the brick of the top swallows the gesture on a finished furnace (mutant: the gesture's Pass dropped
+  // from TunnelDoorVerbs.Brick).
+  [Fact]
+  public void The_brick_of_the_top_leaves_the_gesture_of_an_empty_hand() {
+    var click = new StructureClick(
+      null!,
+      null!,
+      new BlockSelection { Position = new BlockPos(0, 0, 0) },
+      new BlockPos(0, 1, 0),
+      null,
+      null,
+      true,
+      true
+    );
+
+    Assert.False(TunnelDoorVerbs.Brick(click).Handled);
+    Assert.True(TunnelDoorVerbs.Brick(click with { Ctrl = false }).Handled);
+  }
 }

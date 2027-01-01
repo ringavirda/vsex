@@ -38,6 +38,9 @@ public class BlockMigrationModSystem : ChunkColumnSweeperModSystem {
   // Legacy block code -> replacement, merged across all discovered migrations; keyed by code, not id.
   internal readonly Dictionary<AssetLocation, RemapEntry> _remap = [];
 
+  // The ids whose code is in _remap, those of missing blocks included.
+  private readonly HashSet<int> _remapIds = [];
+
   // Legacy item code -> replacement item, for held stacks; separate from _remap, as a code may be
   // both a block and an item.
   internal readonly Dictionary<AssetLocation, ItemRemapEntry> _itemRemap = [];
@@ -56,8 +59,19 @@ public class BlockMigrationModSystem : ChunkColumnSweeperModSystem {
   /// <summary>Builds the remap tables on first use; returns false if nothing in this world matches.</summary>
   protected override bool BuildWork() {
     BuildRemapTable();
+    foreach (Block block in _sapi.World.Blocks)
+      if (block?.Code != null && _remap.ContainsKey(block.Code))
+        _remapIds.Add(block.BlockId);
     return _remap.Count > 0 || _itemRemap.Count > 0 || _blockToItem.Count > 0;
   }
+
+  private protected override bool OncePerSession => true;
+
+  protected override bool ShouldVisit(int blockId) =>
+    _remapIds.Contains(blockId);
+
+  private protected override bool MayHold(IWorldChunk chunk) =>
+    _remapIds.Count > 0;
 
   /// <summary>Matches one placed cell against the block remap table and rewrites it if it hits.</summary>
   protected override int VisitCell(IBlockAccessor ba, BlockPos pos, int blockId) {
@@ -70,7 +84,7 @@ public class BlockMigrationModSystem : ChunkColumnSweeperModSystem {
       return 0;
 
     ReplaceBlock(ba, pos, entry);
-    return 1;
+    return ba.GetBlock(pos).BlockId != blockId ? 1 : 0;
   }
 
   /// <summary>Rewrites migrated blocks held as item stacks in this chunk's container block entities,

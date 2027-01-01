@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Blocks;
 using ExpandedLib.Machines;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -23,11 +24,11 @@ public class GuiDialogDesignTable : GuiDialogBlockEntity {
 
   // GUI units. The name and the fate stack from the panes' top; the info pane starts under the fate, no
   // higher than InfoTop, and ends at InfoBottom.
-  private const double PaneY = 138;
+  private const double PaneY = 146;
   private const double NameHeight = 44;
   private const double FateHeight = 80;
-  private const double InfoTop = 274;
-  private const double InfoBottom = 441;
+  private const double InfoTop = 282;
+  private const double InfoBottom = 449;
 
   private readonly ICoreClientAPI _capi;
   private readonly BlockPos _pos;
@@ -37,6 +38,7 @@ public class GuiDialogDesignTable : GuiDialogBlockEntity {
   private IReadOnlyList<Item> _diagrams = [];
   private int _category;
   private string _search = "";
+  private DiagramSearch? _finder;
   private Item? _selected;
   private DiagramCategoryPane? _categoryPane;
   private StationListPane? _listPane;
@@ -119,7 +121,7 @@ public class GuiDialogDesignTable : GuiDialogBlockEntity {
     );
     ElementBounds drawBounds = ElementBounds.Fixed(120, 69, 130, 30);
 
-    ElementBounds searchBounds = ElementBounds.Fixed(0, 112, 441, 22);
+    ElementBounds searchBounds = ElementBounds.Fixed(0, 112, 441, 30);
     ElementBounds categories = ElementBounds.Fixed(
       3,
       PaneY + 3,
@@ -261,6 +263,9 @@ public class GuiDialogDesignTable : GuiDialogBlockEntity {
 
   private void OnCategoryChosen(int index) {
     _category = index;
+    if (_search.Length > 0)
+      SingleComposer.GetTextInput("search").SetValue("");
+    _search = "";
     ListDiagrams();
   }
 
@@ -272,9 +277,13 @@ public class GuiDialogDesignTable : GuiDialogBlockEntity {
   private void ListDiagrams() {
     bool searching = _search.Trim().Length > 0;
     _diagrams = searching
-      ? DiagramCatalogue.Search(_capi.World, _search)
+      ? (_finder ??= new DiagramSearch(_capi.World)).Find(_search)
       : DiagramCatalogue.InTrade(_capi.World, _categories[_category]);
     _categoryPane!.Selected = searching ? -1 : _category;
+    if (_selected == null || !_diagrams.Contains(_selected)) {
+      _selected = _diagrams.FirstOrDefault();
+      UpdateInfo();
+    }
     FillList();
   }
 
@@ -300,16 +309,6 @@ public class GuiDialogDesignTable : GuiDialogBlockEntity {
     }
 
     IWorldAccessor world = _capi.World;
-    string fate = DiagramCatalogue.KeptOrSpent(world, diagram) switch {
-      DiagramFate.Spent => Lang.Get("iiex:designtable-spent"),
-      DiagramFate.Both => Lang.Get("iiex:designtable-kept")
-        + "\n"
-        + Lang.Get("iiex:designtable-spent"),
-      _ => Lang.Get("iiex:designtable-kept"),
-    };
-    SingleComposer.GetDynamicText("diagfate").SetNewText(fate);
-    StackText();
-
     string desc =
       Lang.GetIfExists(
         diagram.Code.Domain + ":diagramdesc-" + diagram.Variant["type"]
@@ -325,15 +324,65 @@ public class GuiDialogDesignTable : GuiDialogBlockEntity {
           u.Products
         )),
     ];
-    _infoPane!.SetContent(
-      desc,
-      Lang.Get(
-        groups.Count == 0
-          ? "iiex:designtable-makes-none"
-          : "iiex:designtable-makes"
-      ),
-      groups
-    );
+    ItemStack[] refitted =
+    [
+      .. ExRefit
+        .MachinesFor(_capi, diagram.Code.ToString())
+        .Select(b => new ItemStack(b)),
+    ];
+    ItemStack[] laid =
+    [
+      .. DiagramCatalogue.Lays(world, diagram).Select(b => new ItemStack(b)),
+    ];
+    DiagramMakesGroup[] cut =
+    [
+      .. DiagramCatalogue
+        .Cuts(world, diagram)
+        .Select(u => new DiagramMakesGroup(
+          new ItemStack(u.Station!).GetName(),
+          u.Products
+        )),
+    ];
+    string label =
+      groups.Count > 0 ? Lang.Get("iiex:designtable-makes")
+      : refitted.Length > 0 || laid.Length > 0 || cut.Length > 0 ? ""
+      : Lang.Get("iiex:designtable-makes-none");
+    string fate =
+      groups.Count == 0 && refitted.Length > 0
+        ? Lang.Get("iiex:designtable-kept-refit")
+      : groups.Count == 0 && laid.Length > 0
+        ? Lang.Get("iiex:designtable-kept-lay")
+      : groups.Count == 0 && cut.Length > 0
+        ? Lang.Get("iiex:designtable-kept-cut")
+      : DiagramCatalogue.KeptOrSpent(world, diagram) switch {
+        DiagramFate.Spent => Lang.Get("iiex:designtable-spent"),
+        DiagramFate.Both => Lang.Get("iiex:designtable-kept")
+          + "\n"
+          + Lang.Get("iiex:designtable-spent"),
+        _ => Lang.Get("iiex:designtable-kept"),
+      };
+    SingleComposer.GetDynamicText("diagfate").SetNewText(fate);
+    StackText();
+    groups = [.. groups, .. cut];
+    if (laid.Length > 0)
+      groups =
+      [
+        .. groups,
+        new DiagramMakesGroup(
+          Lang.Get("iiex:designtable-lays"),
+          [.. laid.Select(s => new[] { s })]
+        ),
+      ];
+    if (refitted.Length > 0)
+      groups =
+      [
+        .. groups,
+        new DiagramMakesGroup(
+          Lang.Get("iiex:designtable-refits"),
+          [.. refitted.Select(s => new[] { s })]
+        ),
+      ];
+    _infoPane!.SetContent(desc, label, groups);
     GuiElementScrollbar scroll = SingleComposer.GetScrollbar("infoscroll");
     scroll.SetHeights(
       (float)_infoPane.Bounds.InnerHeight,

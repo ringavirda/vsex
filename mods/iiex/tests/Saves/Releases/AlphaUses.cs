@@ -73,7 +73,6 @@ internal static class AlphaUses {
         "castiron-wallbox-*",
         "castiron-wallboxmain-*",
         "castrailing-raking",
-        "hoopedbrick-*",
         "slag-brickslab-*",
         "slag-brickstairs-*",
         "slag-path-*",

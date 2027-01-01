@@ -890,6 +890,10 @@ public class BlockEntityWorkbench
   private EntityAgent? _watchHolder;
   private float _watchLingerMs;
   private string? _workerUid;
+  private long _lastFrameMs;
+
+  /// <summary>Milliseconds without a frame of the hold after which another player's click takes the bench over.</summary>
+  internal const long HoldGapMs = 1000;
 
   /// <summary>Milliseconds the client watch keeps stopping the swing after the hold ends, so a start packet
   /// that lands after the client's own stop is stopped too.</summary>
@@ -1422,10 +1426,14 @@ public class BlockEntityWorkbench
   /// recipe when none runs.</summary>
   /// <param name="byPlayer">The clicking player.</param>
   /// <returns>True when a step begins; the click then neither opens nor closes the window, and neither does
-  /// a wrong-tool refusal, which sends the step line, leaves the click to the window.</returns>
+  /// a wrong-tool refusal, which sends the step line, leaves the click to the window. False too, with that hold
+  /// left alone, while another player holds a step.</returns>
   public bool BeginWork(IPlayer byPlayer) {
-    _working = false;
-    _idle = false;
+    bool taken = WorkedByAnother(byPlayer);
+    if (!taken) {
+      _working = false;
+      _idle = false;
+    }
     if (Api == null || byPlayer.Entity.Controls.ShiftKey)
       return false;
 
@@ -1437,6 +1445,21 @@ public class BlockEntityWorkbench
       seated != null
         ? ViceRoutes.Sequence(seated)
         : CraftSequenceRegistry.Shared.Sequence(Machine, key);
+    if (taken) {
+      if (
+        sequence != null
+        && byPlayer is IServerPlayer second
+        && StepHeld(
+          sequence.Steps[Math.Min(_step, sequence.Steps.Length - 1)],
+          byPlayer
+        )
+      )
+        second.SendIngameError(
+          StepLineCode,
+          Lang.GetL(second.LanguageCode, "iiex:workbench-busy")
+        );
+      return false;
+    }
     if ((seated == null && recipe == null) || sequence == null) {
       Rewind();
       if (
@@ -1500,6 +1523,7 @@ public class BlockEntityWorkbench
     _clientSwings = 0;
     _clientStep = _step;
     _workerUid = byPlayer.PlayerUID;
+    _lastFrameMs = Api.World.ElapsedMilliseconds;
     _told = false;
     CraftStep current = sequence.Steps[
       Math.Min(_step, sequence.Steps.Length - 1)
@@ -1563,6 +1587,19 @@ public class BlockEntityWorkbench
           ),
         ],
       };
+
+  private bool WorkedByAnother(IPlayer player) =>
+    _working
+    && !_idle
+    && _workerUid != player.PlayerUID
+    && Api.World.ElapsedMilliseconds - _lastFrameMs <= HoldGapMs;
+
+  /// <summary>Ends the hold as <see cref="EndWork()"/> does when <paramref name="byPlayer"/> is the one who began it;
+  /// another player's release does nothing.</summary>
+  public void EndWork(IPlayer byPlayer) {
+    if (byPlayer.PlayerUID == _workerUid)
+      EndWork();
+  }
 
   /// <summary>Ends the hold <see cref="BeginWork"/> began, so later frames of any other click work no step.</summary>
   public void EndWork() {
@@ -1642,15 +1679,18 @@ public class BlockEntityWorkbench
   /// the hold going and swings the holder's own animation. Only a hold that <see cref="BeginWork"/> began works the run.</summary>
   /// <param name="secondsUsed">Seconds since the click began, as the game passes them.</param>
   /// <param name="byPlayer">The holding player.</param>
-  /// <returns>False once the hold can do nothing more: the hands stopped matching, the step finished with
+  /// <returns>False for a player who did not begin the hold, and once the hold can do nothing more: the hands stopped matching, the step finished with
   /// another to follow, or the craft finished and the sequence is not a one-step one, which repeats while held.</returns>
   public bool Work(float secondsUsed, IPlayer byPlayer) {
     if (Api == null)
       return true;
     if (Api.Side != EnumAppSide.Server)
       return Swing(secondsUsed, byPlayer);
+    if (byPlayer.PlayerUID != _workerUid)
+      return false;
     if (!_working || _run == null || (_runRecipe == null && _runJob == null))
       return false;
+    _lastFrameMs = Api.World.ElapsedMilliseconds;
     if (_idle)
       return true;
     string? name =

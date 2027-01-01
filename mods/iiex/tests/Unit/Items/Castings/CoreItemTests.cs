@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
@@ -135,20 +136,34 @@ public class CoreItemTests {
     }
   }
 
-  // Fails when a column core box is carved under the pipe diagram, a pipe core box under the column one, the ram's under any but the shaper's, a drilling press core's under any but the drilling press's, or the valve body's under any but the fittings one.
+  // Fails when a core box is carved under a diagram its casting's pattern is not on, or misses one of them.
   [Theory]
   [MemberData(nameof(Kinds))]
-  public void Core_box_is_carved_under_its_family_diagram(string core) {
-    string diagram = (string)
-      RecipeOf("corebox", $"iiex:corebox-{core}")["attributes"]!["diagram"]!;
+  public void Core_box_is_carved_under_the_diagrams_of_its_pattern(string core) {
+    string pattern = core switch {
+      "castcolumnround" => "castcolumnshaftround",
+      "castcolumnsquare" => "castcolumnshaftsquare",
+      _ => core,
+    };
 
     Assert.Equal(
-      core.StartsWith("castcolumn") ? "iiex:diagram-item-column"
-        : core == "castshaperram" ? "iiex:diagram-shaper"
-        : core.StartsWith("castdrillpress") ? "iiex:diagram-drillingpress"
-        : core == "castvalvebodymain" ? "iiex:diagram-pipe-fittings"
-        : "iiex:diagram-pipe-cast",
-      diagram
+      DiagramsOf("pattern", $"iiex:pattern-{pattern}"),
+      DiagramsOf("corebox", $"iiex:corebox-{core}")
+    );
+  }
+
+  private static string[] DiagramsOf(string name, string output) =>
+    [
+      .. Recipes(name)
+        .Where(r => (string)r["output"]!["code"]! == output)
+        .Select(r => (string)r["attributes"]!["diagram"]!),
+    ];
+
+  // Fails when a core kind no diagram plans falls through to one: its box would be cut under a stranger's.
+  [Fact]
+  public void A_core_kind_without_a_diagram_is_refused() {
+    Assert.Throws<ArgumentOutOfRangeException>(() =>
+      PatternRecipeDefinitions.CoreDiagrams("castunplanned")
     );
   }
 }

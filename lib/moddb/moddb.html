@@ -6,19 +6,46 @@
 
 <h2>Versions</h2>
 <ul>
-  <li><strong>0.9.2</strong> is what everybody should have in place of 0.9.0 and 0.9.1. It serves <a href="https://mods.vintagestory.at/iiex">Iron Industry Expanded</a> and runs <a href="https://mods.vintagestory.at/ppex">Pipes and Power Expanded</a> 0.7.1 and <a href="https://mods.vintagestory.at/smex">Steelmaking Expanded</a> 0.10.1. Update those two to these versions first. With older ones, keep the exlib you have.</li>
+  <li><strong>0.10.0</strong> is the one to have. It serves <a href="https://mods.vintagestory.at/iiex">Iron Industry Expanded</a> and runs <a href="https://mods.vintagestory.at/ppex">Pipes and Power Expanded</a> 0.7.1 or later and <a href="https://mods.vintagestory.at/smex">Steelmaking Expanded</a> 0.10.1 or later. If yours are older, update them together with the library.</li>
   <li><strong>0.8.3</strong> is only for a world that stays on Pipes and Power Expanded 0.7.0 or Steelmaking Expanded 0.10.0.</li>
-  <li><strong>0.7.2</strong> is only for a world that stays on Pipes and Power Expanded 0.6.8 and Steelmaking Expanded 0.9.8. 0.9.2 names the outdated versions in the log and in chat, with the exlib to keep.</li>
+  <li><strong>0.7.2</strong> is only for a world that stays on Pipes and Power Expanded 0.6.8 and Steelmaking Expanded 0.9.8. With older versions beside it, 0.10.0 doesn't open your world, so nothing in it changes, and it tells you which versions you need.</li>
   <li>A mod that needs this framework says so on its own page, with the version. Install that version.</li>
 </ul>
 
-<h2>Changes in 0.9.2</h2>
+<h2>Recent changes</h2>
+<p>Click a version to see what it brought.</p>
+<div class="spoiler">
+<div class="spoiler-toggle">0.10.0: land claims, padlocks and reinforcement</div>
+<div class="spoiler-text">
+<p>
+  This version goes with Iron Industry Expanded 0.8.0, Bagge Blower 1.1.0, Pipes and Power Expanded 0.7.2 and Steelmaking
+  Expanded 0.10.2. It also runs the versions just before them, so you can update the library first.
+</p>
+<ul>
+  <li>On servers, a large machine could be placed with a part of it on a neighbour's land, and a stranger could use or break the part that stood outside your claim. Now the whole machine follows your claim, and the preview shows in red where you may not build.</li>
+  <li>A padlock now also holds against a wrench, a torch and a crucible.</li>
+  <li>You reinforce or lock a large machine once, on any of its blocks, and it counts for all of it. A plain right click is enough on a finished machine.</li>
+  <li>Blocks and chests from an older version of a mod are brought up to date wherever you walk. Before, those far from spawn stayed unknown blocks.</li>
+  <li>Water and steam no longer come back into a long pipe line after you walk away from it and return.</li>
+  <li>A blower's gauge stays steady, where it used to jump once a second.</li>
+  <li>If a block of some other mod fails, exlib writes its name to the log and the game goes on.</li>
+  <li>With outdated Pipes and Power Expanded or Steelmaking Expanded, or on another game version than the library is made for, your world doesn't open. That way nothing in it is lost, and the message tells you which version you need.</li>
+</ul>
+<p>The full list is in the <a href="https://github.com/ringavirda/vsex/blob/main/lib/CHANGELOG.md">changelog</a>.</p>
+</div>
+</div>
+<div class="spoiler">
+<div class="spoiler-toggle">0.9.2: crashes with other mods</div>
+<div class="spoiler-text">
 <ul>
   <li>With some other mods installed, the game crashed when you opened the handbook, because exlib took a file of theirs for one of its own pages. It leaves such files alone now, and the handbook opens with every mod's pages in it.</li>
   <li>With Universal Display Lib installed, the game crashed soon after you joined a world that had a display with an item in it. exlib now waits until the display has finished loading. Nothing you kept in your displays is lost.</li>
 </ul>
-
-<h2>Changes in 0.9.1</h2>
+</div>
+</div>
+<div class="spoiler">
+<div class="spoiler-toggle">0.9.1: repairs after 0.9.0</div>
+<div class="spoiler-text">
 <ul>
   <li>In 0.9.0, Pipes and Power Expanded and Steelmaking Expanded machines were run through the time you slept or were away: boilers could explode, engines break and furnaces go out. They stand still for that time again, as before 0.9.0.</li>
   <li>0.9.0 also took cells and pipe connections out of their boilers, engines, pumps and blowers, which then read as incomplete. 0.9.1 makes such a machine whole again when you come near it. If you built something into the gap, take it out and load the world again. A boiler that has exploded, and steam or water that has leaked away, does not come back.</li>
@@ -26,6 +53,8 @@
   <li>Vanilla roof beams took a layer of snow and vanished when it melted. They take no snow now, and beams that are still snowed when a world loads are put right. Beams already gone do not come back.</li>
   <li>Server owners: in 0.9.0 any player could run <code>/exmod molds</code> of Steelmaking Expanded and switch its molds off. It is for admins again.</li>
 </ul>
+</div>
+</div>
 
 <h2>For modders</h2>
 <p>
@@ -77,7 +106,7 @@
 
 <h2>FAQ</h2>
 <ul>
-  <li><strong>Which version do I install?</strong> The one the mod you play names. Iron Industry Expanded needs 0.9.0 or later. Pipes and Power Expanded 0.7.1 and Steelmaking Expanded 0.10.1 take 0.8.4 or later. Use 0.9.2, not 0.9.0 or 0.9.1.</li>
+  <li><strong>Which version do I install?</strong> The one the mod you play names. Iron Industry Expanded 0.8.0, Pipes and Power Expanded 0.7.2 and Steelmaking Expanded 0.10.2 need 0.10.0 or later. The versions before them, 0.7.0, 0.7.1 and 0.10.1, run on 0.10.0 too. Do not use 0.9.0 or 0.9.1.</li>
   <li><strong>Do I need to configure anything?</strong> No. It works as it is.</li>
   <li><strong>Can I remove it?</strong> Only once nothing else needs it. Removing it while a mod that depends on it is installed breaks that mod.</li>
   <li><strong>I see unknown blocks after updating a dependent mod.</strong> Migrations run on load; if any slipped through, replace them in creative.</li>

@@ -1,6 +1,6 @@
 {
   "setup": "heavy-jobs",
-  "description": "The play-power plant (breast wheel on its rapid stream, coupling, normal flywheel, cast main) with a rolling mill on the wide set and a crop shear with its blades on the main past it. The wheel settles at its idle speed with nothing to roll. A hot plate pile (stock-pile4, 1100 C, the heat the mill welds it at) is fed on the mill's input deck, the north one because the main turns the rolls forward: the wide set takes it across the barrel, 20 wide at a 0.25 draft. The pile's first round is brief and the harness's second-long listener would finish it before the network read its load, so the pass is held at 7 (the pile's last round runs 4) and the pile's temperature set to 800 C, a stand-in for a pile that has cooled in the passes; the round then draws 30.3 kN*m, which the flywheel carries: the mill dips to 2.99 rad/s at the least of the recording's one-second samples and recovers, never stalled. Then a hot plate bar is fed at the shear; the shear's section is set to 1 x 1 (the 40 kJ cut of a hot square bar off a pile, whose piece attributes a setup's stack cannot carry), and the cut is carried at a least of 3.72 rad/s in the recording's one-second samples, on this line (normal flywheel, 1100 C bar, the 1 x 1 section). The variant bare puts the flywheel off the line (a plain main cell in its place, the wheel stood aside): the same round slips the coupling and stops the mill mid-bite, stalled, and the Ctrl click on the mill's west gap cell raises the top roll to the top and frees the piece, the mill idle and the gap at its top. Balance (netunit loads.py) gives the pile round and the cut over a continuous clock; the harness steps whole seconds, so the least speeds here differ from Balance's. The bench with the vice (IG10) and the file, calipers and hand drill (CL1) are granted.",
+  "description": "The play-power plant (breast wheel on its rapid stream, coupling, normal flywheel, cast main) with a rolling mill on the wide set and a crop shear with its blades on the main past it. The wheel settles at its idle speed with nothing to roll. A hot plate pile (stock-pile4, 1100 C, the heat the mill welds it at) is fed on the mill's input deck, the north one because the main turns the rolls forward: the wide set takes it across the barrel, 20 wide at a 0.25 draft. The pile's first round is brief and the harness's second-long listener would finish it before the network read its load, so the pass is held at 7 (the pile's last round runs 4) and the pile's temperature set to 800 C, a stand-in for a pile that has cooled in the passes; the round then draws 30.3 kN*m, which the flywheel carries: the mill dips to 2.99 rad/s at the least of the recording's one-second samples and recovers, never stalled. Then a hot plate bar is fed at the shear; the shear's section is set to 1 x 1 (the 10.5 kJ cut of a hot square bar off a pile, whose piece attributes a setup's stack cannot carry), and the cut is carried, the stroke never standing, on this line (normal flywheel, 1100 C bar, the 1 x 1 section). The variant bare puts the flywheel off the line (a plain main cell in its place, the wheel stood aside): the same round slips the coupling and stops the mill mid-bite, stalled, and the Ctrl click on the mill's west gap cell raises the top roll to the top and frees the piece, the mill idle and the gap at its top. Balance (netunit loads.py) gives the pile round and the cut over a continuous clock; the harness steps whole seconds, so the least speeds here differ from Balance's. The bench with the vice (IG10) and the file, calipers and hand drill (CL1) are granted.",
   "load": [
     "game:wrench-iron",
     "game:water-still-7"
@@ -445,16 +445,30 @@
             "at": {
               "of": "shear",
               "cell": [
-                -1,
+                -2,
                 0,
                 0
               ]
             },
+            "control": "nest",
             "with": {
               "stack": "iiex:platebar",
               "temperature": 1100
             },
             "returns": true
+          }
+        },
+        {
+          "interact": {
+            "at": {
+              "of": "shear",
+              "cell": [
+                -1,
+                1,
+                0
+              ]
+            },
+            "control": "clutch"
           }
         },
         {
@@ -474,8 +488,8 @@
               "of": "shear"
             },
             "member": "CutEnergyJ",
-            "min": 39900,
-            "max": 40100
+            "min": 10400,
+            "max": 10600
           }
         },
         {
@@ -615,9 +629,9 @@
       "game:wrench-iron": 1,
       "game:chisel-iron": 1,
       "game:hammer-iron": 1,
-      "game:rod-iron": 3,
-      "game:metalplate-iron": 5,
-      "game:metalplate-steel": 2
+      "game:rod-iron": 1,
+      "game:metalplate-iron": 3,
+      "game:metalplate-steel": 1
     },
     "grants": [
       {
@@ -647,7 +661,7 @@
       },
       {
         "code": "iiex:spurgear",
-        "count": 2,
+        "count": 3,
         "until": "POUR-MACH"
       },
       {
@@ -682,17 +696,17 @@
       },
       {
         "code": "iiex:bearing-plain",
-        "count": 4,
+        "count": 7,
         "until": "I4a"
       },
       {
         "code": "iiex:turnedrod-iron",
-        "count": 1,
+        "count": 2,
         "until": "CL1"
       },
       {
         "code": "iiex:pinion",
-        "count": 1,
+        "count": 2,
         "until": "POUR-MACH"
       },
       {
@@ -717,7 +731,17 @@
       },
       {
         "code": "iiex:bolt",
-        "count": 3,
+        "count": 4,
+        "until": "CL1"
+      },
+      {
+        "code": "iiex:cast-shear-lever",
+        "count": 1,
+        "until": "POUR-MACH"
+      },
+      {
+        "code": "iiex:lever",
+        "count": 1,
         "until": "CL1"
       }
     ]

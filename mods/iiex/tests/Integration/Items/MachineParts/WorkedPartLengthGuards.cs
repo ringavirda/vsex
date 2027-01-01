@@ -20,13 +20,12 @@ public class WorkedPartLengthGuards(WorkbenchSequenceTests.BenchWorld shared)
   private const float Slack = 0.05f;
 
   // Drawn longer on purpose: the feed screw (length unsettled), first pieces of machines drawn as they stand, the
-  // shaft pattern until it is redrawn from its record, the shuttle cast as plate and rack bars side by side.
+  // shuttle cast as plate and rack bars side by side.
   private static readonly string[] Excepted =
   [
     "iiex:turnedrod-iron -> iiex:feedscrew",
     "iiex:castsoleplate-full -> iiex:mpenergy-takeoff-n",
     "game:metalplate-iron -> iiex:furnace-cupolahearth-n",
-    "iiex:patternboard -> iiex:pattern-castshaft",
     "iiex:cast-breastwheel-shuttle -> iiex:breastwheel-shuttle",
   ];
 

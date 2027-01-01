@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using ExpandedLib.Blocks;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.Casting;
@@ -10,6 +11,7 @@ using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using IronIndustryExpanded.Structures.Furnaces.Puddling.Casing;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Xunit;
 
@@ -32,6 +34,28 @@ public class FurnaceCasingTests {
 
   private static FurnaceCasing.Kind Find(string code) =>
     FurnaceCasing.Kinds.Concat(StackFoot.Kinds).Single(k => k.Code == code);
+
+  [Fact]
+  // Fails when Fits is reordered: a save holds a fit by its place, so fitted cells would turn into other fits.
+  public void The_fits_stand_in_the_order_the_saves_hold() =>
+    Assert.Equal(["plates", "stay", "rod"], FurnaceCasing.Fits);
+
+  [Fact]
+  // Fails when a digit past the last fit, or one below the first, indexes Fits: the read throws, and the game drops the hearth.
+  public void A_saved_digit_no_fit_has_is_an_unfitted_cell() {
+    var casing = new PartCasing(PuddlingCasingLayout.HearthPart);
+    var state = new ExBlockState();
+    casing.Declare(state);
+    var tree = new TreeAttribute();
+    tree.SetString("casingfits", "3/4x1");
+
+    state.FromTree(tree, null!);
+
+    Assert.Equal(
+      [FurnaceCasing.RodFit, "", "", "", FurnaceCasing.PlatesFit, ""],
+      casing.Rows.Take(6).Select(casing.FitOf)
+    );
+  }
 
   [Theory]
   [MemberData(nameof(Kinds))]

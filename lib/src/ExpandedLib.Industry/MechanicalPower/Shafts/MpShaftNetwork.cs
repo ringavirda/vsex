@@ -119,8 +119,16 @@ internal sealed class MpShaftNetwork
         TurnedRad = Store.NodeTurned(node),
         SettlingSpeedRadS = Store.NodeSettling(node),
         LoadNm = Store.OpposingTorque(node),
+        DriveNm = Store.RestTorque(node),
       }
       : MpRunReading.None;
+
+  /// <summary>How the run's drives share its load at node <paramref name="key"/> after the last tick.</summary>
+  /// <returns><see cref="MpDriveShare.None"/> when the run holds no such node.</returns>
+  internal MpDriveShare Drives(NodeKey key) =>
+    Store.Nodes.TryGetValue(key, out int node)
+      ? Store.Drives(node)
+      : MpDriveShare.None;
 
   /// <summary>The largest torque the joints of the cell at <paramref name="pos"/> carried after the last tick.</summary>
   /// <param name="pos">The cell; each of its nodes in the run counts.</param>
@@ -413,6 +421,16 @@ internal sealed class MpShaftNetwork
         node,
         producer?.DriveTorque(sense * w) ?? 0f,
         producer?.DriveSlope(sense * w) ?? 0f,
+        sense
+      );
+      Store.SetDriveMost(
+        node,
+        producer == null
+          ? 0f
+          : MathF.Max(
+            producer.DriveTorque(0f),
+            producer.DriveTorque(sense * w)
+          ),
         sense
       );
       Store.SetLoad(

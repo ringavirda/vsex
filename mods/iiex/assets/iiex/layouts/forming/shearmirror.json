@@ -4,13 +4,19 @@
     {
       "id": "nest",
       "kind": "control",
-      "elements": [ "Base/Cube18/FeedTable" ]
+      "elements": [ "Base/FeedTable" ]
     },
     {
       "id": "blades",
       "kind": "control",
       "stage": "cutter",
-      "elements": [ "CutterGroup/CutterBottom", "CutterGroup/CutterMass", "CutterGroup/CutterMass/CutterTop" ]
+      "elements": [ "CutterGroup/CutterBottom", "CutterGroup/CutterMass/Nose/CutterTop" ]
+    },
+    {
+      "id": "clutch",
+      "kind": "door",
+      "stage": "cutter",
+      "elements": [ "EccentricGroup/ClutchFork/HandLever" ]
     }
   ],
   "stages": [
@@ -20,11 +26,11 @@
     },
     {
       "name": "shafts",
-      "elements": [ "ShaftGroup/Shaft2", "ShaftGroup/Shaft/Cube3", "ShaftGroup/Shaft/Cube4", "ShaftGroup/Shaft/Cube5", "ShaftGroup/Shaft/Cube6", "ShaftGroup/Shaft/Cube7", "ShaftGroup/Shaft/PinionHub3", "ShaftGroup/Shaft/CouplingNLipN", "ShaftGroup/Shaft/CouplingNLipS", "ShaftGroup/Shaft/CouplingNJoint", "ShaftGroup/Shaft/CouplingSLipN", "ShaftGroup/Shaft/CouplingSLipS", "ShaftGroup/Shaft/CouplingSJoint", "ShaftGroup/DriveBearingN", "ShaftGroup/DriveBearingS", "ShaftGroup/CrankBearingN", "ShaftGroup/CrankBearingS" ]
+      "elements": [ "ShaftGroup/Shaft/CouplingNLipN", "ShaftGroup/Shaft/CouplingNLipS", "ShaftGroup/Shaft/CouplingNJoint", "ShaftGroup/Shaft/CouplingSLipN", "ShaftGroup/Shaft/CouplingSLipS", "ShaftGroup/Shaft/CouplingSJoint", "ShaftGroup/Shaft/ShaftRun1", "ShaftGroup/Shaft/ShaftRun2", "ShaftGroup/Shaft/ShaftRun3", "ShaftGroup/Shaft/ShaftRun4", "ShaftGroup/Shaft/PinionSeat1", "ShaftGroup/Shaft/PinionSeat2", "ShaftGroup/Shaft/PinionSeat3", "ShaftGroup/Shaft/PinionSeat4", "ShaftGroup/Shaft/Pinion1Wheel", "ShaftGroup/CrankBearingN", "ShaftGroup/DriveBearingN", "ShaftGroup/DriveBearingM", "ShaftGroup/MiddleBearingN", "ShaftGroup/DriveBearingS", "ShaftGroup/MiddleBearingS", "ShaftGroup/CrankBearingS", "MiddleGroup", "WheelGroup/ThirdWheel/Wheel2Wheel", "EccentricGroup/Eccentric/EccShaft1", "EccentricGroup/Eccentric/EccShaft2", "EccentricGroup/Eccentric/EccShaft3", "EccentricGroup/Eccentric/EccShaft4", "EccentricGroup/Eccentric/EccSeat1", "EccentricGroup/Eccentric/EccSeat2", "EccentricGroup/Eccentric/EccSeat3", "EccentricGroup/Eccentric/EccSeat4", "EccentricGroup/Eccentric/EccTail1", "EccentricGroup/Eccentric/EccTail2", "EccentricGroup/Eccentric/EccTail3", "EccentricGroup/Eccentric/EccTail4" ]
     },
     {
       "name": "cutter",
-      "elements": [ "CutterGroup" ]
+      "elements": [ "CutterGroup", "WheelGroup/ThirdWheel/CrabPlate", "WheelGroup/ThirdWheel/CrabTooth1", "WheelGroup/ThirdWheel/CrabTooth2", "WheelGroup/ThirdWheel/CrabTooth3", "WheelGroup/ThirdWheel/CrabTooth4", "EccentricGroup/Eccentric/EccDiscRim", "EccentricGroup/Eccentric/EccDiscWeb1", "EccentricGroup/Eccentric/EccDiscWeb2", "EccentricGroup/Eccentric/EccDiscWeb3", "EccentricGroup/Eccentric/EccDiscWeb4", "EccentricGroup/Eccentric/EccDiscWeb5", "EccentricGroup/Eccentric/EccDiscWeb6", "EccentricGroup/Eccentric/EccDiscWeb7", "EccentricGroup/Eccentric/EccDiscWeb8", "EccentricGroup/Eccentric/EccHub1", "EccentricGroup/Eccentric/EccHub2", "EccentricGroup/Eccentric/EccHub3", "EccentricGroup/Eccentric/EccHub4", "EccentricGroup/Eccentric/EccKey", "EccentricGroup/Eccentric/Clutch", "EccentricGroup/ClutchFork" ]
     }
   ],
   "cells": [
@@ -33,21 +39,20 @@
       "pinned": true,
       "collision": [
         {
-          "box": [ 0, 0, 3, 17, 13, 16 ]
+          "box": [ 0, 0, 0, 16, 16, 16 ]
         },
         {
-          "box": [ 4, 0, 0, 12, 12, 3 ]
+          "box": [ 0, 13, 2, 16, 21, 6 ],
+          "stage": "cutter"
         }
       ],
       "selection": [
         {
-          "box": [ 0, 0, 3, 16, 13, 16 ]
+          "box": [ 0, 0, 0, 16, 16, 16 ]
         },
         {
-          "box": [ 4, 0, 0, 12, 12, 3 ]
-        },
-        {
-          "box": [ 0, 0, 0, 4, 16, 3 ]
+          "box": [ 0, 13, 2, 16, 21, 6 ],
+          "stage": "cutter"
         }
       ]
     },
@@ -56,35 +61,34 @@
       "pinned": true,
       "collision": [
         {
-          "box": [ 0, 1, 0, 10, 9, 8 ]
+          "box": [ 3, 0, 0, 15, 12, 8 ]
         },
         {
-          "box": [ 0, 5, 8, 10, 10, 11 ],
+          "box": [ -3, 0, 12, 15, 13, 16 ]
+        },
+        {
+          "box": [ 3, 12, 2, 15, 21, 6 ],
           "stage": "cutter"
-        },
-        {
-          "box": [ 0, 0, 1, 13, 5, 16 ]
         }
       ],
-      "selection": [
-        {
-          "box": [ 0, 1, 0, 10, 9, 8 ]
-        },
-        {
-          "box": [ 0, 0, 1, 13, 5, 16 ]
-        }
-      ],
+      "selection": [],
       "controls": [
         {
           "id": "nest",
           "box": {
-            "box": [ 0, 1, 0, 10, 9, 8 ]
+            "box": [ 3, 0, 0, 15, 12, 8 ]
+          }
+        },
+        {
+          "id": "nest",
+          "box": {
+            "box": [ -3, 0, 12, 15, 13, 16 ]
           }
         },
         {
           "id": "blades",
           "box": {
-            "box": [ 0, 5, 8, 10, 10, 11 ],
+            "box": [ 3, 12, 2, 15, 21, 6 ],
             "stage": "cutter"
           }
         }
@@ -95,40 +99,18 @@
       "pinned": true,
       "collision": [
         {
-          "box": [ 1, 1, 0, 16, 9, 8 ]
+          "box": [ 10, 0, 0, 19, 16, 8 ]
         },
         {
-          "box": [ 1, 5, 8, 16, 10, 11 ],
-          "stage": "cutter"
-        },
-        {
-          "box": [ 1, 0, 1, 16, 5, 16 ]
+          "box": [ 0, 0, 0, 10, 2, 16 ]
         }
       ],
       "selection": [
         {
-          "box": [ 1, 1, 0, 16, 9, 8 ]
+          "box": [ 10, 0, 0, 19, 16, 8 ]
         },
         {
-          "box": [ 1, 0, 1, 16, 5, 16 ]
-        },
-        {
-          "box": [ 0, 0, 3, 1, 13, 16 ]
-        }
-      ],
-      "controls": [
-        {
-          "id": "nest",
-          "box": {
-            "box": [ 1, 1, 0, 16, 9, 8 ]
-          }
-        },
-        {
-          "id": "blades",
-          "box": {
-            "box": [ 1, 5, 8, 16, 10, 11 ],
-            "stage": "cutter"
-          }
+          "box": [ 0, 0, 0, 10, 2, 16 ]
         }
       ]
     },
@@ -137,56 +119,83 @@
       "pinned": true,
       "collision": [
         {
-          "box": [ 6, 0, 3, 16, 13, 16 ]
+          "box": [ 6, 16, 6, 17, 20, 11 ],
+          "stage": "shafts"
         },
         {
-          "box": [ 5, 0, 0, 20, 16, 3 ]
+          "box": [ 8, 13, 2, 16, 21, 6 ],
+          "stage": "cutter"
         },
         {
-          "box": [ 0, 0, 3, 6, 3, 16 ]
+          "box": [ 5, 0, 0, 16, 16, 16 ]
         }
       ],
       "selection": [
         {
-          "box": [ 6, 0, 3, 16, 13, 16 ]
+          "box": [ 6, 16, 6, 17, 20, 11 ],
+          "stage": "shafts"
         },
         {
-          "box": [ 5, 0, 0, 16, 16, 3 ]
+          "box": [ 8, 13, 2, 16, 21, 6 ],
+          "stage": "cutter"
         },
         {
-          "box": [ 0, 0, 3, 6, 3, 16 ]
+          "box": [ 5, 0, 0, 16, 16, 16 ]
         }
       ]
     },
     {
       "at": [ 2, 1, 0 ],
       "pinned": true,
-      "collision": [
-        {
-          "box": [ 0, -3, 5, 11, 8, 13 ]
-        }
-      ],
-      "selection": []
+      "emptied": true
     },
     {
       "at": [ 1, 1, 0 ],
       "pinned": true,
       "collision": [
         {
-          "box": [ 0, -3, 5, 16, 8, 13 ]
+          "box": [ 0, -3, 2, 19, 5, 6 ],
+          "stage": "cutter"
         }
       ],
-      "selection": []
+      "selection": [
+        {
+          "box": [ 0, -3, 2, 19, 5, 6 ],
+          "stage": "cutter"
+        }
+      ],
+      "doors": [
+        {
+          "control": "clutch",
+          "shut": [
+            [ 7, -14, 11, 10, 11, 15 ]
+          ],
+          "open": [],
+          "opening": []
+        }
+      ]
     },
     {
       "at": [ 0, 1, 0 ],
       "pinned": true,
       "collision": [
         {
-          "box": [ 0, -3, 5, 16, 6, 13 ]
+          "box": [ 1, 0, 6, 11, 7, 16 ]
+        },
+        {
+          "box": [ -2, 0, 10, 14, 11, 15 ],
+          "stage": "shafts"
         }
       ],
-      "selection": []
+      "selection": [
+        {
+          "box": [ 1, 0, 6, 11, 7, 16 ]
+        },
+        {
+          "box": [ -2, 0, 10, 14, 11, 15 ],
+          "stage": "shafts"
+        }
+      ]
     }
   ]
 }

@@ -285,7 +285,7 @@ public class BlockEntityCastAnvil
       return HornBlowResult.Rang;
 
     CraftStep[] steps = route.Sequence.Steps;
-    int step = work?.Step ?? 1;
+    int step = work?.StepIn(steps) ?? 1;
     int hits = (work?.Hits ?? 0) + 1;
     hand.Itemstack.Collectible.DamageItem(Api.World, player.Entity, hand, 1);
 
@@ -569,7 +569,8 @@ public class BlockEntityCastAnvil
       dsc.AppendLine(
         Lang.Get(
           "iiex:castanvil-info-hornwork",
-          route.Sequence.Steps[work.Step - 1].Help is { } help
+          route.Sequence.Steps[work.StepIn(route.Sequence.Steps) - 1].Help
+            is { } help
             ? Lang.Get(help)
             : route.Output.GetName(),
           work.Hits

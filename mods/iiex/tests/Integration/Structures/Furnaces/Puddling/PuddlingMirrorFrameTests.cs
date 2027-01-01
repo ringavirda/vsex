@@ -341,6 +341,8 @@ public class PuddlingMirrorFrameTests {
     var world = new TestWorld();
     world.World.Side.Returns(EnumAppSide.Server);
     world.Place(Origin, MirroredHearthBlock(side));
+    for (int y = 1; y <= 3; y++)
+      world.PlaceFiller(At(0, y, 0), principal: Origin);
     return world;
   }
 

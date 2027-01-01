@@ -24,19 +24,45 @@ describe("unkeyedElements", () => {
     expect(unkeyedElements(shaft)).toEqual(["Shaft1", "Shaft1/Barrel/*", "Shaft1/JointN/*", "Shaft1/JointS/*", "Pulley/*"]);
   });
 
-  // Fails if the End<X>Joint form of the joint group is not read, or a key nested in a flush group is drawn.
-  it("reads the joint group of the lipped shaft and the keys nested in its flush groups", () => {
+  // Fails if the End<X>Joint form of the joint group is not read.
+  it("reads the joint group of the lipped shaft", () => {
     const lipped = JSON.stringify({
       elements: [
         box("Shaft1", [
           box("Core"),
           box("KeyN"),
-          box("EndNJoint"),
-          box("FlushN", [box("EndNJoint"), box("KeyN")])
+          box("EndNJoint")
         ])
       ]
     });
-    expect(unkeyedElements(lipped)).toEqual(["Shaft1", "Shaft1/Core/*", "Shaft1/EndNJoint/*", "Shaft1/FlushN", "Shaft1/FlushN/EndNJoint/*"]);
+    expect(unkeyedElements(lipped)).toEqual(["Shaft1", "Shaft1/Core/*", "Shaft1/EndNJoint/*"]);
+  });
+
+  const ends = ["EndNLipN", "EndNLipS", "EndSLipN", "EndSLipS"];
+
+  // Fails if both halves of an end are drawn, the two ends of a shaft show the same half, or its flush states are drawn.
+  it("draws one lip half at each end of a shaft and none of its flush states", () => {
+    const states = [...ends, "EndNJoint", "EndSJoint", "BarrelN", "BarrelNS", "FlushN", "FlushS"].map((name) => box(name));
+    const lipped = JSON.stringify({ elements: [box("Shaft1", [box("Core"), ...states])] });
+    const drawn = (turn: number): string[] => unkeyedElements(lipped, turn).map((one) => one.replace(/^Shaft1\/|\/\*$/g, ""));
+    expect(drawn(0)).toEqual(["Shaft1", "Core", "EndNLipN", "EndSLipS", "EndNJoint", "EndSJoint"]);
+    expect(drawn(90)).toEqual(drawn(0));
+    expect(drawn(180)).toEqual(["Shaft1", "Core", "EndNLipS", "EndSLipN", "EndNJoint", "EndSJoint"]);
+  });
+
+  // Fails if a machine's port is read as a shaft's end, whose N looks the other way, or its turn is not counted.
+  it("draws the lip half a machine's port shows on the side it looks to", () => {
+    const port = (letter: string): string =>
+      JSON.stringify({ elements: [box("Main", [box(`Coupling${letter}LipN`), box(`Coupling${letter}LipS`)])] });
+    const half = (letter: string, turn: number): string | undefined => unkeyedElements(port(letter), turn)[1]?.slice(-3, -2);
+    expect(["N", "E", "S", "W"].map((letter) => half(letter, 0))).toEqual(["S", "N", "N", "S"]);
+    expect(["N", "E", "S", "W"].map((letter) => half(letter, 90))).toEqual(["S", "S", "N", "N"]);
+  });
+
+  // Fails if a pair of groups that ends in LipN and LipS but is no shaft end loses one of the two.
+  it("keeps both lips of a part that is no shaft end", () => {
+    const bucket = JSON.stringify({ elements: [box("Buckets", [box("B01LipN"), box("B01LipS")])] });
+    expect(unkeyedElements(bucket)).toEqual([]);
   });
 
   // Fails if any group named Key<X> is dropped without a Joint<X> beside it: a key that is a part of its own stays.

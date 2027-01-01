@@ -71,7 +71,7 @@ describe("the static frame", () => {
   // Fails if the frame opens at second 0 (heating, no flow) or drops the steady mean beside each value.
   it("describes each box and run at its steady state", () => {
     expect(descOf("steam")).toBe(
-      "steam; medium: Steam; flow: 32 l/s, steady 32 l/s; pressure: 3.1 atm, steady 3.1 atm; " +
+      "steam; medium: Steam; flow: 32 l/s, steady 32 l/s; pressure: 2.1 atm, steady 2.1 atm; " +
         "temperature: 150 C, steady 150 C; volume: 40 L, steady 40 L"
     );
     expect(descOf("Boiler, Cornish Boiler page")).toContain("state: boiling; water: 480 L, steady 480 L");
@@ -80,7 +80,7 @@ describe("the static frame", () => {
   // Fails if a card's state line is not read at the frame's second or not coloured by its state word.
   it("writes each card's state line at the last second, coloured by its state", () => {
     expect(frame).toMatch(
-      /<text class="plant-state" text-anchor="(start|middle|end)" font-size="11" style="fill:var\(--accent-2\)[^"]*"><tspan[^>]*>boiling, 3\.1 atm<\/tspan>/
+      /<text class="plant-state" text-anchor="(start|middle|end)" font-size="11" style="fill:var\(--accent-2\)[^"]*"><tspan[^>]*>boiling, 2\.1 atm<\/tspan>/
     );
     expect(frame).toMatch(/style="fill:var\(--accent-2\)[^"]*"><tspan[^>]*>drawing<\/tspan>/);
   });
@@ -328,14 +328,14 @@ describe("a figure's series, pace and rest", () => {
   it("prints a card's line from its listed series", () => {
     expect(stateLine(SHAFT, 10, ["state", "speed"])).toBe("turning, 2.5 rad/s");
     expect(stateLine(SHAFT, 10, ["speed", "state"])).toBe("2.5 rad/s, turning");
-    expect(stateLine(SHAFT, 10)).toBe("turning, 3.1 atm");
+    expect(stateLine(SHAFT, 10)).toBe("turning, 2.1 atm");
     expect(markup(figureData((p) => { p.boxes[0]!.line = ["speed"]; }))).toContain(">2.5 rad/s<");
   });
 
   // Fails if the record's placeholder state "x" is printed on a card or in a description.
   it("does not print a state that is only x", () => {
     const placeholder: RecordedMachine = { ...SHAFT, series: { ...SHAFT.series, state: [[0, "x"]] } };
-    expect(stateLine(placeholder, 10)).toBe("3.1 atm");
+    expect(stateLine(placeholder, 10)).toBe("2.1 atm");
     expect(stateLine(placeholder, 10, ["state", "speed"])).toBe("2.5 rad/s");
     expect(describeRecorded(placeholder, 10, [20, 40]).some((row) => row.startsWith("state"))).toBe(false);
   });
@@ -400,6 +400,27 @@ describe("a figure with a port on its render", () => {
     const x = Number(image[1]) + Number(image[2]) * 0.25;
     expect(html).toContain(`<circle cx="${x}" cy="${end.y}" r="4"`);
     expect(html).toContain(` ${x},${end.y}"`);
+  });
+});
+
+describe("a pressure in atm", () => {
+  // Fails if a pressure prints as recorded, absolute, or in kPa at 1 atm and over.
+  it("is shown over the outside air", () => {
+    expect(formatRecorded(3.511, "atm")).toBe("2.511 atm");
+    expect(formatRecorded(2, "atm")).toBe("1 atm");
+  });
+
+  // Fails if a pressure under 1 atm stays in atm or drops its decimal.
+  it("is in kPa at one decimal under 1 atm", () => {
+    expect(formatRecorded(1.5, "atm")).toBe("50.7 kPa");
+    expect(formatRecorded(1.987, "atm")).toBe("100.0 kPa");
+  });
+
+  // Fails if the outside air prints in kPa, or a run under it prints a negative figure.
+  it("is 0 atm at the outside air and under it", () => {
+    expect(formatRecorded(1, "atm")).toBe("0 atm");
+    expect(formatRecorded(0.983, "atm")).toBe("0 atm");
+    expect(formatRecorded(0, "atm")).toBe("0 atm");
   });
 });
 

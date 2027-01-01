@@ -23,7 +23,7 @@ public class HollowFireCastingTests {
     (string Flask, int Units, int Share, bool Turned)
   > Parts = new() {
     ["upright"] = ("longflask", 185, 0, false),
-    ["frame"] = ("longflask", 515, 0, false),
+    ["frame"] = ("longflask", 630, 0, false),
     ["roofplate"] = ("longflask", 675, 0, false),
     ["hearthplates"] = ("floorflask", 410, 0, false),
     ["front"] = ("longflask", 1860, 0, false),
@@ -43,7 +43,16 @@ public class HollowFireCastingTests {
       "RecessLintel",
       "CleanLintel",
     ],
-    ["frame"] = ["Lintel", "ForePlate", "Bracket1", "Bracket2"],
+    ["frame"] =
+    [
+      "Lintel",
+      "ForePlate",
+      "Bracket1",
+      "Bracket2",
+      "DoorFrame",
+      "DoorLeaf",
+      "DoorShield",
+    ],
     ["front"] = ["FrontPlate", "DoorGuides"],
   };
 

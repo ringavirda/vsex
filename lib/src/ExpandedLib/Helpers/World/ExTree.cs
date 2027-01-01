@@ -27,8 +27,9 @@ public static class ExTree {
   /// <param name="tree">The tree a block entity or stack persisted.</param>
   /// <param name="key">The stack's key in <paramref name="tree"/>; named in the log line of a dropped stack.</param>
   /// <param name="world">The world whose id mappings resolve the stack.</param>
-  /// <returns>The resolved stack, or null when <paramref name="key"/> holds none or its block or item no longer
-  /// exists (a removed mod, a renamed code). A dropped stack is logged as a warning on
+  /// <returns>The resolved stack, or null when <paramref name="key"/> holds none or its block or item is
+  /// unknown to the world. One the world once had and whose mod is gone is kept, resolved to the game's
+  /// <see cref="CollectibleObject.IsMissing"/> placeholder. A dropped stack is logged as a warning on
   /// <paramref name="world"/>'s logger, as vanilla's inventories drop an unknown slot stack.</returns>
   public static ItemStack? GetResolvedStack(
     this ITreeAttribute tree,
@@ -40,8 +41,8 @@ public static class ExTree {
   /// <param name="stack">The stack; null passes through.</param>
   /// <param name="world">The world whose id mappings resolve the stack.</param>
   /// <param name="key">Where the stack was saved, named in the log line when it is dropped.</param>
-  /// <returns><paramref name="stack"/>, resolved in place, or null when it is null or its block or item no longer
-  /// exists; a dropped stack is logged as a warning on <paramref name="world"/>'s logger.</returns>
+  /// <returns><paramref name="stack"/>, resolved in place, or null when it is null or its block or item is
+  /// unknown to the world; a placeholder of a removed mod's item is kept. A dropped stack is logged as a warning on <paramref name="world"/>'s logger.</returns>
   public static ItemStack? ResolvedOrDropped(
     this ItemStack? stack,
     IWorldAccessor world,
@@ -64,8 +65,8 @@ public static class ExTree {
   /// <param name="code">The saved code; null or empty passes through.</param>
   /// <param name="world">The world whose items and blocks are asked, items first.</param>
   /// <param name="key">Where the code was saved, named in the log line when it is dropped.</param>
-  /// <returns><paramref name="code"/>, or null when it is null or empty or names neither an item nor a block any
-  /// more (a removed mod, a renamed code); a dropped code is logged as a warning on <paramref name="world"/>'s
+  /// <returns><paramref name="code"/>, or null when it is null or empty or names neither an item nor a block
+  /// the world knows; the code of a removed mod's placeholder is kept. A dropped code is logged as a warning on <paramref name="world"/>'s
   /// logger.</returns>
   public static string? ResolvedCodeOrDropped(
     this string? code,

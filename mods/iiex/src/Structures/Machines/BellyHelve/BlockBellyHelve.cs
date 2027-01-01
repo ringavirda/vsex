@@ -286,9 +286,7 @@ public partial class BlockBellyHelve
         .ShapeSelectiveElements("Stock/*")
         .Layout("iiex:forming/bellyhelve")
         .CreativeCommon("*-n")
-        .FillerOffsets([
-          new FillerCellSpec(0, 1, -2, AllowAttach: true, Behaviors: [Ring]),
-        ])
+        .FillerOffsets([new FillerCellSpec(0, 1, -2, Behaviors: [Ring])])
         .LightAbsorption(0)
         // The helve and the cam ring overhang their cells; the placed cell must not cull neighbour faces.
         .SolidNonOpaque(),

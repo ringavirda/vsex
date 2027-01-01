@@ -57,18 +57,6 @@ public class SelectableCellGuards {
       "the bed's lower rail, collision only in the pins (12-08); it carries no box, as the helve beam does",
     ["forming/lathemirror (1, 0, -1)"] =
       "the bed's lower rail, collision only in the pins (12-08); it carries no box, as the helve beam does",
-    ["forming/shear (-2, 1, 0)"] =
-      "the raised cutter, collision only in the pins (12-08); it moves and carries no box, as the helve beam does",
-    ["forming/shear (-1, 1, 0)"] =
-      "the raised cutter, collision only in the pins (12-08); it moves and carries no box, as the helve beam does",
-    ["forming/shear (0, 1, 0)"] =
-      "the raised cutter, collision only in the pins (12-08); it moves and carries no box, as the helve beam does",
-    ["forming/shearmirror (2, 1, 0)"] =
-      "the raised cutter, collision only in the pins (12-08); it moves and carries no box, as the helve beam does",
-    ["forming/shearmirror (1, 1, 0)"] =
-      "the raised cutter, collision only in the pins (12-08); it moves and carries no box, as the helve beam does",
-    ["forming/shearmirror (0, 1, 0)"] =
-      "the raised cutter, collision only in the pins (12-08); it moves and carries no box, as the helve beam does",
   };
 
   /// <summary>One line per cell of <paramref name="cells"/>, and the principal when given, that collides and composes

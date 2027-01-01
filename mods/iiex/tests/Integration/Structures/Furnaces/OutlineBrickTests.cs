@@ -76,7 +76,7 @@ public class OutlineBrickTests {
       },
       {
         "cruciblecore",
-        "game:refractorybricks-good-tier*",
+        IiexCodes.RefractoryBrick,
         "game:refractorybricks-good-tier1",
         "game:refractorybricks-good-tier3"
       },

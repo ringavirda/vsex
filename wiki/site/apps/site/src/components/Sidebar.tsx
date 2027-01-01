@@ -3,7 +3,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { STRINGS } from "@exwiki/content/strings";
 import type { NavNode, PageIndex, Section } from "@exwiki/content";
-import { activeTab, guideOrder, hasKindTabs, PLANT_SLUG, sidebarOrder } from "../navOrder.js";
+import { activeTab, guideOrder, hasKindTabs, sidebarOrder } from "../navOrder.js";
 import { pageHref } from "../pageHref.js";
 import { IconChevron } from "../icons.js";
 
@@ -172,7 +172,7 @@ function SidebarList({ nodes, section, mod, currentSlug, storageBase, startsOpen
 // and its ancestors, start open; Start starts open too, except on a key with kind tabs, where a group
 // is open only when it holds the current page; every other starts
 // collapsed, remembered per key in `localStorage` after that. The Guide tab of a
-// key with goals lists them all open, its steps numbered. The filter box
+// key with goals lists its steps numbered, a group for each goal. The filter box
 // above the list narrows it to the entries whose titles hold every word typed,
 // their sections held open; Esc or an empty box brings the list back as it was.
 export function Sidebar({ index, section, currentSlug, view }: SidebarProps) {
@@ -181,10 +181,7 @@ export function Sidebar({ index, section, currentSlug, view }: SidebarProps) {
   const filtering = words.length > 0;
   const viewTab = index.tabs?.find((candidate) => candidate.id === view);
   const kindTabs = hasKindTabs(index);
-  const tab =
-    viewTab ??
-    activeTab(index, currentSlug) ??
-    (currentSlug === PLANT_SLUG ? index.tabs?.find((candidate) => candidate.id === "guide") : undefined);
+  const tab = viewTab ?? activeTab(index, currentSlug);
   const guide = kindTabs && tab?.id === "guide" ? guideOrder(index) : undefined;
   const full = guide ?? (viewTab !== undefined ? viewTab.nav : sidebarOrder(index, currentSlug));
   const order = filtering ? filterNodes(full, words) : full;
@@ -195,7 +192,7 @@ export function Sidebar({ index, section, currentSlug, view }: SidebarProps) {
   };
 
   return (
-    <nav className={guide === undefined ? "sidebar" : "sidebar guide-sidebar"} aria-label="Wiki pages">
+    <nav className="sidebar" aria-label="Wiki pages">
       {kindTabs && (
         <Link
           className="sidebar-home"
@@ -234,10 +231,9 @@ export function Sidebar({ index, section, currentSlug, view }: SidebarProps) {
             filtering={filtering}
             storageKey={`${storageBase}.${group.title}`}
             defaultOpen={
-              guide !== undefined ||
-              (kindTabs
+              kindTabs
                 ? containsSlug(group, currentSlug)
-                : firstKindIndex === -1 || i < firstKindIndex || containsSlug(group, currentSlug))
+                : firstKindIndex === -1 || i < firstKindIndex || containsSlug(group, currentSlug)
             }
           >
             <SidebarList

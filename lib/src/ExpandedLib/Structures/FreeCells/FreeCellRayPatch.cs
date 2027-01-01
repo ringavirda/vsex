@@ -1,5 +1,6 @@
 using System;
 using ExpandedLib.Blocks;
+using ExpandedLib.Helpers;
 using HarmonyLib;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -78,17 +79,11 @@ internal static class FreeCellRayPatch {
   ) {
     IWorldIntersectionSupplier tester = test.bsTester;
     Block fluid = tester.blockAccessor.GetBlock(pos, BlockLayersAccess.Fluid);
-    Cuboidf[]? boxes = ControlBoxes.Guarded(
-      BlockIntersected(test),
-      pos,
-      () =>
-        fluid.SideSolid.Any
-          ? fluid.GetSelectionBoxes(tester.blockAccessor, pos)
-          : tester.GetBlockIntersectionBoxes(pos),
-      null
-    );
+    Cuboidf[] boxes = fluid.SideSolid.Any
+      ? ForeignAsk.SelectionBoxes(fluid, tester.blockAccessor, pos)
+      : ForeignAsk.IntersectionBoxes(tester, BlockIntersected(test), pos);
     int hit = test.hitOnSelectionBox;
-    if (boxes == null || hit >= boxes.Length || boxes[hit] is not ReachBox)
+    if (hit >= boxes.Length || boxes[hit] is not ReachBox)
       return;
 
     bool found = false;
@@ -132,14 +127,7 @@ internal static class FreeCellRayPatch {
       Block block = tester.GetBlock(owner);
       if (filter?.Invoke(owner, block) == false)
         continue;
-      Cuboidf[]? boxes = ControlBoxes.Guarded(
-        block,
-        owner,
-        () => tester.GetBlockIntersectionBoxes(owner),
-        null
-      );
-      if (boxes == null)
-        continue;
+      Cuboidf[] boxes = ForeignAsk.IntersectionBoxes(tester, block, owner);
       for (int i = 0; i < boxes.Length; i++) {
         if (
           PieceIn(boxes[i], pos.X - at.X, pos.InternalY - at.Y, pos.Z - at.Z)

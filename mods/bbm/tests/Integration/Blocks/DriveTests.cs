@@ -37,8 +37,15 @@ public class DriveTests : LoadedTest {
   [InlineData("e")]
   [InlineData("s")]
   [InlineData("w")]
-  public void A_turned_blower_gives_the_main_the_air_of_its_speed(string side) {
-    var rig = new Rig(World, side);
+  [InlineData("n", "blowermirror")]
+  [InlineData("e", "blowermirror")]
+  [InlineData("s", "blowermirror")]
+  [InlineData("w", "blowermirror")]
+  public void A_turned_blower_gives_the_main_the_air_of_its_speed(
+    string side,
+    string hand = "blower"
+  ) {
+    var rig = new Rig(World, side, hand: hand);
     rig.Turn();
 
     float speed = rig.Speed;
@@ -228,15 +235,15 @@ public class DriveTests : LoadedTest {
 
   // Fails when the share is taken over another speed than 30 turns a minute.
   [Theory]
-  [InlineData(PortRadS, 71)]
-  [InlineData(4f, 127)]
+  [InlineData(PortRadS, 279.2, 71)]
+  [InlineData(4f, 498.4, 127)]
   public void Every_box_of_a_turned_blower_shows_the_air_it_delivers(
     float radS,
+    double litres,
     int share
   ) {
-    var rig = new Rig(World, radS: radS);
+    var rig = new Rig(World, main: Main.Leaking, radS: radS);
     rig.Turn();
-    double blown = rig.Blown();
 
     BlockPos[] cells = rig.Cells();
     Assert.True(cells.Length > 1);
@@ -251,7 +258,7 @@ public class DriveTests : LoadedTest {
           )
         ) {
           object[] line = Assert.Single(rig.Lines(cell, box, BlowingKey));
-          Assert.Equal(blown, Litres(line), 0.1);
+          Assert.Equal(litres, Litres(line), 0.1);
           Assert.Equal(share, (int)line[1]);
         }
       }
@@ -261,7 +268,7 @@ public class DriveTests : LoadedTest {
   // Fails when the speed is not synced (mutant: its Persist attribute taken away).
   [Fact]
   public void A_client_reads_the_speed_the_server_blew_at() {
-    var rig = new Rig(World);
+    var rig = new Rig(World, main: Main.Leaking);
     ClientTwin twin = ClientTwin.Stand(World, World.GetBlockEntity(rig.Pos)!)[
       0
     ];
@@ -294,7 +301,101 @@ public class DriveTests : LoadedTest {
     Assert.Empty(rig.Lines(rig.Pos, 0, BlowingKey));
   }
 
+  // Fails with the main's readout left out, left unsynced, or read before the blow.
+  [Fact]
+  public void A_client_reads_the_main_as_a_pipe_on_it_does() {
+    var rig = new Rig(World, driven: false);
+    rig.Pipes.TryProduceGas(3f, 20f, "Air", World.Accessor, 1.05f);
+    ClientTwin twin = ClientTwin.Stand(World, World.GetBlockEntity(rig.Pos)!)[
+      0
+    ];
+    rig.Turn();
+    twin.Sync();
+
+    string machine = Text(twin.Twin, rig.Player.Player);
+    string pipe = Text(World.GetBlockEntity(rig.PipePos!)!, rig.Player.Player);
+
+    Assert.Contains("exlib:pipe-info-medium", pipe);
+    Assert.Contains("exlib:pipe-info-pressure", pipe);
+    Assert.Contains(pipe.Trim(), machine);
+    Assert.EndsWith(IdleKey, machine.Trim());
+  }
+
+  // Fails when the smoothed flow is read, or one tick is enough: the first stroke fills the main, and the third network
+  // tick after it is the second that passes nothing.
+  [Fact]
+  public void A_blower_on_a_shut_main_reads_blocked_three_seconds_after_it_is_full() {
+    var rig = new Rig(World);
+
+    Assert.Equal(
+      [BlowingKey, BlowingKey, BlowingKey, BlockedKey, BlockedKey],
+      Strokes(rig, 5)
+    );
+    Assert.Single(rig.Lines(rig.Pos, 0, BlockedKey));
+  }
+
+  // Fails when the stroke that fills the empty main reads as blocked.
+  [Fact]
+  public void A_blower_on_an_open_main_never_reads_blocked() {
+    var rig = new Rig(World, main: Main.Leaking);
+
+    List<string> keys = Strokes(rig, 20);
+
+    Assert.Equal(BlowingKey, keys[0]);
+    Assert.DoesNotContain(BlockedKey, keys);
+  }
+
+  // Fails when the bare air cell's own state is shown: no pipe takes its air, and it stands full at the ceiling.
+  [Fact]
+  public void A_blower_with_no_pipe_reads_blowing_and_an_empty_pipe() {
+    var rig = new Rig(World, main: Main.None, stallNm: 8e5f);
+
+    Assert.All(Strokes(rig, 8), key => Assert.Equal(BlowingKey, key));
+    Assert.Single(rig.Lines(rig.Pos, 0, "exlib:pipe-info-empty"));
+    Assert.Empty(rig.Lines(rig.Pos, 0, "exlib:pipe-info-pressure"));
+  }
+
+  // The key of the blower's own line after each stroke, a second apart, the same on the server and on a client.
+  private List<string> Strokes(Rig rig, int strokes) {
+    BlockEntity machine = World.GetBlockEntity(rig.Pos)!;
+    ClientTwin twin = ClientTwin.Stand(World, machine)[0];
+    var keys = new List<string>();
+    for (int i = 0; i < strokes; i++) {
+      World.Tick();
+      rig.BlowerTick();
+      twin.Sync();
+      string server = Key(machine);
+      Assert.Equal(server, Key(twin.Twin));
+      keys.Add(server);
+    }
+    return keys;
+
+    string Key(BlockEntity entity) =>
+      Text(entity, rig.Player.Player).Trim().Split('\n')[^1].Split(' ')[0];
+  }
+
+  // Fails with the unfinished machine's stage left out of its block info, or its main's readout added.
+  [Fact]
+  public void An_unfinished_blower_names_what_its_next_stage_takes() {
+    var rig = new Rig(World, stages: BuildingTests.Stages.Length - 1);
+
+    Assert.Single(rig.Lines(rig.Pos, 0, "exlib:construction-info-unfinished"));
+    Assert.Single(rig.Lines(rig.Pos, 0, "exlib:construction-info-next"));
+    Assert.NotEmpty(rig.Lines(rig.Pos, 0, "exlib:construction-info-stack"));
+    Assert.DoesNotContain(
+      "pipe-info",
+      Text(World.GetBlockEntity(rig.Pos)!, rig.Player.Player)
+    );
+  }
+
+  private static string Text(BlockEntity entity, IPlayer player) {
+    var text = new StringBuilder();
+    entity.GetBlockInfo(player, text);
+    return text.ToString();
+  }
+
   private const string BlowingKey = "iiex:blower-info-blowing";
+  private const string BlockedKey = "iiex:blower-info-blocked";
   private const string IdleKey = "iiex:blower-info-idle";
 
   private static double Litres(object[] line) =>
@@ -306,6 +407,9 @@ public class DriveTests : LoadedTest {
     public BlockPos Pos { get; } = new(100, 10, 100);
     public BlockPos ShaftCell { get; }
     public BlockPos AirCell { get; }
+
+    // The cell of the shaft laid against the port.
+    public BlockPos Shaft { get; }
     public BlockFacing AirFace { get; }
     public BlockPos? PipePos { get; }
 
@@ -316,15 +420,20 @@ public class DriveTests : LoadedTest {
       bool driven = true,
       int? stages = null,
       BlockFacing? pipeAt = null,
-      float radS = PortRadS
+      float radS = PortRadS,
+      float stallNm = 1e9f,
+      string hand = "blower"
     ) {
       World = world;
       Player = World.Player();
       Player.Entity.LocalEyePos.Returns(new Vec3d());
       Stand(BlockFacing.FromFirstLetter(side));
-      Place($"bbm:blower-fire-{side}", Pos);
+      if (hand == "blower")
+        Place($"bbm:blower-fire-{side}", Pos);
+      else
+        PlaceTurned($"bbm:{hand}-fire-{side}", Pos);
       Assert.Equal(
-        $"bbm:blower-fire-{side}",
+        $"bbm:{hand}-fire-{side}",
         World.GetBlock(Pos).Code.ToString()
       );
 
@@ -334,6 +443,7 @@ public class DriveTests : LoadedTest {
 
       airFace = pipeAt ?? airFace;
       BlockPos shaft = ShaftCell.AddCopy(shaftFace);
+      Shaft = shaft;
       Place(
         $"iiex:mpenergy-shaft-main-{(shaftFace.Axis == EnumAxis.X ? "we" : "ns")}",
         shaft,
@@ -342,7 +452,7 @@ public class DriveTests : LoadedTest {
       if (driven) {
         BlockEntity driver = World.GetBlockEntity(shaft)!;
         driver.Behaviors.Add(
-          new MpTestSource(driver) { StallNm = 1e9f, FreeRadS = radS }
+          new MpTestSource(driver) { StallNm = stallNm, FreeRadS = radS }
         );
       }
 
@@ -454,6 +564,37 @@ public class DriveTests : LoadedTest {
       wheel.MarkDirty(true);
       wheel.TurnSluice(BlockEntityBreastWheel.SluiceNotches);
       return wheel;
+    }
+
+    // The north blower in hand, turned or mirrored to the block of the code before it is placed.
+    private void PlaceTurned(string code, BlockPos pos) {
+      Block held = World.World.GetBlock(
+        new AssetLocation("bbm:blower-fire-n")
+      )!;
+      Player.Hold(new ItemStack(held));
+      MegablockStands.Choose(
+        World.World,
+        Player.Player,
+        held,
+        World.World.GetBlock(new AssetLocation(code))!
+      );
+      string failure = "";
+      Assert.True(
+        held.TryPlaceBlock(
+          World.World,
+          Player.Player,
+          new ItemStack(held),
+          new BlockSelection {
+            Position = pos.Copy(),
+            Face = BlockFacing.UP,
+            HitPosition = new Vec3d(0.5, 1, 0.5),
+          },
+          ref failure
+        ),
+        $"{code} at {pos}: {failure}"
+      );
+      Player.ActiveSlot.Itemstack = null;
+      MegablockStands.Keep(World.World, Player.Player);
     }
 
     // A placed machine takes its side from where the player stands.

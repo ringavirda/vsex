@@ -212,11 +212,14 @@ internal sealed class ScenarioRunner {
     }
     _name = name;
     _case = scenario;
+    TakePlot(scenario!);
+  }
+
+  private void TakePlot(ScenarioCase scenario) {
     _plots ??= PlotsAtSpawn();
-    PlotBox box =
-      _from?.Box ?? _plots.Next(scenario!.Plot[0], scenario.Plot[2]);
+    PlotBox box = _from?.Box ?? _plots.Next(scenario.Plot[0], scenario.Plot[2]);
     _climate.Hold(box);
-    _plot = new ScenarioPlot(box, [.. scenario!.Plot]);
+    _plot = new ScenarioPlot(box, [.. scenario.Plot]);
     _loadStarted = Seconds();
     _plot.Load(_api);
   }
@@ -224,6 +227,10 @@ internal sealed class ScenarioRunner {
   private void StartCase() {
     ScenarioPlot plot = _plot!;
     ScenarioCase scenario = _case!;
+    if (_from == null && plot.BuiltOn(_api.World)) {
+      TakePlot(scenario);
+      return;
+    }
     if (_from == null)
       plot.Locate(_api.World, scenario.LowestY, scenario.Model.Ground);
     else

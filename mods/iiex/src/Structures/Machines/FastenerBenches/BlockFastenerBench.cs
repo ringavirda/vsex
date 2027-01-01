@@ -367,15 +367,7 @@ public partial class BlockFastenerBench
         .Attribute("structureTurn", 270)
         .Attribute("placed", new { front = "west", worked = true })
         .Layout("iiex:forming/riveter")
-        .FillerOffsets([
-          new FillerCellSpec(
-            0,
-            1,
-            0,
-            AllowAttach: true,
-            Behaviors: [RiveterPort]
-          ),
-        ])
+        .FillerOffsets([new FillerCellSpec(0, 1, 0, Behaviors: [RiveterPort])])
         .ShapeSelectiveElements(["Base/*", .. TrayWalls.Select(w => w + "/*")])
         .Behavior("BlockEntityInteract")
         .Behavior("ExMegablock")
@@ -489,7 +481,6 @@ public partial class BlockFastenerBench
           0,
           1,
           -1,
-          AllowAttach: true,
           Behaviors: [mirrored ? NailPortEast : NailPortWest]
         ),
       ])

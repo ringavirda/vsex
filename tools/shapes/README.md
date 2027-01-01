@@ -84,6 +84,37 @@ states, the compose list of a cell, and save. It holds no geometry rules; every 
 Parts that replace each other share the stem of their control ids, and the plain one ends in `bare` (`y7bare`,
 `y7hooped`, `y7banded`). The panel then gives the place one choice, and the mesh and the boxes are the chosen form's.
 
+A machine that takes upgrades (the `refits` of its construction) has boxes of their own in the same layout file. To
+edit those of the hollow fire's flue:
+
+1. Run `python3 tools/shapes/boxedit --port 5190` (any free port) and open `http://127.0.0.1:5190/#/hollowfire`.
+2. Leave the stage slider at the finished stage; an upgrade stands on no earlier one.
+3. Under the slider is one row an upgrade, here `iiex:flue: off, mouth, hood, irons`. Press a stage. The machine is
+   drawn with the upgrade built up to it, and the row says `edits go to its boxes only`.
+4. Add, move, resize or delete boxes. An added box stands from the stage pressed. It takes the control the upgrade's
+   other boxes in the cell belong to, unless they belong to several, that control is of a later stage, or the box
+   cannot be selected.
+5. For a box of the machine itself that the upgrade replaces, choose the box and set `Gone from` to the stage that takes
+   it away. Nothing else of such a box can be changed here; press `off` to edit it for every state.
+6. Save. The boxes are written with `stage` and `until` as `domain:refit/stage`.
+
+A door leaf stands at every stage, so an upgrade adds none and none is gone from one. An upgrade that needs another
+is offered once that one is complete, and pressing one takes off the other of its slot.
+
+Faces, the other side of `Edit: Boxes | Faces` or the key A, shows no boxes but a square on each face of a cell that
+stands against no other cell of the block: yellow where the layout lets a block be laid against that face, grey where
+it does not. A click turns a square, the side panel names the cell and its faces, and Ctrl+Z and Ctrl+S act as they do
+for boxes. A save writes the cell's `attachFaces`. A cell whose definition row has `allowAttach` or `attachFaces` must
+have none in the layout.
+
+A saved change of boxes or faces turns `LayoutProofGuards` red for a block with a record in
+`mods/<mod>/tests/Data/layout-proof`. The guard writes no record over, so delete the block's record and write it anew:
+
+```sh
+rm mods/iiex/tests/Data/layout-proof/iiex/blocktypes/furnace/hollowfire.json
+EXLIB_WRITE_GOLDENS=iiex/blocktypes/furnace/hollowfire scripts/exmod.sh test -Filter LayoutProofGuards
+```
+
 `tools/shapes/boxedit` builds the tool and the page when their sources are newer, then serves the tree it is in on
 port 5180. By hand, from `tools/shapes`:
 

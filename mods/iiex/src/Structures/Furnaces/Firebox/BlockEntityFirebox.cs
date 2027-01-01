@@ -89,8 +89,10 @@ public class BlockEntityFirebox : BlockEntityFurnacePart, IGlowsWithHeat {
   private volatile HeatShape? _renderHeat;
 
   float? IGlowsWithHeat.HeatOf(string path) =>
-    Bed?.Lit == true && path.StartsWith("Coke/", StringComparison.Ordinal)
-      ? (Core as BlockEntityFireboxFurnace)?.InternalTemperature
+    Bed?.Lit == true
+    && path.StartsWith("Coke/", StringComparison.Ordinal)
+    && Core is BlockEntityFireboxFurnace furnace
+      ? HeatGlow.Burning(furnace.InternalTemperature)
       : null;
 
   protected virtual void Snapshot() {

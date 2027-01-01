@@ -160,15 +160,14 @@ public partial class BlockCrucibleHearth : BlockFirebox, IExBlockDefProvider {
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1
   ) {
-    if (
-      world.Side == EnumAppSide.Server
-      && world.BlockAccessor.GetBlockEntity(pos)
-        is BlockEntityCrucibleHearth hearth
-    )
-      foreach (ItemStack stack in hearth.HoleDrops().ToList())
-        world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
-
+    var hearth =
+      world.BlockAccessor.GetBlockEntity(pos) as BlockEntityCrucibleHearth;
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    if (hearth != null && world.Side == EnumAppSide.Server)
+      foreach (ItemStack stack in hearth.HoleDrops())
+        world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
   }
 
   #endregion

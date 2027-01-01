@@ -23,6 +23,8 @@ public class SaveFormatTests {
       Pressure = pressure;
     }
 
+    public PipeNetworkState Shown => ShownRun;
+
     public void SetSavedState(object? state) => _savedNetworkState = state;
 
     public void WriteNetworkState(ITreeAttribute tree, object? state) =>
@@ -50,6 +52,10 @@ public class SaveFormatTests {
     "pressure",
     "feedPressure",
   ];
+
+  /// <summary>The keys a pipe holding a live run writes that no world of iiex 0.7.0 or before holds: what the last two
+  /// network ticks left the run at and passed.</summary>
+  private static readonly string[] TickKeys = ["held", "passed"];
 
   /// <summary>The keys <c>IsNetworkStateMeaningful</c> gates: absent for a run holding nothing.</summary>
   private static readonly string[] ConditionalKeys =
@@ -194,12 +200,13 @@ public class SaveFormatTests {
 
   #region The key set
 
+  // Fails when a loaded pipe drops a key it read, writes one more than the two of the ticks, or changes a figure.
   [Fact]
-  public void A_loaded_node_writes_back_exactly_the_keys_it_read() {
+  public void A_loaded_node_writes_back_every_key_it_read_and_the_two_of_the_ticks() {
     var w = NewPipeWorld();
     var pos = new BlockPos(0, 0, 0);
     var be = new BlockEntityPipe();
-    w.Place(pos, TestNetworkBlock.Create("pipe", "ns", id: 952), be);
+    w.Place(pos, TestNetworkBlock.Create("pipe", "ns", id: 950), be);
     be.FromTreeAttributes(OldFormatTree(pos), w.World);
     w.Initialize(be);
 
@@ -208,7 +215,45 @@ public class SaveFormatTests {
     var written = new TreeAttribute();
     be.ToTreeAttributes(written);
 
-    Assert.Equal(Sorted(LoadedRunKeys), KeysOf(written));
+    Assert.Equal(Sorted(LoadedRunKeys, TickKeys), KeysOf(written));
+    // The rotation choices are the one key written in another shape.
+    TreeAttribute old = OldFormatTree(pos);
+    Assert.All(
+      LoadedRunKeys.Except(["possibleOrientations"]),
+      key => Assert.Equal(old[key].GetValue(), written[key].GetValue())
+    );
+    Assert.All(TickKeys, key => Assert.Equal(0f, written.GetFloat(key, -1f)));
+  }
+
+  // Fails when the two tick figures are not read back, or a tree without them loads another run.
+  [Theory]
+  [InlineData(true, 1.6f, 4.25f)]
+  [InlineData(false, 0f, 0f)]
+  public void A_pipe_loads_with_and_without_the_keys_of_the_ticks(
+    bool saved,
+    float held,
+    float passed
+  ) {
+    var w = NewPipeWorld();
+    var pos = new BlockPos(0, 0, 0);
+    var be = new DivergentPipe();
+    w.Place(pos, TestNetworkBlock.Create("pipe", "ns", id: 958), be);
+    TreeAttribute tree = OldFormatTree(pos);
+    if (saved) {
+      tree.SetFloat("held", held);
+      tree.SetFloat("passed", passed);
+    }
+
+    be.FromTreeAttributes(tree, w.World);
+
+    Assert.Equal(held, be.Shown.HeldPressure);
+    Assert.Equal(passed, be.Shown.PassedFlow);
+    w.Initialize(be);
+    var restored = Assert.IsType<PipeNetworkState>(w.NetworkAt(pos)!.State);
+    Assert.Equal(
+      (SavedRun.Volume, SavedRun.Pressure, SavedRun.FlowRate),
+      (restored.Volume, restored.Pressure, restored.FlowRate)
+    );
   }
 
   [Fact]

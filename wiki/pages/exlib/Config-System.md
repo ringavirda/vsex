@@ -213,6 +213,10 @@ public static readonly ExConfigMigration[] Migrations =
 The generator forwards a static `Migrations` member on your config type into the store
 automatically - it must be static, named exactly `Migrations`, and be a field or a property.
 
+A saved section also keeps a key your config class no longer has. To drop one, call
+`ExConfigDocument.ForFile(api, "ex_values.json").RemoveKeys("yourmod", ["OldKey"])` on the server before
+your config loads; the load writes the section without it.
+
 ## Legacy file names
 
 `LegacyFileNames` carries player configs across a rename **or** across the move from a per-mod file

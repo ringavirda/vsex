@@ -3,7 +3,7 @@ title: Coke oven
 order: 1
 ---
 
-The oven is planned for Alpha 2 and is being redesigned: smaller, with a domed chamber, and with its air worked by hand. This page is the oven as the development build has it. The new one is on [the beehive coke oven](/preview/iiex/design/explained/machines/coke-oven/).
+The oven is planned for Alpha 2 and is being redesigned: smaller, with a domed chamber, and with its air worked by hand. This page is the oven as the development build has it. The new one is on [the beehive coke oven](/current/iiex/design/explained/machines/coke-oven/).
 
 ## What it does
 
@@ -85,7 +85,7 @@ door to bring back the build outline and see what is missing. The flame also has
 the upper half and the lever post do not light.
 
 **The oven is lit but makes no coke.** The lid or the door is open, or one of them is missing. The clock holds until
-both are shut, and the core reads "Standing open".
+both are shut, and the core reads "Chamber open: not coking".
 
 **The bake lost its time.** Taking the last of the coal out of the chamber sets its clock back to zero. The next
 charge bakes the full 12 hours.

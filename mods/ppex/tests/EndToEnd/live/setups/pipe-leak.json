@@ -1,0 +1,130 @@
+{
+  "setup": "pipe-leak",
+  "description": "A Cornish boiler and a Watt engine with a power generator, on a main with one pipe end open. The engine stands until a block of rock shuts the end, then it runs. The boiler starts hot, with water in it.",
+  "timeout": 900,
+  "mods": ["ppex"],
+  "game": "1.22",
+  "load": ["game:coalpile", "game:charcoal"],
+  "layout": {
+    "origin": [-1, -7],
+    "legend": {
+      "B": { "id": "boiler", "code": "ppex:boilercornish-north" },
+      "b": { "cells": "boiler" },
+      "o": { "port": "boiler" },
+      "X": { "id": "exhaust", "code": "ppex:pipe-outlet-fire-u" },
+      "C": { "id": "chimney", "code": "game:claybrickchimney-four-red-ns" },
+      "#": {
+        "run": "feed",
+        "code": "ppex:pipe-passthrough-fire-ns",
+        "family": ["ppex:pipe-passthrough-fire-*", "ppex:pipe-passthroughbend-fire-*"]
+      },
+      "-": { "run": "steam", "code": "ppex:pipe-straight-we-iron" },
+      "E": { "id": "engine", "code": "ppex:enginewatt-north", "complete": "all" },
+      "e": { "cells": "engine" },
+      "Q": { "id": "generator", "code": "ppex:enginempgenerator-east" },
+      "*": { "open": true }
+    },
+    "layers": {
+      "11": ["", "", "    e", "    e", "    e"],
+      "10": ["", "", "    e", " C  e", "    e", " ----*"],
+      "9": ["", "", " b  e", " X  e", "bbb e", "bob-", "bbb", "bbb", " b", " b"],
+      "8": ["", "", "bbb Q", "bbb e", "bbb E", "bbb--", "bbb", "bBb", "bbb", "bbb"],
+      "7": ["", "", "bbb", "bbb", "bbb", "bbb", "bbb", "b#b", "b#b", "b#b", " *"]
+    }
+  },
+  "steps": [
+    { "complete": { "of": "boiler" } },
+    { "use": { "id": "fire", "at": [0, 7, 1], "with": { "stack": "game:charcoal", "count": 16 }, "keys": ["sneak"], "seconds": 0.1 } },
+    {
+      "repeat": {
+        "times": 7,
+        "steps": [{ "use": { "at": { "of": "fire" }, "with": { "stack": "game:charcoal", "count": 16 }, "keys": ["sneak"], "seconds": 0.1 } }]
+      }
+    },
+    { "set": { "at": { "of": "boiler" }, "member": { "_waterVolume": 500, "_steamVolume": 300, "_state": "Boiling" } } },
+    { "ignite": { "at": { "of": "fire" } } }
+  ],
+  "during": [
+    {
+      "at": 30,
+      "steps": [
+        { "expect": { "at": { "of": "engine" }, "member": "IsRunning", "equals": false } },
+        { "expect": { "at": [0, 10, -2], "network": "pipe", "member": "State.IsLeaking", "equals": true } },
+        { "expect": { "at": [0, 10, -2], "network": "pipe", "member": "State.Pressure", "max": 1.05 } },
+        { "place": { "code": "game:rock-granite", "at": [4, 10, -2] } },
+        { "set": { "at": { "of": "boiler" }, "member": { "_steamVolume": 1250 } } }
+      ]
+    },
+    { "at": 31, "steps": [{ "expect": { "at": [0, 10, -2], "network": "pipe", "member": "State.IsLeaking", "equals": false } }] }
+  ],
+  "tickOrders": ["boiler", "engine"],
+  "seconds": 90,
+  "steady": [65, 90],
+  "record": {
+    "runs": { "steam": {}, "exhaust": {} },
+    "machines": {
+      "boiler": {
+        "series": {
+          "state": {
+            "words": [
+              { "when": { "member": "_choked", "equals": true }, "word": "choked" },
+              { "when": { "member": "_steamLeaking", "equals": true }, "word": "blowing" },
+              { "member": "_state", "lower": true }
+            ]
+          },
+          "water": { "member": "_waterVolume", "unit": "L" },
+          "pressure": { "member": "InternalPressure", "unit": "atm" }
+        },
+        "constants": { "max": { "static": "PipesAndPowerExpanded.PpexValues.CornishBoilerMaxOutputPressure", "unit": "atm" } }
+      },
+      "chimney": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "all": [
+                    { "at": { "of": "fire" }, "member": "IsBurning", "equals": true },
+                    { "at": { "of": "exhaust" }, "network": "pipe", "member": "HasDraught()", "equals": true }
+                  ]
+                },
+                "word": "drawing"
+              },
+              "idle"
+            ]
+          }
+        }
+      },
+      "engine": {
+        "series": {
+          "state": {
+            "words": [
+              { "when": { "member": "IsBroken", "equals": true }, "word": "broken" },
+              { "when": { "member": "IsRunning", "equals": true }, "word": "running" },
+              "idle"
+            ]
+          },
+          "pressure": { "member": "InletPressure", "unit": "atm" }
+        },
+        "constants": {
+          "engage": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineEngagePressure", "unit": "atm" },
+          "break": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineBreakPressure", "unit": "atm" },
+          "steam": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineSteamRate", "unit": "l/s" },
+          "water": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineWaterRate", "unit": "l/s" },
+          "efficiency": { "static": "PipesAndPowerExpanded.PpexValues.SteamEngineEfficiency", "unit": "" }
+        }
+      }
+    }
+  },
+  "checks": [
+    { "id": "a", "says": "the boiler never chokes", "never": { "series": "boiler.state", "equals": "choked" } },
+    { "id": "b-intact", "says": "no pipe bursts", "intact": ["steam"] },
+    {
+      "id": "c",
+      "says": "with the end shut the engine runs",
+      "window": "steady",
+      "always": { "all": [{ "series": "engine.pressure", "min": 1.86, "max": 4 }, { "series": "engine.state", "equals": "running" }] }
+    }
+  ],
+  "variants": { "end-left-open": { "during": [], "fails": "c" } }
+}

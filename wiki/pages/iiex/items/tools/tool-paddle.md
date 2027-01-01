@@ -1,12 +1,15 @@
-The Puddler's Paddle draws one Puddled Ball a hold through a Puddling furnace's open main door. Hold the click and the paddle runs one clip, a little over a second, and the ball comes off the bed at its end; let go early and nothing is drawn. Forged from 2 rods and 1 plate of iron or steel, it never wears by use.
+You need this paddle to take the finished balls of iron out of a [[puddling furnace]]. It's also useful at a molten canal, where you can push metal on that would otherwise set in the run.
+
+You make it in the crafting grid from 2 iron rods and 1 iron plate with a hammer. It never wears out.
+
+## Taking balls out of the furnace
+
+Open the main door and hold right click on the bed. After a little over a second you get one [[puddled ball]]. If you let go earlier, the ball stays where it is, so hold until it comes out and then start again for the next one.
 
 ## Emptying a molten canal
 
-Hold right-click on a canal cell or a canal start with the paddle, facing along the run, for half a second. All the liquid in that
-cell, the thin film that a run always keeps included, is pushed into the next cell the way you face; slag is pushed the same way as
-iron. What the next cell has no room for stays for another stroke. Work from the furnace end outward, one cell at a time: what is
-pushed on piles up and spreads ahead by itself.
+A canal always keeps a thin layer of metal after a pour. To clear it, stand so that you look along the canal and hold right click on a piece of it. Every half second you push all the liquid in that block on into the next one, the way you're facing. Slag moves in the same way as iron.
 
-The paddle will not push into a plate, a wall, a set cell, a full cell, uphill, or into a cell of another metal or of slag; push that
-cell on first. A cell that has set is the crowbar's. The cell you emptied stays empty while the metal ahead of it is no more than the
-stroke left there.
+Start at the furnace end and work outward one block at a time, because the metal you push on collects ahead of you and spreads further by itself. If the next block has no room for all of it, the rest stays, and you can push it on with another stroke.
+
+Sometimes the metal can't move. It doesn't go through a canal plate or a wall, uphill, or into a block that's full or has set. It also doesn't go into a block with slag or another metal in it, so push that one on first. Metal that has already set can't be pushed at all, and you have to break it out with a crowbar.

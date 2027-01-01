@@ -34,6 +34,14 @@ public static class BoxDoes {
       o.Kind != BoxKind.Particle && o.Box.SequenceEqual(b.Box)
     );
 
+  /// <summary>The box whose particle switch a Particle box is; the box itself when it is no other's.</summary>
+  public static DocBox Copied(Cell c, DocBox b) =>
+    b.Kind == BoxKind.Particle
+      ? c.Boxes.Find(o =>
+        o.Kind != BoxKind.Particle && o.Box.SequenceEqual(b.Box)
+      ) ?? b
+      : b;
+
   /// <summary>Whether the box stops particles.</summary>
   public static bool Particles(Cell c, DocBox b) =>
     b.Kind == BoxKind.Particle
@@ -84,7 +92,9 @@ public static class BoxDoes {
               ?? new DocBox(
                 $"{c.X},{c.Y},{c.Z}/{next++}",
                 BoxKind.Particle,
-                [.. b.Box]
+                [.. b.Box],
+                Stage: b.Stage,
+                Until: b.Until
               )
           );
     return c with { Boxes = [.. boxes], Next = next };

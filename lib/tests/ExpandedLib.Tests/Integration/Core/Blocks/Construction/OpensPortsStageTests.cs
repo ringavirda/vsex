@@ -24,9 +24,12 @@ public class OpensPortsStageTests {
   private sealed class HostEntity : BlockEntity;
 
   private sealed class LatchedPort : BEBehaviorNetworkMember {
-    public LatchedPort(BlockEntity be)
+    private readonly BlockFacing[] _faces;
+
+    public LatchedPort(BlockEntity be, params BlockFacing[] faces)
       : base(be) {
       NetworkType = "test";
+      _faces = faces;
     }
 
     public override bool HasConnectorAt(
@@ -34,7 +37,7 @@ public class OpensPortsStageTests {
       BlockPos pos,
       BlockFacing face
     ) =>
-      face == BlockFacing.WEST
+      _faces.Contains(face)
       && Blockentity.GetBehavior<ExRightClickConstructable>()
         is { CurrentCompletedStage: >= 1 };
 
@@ -42,13 +45,15 @@ public class OpensPortsStageTests {
       IBlockAccessor world,
       BlockPos pos,
       BlockFacing face
-    ) => face == BlockFacing.WEST;
+    ) => _faces.Contains(face);
   }
 
   private sealed class Site {
     public readonly TestWorld World = new();
     public readonly TestPlayer Player;
     public readonly Item Bolt;
+    public readonly Item Pin;
+    private readonly string _fastener;
     public readonly ExRightClickConstructable Host;
     public BEBehaviorAssembled? ShaftRecord;
 
@@ -57,10 +62,13 @@ public class OpensPortsStageTests {
       bool creative = false,
       bool opens = true,
       bool machineRecord = false,
-      bool shaft = true
+      bool shaft = true,
+      string fastener = "test:bolt"
     ) {
+      _fastener = fastener;
       World.RegisterNetwork("test", sys => new StubNetwork(sys));
       Bolt = World.RegisterItem("test:bolt");
+      Pin = World.RegisterItem("test:pin");
       Player = World.Player();
       Player.GameMode = creative
         ? EnumGameMode.Creative
@@ -75,7 +83,9 @@ public class OpensPortsStageTests {
         entity
       );
       World.Initialize(entity);
-      entity.Behaviors.Add(new LatchedPort(entity));
+      entity.Behaviors.Add(
+        new LatchedPort(entity, BlockFacing.WEST, BlockFacing.EAST)
+      );
       Host = new ExRightClickConstructable(entity);
       entity.Behaviors.Add(Host);
       Host.Initialize(
@@ -101,8 +111,10 @@ public class OpensPortsStageTests {
 
     public BEBehaviorAssembled Shaft => ShaftRecord!;
 
-    public void PlaceShaft() {
-      BlockPos at = Machine.AddCopy(BlockFacing.WEST);
+    public void PlaceShaft() => ShaftRecord = ShaftAt(BlockFacing.WEST);
+
+    public BEBehaviorAssembled ShaftAt(BlockFacing side) {
+      BlockPos at = Machine.AddCopy(side);
       TestNetworkBlock[] family = TestNetworkBlock.Family(
         "test",
         "test:shaft",
@@ -112,7 +124,7 @@ public class OpensPortsStageTests {
       foreach (TestNetworkBlock block in family) {
         block.Attributes = new JsonObject(
           JToken.Parse(
-            """{"handAssembly":{"tool":"test:wrench-*","fastener":"test:bolt","perJoint":2}}"""
+            $$$"""{"handAssembly":{"tool":"test:wrench-*","fastener":"{{{_fastener}}}","perJoint":2}}"""
           )
         );
         World.Register(block);
@@ -125,7 +137,7 @@ public class OpensPortsStageTests {
       entity.Behaviors.Add(record);
       World.Place(at, family.First(b => b.Orientation == "we"), entity);
       World.Initialize(entity);
-      ShaftRecord = record;
+      return record;
     }
 
     public int Carried =>
@@ -203,6 +215,30 @@ public class OpensPortsStageTests {
 
     Assert.Equal(4, site.Carried);
     Assert.Null(site.Shaft.FastenerAt(BlockFacing.EAST));
+  }
+
+  // Fails when a second joint is given the kind the first already took (mutant: the spent counts not taken off in
+  // ExRightClickConstructable.TakeKey), so that the take-off returns two of a kind the player paid once.
+  [Fact]
+  public void Two_joints_paid_in_two_kinds_record_one_of_each() {
+    var site = new Site(2, fastener: "@(test:bolt|test:pin)");
+    BEBehaviorAssembled east = site.ShaftAt(BlockFacing.EAST);
+    site.Player.Hotbar[2].Itemstack = new ItemStack(site.Pin, 2);
+
+    Assert.True(site.Click());
+
+    Assert.Equal(1, site.Host.CurrentCompletedStage);
+    Assert.All(site.Player.Hotbar, s => Assert.True(s.Empty));
+    Assert.Equal(
+      ["test:bolt 2", "test:pin 2"],
+      new[]
+      {
+        site.Shaft.FastenerAt(BlockFacing.EAST)!,
+        east.FastenerAt(BlockFacing.WEST)!,
+      }
+        .Select(s => $"{s.Collectible.Code} {s.StackSize}")
+        .Order(System.StringComparer.Ordinal)
+    );
   }
 
   // Fails when AppendStageInfo does not list the key stacks.

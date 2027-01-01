@@ -32,7 +32,7 @@ internal static class WindowTestRig {
 
   private static string InsigniaFileOf(AssetLocation asset) =>
     asset.Path.StartsWith("textures/gui/diagram/insignia/trade/")
-      ? InsigniaFile(asset.GetName()[..^4])
+      ? Path.Combine(RepoPaths.Assets(asset.Domain), asset.Path)
       : "";
 
   /// <summary>The sunk borders a composed window draws.</summary>

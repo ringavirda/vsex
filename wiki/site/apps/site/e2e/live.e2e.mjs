@@ -43,7 +43,7 @@ before(async () => {
     if (message.type() === "error" && !STATIC_ASSET.test(message.location().url))
       problems.push(`console: ${message.text()}`);
   });
-  await page.goto(base + "/preview/iiex/", { waitUntil: "networkidle" });
+  await page.goto(base + "/current/iiex/", { waitUntil: "networkidle" });
 });
 
 after(async () => {
@@ -70,22 +70,22 @@ describe(`the site at ${process.env["E2E_BASE_URL"] ?? "a local copy of the buil
       assert.ok(html.includes(`href="${path}"`), `no link to ${path}`);
   });
 
-  it("serves a block page with its card", async () => {
-    const html = await text("/preview/iiex/blocks/furnace/chargedoor/");
+  it("serves a part page with its picture", async () => {
+    const html = await text("/current/iiex/parts/shaft/");
     assert.match(html, /<h1[ >]/);
-    assert.ok(html.includes("wiki-card"));
+    assert.ok(html.includes('class="block-render"'));
   });
 
   it("finds a page by search", async () => {
     const input = page.locator(".site-search input").first();
     await input.click();
-    await input.pressSequentially("furnace cores");
+    await input.pressSequentially("cast iron shaft");
     await page.locator(".search-title").first().waitFor();
   });
 
   it("moves between the mod's tabs", async () => {
     const tabs = page.locator(".key-tabs");
-    for (const name of ["Guides", "Wiki"]) {
+    for (const name of ["Parts", "Guide"]) {
       await tabs.getByRole("link", { name, exact: true }).click();
       await tabs.locator('[aria-current="page"]', { hasText: name }).waitFor();
     }

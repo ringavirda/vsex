@@ -275,20 +275,24 @@ internal sealed class PartMeshes {
   /// anybody costs no tick.</param>
   /// <param name="textures">Asked as each stage is built, in place of the spec's
   /// <see cref="PartMeshSpec.Textures"/>; null keeps the spec's.</param>
+  /// <param name="refitted">Every stage built, for each point of a refit to warm after the stages; null for none.</param>
   /// <returns>Dispose it with the machine's own lease: it stops the warm and gives up the stages held.</returns>
   internal IDisposable Warm(
     PartMeshSpec spec,
     ExConstructionStage[] stages,
     System.Func<string[]?, string[]?>? compose = null,
     int perTick = 1,
-    System.Func<MotionTextures?>? textures = null
+    System.Func<MotionTextures?>? textures = null,
+    IEnumerable<ExConstructionStage[]>? refitted = null
   ) {
     var held = new List<PartMeshLease>();
     var bakes = new List<IDisposable>();
     var builds = new Queue<System.Func<bool>>();
     var seen = new HashSet<string>();
     AssetLocation path = ExMeshCache.ShapePathOf(spec.Block);
-    foreach (string[]? elements in MeshWarm.StageElements(stages, null)) {
+    foreach (
+      string[]? elements in MeshWarm.StageElements(stages, null, refitted)
+    ) {
       builds.Enqueue(() => {
         PartMeshSpec stage = spec with {
           Elements = compose == null ? elements : compose(elements),

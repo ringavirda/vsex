@@ -17,11 +17,11 @@ rollingmill | iiex:rollset-grooved | iiex:stock-smallsquare | gaps 0.25 | passes
 rollingmill | iiex:rollset-grooved | iiex:stock-squarebar | gaps 0.5 | passes 2 | stop 0.5 | grooved | -
 shear | - | iiex:merchantbar x1 | - | - | iiex:merchantbarhalf x2 | 1 | 1 | 0 | 0.2 | -
 shear | - | iiex:platebar x1 | - | - | iiex:nailplate x2 | 1 | 1 | 0 | 0.2 | -
-shear | - | iiex:smallsquare x1 | - | - | iiex:shaftkey x2 | 1 | 1 | 0 | 0.2 | -
+shear | - | iiex:smallsquare x1 | - | - | iiex:smallsquarehalf x2 | 1 | 1 | 0 | 0.2 | -
 shear | - | iiex:squarebar x1 | - | - | iiex:squarebarhalf x2 | 1 | 1 | 0 | 0.2 | -
 shear | - | iiex:stock-pile2 x1 | 1 | grooved | iiex:squarebar x2 | 1 | 1 | 0 | 0.2 | -
 shear | - | iiex:stock-pile4 x1 | 1 | grooved | iiex:squarebar x4 | 1 | 1 | 0 | 0.2 | -
-shear | - | iiex:stock-pile4 x1 | 1.25 | grooved | iiex:stock-pile2 x2 | 2 | 1 | 0 | 0.2 | -
+shear | - | iiex:stock-pile4 x1 | 1.25 | grooved | iiex:stock-pile2 x2 | 1 | 1 | 0 | 0.2 | -
 shear | - | iiex:stock-smallsquare x1 | 0.25 | grooved | iiex:headingrod x4 | 1 | 1 | 0 | 0.2 | -
 shear | - | iiex:stock-squarebar x1 | 0.5 | grooved | iiex:smallsquare x4 | 1 | 1 | 0 | 0.2 | -
 [TEXT]
@@ -33,23 +33,23 @@ iiex:nailplate x1 | game:metalnailsandstrips-iron x1 | cut | nail machine | Cut 
 iiex:platebar x1 | iiex:nailplate x2 | cut | shearing machine | Cut at the shear | shown
 iiex:smallsquare x1 | iiex:boltblank x1 | headed | heading machine | Head hot at the heading machine | shown
 iiex:smallsquare x1 | iiex:headingrod x4 | - | - | Roll hot, grooved set, then cut at the shear | shown
-iiex:smallsquare x1 | iiex:shaftkey x2 | cut | shearing machine | Cut at the shear | shown
+iiex:smallsquare x1 | iiex:smallsquarehalf x2 | cut | shearing machine | Cut at the shear | shown
 iiex:squarebar x1 | iiex:smallsquare x4 | - | - | Roll hot, grooved set, then cut at the shear | shown
 iiex:squarebar x1 | iiex:squarebarhalf x2 | cut | shearing machine | Cut at the shear | shown
 iiex:stock-bloom x1 | iiex:merchantbar x1 | - | - | Roll hot, flat set | shown
-iiex:stock-bloom x1 | iiex:merchantbar x1 | rolled on the iiex:rollset-flat in 8 passes, 2.0 to 0.5 | - | - | shown
+iiex:stock-bloom x1 | iiex:merchantbar x1 | rolled on the iiex:rollset-flat in 8 passes, 2.0 to 0.5 thick | - | - | shown
 iiex:stock-bloom x1 | iiex:platebar x1 | - | - | Roll hot, wide flat set | shown
-iiex:stock-bloom x1 | iiex:platebar x1 | rolled on the iiex:rollset-flatwide in 10 passes, 2.0 to 0.25 | - | - | shown
+iiex:stock-bloom x1 | iiex:platebar x1 | rolled on the iiex:rollset-flatwide in 10 passes, 2.0 to 0.25 thick | - | - | shown
 iiex:stock-bloom x1 | iiex:squarebar x1 | - | - | Roll hot, grooved set | shown
-iiex:stock-bloom x1 | iiex:squarebar x1 | rolled on the iiex:rollset-grooved in 4 passes, 2.0 to 1.0 | - | - | shown
+iiex:stock-bloom x1 | iiex:squarebar x1 | rolled on the iiex:rollset-grooved in 4 passes, 2.0 to 1.0 thick | - | - | shown
 iiex:stock-pile2 x1 | iiex:squarebar x2 | - | - | Roll hot, grooved set, then cut at the shear | shown
 iiex:stock-pile2 x1 | iiex:squarebar x2 | cut | shearing machine | Cut at the shear | handbook-only
 iiex:stock-pile4 x1 | game:metalplate-iron x1 | - | - | Roll hot, wide flat set | shown
-iiex:stock-pile4 x1 | game:metalplate-iron x1 | rolled on the iiex:rollset-flatwide in 4 passes, 2.0 to 1.0 | - | - | shown
+iiex:stock-pile4 x1 | game:metalplate-iron x1 | rolled on the iiex:rollset-flatwide in 4 passes, 2.0 to 1.0 thick | - | - | shown
 iiex:stock-pile4 x1 | iiex:squarebar x4 | - | - | Roll hot, grooved set, then cut at the shear | shown
 iiex:stock-pile4 x1 | iiex:squarebar x4 | cut | shearing machine | Cut at the shear | handbook-only
 iiex:stock-pile4 x1 | iiex:stock-pile2 x2 | cut | shearing machine | Cut at the shear | handbook-only
-iiex:stock-rodpile x1 | game:rod-iron x1 | rolled on the iiex:rollset-grooved in one welding pass at 2.0 | - | - | shown
+iiex:stock-rodpile x1 | game:rod-iron x1 | rolled on the iiex:rollset-grooved in one welding pass, 2.0 thick | - | - | shown
 iiex:stock-smallsquare x1 | iiex:boltblank x1 | headed | heading machine | Head hot at the heading machine | shown
 iiex:stock-smallsquare x1 | iiex:headingrod x4 | - | - | Roll hot, grooved set, then cut at the shear | shown
 iiex:stock-smallsquare x1 | iiex:headingrod x4 | cut | shearing machine | Cut at the shear | handbook-only
@@ -70,8 +70,8 @@ iiex:merchantbarhalf x2 | Mill | iiex:merchantbar x1 Consumed, iiex:forming-shea
 iiex:nailplate x2 | Mill | iiex:platebar x1 Consumed, iiex:forming-shear-* x1 Kept | iiex:forming-shear-* | 0 | iiex:forming-shear-*|iiex:forming-shear-*,iiex:platebar
 iiex:platebar x1 | Mill | iiex:stock-bloom x1 Consumed | iiex:forming-rollingmill-* | 0 | iiex:forming-rollingmill-*|iiex:stock-bloom
 iiex:rivet x1 | Mill | iiex:headingrod x1 Consumed, iiex:forming-riveter-* x1 Kept, iiex:die-rivet x1 Kept | iiex:forming-riveter-* | 0 | iiex:forming-riveter-*|iiex:die-rivet,iiex:forming-riveter-*,iiex:headingrod
-iiex:shaftkey x2 | Mill | iiex:smallsquare x1 Consumed, iiex:forming-shear-* x1 Kept | iiex:forming-shear-* | 0 | iiex:forming-shear-*|iiex:forming-shear-*,iiex:smallsquare
 iiex:smallsquare x4 | Mill | iiex:stock-squarebar x1 Consumed, iiex:forming-shear-* x1 Kept | iiex:forming-shear-* | 0 | iiex:forming-shear-*|iiex:forming-shear-*,iiex:stock-squarebar
+iiex:smallsquarehalf x2 | Mill | iiex:smallsquare x1 Consumed, iiex:forming-shear-* x1 Kept | iiex:forming-shear-* | 0 | iiex:forming-shear-*|iiex:forming-shear-*,iiex:smallsquare
 iiex:squarebar x1 | Mill | iiex:stock-bloom x1 Consumed | iiex:forming-rollingmill-* | 0 | iiex:forming-rollingmill-*|iiex:stock-bloom
 iiex:squarebar x2 | Mill | iiex:stock-pile2 x1 Consumed, iiex:forming-shear-* x1 Kept | iiex:forming-shear-* | 0 | iiex:forming-shear-*|iiex:forming-shear-*,iiex:stock-pile2
 iiex:squarebar x4 | Mill | iiex:stock-pile4 x1 Consumed, iiex:forming-shear-* x1 Kept | iiex:forming-shear-* | 0 | iiex:forming-shear-*|iiex:forming-shear-*,iiex:stock-pile4

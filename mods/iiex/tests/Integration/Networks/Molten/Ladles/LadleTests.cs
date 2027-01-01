@@ -1007,11 +1007,12 @@ public class LadleTests {
     BlockLadle block,
     BlockEntityLadle be,
     BlockPos cell,
-    string control
+    string control,
+    IPlayer? player = null
   ) =>
     ((IFillerInteractionTarget)block).OnFillerInteractStart(
       world.World,
-      Substitute.For<IPlayer>(),
+      player ?? Substitute.For<IPlayer>(),
       new BlockSelection { Position = be.Pos.Copy(), SelectionBoxId = control },
       cell
     );
@@ -1031,6 +1032,24 @@ public class LadleTests {
     ClickLever(world, block, be, new BlockPos(9, 5, 10), "vessel");
     ClickLever(world, block, be, lever, "vessel");
     Assert.False(be.StopperOpen);
+  }
+
+  // Fails when the click lifts the stopper for nobody (mutant: WorkStopper passes "").
+  [Fact]
+  public void The_ladle_knows_who_clicked_its_stopper_up() {
+    var world = NewWorld();
+    var (block, be) = Standing(world, "n");
+
+    ClickLever(
+      world,
+      block,
+      be,
+      new BlockPos(11, 5, 10),
+      "stopper",
+      world.Player("opener").Player
+    );
+
+    Assert.Equal("opener", be.OpenedByUid);
   }
 
   // Fails when a liquid ladle is broken: the principal is gone and the bath with it.

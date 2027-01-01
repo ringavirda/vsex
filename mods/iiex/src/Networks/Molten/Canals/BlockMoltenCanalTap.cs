@@ -9,6 +9,7 @@ using ExpandedLib.Industry.Molten;
 using ExpandedLib.Registries;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Networks.Molten.Ladles;
+using IronIndustryExpanded.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -162,6 +163,8 @@ public partial class BlockMoltenCanalTap
       ExSounds.Play(world.Api, blockSel.Position, ExSounds.Ingot, 0.7f);
       be.MarkDirty();
     } else {
+      if (!CellClaims.MayTake(world, byPlayer, blockSel.Position))
+        return ClickAnswer.Taken;
       if (
         !be.IsLadle
         && MoldBath.DenyHotLift(
@@ -202,6 +205,7 @@ public partial class BlockMoltenCanalTap
         be.ParkedVessel != null ? be.RemoveVessel()
         : be.IsLadle ? be.RemoveLadle()
         : be.RemoveMold();
+      be.LeftOpenByUid = byPlayer.PlayerUID;
       MoltenMoldSpill.GiveMoldStack(
         world,
         byPlayer,
@@ -345,6 +349,23 @@ public partial class BlockMoltenCanalTap
     return result.ToArray();
   }
 
+  /// <inheritdoc/>
+  public override bool DoPlaceBlock(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockSelection blockSel,
+    ItemStack byItemStack
+  ) {
+    bool placed = base.DoPlaceBlock(world, byPlayer, blockSel, byItemStack);
+    if (
+      placed
+      && world.BlockAccessor.GetBlockEntity(blockSel.Position)
+        is BlockEntityMoltenCanalTap be
+    )
+      be.LeftOpenByUid = byPlayer?.PlayerUID ?? "";
+    return placed;
+  }
+
   public override void OnBlockBroken(
     IWorldAccessor world,
     BlockPos pos,
@@ -352,14 +373,23 @@ public partial class BlockMoltenCanalTap
     float dropQuantityMultiplier = 1f
   ) {
     // A parked ladle, mold or vessel is stored on the block entity, not as a separate block.
-    if (
-      world.Side == EnumAppSide.Server
-      && world.BlockAccessor.GetBlockEntity(pos) is BlockEntityMoltenCanalTap be
-      && be.HasContent
-    ) {
+    var be =
+      world.BlockAccessor.GetBlockEntity(pos) as BlockEntityMoltenCanalTap;
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+
+    if (world.Side == EnumAppSide.Server && be?.HasContent == true) {
       if (be.IsRuined) {
         be.EmptyCast(out ItemStack? cast, out int units, out int slag);
-        MoldBath.Release(world, pos, cast, units, slag);
+        MoldBath.Release(
+          world,
+          pos,
+          cast,
+          units,
+          slag,
+          byPlayer?.PlayerUID ?? ""
+        );
       }
       ItemStack? parked =
         be.ParkedVessel != null ? be.RemoveVessel()
@@ -368,8 +398,6 @@ public partial class BlockMoltenCanalTap
       if (parked != null)
         world.SpawnItemEntity(parked, pos.ToVec3d().Add(0.5, 0.5, 0.5));
     }
-
-    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
   }
 
   public override ItemStack[] GetDrops(

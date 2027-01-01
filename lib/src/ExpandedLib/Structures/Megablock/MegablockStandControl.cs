@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ExpandedLib.Assembling;
 using Vintagestory.API.Client;
@@ -7,16 +8,21 @@ using Vintagestory.API.MathTools;
 namespace ExpandedLib.Structures;
 
 /// <summary>The client's control of a held megablock's stand: the right button turns it, with sprint mirrors it,
-/// and with sneak sends the stand shown ahead of the game's own placement. Draws nothing. Used from one
-/// thread.</summary>
+/// and with sneak sends the stand shown ahead of the game's own placement. A plain or sprint press goes to the aimed
+/// block first, and turns only when that takes no part in it. Draws nothing. Used from one thread.</summary>
+/// <param name="channel">What the asks are sent on.</param>
 internal sealed class MegablockStandControl(IClientNetworkChannel channel) {
   private readonly PlacingPress _press = new();
 
   // Whether the press held is this control's, so the game's own use of its repeats is skipped.
   private bool _own;
 
+  // Whether the press read last is the first of its button down.
+  private bool _first;
+
   /// <summary>The in-world action handler: a right button press with a turned machine in hand, unless another
-  /// handler has taken it.</summary>
+  /// handler has taken it. A plain press is left to the game, which comes to <see cref="TakeUnanswered"/> when
+  /// nothing else takes it; its repeats are skipped once that has turned.</summary>
   public void OnAction(
     IWorldAccessor world,
     IPlayer? player,
@@ -45,35 +51,66 @@ internal sealed class MegablockStandControl(IClientNetworkChannel channel) {
   /// <param name="down">Whether the right button is down now.</param>
   public void Frame(IWorldAccessor world, IPlayer? player, bool down) {
     _press.Frame(down);
-    if (player != null)
-      MegablockStands.Keep(world, player);
+    if (player == null)
+      return;
+    MegablockStands.Keep(world, player);
   }
+
+  /// <summary>Takes a plain press that neither the aimed block nor the held item's own behaviours took: the
+  /// first of a button down turns, a repeat of it changes nothing.</summary>
+  /// <param name="world">The world of the press <see cref="OnAction"/> has just read.</param>
+  /// <param name="player">The local player.</param>
+  /// <returns>Whether the game's own placement is to be skipped.</returns>
+  public bool TakeUnanswered(IWorldAccessor world, IPlayer player) {
+    BlockSelection? selection = player.CurrentBlockSelection;
+    if (
+      !Chooses(world, player, selection) || Stood(world, player) is not { } held
+    )
+      return false;
+    if (_first) {
+      _own = true;
+      Choose(world, held, player, selection!);
+    }
+    return true;
+  }
+
+  /// <summary>Whether a plain or sprint press at <paramref name="selection"/> turns the held block
+  /// once the aimed block has passed it. False with sneak, for a block with no stand to choose, and where the held block or the aimed one claims the aim.</summary>
+  /// <param name="world">The world read.</param>
+  /// <param name="player">The pressing player.</param>
+  /// <param name="selection">The block aimed at; null for none.</param>
+  internal static bool Chooses(
+    IWorldAccessor world,
+    IPlayer player,
+    BlockSelection? selection
+  ) =>
+    Stood(world, player) is { } held
+    && !player.Entity.Controls.ShiftKey
+    && !PassesOn(world, held, player, selection);
 
   // Whether the game's own use of the press is to be skipped.
   private bool Press(IWorldAccessor world, IPlayer player) {
-    if (
-      player.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Block
-        is not { } held
-      || MegablockStands.Of(world, held, player.Entity.Pos.AsBlockPos).Count
-        == 0
-    )
+    if (Stood(world, player) is not { } held)
       return false;
-    BlockSelection? selection = player.CurrentBlockSelection;
-    bool sneak = player.Entity.Controls.ShiftKey;
-    if (_press.Held) {
-      if (!sneak)
-        return _own || !PassesOn(world, held, player, selection);
-    } else {
+    _first = !_press.Held;
+    if (_first) {
       _press.Take();
-      _own = !sneak && !PassesOn(world, held, player, selection);
-      if (_own)
-        Choose(world, held, player, selection!);
+      _own = false;
     }
+    if (!player.Entity.Controls.ShiftKey)
+      return _own;
     // Every repeat of a sneak press places again, so each sends its own ask.
-    if (sneak && selection != null)
+    if (player.CurrentBlockSelection is { } selection)
       Ask(world, held, player, selection);
-    return !sneak && _own;
+    return false;
   }
+
+  // The held block when it has a stand to choose.
+  private static Block? Stood(IWorldAccessor world, IPlayer player) =>
+    player.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Block is { } held
+    && MegablockStands.Of(world, held, player.Entity.Pos.AsBlockPos).Count > 0
+      ? held
+      : null;
 
   private static bool PassesOn(
     IWorldAccessor world,
@@ -90,7 +127,7 @@ internal sealed class MegablockStandControl(IClientNetworkChannel channel) {
     )
     || CollectibleBehaviorMegablockPreview.Taken(world, player, selection);
 
-  private static void Choose(
+  private void Choose(
     IWorldAccessor world,
     Block held,
     IPlayer player,

@@ -29,7 +29,10 @@ public class ConstructedAnimatorWarmTests {
     "StageWarmFixture"
   );
 
-  private static (TestWorld World, ClientTwin Twin) Stand(Type? entity = null) {
+  private static (TestWorld World, ClientTwin Twin) Stand(
+    Type? entity = null,
+    string code = "stand"
+  ) {
     var world = new TestWorld();
     world.RegisterClass("test-stagewarm", entity ?? typeof(WarmEntity));
     world.RegisterClass("Animatable", typeof(BEBehaviorAnimatable));
@@ -39,7 +42,7 @@ public class ConstructedAnimatorWarmTests {
       Path.Combine(Fixture, "assets", "stagewarm")
     );
     world.ClientTesselates = true;
-    Block block = world.World.GetBlock(new AssetLocation("stagewarm:stand"));
+    Block block = world.World.GetBlock(new AssetLocation("stagewarm:" + code));
     world.Accessor.SetBlock(block.BlockId, Here, new ItemStack(block));
     return (world, ClientTwin.Stand(world, world.GetBlockEntity(Here)!)[0]);
   }
@@ -89,6 +92,46 @@ public class ConstructedAnimatorWarmTests {
     foreach (var (key, mesh) in before)
       Assert.Same(mesh, Cache(twin)[key].Mesh);
     Assert.NotSame(live, twin.Animator);
+  }
+
+  // Fails when the warm reads the base build's stages alone: a refit stage click tesselates.
+  [Fact]
+  public void The_warm_covers_each_refit_stage_over_the_finished_base() {
+    (TestWorld world, ClientTwin twin) = Stand(code: "refitstand");
+    using TestWorld _ = world;
+    world.RegisterItem("game:beam");
+    Pay(world, twin, 1);
+    var entity = (WarmEntity)twin.Twin;
+
+    entity.Animator.WarmStages(8);
+    twin.Frames(Tick, 1);
+
+    Assert.Equal(4, ConstructedAnimator.CachedMeshes(twin.Twin.Api));
+    var before = Cache(twin).ToDictionary(p => p.Key, p => p.Value.Mesh);
+    ExRightClickConstructable behavior = world
+      .GetBlockEntity(Here)!
+      .GetBehavior<ExRightClickConstructable>();
+    Assert.Null(behavior.MarkRefit("stagewarm:hood").Code);
+    TestPlayer payer = world.Player("refitter");
+    payer.GameMode = EnumGameMode.Creative;
+    payer.CtrlHeld = true;
+    for (int stage = 0; stage < 2; stage++) {
+      var handling = EnumHandling.PassThrough;
+      AnimatorBase live = twin.Animator!;
+      behavior.OnBlockInteractStart(
+        world.World,
+        payer.Player,
+        new BlockSelection { Position = Here },
+        ref handling
+      );
+      twin.Sync();
+      Assert.NotSame(live, twin.Animator);
+      Assert.Equal(before.Keys.Order(), Cache(twin).Keys.Order());
+    }
+    Assert.Equal(
+      ExRefitState.Complete,
+      behavior.RefitStateOf("stagewarm:hood")
+    );
   }
 
   // Fails when a texture source alone stops the warm, or when a source that answers one is warmed.

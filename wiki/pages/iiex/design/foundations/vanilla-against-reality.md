@@ -6,45 +6,49 @@ order: 2
 
 # Vanilla against reality
 
-The base game's numbers are balanced for play, and most players never learn how far they sit from the furnaces and forges of the period. The distance shows which of the mod's numbers follow the period, which follow the base game, and why a design departs from its sources where it does.
+Before we could fit real furnaces into the game, we had to find out how real the game already was. So we put its bloomery, its charcoal pit and its ingot beside the ones described in the old books. Some of it turned out to be very close, and some of it isn't close at all, and that decided what the mod builds on.
 
-## Reading the figures
-
-Metal is counted in units (u), and 100 u is one vanilla ingot. Masses on this page reckon a unit at 0.70 kg, the figure [Scale and units](scale-and-units.md) works out for iron at the game's voxel size. That is a unit's mass as an item: how fast a furnace makes iron is a separate measure, set out on the [Foundations page about scaling from the sources](how-we-scale.md). A game hour is 2 real minutes on the default day. "Worked out" marks arithmetic on a book's figures, where the book does not state the result. A `-` means the row has no figure on that side.
+To compare them we need weights. A unit of metal is taken as 0.7 kg, as [Scale and units](scale-and-units.md) explains. A piece of charcoal is taken as 10 kg, because a coal pile holds 16 pieces in a block, and a cubic metre of charcoal weighs about 160 kg (Overman, p. 117). The books' figures are turned into metric.
 
 ## The bloomery
 
-The vanilla bloomery is a single block that holds 6 fuel items and up to 120 nuggets of ore. Twenty nuggets smelt into 100 u, so a nugget is worth 5 u and a full charge comes out as one iron bloom of 600 u, six ingots' worth.
+A bloomery is the old way to make iron: ore and charcoal burn together in a small furnace, and the iron gathers in a spongy lump, the bloom, which never quite melts. In the game it takes 6 pieces of fuel and up to 120 nuggets, burns for 10 game hours and gives you 600 units of iron.
 
-| Vanilla | Period | Gap |
+| | In the game | In the books |
 |---|---|---|
-| **Make:** 60 u an hour, 42 kg an hour | Overman's blomary fire: 16.6 kg an hour, worked out from 5-6 tons a week for the two fires one hammer serves, Overman, p. 383 | Vanilla makes about 2.53 times the fire |
-| **One bloom:** 600 u, about 420 kg | A ball not over 100 lb (45 kg) at a smelting, Overman, p. 248; 64-96 kg a bloom, Agricola, p. 421; 152 kg of bar in a six-hour heat of the largest hearth, Bauerman, p. 241 | About 9 times Overman's ball |
-| **Fuel:** 6 items, 60 kg of charcoal for 420 kg of iron, 0.14 kg a kg | 300 bushels of charcoal a ton of blooms, Overman, p. 248, which is 2.08 kg a kg worked out at 15.5 lb a bushel, Overman, p. 117; 300 bushels a ton of finished bars, Swank, p. 341; 3.40 kg a kg of bar, Bauerman, p. 241 | Vanilla burns about 15 times less than Overman's fire |
-| **Time:** 10 game hours a heat, 20 real minutes | First blast of 1.5-2 hours, Overman, p. 247; preliminary stage of about 2 hours, Bauerman, p. 238; 8, 10 or 12 hours a bloom, Agricola, p. 421 | Inside the period range |
+| **Time for one heat** | 10 hours | about 2 hours (Overman, p. 247); 8 to 12 hours (Agricola, p. 421) |
+| **Iron from one heat** | about 420 kg | up to 45 kg (Overman, p. 248); 64 to 96 kg (Agricola, p. 421); 152 kg from the largest hearths (Bauerman, p. 241) |
+| **Iron in an hour** | 42 kg | 16.6 kg (Overman, p. 383) |
+| **Charcoal for a kg of iron** | 0.14 kg | 2.08 kg (Overman, p. 248); 3.4 kg (Bauerman, p. 241) |
 
-The time is about right, and everything else is generous. One small block turns out a bloom nine times the weight of a period ball for a fifteenth of the charcoal. The mod leaves that bloomery untouched and measures every later furnace against it, so a new furnace is judged by how many bloomeries it replaces.
+The time is about right, and everything else is a gift. Your one small block turns out a bloom nine times as heavy as Overman's, with a fifteenth of the charcoal.
 
-## Fuel and charcoal
+We didn't correct it, because that is how the base game is balanced and you have already played by it. Instead the bloomery became our measure for everything that comes after it. A new furnace is judged by how many bloomeries it replaces, and [How we scale from the sources](how-we-scale.md) shows how that works out.
 
-| Vanilla | Period | Gap |
+## The charcoal pit
+
+The charcoal pit is less generous than a real one. A block of firewood in it is 32 pieces, and you get a quarter of that back at best and an eighth at worst, on average about 6 pieces, or 60 kg. A real cubic metre of stacked wood gave 50 to 75 kg (Overman, pp. 84, 87 and 116). So the pit is about as good as a real one, and it is only the bloomery that makes so much from its charcoal.
+
+That's why there is no single number that turns the books into the game. If we corrected for the bloomery's generosity, we would spoil the pit, which needs no correcting. So each furnace is compared with the bloomery itself, once for the iron it makes and once for the fuel it burns.
+
+## The heat of the fuels
+
+The base game gives every fuel a temperature and a time, and the mod leaves them alone.
+
+| Fuel | Temperature | Burns for |
 |---|---|---|
-| **Burn values, temperature in C by seconds:** charcoal 1300 x 40, coke 1340 x 40, anthracite 1200 x 196, bituminous coal 1200 x 84, lignite 1100 x 77, contaminated coal 900 x 25, firewood 700 x 24 | - | - |
-| **Coal pile:** 16 items to a block. Proposed: an item counts as 1/16 of a cubic metre, so a charcoal item is 10 kg | Charcoal at 160 kg a cubic metre, worked out from a bushel of 15-16 lb, Overman, p. 117 | The pile sets the item's volume, the bushel its weight |
-| **Charcoal pit:** a column gives a quarter of its firewood times 0.5 to 1.0, so a full block of 32 firewood averages 6 items, 60 kg, and burns 18 hours | 50-75 kg of charcoal from a stacked cubic metre of wood, worked out from kilns giving 20 lb from 100 lb of wood, Overman, p. 116, and a cord of 128 cubic feet, Overman, p. 84, weighing 2,000-3,000 lb, Overman, p. 87 | 0.8 to 1.2 of the period: the pit is period-true |
+| **Coke** | 1340 C | 40 s |
+| **Charcoal** | 1300 C | 40 s |
+| **Anthracite** | 1200 C | 196 s |
+| **Bituminous coal** | 1200 C | 84 s |
+| **Lignite** | 1100 C | 77 s |
+| **Contaminated coal** | 900 C | 25 s |
+| **Firewood** | 700 C | 24 s |
 
-Measured by the coal pile, the charcoal pit is honest and the bloomery is not: the pit makes about what a period kiln made from the same wood, and the bloomery then spends a fifteenth of the charcoal a period fire needed. No single correction fixes both, so the leanness is treated as the base game's own balance. The 10 kg item is proposed, and the mod's code still counts a charcoal item as 5.0 kg. Proposed: every furnace that works iron burns the bloomery's fuel factor per kg of iron, by its period ratio, while boilers, kilns and coke ovens, which heat no iron, keep period figures.
+They couldn't carry over to a blast furnace, though, because it needs 1482 C before the iron runs, and none of them reaches that. In the real furnace it was the blast that made the difference: the same charcoal burns much hotter when air is forced through it. So the mod's furnaces work out their heat from the fuel and the air together, which is described in [Furnaces and heat](/current/iiex/mechanics/furnaces-and-heat/).
 
-## Smithing and metal measure
+## The size of an ingot
 
-| Vanilla | Period | Gap |
-|---|---|---|
-| **Ingot:** 42 voxels of smithing plan, 100 u | - | - |
-| **Rod:** plan of 2 x 2 x 10, 40 voxels, one ingot | - | - |
-| **Plate:** plan of 9 x 9, 81 voxels, two ingots, 200 u | - | - |
-| **Tool molds:** 100, 200 or 900 u | - | - |
-| **Iron bloom:** hammered into an ingot at the anvil, and the vanilla helve hammer works it fully | - | - |
+An ingot holds far more iron than it seems to. In your hand it is a small bar, but it is drawn with 42 voxels, and at the size of a block that makes it about 19 cm wide, 12 cm high and 44 cm long. It would weigh about 70 kg, more than the whole bloom from Overman's fire.
 
-Smithing is measured on the game's own grid, and no period figure is set against it here. Its value is as a ruler: these plans are where the mod's rate of 2.5 u a voxel comes from, as the [Scale and units page](scale-and-units.md) shows. The ruler is a large one. At 0.70 kg a unit an ingot is about 70 kg, more than the whole 45 kg ball Overman, p. 248, would take from a smelting, so a player carrying a stack of ingots is carrying far more iron than it looks.
-
-How these gaps turn into the mod's numbers, with a period ratio multiplied onto a vanilla anchor, is on the [Foundations page about scaling from the sources](how-we-scale.md).
+We kept that too, because the anvil is where the base game shows most clearly how much metal it means. A rod takes 40 voxels, so it costs one ingot. A plate takes 81, so it costs two. Our own castings are measured with the same ruler, so what they cost can be compared with anything you smith.

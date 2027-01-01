@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 
 namespace IronIndustryExpanded.Structures.Furnaces.Brickwork;
 
@@ -27,6 +28,24 @@ public static class HoopedBrick {
   /// <summary>A thin-stack brick whose open faces fit no face or corner: the thin brick alone, no hoops drawn.</summary>
   public const string ThinPlain = "thinplain";
 
+  /// <summary>A face of the course between a wide banded shaft and a narrow round one, four steps of 4 voxels, one hoop on the north.</summary>
+  public const string Step = "step";
+
+  /// <summary>A corner of the stepped course, hooped on the north and east.</summary>
+  public const string StepCorner = "stepcorner";
+
+  /// <summary>A face of the taper's lower course, leaning in from the wide hoops, drawn on the north.</summary>
+  public const string Taper1 = "taper1";
+
+  /// <summary>A corner of the taper's lower course, drawn on the north and east.</summary>
+  public const string Taper1Corner = "taper1corner";
+
+  /// <summary>A face of the taper's upper course, leaning in to the thin hoops, drawn on the north.</summary>
+  public const string Taper2 = "taper2";
+
+  /// <summary>A corner of the taper's upper course, drawn on the north and east.</summary>
+  public const string Taper2Corner = "taper2corner";
+
   /// <summary>A common brick with a refractory lining let into the south side and hoops on the north.</summary>
   public const string LinedFace = "linedface";
 
@@ -39,6 +58,23 @@ public static class HoopedBrick {
     ThinCorner,
     Plain,
     ThinPlain,
+    Step,
+    StepCorner,
+    Taper1,
+    Taper1Corner,
+    Taper2,
+    Taper2Corner,
+  ];
+
+  /// <summary>The kinds a thin hoop takes where its course joins a wide one, see <see cref="CourseJoins"/>.</summary>
+  public static readonly string[] JoinKinds =
+  [
+    Step,
+    StepCorner,
+    Taper1,
+    Taper1Corner,
+    Taper2,
+    Taper2Corner,
   ];
 
   /// <summary>The kinds with a refractory lining.</summary>
@@ -73,12 +109,13 @@ public static class HoopedBrick {
   public static string Code(string kind, string brick, string side) =>
     $"iiex:hoopedbrick-{kind}-{brick}-{side}";
 
-  /// <summary>Whether a kind is picked from a cell's neighbours; the lined kind stays as placed.</summary>
-  public static bool IsPicked(string kind) => !LinedKinds.Contains(kind);
+  /// <summary>Whether a kind is picked from a cell's neighbours; the lined kind and <see cref="JoinKinds"/> stay as placed.</summary>
+  public static bool IsPicked(string kind) =>
+    !LinedKinds.Contains(kind) && !JoinKinds.Contains(kind);
 
-  /// <summary>Whether a kind belongs to the thin stack, which re-picks within its own pair.</summary>
+  /// <summary>Whether a kind wears the thin hoop.</summary>
   public static bool IsThin(string kind) =>
-    kind is Thin or ThinCorner or ThinPlain;
+    kind is Thin or ThinCorner or ThinPlain || JoinKinds.Contains(kind);
 
   /// <summary>The kind and side a cell takes from the faces of it that are open to the outside.</summary>
   /// <param name="open">Side letters of <see cref="BandedBrick.Sides"/> whose neighbour is open air reached from outside.</param>

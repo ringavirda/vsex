@@ -41,7 +41,7 @@ export interface DesignPage {
   mods: string[];
   covers: string[];
   order: number | null;
-  // The roadmap stage the Design sidebar files the page under; null for a page filed by its folder.
+  // The group the Design sidebar files the page under; null for a page filed by its folder.
   stage?: string | null;
   // Up to four short lines shown beside the plate; markdown.
   lead?: string[];

@@ -283,12 +283,6 @@ internal static class IiexChecks {
       [$"{Grid}cruciblesteelbits.json#0", "recipes/grid/metalbit.json#5"],
       "vanilla's work item group skips crucible steel by skipVariants, which the check does not read"
     );
-    ExlibChecks.Exempt(
-      domain,
-      "VanillaGridCollision",
-      [$"{Grid}storagerack.json#0", "recipes/grid/trough-large.json#0"],
-      "the Storage Rack takes vanilla's large trough input"
-    );
 
     foreach (
       string code in new[]

@@ -162,8 +162,8 @@ public class LatheChipsTests : IClassFixture<IiexWorld> {
     );
   }
 
-  private LatheStationTests.Stand Shedding() {
-    MachiningJob job = LatheStationTests.Job() with {
+  private LatheStationTests.Stand Shedding(string? clip = null) {
+    MachiningJob job = LatheStationTests.Job(clip: clip) with {
       Byproducts = [new MachiningByproduct("test:chips", 1)],
     };
     return _lathe.Stood(true, job);
@@ -184,8 +184,43 @@ public class LatheChipsTests : IClassFixture<IiexWorld> {
     Assert.Equal(MachineCutVerdict.ChipsFull, s.Lathe.Verdict);
     Assert.False(s.Lathe.IsCutting);
     string info = Info(s, player);
-    Assert.Contains("iiex:lathe-info-bedfull", info);
+    Assert.Contains("iiex:lathe-info-bedother", info);
     Assert.DoesNotContain("exlib:machine-tool-info-chips", info);
+  }
+
+  // Fails when a bed with no room for the job's own chips is told as holding another metal, or the message does not
+  // name the bed (mutant: the lathe's ChipsInfoKey dropped).
+  [Fact]
+  public void A_full_bed_is_told_as_full() {
+    LatheStationTests.Stand s = Shedding();
+    _lathe.Mount(s);
+    ItemStack chips = _lathe.Stack("test:chips");
+    chips.StackSize = chips.Collectible.MaxStackSize;
+    PutChips(s, chips);
+    _lathe.Turn(s);
+    TestPlayer player = _lathe.Player();
+
+    _lathe.Start(s, player, BlockLathe.TurretControl);
+
+    Assert.Contains("iiex:lathe-info-bedfull", Info(s, player));
+  }
+
+  // Fails when a lathe still winding in says it cuts at 0% though the bed stops the cut (mutants: the Judge calls
+  // dropped from Hold and from the BeforeCut branch).
+  [Fact]
+  public void The_bed_is_named_from_the_first_moment_of_the_wind_in() {
+    LatheStationTests.Stand s = Shedding("feed-l1");
+    _lathe.Mount(s);
+    PutChips(s, _lathe.Stack("test:other"));
+    _lathe.Turn(s);
+    TestPlayer player = _lathe.Player();
+
+    _lathe.Start(s, player, BlockLathe.TurretControl);
+    Assert.Contains("iiex:lathe-info-bedother", Info(s, player));
+    _lathe.World.FireBlockEntityTicks(0.25f);
+
+    Assert.False(s.Lathe.WoundIn);
+    Assert.Contains("iiex:lathe-info-bedother", Info(s, player));
   }
 
   // Fails when chips of the same code are refused while there is room.
@@ -225,26 +260,20 @@ public class LatheChipsTests : IClassFixture<IiexWorld> {
     Assert.Equal(["iiex:lathe-help-feed"], Lines(s, player, control));
   }
 
-  // Fails when the diagram line shows for a piece with one job, or not for a piece several diagrams choose between (mutant: the diagram test removed).
+  // Fails when the feed line is hidden, or a line beside it tells of the diagram, on a piece several diagrams choose between (mutant: a second turret line).
   [Fact]
-  public void The_diagram_help_shows_only_where_a_diagram_chooses_the_job() {
-    LatheStationTests.Stand one = _lathe.Stood();
-    _lathe.Mount(one);
+  public void A_piece_with_two_jobs_offers_the_feed_line_alone() {
     LatheStationTests.Stand two = _lathe.Stood(
       true,
       LatheStationTests.Job(fixture: "test:blank"),
       LatheStationTests.Job(output: "test:other", fixture: "test:other")
     );
     _lathe.Mount(two);
-    TestPlayer player = _lathe.Player();
 
-    Assert.DoesNotContain(
-      "iiex:lathe-help-diagram",
-      Lines(one, player, BlockLathe.TurretControl)
-    );
-    Assert.Contains(
-      "iiex:lathe-help-diagram",
-      Lines(two, player, BlockLathe.TurretControl)
+    Assert.NotEmpty(two.Lathe.DiagramsNeeded());
+    Assert.Equal(
+      ["iiex:lathe-help-feed"],
+      Lines(two, _lathe.Player(), BlockLathe.TurretControl)
     );
   }
 

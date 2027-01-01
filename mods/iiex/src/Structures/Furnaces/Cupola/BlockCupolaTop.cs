@@ -161,13 +161,7 @@ public partial class BlockCupolaTop : BlockShaftTop, IExBlockDefProvider {
           .CreativeCommon("*-n")
           .HandbookPage("iiex-cupola")
           .Layout("iiex:furnace/cupolatop")
-          .FillerOffsets(
-            Footprint.Derive(
-              CupolaFurnaceLayout.Draw,
-              "iiex:furnace-cupolatop",
-              CupolaFurnaceLayout.Parts
-            )
-          )
+          .FillerOffsets(Footprint)
           .MultiblockLayout(CupolaFurnaceLayout.Draw)
           .Attribute(
             "multiblockOutlineVariant",

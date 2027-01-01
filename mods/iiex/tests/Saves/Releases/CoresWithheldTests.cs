@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -10,6 +9,7 @@ using IronIndustryExpanded.Structures.Furnaces.Cupola;
 using IronIndustryExpanded.Structures.Furnaces.Heating;
 using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
+using IronIndustryExpanded.Structures.Furnaces.SmokeStack;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
@@ -30,6 +30,7 @@ public class CoresWithheldTests {
     typeof(BlockEntityBlastFurnaceCold),
     typeof(BlockEntityCupolaFurnace),
     typeof(BlockEntityPuddlingFurnace),
+    typeof(BlockEntitySmokeStackIntake),
   ];
 
   private static readonly Dictionary<Type, string> Withheld = new() {
@@ -111,12 +112,7 @@ public class CoresWithheldTests {
   [Fact]
   public void No_released_layout_needs_a_withheld_block() {
     (Loaded all, Loaded alpha) = Worlds.Value;
-    string[] released =
-    [
-      .. ReleasedCodes
-        .Read(Path.Combine(RepoPaths.Mod(Domain), "history", "alpha.json"))
-        .Blocks.Where(all.Cells.ContainsKey),
-    ];
+    string[] released = [.. alpha.Codes.Where(all.Cells.ContainsKey)];
     Assert.Superset(
       Shipped.ToHashSet(),
       released

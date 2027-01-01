@@ -66,7 +66,6 @@ public class InputShaftTurnTests {
   // shaper's or the drill's CycleFramesPerTurn set to the clip's length; the lathe's FramesPerNodeTurn doubled).
   [Theory]
   [InlineData("lathe", "cycle", "Shaft2")]
-  [InlineData("shear", "cycle", "Shaft")]
   [InlineData("rollingmill", "cycle", "ShaftDown")]
   [InlineData("nailcutter", "drive", "Shaft")]
   [InlineData("boltcutter", "drive", "PortShaft")]
@@ -82,11 +81,6 @@ public class InputShaftTurnTests {
       "lathe" => FramesPerTurn(
         a => LathePose.TrainFrame(a, 1f),
         (int)LathePose.CycleFrames
-      ),
-      "shear" => FramesPerTurn(
-        a =>
-          ShearCrank.Frame(ShearCrank.Phase(a, 1, BlockEntityShear.CrankRatio)),
-        ShearCrank.Frames
       ),
       "rollingmill" => FramesPerTurn(MillPose.CycleFrame, MillPose.CycleFrames),
       "nailcutter" or "boltcutter" or "riveter" => FramesPerTurn(
@@ -124,6 +118,46 @@ public class InputShaftTurnTests {
       360f,
       DegreesPerFrame(shape, clip, element) * framesPerTurn,
       0.5f
+    );
+  }
+
+  // Fails when the shear's shaft is drawn at another angle than its line's (mutant: the first of TurningRatios 2), or its
+  // clip turns the shaft too.
+  [Theory]
+  [InlineData("shear")]
+  [InlineData("shearmirror")]
+  public void The_shears_shaft_turns_once_for_a_turn_of_the_line(string hand) {
+    var (world, shear, _) = ShearStationTests.Shear(hand: hand);
+    using (world) {
+      shear.DrawTrain(world.World, Probe, 1f);
+
+      Assert.Equal(
+        float.RadiansToDegrees(Probe),
+        MathF.Abs(
+          MathF.IEEERemainder(
+            shear
+              .DrawnMotion()
+              .Offsets.Single(o => o.Element == "Shaft")
+              .Degrees.Z,
+            360f
+          )
+        ),
+        0.01f
+      );
+    }
+    var shape = JObject.Parse(
+      File.ReadAllText(
+        Path.Combine(
+          RepoPaths.Assets("iiex"),
+          "shapes",
+          "forming",
+          hand + ".json"
+        )
+      )
+    );
+    Assert.All(
+      shape["animations"]!.SelectMany(a => a["keyframes"]!),
+      key => Assert.Null(key["elements"]!["Shaft"])
     );
   }
 

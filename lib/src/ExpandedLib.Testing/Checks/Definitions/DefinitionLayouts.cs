@@ -15,7 +15,8 @@ namespace ExpandedLib.Testing;
 public static class DefinitionLayouts {
   /// <summary>The definition's JSON with every <c>layout</c> of <c>attributes</c> and
   /// <c>attributesByType</c> replaced by the <c>fillerOffsets</c>, <c>principalCell</c>, <c>controls</c> and
-  /// <c>moving</c> it stands for, and its elements written into the construction's stages. <c>moving</c> is the
+  /// <c>moving</c> it stands for, and its elements written into the construction's stages
+  /// and the stages of its refits. <c>moving</c> is the
   /// file's own object, its boxes in voxels.</summary>
   /// <remarks>The file is read from the repository's assets. A definition with no layout is returned as its
   /// <c>ToJson</c> gives it. A type's layout fills the construction its <c>entityBehaviorsByType</c> row holds,
@@ -36,30 +37,45 @@ public static class DefinitionLayouts {
   /// <exception cref="LayoutException">The layout fails its load check.</exception>
   /// <exception cref="InvalidOperationException">Two types' layouts draw different elements at one stage,
   /// which one <c>stages</c> table cannot hold.</exception>
-  public static JObject Resolved(JObject definition) {
+  public static JObject Resolved(JObject definition) =>
+    Resolved(definition, []);
+
+  /// <summary><see cref="Resolved(JObject)"/>, each layout read added to <paramref name="read"/>.</summary>
+  internal static JObject Resolved(
+    JObject definition,
+    ICollection<BlockLayouts.Tables> read
+  ) {
     ArgumentNullException.ThrowIfNull(definition);
     var json = (JObject)definition.DeepClone();
     var shared = json["attributes"] as JObject;
-    JArray? sharedStages = Stages(json["entityBehaviors"]);
-    var ownStages = new Dictionary<string, JArray>();
+    JObject? sharedBuild = Build(json["entityBehaviors"]);
+    var ownBuilds = new Dictionary<string, JObject>();
     foreach (
       JProperty row in (json["entityBehaviorsByType"] as JObject)?.Properties()
         ?? []
     )
-      if (Stages(row.Value) is { } own)
-        ownStages[row.Name] = own;
+      if (Build(row.Value) is { } own)
+        ownBuilds[row.Name] = own;
     // The stages as the definition names them: Resolve refuses elements an earlier layout wrote into them.
-    var named = ownStages
-      .Values.Append(sharedStages)
-      .OfType<JArray>()
-      .ToDictionary(s => s, s => (JArray)s.DeepClone());
-    JArray? Named(JArray? stages) =>
-      stages == null ? null : (JArray)named[stages].DeepClone();
+    var named = ownBuilds
+      .Values.Append(sharedBuild)
+      .OfType<JObject>()
+      .ToDictionary(b => b, b => (JObject)b.DeepClone());
+    BlockLayouts.Tables Read(JObject attributes, JObject? build) {
+      JToken? copy = build == null ? null : named[build].DeepClone();
+      BlockLayouts.Tables tables = BlockLayouts.Resolve(
+        attributes,
+        copy?["stages"] as JArray,
+        copy?["refits"] as JArray
+      );
+      read.Add(tables);
+      return tables;
+    }
     if (json["attributesByType"] is JObject byType)
       foreach (JProperty type in byType.Properties()) {
         if (type.Value is not JObject own)
           continue;
-        JArray? stages = ownStages.GetValueOrDefault(type.Name) ?? sharedStages;
+        JObject? build = ownBuilds.GetValueOrDefault(type.Name) ?? sharedBuild;
         var whole = (JObject?)shared?.DeepClone() ?? new JObject();
         // The game's own merge of a type into the shared attributes.
         whole.Merge(own);
@@ -67,16 +83,16 @@ public static class DefinitionLayouts {
           BlockLayouts.ReferenceOf(whole) != null
           && (own["layout"] ?? own["fillerOffsets"]) != null
         )
-          Write(own, BlockLayouts.Resolve(whole, Named(stages)), stages);
+          Write(own, Read(whole, build), build);
       }
     if (shared != null && BlockLayouts.ReferenceOf(shared) != null) {
-      BlockLayouts.Tables tables = BlockLayouts.Resolve(
+      BlockLayouts.Tables tables = Read(
         shared,
-        Named(sharedStages ?? ownStages.Values.FirstOrDefault())
+        sharedBuild ?? ownBuilds.Values.FirstOrDefault()
       );
-      foreach (JArray own in ownStages.Values.Where(o => o != sharedStages))
-        WriteStages(BlockLayouts.Resolve(shared, Named(own)).Asset!, own);
-      Write(shared, tables, sharedStages);
+      foreach (JObject own in ownBuilds.Values)
+        WriteStages(Read(shared, own).Asset!, own);
+      Write(shared, tables, sharedBuild);
     }
     return json;
   }
@@ -84,12 +100,14 @@ public static class DefinitionLayouts {
   private static void Write(
     JObject attributes,
     BlockLayouts.Tables tables,
-    JArray? stages
+    JObject? build
   ) {
     attributes.Remove("layout");
     attributes.Remove("fillerOffsets");
     if (tables.Fillers != null)
       attributes["fillerOffsets"] = tables.Fillers.DeepClone();
+    if (tables.PrincipalFaces != null)
+      attributes["principalAttachFaces"] = tables.PrincipalFaces;
     if (tables.Principal != null) {
       var row = new JObject();
       tables.Principal.WriteTo(row);
@@ -100,13 +118,20 @@ public static class DefinitionLayouts {
     var file = new AssetLocation(tables.Asset!.File);
     if (JObject.Parse(LayoutTexts.Read(file)!)["moving"] is { } moving)
       attributes["moving"] = moving;
-    if (stages != null)
-      WriteStages(tables.Asset!, stages);
+    if (build != null)
+      WriteStages(tables.Asset!, build);
   }
 
-  private static void WriteStages(LayoutAsset asset, JArray stages) {
+  private static void WriteStages(LayoutAsset asset, JObject build) {
     foreach (LayoutStage drawn in asset.Stages) {
-      JToken stage = stages.First(s => (string?)s["name"] == drawn.Name);
+      string? refit = BlockLayouts.RefitOf(drawn.Name);
+      JToken of =
+        refit == null
+          ? build
+          : build["refits"]!.First(r => (string?)r["name"] == refit);
+      string name =
+        refit == null ? drawn.Name : drawn.Name[(refit.Length + 1)..];
+      JToken stage = of["stages"]!.First(s => (string?)s["name"] == name);
       Fill(stage, "addElements", new JArray(drawn.Elements));
       if (drawn.Removes is { Count: > 0 } removes)
         Fill(stage, "removeElements", new JArray(removes));
@@ -121,12 +146,17 @@ public static class DefinitionLayouts {
     stage[key] = elements;
   }
 
-  private static JArray? Stages(JToken? behaviors) =>
+  // The properties of the construction, or null when it has no stages.
+  private static JObject? Build(JToken? behaviors) =>
     (behaviors as JArray)
       ?.FirstOrDefault(b =>
         (string?)b["name"] == nameof(ExRightClickConstructable)
       )
-      ?["properties"]?["stages"] as JArray;
+      ?["properties"]
+      is JObject { } build
+    && build["stages"] is JArray
+      ? build
+      : null;
 
   /// <summary>The text of a layout file of this repository's assets, or null when there is none.</summary>
   internal static string? RepositoryText(AssetLocation location) {

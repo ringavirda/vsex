@@ -20,8 +20,9 @@
   </PropertyGroup>
 
   <!-- The folder of the exlib mod this harness was built beside, read when a consumer's repository holds no exlib
-       assets of its own and its test output holds no exlib folder. -->
-  <ItemGroup>
+       assets of its own and its test output holds no exlib folder. A Release build, which is what ships, names no
+       folder of the build machine. -->
+  <ItemGroup Condition="'$(Configuration)' != 'Release'">
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
       <_Parameter1>ExlibSource</_Parameter1>
       <_Parameter2>$(MSBuildThisFileDirectory)../ExpandedLib/</_Parameter2>

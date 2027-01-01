@@ -568,11 +568,12 @@ public class BlockEntitySandCastingBed : ExBlockEntity, ILiquidMetalSink {
     return ClickAnswer.Taken;
   }
 
-  /// <summary>Spawns what a shake-out gives for every set cell of the bed and empties them; liquid and
-  /// empty cells give nothing. Server only.</summary>
-  public void ShakeOutOnBreak() {
+  /// <summary>What a shake-out gives for every set cell of the bed, each stack with the cell it lies in, the cells
+  /// left as they are; liquid and empty cells give nothing. Empty on the client.</summary>
+  internal List<(ItemStack Stack, BlockPos Cell)> BreakHarvest() {
+    var castings = new List<(ItemStack Stack, BlockPos Cell)>();
     if (Api?.Side != EnumAppSide.Server || Block is not BlockSandCastingBed bed)
-      return;
+      return castings;
     foreach (
       BlockPos cellPos in bed.FootprintPositions(Pos).Prepend(Pos).Distinct()
     ) {
@@ -594,9 +595,9 @@ public class BlockEntitySandCastingBed : ExBlockEntity, ILiquidMetalSink {
           cell.SlagAmount
         )
       )
-        Api.World.SpawnItemEntity(stack, cellPos.ToVec3d().Add(0.5, 0.6, 0.5));
-      cell.ClearContents();
+        castings.Add((stack, cellPos));
     }
+    return castings;
   }
 
   /// <summary>Molten-item code of the only metal the pig impression casts into pigs.</summary>

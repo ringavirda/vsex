@@ -122,6 +122,27 @@ public class ExConfigDocumentTests {
   }
 
   [Fact]
+  public void A_removed_key_stays_out_of_a_section_saved_after_it() {
+    var existing = new JObject {
+      ["smex"] = new JObject {
+        ["Value"] = 1,
+        ["Gone"] = 2,
+        ["Other"] = 3,
+      },
+    };
+    var doc = ExConfigDocument.ForFile(FakeApi(existing), "ex_values.json");
+
+    doc.RemoveKeys("smex", ["gone", "absent"]);
+    doc.RemoveKeys("siex", ["Value"]);
+    doc.SetSection("smex", new Section { Value = 4 });
+
+    JObject smex = doc.GetSection<JObject>("smex")!;
+    Assert.Null(smex["Gone"]);
+    Assert.Equal(3, smex["Other"]!.Value<int>());
+    Assert.False(doc.HasSection("siex"));
+  }
+
+  [Fact]
   public void An_existing_section_is_never_replaced_by_a_legacy_one() {
     var existing = new JObject {
       ["siex"] = new JObject { ["Value"] = 1 },

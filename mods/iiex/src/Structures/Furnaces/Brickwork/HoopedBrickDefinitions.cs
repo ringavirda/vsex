@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using Vintagestory.API.Common;
@@ -69,19 +70,9 @@ public class HoopedBrickDefinitions : IExBlockDefProvider {
           $"{domain}:furnace/{ShapeOf(kind)}",
           rotateY: ExOrientation.AngleFromSide(side)
         );
-    foreach (
-      string kind in new[]
-      {
-        HoopedBrick.Thin,
-        HoopedBrick.ThinCorner,
-        HoopedBrick.ThinPlain,
-      }
-    )
+    foreach (string kind in HoopedBrick.Kinds.Where(HoopedBrick.IsThin))
       foreach (string side in BandedBrick.Sides) {
-        object[] boxes = BandedBrickDefinitions.TurnedBoxes(
-          side,
-          kind == HoopedBrick.ThinCorner ? ThinCornerBoxes : ThinBoxes
-        );
+        object[] boxes = BandedBrickDefinitions.TurnedBoxes(side, BoxesOf(kind));
         def = def.RootKeyByType(
             "collisionboxesByType",
             $"*-{kind}-*-{side}",
@@ -99,8 +90,55 @@ public class HoopedBrickDefinitions : IExBlockDefProvider {
       HoopedBrick.Thin => "hoopedbrickthin",
       HoopedBrick.Plain => "hoopedbrickplain",
       HoopedBrick.ThinPlain => "hoopedbrickthinplain",
-      _ => "hoopedbrickcornerthin",
+      HoopedBrick.ThinCorner => "hoopedbrickcornerthin",
+      HoopedBrick.StepCorner => "hoopedbrickcornerstep",
+      HoopedBrick.Taper1Corner => "hoopedbrickcornertaper1",
+      HoopedBrick.Taper2Corner => "hoopedbrickcornertaper2",
+      _ => $"hoopedbrick{kind}",
     };
+
+  private static (
+    float X1,
+    float Y1,
+    float Z1,
+    float X2,
+    float Y2,
+    float Z2
+  )[] BoxesOf(string kind) =>
+    kind switch {
+      HoopedBrick.Step or HoopedBrick.StepCorner =>
+        BandedBrickDefinitions.Layers(
+          kind == HoopedBrick.StepCorner,
+          BandedBrickDefinitions.Steps
+        ),
+      HoopedBrick.Taper1 or HoopedBrick.Taper1Corner => Lean(
+        kind == HoopedBrick.Taper1Corner,
+        0f
+      ),
+      HoopedBrick.Taper2 or HoopedBrick.Taper2Corner => Lean(
+        kind == HoopedBrick.Taper2Corner,
+        5f
+      ),
+      HoopedBrick.ThinCorner => ThinCornerBoxes,
+      _ => ThinBoxes,
+    };
+
+  // A taper course goes in 5 voxels over its height, from `foot` voxels.
+  private static (
+    float X1,
+    float Y1,
+    float Z1,
+    float X2,
+    float Y2,
+    float Z2
+  )[] Lean(bool corner, float foot) =>
+    BandedBrickDefinitions.Layers(
+      corner,
+      (4, foot),
+      (8, foot + 1.25f),
+      (12, foot + 2.5f),
+      (16, foot + 3.75f)
+    );
 
   private static readonly (
     float X1,

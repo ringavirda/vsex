@@ -259,9 +259,16 @@ public static class StructureFillers {
     IFillerHost principal,
     BlockPos principalPos,
     int angle
+  ) => FootprintCells(principal.FillerOffsets, principalPos, angle);
+
+  /// <summary>As the public overload, for the rows of <paramref name="offsets"/>.</summary>
+  internal static List<FillerCell> FootprintCells(
+    JsonObject? offsets,
+    BlockPos principalPos,
+    int angle
   ) {
     var cells = new List<FillerCell>();
-    foreach (var off in Offsets(principal.FillerOffsets)) {
+    foreach (var off in Offsets(offsets)) {
       Vec3i r = ExOrientation.RotateOffset(off.Offset, angle);
       // Boxes are declared in north orientation; RotateBoxes pivots on (0.5,0.5,0.5).
       Cuboidf[]? boxes =

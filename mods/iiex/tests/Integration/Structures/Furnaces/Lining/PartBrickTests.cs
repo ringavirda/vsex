@@ -152,7 +152,11 @@ public class PartBrickTests {
   [Fact]
   public void An_alpha_cupola_part_reads_as_built_of_tier_1() {
     var world = new TestWorld();
-    var parts = AlphaTrees.All.Where(s => s.Block.Contains("cupola")).ToList();
+    var parts = AlphaTrees
+      .All.Where(s =>
+        s.Release == AlphaTrees.Alpha && s.Block.Contains("cupola")
+      )
+      .ToList();
     Assert.NotEmpty(parts);
 
     foreach (var saved in parts) {

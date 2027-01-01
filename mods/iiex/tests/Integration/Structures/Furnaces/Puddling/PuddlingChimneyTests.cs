@@ -766,6 +766,11 @@ public class PuddlingChimneyTests {
       ),
       standing.Furnace
     );
+    for (int y = 1; y <= 3; y++)
+      standing.Rig.World.PlaceFiller(
+        standing.Rig.Cell(0, y, 0),
+        principal: standing.Furnace.Pos
+      );
     var top = (BlockPuddlingTop)
       standing.Rig.World.World.GetBlock(
         new AssetLocation($"iiex:furnace-puddlingtop-{SideToken(side)}")

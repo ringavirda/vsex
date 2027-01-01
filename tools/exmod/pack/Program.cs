@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Metadata;
+using System.Text;
 using System.Text.RegularExpressions;
 using Cake.Common;
 using Cake.Common.IO;
@@ -285,6 +287,7 @@ public sealed class PackageTask : FrostingTask<BuildContext> {
       File.WriteAllText($"{stageDir}/modinfo.json", source);
 
       LeaveOutLaterReleases(context, project, stageDir);
+      LocalPaths.Refuse(context, stageDir);
 
       context.Zip(
         stageDir,
@@ -346,6 +349,78 @@ public sealed class PackageTask : FrostingTask<BuildContext> {
   private static string GameDependencyOf(string modinfo) {
     Match m = Regex.Match(modinfo, "\"game\"\\s*:\\s*\"([^\"]*)\"");
     return m.Success ? m.Groups[1].Value : "(none)";
+  }
+}
+
+/// <summary>The check that nothing packed names a folder of the machine that built it.</summary>
+public static class LocalPaths {
+  /// <summary>Throws when a file under <paramref name="stageDir"/> holds the path of the repository or of the
+  /// user's home folder, naming each file and path.</summary>
+  public static void Refuse(BuildContext context, string stageDir) {
+    string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    string[] roots = [.. new[] { context.RepoRoot, home }.Select(Pattern).OfType<string>()];
+    string[] faults =
+    [
+      .. Directory
+        .EnumerateFiles(stageDir, "*", SearchOption.AllDirectories)
+        .Order(StringComparer.Ordinal)
+        .SelectMany(file =>
+          Held(file, string.Join('|', roots))
+            .Select(path => $"  {Path.GetRelativePath(stageDir, file)}: {path}")
+        ),
+    ];
+    if (faults.Length > 0)
+      throw new InvalidOperationException(
+        $"{Path.GetFileName(stageDir)}: not zipped, it names folders of this machine:\n"
+          + string.Join('\n', faults)
+          + "\nA project built with DeterministicSourcePaths=true writes none into its dll and pdb."
+      );
+  }
+
+  // Either separator, once or escaped, stands between the segments; null for the root of a drive.
+  private static string? Pattern(string root) {
+    string[] segments = root.Split(['/', '\\'], StringSplitOptions.RemoveEmptyEntries);
+    if (segments.Length == 0 || root.TrimEnd('/', '\\').EndsWith(':'))
+      return null;
+    string path = string.Join(@"[/\\]+", segments.Select(Regex.Escape));
+    return root[0] is '/' or '\\' ? @"[/\\]+" + path : path;
+  }
+
+  private static IEnumerable<string> Held(string file, string roots) {
+    if (roots.Length == 0)
+      return [];
+    byte[] bytes = File.ReadAllBytes(file);
+    bool binary = Path.GetExtension(file).ToLowerInvariant() is ".dll" or ".pdb";
+    // In a binary the byte before a string is its length and can read as a letter.
+    string pattern = binary ? $"(?:{roots})" : $@"(?<![\w.])(?:{roots})(?![\w-])";
+    // A UTF-16 string starts at an even or an odd offset.
+    string[] texts = binary
+      ?
+      [
+        Encoding.UTF8.GetString(bytes),
+        Encoding.Unicode.GetString(bytes),
+        Encoding.Unicode.GetString(bytes, 1, Math.Max(0, bytes.Length - 1)),
+        .. Documents(bytes),
+      ]
+      : [Encoding.UTF8.GetString(bytes)];
+    return texts
+      .SelectMany(t =>
+        Regex.Matches(t, pattern + @"[^\x00-\x1f""<>|\uFFFD]*", RegexOptions.IgnoreCase)
+      )
+      .Select(m => m.Value)
+      .Distinct();
+  }
+
+  // A portable pdb stores the name of a source file in parts, so its bytes never hold the path whole.
+  private static IEnumerable<string> Documents(byte[] bytes) {
+    if (!bytes.AsSpan().StartsWith("BSJB"u8))
+      return [];
+    using var provider = MetadataReaderProvider.FromPortablePdbImage([.. bytes]);
+    MetadataReader reader = provider.GetMetadataReader();
+    return
+    [
+      .. reader.Documents.Select(d => reader.GetString(reader.GetDocument(d).Name)),
+    ];
   }
 }
 
@@ -494,6 +569,7 @@ public sealed class PackageTestingTask : FrostingTask<BuildContext> {
     File.WriteAllText($"{stageDir}/README.txt", BundleReadme);
     context.CopyFile(context.Repo("LICENSE"), $"{stageDir}/LICENSE.txt");
     context.CopyFile(context.Repo("NOTICE"), $"{stageDir}/NOTICE.txt");
+    LocalPaths.Refuse(context, stageDir);
 
     context.Zip(
       stageDir,

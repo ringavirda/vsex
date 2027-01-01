@@ -1,9 +1,5 @@
-Riveted piping is the lighter of the mod's two tiers, bursting above 2.5 atm and
-passing up to 944 L/s of air, enough for a Tub Blast Machine at full stroke twice over. Its valve is the riveted one, a blast gate; both tiers bolt through the same flange. No plain cast segment has a
-recipe; the riveted segments and the cast fittings do.
+Riveted pipe carries the air from your blower to your furnaces, and it's all you need for that. There's also cast pipe, but that one is meant for steam, which comes in a later version. You can join the two kinds in one run. To lay a piece, you need a wrench and one bundle of bolts and nuts, where cast pipe takes two.
 
-Each riveted joint is bolted as it is laid, with 1 Bolts and Nuts, four bolts, where a cast main's joint takes 2.
-
-::shape{file="pipe/riveted/straight.json" views="iso" title="The riveted straight"}
+The straight is the piece you'll use most.
 
 See [[Pipe networks and pressure]].

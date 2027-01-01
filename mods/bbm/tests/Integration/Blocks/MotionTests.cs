@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Numerics;
+using ExpandedLib.Blocks;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry;
 using ExpandedLib.Industry.Helpers;
@@ -40,11 +41,16 @@ public class MotionTests : LoadedTest {
   [InlineData("e", 2.0)]
   [InlineData("s", -2.0)]
   [InlineData("w", -2.0)]
+  [InlineData("n", 2.0, "blowermirror")]
+  [InlineData("e", 2.0, "blowermirror")]
+  [InlineData("s", -2.0, "blowermirror")]
+  [InlineData("w", -2.0, "blowermirror")]
   public void The_drive_shaft_turns_as_the_shaft_outside_does(
     string side,
-    double angle
+    double angle,
+    string hand = "blower"
   ) {
-    var (rig, twin) = Stand(side);
+    var (rig, twin) = Stand(side, hand: hand);
     Turn(rig, twin, angle);
 
     // The outside shaft turns by its angle about the world's +x or +z; the drawn one is keyed about the shape's x,
@@ -160,9 +166,11 @@ public class MotionTests : LoadedTest {
   }
 
   // The first angle read is a turn and a half round, so it must pass for a start and not for a beat.
-  [Fact]
-  public void A_built_blower_puffs_once_for_each_turn_of_the_shaft() {
-    var (rig, twin) = Stand();
+  [Theory]
+  [InlineData("blower")]
+  [InlineData("blowermirror")]
+  public void A_built_blower_puffs_once_for_each_turn_of_the_shaft(string hand) {
+    var (rig, twin) = Stand(hand: hand);
     Turn(rig, twin, 3 * Math.PI);
     World.ClientApi.World.ClearReceivedCalls();
 
@@ -222,6 +230,21 @@ public class MotionTests : LoadedTest {
     if (elements.Length == 0)
       return 0;
     Block block = twin.Server.Block;
+    int all = Vertices(block, elements);
+    return elements.Contains("S5Drive/*")
+      ? all
+        - Vertices(
+          block,
+          [
+            .. ((IUndrawnElements)block)
+              .Undrawn(World.World)
+              .Select(half => $"S5Drive/{half}/*"),
+          ]
+        )
+      : all;
+  }
+
+  private int Vertices(Block block, string[] elements) {
     Shape shape = ExpandedLib.Helpers.ExMeshCache.LoadShape(
       World.ClientApi,
       ExpandedLib.Helpers.ExMeshCache.ShapePathOf(block)
@@ -241,10 +264,17 @@ public class MotionTests : LoadedTest {
   // A blower on its shaft, and its client twin.
   private (DriveTests.Rig, ClientTwin) Stand(
     string side = "n",
-    int? stages = null
+    int? stages = null,
+    string hand = "blower"
   ) {
     World.ClientTesselates = true;
-    var rig = new DriveTests.Rig(World, side, driven: false, stages: stages);
+    var rig = new DriveTests.Rig(
+      World,
+      side,
+      driven: false,
+      stages: stages,
+      hand: hand
+    );
     // The network names each run at its tick.
     rig.Turn();
     ClientTwin twin = ClientTwin.Stand(World, World.GetBlockEntity(rig.Pos)!)[

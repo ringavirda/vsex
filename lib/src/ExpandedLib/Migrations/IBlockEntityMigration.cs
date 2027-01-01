@@ -15,7 +15,9 @@ public interface IBlockEntityMigration {
   /// no block entity.</param>
   /// <param name="newBlockEntity">The just-placed replacement's block entity. Mutate it directly, e.g.
   /// <c>newBlockEntity.FromTreeAttributes(oldState, world)</c> for a verbatim copy.</param>
-  /// <param name="world">The world accessor, for resolving stacks during deserialization.</param>
+  /// <param name="world">The world accessor, for resolving stacks during deserialization. The chunk columns beside
+  /// the block's may not be loaded: a neighbour there reads as air, and
+  /// <see cref="IBlockAccessor.GetChunkAtBlockPos(Vintagestory.API.MathTools.BlockPos)"/> answers null for it.</param>
   void MigrateBlockEntity(
     AssetLocation oldCode,
     AssetLocation newCode,

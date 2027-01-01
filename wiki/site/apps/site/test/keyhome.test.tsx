@@ -85,6 +85,20 @@ describe("KeyHome", () => {
     expect(within(line()).getByRole("link", { name: "Download" })).toHaveAttribute("href", "https://example.org/iiex");
   });
 
+  // Fails if a current mod's home stops showing the warning, or a coming one shows it.
+  it("warns of the game version on a current mod's home alone", () => {
+    const show = (section: "current" | "preview") => {
+      setIndexesForTest([{ ...currentSmex, section }]);
+      return render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [`/${section}/smex/`] })} />);
+    };
+    const view = show("current");
+    expect(document.querySelector(".notice")?.textContent).toContain("Vintage Story 1.23");
+    view.unmount();
+    show("preview");
+    expect(document.querySelector(".key-home")).not.toBeNull();
+    expect(document.querySelector(".notice")).toBeNull();
+  });
+
   // Fails if the line under the title does not lead to the Roadmap page, or shows on a key without one.
   it("links the Roadmap page under the title when the key has it", () => {
     const roadmap = { slug: "Roadmap", title: "Roadmap", html: "<p>stages</p>", headings: [], kind: "wiki" as const };

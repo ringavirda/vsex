@@ -11,12 +11,12 @@ public readonly record struct ShearPiecePlacement(float X, float Y, float Z);
 
 /// <summary>The held piece's seat in the blade nest, and the shear's drive loop's speed.</summary>
 public static class ShearPieceLayout {
-  /// <summary>The nest cell's middle along the blades: the cell west of the principal.</summary>
-  public const float NestCentreX = -8f;
+  /// <summary>The nest cell's middle along the blades: the second cell west of the principal.</summary>
+  public const float NestCentreX = -24f;
 
-  /// <summary>The height of the fixed blade's edge, the top of <c>CutterBottom</c> with its children, which the piece lies on;
-  /// the feed table's top is level with it.</summary>
-  public const float BladeBedY = 9f;
+  /// <summary>The height of the fixed blade's edge, the top of <c>BladeBottomLand</c>, which the piece lies on; the
+  /// stock rest's top is level with it.</summary>
+  public const float BladeBedY = 12.2f;
 
   /// <summary>How far above <see cref="BladeBedY"/> a dropped stack spawns, in blocks.</summary>
   public const float DropRise = 0.04f;
@@ -24,21 +24,21 @@ public static class ShearPieceLayout {
   /// <summary>The height above the principal cell's floor, in blocks, where the shear drops what it hands out.</summary>
   public const float DropY = BladeBedY / 16f + DropRise;
 
-  /// <summary>The middle of the blades' thickness across them: the piece lies across the edge there.</summary>
-  public const float BladeCentreZ = 8.5f;
+  /// <summary>Where the two blades pass each other, across them: the piece is cut there.</summary>
+  public const float BladeCentreZ = 2.75f;
 
   /// <summary>The seat of the held piece: across the fixed blade at the nest.</summary>
   public static ShearPiecePlacement Seat =>
     new(NestCentreX, BladeBedY, BladeCentreZ);
 
   /// <summary>The seat of the held piece on either hand.</summary>
-  /// <param name="mirrored">True for the mirrored hand, whose nest is the cell east of the principal.</param>
+  /// <param name="mirrored">True for the mirrored hand, whose nest is the second cell east of the principal.</param>
   /// <returns><see cref="Seat"/>, reflected across the principal cell's middle for the mirrored hand.</returns>
   public static ShearPiecePlacement SeatOf(bool mirrored) =>
     mirrored ? Seat with { X = 16f - NestCentreX } : Seat;
 
   /// <summary>How far, in voxels, the middle of a piece lies from the fixed blade's edge across the blades: the piece
-  /// rests on the feed table with the length of one product past the edge.</summary>
+  /// rests on the stock rest with the length of one product past the edge.</summary>
   /// <param name="lengthVx">The drawn length of the piece across the blades, in voxels.</param>
   /// <param name="cutsLeft">The cuts the piece still yields; at most 0 for a piece the blades do not cut, which is centred
   /// on the edge.</param>

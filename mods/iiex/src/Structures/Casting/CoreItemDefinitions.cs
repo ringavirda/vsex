@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
+using IronIndustryExpanded.Items;
 using IronIndustryExpanded.Structures.Casting.Patterns;
 
 namespace IronIndustryExpanded.Structures.Casting;
@@ -43,7 +44,7 @@ public class CoreItemDefinitions : IExItemDefProvider {
 
   public static IEnumerable<ExItemDef> Definitions(string domain) {
     foreach (string core in Kinds) {
-      yield return CoreBox(domain, core);
+      yield return CoreBox(domain, core).HiddenIfKit();
       yield return GreenCore(domain, core);
       yield return DryCore(domain, core);
     }

@@ -44,10 +44,6 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
   private static readonly string[] Sequenced =
   [
     Flywheel,
-    "iiex:molten canal (straight, colored brick)",
-    "iiex:molten canal (straight, fire brick)",
-    "iiex:molten canal (bend, colored brick)",
-    "iiex:molten canal (bend, fire brick)",
     "iiex:twin tub blower frame",
   ];
 
@@ -108,18 +104,7 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
   // Fails when a sequence is dropped from workbench.json, or given a second step, another tool or another count.
   [Theory]
   [InlineData(Flywheel)]
-  [InlineData("iiex:molten canal (straight, colored brick)")]
-  [InlineData("iiex:molten canal (straight, fire brick)")]
-  [InlineData("iiex:molten canal (bend, colored brick)")]
-  [InlineData("iiex:molten canal (bend, fire brick)")]
   [InlineData("iiex:twin tub blower frame")]
-  [InlineData("iiex:molten canal (t-junction, colored brick)")]
-  [InlineData("iiex:molten canal (x-junction, fire brick)")]
-  [InlineData("iiex:molten canal (start, colored brick)")]
-  [InlineData("iiex:molten canal (tap, colored brick)")]
-  [InlineData("iiex:molten canal (tap, fire brick)")]
-  [InlineData("iiex:molten canal (slope, colored brick)")]
-  [InlineData("iiex:molten canal (slope, fire brick)")]
   [InlineData("iiex:bedding floor (timber)")]
   [InlineData("iiex:charging box")]
   [InlineData("iiex:small flask")]
@@ -140,31 +125,6 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     Assert.StartsWith("iiex:craftstep-", step.Help);
   }
 
-  // Fails when a canal piece's sequence is dropped from workbench.json: the Craft button then makes it.
-  [Fact]
-  public void Every_canal_piece_has_a_bench_sequence() {
-    string[] pieces =
-    [
-      .. shared
-        .World.World.GridRecipes.Where(r => RecipeDiagram.Of(r) == Canal)
-        .Select(r => r.Name.ToString())
-        .Distinct(),
-    ];
-
-    Assert.Contains("iiex:molten canal (slope, fire brick)", pieces);
-    Assert.All(
-      pieces,
-      name =>
-        Assert.True(
-          CraftSequenceRegistry.Shared.Sequence(
-            BlockEntityWorkbench.Machine,
-            name
-          ) != null,
-          name
-        )
-    );
-  }
-
   private static bool IsMasonryOrPlanks(GridRecipe recipe) =>
     recipe
       .ResolvedIngredients.Where(i => i != null)
@@ -174,6 +134,7 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
           path.Contains("brick", StringComparison.Ordinal)
           || path.Equals("mortar", StringComparison.Ordinal)
           || path.StartsWith("plank-", StringComparison.Ordinal)
+          || path.StartsWith("clay-", StringComparison.Ordinal)
         )
       );
 
@@ -201,15 +162,16 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     Assert.True(unworked.Length == 0, string.Join("; ", unworked));
   }
 
-  // Fails when the slope's sequence is dropped from workbench.json: the Craft button then makes the slope.
+  // Fails when the slope gets a bench sequence: the Craft button then refuses it.
   [Theory]
   [InlineData("iiex:molten canal (slope, colored brick)")]
   [InlineData("iiex:molten canal (slope, fire brick)")]
-  public void The_craft_button_refuses_a_canal_slope_bill(string recipe) {
+  public void The_craft_button_makes_a_canal_slope(string recipe) {
     Placed placed = Bench(1, name: recipe);
 
-    Assert.False(placed.Bench.TryCraft(placed.Player.Player));
-    Assert.Empty(Made(placed.Bench, placed.Player));
+    Assert.True(placed.Bench.TryCraft(placed.Player.Player));
+    ItemStack made = Assert.Single(Made(placed.Bench, placed.Player));
+    Assert.StartsWith("molten-canal-slope-", made.Collectible.Code.Path);
   }
 
   // Fails when a step of the coke oven door's bench sequence is removed or changes its tool, its off hand or its hits: the
@@ -263,23 +225,6 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
         Assert.Equal(2, step.Hits);
       }
     );
-  }
-
-  // Fails when the brick bedding floor's bench step names the hammer again, or another count: the bricks are laid
-  // in mortar with the trowel, and the timber floor stays a hammer step.
-  [Fact]
-  public void The_brick_bedding_floor_is_laid_with_the_trowel() {
-    CraftStep step = Assert.Single(
-      CraftSequenceRegistry
-        .Shared.Sequence(
-          BlockEntityWorkbench.Machine,
-          "iiex:bedding floor (brick)"
-        )!
-        .Steps
-    );
-
-    Assert.Equal("iiex:trowel-*", step.Tool);
-    Assert.Equal(2, step.Hits);
   }
 
   // Fails when a tool a stage or step is worked with has no swing and sound row in workbench.json: the hold then
@@ -393,8 +338,12 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     ];
 
     Assert.True(recipes.Length > 1);
-    foreach (GridRecipe grid in recipes) {
-      Assert.NotNull(RecipeDiagram.Of(grid));
+    Assert.All(recipes, grid => Assert.NotNull(RecipeDiagram.Of(grid)));
+    foreach (
+      GridRecipe grid in recipes.Where(r =>
+        r.Width <= HandGrid.Size && r.Height <= HandGrid.Size
+      )
+    ) {
       Assert.False(
         grid.Matches(
           player.Player,
@@ -741,7 +690,7 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
   }
 
   // Fails when OpenBench takes a wrong-tool refusal as the whole click: a bare or wrong hand on a laid bill
-  // then asks for no window; the hammer the straight's step wants begins it, and asks for none.
+  // then asks for no window; the hammer the charging box's step wants begins it, and asks for none.
   [Theory]
   [InlineData(null, false, true, 1)]
   [InlineData("game:stick", false, true, 1)]
@@ -765,12 +714,12 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     world.Place(pos, block, bench);
     world.Initialize(bench);
     RccFake.Complete(bench);
-    GridRecipe straight = Recipe(Straight);
+    GridRecipe box = Recipe(Box);
     if (laid)
       foreach (
         CraftInput input in bench
           .Orders(world.World)
-          .Single(o => ReferenceEquals(o.Grid, straight))
+          .Single(o => ReferenceEquals(o.Grid, box))
           .Inputs
       ) {
         ItemStack stack = input.Ingredient.ResolvedItemStack.Clone();
@@ -950,13 +899,9 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     Assert.Null(placed.Bench.StepHelp(placed.Player.Player));
   }
 
-  // Fails when the walk stops crafting one of the five at the bench, or the bench loses its station name. The
+  // Fails when the walk stops crafting the blower frame at the bench, or the bench loses its station name. The
   // flywheels' cast parts wait on the burden, K7, so neither is crafted.
   [Theory]
-  [InlineData("iiex:molten canal (straight, colored brick)")]
-  [InlineData("iiex:molten canal (straight, fire brick)")]
-  [InlineData("iiex:molten canal (bend, colored brick)")]
-  [InlineData("iiex:molten canal (bend, fire brick)")]
   [InlineData("iiex:twin tub blower frame")]
   public void The_walk_crafts_each_sequenced_recipe_at_the_bench(string recipe) {
     Assert.Contains(
@@ -975,7 +920,8 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
   private const string Canal = "iiex:diagram-molten-canal";
   private const string Tap = "iiex:molten canal (tap, fire brick)";
   private const string TapOutput = "iiex:molten-canal-tap-fire-s";
-  private const string Straight = "iiex:molten canal (straight, fire brick)";
+  private const string Keyed = "iiex:diagram-ore-beddingfloor";
+  private const string Box = "iiex:charging box";
 
   private BlockEntityWorkbench EmptyBench() {
     TestWorld world = shared.World;
@@ -1035,7 +981,7 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     TestPlayer player = TestPlayer.Create(shared.World);
 
     Assert.Same(tap, bench.LaidRecipe(player.Player));
-    player.Interact(bench.Pos, Hammer(), seconds: 2.2f);
+    Assert.True(bench.TryCraft(player.Player));
 
     ItemStack made = Assert.Single(Made(bench, player));
     Assert.Equal(TapOutput, made.Collectible.Code.ToString());
@@ -1085,7 +1031,7 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     BlockEntityWorkbench bench = Laid(Recipe(Tap), diagrams: 3);
     TestPlayer player = TestPlayer.Create(shared.World);
 
-    player.Interact(bench.Pos, Hammer(), seconds: 2.2f);
+    Assert.True(bench.TryCraft(player.Player));
 
     Assert.Single(Made(bench, player));
 
@@ -1116,11 +1062,11 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
   // Fails when the preview matches outside the bench's mark: the flywheel, which only the bench crafts, then reads as no recipe.
   [Fact]
   public void The_preview_shows_a_sequenced_product() {
-    GridRecipe straight = Recipe(Straight);
-    BlockEntityWorkbench bench = Laid(straight);
+    GridRecipe box = Recipe(Box);
+    BlockEntityWorkbench bench = Laid(box);
     TestPlayer player = TestPlayer.Create(shared.World);
 
-    Assert.Same(straight, bench.LaidRecipe(player.Player));
+    Assert.Same(box, bench.LaidRecipe(player.Player));
     Assert.NotNull(bench.LaidSequence(player.Player));
     Assert.Same(Recipe(Flywheel), Bench(1).Bench.LaidRecipe(player.Player));
   }
@@ -1299,10 +1245,10 @@ public class WorkbenchSequenceTests(WorkbenchSequenceTests.BenchWorld shared)
     Assert.False(bench.Inventory[BlockEntityWorkbench.DiagramSlot].Empty);
   }
 
-  // Fails when TryCraft drops the sequence refusal: the Craft button then makes the canal's straight with no hammer.
+  // Fails when TryCraft drops the sequence refusal: the Craft button then makes the charging box with no hammer.
   [Fact]
   public void The_Craft_button_refuses_a_sequenced_bill() {
-    BlockEntityWorkbench bench = Laid(Recipe(Straight));
+    BlockEntityWorkbench bench = Laid(Recipe(Box));
     TestPlayer player = TestPlayer.Create(shared.World);
 
     Assert.False(bench.TryCraft(player.Player));

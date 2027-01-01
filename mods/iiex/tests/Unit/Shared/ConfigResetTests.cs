@@ -36,15 +36,49 @@ public class ConfigResetTests {
     float? recordedDefault,
     float stored,
     float loaded
+  ) =>
+    Assert.Equal(
+      loaded,
+      Loaded(
+        nameof(IiexConfig.BreastWheelStreamFlow),
+        recordedDefault,
+        stored
+      ).BreastWheelStreamFlow
+    );
+
+  // Fails when a server that never set the shear's strength keeps the 40,000 of 0.7.0, or one that did loses its value
+  // (mutant: ExConfigDefaults.Follow not called, or called for every value).
+  [Theory]
+  [InlineData(null, 40_000f, 10_500f)]
+  [InlineData(40_000f, 40_000f, 10_500f)]
+  [InlineData(40_000f, 60_000f, 60_000f)]
+  [InlineData(10_500f, 40_000f, 40_000f)]
+  public void The_shear_strength_an_earlier_build_wrote_loads_as(
+    float? recordedDefault,
+    float stored,
+    float loaded
+  ) =>
+    Assert.Equal(
+      loaded,
+      Loaded(
+        nameof(IiexConfig.ShearHotStrength),
+        recordedDefault,
+        stored
+      ).ShearHotStrength
+    );
+
+  // The config the live store's settings load from a section that holds `stored` under `key`.
+  private static IiexConfig Loaded(
+    string key,
+    float? recordedDefault,
+    float stored
   ) {
     var section = new JObject {
       ["ConfigVersion"] = "0.7.0-preview.6",
-      [nameof(IiexConfig.BreastWheelStreamFlow)] = stored,
+      [key] = stored,
     };
     if (recordedDefault is { } kept)
-      section["$defaults"] = new JObject {
-        [nameof(IiexConfig.BreastWheelStreamFlow)] = kept,
-      };
+      section["$defaults"] = new JObject { [key] = kept };
     var live =
       (ExConfigRegister<IiexConfig>)
         typeof(IiexValues)
@@ -63,7 +97,7 @@ public class ConfigResetTests {
 
     store.Load(Server(new JObject { [live.ModId] = section }));
 
-    Assert.Equal(loaded, store.Config.BreastWheelStreamFlow);
+    return store.Config;
   }
 
   // Fails when a section holding a removed setting does not load, or loses a value beside it.

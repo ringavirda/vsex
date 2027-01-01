@@ -11,6 +11,11 @@
 
 ### Added
 
+- The box editor has a Faces mode (`Edit: Boxes | Faces`, key A): a click on a square of a cell's outer face turns it in the cell's `attachFaces`. The `op` route takes `toggleAttach`.
+- The box editor draws a door open by the clip that moves its element, when the clip is not named for the control.
+- A layout cell with `emptied` may carry boxes that all start at a refit's stages, and an edit of its boxes keeps the flag while they do.
+- The box editor shows a machine with its refits and edits the boxes of one: a row under the stage slider presses a refit to a stage, an added box stands from that stage and takes the control of the refit's boxes in its cell, and boxes of the machine or of another refit are refused. `Gone from` sets the stage a box is gone at.
+- The `mesh`, `compose` and `pick` routes of `serve` take `built=STAGE[,STAGE]`, the last built stage of each refit by its layout name, and the body of `op` takes `refit`, the refit stage edited.
 - `exlib-shapes answer --spec SPEC [--settings FILE] [--with MODDIR]` answers a question that `questions.json` does not hold, asking the spec again.
 - A shape's record from `exlib-shapes gen` keeps the `--with` folder, and `check` and `show` read the station from the casting machines again.
 - A machine casting's `source` may name a `shape` of its own, such as the item's, and takes its `groups` and part record from it in place of the machine drawing.
@@ -53,6 +58,8 @@
 
 ### Fixed
 
+- A box editor draft of a machine with more than 16 cells came back with boxes under other cells.
+- The box editor's right panel no longer scrolls sideways when a box is chosen.
 - A filling's head, sprue and riser take no share of metal where a set core stands in them.
 - A round run of spokes or teeth is no longer filled between its members: only staves that abut close their wedge, so a wheel's openings keep their sand.
 - A closed pour lays its runner when the sprue stands on no metal of the first piece, where the piece's bounding rectangle covered it, and a gate from one piece to the next starts in the metal of the piece it leaves; a tapered or open outline no longer leaves a sprue or a gate in bare sand.

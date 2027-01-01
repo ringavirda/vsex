@@ -1,3 +1,4 @@
+using ExpandedLib.Helpers;
 using ProtoBuf;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -40,8 +41,11 @@ internal sealed class MegablockStandModSystem : ModSystem {
   // How often the button and the held block are read, in milliseconds.
   private const int FrameMs = 20;
 
+  /// <summary>The client's control; null on a server.</summary>
+  internal MegablockStandControl? Control { get; set; }
+
   public override void StartClientSide(ICoreClientAPI api) {
-    var control = new MegablockStandControl(
+    MegablockStandControl control = Control = new MegablockStandControl(
       api.Network.RegisterChannel(ChannelName)
         .RegisterMessageType<MegablockStandAsk>()
     );

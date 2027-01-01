@@ -525,6 +525,14 @@ section {
   gap: 10px;
   align-items: center;
 }
+.upgraderow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.upgraderow.forced {
+  opacity: 0.6;
+}
 .slider {
   position: relative;
   height: 34px;
@@ -636,13 +644,13 @@ table.geo th {
   color: #8a93a0;
   text-align: left;
   font-size: 11px;
-  padding: 2px 4px;
+  padding: 2px 3px;
 }
 table.geo td {
-  padding: 2px 4px;
+  padding: 2px 3px;
 }
 table.geo input {
-  width: 46px;
+  width: 36px;
   text-align: right;
   appearance: textfield;
   -moz-appearance: textfield;

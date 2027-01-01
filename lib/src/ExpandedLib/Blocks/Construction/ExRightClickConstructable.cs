@@ -50,6 +50,7 @@ public class ExRightClickConstructable
       : null;
 
   private readonly ExRightClickConstruction rcc = new();
+  private readonly RefitBuilds refits = new();
   private float brokenDropsRatio = 1f;
   private string[]? brokenDropsLost;
   private IReadOnlyDictionary<string, string> paidBindings =
@@ -59,7 +60,7 @@ public class ExRightClickConstructable
   /// <summary>The block's shape with the elements of the stages built so far selected.</summary>
   public CompositeShape shape { get; protected set; }
 
-  /// <summary>Whether every stage is built.</summary>
+  /// <summary>Whether every stage of the base build is built; no refit counts.</summary>
   public bool IsComplete => rcc.CurrentCompletedStage == rcc.Stages.Length - 1;
 
   /// <summary>Whether no stage past the placed one is built; true too where the placed one is the only
@@ -95,7 +96,9 @@ public class ExRightClickConstructable
   int IStoredCodeHolder.RelocateStored(
     System.Func<string, string?> code,
     System.Func<ItemStack, ItemStack?> stack
-  ) => rcc.RelocateStored(code);
+  ) =>
+    rcc.RelocateStored(code)
+    + refits.All.Sum(b => b.Construction.RelocateStored(code));
 
   /// <summary>The variant stored under <paramref name="key"/>, by a paid stage's wildcard or by
   /// <see cref="StoreVariant"/>.</summary>
@@ -119,10 +122,17 @@ public class ExRightClickConstructable
   public event Action<CompositeShape>? OnShapeChanged;
 
   /// <summary>Whether one of the next stage's materials takes <paramref name="held"/>, whether or not
-  /// the stage also names a tool.</summary>
+  /// the stage also names a tool, or on a finished machine one of the open refit's next stage that names no
+  /// tool.</summary>
   /// <param name="held">The stack in the player's active hotbar slot.</param>
-  /// <returns>False when construction is complete or the next stage names no material.</returns>
-  public bool NextStageTakesBlock(ItemStack held) => rcc.NextStageTakes(held);
+  /// <returns>False when neither the build nor an open refit has a next stage with such a material.</returns>
+  public bool NextStageTakesBlock(ItemStack held) =>
+    rcc.NextStageTakes(held)
+    || (
+      IsFinished
+      && refits.Open is { Next.Tool: null } open
+      && open.Construction.NextStageTakes(held)
+    );
 
   /// <summary>Whether a click by <paramref name="player"/> would find the next stage's materials: their
   /// hotbar covers it, or they are creative and hold Ctrl. Takes nothing and shows nothing; the stage's
@@ -131,6 +141,22 @@ public class ExRightClickConstructable
   /// <returns>False when the materials are short or every stage is built.</returns>
   public bool HotbarPaysNextStage(IPlayer player) =>
     Billing(player, () => rcc.HotbarPaysNextStage(player));
+
+  /// <summary>Whether a click by <paramref name="player"/> on an unfinished structure is meant for its next
+  /// stage: the hand holds the tool the stage names, or the player is creative and holds Ctrl. The materials are
+  /// not asked.</summary>
+  /// <param name="player">The clicking player.</param>
+  /// <returns>False when no required stage is left, or the stage names no tool.</returns>
+  internal bool PaysByHand(IPlayer player) =>
+    !IsFinished
+    && (
+      HoldsCreativeCtrl(player)
+      || (
+        rcc.Stages[rcc.CurrentCompletedStage + 1].Tool is { } tool
+        && player.InventoryManager?.ActiveHotbarSlot?.Itemstack is { } held
+        && WildcardUtil.Match(tool, held.Collectible.Code.ToString())
+      )
+    );
 
   /// <summary>Set by a block entity that draws the built elements in its own
   /// <c>OnTesselation</c>, so this behavior adds no mesh of its own.</summary>
@@ -142,23 +168,421 @@ public class ExRightClickConstructable
   /// stored key in one variant only.</summary>
   public System.Func<IPlayer, BlockSelection, bool>? OnAttemptConstruct;
 
+  #region Refits
+
+  /// <summary>The refits the block declares, in order; empty for a machine with none.</summary>
+  public IReadOnlyList<ExRefit> Refits => [.. refits.All.Select(b => b.Refit)];
+
+  /// <summary>The refit marked or begun, at most one; null for none.</summary>
+  public ExRefit? OpenRefit => refits.Open?.Refit;
+
+  /// <summary>How far the refit <paramref name="name"/> is built; <see cref="ExRefitState.None"/> for any name
+  /// until the block entity is initialised, a tree read before that included.</summary>
+  /// <param name="name">An <see cref="ExRefit.Name"/> of <see cref="Refits"/>.</param>
+  /// <exception cref="ArgumentException">The block declares no such refit.</exception>
+  public ExRefitState RefitStateOf(string name) => refits.StateOf(name);
+
+  /// <summary>The payments of the refit <paramref name="name"/>: its stage 1 is stage 1 here and stage 0 is empty.</summary>
+  /// <exception cref="ArgumentException">The block declares no such refit.</exception>
+  internal ExRightClickConstruction RefitConstruction(string name) =>
+    refits.Of(name).Construction;
+
+  internal IReadOnlyDictionary<string, ExRefitState> RefitStates =>
+    refits.All.ToDictionary(b => b.Refit.Name, b => b.State);
+
+  /// <summary>The built stages of the base and of every refit; <see cref="CurrentCompletedStage"/> while no
+  /// refit is begun.</summary>
+  internal int BuiltKey => refits.KeyOver(rcc.CurrentCompletedStage);
+
+  /// <summary>The number of stages of the refit <paramref name="name"/> that are paid, 0 when it is only
+  /// marked or not marked.</summary>
+  /// <param name="name">An <see cref="ExRefit.Name"/> of <see cref="Refits"/>.</param>
+  /// <exception cref="ArgumentException">The block declares no such refit.</exception>
+  public int RefitStagesBuilt(string name) =>
+    refits.Of(name).Construction.CurrentCompletedStage;
+
+  /// <summary>Why the refit <paramref name="name"/> cannot be marked now: the machine unfinished or broken
+  /// down, another refit open, its slot taken, its need missing, a cell it adds not free, or the machine or
+  /// such a cell in a claim <paramref name="player"/> may not build in.</summary>
+  /// <param name="name">An <see cref="ExRefit.Name"/> of <see cref="Refits"/>.</param>
+  /// <param name="player">The player who would mark it; null asks no claim.</param>
+  /// <returns><see cref="ClickAnswer.Refused"/>, its argument the <see cref="ExRefit"/> that stands against it
+  /// where the line names one; <see cref="ClickAnswer.Pass"/> when it can be marked.</returns>
+  /// <exception cref="ArgumentException">The block declares no such refit.</exception>
+  public ClickAnswer RefitRefusal(string name, IPlayer? player = null) {
+    ExRefit wanted = refits.Of(name).Refit;
+    if (!IsFinished)
+      return ClickAnswer.Refused("exlib-refit-unfinished");
+    if (NeedsMending)
+      return ClickAnswer.Refused("exlib-refit-broken");
+    if (refits.Open is { } open)
+      return ClickAnswer.Refused("exlib-refit-open", open.Refit);
+    if (
+      refits
+        .All.FirstOrDefault(b => b.Marked && b.Refit.Slot == wanted.Slot)
+        ?.Refit is { } held
+    )
+      return held.ComesOff && held != wanted
+        ? ClickAnswer.Refused("exlib-refit-slot", held)
+        : ClickAnswer.Refused("exlib-refit-has", held);
+    if (
+      wanted.Need != null
+      && refits.Of(wanted.Need) is { State: not ExRefitState.Complete } need
+    )
+      return ClickAnswer.Refused("exlib-refit-need", need.Refit);
+    if (
+      RefitAdds(name) is { Count: > 0 } added
+      && StructureFillers.RefusingCells(Api.World, added).Count > 0
+    )
+      return ClickAnswer.Refused("exlib-refit-room");
+    return player != null && RefitClaimedAgainst(player, name)
+      ? ClickAnswer.Refused("exlib-refit-claimed")
+      : ClickAnswer.Pass;
+  }
+
+  /// <summary>The cells the refit <paramref name="name"/> adds that no other refit holds.</summary>
+  internal List<FillerCell> RefitAdds(string name) =>
+    RefitCells.Wanted(Block, this, Pos, name);
+
+  private bool NeedsMending =>
+    Blockentity is IRefitHost { RefitNeedsMending: true };
+
+  private bool RefitClaimedAgainst(IPlayer player, string name) =>
+    RefitAdds(name)
+      .Select(c => c.Pos)
+      .Prepend(Pos)
+      .Any(cell =>
+        Api.World.Claims.TestAccess(
+          player,
+          cell,
+          EnumBlockAccessFlags.BuildOrBreak
+        ) != EnumWorldAccessResponse.Granted
+      );
+
+  /// <summary>Marks the refit <paramref name="name"/> when <see cref="RefitRefusal"/> has nothing against
+  /// it, and marks the block entity dirty. The machine goes on working until the first stage is
+  /// paid.</summary>
+  /// <param name="name">An <see cref="ExRefit.Name"/> of <see cref="Refits"/>.</param>
+  /// <param name="player">The player who marks it; null asks no claim.</param>
+  /// <returns>The refusal, nothing changed; <see cref="ClickAnswer.Taken"/> when marked.</returns>
+  /// <exception cref="ArgumentException">The block declares no such refit.</exception>
+  public ClickAnswer MarkRefit(string name, IPlayer? player = null) {
+    if (RefitRefusal(name, player) is { Handled: true } refusal)
+      return refusal;
+    refits.Of(name).Marked = true;
+    Blockentity.MarkDirty(true);
+    return ClickAnswer.Taken;
+  }
+
+  /// <summary>Takes the mark off the refit <paramref name="name"/> and marks the block entity
+  /// dirty.</summary>
+  /// <param name="name">An <see cref="ExRefit.Name"/> of <see cref="Refits"/>.</param>
+  /// <returns>False, nothing changed, when it is not marked or a stage of it is paid.</returns>
+  /// <exception cref="ArgumentException">The block declares no such refit.</exception>
+  public bool UnmarkRefit(string name) {
+    RefitBuild build = refits.Of(name);
+    if (build.State != ExRefitState.Marked)
+      return false;
+    build.Marked = false;
+    Blockentity.MarkDirty(true);
+    return true;
+  }
+
+  /// <summary>The refit <paramref name="held"/> is the diagram of; null for none.</summary>
+  internal ExRefit? RefitOfDiagram(CollectibleObject? held) =>
+    held?.Code?.ToString() is { } code
+      ? refits.All.FirstOrDefault(b => b.Refit.Diagram == code)?.Refit
+      : null;
+
+  /// <summary>Whether <paramref name="refit"/> is shown on the machine while its diagram is held: the machine
+  /// finished and no stage of the refit paid.</summary>
+  internal bool ShowsRefit(ExRefit refit) =>
+    IsFinished
+    && RefitStateOf(refit.Name) is ExRefitState.None or ExRefitState.Marked;
+
+  /// <summary>The elements the stages of <paramref name="refit"/> leave added, as the machine draws them;
+  /// null when it adds none. The same instance is returned until the paid textures change.</summary>
+  internal MeshData? RefitMesh(ICoreClientAPI capi, ExRefit refit) {
+    string[] added = ExRightClickConstruction.ShapeElementsThrough(
+      refit.Stages,
+      refit.Stages.Length
+    );
+    PaidTextures now = paid;
+    return added.Length == 0
+      ? null
+      : ExMeshCache.GetOrCreate(
+        capi,
+        Block,
+        $"refit|{refit.Name}|{now.Key}",
+        () => BuildShape(capi.Tesselator, added, now)
+      );
+  }
+
+  private static CollectibleObject? HeldBy(IPlayer? player) =>
+    player?.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Collectible;
+
+  /// <summary>Marks <paramref name="refit"/> or takes its mark off, on the server only; the client gives the
+  /// same answer and changes nothing.</summary>
+  /// <returns><see cref="ClickAnswer.Pass"/> once a stage of it is paid and it is not complete, and for a creative
+  /// player who holds Ctrl to pay the marked refit.</returns>
+  internal ClickAnswer ClickDiagram(ExRefit refit, IPlayer player) {
+    ExRefitState state = RefitStateOf(refit.Name);
+    if (
+      state == ExRefitState.Begun
+      || (state == ExRefitState.Marked && HoldsCreativeCtrl(player))
+    )
+      return ClickAnswer.Pass;
+    ClickAnswer refusal =
+      state != ExRefitState.Marked ? RefitRefusal(refit.Name, player)
+      : RefitClaimedAgainst(player, refit.Name)
+        ? ClickAnswer.Refused("exlib-refit-claimed")
+      : ClickAnswer.Pass;
+    if (refusal.Handled)
+      return refusal;
+    if (Api.Side == EnumAppSide.Server) {
+      if (state == ExRefitState.Marked)
+        UnmarkRefit(refit.Name);
+      else
+        MarkRefit(refit.Name, player);
+    }
+    return ClickAnswer.Taken;
+  }
+
+  /// <summary>Whether a click by <paramref name="player"/> is the open refit's: the hand holds the tool
+  /// its next stage names, or a material of a stage that names none, or the player is creative and holds Ctrl. Any other click stays the machine's.</summary>
+  internal bool RefitTakesClick(IPlayer player) {
+    if (!IsFinished || refits.Open is not { } open)
+      return false;
+    if (HoldsCreativeCtrl(player))
+      return true;
+    ItemStack? held = player.InventoryManager?.ActiveHotbarSlot?.Itemstack;
+    ExConstructionStage next = open.Next;
+    return next.Tool != null
+      ? held != null
+        && WildcardUtil.Match(next.Tool, held.Collectible.Code.ToString())
+      : held != null && open.Construction.NextStageTakes(held);
+  }
+
+  /// <summary>Whether the machine's controls and rules are asked before the open refit about a click
+  /// <see cref="RefitTakesClick"/> gives it: the host holds the work, or the refit is only marked and
+  /// <paramref name="player"/> cannot pay its first stage.</summary>
+  internal bool RefitStandsBack(IPlayer player) =>
+    refits.Open is { } open
+    && (
+      HeldBy(open, open.Next) != null
+      || (
+        open.State == ExRefitState.Marked
+        && !open.Construction.HandsPayNextStage(player)
+      )
+    );
+
+  private string? HeldBy(RefitBuild build, ExConstructionStage stage) =>
+    NeedsMending
+      ? Lang.Get(ExlibLang.IngameerrorExlibRefitBroken)
+      : (Blockentity as IRefitHost)?.RefitHeldBy(build.Refit, stage);
+
+  // The refit a sneaking click with the player's hand is about: the one begun, else the complete one it
+  // takes off, else one that names the tool and says why not. None while a refit is only marked.
+  private RefitBuild? ComingOff(IPlayer player) {
+    if (!IsFinished)
+      return null;
+    ItemStack? held = player.InventoryManager?.ActiveHotbarSlot?.Itemstack;
+    bool Matches(string? tool) =>
+      tool == null
+        ? held == null
+        : held != null
+          && WildcardUtil.Match(tool, held.Collectible.Code.ToString());
+    bool Named(RefitBuild build) =>
+      Matches(build.Last.Tool)
+      || (
+        build.Last.Tool != null
+        && held != null
+        && build.Refit.Stages.Any(s => s.Tool != null && Matches(s.Tool))
+      );
+    if (refits.Open is { } open)
+      return open.State == ExRefitState.Begun && Named(open) ? open : null;
+    return refits
+      .All.Reverse()
+      .Where(b =>
+        b.State == ExRefitState.Complete
+        && (b.Refit.ComesOff ? Named(b) : held != null && Matches(b.Last.Tool))
+      )
+      .OrderBy(b => !Matches(b.Last.Tool))
+      .ThenBy(b => !b.Refit.ComesOff)
+      .ThenBy(b => NeededBy(b) != null)
+      .FirstOrDefault();
+  }
+
+  private ExRefit? NeededBy(RefitBuild build) =>
+    refits
+      .All.FirstOrDefault(b => b.Marked && b.Refit.Need == build.Refit.Name)
+      ?.Refit;
+
+  private ClickAnswer TakeBackRefusal(RefitBuild build, IPlayer player) {
+    if (build.State == ExRefitState.Complete && !build.Refit.ComesOff)
+      return ClickAnswer.Refused("exlib-refit-stays", build.Refit);
+    if (NeededBy(build) is { } by)
+      return ClickAnswer.Refused(
+        by.ComesOff ? "exlib-refit-slot" : "exlib-refit-stays",
+        by
+      );
+    return RefitClaimedAgainst(player, build.Refit.Name)
+      ? ClickAnswer.Refused("exlib-refit-claimed")
+      : ClickAnswer.Pass;
+  }
+
+  /// <summary>Whether a sneaking click by <paramref name="player"/> is about taking a refit's stage back,
+  /// refused or not, and so pays none.</summary>
+  internal bool TakesBack(IPlayer player) => ComingOff(player) != null;
+
+  /// <summary>Whether <see cref="TakeBack"/> is asked before the machine's controls and rules: a refit is
+  /// begun and the host does not hold the work.</summary>
+  internal bool TakesBackFirst(IPlayer player) =>
+    ComingOff(player) is { State: ExRefitState.Begun } build
+    && HeldBy(build, build.Last) == null;
+
+  /// <summary>Takes the last paid stage of a refit back for a sneaking click with the tool it was paid with, an
+  /// empty hand for a stage that names none: of the refit begun, or of a complete one that comes off. The
+  /// state changes on the server only; the client gives the same answer.</summary>
+  /// <returns><see cref="ClickAnswer.Pass"/> when the hand holds no tool of such a refit. A refusal of the host
+  /// or for a missing tool is <see cref="ClickAnswer.Taken"/>, its line shown by the client.</returns>
+  internal ClickAnswer TakeBack(IPlayer player) {
+    if (ComingOff(player) is not { } build)
+      return ClickAnswer.Pass;
+    if (TakeBackRefusal(build, player) is { Handled: true } refusal)
+      return refusal;
+    if (HeldBy(build, build.Last) is { } held) {
+      (Api as ICoreClientAPI)?.TriggerIngameError(this, "refitheld", held);
+      return ClickAnswer.Taken;
+    }
+    if (
+      !build.Construction.HoldsTools(
+        build.Last,
+        player.Entity,
+        player.Entity.RightHandItemSlot
+      )
+    )
+      return ClickAnswer.Taken;
+    bool wasWhole = build.State == ExRefitState.Complete;
+    build.Construction.TakeLastStage(player);
+    if (Api.Side != EnumAppSide.Server)
+      return ClickAnswer.Taken;
+    build.Marked = build.Construction.CurrentCompletedStage > 0;
+    StageChanged(player, wasWhole);
+    return ClickAnswer.Taken;
+  }
+
+  private void PayRefit(IPlayer byPlayer) {
+    RefitBuild open = refits.Open!;
+    if (HeldBy(open, open.Next) is { } held) {
+      (Api as ICoreClientAPI)?.TriggerIngameError(this, "refitheld", held);
+      return;
+    }
+    if (RefitClaimedAgainst(byPlayer, open.Refit.Name)) {
+      (Api as ICoreClientAPI)?.TriggerIngameError(
+        this,
+        "refitclaimed",
+        Lang.Get(ExlibLang.IngameerrorExlibRefitClaimed)
+      );
+      return;
+    }
+    int paidStages = open.Construction.CurrentCompletedStage;
+    if (
+      paidStages == 0
+      && RefitAdds(open.Refit.Name) is { Count: > 0 } wanted
+      && !StructureFillers.CanPlace(Api.World, wanted, byPlayer)
+    ) {
+      (Api as ICoreClientAPI)?.TriggerIngameError(
+        this,
+        "refitroom",
+        Lang.Get(ExlibLang.IngameerrorExlibRefitRoom)
+      );
+      return;
+    }
+    int from = BuiltKey;
+    int to = StagePoint.With(
+      from,
+      System.Array.IndexOf(refits.All, open),
+      paidStages + 1
+    );
+    if (
+      EntityInTheWay(from, to)
+      || !AdmitsOneMaterial(open.Construction, byPlayer)
+      || !open.Construction.OnInteract(
+        byPlayer.Entity,
+        byPlayer.Entity.RightHandItemSlot
+      )
+    )
+      return;
+    StageChanged(byPlayer, open.State == ExRefitState.Complete);
+  }
+
+  // After every stage of a refit `player` paid or took back; `turned` when that made the refit complete or undid it.
+  private void StageChanged(IPlayer player, bool turned) {
+    UpdateShape();
+    RefitCells.Lay(Api.World, Block, Pos, player);
+    if (turned)
+      RefitCells.Tell(Api.World, Block, Pos);
+    Blockentity.MarkDirty(true);
+  }
+
+  /// <summary>What stands at each stage of each refit over the finished base build, in the order of
+  /// <see cref="BuiltElements"/>, for the meshes made ahead. The refits it needs stand with it, and those complete now
+  /// in other slots.</summary>
+  internal IEnumerable<ExConstructionStage[]> RefittedStages() {
+    foreach (RefitBuild build in refits.All) {
+      var needed = new HashSet<string>();
+      string? need = build.Refit.Need;
+      while (need != null && needed.Add(need))
+        need = refits.Of(need).Refit.Need;
+      for (int count = 1; count <= build.Refit.Stages.Length; count++)
+        yield return
+        [
+          .. rcc.Stages,
+          .. refits.All.SelectMany(b =>
+            b == build ? b.Refit.Stages.Take(count)
+            : needed.Contains(b.Refit.Name)
+            || (
+              b.State == ExRefitState.Complete
+              && b.Refit.Slot != build.Refit.Slot
+            )
+              ? b.Refit.Stages
+            : []
+          ),
+        ];
+    }
+  }
+
+  // Base first, then the refits as declared: a later one may remove what an earlier one added.
+  private string[] BuiltElements() {
+    ExConstructionStage[] built =
+    [
+      .. rcc.Stages.Take(rcc.CurrentCompletedStage + 1),
+      .. refits.All.SelectMany(b => b.Built),
+    ];
+    return ExRightClickConstruction.ShapeElementsThrough(built, built.Length);
+  }
+
+  #endregion
+
   /// <summary>Whether construction gates production, read from the <c>gatesProduction</c> JSON
   /// property (default true).</summary>
   public bool GatesProduction { get; private set; } = true;
 
   /// <summary>Ready once construction is complete, or always when <see cref="GatesProduction"/>
-  /// opts out.</summary>
-  public bool IsReadyToProduce => !GatesProduction || IsComplete;
+  /// opts out; never while a refit is begun and not complete.</summary>
+  public bool IsReadyToProduce =>
+    (!GatesProduction || IsComplete) && !refits.Begun;
 
   /// <summary>Stops the production tick while unfinished, unless <see cref="GatesProduction"/>
-  /// opts out.</summary>
-  public bool StopsProductionWhenNotReady => GatesProduction;
+  /// opts out, and always while a refit is begun and not complete.</summary>
+  public bool StopsProductionWhenNotReady => GatesProduction || refits.Begun;
 
-  /// <summary>Hidden for a control in the block's <c>controls</c> table whose <c>Stage</c> is above
-  /// <see cref="CurrentCompletedStage"/>; null for every other id.</summary>
+  /// <summary>Hidden for a control in the block's <c>controls</c> table whose <c>Stage</c>, of the base
+  /// or of a refit, is not built; null for every other id.</summary>
   public ControlState? StateOf(string controlId) =>
     BlockControls.Find(Blockentity.Block, controlId) is { } control
-    && control.Stage > CurrentCompletedStage
+    && !StagePoint.Reached(control.Stage, BuiltKey)
       ? ControlState.Hidden
       : null;
 
@@ -169,8 +593,10 @@ public class ExRightClickConstructable
   }
 
   /// <summary>Reads <c>brokenDropsRatio</c>, <c>brokenDropsLost</c>, <c>gatesProduction</c>,
-  /// <c>paidTextures</c> and <c>stages</c> from
+  /// <c>paidTextures</c>, <c>stages</c> and <c>refits</c> from
   /// <paramref name="properties"/>.</summary>
+  /// <exception cref="InvalidOperationException">The stages or the refits break a rule of
+  /// theirs.</exception>
   public override void Initialize(ICoreAPI api, JsonObject properties) {
     base.Initialize(api, properties);
     brokenDropsRatio = properties["brokenDropsRatio"].AsFloat(1f);
@@ -192,6 +618,15 @@ public class ExRightClickConstructable
       "Block " + Block.Code
     );
     rcc.ExtraStacks = KeyStacks;
+    refits.Bind(
+      BlockLayouts.FillRefits(
+        Block,
+        properties["refits"].AsObject<ExRefit[]>(null) ?? []
+      ),
+      api,
+      () => Pos.ToVec3d().Add(0.5, 0.5, 0.5),
+      "Block " + Block.Code
+    );
     RefreshPaidTextures();
     UpdateShape();
   }
@@ -232,6 +667,7 @@ public class ExRightClickConstructable
         Type = EnumItemClass.Item,
         Code = new AssetLocation(fastener),
         Quantity = count,
+        Name = HandAssemblyServer.FastenerName(Api.World, fastener, count),
       };
       ingredient.Resolve(Api.World, "key of " + Block.Code);
       stacks.Add(ingredient);
@@ -252,36 +688,78 @@ public class ExRightClickConstructable
         continue;
       if (creative)
         record.SetFree(joint.End, true);
-      else if (
-        Api.World.GetItem(new AssetLocation(joint.Spec.Fastener)) is { } item
-      )
-        record.SetFastener(joint.End, new ItemStack(item, joint.Spec.PerJoint));
+      else if (TakeKey(rcc.PaidExtras, joint.Spec) is { } key)
+        record.SetFastener(joint.End, key);
       record.Blockentity.MarkDirty();
     }
+  }
+
+  // One joint's fasteners out of what the stage was paid with, of one kind where one covers the joint.
+  private static ItemStack? TakeKey(List<ItemStack> paid, HandAssemblySpec spec) {
+    List<ItemStack> fitting =
+    [
+      .. paid.Where(s =>
+        WildcardUtil.Match(spec.Fastener, s.Collectible.Code.ToString())
+      ),
+    ];
+    if (
+      (
+        fitting.Find(s => s.StackSize >= spec.PerJoint)
+        ?? fitting.FirstOrDefault()
+      )
+      is not { } first
+    )
+      return null;
+    ItemStack key = first.Clone();
+    key.StackSize = spec.PerJoint;
+    int left = spec.PerJoint;
+    foreach (ItemStack stack in fitting.OrderBy(s => s == first ? 0 : 1)) {
+      int part = System.Math.Min(left, stack.StackSize);
+      stack.StackSize -= part;
+      left -= part;
+    }
+    paid.RemoveAll(s => s.StackSize <= 0);
+    return key;
   }
 
   private void RefreshPaidTextures() =>
     paid =
       paidBindings.Count == 0
         ? PaidTextures.None
-        : PaidTextures.Of(paidBindings, rcc.StoredWildCards, Block);
+        : PaidTextures.Of(paidBindings, StoredByAll(), Block);
 
-  private bool AdmitsOneMaterial(IPlayer byPlayer, BlockSelection blockSel) {
-    if (rcc.CurrentCompletedStage >= rcc.Stages.Length - 1)
+  // The base build's own first, then each refit's as declared, for the keys not stored before it.
+  private Dictionary<string, string> StoredByAll() {
+    var all = new Dictionary<string, string>(rcc.StoredWildCards);
+    foreach (RefitBuild build in refits.All)
+      foreach ((string key, string value) in build.Construction.StoredWildCards)
+        all.TryAdd(key, value);
+    return all;
+  }
+
+  private static bool HoldsCreativeCtrl(IPlayer player) =>
+    player.WorldData.CurrentGameMode == EnumGameMode.Creative
+    && player.Entity.Controls.CtrlKey;
+
+  private bool AdmitsOneMaterial(IPlayer byPlayer, BlockSelection blockSel) =>
+    AdmitsOneMaterial(rcc, byPlayer);
+
+  private bool AdmitsOneMaterial(
+    ExRightClickConstruction paidInto,
+    IPlayer byPlayer
+  ) {
+    if (paidInto.CurrentCompletedStage >= paidInto.Stages.Length - 1)
       return true;
-    if (
-      byPlayer.WorldData.CurrentGameMode == EnumGameMode.Creative
-      && byPlayer.Entity.Controls.CtrlKey
-    )
+    if (HoldsCreativeCtrl(byPlayer))
       return true;
-    ExConstructionIngredient[]? required = rcc.Stages[
-      rcc.CurrentCompletedStage + 1
-    ].RequireStacks;
+    ExConstructionIngredient[]? required = paidInto
+      .Stages[paidInto.CurrentCompletedStage + 1]
+      .RequireStacks;
     if (required == null)
       return true;
     var ingredients = new List<ExConstructionIngredient>();
     foreach (ExConstructionIngredient ingredient in required) {
-      ExConstructionIngredient filled = rcc.Filled(ingredient);
+      ExConstructionIngredient filled = paidInto.Filled(ingredient);
       filled.Resolve(Api.World, "construction stage of " + Block.Code);
       ingredients.Add(filled);
     }
@@ -303,8 +781,8 @@ public class ExRightClickConstructable
   /// <summary>Pays the next stage from the player's hotbar when <see cref="OnAttemptConstruct"/> admits it, then
   /// updates <see cref="shape"/> and marks the block entity dirty. A stage that names a tool is paid by the click
   /// with the tool in hand (<see cref="ExRightClickConstruction.OnInteract"/>). Prevents the default handling,
-  /// except where the click passes, as on a finished <see cref="IClickPipelineHost"/>.</summary>
-  /// <remarks>A stage with <see cref="ExConstructionStage.OpensPorts"/> also takes one key per
+  /// except where the click passes: on a finished <see cref="IClickPipelineHost"/> or for <see cref="BlockLock.HoldsProtection"/>.</summary>
+  /// <remarks>A click the open refit takes pays that refit's next stage instead. A stage with <see cref="ExConstructionStage.OpensPorts"/> also takes one key per
   /// unkeyed fixed shaft end its latched ports meet, and a stage that cannot pay them is not built.
   /// On the server a built stage records each key on its shaft end, or a free mark for a creative
   /// player, who is billed nothing.</remarks>
@@ -322,6 +800,13 @@ public class ExRightClickConstructable
     BlockSelection blockSel,
     ref EnumHandling handling
   ) {
+    if (IsFinished && BlockLock.HoldsProtection(byPlayer))
+      return false;
+    if (RefitTakesClick(byPlayer)) {
+      handling = EnumHandling.PreventDefault;
+      PayRefit(byPlayer);
+      return true;
+    }
     if (
       (IsComplete || (IsFinished && !TakingStage))
       && Block is IClickPipelineHost
@@ -337,7 +822,7 @@ public class ExRightClickConstructable
     handling = EnumHandling.PreventDefault;
     if (OnAttemptConstruct != null && !OnAttemptConstruct(byPlayer, blockSel))
       return true;
-    if (EntityInTheWay())
+    if (!IsComplete && EntityInTheWay(BuiltKey, BuiltKey + 1))
       return true;
     bool opens = rcc.NextStageOpensPorts && Api.Side == EnumAppSide.Server;
     List<HandAssemblyMachineKeys.OwedJoint> owed = opens
@@ -357,16 +842,13 @@ public class ExRightClickConstructable
     return true;
   }
 
-  private bool EntityInTheWay() {
-    int from = rcc.CurrentCompletedStage;
-    if (from >= rcc.Stages.Length - 1)
-      return false;
+  private bool EntityInTheWay(int from, int to) {
     foreach (
       (BlockPos cell, Cuboidf[] boxes) in ControlBoxes.ArrivingCollision(
         Blockentity.Block,
         Pos,
         from,
-        from + 1
+        to
       )
     ) {
       if (
@@ -429,13 +911,12 @@ public class ExRightClickConstructable
     StagesGone.Rewrite(tree, properties);
     base.FromTreeAttributes(tree, world);
     rcc.FromTreeAttributes(tree);
+    refits.Read(tree);
     RefreshPaidTextures();
     if (
       world.Side == EnumAppSide.Client
       && Api != null
-      && !(shape.SelectiveElements ?? [])
-        .ToHashSet()
-        .SetEquals(rcc.getShapeElements())
+      && !(shape.SelectiveElements ?? []).ToHashSet().SetEquals(BuiltElements())
     )
       UpdateShape();
     if (IsFinished && world.Side == EnumAppSide.Client)
@@ -456,6 +937,7 @@ public class ExRightClickConstructable
 
   public override void ToTreeAttributes(ITreeAttribute tree) {
     rcc.ToTreeAttributes(tree);
+    refits.Write(tree);
     RefreshPaidTextures();
     base.ToTreeAttributes(tree);
     if (Api?.Side != EnumAppSide.Client)
@@ -554,6 +1036,27 @@ public class ExRightClickConstructable
       forPlayer,
       () => {
         rcc.AppendStageInfo(Api.World, dsc);
+        if (refits.Open is { } open) {
+          dsc.AppendLine(
+            open.State == ExRefitState.Marked
+              ? Lang.Get(ExlibLang.RefitInfoMarked, open.Refit.DisplayName)
+              : Lang.Get(
+                ExlibLang.RefitInfoBegun,
+                open.Refit.DisplayName,
+                open.Construction.CurrentCompletedStage,
+                open.Refit.Stages.Length
+              )
+          );
+          open.Construction.AppendNextStage(Api.World, dsc);
+        } else if (
+            RefitOfDiagram(HeldBy(forPlayer)) is { } refit
+            && ShowsRefit(refit)
+          ) {
+          dsc.AppendLine(
+            Lang.Get(ExlibLang.RefitInfoOffered, refit.DisplayName)
+          );
+          refits.Of(refit.Name).Construction.AppendBill(Api.World, dsc);
+        }
         return 0;
       }
     );
@@ -591,29 +1094,44 @@ public class ExRightClickConstructable
       Api.World.SpawnItemEntity(drop, Pos, null);
   }
 
-  /// <summary>The materials this block would scatter when broken, across every completed stage.
-  /// With no list (neither <see cref="ExRccSettings.BrokenDropsLost"/> nor the block's
+  /// <summary>The materials this block would scatter when broken, across every completed stage of the
+  /// base build and then of each refit.</summary>
+  /// <remarks>With no list (neither <see cref="ExRccSettings.BrokenDropsLost"/> nor the block's
   /// <c>brokenDropsLost</c>) every stack is at <paramref name="ratio"/> of the consumed size; with an
   /// empty list every stack is whole; with a list a stack whose code it lists is at
-  /// <paramref name="ratio"/> and every other stack whole.</summary>
+  /// <paramref name="ratio"/> and every other stack whole.</remarks>
   /// <param name="ratio">The fraction of a lost stack returned, 0..1.</param>
   /// <param name="rand">The rounding source.</param>
   /// <returns>The stacks, empty below completed stage 1.</returns>
   [MethodImpl(MethodImplOptions.NoInlining)]
   public ItemStack[] GetConstructionDrops(float ratio, Random rand) =>
-    EffectiveBrokenDropsLost == null
-      ? rcc.GetDrops(ratio, rand)
-      : rcc.GetDropsLosing(ratio, rand, IsBrokenDropLost);
+    DropsLosing(
+      ratio,
+      rand,
+      EffectiveBrokenDropsLost == null ? null : IsBrokenDropLost
+    );
+
+  private ItemStack[] DropsLosing(
+    float ratio,
+    Random rand,
+    System.Func<string, bool>? lost
+  ) =>
+    [
+      .. rcc.GetDropsLosing(ratio, rand, lost),
+      .. refits.All.SelectMany(b =>
+        b.Construction.GetDropsLosing(ratio, rand, lost)
+      ),
+    ];
 
   /// <summary>The materials of a block destroyed rather than taken apart (a burst), across every
-  /// completed stage, every stack at <paramref name="ratio"/> (0..1) of the consumed size whether
+  /// completed stage, the refits' included, every stack at <paramref name="ratio"/> (0..1) of the consumed size whether
   /// listed as lost or not.</summary>
   /// <param name="ratio">The fraction of each stack returned, 0..1.</param>
   /// <param name="rand">The rounding source.</param>
   /// <returns>The stacks, empty below completed stage 1.</returns>
   [MethodImpl(MethodImplOptions.NoInlining)]
   public ItemStack[] GetWreckDrops(float ratio, Random rand) =>
-    rcc.GetDrops(ratio, rand);
+    DropsLosing(ratio, rand, null);
 
   /// <summary>The next-stage build-material hover help.</summary>
   /// <returns>Null when construction is complete or only an optional stage is left. A stage that
@@ -627,17 +1145,71 @@ public class ExRightClickConstructable
   /// <param name="selection">The looked-at cell; unused.</param>
   /// <param name="forPlayer">The looking player; a creative one is shown no key.</param>
   /// <param name="handling">Left as it came.</param>
-  /// <returns>Null when construction is complete or only an optional stage is left; a stage that
-  /// requires nothing answers one stack-less interaction.</returns>
+  /// <returns>The open refit's next stage once the base build has none to show, null with no refit open; a stage that
+  /// requires nothing answers one stack-less interaction. With the diagram of a refit in the player's hand that a
+  /// click would mark or unmark, that click first; so too the sneaking click that would take a refit's stage
+  /// back.</returns>
   public WorldInteraction[]? GetPlacedBlockInteractionHelp(
     IWorldAccessor world,
     BlockSelection selection,
     IPlayer forPlayer,
     ref EnumHandling handling
-  ) => Billing(forPlayer, rcc.GetInteractionHelp);
+  ) {
+    WorldInteraction[]? stage =
+      Billing(forPlayer, rcc.GetInteractionHelp)
+      ?? refits.Open?.Construction.GetInteractionHelp();
+    return
+      (GetDiagramInteractionHelp(forPlayer) ?? TakeBackHelp(forPlayer))
+        is { } first
+      ? [first, .. stage ?? []]
+      : stage;
+  }
+
+  private WorldInteraction? TakeBackHelp(IPlayer player) =>
+    ComingOff(player) is { } build
+    && !TakeBackRefusal(build, player).Handled
+    && HeldBy(build, build.Last) == null
+    && build.Construction.HoldsTools(
+      build.Last,
+      player.Entity,
+      player.Entity.RightHandItemSlot,
+      false
+    )
+      ? new WorldInteraction {
+        ActionLangCode = "exlib:blockhelp-refit-takeback",
+        HotKeyCode = "shift",
+        MouseButton = EnumMouseButton.Right,
+        Itemstacks = HeldBy(player) is { } held ? [new ItemStack(held)] : null,
+      }
+      : null;
+
+  /// <summary>The hover help of the click that marks or unmarks the refit whose diagram
+  /// <paramref name="player"/> holds, for a host that answers a control's help without
+  /// <see cref="GetPlacedBlockInteractionHelp"/>.</summary>
+  /// <param name="player">The looking player.</param>
+  /// <returns>Null when the held item is no diagram of a refit of this machine, the machine is unfinished, a stage of
+  /// the refit is paid, or the mark would be refused.</returns>
+  public WorldInteraction? GetDiagramInteractionHelp(IPlayer player) {
+    if (
+      HeldBy(player) is not { } held
+      || RefitOfDiagram(held) is not { } refit
+      || !ShowsRefit(refit)
+    )
+      return null;
+    bool marked = RefitStateOf(refit.Name) == ExRefitState.Marked;
+    return !marked && RefitRefusal(refit.Name, player).Handled
+      ? null
+      : new WorldInteraction {
+        ActionLangCode = marked
+          ? "exlib:blockhelp-refit-unmark"
+          : "exlib:blockhelp-refit-mark",
+        MouseButton = EnumMouseButton.Right,
+        Itemstacks = [new ItemStack(held)],
+      };
+  }
 
   private void UpdateShape() {
-    string[] elements = rcc.getShapeElements();
+    string[] elements = BuiltElements();
     bool unchanged = (shape.SelectiveElements ?? [])
       .ToHashSet()
       .SetEquals(elements);

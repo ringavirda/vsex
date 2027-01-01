@@ -101,6 +101,7 @@ public partial class BlockHopperTop
   private static ClickAnswer ChargingFace(StructureClick click) {
     if (
       click.PrincipalSelection.Face != BlockFacing.UP
+      || click is { Shift: true, Ctrl: true, Held: null }
       || click.World.BlockAccessor.GetBlockEntity(
         click.PrincipalSelection.Position
       )

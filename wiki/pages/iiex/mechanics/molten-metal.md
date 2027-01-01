@@ -4,12 +4,9 @@ covers: ["iiex:molten-canal-*", "iiex:molten-shankladle-*", "iiex:casting-*", "i
 order: 4
 ---
 
-Iron from a furnace is never carried in a bucket. It runs out of the tap into a canal, through the canal from block to
-block, and into a mold, a casting bed or a ladle at the end. Hot metal stays liquid for hours, so what stops a run is
-nearly always a gap, a full block or metal that was left standing.
+You can't carry liquid iron in a bucket. It runs out of the furnace tap into a canal, along the canal from block to block, and into a mold, a casting bed or a ladle at the end. It stays liquid for hours. So if it stops on the way, the cause is nearly always a gap, a full block or old metal that has gone solid.
 
-How to lay the canal is in [molten canals](/current/iiex/guide/moltencanals/), and how to cast is in
-[sand casting](/current/iiex/guide/sandcasting/).
+For how to lay a canal, see [molten canals](/current/iiex/guide/moltencanals/), and for how to cast, see [sand casting](/current/iiex/guide/sandcasting/).
 
 ## How metal runs
 
@@ -21,25 +18,19 @@ How to lay the canal is in [molten canals](/current/iiex/guide/moltencanals/), a
 | shank ladle | 600 units |
 | ladle on its standards | 28,400 units |
 
-Each canal block hands metal to a neighbour that holds less, up to 100 units a second. On a level canal the pour runs
-on to the end. When it stops, a skin of 10 units stays in every block.
+Metal moves from each canal block to the next one that holds less, up to 100 units a second. On a level canal it runs all the way to the end. When you stop pouring, 10 units stay behind in every block.
 
-There is no pump and no switch in a canal. At a branch the metal goes both ways, and when the end is full the run fills
-up behind it as far as the canal start. To choose the way, close the other one with a canal plate: hold the plate and a
-hammer in the off hand, aim at a canal piece near the joint, and sneak and right-click. A see-through plate shows the
-joint first, red with the reason when it cannot go there. Tongs draw it out again. A plate goes in while metal runs and
-nothing is lost, but it cannot go in or out once the metal round it has set.
+You can't turn a canal on or off, and at a branch the metal goes both ways. When the end is full, the canal fills up behind it, all the way back to the canal start.
 
-A level canal carries metal along and never down. For that there is the slope runner, ten blocks long and one block
-lower at its end. It empties by itself when the pour stops. A plate does not fit in it, so close the level piece in front
-of it.
+If you want the metal to go only one way, close the other branch with a canal plate. Hold the plate, with a hammer in your off hand. Aim at a canal piece near the joint, then sneak and right click. You see the plate at the joint before you place it. If it can't go there, it shows red and tells you why. To take it out again, use tongs. You can put a plate in while the metal is running, and you don't lose any. You can't put one in or take it out once the metal round it has gone solid.
 
-A second metal does not mix with the first. A canal that holds copper takes no iron until the copper is out.
+A level canal can't take metal down to a lower level. For that you need the slope runner. It's ten blocks long and drops one block, and it empties by itself when you stop pouring. You can't put a plate in it, so close the level piece in front of it.
+
+You can't mix two metals. If there's still copper in a canal, iron won't go in until the copper is out.
 
 ## How long it stays liquid
 
-Metal cools by its surface, so a deep bath keeps its heat and a thin one loses it. Iron tapped from a furnace at 1500 C
-stays liquid for about this long:
+Metal loses heat through its surface, so a deep pool stays hot longer than a thin one. Iron that leaves the furnace at 1500 C stays liquid for about this long:
 
 | Where it stands | Hours of game time |
 |---|---|
@@ -47,33 +38,24 @@ stays liquid for about this long:
 | in a full shank ladle | 18 |
 | in a full ladle on its standards | 60 |
 
-A piece of charcoal or coke on a shank ladle, or two on the standing ladle, covers the metal and doubles that time. In sand
-and on the ground metal cools faster.
+If you put a piece of charcoal or coke on a shank ladle, or two on the standing ladle, the metal stays liquid twice as long. In sand and on the ground, metal cools faster.
 
-Pig iron sets under about 860 C and cast iron under 900 C. While it is liquid you can push it on with a
-puddler's paddle. Once it has set, hold right-click on it with a crowbar to break it out. A chisel with a hammer in the off
-hand does it too, but only when the metal is hard, under about 350 C. You get the metal back as bits, one for each 5 units.
-Less than 5 units left over gives nothing.
+Pig iron goes solid under about 860 C and cast iron under 900 C. While metal is still liquid, you can push it along with a puddler's paddle. Once it's solid, hold right click on it with a crowbar to break it out. You can also use a chisel, with a hammer in your off hand, but only when the metal is hard, under about 350 C. You get the metal back as bits, one for every 5 units. If there are fewer than 5 units left, you get nothing.
 
 ## Molds and burns
 
-A small tool mold of fired clay takes no metal hotter than 1340 C, and no pig or cast iron at any heat. Vanilla crucible
-metal never gets that hot; iron straight from a furnace does. Use an iron mold for it. The large clay molds for the anvil and the
-helve hammer hold any metal.
+You can't pour metal hotter than 1340 C into a small tool mold of fired clay, and you can't pour pig iron or cast iron into it at any heat. Metal from a vanilla crucible never gets that hot, but iron straight from a furnace does. Use an iron mold for that. The large clay molds for the anvil and the helve hammer can take any metal.
 
-A filled iron mold can be lifted, and two things can happen:
+You can pick up an iron mold while it's full, but be careful:
 
-- It burns you while the metal in it is over 200 C. Heavy leather gloves stop that. Tongs do not.
-- It spills if you put it away while the metal is liquid. Take it with an empty hand and keep it in hand until you set
-  it down.
+- It burns you while the metal in it is over 200 C. Heavy leather gloves protect you, but tongs don't.
+- It spills if you put it away while the metal is liquid. Take it with an empty hand and keep it in your hand until you set it down.
 
-Vanilla clay molds stay where they are, as in vanilla, unless the server has turned the same handling on for them. See
-[[Settings for server owners]].
+You can't pick up a full vanilla clay mold, just as in vanilla, unless the server has turned that on. See [[Settings for server owners]].
 
 ## Spilled metal
 
-Metal that misses its mold lies on the floor as a puddle. When it is hard, break it out like metal in a canal. How
-much you get back depends on the floor:
+If metal misses its mold, it makes a puddle on the floor. When it's hard, break it out in the same way as in a canal. How much you get back depends on the floor:
 
 | Floor | You get back |
 |---|---|
@@ -81,33 +63,28 @@ much you get back depends on the floor:
 | stone, brick | three quarters |
 | soil, gravel, wood | one quarter |
 
-A wooden floor also catches fire. Metal spilled over water or a deep drop is lost. When the floor under a canal tap or a ladle
-can take no more, the stream stops and the rest stays where it was.
+A wooden floor also catches fire. If you spill metal over water or a deep drop, you lose it. When there's no more room on the floor under a canal tap or a ladle, the metal stops running and the rest stays where it was.
 
 ## Casting in sand
 
-The pattern decides everything about a cast. Its tooltip names the flask, the metals it takes and how hot the metal has to be. A
-cast comes back as bits of the metal when:
+Everything depends on the pattern. Its tooltip tells you which flask it fits, which metals you can pour and how hot the metal has to be. A casting comes out as bits when:
 
-- the metal was colder than the pattern asks for,
-- it was a metal the pattern does not take,
-- a hollow part was poured without its core.
+- the metal was colder than the pattern needs,
+- you poured a metal that the pattern doesn't take,
+- you poured a hollow part without its core.
 
-A pour that stops for more than 6 seconds leaves a cold shut, and the piece it was filling is scrap. A pour that runs
-out gives the pieces it filled and bits for the rest.
+If you stop pouring for more than 6 seconds, the piece that was filling comes out as scrap. The game calls this a cold shut. If you run out of metal, you get the pieces that were already full, and bits for the rest.
 
 ## What goes wrong
 
-**The furnace tap runs nothing.** There is no canal start, ladle or ladle support under its spout, or the canal is full back to the
-start.
+**Nothing comes out of the furnace tap.** There's no canal start, ladle or ladle support under its spout, or the canal is full all the way back to the start.
 
-**The metal stops halfway.** There is a gap in the canal, a plate in a joint or a block of set metal. Look at each block for what
-it holds.
+**The metal stops halfway.** There's a gap in the canal, a plate in a joint or a block of solid metal. Look at each block to see what's in it.
 
-**The chisel is refused.** The metal has set but is still hot. Use a crowbar, or wait.
+**The chisel doesn't work.** The metal is solid but still hot. Use a crowbar, or wait.
 
-**The wrong branch fills.** The canal does not choose. Put a plate in the joint of the branch that should stay empty.
+**The metal goes into the wrong branch.** A canal always fills both. Put a plate in the joint of the branch that should stay empty.
 
-**The clay mold broke.** The metal was over 1340 C. Pour it into an iron mold.
+**You can't pour into the clay mold.** The metal is hotter than 1340 C, or it's pig iron or cast iron. Use an iron mold.
 
-**The mold is empty.** It was put away while the metal was liquid, and the metal ran out on the floor.
+**The mold is empty.** Somebody put it away while the metal was liquid, and the metal ran out onto the floor.

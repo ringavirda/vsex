@@ -35,6 +35,7 @@ internal sealed partial class MpShaftStore : IKeyedStore<MpShaftStore> {
   private float[] _drive = new float[16];
   private float[] _driveSlope = new float[16];
   private float[] _driveRest = new float[16];
+  private float[] _driveMost = new float[16];
   private double[] _turned = new double[16];
   private float[] _load = new float[16];
   private float[] _declared = new float[16];
@@ -131,6 +132,7 @@ internal sealed partial class MpShaftStore : IKeyedStore<MpShaftStore> {
       Array.Resize(ref _drive, size);
       Array.Resize(ref _driveSlope, size);
       Array.Resize(ref _driveRest, size);
+      Array.Resize(ref _driveMost, size);
       Array.Resize(ref _load, size);
       Array.Resize(ref _turned, size);
       Array.Resize(ref _declared, size);
@@ -488,6 +490,7 @@ internal sealed partial class MpShaftStore : IKeyedStore<MpShaftStore> {
     _drive[node] = source._drive[i];
     _driveSlope[node] = source._driveSlope[i];
     _driveRest[node] = source._driveRest[i];
+    _driveMost[node] = source._driveMost[i];
     _load[node] = source._load[i];
     _turned[node] = source._turned[i];
     _declared[node] = source._declared[i];
@@ -524,6 +527,12 @@ internal sealed partial class MpShaftStore : IKeyedStore<MpShaftStore> {
     _driveSlope[node] = MathF.Min(0f, slope);
     _driveRest[node] = _drive[node] - _driveSlope[node] * NodeSpeed(node);
   }
+
+  /// <summary>Declares the most torque the node's drive gives, for <see cref="Drives"/>; the step does not read it.</summary>
+  /// <param name="torqueNm">N*m at the node's own speed; negative values count as 0.</param>
+  /// <param name="sense">+1 when the drive pushes the node forward, -1 when backward; any value below 0 reads as -1.</param>
+  public void SetDriveMost(int node, float torqueNm, int sense) =>
+    _driveMost[node] = (sense < 0 ? -1f : 1f) * MathF.Max(0f, torqueNm);
 
   /// <summary>Declares the node's load for the next step.</summary>
   /// <param name="torqueNm">Resisting torque at the node's present speed, N*m; negative values count as 0.</param>

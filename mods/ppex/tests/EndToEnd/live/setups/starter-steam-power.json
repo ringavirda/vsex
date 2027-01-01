@@ -1,0 +1,213 @@
+{
+  "setup": "starter-steam-power",
+  "description": "A fired Cornish boiler drives a Watt engine and its pump; a relief valve on each main keeps the engine in its band and the feed from boosting the boiler.",
+  "timeout": 2400,
+  "mods": ["ppex"],
+  "game": "1.22",
+  "load": ["game:water-*", "game:coalpile", "game:charcoal"],
+  "layout": {
+    "origin": [-1, -7],
+    "legend": {
+      "G": { "code": "game:rock-granite" },
+      "w": { "code": "game:water-still-7" },
+      "B": { "id": "boiler", "code": "ppex:boilercornish-north" },
+      "b": { "cells": "boiler" },
+      "o": { "port": "boiler" },
+      "X": { "id": "exhaust", "code": "ppex:pipe-outlet-fire-u" },
+      "C": { "id": "chimney", "code": "game:claybrickchimney-four-red-ns" },
+      "-": { "run": "steam", "code": "ppex:pipe-straight-we-iron" },
+      "V": { "id": "steam-valve", "code": "ppex:pipe-pressurevalve-ns-iron" },
+      "=": { "run": "pond", "code": "ppex:pipe-straight-we-iron" },
+      "I": { "id": "intake", "code": "ppex:pipe-fluidintake-w" },
+      "~": { "run": "feed", "code": "ppex:pipe-straight-we-iron", "apart": [{ "at": [2, 8, -6], "face": "d" }] },
+      "#": {
+        "run": "feed",
+        "code": "ppex:pipe-passthrough-fire-ns",
+        "family": ["ppex:pipe-passthrough-fire-*", "ppex:pipe-passthroughbend-fire-*"]
+      },
+      "E": { "id": "engine", "code": "ppex:enginewatt-north", "complete": "all" },
+      "e": { "cells": "engine" },
+      "P": { "id": "pump", "code": "ppex:enginefluidpump-east" },
+      "W": { "id": "water-valve", "code": "ppex:pipe-pressurevalve-sn-iron" }
+    },
+    "layers": {
+      "11": ["", "", "    e", "    e", "    e"],
+      "10": ["", "", "    e", " C  e", "    e", " ---", "  V"],
+      "9": ["", "", " b  e", " X  e", "bbb e", "bob-", "bbb", "bbb", " b", " b"],
+      "8": ["   W", "  ~~~~", "bbb P~", "bbb e~", "bbb E~", "bbb--", "bbb", "bBb", "bbb", "bbb"],
+      "7": ["", "  ~~", "bbb~=I", "bbb~", "bbb~", "bbb~", "bbb~", "b#b~", "b#b~", "b#b~", " ~~~"],
+      "6": ["   GGGGG", "   GwwwG", "   GwwwG", "   GwwwG", "   GGGGG"],
+      "5": ["   GGGGG", "   GwwwG", "   GwwwG", "   GwwwG", "   GGGGG"],
+      "4": ["   GGGGG", "   GwwwG", "   GwwwG", "   GwwwG", "   GGGGG"],
+      "3": ["", "    GGG", "    GGG", "    GGG"]
+    }
+  },
+  "steps": [
+    { "complete": { "of": "boiler" } },
+    { "repeat": { "times": 10, "steps": [{ "interact": { "at": { "of": "steam-valve" } } }] } },
+    { "expect": { "at": { "of": "steam-valve" }, "member": "GatePressure", "equals": 3.5 } },
+    {
+      "use": {
+        "id": "fire",
+        "at": [0, 7, 1],
+        "with": { "stack": "game:charcoal", "count": 16 },
+        "keys": ["sneak"],
+        "seconds": 0.1
+      }
+    },
+    {
+      "repeat": {
+        "times": 7,
+        "steps": [
+          {
+            "use": {
+              "at": { "of": "fire" },
+              "with": { "stack": "game:charcoal", "count": 16 },
+              "keys": ["sneak"],
+              "seconds": 0.1
+            }
+          }
+        ]
+      }
+    },
+    { "expect": { "at": { "of": "fire" }, "member": "OwnStackSize", "equals": 16 } },
+    { "set": { "at": { "of": "boiler" }, "member": { "_waterVolume": 500, "_steamVolume": 0, "_state": "Idle" } } },
+    { "ignite": { "at": { "of": "fire" } } }
+  ],
+  "seconds": 1200,
+  "steady": [800, 1200],
+  "record": {
+    "runs": { "steam": {}, "exhaust": {}, "feed": { "at": { "of": "boiler", "beyond": "d" } }, "pond": {} },
+    "machines": {
+      "boiler": {
+        "series": {
+          "state": {
+            "words": [
+              { "when": { "member": "_choked", "equals": true }, "word": "choked" },
+              { "when": { "member": "_steamLeaking", "equals": true }, "word": "blowing" },
+              { "member": "_state", "lower": true }
+            ]
+          },
+          "water": { "member": "_waterVolume", "unit": "L" },
+          "pressure": { "member": "InternalPressure", "unit": "atm" },
+          "feed": {
+            "sum": [
+              { "delta": { "member": "_waterVolume" } },
+              {
+                "before": {
+                  "when": [
+                    { "member": "_state", "equals": "Boiling" },
+                    { "member": "_waterVolume", "min": { "static": "PipesAndPowerExpanded.PpexValues.CornishBoilerMinBoilWater" } },
+                    { "not": { "member": "InternalPressure", "min": { "static": "PipesAndPowerExpanded.PpexValues.CornishBoilerMaxOutputPressure" } } }
+                  ],
+                  "then": {
+                    "quotient": [{ "static": "PipesAndPowerExpanded.PpexValues.CornishBoilerSteamPerSecond" }, { "static": "PipesAndPowerExpanded.PpexValues.SteamExpansionFactor" }]
+                  }
+                }
+              }
+            ],
+            "unit": "l/s"
+          }
+        },
+        "constants": {
+          "max": { "static": "PipesAndPowerExpanded.PpexValues.CornishBoilerMaxOutputPressure", "unit": "atm" },
+          "boostAbove": { "value": 1, "unit": "atm" }
+        }
+      },
+      "chimney": {
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "all": [
+                    { "at": { "of": "fire" }, "member": "IsBurning", "equals": true },
+                    { "at": { "of": "exhaust" }, "network": "pipe", "member": "HasDraught()", "equals": true }
+                  ]
+                },
+                "word": "drawing"
+              },
+              "idle"
+            ]
+          }
+        }
+      },
+      "engine": {
+        "series": {
+          "state": {
+            "words": [
+              { "when": { "member": "IsBroken", "equals": true }, "word": "broken" },
+              { "when": { "member": "IsRunning", "equals": true }, "word": "running" },
+              "idle"
+            ]
+          },
+          "pressure": { "member": "InletPressure", "unit": "atm" }
+        },
+        "constants": {
+          "engage": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineEngagePressure", "unit": "atm" },
+          "break": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineBreakPressure", "unit": "atm" },
+          "steam": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineSteamRate", "unit": "l/s" },
+          "water": { "static": "PipesAndPowerExpanded.PpexValues.WattEngineWaterRate", "unit": "l/s" },
+          "efficiency": { "static": "PipesAndPowerExpanded.PpexValues.SteamEngineEfficiency", "unit": "" }
+        }
+      },
+      "pump": {
+        "series": { "state": { "words": [{ "when": { "member": "_drawingWater", "equals": true }, "word": "drawing" }, "idle"] } }
+      },
+      "intake": {
+        "series": {
+          "state": {
+            "words": [
+              { "when": { "at": { "of": "pump" }, "member": "_drawingWater", "equals": true }, "word": "drawing" },
+              "idle"
+            ]
+          }
+        }
+      },
+      "steam-valve": {
+        "series": {
+          "state": { "words": [{ "when": { "member": "_lastVentVolume", "min": 0.001 }, "word": "venting" }, "shut"] },
+          "vent": { "member": "_lastVentVolume", "unit": "l/s" }
+        },
+        "constants": { "gate": { "member": "GatePressure", "unit": "atm" } }
+      },
+      "water-valve": {
+        "series": {
+          "state": { "words": [{ "when": { "member": "_lastVentVolume", "min": 0.001 }, "word": "venting" }, "shut"] },
+          "vent": { "member": "_lastVentVolume", "unit": "l/s" }
+        },
+        "constants": { "gate": { "member": "GatePressure", "unit": "atm" } }
+      }
+    }
+  },
+  "checks": [
+    { "id": "a", "says": "the boiler never chokes", "never": { "series": "boiler.state", "equals": "choked" } },
+    {
+      "id": "b",
+      "says": "the boiler stays under its limit and the engine never breaks",
+      "never": {
+        "any": [
+          { "series": "boiler.pressure", "min": { "static": "PipesAndPowerExpanded.PpexValues.CornishBoilerMaxOutputPressure" } },
+          { "series": "engine.state", "equals": "broken" }
+        ]
+      }
+    },
+    { "id": "b-intact", "says": "no pipe bursts", "intact": ["steam", "feed", "pond"] },
+    {
+      "id": "c",
+      "says": "the engine holds its band and runs",
+      "window": "steady",
+      "always": {
+        "all": [
+          { "series": "engine.pressure", "min": 2, "max": 4 },
+          { "series": "engine.state", "equals": "running" }
+        ]
+      }
+    },
+    { "id": "d", "says": "the boiler's water holds", "steady": "boiler.water" },
+    { "id": "e", "says": "the steam run carries the boiler's 32 L/s", "mean": { "series": "steam.flow", "equals": 32, "within": 0.5 } }
+  ],
+  "variants": {
+    "no-chimney": { "drop": ["chimney"], "fails": "a" }
+  }
+}

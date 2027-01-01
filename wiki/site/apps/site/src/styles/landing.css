@@ -220,6 +220,23 @@
   }
 }
 
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: var(--surface);
+}
+
+.notice b {
+  color: var(--heading);
+}
+
+.notice p {
+  max-width: 75ch;
+  margin: 0.3rem 0 0;
+}
+
 .key-status {
   margin: 0 0 0.75rem;
 }

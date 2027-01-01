@@ -127,7 +127,7 @@ public static class FurnaceTapVerbs {
         return ClickAnswer.Pass;
 
       if (world.Side == EnumAppSide.Server) {
-        tap.SetPlugged(false);
+        tap.SetPlugged(false, byPlayer.PlayerUID);
         RefundPlugClay(world, byPlayer, selection.Position);
       }
       PlayPlugSound(world, selection.Position, byPlayer, ExSounds.StoneCrush);

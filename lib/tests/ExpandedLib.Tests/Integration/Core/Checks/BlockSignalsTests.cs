@@ -296,6 +296,23 @@ public class BlockSignalsTests {
     Assert.Equal(3, Read(block).Stages);
     Assert.Contains("stages", Read(block).Names());
     Assert.Equal(0, Read(Plain()).Stages);
+    Assert.DoesNotContain("refits", Read(block).Names());
+  }
+
+  // Fails when the refits beside the stage table are not counted.
+  [Fact]
+  public void A_constructions_refits_are_counted() {
+    Block block = Plain();
+    block.BlockEntityBehaviors =
+    [
+      Behavior(
+        BlockSignals.ConstructionBehavior,
+        """{ "stages": [ {} ], "refits": [ { "name": "test:hood" } ] }"""
+      ),
+    ];
+
+    Assert.Equal(1, Read(block).Refits);
+    Assert.Contains("refits", Read(block).Names());
   }
 
   #endregion

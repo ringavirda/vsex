@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Bills;
@@ -7,7 +8,8 @@ using Vintagestory.API.Common;
 namespace ExpandedLib.Catalogues;
 
 /// <summary>The grid recipes keyed to a diagram: one edge per recipe, from its first consumed ingredient to its
-/// product. A recipe of one kind of ingredient is carved, of several assembled; the diagram is named, and said to be
+/// product. A recipe of one kind of ingredient whose every
+/// step at the bench is a knife's is carved, one of a single piece is fitted, any other is crafted; the diagram is named, and said to be
 /// kept or spent as <see cref="RecipeDiagram.Consumes"/> says. Recipes alike but for the diagram they keep name
 /// every diagram.</summary>
 /// <remarks>A second edge, with no process text, takes the diagram itself to the product for the diagram's tooltip.</remarks>
@@ -15,8 +17,28 @@ public sealed class RecipeDiagramTextSource : IProcessTextSource {
   /// <summary>The source's <see cref="Id"/>.</summary>
   public const string SourceId = "exlib:recipediagrams";
 
+  private readonly CraftSequenceRegistry _sequences;
+
+  /// <summary>Creates the source over <see cref="CraftSequenceRegistry.Shared"/>.</summary>
+  public RecipeDiagramTextSource()
+    : this(CraftSequenceRegistry.Shared) { }
+
+  internal RecipeDiagramTextSource(CraftSequenceRegistry sequences) =>
+    _sequences = sequences;
+
   /// <inheritdoc />
   public string Id => SourceId;
+
+  private bool IsCarved(GridRecipe recipe) =>
+    _sequences.Sequence(recipe.Name?.ToString())
+      is { Steps.Length: > 0 } sequence
+    && sequence.Steps.All(s =>
+      s.Tool != null
+      && new AssetLocation(s.Tool).Path.StartsWith(
+        "knife-",
+        StringComparison.Ordinal
+      )
+    );
 
   /// <inheritdoc />
   public IEnumerable<ProcessEdge> Edges(IWorldAccessor world) {
@@ -51,9 +73,10 @@ public sealed class RecipeDiagramTextSource : IProcessTextSource {
         product.Code,
         product.Count,
         SourceId,
-        consumed.Count == 1
-          ? ExlibLang.ProcesstextCarved
-          : ExlibLang.ProcesstextAssembled,
+        consumed.Count > 1 ? ExlibLang.ProcesstextAssembled
+          : IsCarved(recipe) ? ExlibLang.ProcesstextCarved
+          : consumed[0].Count > 1 ? ExlibLang.ProcesstextAssembled
+          : ExlibLang.ProcesstextFitted,
         null,
         false,
         [

@@ -24,7 +24,7 @@ public class ShaperPartItemDefinitions : IExItemDefProvider {
   public const string ToolheadCode = "shaper-toolhead";
 
   public static IEnumerable<ExItemDef> Definitions(string domain) =>
-    [
+    LooseKits.Hidden([
       Worked(
           domain,
           WaysCode,
@@ -50,7 +50,7 @@ public class ShaperPartItemDefinitions : IExItemDefProvider {
         CastPartItemDefinitions.ShaperToolheadUnits,
         ItemViewKind.Lump
       ),
-    ];
+    ]);
 
   private static ExItemDef Worked(
     string domain,

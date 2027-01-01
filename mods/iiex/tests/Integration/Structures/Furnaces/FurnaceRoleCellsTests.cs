@@ -462,10 +462,7 @@ public class FurnaceRoleCellsTests {
 
     Dictionary<Vec3i, string> layout = LayoutOf(HeatingDef());
     Assert.Equal("game:air", At(layout, new Vec3i(0, 1, 0)));
-    Assert.Equal(
-      "game:refractorybricks-good-tier*",
-      At(layout, new Vec3i(1, 1, 0))
-    );
+    Assert.Equal(IiexCodes.RefractoryBrick, At(layout, new Vec3i(1, 1, 0)));
   }
 
   [Fact]
@@ -488,7 +485,7 @@ public class FurnaceRoleCellsTests {
     // The heating hearth reaches no further than local x=1, and its front wall carries no tap.
     Assert.DoesNotContain(new Vec3i(2, 1, 0), LayoutOf(HeatingDef()).Keys);
     Assert.Equal(
-      "game:refractorybricks-good-tier*",
+      IiexCodes.RefractoryBrick,
       At(LayoutOf(HeatingDef()), new Vec3i(-2, 2, 0))
     );
   }

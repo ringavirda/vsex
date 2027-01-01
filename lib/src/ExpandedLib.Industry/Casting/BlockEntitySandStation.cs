@@ -250,7 +250,7 @@ public class BlockEntitySandStation : ExBlockEntity, ILiquidMetalSink {
 
   private string CoreName(string code) =>
     Api.World.GetItem(new AssetLocation(code)) is { } item
-      ? new ItemStack(item).GetName()
+      ? ForeignAsk.NameOf(item)
       : code;
 
   #endregion
@@ -938,7 +938,7 @@ public class BlockEntitySandStation : ExBlockEntity, ILiquidMetalSink {
     )
       return ClickAnswer.Refused(
         "exlib-sandstation-wrongstation",
-        Block.GetPlacedBlockName(Api.World, Pos)
+        ForeignAsk.NameAt(Api.World, Block, Pos)
       );
 
     if (Api.Side == EnumAppSide.Server) {
@@ -1009,17 +1009,28 @@ public class BlockEntitySandStation : ExBlockEntity, ILiquidMetalSink {
 
   /// <summary>Spawns what a shake-out of the set casting gives and empties the cell; nothing while the metal is liquid or the cell is empty. Server only.</summary>
   public void ShakeOutOnBreak() {
-    if (
-      Api?.Side != EnumAppSide.Server
-      || Spec is not { } spec
-      || Cell is not { Solidified: true, CellAmount: > 0 } cell
-    )
+    if (BreakHarvest() is not { Length: > 0 } castings)
       return;
-    bool misrun = SandStationLogic.IsMisrun(_fillTemperature, spec.MinPourTemp);
-    foreach (ItemStack stack in BuildHarvest(spec, cell, misrun))
+    foreach (ItemStack stack in castings)
       Api.World.SpawnItemEntity(stack, Pos.ToVec3d().Add(0.5, 0.6, 0.5));
-    cell.ClearContents();
+    Cell?.ClearContents();
   }
+
+  /// <summary>What a shake-out of the set casting gives, the cell left as it is: a break reads it before the block goes and spawns it after.</summary>
+  /// <returns>Fresh stacks; empty while the metal is liquid, for an empty cell and on the client.</returns>
+  public ItemStack[] BreakHarvest() =>
+    Api?.Side == EnumAppSide.Server
+    && Spec is { } spec
+    && Cell is { Solidified: true, CellAmount: > 0 } cell
+      ?
+      [
+        .. BuildHarvest(
+          spec,
+          cell,
+          SandStationLogic.IsMisrun(_fillTemperature, spec.MinPourTemp)
+        ),
+      ]
+      : [];
 
   private ClickAnswer Harvest(IPlayer byPlayer, BEBehaviorMoltenCell cell) {
     ControlPress.Take(byPlayer, Pos);
@@ -1750,7 +1761,7 @@ public class BlockEntitySandStation : ExBlockEntity, ILiquidMetalSink {
       Lang.Get(
         "exlib:sandstation-core",
         Api?.World.GetItem(new AssetLocation(core)) is { } item
-          ? new ItemStack(item).GetName()
+          ? ForeignAsk.NameOf(item)
           : core,
         Cores,
         Pressed

@@ -228,8 +228,9 @@ internal sealed class RunStep : ScenarioStep {
     }
   }
 
-  /// <summary>Fails when two network cells of a placed run are not in one network, the cells just past
-  /// each end of the run counted in.</summary>
+  /// <summary>Fails when two network cells of a placed run are not in one network. The cell just past
+  /// each end counts in when a network of the type stands there and both it and the end cell have a
+  /// connector on the face they share.</summary>
   /// <exception cref="StepFailure">Two of the cells are in different networks.</exception>
   public static void CheckJoined(
     ScenarioContext ctx,
@@ -240,13 +241,10 @@ internal sealed class RunStep : ScenarioStep {
       List<BlockPos> joined = [.. cells];
       if (cells.Count > 1) {
         (BlockPos before, BlockPos after) = Beyond(cells);
-        foreach (BlockPos outside in new[] { before, after })
-          if (
-            ctx.Setup.BlockAt(outside)
-              is INetworkMember { NetworkType: var other }
-            && other == type
-          )
-            joined.Add(outside);
+        if (Joins(ctx, cells[0], before, type))
+          joined.Add(before);
+        if (Joins(ctx, cells[^1], after, type))
+          joined.Add(after);
       }
       for (int i = 1; i < joined.Count; i++)
         if (
@@ -257,6 +255,31 @@ internal sealed class RunStep : ScenarioStep {
             $"{FailureDetail.Cell(joined[0])} and {FailureDetail.Cell(joined[i])} are not in one {type} network."
           );
     }
+  }
+
+  /// <summary>Whether <paramref name="outside"/> holds a network of <paramref name="type"/> and couples
+  /// with the <paramref name="end"/> cell. False when the two share no face, as where the last two cells
+  /// of a branched run are no neighbours.</summary>
+  private static bool Joins(
+    ScenarioContext ctx,
+    BlockPos end,
+    BlockPos outside,
+    string type
+  ) {
+    BlockFacing? face = Array.Find(
+      BlockFacing.ALLFACES,
+      f => end.AddCopy(f).Equals(outside)
+    );
+    if (face == null)
+      return false;
+    IBlockAccessor world = ctx.World.BlockAccessor;
+    return ctx.Setup.NetworkAt(outside, type) != null
+      && NetworkMembership.CouplesAt(world, ctx.Setup.Absolute(end), face)
+      && NetworkMembership.CouplesAt(
+        world,
+        ctx.Setup.Absolute(outside),
+        face.Opposite
+      );
   }
 
   /// <summary>Fails when <paramref name="face"/> of the placed block at the plot-local

@@ -6,18 +6,74 @@ import type {
   Doc,
   DocBox,
   DocCell,
+  Upgrade,
 } from "./api";
 import { drawKind } from "./role";
 import type { DrawnBox } from "./scene/viewport";
+
+/** The stages built, by index in `stageNames`: a number is every stage up to it, a set the stages themselves. */
+export type Built = number | ReadonlySet<number>;
+
+/** Whether the stage at `index` is built. */
+export function reached(built: Built, index: number): boolean {
+  return typeof built === "number" ? index <= built : built.has(index);
+}
+
+/** The refits shown: the last built stage of each refit begun, by refit name, as `stageNames` has it. */
+export type Upgraded = Record<string, string>;
+
+/** Why a refit cannot be put on now, null when it can. */
+export function barred(
+  upgrades: Upgrade[],
+  on: Upgraded,
+  refit: Upgrade,
+): string | null {
+  const need = upgrades.find((u) => u.name === refit.need);
+  return !need || on[need.name] === need.stages.at(-1)?.name
+    ? null
+    : `needs ${need.name} complete`;
+}
+
+/** The refits shown once `refit` is set to a stage, null taking it off: another refit of its slot goes, and one
+ * whose need is no longer complete. */
+export function withUpgrade(
+  upgrades: Upgrade[],
+  on: Upgraded,
+  refit: Upgrade,
+  stage: string | null,
+): Upgraded {
+  const next = { ...on };
+  if (stage) {
+    for (const u of upgrades) if (u.slot === refit.slot) delete next[u.name];
+    next[refit.name] = stage;
+  } else delete next[refit.name];
+  for (const u of upgrades) if (barred(upgrades, next, u)) delete next[u.name];
+  return next;
+}
+
+/** The stages built with the base at `stage` and the refits `on` it. */
+export function builtStages(
+  upgrades: Upgrade[],
+  on: Upgraded,
+  stage: number,
+): Built {
+  const refits = upgrades.flatMap((u) => {
+    const last = u.stages.findIndex((s) => s.name === on[u.name]);
+    return u.stages.slice(0, last + 1).map((s) => s.index);
+  });
+  return refits.length === 0
+    ? stage
+    : new Set([...Array(stage + 1).keys(), ...refits]);
+}
 
 /** The state a control is held at: above the stage it is Hidden whatever was chosen. With nothing chosen a form that is
  * not the plain one is Hidden. */
 export function effectiveState(
   control: ControlInfo,
-  stage: number,
+  stage: Built,
   chosen: Record<string, ControlState>,
 ): ControlState {
-  if (control.stage > stage) return "Hidden";
+  if (!reached(stage, control.stage)) return "Hidden";
   const other = control.form !== null && control.form.name !== "plain";
   return chosen[control.id] ?? (other ? "Hidden" : "Shown");
 }
@@ -46,7 +102,7 @@ export function withForm(
 /** The `states` query value, `id:State` for every control. */
 export function stateQuery(
   controls: ControlInfo[],
-  stage: number,
+  stage: Built,
   chosen: Record<string, ControlState>,
 ): string {
   return controls
@@ -58,11 +114,11 @@ export function stateQuery(
  * stage, so the mesh keeps the elements the game draws for it. */
 export function chosenQuery(
   controls: ControlInfo[],
-  stage: number,
+  stage: Built,
   chosen: Record<string, ControlState>,
 ): string {
   return controls
-    .filter((c) => c.stage <= stage && chosen[c.id])
+    .filter((c) => reached(stage, c.stage) && chosen[c.id])
     .map((c) => `${c.id}:${chosen[c.id]}`)
     .join(",");
 }
@@ -109,7 +165,7 @@ export function composedBoxes(doc: Doc, composed: Composed): DrawnBox[] {
 /** The doors set in a door that is not shut at this stage and these states: their leaves are not drawn. */
 export function nestedHidden(
   controls: ControlInfo[],
-  stage: number,
+  stage: Built,
   chosen: Record<string, ControlState>,
 ): Set<string> {
   const of = new Map(controls.map((c) => [c.id, c]));
@@ -234,19 +290,46 @@ export function worldName(d: Step): string {
   return d[1] > 0 ? "up y+" : "down y-";
 }
 
+/** A stage as the page names it: a refit's by its layout name, a base one by its number. */
+export const stageLabel = (names: string[], i: number): string =>
+  names[i]?.includes(":") ? names[i] : `${i}`;
+
+/** The stages a box can be set gone from, by index in `stageNames`: those after the one it stands from, and of
+ * `editing` alone while a refit is edited. Empty for a door leaf. */
+export function goneFrom(
+  box: DocBox,
+  names: string[],
+  editing: Upgrade | null,
+): number[] {
+  if (box.kind === "door") return [];
+  const of = editing ? editing.stages.map((s) => s.index) : [...names.keys()];
+  return of.filter((i) => i > box.stage);
+}
+
+/** Whether the box is one an edit of `editing` may change: any while no refit is edited, else a box that stands from
+ * one of its stages. */
+export const ownBox = (box: DocBox, editing: Upgrade | null): boolean =>
+  !editing || editing.stages.some((s) => s.index === box.stage);
+
 /** Why a control's boxes are not in the game now, null when they are: the stage is below it or it is set Hidden. */
 export function hiddenBy(
   box: DocBox,
   controls: ControlInfo[],
-  stage: number,
+  stage: Built,
   chosen: Record<string, ControlState>,
+  names: string[] = [],
 ): string | null {
-  if (box.stage > stage) return `stands from stage ${box.stage}`;
-  if (box.until !== null && box.until <= stage)
-    return `gone from stage ${box.until}`;
+  const named = (i: number) => stageLabel(names, i);
+  if (!reached(stage, box.stage))
+    return `stands from stage ${named(box.stage)}`;
+  if (box.until !== null && reached(stage, box.until))
+    return `gone from stage ${named(box.until)}`;
   const c = controls.find((x) => x.id === box.control);
   if (!c) return null;
-  if (c.stage > stage) return `${c.id} above stage ${stage}`;
+  if (!reached(stage, c.stage))
+    return typeof stage === "number"
+      ? `${c.id} above stage ${stage}`
+      : `${c.id} stands from stage ${named(c.stage)}`;
   return effectiveState(c, stage, chosen) === "Hidden"
     ? `${c.id} Hidden`
     : null;

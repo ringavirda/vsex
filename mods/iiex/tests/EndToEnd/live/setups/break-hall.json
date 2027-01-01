@@ -76,7 +76,7 @@
         },
         "with": {
           "stack": "game:burnedbrick-cream",
-          "count": 44
+          "count": 48
         },
         "keep": true
       }
@@ -92,25 +92,8 @@
           "of": "coldhearth"
         },
         "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 24
-        },
-        "keep": true
-      }
-    },
-    {
-      "select": {
-        "slot": 3
-      }
-    },
-    {
-      "interact": {
-        "at": {
-          "of": "coldhearth"
-        },
-        "with": {
           "stack": "game:mortar",
-          "count": 9
+          "count": 6
         },
         "keep": true
       }
@@ -144,7 +127,7 @@
         },
         "with": {
           "stack": "game:burnedbrick-cream",
-          "count": 45
+          "count": 57
         },
         "keep": true
       }
@@ -160,25 +143,8 @@
           "of": "coldhearth"
         },
         "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 23
-        },
-        "keep": true
-      }
-    },
-    {
-      "select": {
-        "slot": 3
-      }
-    },
-    {
-      "interact": {
-        "at": {
-          "of": "coldhearth"
-        },
-        "with": {
           "stack": "game:mortar",
-          "count": 9
+          "count": 8
         },
         "keep": true
       }
@@ -301,8 +267,8 @@
           "of": "coldhearth"
         },
         "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 4
+          "stack": "game:burnedbrick-cream",
+          "count": 2
         },
         "keep": true
       }
@@ -352,8 +318,8 @@
           "of": "coldhearth"
         },
         "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 3
+          "stack": "game:burnedbrick-cream",
+          "count": 2
         },
         "keep": true
       }
@@ -454,8 +420,8 @@
           "of": "coldhearth"
         },
         "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 4
+          "stack": "game:burnedbrick-cream",
+          "count": 2
         },
         "keep": true
       }
@@ -573,8 +539,8 @@
           "of": "coldhearth"
         },
         "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 3
+          "stack": "game:burnedbrick-cream",
+          "count": 2
         },
         "keep": true
       }
@@ -1147,7 +1113,7 @@
     },
     {
       "select": {
-        "slot": 0
+        "slot": 2
       }
     },
     {
@@ -1161,30 +1127,8 @@
           ]
         },
         "with": {
-          "stack": "iiex:trowel-iron"
-        },
-        "seconds": 30,
-        "returns": true
-      }
-    },
-    {
-      "select": {
-        "slot": 1
-      }
-    },
-    {
-      "interact": {
-        "at": {
-          "of": "ladle",
-          "cell": [
-            0,
-            0,
-            1
-          ]
-        },
-        "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 3
+          "stack": "game:mortar",
+          "count": 1
         },
         "keep": true,
         "returns": true
@@ -1230,6 +1174,97 @@
         "with": {
           "stack": "game:refractorybrick-fired-tier1",
           "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "seconds": 30,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
         },
         "keep": true,
         "returns": true
@@ -1825,7 +1860,7 @@
     },
     {
       "select": {
-        "slot": 0
+        "slot": 2
       }
     },
     {
@@ -1839,30 +1874,8 @@
           ]
         },
         "with": {
-          "stack": "iiex:trowel-iron"
-        },
-        "seconds": 30,
-        "returns": true
-      }
-    },
-    {
-      "select": {
-        "slot": 1
-      }
-    },
-    {
-      "interact": {
-        "at": {
-          "of": "charged",
-          "cell": [
-            0,
-            0,
-            1
-          ]
-        },
-        "with": {
-          "stack": "game:refractorybrick-fired-tier1",
-          "count": 3
+          "stack": "game:mortar",
+          "count": 1
         },
         "keep": true,
         "returns": true
@@ -1908,6 +1921,97 @@
         "with": {
           "stack": "game:refractorybrick-fired-tier1",
           "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "charged",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 0
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "charged",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "iiex:trowel-iron"
+        },
+        "seconds": 30,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 1
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "charged",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:refractorybrick-fired-tier1",
+          "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "charged",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
         },
         "keep": true,
         "returns": true
@@ -3641,7 +3745,7 @@
           },
           {
             "code": "game:rod-iron",
-            "count": 19
+            "count": 20
           },
           {
             "code": "iiex:bolt",
@@ -3827,11 +3931,6 @@
         "with": {
           "stack": "game:pickaxe-steel"
         }
-      }
-    },
-    {
-      "expect": {
-        "drops": "declared"
       }
     },
     {
@@ -4052,7 +4151,7 @@
         "drops": [
           {
             "code": "iiex:bearing-plain",
-            "count": 4
+            "count": 7
           },
           {
             "code": "iiex:mpenergy-shaft-main-ns",
@@ -4060,23 +4159,31 @@
           },
           {
             "code": "iiex:turnedrod-iron",
-            "count": 1
+            "count": 2
           },
           {
             "code": "iiex:spurgear",
-            "count": 1
+            "count": 2
           },
           {
             "code": "iiex:pinion",
-            "count": 1
+            "count": 2
           },
           {
             "code": "iiex:bolt",
-            "count": 2
+            "count": 3
+          },
+          {
+            "code": "iiex:cast-shear-lever",
+            "count": 1
+          },
+          {
+            "code": "iiex:lever",
+            "count": 1
           },
           {
             "code": "game:rod-iron",
-            "count": 2
+            "count": 1
           }
         ]
       }

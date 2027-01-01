@@ -241,16 +241,11 @@ public partial class BlockPuddlingFirebox
                 .Layer(
                   2,
                   """
-                  + + +
-                  + . .
-                  + + +
+                  # # #
+                  # . .
+                  # # #
                   """
                 )
-            )
-            .Derive(
-              PuddlingFurnaceLayout.Draw,
-              "iiex:furnace-puddlingfirebox",
-              PuddlingFurnaceLayout.Parts
             )
             .InHand(mirrored)
         )
@@ -632,24 +627,20 @@ public partial class BlockPuddlingFirebox
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1
   ) {
-    if (
-      world.Side == EnumAppSide.Server
-      && world.BlockAccessor.GetBlockEntity(pos)
-        is BlockEntityPuddlingFirebox be
-    )
-      foreach (BEBehaviorFuelBed? bed in new[] { be.Grate, be.Fireplace })
-        if (bed?.Contents() is { } fuel) {
-          bed.Clear();
-          world.SpawnItemEntity(fuel, pos.ToVec3d().Add(0.5, 0.5, 0.5));
-        }
-    if (
-      world.Side == EnumAppSide.Server
-      && world.BlockAccessor.GetBlockEntity(pos)
-        is BlockEntityPuddlingFirebox part
-    )
-      foreach (ItemStack iron in part.Casing.Drops(world))
-        world.SpawnItemEntity(iron, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+    var be =
+      world.BlockAccessor.GetBlockEntity(pos) as BlockEntityPuddlingFirebox;
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    if (be == null || world.Side != EnumAppSide.Server)
+      return;
+    foreach (BEBehaviorFuelBed? bed in new[] { be.Grate, be.Fireplace })
+      if (bed?.Contents() is { } fuel) {
+        bed.Clear();
+        world.SpawnItemEntity(fuel, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+      }
+    foreach (ItemStack iron in be.Casing.Drops(world))
+      world.SpawnItemEntity(iron, pos.ToVec3d().Add(0.5, 0.5, 0.5));
   }
 
   #endregion

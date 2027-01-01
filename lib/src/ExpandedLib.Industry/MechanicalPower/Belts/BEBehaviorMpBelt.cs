@@ -242,7 +242,7 @@ public class BEBehaviorMpBelt(BlockEntity blockentity)
     _to = SavedOffset.ReadNode(tree, ToKeyName, origin);
     _back = tree.GetBool(BackKey);
     int sizes = tree.GetInt(SizesKey, 11);
-    _belt.Fit(sizes / 10, sizes % 10);
+    _belt.Fit(Math.Clamp(sizes / 10, 1, 2), Math.Clamp(sizes % 10, 1, 2));
     _sign = tree.GetInt(SignKey, 1);
     _connected = true;
   }

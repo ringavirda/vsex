@@ -1,8 +1,9 @@
-This shape, like the bend, tee and cross, takes a Canal Plate, cast or forged: hold it with a hammer in the off
-hand, aim near a joint, and sneak and right-click to drive it in. It cuts the run there, metal or no metal in the cell, and tongs draw it out
-again. A plate is refused in a cell that has frozen solid.
+A molten canal is an open brick channel that carries liquid metal from the furnace tap to your mold, casting bed or ladle. You put it together from separate pieces, which you make at the [[Vice Bench]], and the metal runs from each piece into the next one that holds less. You can use bricks of any color or fire brick, because it only changes how the canal looks.
 
-Which rock or brick a run is cut from changes nothing about how it carries metal; that choice is
-cosmetic. See [[Molten metal and casting]].
+The straight is the piece you'll use most, since it carries the metal on in a line. When you aim at the end of a canal, the first position you're offered is the one in line with it.
 
-Lay it with the piece in your main hand and a trowel in the off hand: right-click steps its see-through shape to the next placement and sneak plus right-click lays the one shown, for one use of the trowel. A laid piece is never turned again, by a wrench or by what stands beside it; break it with a pickaxe and it drops whole. Aimed at the end of a run, the straight offered first lies in line with it.
+To lay a piece, hold it in your main hand and a trowel in your off hand. You'll see it see-through where it's going to lie. If you want it another way round, right click to go to the next position, and once it's right, sneak and right click to lay it, which wears the trowel by one use. You can't turn a piece after that, not even with a wrench. If you got one wrong, break it with a pickaxe, and it drops whole so that you can lay it again.
+
+If you want to stop the metal partway, you can close a joint of a straight, bend, T-junction or X-junction with a canal plate, either cast or forged. Hold the plate with a hammer in your off hand, aim near the joint, then sneak and right click to drive it in. It doesn't matter whether there's metal in the piece, as long as it hasn't gone solid. When you want the canal open again, take the plate out with tongs.
+
+See [[Molten metal and casting]].

@@ -123,7 +123,7 @@ public class BlockEntityCrucibleFurnace : BlockEntityFireboxFurnace {
     foreach (BlockFacing side in BlockFacing.HORIZONTALS)
       if (
         !WildcardUtil.Match(
-          new AssetLocation(VanillaCodes.AnyBricks),
+          new AssetLocation(IiexCodes.AnyBrick),
           blocks.GetBlock(centre.AddCopy(side)).Code
         )
       )

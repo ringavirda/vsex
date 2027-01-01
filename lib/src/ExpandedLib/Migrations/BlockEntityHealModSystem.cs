@@ -119,8 +119,8 @@ public class BlockEntityHealModSystem : ChunkColumnSweeperModSystem {
   public int HealLoadedChunks() => SweepAllLoadedChunks();
 
   /// <summary>Spawns a fresh block entity when the block at <paramref name="pos"/> declares an
-  /// <see cref="Block.EntityClass"/> but has no live one, returning <c>true</c>; a healthy block, an
-  /// empty cell or a block without one is left untouched.</summary>
+  /// <see cref="Block.EntityClass"/> but has no live one, returning whether one stands there after; a healthy
+  /// block, an empty cell or a block without one is left untouched and returns <c>false</c>.</summary>
   public bool HealOrphanAt(IBlockAccessor ba, BlockPos pos) {
     string? entityClass = ba.GetBlock(pos)?.EntityClass;
     if (entityClass == null)
@@ -133,7 +133,9 @@ public class BlockEntityHealModSystem : ChunkColumnSweeperModSystem {
     try {
       // Creates the BE and runs CreateBehaviors + Initialize for it.
       ba.SpawnBlockEntity(entityClass, pos);
-      ba.GetBlockEntity(pos)?.MarkDirty(true);
+      if (ba.GetBlockEntity(pos) is not { } healed)
+        return false;
+      healed.MarkDirty(true);
       return true;
     } catch (Exception e) {
       _sapi.Logger.Warning(

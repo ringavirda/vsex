@@ -10,7 +10,7 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The ru and uk help values and the en held-item help values read as the help rule's text rows.</summary>
+/// <summary>Every help value of en, ru and uk reads as the help rule's text rows HT1 to HT10.</summary>
 public class HelpLangFormTests {
   private static readonly Dictionary<string, string[]> KeyStems = new() {
     ["ru"] = ["щёлк", "щелк", "клик", "удерж", "присе", "отпуст", "ПКМ", "ЛКМ"],
@@ -31,27 +31,26 @@ public class HelpLangFormTests {
   private static readonly Regex Bracket = new(@"[()\[\]{}]");
   private static readonly Regex Tags = new("<[^>]*>");
 
-  private static readonly string[] Domains = ["iiex", "exlib"];
-
-  private static readonly Dictionary<string, string> Known = [];
-
-  private static readonly Dictionary<string, string> KnownEn = new() {
-    ["iiex:en:iiex:chargingbox-help-fill:HT8"] =
-      "HT8; emptied by F3 casting plant furnaces",
-    ["iiex:en:iiex:screwplate-help-thread:HT8"] = "HT8; emptied by F1 stations",
-    ["iiex:en:hearth-help-take:HT3"] =
-      "HT3; emptied by F3 casting plant furnaces",
-    ["iiex:en:iiex:lathe-help-diagram:HT8"] =
-      "HT8; emptied by F7 machine tools",
+  private static readonly Dictionary<string, string[]> RequirementWords = new() {
+    ["ru"] = ["нужн", "нужен", "необходим", "требу", "должн", "левой руке"],
+    ["uk"] = ["потріб", "необхідн", "вимага", "повин", "лівій руці"],
   };
 
-  private static bool IsHelpKey(string key) =>
-    !key.StartsWith("command-")
-    && (
-      key.StartsWith("blockhelp-")
-      || key.StartsWith("heldhelp-")
-      || key.Contains("-help-")
-    );
+  private const int MaxLength = 32;
+  private const int MaxWords = 7;
+
+  // bbm has no help value of its own yet.
+  private static readonly string[] Domains = ["iiex", "exlib", "bbm"];
+
+  private static bool IsHelpKey(string key) {
+    string path = key[(key.IndexOf(':') + 1)..];
+    return !path.StartsWith("command-")
+      && (
+        path.StartsWith("blockhelp-")
+        || path.StartsWith("heldhelp-")
+        || path.Contains("-help-")
+      );
+  }
 
   private static Dictionary<string, string> Helps(string domain, string locale) {
     string path = Path.Combine(
@@ -72,7 +71,7 @@ public class HelpLangFormTests {
       .ToDictionary(p => p.Name, p => p.Value.GetString() ?? "");
   }
 
-  /// <summary>The rows RU1-RU6 a ru or uk help value breaks; <paramref name="en"/> is the en value of the
+  /// <summary>The rows HT1 to HT10 a ru or uk help value breaks; <paramref name="en"/> is the en value of the
   /// same key.</summary>
   public static IEnumerable<string> LocaleFindings(
     string locale,
@@ -82,28 +81,32 @@ public class HelpLangFormTests {
     Match tail = ClosingParenthesis.Match(value);
     string body = tail.Success ? value[..tail.Index] : value;
     bool enTail = ClosingParenthesis.IsMatch(en);
-    if (Bracket.IsMatch(body) || (tail.Success && !enTail))
-      yield return "RU1";
-    if (value.Any(char.IsDigit))
-      yield return "RU2";
-    if (value.Contains(','))
-      yield return "RU3";
-    if (
-      OrWords[locale]
-        .Any(w => value.Contains(w, System.StringComparison.OrdinalIgnoreCase))
-    )
-      yield return "RU4";
-    if (
-      KeyStems[locale]
-        .Any(s => body.Contains(s, System.StringComparison.OrdinalIgnoreCase))
-    )
-      yield return "RU5";
+    bool Has(Dictionary<string, string[]> words, string text) =>
+      words[locale]
+        .Any(w => text.Contains(w, StringComparison.OrdinalIgnoreCase));
     string padded = " " + body + " ";
+    if (body.Length > MaxLength)
+      yield return "HT1";
+    if (value.Contains(','))
+      yield return "HT2";
+    if (Has(OrWords, padded))
+      yield return "HT3";
+    if (value.Any(char.IsDigit))
+      yield return "HT4";
+    if (Bracket.IsMatch(body) || (tail.Success && !enTail))
+      yield return "HT5";
+    if (Has(KeyStems, body))
+      yield return "HT6";
+    if (Has(ConditionWords, padded))
+      yield return "HT7";
+    if (Has(RequirementWords, body))
+      yield return "HT8";
+    if (value.Contains(':'))
+      yield return "HT9";
     if (
-      ConditionWords[locale]
-        .Any(w => padded.Contains(w, System.StringComparison.OrdinalIgnoreCase))
+      body.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > MaxWords
     )
-      yield return "RU6";
+      yield return "HT10";
   }
 
   [Theory]
@@ -112,29 +115,29 @@ public class HelpLangFormTests {
     "ru",
     "Извлечь застрявшую заготовку (гаечный ключ)",
     "Free stuck stock",
-    "RU1"
+    "HT5"
   )]
-  [InlineData("ru", "Добавить кокс до 8", "Add coke", "RU2")]
+  [InlineData("ru", "Добавить кокс до 8", "Add coke", "HT4")]
+  [InlineData("ru", "Разжечь огонь, закрыть дверцу", "Light the fire", "HT2")]
+  [InlineData("uk", "Відкрити або закрити дверцята", "Open the door", "HT3")]
+  [InlineData("ru", "Щёлкните по заготовке", "Load the piece", "HT6")]
+  [InlineData("uk", "Підняти стулку коли горить", "Lift the leaf", "HT7")]
   [InlineData(
     "ru",
-    "Удерживайте, чтобы разжечь огонь",
-    "Light the fire",
-    "RU3"
+    "Отвести заднюю бабку в исходное положение",
+    "Send the tailstock home",
+    "HT1"
   )]
-  [InlineData("uk", "Відкрити або закрити дверцята", "Open the door", "RU4")]
-  [InlineData(
-    "ru",
-    "Щёлкните чтобы загрузить заготовку",
-    "Load the piece",
-    "RU5"
-  )]
-  [InlineData("uk", "Підняти стулку коли горить", "Lift the leaf", "RU6")]
+  [InlineData("ru", "В станок нужно вставить ножи", "Fit the blades", "HT8")]
+  [InlineData("uk", "Наповнити із запасу в лівій руці", "Fill the box", "HT8")]
+  [InlineData("uk", "Потягнути важіль: один різ", "Pull the lever", "HT9")]
+  [InlineData("ru", "Из ямы на под и на ту же", "Take the sand", "HT10")]
   public void Each_row_names_its_input(
     string locale,
     string value,
     string en,
     string row
-  ) => Assert.Contains(row, LocaleFindings(locale, value, en));
+  ) => Assert.Equal([row], LocaleFindings(locale, value, en));
 
   [Theory]
   [InlineData(
@@ -150,46 +153,32 @@ public class HelpLangFormTests {
     string en
   ) => Assert.Empty(LocaleFindings(locale, value, en));
 
-  [Fact]
-  public void Every_ru_and_uk_help_value_reads_to_the_rule() {
-    var findings = new List<string>();
-    foreach (string domain in Domains) {
-      var en = Helps(domain, "en");
-      Premise.NotEmpty(en, $"{domain} en help value");
-      foreach (string locale in new[] { "ru", "uk" })
-        foreach ((string key, string value) in Helps(domain, locale))
-          foreach (
-            string row in LocaleFindings(
-              locale,
-              value,
-              en.GetValueOrDefault(key, "")
-            )
-          )
-            findings.Add($"{domain}:{locale}:{key}:{row}");
-    }
-
-    FindingLists.Assert(findings, new Dictionary<string, string>(), Known);
-  }
-
-  // Fails when an en help value breaks a row of HelpLaw.TextFindings and is not known, or a known value no longer does.
-  [Fact]
-  public void Every_en_help_value_reads_to_the_rule() {
+  // Fails when a help value of a locale breaks a row (mutants: a colon clause on shear-help-pull; a comma clause on iiex:blockhelp-canal-paddle, a key with its domain).
+  [Theory]
+  [InlineData("en")]
+  [InlineData("ru")]
+  [InlineData("uk")]
+  public void Every_help_value_reads_to_the_rule(string locale) {
     var tools = Enum.GetNames<EnumTool>()
       .Select(t => t.ToLowerInvariant())
       .ToHashSet();
     var findings = new List<string>();
     foreach (string domain in Domains) {
       var en = Helps(domain, "en");
-      Premise.NotEmpty(en, $"{domain} en help value");
-      findings.AddRange(
-        en.SelectMany(p =>
-          HelpLaw
-            .TextFindings(Tags.Replace(p.Value, ""), tools)
-            .Select(r => $"{domain}:en:{p.Key}:{r}")
-        )
-      );
+      if (domain != "bbm")
+        Premise.NotEmpty(en, $"{domain} en help value");
+      foreach ((string key, string value) in Helps(domain, locale)) {
+        string visible = Tags.Replace(value, "");
+        IEnumerable<string> rows =
+          locale == "en"
+            ? HelpLaw.TextFindings(visible, tools)
+            : LocaleFindings(locale, visible, en.GetValueOrDefault(key, ""));
+        findings.AddRange(
+          rows.Select(row => $"{domain}:{locale}:{key}:{row}: {value}")
+        );
+      }
     }
 
-    FindingLists.Assert(findings, new Dictionary<string, string>(), KnownEn);
+    Assert.Empty(findings);
   }
 }

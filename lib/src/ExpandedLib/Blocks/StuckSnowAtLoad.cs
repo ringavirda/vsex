@@ -16,7 +16,7 @@ internal sealed class StuckSnowAtLoad : ChunkColumnSweeperModSystem {
   private readonly Dictionary<int, int> _bare = [];
   private readonly List<BlockPos> _due = [];
 
-  // A column is noted before its chunks can be read through the accessor, so the work waits for a tick.
+  // The noted blocks are exchanged on a tick, outside the walk of the chunk's own entity table.
   protected override void OnStartedServer(ICoreServerAPI api) =>
     api.Event.RegisterGameTickListener(_ => Run(), RunIntervalMs);
 

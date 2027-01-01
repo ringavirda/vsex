@@ -14,7 +14,7 @@ using Xunit;
 
 namespace IronIndustryExpanded.Tests;
 
-/// <summary>The hollow fire's leaves and blast valve on the motion layer: the frames they show and the poses they draw
+/// <summary>The hollow fire's leaves, blast valve and cleaning door on the motion layer: the frames they show and the poses they draw
 /// against the game's animator.</summary>
 public class HollowFireMotionTests {
   private const float Dt = 1f / 60f;
@@ -24,6 +24,7 @@ public class HollowFireMotionTests {
   private static readonly string[] Parts =
   [
     .. CockParts,
+    "Frame/CleanDoorLeaf",
     "Door/West/LeverW",
     "Door/West/ChainW",
     "Door/West/HandChainW",
@@ -37,7 +38,7 @@ public class HollowFireMotionTests {
   // Fails when a clip moves at another pace than the animator played it, a throw caught mid way does not go back
   // from where the part stands, a part is posed elsewhere than the animator poses it, or an animator draws the fire.
   [Fact]
-  public void The_leaves_and_cock_are_thrown_as_the_animator_threw_them() {
+  public void The_leaves_cock_and_cleaning_door_are_thrown_as_the_animator_threw_them() {
     var (rig, twin) = Stand(open: false);
     var motion = Layer(twin);
     var game = new Animated(rig);
@@ -45,6 +46,7 @@ public class HollowFireMotionTests {
       ["westclosed"] = 29f,
       ["eastclosed"] = 29f,
       ["cockclosed"] = 10f,
+      ["cleanclosed"] = 29f,
     };
     var on = new Dictionary<int, System.Action[]> {
       [5] = [rig.Fire.ToggleWest],
@@ -52,6 +54,9 @@ public class HollowFireMotionTests {
       [100] = [rig.Fire.ToggleEast, rig.Fire.ToggleCock],
       [110] = [rig.Fire.ToggleCock],
       [180] = [rig.Fire.ToggleWest, rig.Fire.ToggleEast, rig.Fire.ToggleCock],
+      [200] = [rig.Fire.ToggleStopping],
+      [210] = [rig.Fire.ToggleStopping],
+      [220] = [rig.Fire.ToggleStopping],
     };
 
     for (int i = 0; i < 260; i++) {
@@ -62,6 +67,7 @@ public class HollowFireMotionTests {
         Throw(thrown, "west", rig.Fire.WestLifted);
         Throw(thrown, "east", rig.Fire.EastLifted);
         Throw(thrown, "cock", rig.Fire.CockOpen);
+        Throw(thrown, "clean", rig.Fire.StoppingOut);
       }
       twin.Frames(Dt, 1);
       foreach (string clip in thrown.Keys.ToList())
@@ -100,6 +106,70 @@ public class HollowFireMotionTests {
     }
   }
 
+  // Fails when a leaf, a lever, a chain or the valve passes into the flue's hood or its irons at any frame of a throw.
+  [Theory]
+  [InlineData("westopen", "Door/West/")]
+  [InlineData("westclosed", "Door/West/")]
+  [InlineData("eastopen", "Door/East/")]
+  [InlineData("eastclosed", "Door/East/")]
+  [InlineData("cockopen", "Cock/CockPlug/")]
+  [InlineData("cockclosed", "Cock/CockPlug/")]
+  public void The_leaves_levers_and_valve_clear_the_hood(
+    string clip,
+    string group
+  ) {
+    var drawn = HollowFireBuildTests.Drawn();
+    var moving = drawn
+      .Where(e => e.Path.StartsWith(group))
+      .Select(e =>
+        (
+          e.Path,
+          e.Corners,
+          Part: Parts.SingleOrDefault(p => e.Path.StartsWith(p + "/"))
+        )
+      )
+      .Where(e => e.Part != null)
+      .ToList();
+    var flue = drawn
+      .Where(e =>
+        e.Path.StartsWith("Masonry/Flue/")
+        || e.Path.StartsWith("Frame/FlueIrons/")
+      )
+      .Select(e =>
+        (
+          e.Path,
+          e.Corners,
+          Low: e.Corners.Aggregate(Vector3.Min),
+          High: e.Corners.Aggregate(Vector3.Max)
+        )
+      )
+      .ToList();
+    Assert.NotEmpty(moving);
+    Assert.NotEmpty(flue);
+    var game = new Animated(HollowFireBlockTests.Stand(8));
+
+    for (int frame = 0; frame <= (int)Last(clip); frame++) {
+      game.Pose(new Dictionary<string, float> { [clip] = frame });
+      foreach (var part in moving) {
+        string element = part.Part!.Split('/')[^1];
+        Vector3[] posed = [.. part.Corners.Select(c => game.Place(element, c))];
+        Vector3 low = posed.Aggregate(Vector3.Min),
+          high = posed.Aggregate(Vector3.Max);
+        foreach (var hood in flue)
+          Assert.False(
+            low.X < hood.High.X
+              && low.Y < hood.High.Y
+              && low.Z < hood.High.Z
+              && hood.Low.X < high.X
+              && hood.Low.Y < high.Y
+              && hood.Low.Z < high.Z
+              && Meet(posed, hood.Corners),
+            $"{clip} frame {frame}: {part.Path} meets {hood.Path}"
+          );
+      }
+    }
+  }
+
   // Whether two boxes, their corners ordered by bits, overlap by more than 0.01 voxel: no face normal of either and
   // no cross of their edges separates them.
   private static bool Meet(Vector3[] a, Vector3[] b) {
@@ -131,7 +201,7 @@ public class HollowFireMotionTests {
     return true;
   }
 
-  // Fails when a fire whose leaves and valve are open on the server comes up shut on a new client, or a later tree
+  // Fails when a fire whose leaves, valve and cleaning door are open on the server comes up shut on a new client, or a later tree
   // that moves neither throws one again.
   [Fact]
   public void A_fire_left_open_stands_open_on_a_new_client() {
@@ -141,6 +211,7 @@ public class HollowFireMotionTests {
       ["westopen"] = 29f,
       ["eastopen"] = 29f,
       ["cockopen"] = 10f,
+      ["cleanopen"] = 29f,
     };
 
     twin.Frames(Dt, 1);
@@ -150,11 +221,12 @@ public class HollowFireMotionTests {
     Shows(Layer(twin), game, open, "after a tree with no change");
   }
 
-  // Fails when a leaf or the valve clicked back mid swing jumps.
+  // Fails when a leaf, the valve or the cleaning door clicked back mid swing jumps.
   [Theory]
   [InlineData("west")]
   [InlineData("east")]
   [InlineData("cock")]
+  [InlineData("clean")]
   public void A_part_clicked_back_mid_swing_goes_from_where_it_stands(
     string what
   ) {
@@ -162,7 +234,8 @@ public class HollowFireMotionTests {
     System.Action toggle =
       what == "west" ? rig.Fire.ToggleWest
       : what == "east" ? rig.Fire.ToggleEast
-      : rig.Fire.ToggleCock;
+      : what == "cock" ? rig.Fire.ToggleCock
+      : rig.Fire.ToggleStopping;
     void Click() {
       toggle();
       twin.Sync();
@@ -212,6 +285,7 @@ public class HollowFireMotionTests {
       rig.Fire.ToggleWest();
       rig.Fire.ToggleEast();
       rig.Fire.ToggleCock();
+      rig.Fire.ToggleStopping();
     }
     return (rig, ClientTwin.Stand(rig.World, rig.Fire)[0]);
   }
@@ -260,8 +334,8 @@ public class HollowFireMotionTests {
   // of it (mutant: `motion.Drive` removed from the entity's Initialize).
   [Theory]
   [InlineData(0, 0)]
-  [InlineData(4, 1)]
-  [InlineData(8, 9)]
+  [InlineData(4, 2)]
+  [InlineData(8, 10)]
   public void The_chunk_and_the_layer_share_the_built_stages(
     int completed,
     int moving

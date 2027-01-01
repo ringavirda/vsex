@@ -1,6 +1,7 @@
 using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Heat;
+using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Machines;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -427,6 +428,25 @@ public class CrucibleFurnaceTests {
     );
 
     Assert.Equal(2, furnace.WalkChimney());
+  }
+
+  // Fails when a crucible furnace at fire sends no smoke up its chimney (mutant: StackSmoke dropped from EmitFlame).
+  [Fact]
+  public void The_fire_smokes_up_the_chimney() {
+    (BlockEntityCrucibleFurnace furnace, _, StructureRig rig) = Stood();
+    ReflectionHelpers.SetField(furnace, "_state", FurnaceState.Firing);
+    ReflectionHelpers.SetProperty(furnace, "_internalTemp", 1470f);
+
+    furnace.EmitFlame();
+
+    Assert.Equal(
+      furnace.CellsWithRole(FurnaceCellRoles.Flue).Min(c => c.Y),
+      FireboxFlameTests
+        .Spawned(rig)
+        .Where(p => p.Color == ExParticles.Smoke)
+        .Min(p => p.MinPos.Y),
+      3
+    );
   }
 
   /// <summary>Where every item this world has spawned was dropped.</summary>

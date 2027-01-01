@@ -271,11 +271,12 @@ public abstract class BlockBoiler
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1f
   ) {
-    if (world.Side == EnumAppSide.Server)
-      (
-        world.BlockAccessor.GetBlockEntity(pos) as BlockEntityBoiler
-      )?.DropSafetyValve();
+    var boiler = world.BlockAccessor.GetBlockEntity(pos) as BlockEntityBoiler;
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    if (world.Side == EnumAppSide.Server)
+      boiler?.DropSafetyValve();
   }
 
   public override bool OnBlockInteractStep(

@@ -321,6 +321,8 @@ public class BuildingTests : LoadedTest {
     var pos = new BlockPos(100, 10, 100);
     TestPlayer player = world.Player();
     player.Entity.LocalEyePos.Returns(new Vec3d());
+    // Standing south, so the block placed is the `n` one.
+    player.Entity.Pos.SetPos(pos.ToVec3d().Add(0.5, 0, 10.5));
     ItemStack placed = Stack(world, code, 1);
     string failure = "";
     Assert.True(
@@ -338,6 +340,7 @@ public class BuildingTests : LoadedTest {
       failure
     );
     Assert.Equal(Fillers, FillersAbout(world, pos));
+    Assert.Equal(code, world.GetBlock(pos).Code.ToString());
     return (player, pos);
   }
 
@@ -365,7 +368,7 @@ public class BuildingTests : LoadedTest {
     BlockPos pos
   ) => world.GetBlockEntity(pos)!.GetBehavior<ExRightClickConstructable>()!;
 
-  private static IEnumerable<KeyValuePair<string, int>> Dropped(
+  internal static IEnumerable<KeyValuePair<string, int>> Dropped(
     TestWorld world
   ) =>
     world

@@ -17,10 +17,10 @@ Break the hopper and it drops with whatever is in it. See [[Coke and fuel]].
 
 ## What goes wrong
 
-**"The coke oven takes only coking coal."** The hopper refused what you are holding. Coke, charcoal, anthracite and
+**"Only coking coal goes in the coke oven"** The hopper refused what you are holding. Coke, charcoal, anthracite and
 lignite do not go in. Bring bituminous coal.
 
-**"The hopper already holds a different load - let it drip in first."** The hopper keeps one load at a time. Wait until it
+**"The hopper holds another load: let it drop first, as one load makes one layer"** The hopper keeps one load at a time. Wait until it
 has dripped into the chamber, then pour in the new load.
 
 **Nothing happens when you pour.** Either the hopper is not part of an oven, in which case it takes nothing and says

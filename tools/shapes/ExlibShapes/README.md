@@ -384,4 +384,9 @@ the other types that share it; the golden is never written. A block whose golden
 a reason, is read-only. A session that is not dirty opens again when its golden or layout file changes on disk. An unsaved
 edit is kept in a draft file under the tree's `.exmod/boxes/` folder and opens dirty.
 
+The boxes of a machine's refits are in the same file. `built=STAGE[,STAGE]` on the mesh, compose and pick routes puts
+refits on the finished machine, each up to the stage named `domain:refit/stage`; a state the game cannot stand in, such as
+two refits of one slot, answers 400. `refit` in the body of an op names the refit stage edited: an added box stands from
+it, and a box of the base or of another refit is refused, but for the stage of this refit it is gone from (`setUntil`).
+
 Part of ExpandedLib. MIT licensed.

@@ -286,20 +286,25 @@ function designFolder(slug: string): string | null {
 
 // The nav of the Design tab: one group per folder of the design tree, the
 // files at its top level as Overview, then a group per `stage` the pages name,
-// the stages by their lowest `order`; each group by `order` then title.
+// the stages by their lowest `order`; each group by `order` then title. A stage
+// titled as one of the folders' groups adds its pages to that group.
 export function designNav(pages: GroupedPage[]): NavNode[] {
   const byOrder = (a: GroupedPage, b: GroupedPage): number => orderOf(a) - orderOf(b) || byTitle(a, b);
-  const staged = pages.filter((page) => page.stage);
   const filed = pages.filter((page) => !page.stage);
   const folders = new Set(filed.map((page) => designFolder(page.slug)));
   const named = new Set(DESIGN_GROUPS.map((group) => group.folder));
   const others = [...folders].filter((folder): folder is string => folder !== null && !named.has(folder)).sort();
   const groups = [...DESIGN_GROUPS, ...others.map((folder) => ({ folder, title: prettyFolder(folder) }))];
   const nav: NavNode[] = [];
+  const shown = new Set<string>();
   for (const group of groups) {
     const members = filed.filter((page) => designFolder(page.slug) === group.folder);
-    if (members.length > 0) nav.push({ title: group.title, children: [...members].sort(byOrder).map(leaf) });
+    if (members.length === 0) continue;
+    const joined = pages.filter((page) => page.stage === group.title);
+    shown.add(group.title);
+    nav.push({ title: group.title, children: [...[...members].sort(byOrder), ...joined.sort(byOrder)].map(leaf) });
   }
+  const staged = pages.filter((page) => page.stage && !shown.has(page.stage));
   const stages = [...new Set(staged.map((page) => page.stage as string))].map((title) => ({
     title,
     members: staged.filter((page) => page.stage === title).sort(byOrder)

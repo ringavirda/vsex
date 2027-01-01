@@ -47,38 +47,6 @@ public partial class BlockLadle
     new(1, 0, 1),
   ];
 
-  /// <summary>The ladle's footprint in the north frame: the two upper levels whole around the principal, and at
-  /// the lowest the two standards north and south of the outlet cell, which stays free. Every cell off the lever's
-  /// column takes an attached block, so a support held in the hand is placed by the click on the cell.</summary>
-  private static readonly IReadOnlyList<FillerCellSpec> Footprint =
-    StructureFootprint.Layout(f =>
-      f.Origin(-1, -1)
-        .Layer(
-          -1,
-          """
-          . + .
-          . . .
-          . + .
-          """
-        )
-        .Layer(
-          0,
-          """
-          + + #
-          + 0 #
-          + + #
-          """
-        )
-        .Layer(
-          1,
-          """
-          + + #
-          + + #
-          + + #
-          """
-        )
-    );
-
   /// <summary>The control id of the stopper's lever.</summary>
   public const string StopperControl = "stopper";
 
@@ -121,6 +89,7 @@ public partial class BlockLadle
     int stage
   ) =>
     s.RequireRefractory(domain, bricks, $"brick{stage}")
+      .Require("game:mortar", 1, $"{domain}:rcc-ingredient-mortar")
       .Tool(StageTools.Trowel);
 
   /// <summary>The ladle's block definition for <paramref name="domain"/>.</summary>
@@ -229,6 +198,7 @@ public partial class BlockLadle
         )
         .SideVariant()
         .Attribute("placed", new { front = "east", worked = true })
+        .Attribute("ignoreServerReplaceableTest", true)
         .ShapeSpunPerOrientation("iiex:molten/ladle")
         .ShapeSelectiveElements("Stand/*")
         .RootKey(
@@ -240,7 +210,6 @@ public partial class BlockLadle
         .Texture("coke", "game:block/coal/coke")
         .CreativeCommon("*-n")
         .Layout("iiex:molten/ladle")
-        .FillerOffsets([.. Footprint.Where(c => c.AllowAttach)])
         .Resistance(4f)
         .LightAbsorption(0)
         .SolidNonOpaque(),
@@ -381,7 +350,7 @@ public partial class BlockLadle
       && click.World.BlockAccessor.GetBlockEntity(principal)
         is BlockEntityLadle be
     ) {
-      be.SetStopper(!be.StopperOpen);
+      be.SetStopper(!be.StopperOpen, click.Player.PlayerUID);
       if (be.StopperOpen && be.TooColdToPour)
         (click.Player as IServerPlayer)?.SendIngameError(TooColdError);
     }
@@ -550,6 +519,7 @@ public partial class BlockLadle
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1f
   ) {
+    IReadOnlyList<ItemStack> metal = [];
     if (world.BlockAccessor.GetBlockEntity(pos) is BlockEntityLadle be) {
       if (
         be.IsLiquid
@@ -560,16 +530,14 @@ public partial class BlockLadle
         world.BlockAccessor.MarkBlockEntityDirty(pos);
         return;
       }
-      if (
-        world.Side == EnumAppSide.Server
-        && byPlayer?.WorldData.CurrentGameMode == EnumGameMode.Creative
-      )
-        be.BreakSupports(byPlayer);
       if (world.Side == EnumAppSide.Server && !be.IsLiquid)
-        foreach (ItemStack bits in be.BreakRecovery())
-          world.SpawnItemEntity(bits, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+        metal = be.BreakRecovery();
     }
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    foreach (ItemStack bits in metal)
+      world.SpawnItemEntity(bits, pos.ToVec3d().Add(0.5, 0.5, 0.5));
   }
 
   #endregion

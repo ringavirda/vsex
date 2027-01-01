@@ -11,7 +11,10 @@ namespace IronIndustryExpanded.Tests;
 [GuardOf(typeof(FindingLists), nameof(FindingLists.Assert))]
 public class UnprovenGuardTests {
   /// <summary>Guard file, and why it names no type in this build.</summary>
-  private static readonly Dictionary<string, string> Allowed = new();
+  private static readonly Dictionary<string, string> Allowed = new() {
+    ["MegablockBoxGuards.Refits"] =
+      "holds the refit half of MegablockBoxGuards",
+  };
 
   // Fails when a guard gains neither a [GuardOf] nor a planted test of its own rule.
   [Fact]

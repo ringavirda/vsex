@@ -17,12 +17,6 @@
     Condition="'$(ExlibRoot)' != ''"
   />
 
-  <!-- A Release dll and pdb name their sources from the repository root, not from the build
-       machine's folder. Debug keeps full paths for the debugger. -->
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
-  </PropertyGroup>
-
   <!--
     ============================================================================================
     TEST-ONLY SETTINGS, conditioned on the project name ending in ".Tests" (folded in here rather

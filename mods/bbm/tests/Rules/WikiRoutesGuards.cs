@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using ExpandedLib.Bills;
+using ExpandedLib.Blocks;
 using ExpandedLib.Industry.Casting;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Testing;
@@ -44,7 +45,11 @@ public class WikiRoutesGuards : LoadedTest {
     JObject routes = WikiRoutesExport.Build(
       World.World,
       Mod,
-      null,
+      code =>
+        World
+          .World.GetBlock(new AssetLocation(code))
+          ?.GetBehavior<BlockBehaviorExSideChoice>()
+          is { IsMirrored: true },
       edge => PourHeat(World.World, edge),
       code => NameOf(lang, code)
     );

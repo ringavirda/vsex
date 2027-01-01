@@ -64,15 +64,18 @@ public sealed class PartCasing {
       ? Unfitted
       : (char)('1' + System.Array.IndexOf(FurnaceCasing.Fits, fit));
 
-  /// <summary>Declares the fits into the part's saved state.</summary>
+  /// <summary>Declares the fits into the part's saved state; a saved digit no fit has is read as an unfitted cell.</summary>
   public void Declare(ExBlockState state) =>
     state.String(
       StateKey,
       () => Key,
       v => {
         for (int i = 0; i < _fits.Length; i++) {
-          char d = v is { } s && i < s.Length ? s[i] : Unfitted;
-          _fits[i] = d == Unfitted ? "" : FurnaceCasing.Fits[d - '1'];
+          int at = v is { } s && i < s.Length ? s[i] - '1' : -1;
+          _fits[i] =
+            at >= 0 && at < FurnaceCasing.Fits.Length
+              ? FurnaceCasing.Fits[at]
+              : "";
         }
       }
     );

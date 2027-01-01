@@ -64,13 +64,15 @@ public sealed class MeshSource {
   /// the stage that draws the plain form. Any other control set Shown or Hidden changes nothing. A control set Open draws
   /// in the last frame of its open clip: the clip of a blocktype clip action whose state is the control's id, its id
   /// followed by <c>open</c>, or <c>open</c> when the block has one door control; else a clip named <c>&lt;id&gt;open</c> or
-  /// <c>&lt;id&gt;-open</c>; else <c>open</c> when the block has one door control. One with none of these draws as Shown
+  /// <c>&lt;id&gt;-open</c>; else <c>open</c> when the block has one door control; else the one clip named to end in
+  /// <c>open</c> that moves an element of the control. One with none of these draws as Shown
   /// and is listed in <c>noOpenPose</c>.</param>
   /// <param name="controls">The block's controls; their door kinds pick the open clips, their parts the forms. Null finds no lone door
   /// and no form.</param>
   /// <param name="fitted">The refit choice by slot, as <see cref="Sheet.Fit"/> takes it: at the finished stage the
   /// chosen parts are drawn, at every stage the other parts of a named slot are left out. Null or empty draws the
   /// stage's patterns as they are.</param>
+  /// <param name="built">The refits on the machine, whose stages add and take off elements; null for none.</param>
   /// <returns><c>{stage, variant, noOpenPose: [id], quads: [{path, face, points[4][3], normal[3], uv[4], rotation, texture}]}</c>,
   /// <c>variant</c> the full code drawn. A quad's
   /// <c>texture</c> is the value its key resolves to, the key itself when the block and the shape assign none; the
@@ -82,7 +84,8 @@ public sealed class MeshSource {
     int stage,
     IReadOnlyDictionary<string, ControlState>? states = null,
     IReadOnlyCollection<ControlInfo>? controls = null,
-    IReadOnlyDictionary<string, string>? fitted = null
+    IReadOnlyDictionary<string, string>? fitted = null,
+    Built? built = null
   ) {
     if (stage < 0 || stage >= sheet.Drawn.Count)
       throw new BoxOpException(
@@ -109,11 +112,13 @@ public sealed class MeshSource {
       states,
       staged
     );
+    (string[] onAdd, string[] onDrop) = built?.Drawn() ?? ([], []);
     string[] patterns =
     [
       .. staged,
       .. stage == sheet.FinishedStage ? add : [],
       .. formAdd,
+      .. onAdd,
     ];
     LoadedShape shape = ShapeFile.Load(file, patterns);
     JObject raw = JObject.Parse(File.ReadAllText(file));
@@ -152,6 +157,8 @@ public sealed class MeshSource {
     );
     var quads = new JArray();
     foreach (Node leaf in shape.Leaves()) {
+      if (RefitSlot.Under(leaf.Path, onDrop))
+        continue;
       if (RefitSlot.Under(leaf.Path, drop) && !RefitSlot.Under(leaf.Path, keep))
         continue;
       if (
@@ -247,7 +254,27 @@ public sealed class MeshSource {
         return byAction;
     return Find(id + "open")
       ?? Find(id + "-open")
-      ?? (lone ? Find("open") : null);
+      ?? (lone ? Find("open") : null)
+      ?? Moving(controls.FirstOrDefault(c => c.Id == id), shape);
+  }
+
+  // The one clip named to end in "open" that turns the control's own elements; null when none or several do.
+  private static Animation? Moving(ControlInfo? control, LoadedShape shape) {
+    HashSet<string> own =
+    [
+      .. (control?.Elements ?? []).Select(e => e[(e.LastIndexOf('/') + 1)..]),
+    ];
+    Animation[] found =
+    [
+      .. shape.Animations.Where(a =>
+        (a.Code ?? a.Name)?.EndsWith("open", StringComparison.OrdinalIgnoreCase)
+          == true
+        && (a.KeyFrames ?? []).Any(k =>
+          k.Elements?.Keys.Any(own.Contains) == true
+        )
+      ),
+    ];
+    return found.Length == 1 ? found[0] : null;
   }
 
   /// <summary>The PNG a texture value of <see cref="Mesh"/> names.</summary>

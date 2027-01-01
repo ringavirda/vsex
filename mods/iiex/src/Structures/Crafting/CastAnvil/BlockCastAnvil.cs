@@ -437,6 +437,8 @@ public partial class BlockCastAnvil
       );
     if (anvil.WorkItemStack != null)
       return ClickAnswer.Refused(WorkOnError);
+    if (KeepsParts(click))
+      return ClickAnswer.Taken;
     anvil.BeginHold(BlockEntityCastAnvil.HoldVerb.KnockOut);
     return ClickAnswer.Taken;
   }
@@ -449,12 +451,13 @@ public partial class BlockCastAnvil
   ) {
     IWorldAccessor world = click.World;
     IPlayer byPlayer = click.Player;
-    if (slot.Empty)
-      return Taken(
-        world.Side == EnumAppSide.Server
-          ? anvil.TakeBack(byPlayer)
-          : anvil.Plate != null
-      );
+    if (slot.Empty) {
+      if (anvil.Plate == null && anvil.Key == null)
+        return ClickAnswer.Pass;
+      if (!KeepsParts(click) && world.Side == EnumAppSide.Server)
+        anvil.TakeBack(byPlayer);
+      return ClickAnswer.Taken;
+    }
     if (IsHammer(slot)) {
       if (!anvil.KeyLoose || !onKey || click.Shift)
         return ClickAnswer.Pass;
@@ -487,6 +490,23 @@ public partial class BlockCastAnvil
         : NoFaceError
       );
     return ClickAnswer.Pass;
+  }
+
+  // Another's claim, padlock or reinforcement keeps the plate and the key in; the server tells the player.
+  private static bool KeepsParts(StructureClick click) {
+    if (
+      Protection.Refusal(
+        click.World,
+        click.Player,
+        EnumBlockAccessFlags.BuildOrBreak,
+        click.PrincipalSelection.Position
+      )
+      is not { } refusal
+    )
+      return false;
+    if (click.World.Side == EnumAppSide.Server)
+      refusal.Tell(click.World, click.Player);
+    return true;
   }
 
   private static ClickAnswer Taken(bool taken) =>

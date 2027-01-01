@@ -3,6 +3,7 @@ using System.Linq;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Pipes;
 using ExpandedLib.Networks;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 
 namespace IronIndustryExpanded.Networks.Pipes.Segments;
 
@@ -25,7 +26,10 @@ public class CastPipeDefinitions : IExBlockDefProvider {
     [
       .. BlockPipePassthrough
         .Passthroughs(domain, BlockPipe.CastTier)
-        .Select(d => d.HandAssembly("game:wrench-*", "iiex:bolt", 2)),
+        .Select(d =>
+          d.HandAssembly("game:wrench-*", "iiex:bolt", 2)
+            .Behavior<BlockBehaviorCoursePassthrough>()
+        ),
     ];
     return [.. defs, BandedPassthrough.Of(domain, BlockPipe.CastTier, defs[0])];
   }

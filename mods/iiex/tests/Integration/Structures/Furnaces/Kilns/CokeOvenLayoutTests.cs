@@ -82,7 +82,7 @@ public class CokeOvenLayoutTests {
       rig.Cells.Single(c => c.Pos.Equals(rig.Cell(x, y, z))).Wanted;
 
     foreach ((int x, int z) in new[] { (-1, 0), (1, 0), (0, -1), (0, 1) })
-      Assert.Equal(VanillaCodes.FireBricks, Wanted(x, 0, z));
+      Assert.Equal(IiexCodes.FireBrick, Wanted(x, 0, z));
     Assert.Contains(rig.Cell(0, 1, 0), oven.Chambers.Single());
   }
 

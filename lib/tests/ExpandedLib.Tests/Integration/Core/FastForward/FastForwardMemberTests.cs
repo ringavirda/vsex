@@ -12,13 +12,17 @@ namespace ExpandedLib.Tests;
 /// <summary>A block entity with a registered tick that joins the fast-forward group through the behaviour.</summary>
 internal sealed class TickMember : BlockEntity, IFastForwardMember {
   public int Ticks;
+  public float Seconds;
   public List<BlockPos> Declared = [];
 
   public TickMember() {
-    Behaviors.Add(new BEBehaviorFastForward(this, _ => Ticks++, 1000));
+    Behaviors.Add(new BEBehaviorFastForward(this, FastForwardStep, 1000));
   }
 
-  public void FastForwardStep(float dt) => Ticks++;
+  public void FastForwardStep(float dt) {
+    Ticks++;
+    Seconds += dt;
+  }
 
   public int FastForwardIntervalMs => 1000;
 
@@ -120,4 +124,72 @@ public class FastForwardMemberTests {
     FastForwardGroup group = Assert.Single(w.Networks.FastForward.Groups);
     Assert.Equal(2, group.Members.Count);
   }
+
+  #region Stall, absence and night
+
+  // Fails when the live tick is handed its whole dt.
+  [Theory]
+  [InlineData(1f, 1f)]
+  [InlineData(2f, 2f)]
+  [InlineData(40f, 2f)]
+  public void A_stalled_tick_covers_two_intervals_at_most(
+    float dt,
+    float covered
+  ) {
+    var w = new TestWorld();
+    TickMember member = Place(w, new BlockPos(0, 5, 0));
+
+    w.FireBlockEntityTicks(dt);
+
+    Assert.Equal(1, member.Ticks);
+    Assert.Equal(covered, member.Seconds);
+  }
+
+  // Fails when the live tick is handed its whole dt, so a stall the calendar moved through is worked twice.
+  [Fact]
+  public void A_stall_the_calendar_moved_through_is_replayed_once() {
+    var w = new TestWorld();
+    TickMember member = Place(w, new BlockPos(0, 5, 0));
+    w.Tick();
+    w.AdvanceHours(40 * OneMachineSecond);
+
+    w.Networks.ListenerTick(w.Accessor, 40f);
+    w.FireBlockEntityTicks(40f);
+
+    Assert.Equal(42f, member.Seconds);
+  }
+
+  // Fails when a saved cursor is not read back, so the member starts at the present.
+  [Fact]
+  public void Eight_hours_unloaded_are_covered_in_full() {
+    var w = new TestWorld();
+    var pos = new BlockPos(0, 5, 0);
+    Place(w, pos);
+    w.Tick();
+
+    w.UnloadChunkAt(pos, unloadEntities: true);
+    w.AdvanceHours(8);
+    w.LoadChunkAt(pos);
+    w.Tick();
+
+    Assert.Equal(
+      8f * GameTime.MachineSecondsPerHour,
+      Assert.IsType<TickMember>(w.Accessor.GetBlockEntity(pos)).Seconds
+    );
+  }
+
+  // Fails when a loaded group's cursor is moved to the present with the call, as a stall's would be.
+  [Fact]
+  public void A_night_slept_beside_the_plant_is_covered_in_full() {
+    var w = new TestWorld();
+    TickMember member = Place(w, new BlockPos(0, 5, 0));
+    w.Tick();
+
+    w.AdvanceHours(8);
+    w.Tick();
+
+    Assert.Equal(8f * GameTime.MachineSecondsPerHour, member.Seconds);
+  }
+
+  #endregion
 }

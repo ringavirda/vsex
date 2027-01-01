@@ -218,19 +218,19 @@ public abstract class BlockEntityFireboxFurnace : BlockEntityFurnaceCore {
     );
     float quantity = 1f + 3f * share;
     if ((Cap ?? CapAtStackTop()) == null) {
-      SpawnStackSmoke(
-        new Vec3d(top.X + 0.3, top.Y + 0.6, top.Z + 0.3),
-        new Vec3d(top.X + 0.7, top.Y + 1.0, top.Z + 0.7),
-        new Vec3f(-0.1f, 0.5f, -0.1f),
-        new Vec3f(0.1f, 1.2f, 0.1f),
-        quantity,
-        ExParticles.Smoke
+      int foot = flue.Where(c => c.X == top.X && c.Z == top.Z).Min(c => c.Y);
+      PlumeQuads.StackSmoke(
+        Api.World,
+        top.ToVec3d().Add(0, 1, 0),
+        top.Y + 1 - foot,
+        quantity
       );
       return;
     }
 
     if (DamperOpen) {
-      float quarter = quantity / 4f * PlumeQuads.Scale(StackSmokeMaxSize);
+      float quarter =
+        quantity / 4f * PlumeQuads.Scale(PlumeQuads.StackSmokeMaxSize);
       foreach (BlockFacing side in BlockFacing.HORIZONTALS)
         new GapVent(
           new Vec3d(top.X + 0.5, top.Y + 1, top.Z + 0.5),
@@ -258,7 +258,8 @@ public abstract class BlockEntityFireboxFurnace : BlockEntityFurnaceCore {
       (inner, -inner, outer, inner, 1, 0),
     ];
     foreach (var (x0, z0, x1, z1, ox, oz) in strips)
-      SpawnStackSmoke(
+      PlumeQuads.StackSmoke(
+        Api.World,
         new Vec3d(centreX + x0, low, centreZ + z0),
         new Vec3d(centreX + x1, high, centreZ + z1),
         new Vec3f(
@@ -275,33 +276,6 @@ public abstract class BlockEntityFireboxFurnace : BlockEntityFurnaceCore {
         DampedSmoke
       );
   }
-
-  private void SpawnStackSmoke(
-    Vec3d min,
-    Vec3d max,
-    Vec3f minVel,
-    Vec3f maxVel,
-    float quantity,
-    int color
-  ) =>
-    Spawn(
-      color,
-      min,
-      max,
-      minVel,
-      maxVel,
-      quantity * 0.5f,
-      quantity,
-      2.5f,
-      -0.04f,
-      0.6f,
-      StackSmokeMaxSize,
-      1.5f,
-      0
-    );
-
-  // Blocks, before PlumeQuads caps it.
-  private const float StackSmokeMaxSize = 1.6f;
 
   // The grate the next call sparks over.
   private int _sparkGrate;

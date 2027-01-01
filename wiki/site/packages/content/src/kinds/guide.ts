@@ -6,9 +6,10 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
+import { toString } from "mdast-util-to-string";
 import { visit } from "unist-util-visit";
 import type { ContainerDirective } from "mdast-util-directive";
-import type { Heading, List, ListItem, Paragraph, Parent, PhrasingContent, Root, RootContent } from "mdast";
+import type { Heading, List, ListItem, Paragraph, Parent, PhrasingContent, Root, RootContent, Table } from "mdast";
 import { handbookHash, handbookHtml, type HandbookContext } from "../handbook.js";
 import { escapeHtml, route } from "../naming.js";
 import type { PlannedPage } from "../generate.js";
@@ -100,6 +101,32 @@ function havePairs(list: Parent): void {
   }
 }
 
+const NEED_COLUMNS = ["Part", "How many", "Where made", "What for"];
+
+// The things you need as tables: the part, how many, where it is made, what for; a group that needs no telling what for
+// leaves the last column out. Only the first table shows its column names; a later one keeps them for a screen reader,
+// and the cells of the last two columns carry theirs for a narrow screen. A `###` heading names the group of the table below it and is no heading of the
+// page's contents, and a paragraph is a remark on the table above.
+function needTables(node: ContainerDirective, tables: Table[], options: GuideOptions): void {
+  for (const [index, table] of tables.entries()) {
+    mark(table, "table", index === 0 ? "need-list" : "need-list unnamed");
+    const heads = table.children[0]?.children.map((cell) => toString(cell)) ?? [];
+    const named = heads.length >= NEED_COLUMNS.length - 1 && heads.every((head, column) => head === NEED_COLUMNS[column]);
+    if (!named || table.children.some((row) => row.children.length !== heads.length)) {
+      options.errors.push(`${options.page}: a table in :::need has the columns ${NEED_COLUMNS.join(", ")}, the last one if needed`);
+    }
+    for (const row of table.children.slice(1)) {
+      for (const [column, cell] of row.children.entries()) {
+        if (column >= 2 && cell.children.length > 0) mark(cell, "td", null, { dataLabel: heads[column] });
+      }
+    }
+  }
+  for (const child of node.children) {
+    if (child.type === "heading") mark(child, "p", "need-group");
+    else if (child.type === "paragraph") mark(child, "p", "need-note");
+  }
+}
+
 const KEY_ICON_MOUSE = {
   left: "M8 1H5a4 4 0 0 0-4 4v4h7z",
   right: "M8 1h3a4 4 0 0 1 4 4v4H8z",
@@ -181,6 +208,10 @@ function container(node: ContainerDirective, options: GuideOptions, first: boole
     case "need":
     case "have":
       mark(node, "div", "need-col");
+      if (node.name === "need") {
+        const tables = node.children.filter((child): child is Table => child.type === "table");
+        if (tables.length > 0) needTables(node, tables, options);
+      }
       node.children.unshift(headingOf(node.name === "need" ? STRINGS.guidePage.need : STRINGS.guidePage.have));
       if (node.name === "have") for (const list of lists) havePairs(list);
       break;
@@ -202,7 +233,8 @@ function container(node: ContainerDirective, options: GuideOptions, first: boole
   }
 }
 
-// `need` and `have` standing together become the one box the page opens with.
+// `need` and `have` standing together become the one box the page opens with, side by side, or one above the other
+// where the need is a table.
 function boxNeeds(parent: Parent): void {
   const kids = parent.children;
   const named = (node: RootContent | undefined, name: string): boolean =>
@@ -213,7 +245,8 @@ function boxNeeds(parent: Parent): void {
     const both = named(node, "need") && named(kids[at + 1], "have");
     const members = kids.splice(at, both ? 2 : 1);
     const box: Parent = { type: "containerDirective", children: members };
-    mark(box, "div", "need");
+    const tabled = members.some((member) => named(member, "need") && (member as Parent).children.some((child) => child.type === "table"));
+    mark(box, "div", tabled ? "need tabled" : "need");
     kids.splice(at, 0, box as unknown as RootContent);
   }
 }
@@ -223,12 +256,13 @@ function boxNeeds(parent: Parent): void {
  * gesture icons `:key[rightmouse]` and `:key[ctrl+shift]`; `ctrl` and `shift` print as the actions Sprint
  * and Sneak, whatever keys the reader has bound to them.
  * It prints each block's heading from the strings and sets the markup the block takes; a step list keeps its
- * own first number. A page's first `:::wrong` carries the heading (`:::wrong{title=Text}` replaces the words); a
+ * own first number. A table in `:::need` is set as rows of a thing, how many and what for, with `###` headings as its
+ * groups and paragraphs as remarks; the page lists none of those headings. A page's first `:::wrong` carries the heading (`:::wrong{title=Text}` replaces the words); a
  * later `:::wrong` carries none, or an h3 when it has a `title`.
  *
  * @param options Where messages go; null makes the plugin do nothing.
  * @returns A transformer over the page's tree. A fault in `:::wrong` that does not open with `:msg[key]` is
- *   an error, and so is a `:key` naming a key the strings do not.
+ *   an error, and so are a `:key` naming a key the strings do not and a table in `:::need` of other than three columns.
  */
 export function guideDirectives(options: GuideOptions | null) {
   return (tree: Root): void => {

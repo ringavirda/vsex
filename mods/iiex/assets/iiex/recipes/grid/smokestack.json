@@ -1,0 +1,198 @@
+[
+  {
+    "name": "Smoke Stack Intake",
+    "ingredientPattern": "R,B,M",
+    "width": 1,
+    "height": 3,
+    "attributes": {
+      "diagram": "iiex:diagram-smokestack",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "block",
+      "code": "iiex:smokestack-intake-{brick}-n"
+    },
+    "ingredients": {
+      "R": {
+        "type": "item",
+        "code": "game:rod-*",
+        "name": "metal",
+        "allowedVariants": [
+          "iron"
+        ],
+        "quantity": 1
+      },
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "fire",
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan",
+          "clinker"
+        ],
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Brick Flue (Common Brick, at the Bench)",
+    "ingredientPattern": "B_B,_M_,B_B",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-straight-{brick}-ns",
+      "quantity": 4
+    },
+    "attributes": {
+      "diagram": "iiex:diagram-smokestack",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "fire",
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan",
+          "clinker"
+        ],
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Brick Flue (Refractory Brick, at the Bench)",
+    "ingredientPattern": "B_B,_M_,B_B",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-straight-{brick}-ns",
+      "quantity": 4
+    },
+    "attributes": {
+      "diagram": "iiex:diagram-smokestack",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "brick",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Brick Flue Junction (Common Brick, at the Bench)",
+    "ingredientPattern": "_B_,BMB,_B_",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-junction-{brick}-neswud",
+      "quantity": 4
+    },
+    "attributes": {
+      "diagram": "iiex:diagram-smokestack",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:burnedbrick-*",
+        "name": "brick",
+        "allowedVariants": [
+          "fire",
+          "black",
+          "brown",
+          "cream",
+          "gray",
+          "orange",
+          "red",
+          "tan",
+          "clinker"
+        ],
+        "quantity": 1
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Brick Flue Junction (Refractory Brick, at the Bench)",
+    "ingredientPattern": "_B_,BMB,_B_",
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "iiex:flue-junction-{brick}-neswud",
+      "quantity": 4
+    },
+    "attributes": {
+      "diagram": "iiex:diagram-smokestack",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "brick",
+        "allowedVariants": [
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
+      }
+    }
+  }
+]

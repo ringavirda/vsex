@@ -1,0 +1,1 @@
+A shingled bloom is the first solid piece of wrought iron you get, and everything you roll starts from it. It begins as a puddled ball, which you take out of the puddling furnace, and a helve hammer then beats each ball into one bloom. You lose no iron on the way.

@@ -414,7 +414,10 @@ public class TwinTubConstructionTests {
     Block filler = world.World.BlockAccessor.GetBlock(upper);
     Assert.IsType<BlockStructureFiller>(filler);
     var principalSel = new BlockSelection { Position = pos.Copy() };
-    var fillerSel = new BlockSelection { Position = upper.Copy() };
+    var fillerSel = new BlockSelection {
+      Position = upper.Copy(),
+      Face = BlockFacing.UP,
+    };
 
     Item hammer = world.RegisterItem("game:hammer-iron");
     hammer.Durability = 100;

@@ -148,7 +148,7 @@ public class BlockCastIronLineGearShaft
     BlockPos pos
   ) => world.GetBlockEntity(pos)?.GetBehavior<BEBehaviorMpMesh>()?.Links ?? [];
 
-  /// <summary>Clears the ring, then breaks the cell.</summary>
+  /// <summary>Breaks the cell; <see cref="OnBlockRemoved"/> clears the ring of a break nothing refused.</summary>
   public override void OnBlockBroken(
     IWorldAccessor world,
     BlockPos pos,
@@ -158,14 +158,13 @@ public class BlockCastIronLineGearShaft
     BlockPos key = pos.Copy();
     _breaking.Add(key);
     try {
-      ClearRing(world, pos);
       base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
     } finally {
       _breaking.Remove(key);
     }
   }
 
-  /// <summary>Clears the ring of a cell removed any way but breaking.</summary>
+  /// <summary>Clears the ring of a cell removed any way.</summary>
   public override void OnBlockRemoved(IWorldAccessor world, BlockPos pos) {
     Unmesh(world, pos);
     ClearRing(world, pos);

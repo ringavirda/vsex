@@ -125,6 +125,28 @@ public class TapPortTests {
     Assert.Equal(0, rig.Spilled);
   }
 
+  // Fails with the opener not saved, or kept when the hole is stopped or already open (mutants: openedBy not declared;
+  // OpenedByUid set whatever the plug, or before the plug is compared).
+  [Fact]
+  public void An_open_hole_keeps_who_opened_it_over_a_save() {
+    var rig = new Rig();
+    rig.Port.SetPlugged(false, "opener");
+    rig.Port.SetPlugged(false, "other");
+    var state = new ExBlockState();
+    rig.Port.Declare(state, "slag");
+    var tree = new TreeAttribute();
+    state.ToTree(tree);
+
+    var back = new Rig();
+    var read = new ExBlockState();
+    back.Port.Declare(read, "slag");
+    read.FromTree(tree, back.World.World);
+    Assert.Equal("opener", back.Port.OpenedByUid);
+
+    back.Port.SetPlugged(true, "opener");
+    Assert.Equal("", back.Port.OpenedByUid);
+  }
+
   // Fails with the floor asked by a hole that does not spill, or with its units not returned.
   [Theory]
   [InlineData(true, 9)]

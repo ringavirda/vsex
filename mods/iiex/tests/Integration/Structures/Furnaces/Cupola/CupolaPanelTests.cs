@@ -179,7 +179,7 @@ public class CupolaPanelTests(ITestOutputHelper output) {
     output.WriteLine(string.Join("\n", cokeLines));
     output.WriteLine(string.Join("\n", metalLines));
 
-    Assert.Contains("Due: a coke box", cokeLines);
+    Assert.Contains("Due: a fuel box", cokeLines);
     Assert.Contains("Due: a metal box", metalLines);
     Assert.InRange(cokeLines.Length, 1, StatusLines);
     Assert.InRange(metalLines.Length, 1, StatusLines);
@@ -298,13 +298,13 @@ public class CupolaPanelTests(ITestOutputHelper output) {
   // Fails when the hearth stays silent on a cooling cupola's problem (mutant: ProblemLine dropped from the state
   // line), the state line the player acts on.
   [Fact]
-  public void A_cooling_hearth_names_the_missing_coke_on_its_state_line() {
+  public void A_cooling_hearth_names_the_missing_fuel_on_its_state_line() {
     using WindowRig lang = CupolaInfoTests.EnglishRig();
     var rig = Cooling();
 
     string[] lines = Hearth(rig);
 
-    Assert.Contains("No coke", lines[0]);
+    Assert.Contains("No fuel at the tuyeres", lines[0]);
     Assert.StartsWith(Top(rig)[0], lines[0]);
   }
 }

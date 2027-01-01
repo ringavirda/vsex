@@ -335,17 +335,14 @@ public class LayoutLoaderTests {
       Fails(Edit("\"at\": [0, 0, -1]", "\"at\": [1, 0, 0]")).Field
     );
 
-  // Fails when an emptied cell that lists boxes loads.
-  [Fact]
-  public void Emptied_cell_with_boxes_fails() =>
+  // Fails when an emptied cell loads with a box that stands without a refit, in either list.
+  [Theory]
+  [InlineData("\"collision\": [{ \"box\": [0, 0, 0, 1, 1, 1] }]")]
+  [InlineData("\"selection\": [{ \"box\": [0, 0, 0, 1, 1, 1] }]")]
+  public void Emptied_cell_with_boxes_fails(string boxes) =>
     Assert.Equal(
       "cells[1].emptied",
-      Fails(
-        Edit(
-          "\"emptied\": true }",
-          "\"emptied\": true, \"collision\": [{ \"box\": [0, 0, 0, 1, 1, 1] }] }"
-        )
-      ).Field
+      Fails(Edit("\"emptied\": true }", $"\"emptied\": true, {boxes} }}")).Field
     );
 
   // Fails when a moving section that is no object loads.
@@ -410,6 +407,39 @@ public class LayoutLoaderTests {
     Assert.Equal(
       "controls[1].id",
       Fails(Edit("{ \"id\": \"blades\" }", "{ \"id\": \"nest\" }")).Field
+    );
+
+  // Fails when a cell's letters are not kept (mutant: Faces always null) or an empty string reads as no key.
+  [Theory]
+  [InlineData("nu")]
+  [InlineData("")]
+  public void A_cell_keeps_its_face_letters(string letters) =>
+    Assert.Equal(
+      letters,
+      Parse(
+        Edit(
+          "\"pinned\": true,",
+          $"\"pinned\": true, \"attachFaces\": \"{letters}\","
+        )
+      )
+        .Cells[(0, 0, 0)]
+        .AttachFaces
+    );
+
+  // Fails when its check is dropped: an unknown letter, a letter listed twice, a value that is no string.
+  [Theory]
+  [InlineData("\"nx\"")]
+  [InlineData("\"nn\"")]
+  [InlineData("3")]
+  public void Face_letters_the_loader_cannot_take_fail(string value) =>
+    Assert.Equal(
+      "cells[0].attachFaces",
+      Fails(
+        Edit(
+          "\"pinned\": true,",
+          $"\"pinned\": true, \"attachFaces\": {value},"
+        )
+      ).Field
     );
 
   // Fails when a moving part's box of no volume loads.

@@ -91,6 +91,12 @@ public enum LedgerOutcome {
 
   /// <summary>Refused by <see cref="LedgerRights"/>.</summary>
   Denied,
+
+  /// <summary>Refused: the draft has <see cref="LedgerBook.MaxHeads"/> products.</summary>
+  ManyHeads,
+
+  /// <summary>Refused: the order would hold over <see cref="LedgerBook.MaxChoices"/> choices.</summary>
+  ManyChoices,
 }
 
 /// <summary>The ledger's orders, its history and each player's draft, as pure state: it holds no world and
@@ -111,6 +117,12 @@ public sealed class LedgerBook : IPersistable {
   /// longer ones are refused.</summary>
   public const int MaxChoices = 100;
   public const int MaxChoice = 2000;
+
+  /// <summary>The products a draft holds; one more is refused.</summary>
+  public const int MaxHeads = 100;
+
+  /// <summary>The characters the keys of an order's ticked lines add up to; a tick past that is refused.</summary>
+  public const int MaxTicked = 40_000;
 
   private readonly List<LedgerOrder> _orders = [];
   private readonly Dictionary<string, LedgerDraft> _drafts = [];
@@ -140,6 +152,7 @@ public sealed class LedgerBook : IPersistable {
   /// <param name="code">A full collectible code.</param>
   /// <param name="count">1 to <see cref="MaxCount"/>, else nothing is added; the line's sum stops at that
   /// too.</param>
+  /// <returns>ManyHeads for a new code past <see cref="MaxHeads"/>.</returns>
   public LedgerOutcome AddHead(string uid, string code, int count) {
     if (code.Length == 0 || count < 1 || count > MaxCount)
       return LedgerOutcome.Ignored;
@@ -147,6 +160,8 @@ public sealed class LedgerBook : IPersistable {
     LedgerHead? held = draft.Heads.FirstOrDefault(h => h.Code == code);
     if (held != null)
       return SetCount(uid, code, Math.Min(held.Count + count, MaxCount));
+    if (draft.Heads.Count >= MaxHeads)
+      return LedgerOutcome.ManyHeads;
     _drafts[uid] = draft with {
       Heads = [.. draft.Heads, new LedgerHead(code, count)],
     };
@@ -196,7 +211,9 @@ public sealed class LedgerBook : IPersistable {
     [
       .. chosen.Select(c => new BillChoice(c.Key, c.Value)),
     ];
-    if (changed.Length > MaxChoices || changed.SequenceEqual(held))
+    if (changed.Length > MaxChoices)
+      return LedgerOutcome.ManyChoices;
+    if (changed.SequenceEqual(held))
       return LedgerOutcome.Ignored;
     if (number != 0)
       return Change(number, order => order with { Choices = changed });
@@ -305,8 +322,16 @@ public sealed class LedgerBook : IPersistable {
   /// <param name="name">The player's name.</param>
   /// <param name="number">The order.</param>
   /// <param name="key">The line's key.</param>
+  /// <returns>Ignored for an empty key and for a new tick past <see cref="MaxTicked"/>.</returns>
   public LedgerOutcome Tick(string name, int number, string key) {
-    if (key.Length == 0)
+    if (
+      key.Length == 0
+      || (
+        Order(number) is { } ticked
+        && !ticked.Ticks.ContainsKey(key)
+        && ticked.Ticks.Keys.Sum(k => k.Length) + key.Length > MaxTicked
+      )
+    )
       return LedgerOutcome.Ignored;
     return Change(
       number,

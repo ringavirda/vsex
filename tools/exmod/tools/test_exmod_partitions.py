@@ -19,7 +19,7 @@ TESTS = ["Mod.Tests.WalkA.One", "Mod.Tests.WalkA.Two", "Mod.Tests.WalkB.One",
          "Mod.Tests.World.One", "Mod.Tests.World.Two", "Mod.Tests.Other.One",
          "Mod.Tests.Other.Two", "Mod.Tests.Other.Three", "Mod.Tests.Late.One"]
 
-# A dotnet that knows TESTS: `test --list-tests` lists them all, `test --filter F` evaluates F (terms
+# A dotnet that knows TESTS: `vstest` lists none, `test --list-tests` lists them all, `test --filter F` evaluates F (terms
 # of one kind, `|` or `&` joined, FullyQualifiedName~ ~ != !=) and prints the VSTest summary of the
 # matches, failing when TEST_FAIL names a test among them (or, with TEST_OOM, or TEST_OOM_AT=<GiB> when the run's heap
 # limit is that many GiB, the first match, printing an OutOfMemoryException). TEST_HOLD_MB holds that many MiB resident
@@ -30,6 +30,8 @@ STUB = """#!/usr/bin/env python3
 import json, os, re, shutil, subprocess, sys, time
 tests = %r
 a = sys.argv[1:]
+if a[:1] == ["vstest"]:
+    print("No test matches the given testcase filter")
 if a[:1] != ["test"]:
     sys.exit(0)
 if "--list-tests" in a:

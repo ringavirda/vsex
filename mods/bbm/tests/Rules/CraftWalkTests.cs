@@ -16,7 +16,7 @@ namespace BaggeBlower.Tests;
 /// iiex's.</summary>
 public class CraftWalkTests : LoadedTest {
   // The kit rows of iiex that no grid recipe or job puts out: a furnace's metal, a table set on another, the
-  // moulds laid from a diagram and a smithed tool. Sorted.
+  // moulds laid from a diagram and a smithed tool or key. Sorted.
   private static readonly string[] MadeInTheWorld =
   [
     "iiex:calipers-*",
@@ -25,6 +25,7 @@ public class CraftWalkTests : LoadedTest {
     "iiex:casting-longflask-*",
     "iiex:crafting-designtable-*",
     "iiex:hearthmetal-castiron",
+    "iiex:shaftkey",
   ];
 
   private static string Rules =>

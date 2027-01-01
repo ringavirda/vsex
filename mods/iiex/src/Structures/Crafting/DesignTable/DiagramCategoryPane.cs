@@ -59,7 +59,9 @@ public sealed class DiagramCategoryPane : GuiElement {
   /// <summary>The asset of a trade's insignia: a 5 x 5 texture named by the trade's code, in the domain
   /// that names the trade.</summary>
   /// <param name="trade">A trade code.</param>
-  internal static AssetLocation InsigniaAsset(string trade) {
+  /// <returns>The full path, <c>{domain}:textures/gui/diagram/insignia/trade/{name}.png</c>; the texture need not
+  /// exist, and a trade without one is listed without a mark.</returns>
+  public static AssetLocation InsigniaAsset(string trade) {
     AssetLocation code = DiagramCatalogue.TradeLocation(trade);
     return new(
       code.Domain,

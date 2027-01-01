@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Blocks;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Util;
@@ -400,15 +401,32 @@ public static class ExRecipeCosts {
       .BlockEntityBehaviors?.FirstOrDefault(b => b.Name == RccBehaviorName)
       ?.properties?.Token?["stages"] as JArray;
 
+  // Every stage by its key in a profile: the index of a base stage, name/1 for the first paid stage of a refit.
+  private static IEnumerable<(string Key, JToken Stage)> StagesByKey(
+    Block block
+  ) {
+    JArray stages = RccStages(block)!;
+    for (int i = 0; i < stages.Count; i++)
+      yield return (i.ToString(), stages[i]);
+    foreach (
+      (string name, JArray paid) in RefitLists.Of(
+        block
+          .BlockEntityBehaviors.First(b => b.Name == RccBehaviorName)
+          .properties?.Token
+      )
+    )
+      for (int i = 0; i < paid.Count; i++)
+        yield return ($"{name}/{i + 1}", paid[i]);
+  }
+
   private static RecipeProfileCost ReadRcc(
     ICoreAPI api,
     AssetLocation blockCode
   ) {
     var stages = new Dictionary<string, Dictionary<string, int>>();
     foreach (var block in RccBlocksFor(api, blockCode)) {
-      var jstages = RccStages(block)!;
-      for (int i = 0; i < jstages.Count; i++) {
-        if (jstages[i]["requireStacks"] is not JArray reqs)
+      foreach (var (key, stage) in StagesByKey(block)) {
+        if (stage["requireStacks"] is not JArray reqs)
           continue;
         foreach (var req in reqs) {
           string? name =
@@ -416,8 +434,8 @@ public static class ExRecipeCosts {
           var qty = req["quantity"];
           if (name == null || qty == null)
             continue;
-          if (!stages.TryGetValue(i.ToString(), out var map))
-            stages[i.ToString()] = map = new();
+          if (!stages.TryGetValue(key, out var map))
+            stages[key] = map = new();
           map.TryAdd(name, qty.Value<int>());
         }
       }
@@ -434,13 +452,10 @@ public static class ExRecipeCosts {
       return;
 
     foreach (var block in RccBlocksFor(api, blockCode)) {
-      var jstages = RccStages(block)!;
-      foreach (var (stageKey, names) in stages) {
+      foreach (var (key, stage) in StagesByKey(block)) {
         if (
-          !int.TryParse(stageKey, out int i)
-          || i < 0
-          || i >= jstages.Count
-          || jstages[i]["requireStacks"] is not JArray reqs
+          !stages.TryGetValue(key, out var names)
+          || stage["requireStacks"] is not JArray reqs
         )
           continue;
 

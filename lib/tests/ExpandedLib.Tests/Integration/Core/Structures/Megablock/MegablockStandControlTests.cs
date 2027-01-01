@@ -176,7 +176,13 @@ public class MegablockStandControlTests {
       Player.Hold(new ItemStack(Rig.Held));
       Aim(Below, BlockFacing.UP);
       Control = new MegablockStandControl(Channel);
+      Rig.World.ClientApi.ModLoader.GetModSystem<MegablockStandModSystem>()
+        .Returns(new MegablockStandModSystem { Control = Control });
+      CollectibleBehaviorMegablockPreview.Attach(Rig.Held, Rig.World.ClientApi);
     }
+
+    // Whether the aimed block took the press last made.
+    public bool Answered { get; private set; }
 
     public IWorldAccessor World => Rig.World.World;
 
@@ -205,9 +211,11 @@ public class MegablockStandControlTests {
         ),
       };
 
-    // One press or repeat; true when the game's own use of it is to be skipped.
-    public bool Press(EnumHandling before = EnumHandling.PassThrough) {
-      EnumHandling handled = before;
+    // One press or repeat, taken by the action, the aimed block and the held item in the game's order; true when
+    // the game's own use of it is to be skipped.
+    public bool Press() {
+      EnumHandling handled = EnumHandling.PassThrough;
+      Answered = false;
       Control.OnAction(
         World,
         Player.Player,
@@ -215,7 +223,35 @@ public class MegablockStandControlTests {
         true,
         ref handled
       );
-      return handled == EnumHandling.PreventDefault;
+      if (handled != EnumHandling.PassThrough)
+        return true;
+      BlockSelection? at = Player.Player.CurrentBlockSelection;
+      if (
+        !Keys.ShiftKey
+        && at != null
+        && World
+          .BlockAccessor.GetBlock(at.Position)
+          .OnBlockInteractStart(World, Player.Player, at)
+      ) {
+        Answered = true;
+        return false;
+      }
+      EnumHandHandling hand = EnumHandHandling.NotHandled;
+      EnumHandling after = EnumHandling.PassThrough;
+      Rig.Held.GetCollectibleBehavior<CollectibleBehaviorMegablockPreview>(
+          false
+        )
+        .OnHeldInteractStart(
+          Player.ActiveSlot,
+          Player.Entity,
+          at!,
+          null!,
+          true,
+          ref hand,
+          ref after
+        );
+      return hand == EnumHandHandling.PreventDefault
+        && after == EnumHandling.PreventDefault;
     }
 
     public void Up() => Control.Frame(World, Player.Player, false);
@@ -500,6 +536,105 @@ public class MegablockStandControlTests {
     Assert.Single(scene.Sent);
   }
 
+  private sealed class Chest : Block {
+    public bool Opens = true;
+
+    public override bool OnBlockInteractStart(
+      IWorldAccessor world,
+      IPlayer byPlayer,
+      BlockSelection blockSel
+    ) => Opens;
+  }
+
+  // Fails when the press turns or mirrors ahead of the aimed block's own answer (mutant: the choice made in
+  // OnAction), or a repeat on a block that has stopped answering turns (mutant: _first left out).
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_block_that_answers_the_click_gets_it(bool ctrl) {
+    var scene = new Scene();
+    BlockPos at = Cell.AddCopy(0, 0, -3);
+    var chest = (Chest)TestBlocks.Configure(new Chest(), "test:chest", 55);
+    scene.Rig.World.Place(at, chest);
+    scene.Aim(at);
+    scene.Keys.CtrlKey = ctrl;
+
+    Assert.False(scene.Click());
+    Assert.True(scene.Answered);
+    Assert.Null(scene.Chosen);
+
+    chest.Opens = false;
+    Assert.True(scene.Press());
+    Assert.Null(scene.Chosen);
+
+    Assert.True(scene.Click());
+    Assert.Equal(
+      ctrl ? "exlib:two-pressmirror-n" : "exlib:two-press-e",
+      scene.Chosen
+    );
+  }
+
+  // Fails when a repeat of a turning press opens what the cursor has come to (mutant: Press returns false).
+  [Fact]
+  public void A_press_that_turned_opens_nothing_it_is_swept_over() {
+    var scene = new Scene();
+    BlockPos at = Cell.AddCopy(0, 0, -3);
+    scene.Rig.World.Place(
+      at,
+      TestBlocks.Configure(new Chest(), "test:chest", 55)
+    );
+    scene.Click();
+    scene.Aim(at);
+
+    Assert.True(scene.Press());
+
+    Assert.False(scene.Answered);
+    Assert.Equal("exlib:two-press-e", scene.Chosen);
+  }
+
+  // Fails when the held item turns on a click another behaviour of it has taken, or with sneak, where the game
+  // comes to it after a placement that failed.
+  [Theory]
+  [InlineData(true, false)]
+  [InlineData(false, true)]
+  public void A_click_with_another_use_of_the_item_turns_nothing(
+    bool taken,
+    bool sneak
+  ) {
+    var scene = new Scene();
+    scene.Keys.ShiftKey = sneak;
+    EnumHandling handled = EnumHandling.PassThrough;
+    scene.Control.OnAction(
+      scene.World,
+      scene.Player.Player,
+      EnumEntityAction.InWorldRightMouseDown,
+      true,
+      ref handled
+    );
+    EnumHandHandling before = taken
+      ? EnumHandHandling.Handled
+      : EnumHandHandling.NotHandled;
+    EnumHandHandling hand = before;
+
+    scene
+      .Rig.Held.GetCollectibleBehavior<CollectibleBehaviorMegablockPreview>(
+        false
+      )
+      .OnHeldInteractStart(
+        scene.Player.ActiveSlot,
+        scene.Player.Entity,
+        scene.Player.Player.CurrentBlockSelection,
+        null!,
+        true,
+        ref hand,
+        ref handled
+      );
+
+    Assert.Equal(before, hand);
+    Assert.Equal(EnumHandling.PassThrough, handled);
+    Assert.Null(scene.Chosen);
+  }
+
   // Fails when the turn is made ahead of the test for a use of the aimed block.
   [Theory]
   [InlineData("claim")]
@@ -731,11 +866,17 @@ public class MegablockStandControlTests {
       )
       .Do(call => tick = call.Arg<Action<float>>());
 
-    new MegablockStandModSystem().StartClientSide(capi);
-    void Down() {
+    var system = new MegablockStandModSystem();
+    system.StartClientSide(capi);
+    void Down(bool first = true) {
       EnumHandling handled = EnumHandling.PassThrough;
       action!(EnumEntityAction.InWorldRightMouseDown, true, ref handled);
-      Assert.Equal(EnumHandling.PreventDefault, handled);
+      Assert.Equal(
+        first ? EnumHandling.PassThrough : EnumHandling.PreventDefault,
+        handled
+      );
+      if (first)
+        Assert.True(system.Control!.TakeUnanswered(world, player));
     }
     string? Stand() =>
       MegablockStands.Chosen(world, player, scene.Rig.Held)?.Code.ToString();
@@ -744,7 +885,7 @@ public class MegablockStandControlTests {
     Assert.Equal("exlib:two-press-e", Stand());
     buttons.Right = true;
     tick!(0.02f);
-    Down();
+    Down(first: false);
     Assert.Equal("exlib:two-press-e", Stand());
 
     buttons.Right = false;

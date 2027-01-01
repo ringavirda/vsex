@@ -8,9 +8,8 @@ namespace ExpandedLib.Tests;
 /// <summary><see cref="ReleasedHistory"/>'s release rows over a mod id no seed uses, and
 /// <see cref="ReleasedVersions.Compare"/>.</summary>
 public class ReleasedHistoryTests {
-  // Fails when a release row's codes stay out of the shipped history, its version out of
-  // HighestPublished, or the rows are kept in registration order; the last assert when Forget
-  // leaves the rows registered.
+  // Fails when a release row's codes stay out of the shipped history, its version out of HighestPublished, the
+  // rows are kept in registration order, or Forget leaves them registered.
   [Fact]
   public void A_release_row_adds_its_codes_and_its_version() {
     const string mod = "releasedhistorytestmod";

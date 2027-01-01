@@ -94,6 +94,8 @@ public class HistoryTests : LoadedTest {
 
   private static Read Load() {
     string? write = Environment.GetEnvironmentVariable("BBM_WRITE_RELEASE");
+    // The memory of the test host holds two loaded games, not three.
+    GameWorlds.Release();
     using var without = new TestWorld();
     using var world = new TestWorld();
     without.LoadAsShipped([RepoPaths.Mod("iiex")]);

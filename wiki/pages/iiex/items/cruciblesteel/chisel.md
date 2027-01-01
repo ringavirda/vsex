@@ -1,1 +1,1 @@
-Crucible Steel Chisel carries 3300 uses, over twenty times a cast iron chisel's life. No recipe shapes one, forged or otherwise, so it is a creative-only item.
+There's no recipe for the crucible steel chisel yet, so you can only take it from the creative inventory. It lasts for 3300 uses.

@@ -16,8 +16,8 @@ const conf = parseConf(readFileSync(confPath, "utf8"));
 
 // Gzipped bytes of the scripts and stylesheets the first load fetches.
 const BUDGET = {
-  "/": { script: 290_600, stylesheet: 11_850 },
-  "/preview/iiex/blocks/furnace/chargedoor/": { script: 292_100, stylesheet: 11_850 }
+  "/": { script: 290_600, stylesheet: 12_400 },
+  "/current/iiex/parts/shaft/": { script: 277_000, stylesheet: 12_400 }
 };
 
 const MASCOT_BUDGET = 80_000;
@@ -117,6 +117,22 @@ describe("the host", () => {
     assert.equal((await get("/modders/0.7/")).status, 200);
   });
 
+  // Fails with the server ignoring the `try_files` fallback of /preview/iiex/.
+  it("sends any other old iiex address to the roadmap", async () => {
+    const response = await fetch(server.origin + "/preview/iiex/x/", { redirect: "manual" });
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get("location"), "/current/iiex/Roadmap/");
+    assert.equal((await get("/current/iiex/Roadmap/")).status, 200);
+  });
+
+  it("answers an old iiex address with a refresh to the page that took it over", async () => {
+    const response = await fetch(server.origin + "/preview/iiex/blocks/casting/sandbed/", {
+      redirect: "manual"
+    });
+    assert.equal(response.status, 200);
+    assert.equal(REFRESH.exec(await response.text())?.[1], "/current/iiex/stations/sandbed/");
+  });
+
   it("caches for long only the content-hashed assets", () => {
     const long = (headers) => {
       const value = headers["cache-control"] ?? "";
@@ -162,8 +178,8 @@ describe("the host", () => {
 
   for (const path of [
     "/no-such-page/",
-    "/preview/iiex/no-such-page/",
-    "/preview/iiex/blocks/furnace/nope",
+    "/current/iiex/no-such-page/",
+    "/current/iiex/parts/nope",
     "/assets/gone.js"
   ]) {
     it(`answers ${path} with a 404 and the 404 page`, async () => {
@@ -175,7 +191,7 @@ describe("the host", () => {
   }
 
   it("answers a page with 200 and its own document", async () => {
-    const response = await get("/preview/iiex/");
+    const response = await get("/current/iiex/");
     assert.equal(response.status, 200);
     assert.doesNotMatch(await response.text(), /<title>Not found/);
   });

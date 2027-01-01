@@ -215,6 +215,28 @@ public class BEBehaviorMotionTests : IDisposable {
     );
   }
 
+  // Fails when the warm reads the base build's stages alone: each refit stage is then cut at its click.
+  [Fact]
+  public void The_warm_covers_each_refit_stage_over_the_finished_base() {
+    BlockPos there = new(4, 64, 0);
+    Block block = _world.World.GetBlock(
+      new AssetLocation("partmeshes:refitpress")
+    )!;
+    _world.Accessor.SetBlock(block.BlockId, there, new ItemStack(block));
+    ClientTwin twin = ClientTwin.Stand(_world, _world.GetBlockEntity(there)!)[
+      0
+    ];
+    var motion = new BEBehaviorMotion(twin.Twin);
+    twin.Twin.Behaviors.Add(motion);
+    motion.Initialize(Capi, new JsonObject(new JObject()));
+    motion.Drive(new MotionSetup());
+
+    motion.WarmStages(8);
+    twin.Frames(0.05f, 3);
+
+    Assert.Equal(4, PartMeshes.Of(Capi).Count);
+  }
+
   private readonly Queue<Action> _cuts = new();
 
   // Cuts wait here in place of a worker; Land runs them and hands them back.

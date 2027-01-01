@@ -1,0 +1,49 @@
+# What released mods use of PipesAndPowerExpanded's assemblies. ReleasedSmexOnPpexTests resolves every line
+# against the assemblies built here. Each line starts with the mods that use it.
+#   type <name> <kind>
+#   field|method <access> <static|instance> <type> <signature>
+#   override <access> <declaring type> <signature>
+#   derives <kind> <library type> <mod type>
+#   abstract <library type> <signature>    every member a derived class had to supply
+# Generated, never edited: run the ReleasedSmexOnPpexTests class with
+#   PPEX_RELEASED_MODS=<id version=mod dll=folder of the PipesAndPowerExpanded dlls it was released against>;...
+# smex 0.10.1
+smex abstract PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine DoWork`0(System.Single,System.Single):System.Void
+smex abstract PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine OutputInfo`0(System.Single):System.String
+smex derives class PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe SteelmakingExpanded.BlockStructures.BlastFurnace.Blocks.BlockTuyere
+smex derives class PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+smex derives class PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough SteelmakingExpanded.BlockStructures.SmokeStack.Blocks.BlockSmokeStackIntake
+smex derives class PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine SteelmakingExpanded.BlockStructures.Engine.BlockEntities.BlockEntityEngineAirBlower
+smex derives class PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineSubmachine SteelmakingExpanded.BlockStructures.Engine.Blocks.BlockEngineAirBlower
+smex method protected instance PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine .ctor`0():System.Void
+smex method protected instance PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine ConnectedNetwork`0(Vintagestory.API.MathTools.BlockFacing):ExpandedLib.Industry.Pipes.PipeNetwork
+smex method protected instance PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine get_LeftFace`0():Vintagestory.API.MathTools.BlockFacing
+smex method protected instance PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineSubmachine .ctor`0():System.Void
+smex method public instance PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe .ctor`0():System.Void
+smex method public instance PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough .ctor`0():System.Void
+smex method public instance PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngine get_InletPressure`0():System.Single
+smex method public instance PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine get_Engine`0():PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngine
+smex method public static PipesAndPowerExpanded.BlockStructures.Engine.PistonCycleSounds CrossedFrame`0(System.Single,System.Single,System.Int32,System.Int32):System.Boolean
+smex method public static PipesAndPowerExpanded.ClosedLine.ClosedLineModSystem IsClosed`0(Vintagestory.API.Common.ICoreAPI):System.Boolean
+smex method public static PipesAndPowerExpanded.Helpers.ExClimate AmbientAt`0(Vintagestory.API.Common.BlockEntity):System.Single
+smex method public static PipesAndPowerExpanded.Helpers.GasLine Pressure`0(ExpandedLib.Industry.Pipes.PipeNetwork):System.Single
+smex method public static PipesAndPowerExpanded.PpexChecks StoredAgain`0(System.String,System.String,System.String,System.String):System.Void
+smex method public static PipesAndPowerExpanded.PpexValues get_SteamEngineEfficiency`0():System.Single
+smex override protected PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe GetFallbackOrientation`0(System.String):System.String
+smex override protected PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough GetFallbackOrientation`0(System.String):System.String
+smex override protected PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine DoWork`0(System.Single,System.Single):System.Void
+smex override protected PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine OnCycleStroke`0(System.Single,System.Single,System.Int32):System.Void
+smex override protected PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine OutputInfo`0(System.Single):System.String
+smex override public PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe get_AllowedOrientations`0():System.Collections.Generic.Dictionary`2<System.String,System.String[]>
+smex override public PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough get_AllowedOrientations`0():System.Collections.Generic.Dictionary`2<System.String,System.String[]>
+smex type PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipe class
+smex type PipesAndPowerExpanded.BlockNetworkPipe.Blocks.BlockPipePassthrough class
+smex type PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngine class
+smex type PipesAndPowerExpanded.BlockStructures.Engine.BlockEntityEngineSubmachine class
+smex type PipesAndPowerExpanded.BlockStructures.Engine.Blocks.BlockEngineSubmachine class
+smex type PipesAndPowerExpanded.BlockStructures.Engine.PistonCycleSounds class
+smex type PipesAndPowerExpanded.ClosedLine.ClosedLineModSystem class
+smex type PipesAndPowerExpanded.Helpers.ExClimate class
+smex type PipesAndPowerExpanded.Helpers.GasLine class
+smex type PipesAndPowerExpanded.PpexChecks class
+smex type PipesAndPowerExpanded.PpexValues class

@@ -35,10 +35,14 @@
       "bolt": "^(BedNut[WE][NS]|TableNut\\d|Cube7(2[2468]|3[02468]|4[02468]|5[02]))$"
     },
     "forming/shear": {
-      "bolt": "(Bolt[NSEW]?\\d*|^SoleBolt\\d[WE])$"
+      "bolt": "(Bolt(S3|D|Top|Bottom)?[NSEW]?\\d*|^DriveAnchor\\d)$",
+      "bearing": "^(?!(Front|Back)BearingS3$).*Bearing(Outer|Inner|[NSEWM])\\d*$",
+      "bush": "^(?!(Front|Back)BearingBush\\d*$).*Bush(Head|Rear)?[NSEW]?\\d*$"
     },
     "forming/shearmirror": {
-      "bolt": "(Bolt[NSEW]?\\d*|^SoleBolt\\d[WE])$"
+      "bolt": "(Bolt(S3|D|Top|Bottom)?[NSEW]?\\d*|^DriveAnchor\\d)$",
+      "bearing": "^(?!(Front|Back)BearingS3$).*Bearing(Outer|Inner|[NSEWM])\\d*$",
+      "bush": "^(?!(Front|Back)BearingBush\\d*$).*Bush(Head|Rear)?[NSEW]?\\d*$"
     },
     "forming/lathe": {
       "bolt": "^(HoldNut|JointNut|BracketNut|HeadBoltHead|Dog\\dNut|PoppetNut|Screw[WE]Nut|SaddleFeedNut|ApronNut[TB])\\d*$"

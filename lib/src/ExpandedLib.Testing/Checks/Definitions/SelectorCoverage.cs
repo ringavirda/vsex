@@ -12,7 +12,8 @@ namespace ExpandedLib.Testing;
 /// handbook's <c>groupBy</c>.</summary>
 public static class SelectorCoverage {
   /// <summary>Checks one golden blocktype against both selector rules, qualifying a domainless
-  /// selector with the golden's own before matching.</summary>
+  /// selector with the golden's own before matching. A plain <c>shape</c> beside the map draws every variant no
+  /// pattern matches, so such a blocktype has none to report.</summary>
   public static (
     IReadOnlyList<string> shapeByType,
     IReadOnlyList<string> groupBy
@@ -26,7 +27,10 @@ public static class SelectorCoverage {
       return (shapeByType, groupBy);
 
     JsonElement shapes = ShapeByType(root);
-    if (shapes.ValueKind == JsonValueKind.Object) {
+    if (
+      shapes.ValueKind == JsonValueKind.Object
+      && !root.TryGetProperty("shape", out _)
+    ) {
       var patterns = shapes.EnumerateObject().Select(p => p.Name).ToList();
       var unmatched = BlockCodes(root)
         .Where(code => !patterns.Any(pat => WildcardUtil.Match(pat, code)))

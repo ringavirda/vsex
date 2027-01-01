@@ -881,6 +881,70 @@ public class StructureStepTests {
     Assert.Contains("are not in one test network", apart.Message);
   }
 
+  private static readonly BlockPos[] RunCells = [new(0, 0, 1), new(0, 0, 2)];
+
+  private static TestWorld Run(Scene scene, string end = "ns") =>
+    scene
+      .Fixture.Test.PlaceNode(new BlockPos(100, 50, 101), "test", "ns")
+      .PlaceNode(new BlockPos(100, 50, 102), "test", end);
+
+  private static void CheckRun(Scene scene) =>
+    RunStep.CheckJoined(scene.Fixture.Context, RunCells, scene.Node);
+
+  // Fails when a cell past the end counts in without a network standing there.
+  [Fact]
+  public void A_member_on_no_network_past_a_run_is_not_part_of_it() {
+    var scene = new Scene();
+    Run(scene)
+      .Place(
+        new BlockPos(100, 50, 103),
+        TestNetworkBlock.Create("test", "ns", 40)
+      );
+
+    CheckRun(scene);
+  }
+
+  // Fails when a cell past either end counts in without a connector toward the run.
+  [Theory]
+  [InlineData(100)]
+  [InlineData(103)]
+  public void A_network_that_turns_no_connector_to_a_run_is_not_part_of_it(
+    int z
+  ) {
+    var scene = new Scene();
+    Run(scene).PlaceNode(new BlockPos(100, 50, z), "test", "we");
+
+    CheckRun(scene);
+  }
+
+  // Fails when a cell past the end counts in though the run's own end has no connector toward it.
+  [Fact]
+  public void A_network_past_the_closed_end_of_a_run_is_not_part_of_it() {
+    var scene = new Scene();
+    Run(scene, end: "n").PlaceNode(new BlockPos(100, 50, 103), "test", "ns");
+
+    CheckRun(scene);
+  }
+
+  // Fails when a coupled cell past either end is left out of the check.
+  [Theory]
+  [InlineData(100)]
+  [InlineData(103)]
+  public void A_coupled_cell_past_a_run_in_another_network_fails_the_run(int z) {
+    var scene = new Scene();
+    var at = new BlockPos(100, 50, z);
+    TestWorld world = Run(scene).PlaceNode(at, "test", "we");
+    world.Place(
+      at,
+      TestNetworkBlock.Create("test", "ns", 41),
+      world.GetBlockEntity(at)
+    );
+
+    StepFailure apart = Assert.Throws<StepFailure>(() => CheckRun(scene));
+
+    Assert.Contains("are not in one test network", apart.Message);
+  }
+
   #endregion
 
   /// <summary>Fails when a throw inside the failure detail's tree section escapes instead of

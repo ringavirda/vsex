@@ -148,6 +148,26 @@ public class ViewHeldGateTests {
     );
   }
 
+  // Fails when a square rod is judged by one of its two like faces (mutant: no count of the thinnest sides in
+  // SheetNormal), or a strip only near square is let off (mutant: the 0.01 voxel raised to 0.2).
+  [Theory]
+  [InlineData(0.5, false)]
+  [InlineData(0.6, true)]
+  public void A_square_rod_has_no_sheet_face(double width, bool judged) {
+    ViewGroup sheet = Sheet(0.5, 270, 120);
+    ViewGroup rod = sheet with {
+      Box = sheet.Box with {
+        To = new Vec3d(
+          sheet.Box.From.X + width,
+          sheet.Box.To.Y,
+          sheet.Box.From.Z + 0.5
+        ),
+      },
+    };
+
+    Assert.Equal(judged, ViewGates.Rules(World, rod).Any(r => r.Gate == "G15"));
+  }
+
   // Fails when G16 is not read, or reads the angle to the hold's up instead of to world vertical: hay with a hold of
   // its own turned on its side then reads 0 and passes, and the barrel's upright hold fails.
   [Fact]

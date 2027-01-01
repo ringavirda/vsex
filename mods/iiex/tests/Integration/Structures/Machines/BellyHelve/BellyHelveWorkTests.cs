@@ -48,6 +48,9 @@ public class BellyHelveWorkTests(IiexWorld shared) : IClassFixture<IiexWorld> {
     // Torque the rest of the run offers at standstill (N*m).
     public float AvailableNm;
 
+    // Torque the run's drive gives before any load (N*m); null for a run with no load but the helve's.
+    public float? DriveNm;
+
     // The run reaches the ring past a junction that reverses its drawn sense.
     public bool Reversed;
 
@@ -57,6 +60,7 @@ public class BellyHelveWorkTests(IiexWorld shared) : IClassFixture<IiexWorld> {
         DrawnSense = Reversed ? -1 : 1,
         AngleRad = Angle,
         TurnedRad = Angle,
+        DriveNm = DriveNm ?? AvailableNm,
       };
   }
 
@@ -886,6 +890,19 @@ public class BellyHelveWorkTests(IiexWorld shared) : IClassFixture<IiexWorld> {
     Step(running, 0.25f);
     Assert.Contains("bellyhelve-info-working", Info(running));
     Assert.DoesNotContain("bellyhelve-info-stalled", Info(running));
+  }
+
+  // Fails when a drive the other machines' loads take whole is told as a still shaft (mutant: SyncRun asks for
+  // AvailableTorqueNm above 0).
+  [Fact]
+  public void A_drive_taken_by_other_loads_is_told_as_too_weak() {
+    TurningHelve helve = Stood();
+    helve.AvailableNm = 0f;
+    helve.DriveNm = 5_000f;
+    Step(helve, 0.25f);
+
+    Assert.Contains("bellyhelve-info-stalled", Info(helve));
+    Assert.DoesNotContain("bellyhelve-info-still", Info(helve));
   }
 
   // Fails when a working helve held at speed 0 inside a lift keeps its phase there or asks the lift's peak: the phase

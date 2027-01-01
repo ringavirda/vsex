@@ -2,150 +2,104 @@
 public: true
 mods: [iiex]
 stage: "The machine shop"
-order: 330
+order: 830
 covers: ["iiex:forming-drillingpress-*", "iiex:forming-horizontalboring-*", "iiex:handdrill-*"]
 ---
 
 # Drilling and boring machines
 
-A drill makes a hole where there was none. A boring machine takes a hole that already exists, cast into the work, and cuts it
-true. The two tools look alike from across a shop and do different jobs. The [lathe](lathe.md) can do some of both, and the
-[machine shop](../practices/the-machine-shop.md) page shows where they stood. This page is about the real machines and how the
-game's follow them. Their parts are in the catalogue, the [drilling machine](/preview/iiex/blocks/forming/drillingpress/) and the
-[boring machine](/preview/iiex/blocks/forming/horizontalboring/).
+Nearly every machine is full of holes, and they come in two kinds. Some only have to be there, like the hole for a bolt. Others have to be so round and straight that a piston can slide in them and let no steam past. Workshops had a machine for each kind. In the game the first is the [drilling machine](/current/iiex/machines/drillingpress/), which makes the holes in your gears and pulleys. The second is the boring machine. It isn't in the mod yet; it is planned for the next alpha. This page is about why one machine wasn't enough.
 
-![Sellers's 36 in vertical drilling machine, with a square table and with a round one on a swinging bracket (Sellers 1895 p. 23, Plates 10 and 11). Power comes in at the cone at the foot of the column and goes up to the back gears at the head. The spindle hangs from the counterweighted lever, with the feed gear at the head. The work sits on the table, and the table goes up and down the column by power.](images/explained-drilling-and-boring-sellers-36.jpg)
+::shape{file="forming/drillingpress.json" views="iso" title="The drilling machine in the game. The drill hangs from the head over the round table, and the power comes in low at the back."}
 
-::shape{file="forming/drillingpress.json" views="iso" title="The game's drilling machine: column and base, the round table on its bracket, the spindle coming down from the head, the belt and the mitre gears that turn the drive through a right angle."}
+## A drill finds its own way
 
-![A radial drill in its surviving form, at the Dunaskin Museum. The arm swings round the column and rises and falls on it, and the head runs out along the arm, so the spindle can be brought to any spot on a large piece without moving the piece.](images/explained-drilling-and-boring-dunaskin.jpg)
+A drill cuts with its point, so it can start in solid metal where there was no hole before. But the point is also all that guides it. If one of its two edges is ground a little longer than the other, the drill pushes itself to the side, and the hole comes out crooked and too wide (Rose p. 443). A hard spot in the iron does the same.
 
-![Radial drills from Rose (Plate CIV.-A, Figs. 1681 and 1682). In the right-hand machine the head is tilted on the arm. This was the point of the type: "the facility with which the arm may be moved to any required position makes it easier to move the arm to the work, so that the latter will require but one chucking or setting" (Rose p. 431).](images/explained-drilling-and-boring-radial.jpg)
+![Two drills cut through (Rose p. 443, Figs. 1718 and 1719). On the left one edge is longer than the other, and the point has left the middle line H. On the right the edges are ground alike.](images/explained-drilling-and-boring-points.jpg)
 
-![Rose's cylinder boring lathe, Fig. 738 (Rose p. 219), its letters named on the plate from his text. The cone turns a worm, the worm turns the big wheel on the bar: much reduction, so the slow bar has the force to cut. The head h is a close sliding fit on the bar and carries the cutters. A screw inside the hollow bar moves it along. The screw turns a little slower than the bar, through the gears A to D, so the head creeps forward as the bar turns.](images/explained-drilling-and-boring-fig738.jpg)
+For a bolt that doesn't matter, because a bolt hole is made a little too wide anyway. And a good drill was very quick. Rose reports one that went through seven centimetres of hammered iron in 1 minute 20 seconds, and made 120 to 130 such holes before it had to be ground again (Rose p. 278).
 
-The game's boring machine is planned for Alpha 2 and is being redrawn, so this page shows no render of it.
+In the game the drill never goes crooked, and you don't grind it. We kept only that it wears: each piece takes a little off the bit, until you need a new one.
 
-## What each one does
+## The hand on the feed
 
-A drill cuts into solid metal with a point. The metal comes out as chips up the flutes or the sides of the hole. It is a quick
-way of making many holes and it does not need the hole to be very exact: bolts and rivets have clearance. A drill finds its
-own way, so a poor grinding or a hard spot sends it off line.
+A man can drill iron with a crank, but he has to turn the drill and press it down at the same time. The drilling machine takes over the turning. The drill sits in a thick upright shaft, the spindle, and a belt and a pair of slanted gears turn it. The pressing stays with the man, but now he has a wheel or a lever to do it with.
 
-![Why a drill must be ground equal on both lips (Rose p. 443, Figs. 1718 and 1719). In Fig. 1718 edge F is the longer, and point G tries to turn about the axis H, so the drill bends or cuts a recess that is out of round, and the hole comes out larger than the drill. In Fig. 1719 edge E cuts a cone and F only enlarges it.](images/explained-drilling-and-boring-points.jpg)
+![Two drilling machines from Sellers of Philadelphia, one with a square table and one with a round one (Sellers 1895 p. 23, Plates 10 and 11). The belt runs on the stepped pulley at the foot of the column, and the weight behind the head balances the spindle.](images/explained-drilling-and-boring-sellers-36.jpg)
 
-The twist drill, Rose says, "is the best tool" for the drilling machine (Rose p. 442), against the flat drill the smith forged,
-which rarely ran true and put excessive wear on the spindle (Rose p. 442). A sharp one went a long way. Rose quotes a 1/2 in
-twist drill going through 2 3/4 in of hammered scrap iron in 1 minute 20 seconds, 120 to 130 holes between grindings, and
-another drilling more than 3000 small holes in steel without regrinding (Rose p. 278). He has the drill run dry in brass and
-cast iron, and lubricated in wrought iron (Rose p. 444).
+::shape{file="forming/drillingpress.json" views="east" selective="DrillHousing/*,Base/Shaft2/*,Bed/*" title="Ours from the same side, with the column taken away. The spindle is on the left with the wheel that lowers it, and the table is below. Your shaft comes in at the bottom right. The belt from there up to the head isn't drawn here."}
 
-A boring tool works differently. The cutter travels round the inside of a hole that already exists, so it only has to remove
-a thin skin, and the bar that carries it sets the line of the hole. A bore is cut when something has to fit it: a piston, a
-journal, a bush.
+In ours you do the same. The shaft turns the drill, and the drill goes down only as long as you hold the lever. If you let go, it stays where it is in the hole. A drill that was fed by hand needed a man beside it, and we wanted you to be that man.
 
-## Why boring is built round a bar
+The stepped pulleys gave the workman several speeds, a slow one for wide holes and a quick one for narrow ones. Ours has the steps too, but the belt stays where it is, so there is nothing to choose.
 
-The history is mostly of learning this one thing. Before about 1775 a cylinder was bored much as a tree trunk was bored for a
-wooden water pipe. "Most of the large foundries had their boring mill" for cannon, pump barrels and cylinders, some turned by
-horses and the better sort by a water wheel (Farey p. 291). The cylinder was chained to a sledge and hauled against a disk of
-six or eight steel cutters on the end of an iron axis, the sledge drawn slowly forward by chains and a windlass (Farey p. 291).
+## Work that is too big
 
-![Two ways of boring a cylinder, drawn for this page from Farey's descriptions (Farey pp. 291 and 326). Above, the old way: the disk of cutters on the end of its axis rides in the cast hole, and "followed the incorrect form given to the cylinder in casting it". Below, Wilkinson's way: a bar along the axis of the cylinder, straight, with the cutter head sliding on it, the bar acting "as a sort of ruler".](images/explained-drilling-and-boring-two-ways.jpg)
+The space between the spindle and the column decides what a drilling machine can take. A wide piece hits the column before its middle is under the drill. Workshops had another machine for that, the radial drill. Its head slides on a long arm, and the arm swings round the column, so the heavy piece stays where it is and the drill comes to it.
 
-The fault was that nothing guided the borer. Its weight rested on the lower cutters, so a large cylinder came out smooth at the
-bottom and barely touched at the top, and for the largest cylinders the work was turned and bored again four times to reach
-all four quarters (Farey p. 294). Smeaton's remedy, at Carron, was a counterweight to carry the borer.
+![A radial drill in the Dunaskin Museum. The head with the drill can slide along the arm, and the arm turns round the column at the left.](images/explained-drilling-and-boring-dunaskin.jpg)
 
-![Smeaton's steelyard carriage (Farey p. 294). It runs inside the cylinder A on four wheels, and the weight on the long lever d takes the load of the boring head D off its lower cutters, through the link a. It did not at first obtain the favour of the workmen at Carron, and years later the method of quartering the cylinder was still in use (Farey p. 295).](images/explained-drilling-and-boring-smeaton.jpg)
+We have no radial drill, but you'll meet the limit. The L16 line gear is so thick that the drill only gets halfway, so you turn the gear over and finish the hole from the other side. The L21 line gear doesn't fit at all, and you drill it by hand at the [vice bench](vice-bench.md).
 
-John Wilkinson's machine, introduced at Bersham about 1775, gave the borer a guide. A straight central bar
-of great strength ran down the axis of the cylinder, and the borer was "accurately fitted to slide along this bar", which served
-"as a sort of ruler, to give a rectilinear direction to the borer in its progress" (Farey p. 326). Farey calls it the common
-boring machine of his own day (Farey p. 326). The makers at Soho, in a letter Farey prints, wrote of a 50 in cylinder of
-Wilkinson's boring at Tipton that it "does not err the thickness of an old shilling in any part" (Farey p. 328). The old
-method was thought sufficient for the old engines, but "Mr. Watt's engines required greater precision" (Farey p. 326).
+## A hole that a piston has to fit
 
-![A Sellers locomotive cylinder boring and facing machine of 1895 (Sellers 1895 p. 75, Plate 41). A 6 in steel bar is driven at both ends of the cylinder, bores from 10 in to 22 in, and draws entirely out of the work to let it be shifted. Slide rests on the faceplates face both ends at the same time.](images/explained-drilling-and-boring-sellers-loco.jpg)
+A steam engine's cylinder is cast with the hole already in it, but sand never leaves a hole that is quite round or quite straight. The inside has to be cut true afterwards, and this is what boring means.
 
-Rose gives why the design ended there. Driving the bar from each end divides the twisting strain between the two halves, which
-lets it carry a longer cutting edge without chatter and a heavier cut (Rose p. 219). A bar with its cutters in a fixed slot must
-be twice the length of the work, since the work has to pass all the way along it; a head traversed along the bar by a screw
-avoids that, at the cost of cutting the bar for the screw (Rose p. 289). Heavy work is left still and the tools go round it
-(Rose p. 218): a few tons of casting are easier to bolt down than to spin.
+Until about 1775 it was done much like the boring of a wooden water pipe. A disk with six or eight steel cutters sat on the end of a turning iron axis, and the cylinder was pulled against it on a sledge with chains (Farey p. 291). Nothing guided the disk except the rough hole itself, so wherever the casting was bent, the cut was bent as well. Its weight also lay on the lower cutters. The largest cylinders had to be turned round and bored four times, once for each quarter (Farey p. 294).
 
-## How the game divides the work
+For the old engines this was thought good enough, but "Mr. Watt's engines required greater precision" (Farey p. 326).
 
-The two machines are a division of labour that the shop floor had. The drilling machine makes many small holes, and the
-boring machine cuts the one large hole that has to fit. Hand drilling comes first, at the bench, with the
-[hand drill](vice-bench.md), up to a hole 3 in across. The shafts that drive both machines are in the
-[shaft power guide](/preview/iiex/mechanics/shaft-power/).
+## The bar through the middle
 
-The drilling machine stands where the bench gives out: it drills solid to the same 3 in, faster and with less wear on the bit,
-and it reaches eyes up to about 10 in across with a bar in its spindle, where the work is the size that sits under it. The
-machine is of the Sellers 36 in class. A gear's eye, a helve's holes, a pipe's flange holes and the holes round a cylinder's
-flange are its work.
+John Wilkinson found the answer at Bersham around 1775. He put a strong, straight bar right through the cylinder and let the cutters slide along it. The bar was "a sort of ruler" for them (Farey p. 326), and it no longer mattered how the casting had come out of the sand. The makers of Watt's engines wrote of a cylinder that he bored for them, more than a metre and a quarter wide, that it "does not err the thickness of an old shilling in any part" (Farey p. 328).
 
-The boring machine is the machine the steam engine waits for. Every cylinder the engine line uses is bored and its ends faced
-here, because no hand tool can make that hole true. It bores cylinders and pump barrels and nothing else. It uses Rose's
-arrangement: the work strapped down on chairs on the bed, a cutter head on the bar, and a screw in the bar that moves the head.
-The bed is made of the same cast sections as the lathe's. There is no table to wind: the player holds the handwheel on the end
-of the bar, and the head walks through the work for as long as it is held. Each bore size has its own cast head. That choice
-makes each size a thing to prepare for.
+![The two ways of boring, drawn for this page from Farey's descriptions (Farey pp. 291 and 326). Above, the disk of cutters follows the bent hole. Below, it slides along Wilkinson's bar.](images/explained-drilling-and-boring-two-ways.jpg)
 
-Time and torque are worked out from the energy of cutting the metal. The rule comes from [how the game scales](../../foundations/how-we-scale.md):
-the same job on a machine or by hand costs the same work in joules and differs only in how fast that work can be delivered, so a
-man at a crank takes six times longer than the belt.
+Without that bar Watt's engine would have stayed an idea. This is also why the boring machine comes so early in our plans: it will be the machine you need before your first steam engine.
 
-## Period basis, and what is the game's own
+::shape{file="machine-tools/boring-machine/machine-mp-megablock-horizontalboring-proposed.json" views="iso" selective="Base/*,ShaftGroup/*,Items/Job30/Work30/*,Items/Job30/Chairs30/*,Items/Job30/Straps30/*,Items/Job30/Spin30/*" title="Our drawing of the coming machine, with a cylinder strapped down on it. The bar runs through the cylinder and is held at both ends."}
 
-- Period: a drilling machine with a column, a table that rises and falls and a counterweighted spindle fed from the head (Sellers
-  1895 p. 23). The game's machine is of the Sellers 36 in class.
-- Period: Wilkinson's bar through the cylinder with the head sliding along it, and the later form with a feed screw inside the
-  bar (Farey p. 326, Rose p. 219). The game's planned boring machine uses that form: the work strapped down, the head moved along
-  the bar by a screw while the player holds the handwheel, and the outboard standard slid away to load the work. A worm turns the
-  bar once for ten turns of the drive shaft.
-- Period: holes in cast iron drilled dry and bits ground carefully and often (Rose pp. 443-444). The game's bit is fitted and
-  wears, and a spent one has to be replaced.
-- The game's own: the base game has neither machine and no boring operation at all. See
-  [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: bit and cutter wear are counted by holes and jobs, with no regrinding. Temper gates what will cut at all.
-  A spent cutter is an item no machine accepts, and a chisel with it in the crafting grid gives the metal left in it as
-  bits.
-- The game's own: no hole is tapped. Parts are held by bolts through their flanges with nuts.
-- The game's own: rivet holes in plate are not drilled at this machine, as drilling those would only tax the build.
-- The game's own: a real shop's drilling machine and boring mill overlapped in size far more than the game's do: a drilling head could be fitted for boring (Rose p. 431). The split
-  between 3 in holes and larger bores is the game's own line.
-- Planned: the boring machine and its cylinders come in Alpha 2.
+## Heavy work stays still
 
-## The numbers
+On a [lathe](lathe.md) the piece turns and the tool stands still. A cylinder weighs far more than the tool, so here it was better to do it the other way: the casting is bolted down, and the cutters go round inside it (Rose p. 218).
 
-"Planned" is in design and not yet in play. How a real figure becomes a game figure is on the
-[scaling page](../../foundations/how-we-scale.md) and [scale and units](../../foundations/scale-and-units.md).
+In the machine that Rose draws, a worm, which is a short thick screw, turns a big toothed wheel on the end of the bar. That makes the bar slow and very strong. A second screw lies inside the hollow bar and moves the cutter head along. To get a cylinder on or off, the support at the far end has to be moved out of the way (Rose p. 219).
 
-| Quantity | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Drill size class | Sellers 36 in vertical: table 26 in by 18 in, stroke 12 in, spindle bearing 5 ft up (Sellers 1895 pp. 23-24) | 16 voxels to the metre, about 0.406 voxels an inch | a round table 11 voxels across, stroke 5, bearing 24 voxels |
-| Largest hole by drill | no direct figure | set on 1.2 voxels, about 3 in | 1.2 voxels, machine and hand alike; the game's own |
-| Largest bored eye at the drill | no direct figure | set on 4 voxels, about 10 in | 4 voxels; the game's own |
-| Machine drilling power | a 1/2 in twist drill through 2 3/4 in of hammered iron in 1 min 20 s (Rose p. 278), about 170 W as the energy of the metal removed | the same cut scaled to a 3/4 in hole | 360 W; the game's own |
-| Man at the drill | a man at a crank, sustained (Rankine 1876 p. 626) | game-to-real time 30 | 61 W |
-| The worked example, four holes in a 1.5 kg plate | no direct figure | energy, over power, over 30, then the square root over 10 | planned: 1 s at the machine, 2 s by hand, the floors |
-| Bit life | 120 to 130 holes of a 1/2 in twist drill between grindings (Rose p. 278) | not scaled; a bit does not regrind in the game | 120 pieces iron, 300 steel; the game's own |
-| Boring machine power | a locomotive cylinder bored, faced and counterbored in 3 1/2 hours (Sellers 1895 p. 74) | energy of the skin removed, the skin thickness assumed | planned: 1620 W |
-| Bores | Sellers bar 10 in to 22 in (Sellers 1895 p. 75); Wilkinson's 50 in (Farey p. 328) | set to the Watt engines' cylinders | planned: 10 in to 44 in; the game's own |
-| Boring bar | 6 in to 12 in by bore (Sellers 1895 p. 75; Niles pp. 153, 155) | the game's own | planned: 5 voxels, and 3 for bores up to 16 in |
-| Time to bore the Watt engine's 30 in cylinder | no direct figure | the energy rule, then three times as long, so the bar is seen to turn | planned: about 12 s at the rated speed, 26 s on the breast wheel |
+![A cylinder boring machine, with its parts named (Rose p. 219, Fig. 738).](images/explained-drilling-and-boring-fig738.jpg)
 
-## Open, and what you can tell us
+::shape{file="machine-tools/boring-machine/machine-mp-megablock-horizontalboring-proposed.json" views="south" selective="Base/*,ShaftGroup/*,Items/Job30/Spin30/*,Items/Job30/Chairs30/*" title="Our drawing from the same side, without the cylinder. The handwheel and the big toothed wheel are at the left. The cutter head sits on the bar near them, and the arm beside it and the one at the far end cut the ends of the cylinder flat."}
 
-- The books here do not tie a bar's size to the bore it can take, or give a largest cylinder for a boring machine. The game's bar
-  and its 44 in limit come from the Watt engines it has to bore. A maker's table relating bar to bore would be welcome.
+Ours will follow Rose's machine closely. You will strap the cylinder down, slide the far support back into its place and then hold the handwheel at the end of the bar, and the head will creep through the cylinder while the shaft turns it. The first cylinder will be the one of the [Watt engine](watt-engine.md), and after it the barrels of its two pumps. Each width will need a cutter head of its own, so a new size of engine will be something you have to prepare for.
+
+## What ours asks and leaves out
+
+The drilling machine takes its power from a line of iron shafts and needs a steel drill bit. It drills gears, pulleys and the middles of flywheels, and it finishes a cast shaft after the [shaper](shaper-and-planer.md) has planed it. The guide puts it first of the machine tools, in the chapter on [the drilling machine and the shaping machine](/current/iiex/guide/machinetools/), because a gear has to be drilled before its teeth can be cut.
+
+It doesn't drill the rivet holes in plates. A boiler has so many of them that drilling each one would only have made building slower for you, not more interesting. No hole gets a thread cut in it either: parts are held by bolts that go right through, with a nut on the other side.
+
+The line between the two machines is sharper in the game than it was. A real drilling machine could be fitted with a bar and do some boring as well (Rose p. 431), but in the game a cylinder will always go to the boring machine.
+
+## The real drilling machine and ours in figures
+
+Our machine takes its size from the one in Sellers's catalogue that is pictured above.
+
+| | Sellers's drilling machine | Ours |
+|---|---|---|
+| **Round table, across** | 0.66 m (Sellers 1895 pp. 23-24) | 0.69 m |
+| **Spindle's lower bearing above the floor** | 1.52 m (Sellers 1895 pp. 23-24) | 1.5 m |
+| **How far the drill goes down** | 0.30 m (Sellers 1895 pp. 23-24) | 0.31 m |
+| **Spindle to column** | 0.46 m (Sellers 1895 pp. 23-24) | 0.56 m |
+| **Speeds** | several, by the stepped pulley and gears (Sellers 1895 p. 23) | one, set by your shaft |
+
+## After the drilling machine
+
+A drilled gear goes on to the [shaper](shaper-and-planer.md), which cuts its teeth. The boring machine will come together with steam, and the two belong together: Wilkinson's bar made Watt's engine possible, and in the game it will do the same for yours.
 
 ## Picture credits
 
-- Figs. 738, 1718 and 1719, and Plate CIV.-A, Figs. 1681 and 1682: Rose, Modern Machine-Shop Practice, pp. 219 and 443 and the plate, [Library page](/library/modernmachinesho01roseuoft/). Fig. 738 labelled and Figs. 1718 and 1719 set side by side for this page, the plate cropped.
-- Plates 10 and 11 and Plate 41: William Sellers and Co., Machine Tools for Working Metal (1895), pp. 23 and 75, [Library page](/library/WilliamSellersAndCoMachineToolsCatalogue1895/).
-- Smeaton's steelyard carriage: Farey, A Treatise on the Steam Engine, p. 294, [Library page](/library/treatiseonsteame01fareuoft/), cropped.
-- The two ways of boring: drawn for this page from Farey pp. 291 and 326.
+- Figs. 1718, 1719 and 738: Rose, Modern Machine-Shop Practice, pp. 443 and 219, [Library page](/library/modernmachinesho01roseuoft/). Fig. 738 labelled for this site, the other two set side by side.
+- Plates 10 and 11: Sellers, Machine Tools for Working Metal (1895), p. 23, [Library page](/library/WilliamSellersAndCoMachineToolsCatalogue1895/).
 - [Belt Driven Radial Drill, Dunaskin Museum](https://commons.wikimedia.org/wiki/File:Belt_Driven_Radial_Drill,_Dunaskin_Museum_-_geograph.org.uk_-_6281904.jpg): Billy McCrorie, CC BY-SA 2.0, resized.
+- The two ways of boring: drawn for this page from Farey, A Treatise on the Steam Engine, pp. 291 and 326, [Library page](/library/treatiseonsteame01fareuoft/).
+- The game's machines: the shape the mod ships, and our drawing of the boring machine.

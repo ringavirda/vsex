@@ -38,8 +38,17 @@ public static class CodeLiterals {
       .Select(d => d.Code)
       .ToHashSet(StringComparer.Ordinal);
 
+  /// <summary>The names, with their domain, of the refits the blocks of <paramref name="domain"/> declare.</summary>
+  private static HashSet<string> RefitNames(string domain, Assembly asm) =>
+    DefinitionGoldens
+      .Collect(domain, asm)
+      .OfType<ExBlockDef>()
+      .SelectMany(d => d.ToJson().SelectTokens("$..refits[*].name"))
+      .Select(n => (string)n!)
+      .ToHashSet(StringComparer.Ordinal);
+
   /// <summary>Every <c>file:line</c> holding a literal that names a variant-grouped block by its
-  /// bare code.</summary>
+  /// bare code. A literal that is also the name of a refit a block declares is not one.</summary>
   /// <param name="srcDir">The mod's own source root.</param>
   /// <returns>Empty when none.</returns>
   public static IReadOnlyList<string> UnresolvableBareCodes(
@@ -51,6 +60,7 @@ public static class CodeLiterals {
     if (bare.Count == 0)
       return [];
 
+    HashSet<string> refits = RefitNames(domain, asm);
     string root = srcDir;
     var findings = new List<string>();
 
@@ -82,7 +92,7 @@ public static class CodeLiterals {
             continue;
 
           string path = m.Groups["path"].Value;
-          if (!bare.Contains(path))
+          if (!bare.Contains(path) || refits.Contains($"{domain}:{path}"))
             continue;
 
           findings.Add(

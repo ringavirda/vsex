@@ -36,8 +36,8 @@ public class CraftingStationRecipeDefinitions : IExRecipeDefProvider {
         // Planks only, two racks a craft.
         .Grid(r =>
           r.Name("Storage Rack")
-            .Pattern("P_P,PPP")
-            .Size(3, 2)
+            .Pattern("P_P,P_P,P_P")
+            .Size(3, 3)
             .Ingredient("P", i => i.Item("game:plank-*").Quantity(1))
             .OutputBlock("iiex:storage-rack-n", 2)
         ),

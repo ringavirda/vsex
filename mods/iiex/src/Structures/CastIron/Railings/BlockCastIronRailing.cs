@@ -3,6 +3,7 @@ using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Helpers;
 using ExpandedLib.Registries;
+using IronIndustryExpanded.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -75,6 +76,8 @@ public class BlockCastIronRailing : Block, IClickPipelineHost {
       return;
     }
     if (world.Side != EnumAppSide.Server)
+      return;
+    if (BlockBreak.Refused(this, world, pos, byPlayer, dropQuantityMultiplier))
       return;
     string? refusal = TakeAimed(
       world,
@@ -154,11 +157,7 @@ public class BlockCastIronRailing : Block, IClickPipelineHost {
       return ClickAnswer.Pass;
     if (
       world.Side != EnumAppSide.Server
-      || !world.Claims.TryAccess(
-        byPlayer,
-        blockSel.Position,
-        EnumBlockAccessFlags.BuildOrBreak
-      )
+      || !CellClaims.MayTake(world, byPlayer, blockSel.Position)
     )
       return ClickAnswer.Taken;
     string? refusal = TakeAimed(

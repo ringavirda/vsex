@@ -133,8 +133,8 @@
   },
   {
     "name": "Hollow Fire",
-    "ingredientPattern": "B",
-    "width": 1,
+    "ingredientPattern": "BM",
+    "width": 2,
     "height": 1,
     "attributes": {
       "diagram": "iiex:diagram-furnace-hollowfire",
@@ -156,6 +156,11 @@
           "tier3"
         ],
         "quantity": 13
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
       }
     }
   },
@@ -183,9 +188,9 @@
   },
   {
     "name": "Coke Oven Door",
-    "ingredientPattern": "PRC,BSB",
+    "ingredientPattern": "PRC,BSB,_M_",
     "width": 3,
-    "height": 2,
+    "height": 3,
     "output": {
       "type": "block",
       "code": "iiex:furnace-cokechargedoor-n"
@@ -195,6 +200,11 @@
         "type": "item",
         "code": "game:refractorybrick-fired-tier3",
         "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
       },
       "P": {
         "type": "item",
@@ -232,7 +242,7 @@
   },
   {
     "name": "Heating Furnace Door",
-    "ingredientPattern": "_H_,PSP,BBB",
+    "ingredientPattern": "MH_,PSP,BBB",
     "width": 3,
     "height": 3,
     "output": {
@@ -244,6 +254,11 @@
         "type": "item",
         "code": "game:refractorybrick-fired-tier3",
         "quantity": 2
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 1
       },
       "P": {
         "type": "item",
@@ -272,7 +287,7 @@
   },
   {
     "name": "Firebox",
-    "ingredientPattern": "BBB,RRR,BBB",
+    "ingredientPattern": "BBB,MR_,BBB",
     "width": 3,
     "height": 3,
     "output": {
@@ -291,10 +306,15 @@
         ],
         "quantity": 2
       },
+      "M": {
+        "type": "item",
+        "code": "game:mortar",
+        "quantity": 2
+      },
       "R": {
         "type": "item",
         "code": "iiex:castgratebar",
-        "quantity": 1
+        "quantity": 3
       }
     }
   },

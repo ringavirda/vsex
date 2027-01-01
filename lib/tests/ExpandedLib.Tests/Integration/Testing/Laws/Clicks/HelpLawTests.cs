@@ -465,7 +465,7 @@ public class HelpLawTests {
 
   // Fails when the row named is dropped from the law, or any other row also reads the input.
   [Theory]
-  [InlineData("Lower the top roll to its working position", "HT1")]
+  [InlineData("Lower the top roll to working position", "HT1")]
   [InlineData("Take the key, then the face", "HT2")]
   [InlineData("Open or shut the door", "HT3")]
   [InlineData("Add coke up to 8", "HT4")]
@@ -475,6 +475,8 @@ public class HelpLawTests {
   [InlineData("Lift the leaf when lit", "HT7")]
   [InlineData("The job's diagram in off hand", "HT8")]
   [InlineData("Needs the lever", "HT8")]
+  [InlineData("Pull the lever: one cut", "HT9")]
+  [InlineData("Set it up on the bed by it", "HT10")]
   public void Each_text_row_names_only_its_own_input(string text, string row) =>
     Assert.Equal([row], HelpLaw.TextFindings(text, Tools));
 
@@ -483,6 +485,7 @@ public class HelpLawTests {
   [Theory]
   [InlineData("Drive in a plate (hammer in off hand)")]
   [InlineData("Feed the cut (hold)")]
+  [InlineData("Set it on the bed by it (hold)")]
   [InlineData("Fit the part")]
   public void The_exempt_parenthesis_and_a_clean_line_break_no_text_row(
     string text

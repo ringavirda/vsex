@@ -11,6 +11,7 @@ using IronIndustryExpanded.Networks.Molten.Ladles;
 using IronIndustryExpanded.Networks.Molten.Puddles;
 using IronIndustryExpanded.Structures.Casting.Beds;
 using Newtonsoft.Json.Linq;
+using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -141,6 +142,45 @@ public class MoltenHolderBreakTests {
         .GetBehavior<BEBehaviorMoltenCell>()!
         .CellAmount
     );
+  }
+
+  // Fails when a refused break sizzles or takes the charge (mutant: the sizzle ahead of the base call, or the
+  // BlockBreak.Stands line of BlockShankLadle out).
+  [Fact]
+  public void ShankLadle_RefusedBreakKeepsTheLiquid() {
+    var world = NewWorld();
+    SpillRig.Register(world);
+    world.Place(Spot.DownCopy(), SpillRig.CastFloor(961));
+    BlockEntityShankLadle be = FilledLadle(
+      world,
+      1600f,
+      out BlockShankLadle block
+    );
+    var player = world.Player("breaker");
+    player.GameMode = EnumGameMode.Survival;
+    var refusal = new BreakRefusal(block);
+    block.BlockBehaviors = [refusal];
+    block.CollectibleBehaviors = [refusal];
+    int Sounds() =>
+      world
+        .World.ReceivedCalls()
+        .Count(c => c.GetMethodInfo().Name == "PlaySoundAt");
+    int before = Sounds();
+
+    block.OnBlockBroken(world.World, Spot, player.Player);
+
+    Assert.Equal(1, refusal.Asked);
+    Assert.Equal(before, Sounds());
+    Assert.Equal(40, be.CurrentUnitAmount);
+    Assert.Empty(world.Drops);
+    Assert.Same(block, world.GetBlock(Spot));
+
+    block.BlockBehaviors = [];
+    block.CollectibleBehaviors = [];
+    block.OnBlockBroken(world.World, Spot, player.Player);
+
+    Assert.True(Sounds() > before);
+    Assert.IsType<BlockMoltenPuddle>(world.GetBlock(Spot));
   }
 
   // Fails when a liquid ladle breaks and the slag floating on its metal is not landed (mutant: the slag spill dropped).
@@ -294,7 +334,7 @@ public class MoltenHolderBreakTests {
     Assert.False(tap.SurfaceLiquid);
   }
 
-  // Fails when ShakeOutOnBreak of a flask does not give the part of a set casting, or gives it while liquid.
+  // Fails when BreakHarvest of a flask does not give the part of a set casting, or gives it while liquid.
   [Theory]
   [InlineData("small")]
   [InlineData("floor")]
@@ -334,7 +374,7 @@ public class MoltenHolderBreakTests {
     Assert.Empty(liquid.Harvested);
   }
 
-  // Fails when ShakeOutOnBreak of the bed gives nothing for a set cell.
+  // Fails when BreakHarvest of the bed gives nothing for a set cell.
   [Fact]
   public void Bed_SetCellBreakGivesBits() {
     var world = NewWorld();
@@ -357,10 +397,10 @@ public class MoltenHolderBreakTests {
     block.OnBlockBroken(world.World, Spot, player.Player);
 
     Assert.Equal(20, world.Drops.Single().StackSize);
-    Assert.Equal(0, cell.CellAmount);
+    Assert.Equal(0, world.GetBlock(Spot).Id);
   }
 
-  // Fails when ShakeOutOnBreak loops only the principal cell, or reads every mould as sand: the pig mould on a
+  // Fails when BreakHarvest loops only the principal cell, or reads every mould as sand: the pig mould on a
   // footprint cell then gives no pig.
   [Fact]
   public void Bed_FootprintMouldBreakGivesPigs() {
@@ -418,6 +458,6 @@ public class MoltenHolderBreakTests {
       d => d.Collectible.Code.ToString() == "iiex:metalchunk-pigiron"
     );
     Assert.Equal(ItemPig.PigUnits / ItemPig.ChunkUnits, chunks.StackSize);
-    Assert.Equal(0, cell.CellAmount);
+    Assert.Equal(0, world.GetBlock(origin).Id);
   }
 }

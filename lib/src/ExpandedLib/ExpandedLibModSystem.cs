@@ -22,9 +22,6 @@ public class ExpandedLibModSystem : ModSystem {
   // from the end of its Start to its Dispose, or to a side start that throws.
   private Harmony? _harmony;
 
-  // The message named at StartPre and repeated to every joining player; null when nothing clashes.
-  private string? _incompatible;
-
   // Between the module driver's 0.03 and consumers' inherited 0.1.
   public override double ExecuteOrder() => 0.06;
 
@@ -33,9 +30,6 @@ public class ExpandedLibModSystem : ModSystem {
     ShapeSurfaces.Category();
     HandbookPageFiles.Category();
     api.ModLoader.GetModSystem<Networks.BlockNetworkModSystem>()?.QuietOn(api);
-    _incompatible = IncompatibleMods.Message(api.ModLoader, Mod.Info.Version);
-    if (_incompatible != null)
-      Mod.Logger.Error(_incompatible);
   }
 
   public override void Start(ICoreAPI api) {
@@ -69,8 +63,14 @@ public class ExpandedLibModSystem : ModSystem {
 
   /// <summary>Reads the layout and surface files, after the asset patches (0.05) and before the object loader's
   /// blocks (0.2); a singleplayer client reads its own server's
-  /// (<see cref="ExWorldState.ResetsOnLoad"/>).</summary>
+  /// (<see cref="ExWorldState.ResetsOnLoad"/>). A client logs the outdated mods on its disk here, once its
+  /// languages are loaded; a server with one has stopped by then.</summary>
   public override void AssetsLoaded(ICoreAPI api) {
+    if (
+      api.Side == EnumAppSide.Client
+      && IncompatibleMods.Find(api, Mod.Info.Version) is { } found
+    )
+      Mod.Logger.Error(found.Text(Lang.CurrentLocale));
     if (ExWorldState.ResetsOnLoad(api)) {
       LayoutTexts.Load(api);
       ShapeSurfaces.Load(api);
@@ -154,6 +154,8 @@ public class ExpandedLibModSystem : ModSystem {
           "exlib.BillRead"
         );
 
+      api.Event.LevelFinalize += () => Blocks.RefitPreview.Attach(api);
+
       // The library's own client commands: the shared .exmod root and its network-highlight sub-command.
       CommandRegistry.RegisterAll(api, Mod, GetType().Assembly);
 
@@ -185,15 +187,6 @@ public class ExpandedLibModSystem : ModSystem {
             Checks.ExlibChecks.Log(api.Logger, Checks.ExlibChecks.All(api));
         }
       );
-
-      // Repeats the StartPre finding to every joining player.
-      if (_incompatible is { } message)
-        api.Event.PlayerJoin += player =>
-          player.SendMessage(
-            GlobalConstants.GeneralChatGroup,
-            message,
-            EnumChatType.Notification
-          );
     } catch {
       ReleaseHarmony();
       throw;

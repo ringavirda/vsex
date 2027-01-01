@@ -1,1 +1,0 @@
-Cast Ladle Bowl is a cast-iron bowl with two lugs for the shank, cast from a Pattern, 700 units. It is not a vessel on its own: drilling the lugs, fixing a shank to them and daubing the bowl at the Vice Bench makes it a Shank Ladle (Cast), the vessel a canal tap can park and a hand can carry.

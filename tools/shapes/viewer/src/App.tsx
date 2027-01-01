@@ -12,6 +12,7 @@ import {
 } from "./api";
 import * as ops from "./ops";
 import type { Role } from "./role";
+import { faceLine } from "./faces";
 import {
   chosenQuery,
   composedBoxes,
@@ -22,6 +23,9 @@ import {
   nextBox,
   nestedHidden,
   withForm,
+  withUpgrade,
+  builtStages,
+  type Upgraded,
   rawBoxes,
   rectangle,
   resized,
@@ -53,6 +57,8 @@ interface ViewSettings {
   borders: boolean;
   off: Kind[];
   layer: number | null;
+  /** The Faces mode: clicks turn the cells' faces on and off, and no box is shown. */
+  faces: boolean;
 }
 
 const VIEW_DEFAULT: ViewSettings = {
@@ -61,6 +67,7 @@ const VIEW_DEFAULT: ViewSettings = {
   borders: true,
   off: ["particle"],
   layer: null,
+  faces: false,
 };
 
 type Clip =
@@ -70,6 +77,12 @@ type Clip =
 
 const clock = (d: Date) =>
   `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+
+/** The least and greatest corner of the cells, in blocks. */
+const boundsOf = (cells: number[][]): [Step, Step] => [
+  [0, 1, 2].map((a) => Math.min(...cells.map((c) => c[a]))) as Step,
+  [0, 1, 2].map((a) => Math.max(...cells.map((c) => c[a])) + 1) as Step,
+];
 
 /** What the page says about a block saved to a layout file: the types that share the file. */
 const layoutNote = (i: MachineInfo): string => {
@@ -90,6 +103,13 @@ export function App() {
   const [doc, setDoc] = useState<Doc | null>(null);
   const [composed, setComposed] = useState<Composed | null>(null);
   const [stage, setStage] = useState(0);
+  const [on, setOn] = useState<Upgraded>({});
+  const [editing, setEditing] = useState<string | null>(null);
+  const built = useMemo(
+    () => builtStages(info?.upgrades ?? [], on, stage),
+    [info, on, stage],
+  );
+  const upgraded = Object.values(on).join(",");
   const [ctl, setCtl] = useState<Record<string, ControlState>>({});
   const [fit, setFit] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -133,12 +153,12 @@ export function App() {
   const cellAt = set[0];
 
   const states = useMemo(
-    () => (info ? stateQuery(info.controls, stage, ctl) : ""),
-    [info, stage, ctl],
+    () => (info ? stateQuery(info.controls, built, ctl) : ""),
+    [info, built, ctl],
   );
   const meshStates = useMemo(
-    () => (info ? chosenQuery(info.controls, stage, ctl) : ""),
-    [info, stage, ctl],
+    () => (info ? chosenQuery(info.controls, built, ctl) : ""),
+    [info, built, ctl],
   );
   const fitted = useMemo(
     () =>
@@ -184,11 +204,15 @@ export function App() {
     ): Promise<boolean> => {
       try {
         const old = doc;
-        const r = await api.op(code, req);
+        const r = await api.op(
+          code,
+          editing && on[editing] ? { ...req, refit: on[editing] } : req,
+        );
         setDoc((now) =>
           now && now.machine !== r.document.machine ? now : r.document,
         );
         setGeoError("");
+        setToast("");
         setSaved(null);
         if (old && after) after(old, r.document);
         await refreshInfo(code);
@@ -199,7 +223,7 @@ export function App() {
         return false;
       }
     },
-    [code, doc, fail, refreshInfo],
+    [code, doc, editing, on, fail, refreshInfo],
   );
 
   useEffect(() => {
@@ -232,6 +256,8 @@ export function App() {
         setInfo(i);
         setDoc(d);
         setStage(i.finishedStage);
+        setOn({});
+        setEditing(null);
         setCtl({});
         setFit(drawnFit(i));
         setSelected(null);
@@ -246,6 +272,8 @@ export function App() {
         setView({ ...v, layer: v.layer ?? d.cells[0]?.at[1] ?? 0 });
         const pose = load<CameraPose | null>(`boxedit.camera.${code}`, null);
         if (pose) viewport.current?.setCamera(pose);
+        else if (d.cells.length)
+          viewport.current?.frame(...boundsOf(d.cells.map((c) => c.at)));
         setBanner(
           i.draftSince
             ? `Opened the unsaved draft of ${clock(new Date(i.draftSince))} (${i.unsavedCells.length} cells). Save to keep it, Revert to drop it.`
@@ -274,6 +302,8 @@ export function App() {
         },
         move: (uid, d) =>
           (act.current.moveBy as (u: string, d: Step) => void)(uid, d),
+        attach: (at, face) =>
+          (act.current.attach as (c: number[], f: string) => void)(at, face),
         camera: () => (act.current.camera as () => void)(),
       });
       viewport.current = v;
@@ -287,7 +317,7 @@ export function App() {
     if (!code || info?.machine !== code) return;
     let live = true;
     api
-      .mesh(code, stage, meshStates, fitted)
+      .mesh(code, stage, meshStates, fitted, upgraded)
       .then((m) => {
         if (!live) return;
         viewport.current?.setMesh(m);
@@ -298,13 +328,13 @@ export function App() {
     return () => {
       live = false;
     };
-  }, [code, stage, meshStates, fitted, info?.machine, fail]);
+  }, [code, stage, meshStates, fitted, upgraded, info?.machine, fail]);
 
   useEffect(() => {
     if (!code || !doc || info?.machine !== code) return;
     let live = true;
     api
-      .compose(code, stage, states)
+      .compose(code, stage, states, upgraded)
       .then((c) => {
         if (live) setComposed(c);
       })
@@ -312,7 +342,7 @@ export function App() {
     return () => {
       live = false;
     };
-  }, [code, doc, stage, states, info?.machine, fail]);
+  }, [code, doc, stage, states, upgraded, info?.machine, fail]);
 
   const off = useMemo(() => new Set<Kind>(view.off), [view.off]);
   const drawn = useMemo(
@@ -322,18 +352,33 @@ export function App() {
         : allBoxes || !composed
           ? rawBoxes(
               doc,
-              info ? nestedHidden(info.controls, stage, ctl) : new Set(),
+              info ? nestedHidden(info.controls, built, ctl) : new Set(),
             )
           : composedBoxes(doc, composed),
-    [doc, composed, allBoxes, info, stage, ctl],
+    [doc, composed, allBoxes, info, built, ctl],
   );
   const selectedBox: DocBox | null =
     doc?.cells.flatMap((c) => c.boxes).find((b) => b.uid === selected) ?? null;
   const sel = selectedBox?.uid ?? null;
 
   useEffect(() => {
-    viewport.current?.setBoxes(drawn, sel, off);
-  }, [drawn, sel, off]);
+    viewport.current?.setBoxes(
+      view.faces ? [] : drawn,
+      view.faces ? null : sel,
+      off,
+    );
+  }, [drawn, sel, off, view.faces]);
+  useEffect(() => {
+    viewport.current?.setFaces(
+      view.faces
+        ? (doc?.cells.map((c) => ({
+            at: c.at,
+            outer: c.outerFaces,
+            on: c.attachFaces ?? "",
+          })) ?? [])
+        : [],
+    );
+  }, [doc, view.faces]);
   useEffect(() => {
     viewport.current?.setCells(doc?.cells.map((c) => c.at) ?? [], view.borders);
   }, [doc, view.borders]);
@@ -344,8 +389,10 @@ export function App() {
     viewport.current?.setMarks({ chosen: cellAt, set, mapHover });
   }, [cellAt, set, mapHover]);
   useEffect(() => {
-    viewport.current?.setMeshMode(view.mesh);
-  }, [view.mesh]);
+    viewport.current?.setMeshMode(
+      view.faces && view.mesh !== "off" ? "ghost" : view.mesh,
+    );
+  }, [view.mesh, view.faces]);
   useEffect(() => {
     viewport.current?.setCut(view.cut ? (view.layer ?? 0) : null);
   }, [view.cut, view.layer]);
@@ -389,7 +436,7 @@ export function App() {
     const box = doc?.cells.flatMap((c) => c.boxes).find((b) => b.uid === uid);
     chooseBox(uid);
     if (box && info) {
-      const why = hiddenBy(box, info.controls, stage, ctl);
+      const why = hiddenBy(box, info.controls, built, ctl, info.stageNames);
       if (why && !allBoxes) {
         setAllBoxes(true);
         setNote(`all boxes: box ${uid} is hidden by ${why}`);
@@ -416,19 +463,6 @@ export function App() {
     else setSet([at]);
   };
 
-  const bounds = (cells: number[][]): [Step, Step] => [
-    [
-      Math.min(...cells.map((c) => c[0])),
-      Math.min(...cells.map((c) => c[1])),
-      Math.min(...cells.map((c) => c[2])),
-    ],
-    [
-      Math.max(...cells.map((c) => c[0])) + 1,
-      Math.max(...cells.map((c) => c[1])) + 1,
-      Math.max(...cells.map((c) => c[2])) + 1,
-    ],
-  ];
-
   const frame = () => {
     if (!viewport.current) return;
     if (selectedBox) {
@@ -439,13 +473,13 @@ export function App() {
         [x + b[3] / 16, y + b[4] / 16, z + b[5] / 16],
       );
     } else {
-      const [lo, hi] = bounds([cellAt]);
+      const [lo, hi] = boundsOf([cellAt]);
       viewport.current.frame(lo, hi);
     }
   };
   const frameBlock = () => {
     if (!viewport.current || allCells.length === 0) return;
-    const [lo, hi] = bounds(allCells);
+    const [lo, hi] = boundsOf(allCells);
     viewport.current.frame(lo, hi);
   };
 
@@ -650,6 +684,15 @@ export function App() {
       setView((v) => ({ ...v, layer: hit.cell![1] }));
     } else setSelected(null);
   };
+  act.current.attach = (at: number[], face: string) => {
+    setSet([at]);
+    setView((v) => (v.cut ? v : { ...v, layer: at[1] }));
+    void apply(ops.toggleAttach(at, face));
+  };
+  const editFaces = (faces: boolean) => {
+    if (faces) setSelected(null);
+    setView((v) => ({ ...v, faces }));
+  };
   act.current.face = (uid: string, face: string, value: number) =>
     apply(ops.setFace(uid, face as ops.Face, value));
   act.current.moveBy = (uid: string, d: Step) =>
@@ -687,6 +730,11 @@ export function App() {
       return;
     }
     if (inField || readOnlyOrNoInfo()) return;
+    if (
+      view.faces &&
+      ((mod && (k === "c" || k === "v")) || ["n", "delete", "tab"].includes(k))
+    )
+      return;
     if (mod && k === "c") return copyNow();
     if (mod && k === "v") return paste();
     if (mod) return;
@@ -715,7 +763,7 @@ export function App() {
       viewport.current?.groundAxes() ?? { away: [0, 0, -1], right: [1, 0, 0] },
     );
     if (step) {
-      if (!sel) return;
+      if (!sel || view.faces) return;
       e.preventDefault();
       stepBox(
         step,
@@ -752,6 +800,8 @@ export function App() {
         return setView((v) => ({ ...v, borders: !v.borders }));
       case "g":
         return setUi((u) => ({ ...u, arrows: !u.arrows }));
+      case "a":
+        return editFaces(!view.faces);
     }
   };
   const readOnlyOrNoInfo = () => readOnly;
@@ -871,10 +921,12 @@ export function App() {
               legend={ui.legend}
               off={off}
               axes={axes}
-              hasBox={sel != null && !readOnly}
+              hasBox={sel != null && !readOnly && !view.faces}
+              faces={view.faces}
+              onFaces={editFaces}
               note={note}
               toast={toast}
-              status={`stage ${stage}   ${quads} quads`}
+              status={`stage ${stage}${upgraded ? ` + ${upgraded}` : ""}   ${quads} quads`}
               onAllBoxes={(on) => {
                 setAllBoxes(on);
                 if (!on) setNote("");
@@ -901,13 +953,29 @@ export function App() {
           {info ? (
             <GameStrip
               controls={info.controls}
+              stageNames={info.stageNames}
               stages={info.stages}
               stage={stage}
               chosen={ctl}
               red={composed?.red ?? []}
               noOpenPose={noOpenPose}
               cellsOf={cellsOf}
-              onStage={setStage}
+              built={built}
+              upgrades={info.upgrades}
+              on={on}
+              editing={editing}
+              onUpgrade={(refit, to) => {
+                const next = withUpgrade(info.upgrades, on, refit, to);
+                setOn(next);
+                setEditing(to ? refit.name : (Object.keys(next)[0] ?? null));
+              }}
+              onStage={(to) => {
+                setStage(to);
+                if (to < info.finishedStage) {
+                  setOn({});
+                  setEditing(null);
+                }
+              }}
               onState={(id, s) => setCtl({ ...ctl, [id]: s })}
               onForm={(form) => setCtl(withForm(info.controls, ctl, form))}
               refits={info.refits}
@@ -918,6 +986,8 @@ export function App() {
                 setCtl({});
                 setFit(drawnFit(info));
                 setStage(info.finishedStage);
+                setOn({});
+                setEditing(null);
               }}
             />
           ) : null}
@@ -927,9 +997,12 @@ export function App() {
             actions={cellProps ? <CellActions {...cellProps} fold /> : null}
             cell={cell}
             composed={composedCell}
+            faceLine={view.faces && cell ? faceLine(cell) : null}
             selected={selectedBox}
             controls={info.controls}
-            stage={stage}
+            stage={built}
+            stageNames={info.stageNames}
+            editing={info.upgrades.find((u) => u.name === editing) ?? null}
             states={ctl}
             hasTargets={set.some((c) => keyOf(c) !== ownCell)}
             readOnly={readOnly}
@@ -948,6 +1021,9 @@ export function App() {
             onBox={(box) =>
               selectedBox &&
               void apply(ops.setBox(selectedBox.uid, box), undefined, "geo")
+            }
+            onUntil={(until) =>
+              selectedBox && void apply(ops.setUntil(selectedBox.uid, until))
             }
             onCopyTo={() => toCells(false)}
             onMoveTo={() => toCells(true)}

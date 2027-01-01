@@ -366,6 +366,30 @@ public static class BlockLaws {
           )
       ),
       (
+        RefusedBreakLaw.Name,
+        () =>
+          OnStood(
+            Stand(all, assemblies, prepare, items),
+            w => RefusedBreakLaw.Run(w, domain)
+          )
+      ),
+      (
+        ProtectionLaw.Name,
+        () =>
+          OnStood(
+            Stand(all, assemblies, prepare, items),
+            w => ProtectionLaw.Run(w, domain)
+          )
+      ),
+      (
+        StrangerLaw.Name,
+        () =>
+          OnStood(
+            Stand(all, assemblies, prepare, items),
+            w => StrangerLaw.Run(w, domain)
+          )
+      ),
+      (
         InteractionLaw.FormedName,
         () =>
           OnStood(
@@ -967,8 +991,11 @@ public static class BlockLaws {
       }
     }
 
-    private sealed class LowRoll : Random {
+    /// <summary>Every roll is the lowest it can be.</summary>
+    internal sealed class LowRoll : Random {
       public override double NextDouble() => 0;
+
+      protected override double Sample() => 0;
     }
 
     /// <summary>How long a click is held, in seconds.</summary>

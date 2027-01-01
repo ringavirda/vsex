@@ -1,0 +1,220 @@
+[
+  {
+    "block": "iiex:pipe-riveted-bend-se",
+    "tree": {
+      "posx:int": 4263,
+      "posy:int": 7,
+      "posz:int": 4134,
+      "blockCode:string": "iiex:pipe-riveted-bend-se",
+      "asmFixed:bool": true,
+      "networkType:string": "pipe",
+      "orientation:string": "se",
+      "possibleOrientations:stringarray": ["se"],
+      "temp:float": 0.0,
+      "medium:string": "",
+      "pressure:float": 0.0
+    }
+  },
+  {
+    "block": "iiex:pipe-riveted-bend-uw",
+    "beside": {
+      "0 1 0": "iiex:pipe-riveted-bend-de"
+    },
+    "tree": {
+      "posx:int": 4253,
+      "posy:int": 6,
+      "posz:int": 4136,
+      "blockCode:string": "iiex:pipe-riveted-bend-uw",
+      "asmFixed:bool": true,
+      "asmFastwest:itemstack": {
+        "item": "iiex:bolt",
+        "size": 1,
+        "attributes": {}
+      },
+      "networkType:string": "pipe",
+      "orientation:string": "uw",
+      "possibleOrientations:stringarray": ["uw"],
+      "vol:float": 390.0,
+      "max:float": 390.0,
+      "temp:float": 20.0,
+      "medium:string": "Air",
+      "openings:int": 3,
+      "flow:float": 0.0,
+      "pressure:float": 1.0,
+      "feedPressure:float": 0.0
+    }
+  },
+  {
+    "block": "iiex:pipe-riveted-bend-uw",
+    "beside": {
+      "0 1 0": "iiex:pipe-riveted-bend-de"
+    },
+    "tree": {
+      "posx:int": 4477,
+      "posy:int": 5,
+      "posz:int": 4136,
+      "blockCode:string": "iiex:pipe-riveted-bend-uw",
+      "asmFixed:bool": true,
+      "asmFastwest:itemstack": {
+        "item": "iiex:bolt",
+        "size": 1,
+        "attributes": {}
+      },
+      "networkType:string": "pipe",
+      "orientation:string": "uw",
+      "possibleOrientations:stringarray": ["uw"],
+      "vol:float": 521.595,
+      "max:float": 1620.0,
+      "temp:float": 20.0,
+      "medium:string": "Air",
+      "openings:int": 2,
+      "flow:float": 0.0,
+      "pressure:float": 0.3219722,
+      "feedPressure:float": 0.0
+    }
+  },
+  {
+    "block": "iiex:pipe-cast-bend-se",
+    "beside": {
+      "1 0 0": "iiex:pipe-cast-straight-we",
+      "0 0 1": "iiex:pipe-cast-straight-ns"
+    },
+    "tree": {
+      "posx:int": 4607,
+      "posy:int": 6,
+      "posz:int": 4127,
+      "blockCode:string": "iiex:pipe-cast-bend-se",
+      "asmFixed:bool": true,
+      "asmFastsouth:itemstack": {
+        "item": "iiex:bolt",
+        "size": 2,
+        "attributes": {}
+      },
+      "networkType:string": "pipe",
+      "orientation:string": "se",
+      "possibleOrientations:stringarray": ["se"],
+      "temp:float": 20.0,
+      "medium:string": "",
+      "pressure:float": 0.0
+    }
+  },
+  {
+    "block": "iiex:pipe-riveted-bend-un",
+    "beside": {
+      "0 0 -1": "iiex:pipe-riveted-straight-ns",
+      "0 1 0": "iiex:pipe-riveted-bend-dw"
+    },
+    "tree": {
+      "posx:int": 4190,
+      "posy:int": 6,
+      "posz:int": 4175,
+      "blockCode:string": "iiex:pipe-riveted-bend-un",
+      "asmFixed:bool": true,
+      "asmFastup:itemstack": {
+        "item": "iiex:bolt",
+        "size": 1,
+        "attributes": {}
+      },
+      "asmFastnorth:itemstack": {
+        "item": "iiex:bolt",
+        "size": 1,
+        "attributes": {}
+      },
+      "networkType:string": "pipe",
+      "orientation:string": "un",
+      "possibleOrientations:stringarray": ["un"],
+      "temp:float": 20.0,
+      "medium:string": "",
+      "pressure:float": 0.0
+    }
+  },
+  {
+    "block": "iiex:pipe-cast-straight-we",
+    "beside": {
+      "-1 0 0": "iiex:pipe-cast-straight-we"
+    },
+    "tree": {
+      "posx:int": 4419,
+      "posy:int": 3,
+      "posz:int": 4096,
+      "blockCode:string": "iiex:pipe-cast-straight-we",
+      "pf0": {
+        "v:int": 1,
+        "g:double": 0.05911387471621924,
+        "a:double": 0.0,
+        "l:double": 0.0,
+        "t:double": 20.0,
+        "w:double": 20.0,
+        "q:double": 0.0,
+        "dmg:bytearray": "base64:AA=="
+      },
+      "asmFixed:bool": true,
+      "asmFastwest:itemstack": {
+        "item": "iiex:bolt",
+        "size": 2,
+        "attributes": {}
+      },
+      "networkType:string": "pipeflow",
+      "orientation:string": "we",
+      "possibleOrientations:stringarray": ["we"],
+      "temp:float": 20.0,
+      "medium:string": "",
+      "pressure:float": 0.0
+    }
+  },
+  {
+    "block": "iiex:pipe-riveted-bend-en",
+    "beside": {
+      "0 0 -1": "iiex:pipe-riveted-straight-ns",
+      "1 0 0": "iiex:pipe-riveted-straight-we"
+    },
+    "tree": {
+      "posx:int": 4436,
+      "posy:int": 7,
+      "posz:int": 4175,
+      "blockCode:string": "iiex:pipe-riveted-bend-en",
+      "asmFixed:bool": true,
+      "asmFasteast:itemstack": {
+        "item": "iiex:bolt",
+        "size": 1,
+        "attributes": {}
+      },
+      "networkType:string": "pipe",
+      "orientation:string": "en",
+      "possibleOrientations:stringarray": ["en"],
+      "temp:float": 20.0,
+      "medium:string": "",
+      "pressure:float": 0.0
+    }
+  },
+  {
+    "block": "iiex:pipe-riveted-bend-de",
+    "beside": {
+      "1 0 0": "iiex:pipe-riveted-tjunction-esw",
+      "0 -1 0": "iiex:pipe-riveted-bend-uw"
+    },
+    "tree": {
+      "posx:int": 4317,
+      "posy:int": 7,
+      "posz:int": 4136,
+      "blockCode:string": "iiex:pipe-riveted-bend-de",
+      "asmFixed:bool": true,
+      "asmFastdown:itemstack": {
+        "item": "iiex:bolt",
+        "size": 1,
+        "attributes": {}
+      },
+      "networkType:string": "pipe",
+      "orientation:string": "de",
+      "possibleOrientations:stringarray": ["de"],
+      "vol:float": 409.36334,
+      "max:float": 390.0,
+      "temp:float": 20.0,
+      "medium:string": "Air",
+      "openings:int": 0,
+      "flow:float": 9.46188,
+      "pressure:float": 1.0496496,
+      "feedPressure:float": 0.0
+    }
+  }
+]

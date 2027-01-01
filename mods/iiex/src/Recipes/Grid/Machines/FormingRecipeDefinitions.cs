@@ -62,15 +62,15 @@ public class FormingRecipeDefinitions : IExRecipeDefProvider {
   /// <summary>Bolt bundles the rolling mill's frame takes: the four foundation bolts its bed stands on.</summary>
   public static readonly int RollingMillBolts = BoltBundles.Of(4);
 
-  /// <summary>The crop shear's frame, laid from its kept diagram at the workbench: the castings of the bed and
-  /// standards, their bolts, the feed table's rods and the fulcrum pin; the stages above it are
-  /// paid on the block.</summary>
+  /// <summary>The crop shear's frame, laid from its kept diagram at the workbench: the castings of the bed,
+  /// the standards and the side frames, their bolts, the fulcrum pin and the bar and arms of the rest; the stages above it
+  /// are paid on the block.</summary>
   private static ExRecipeDef Shear(string domain) =>
     ExRecipeDef
       .Create(domain, "grid", "shear")
       .Grid(r =>
         r.Name("Crop Shear (from diagram)")
-          .Pattern("WB_,TRP")
+          .Pattern("WBF,TRP")
           .Size(3, 2)
           .Diagram($"{domain}:diagram-shear")
           .Ingredient(
@@ -82,28 +82,36 @@ public class FormingRecipeDefinitions : IExRecipeDefProvider {
             i => i.Item($"{domain}:cast-shear-bladestandard").Quantity(1)
           )
           .Ingredient(
+            "F",
+            i => i.Item($"{domain}:cast-shear-sideframes").Quantity(1)
+          )
+          .Ingredient(
             "T",
             i =>
               i.Item($"{domain}:{FastenerItemDefinitions.BoltCode}")
                 .Quantity(ShearBolts)
           )
-          .Ingredient("R", IronRod(ShearFeedTableRods))
+          .Ingredient("R", IronRod(ShearRestRods))
           .Ingredient(
             "P",
             i =>
               i.Item($"{domain}:{MachinedRodItemDefinitions.TurnedRodCode}")
-                .Quantity(1)
+                .Quantity(ShearTurnedRods)
           )
           // `ns` is the authored (unrotated) orientation and the creative default.
           .OutputBlock($"{domain}:forming-shear-n", 1)
       );
 
-  /// <summary>Bolt bundles the shear's frame takes: its drawing's <c>Base</c> carries 24 bolts (4 at the sole joints, 6 at the
-  /// foundation, 5 at the standard's feet, 4 at the housings' feet and 5 at the blade cheek).</summary>
-  public static readonly int ShearBolts = BoltBundles.Of(24);
+  /// <summary>Bolt bundles the shear's frame takes: its drawing's <c>Base</c> carries 37 bolts (1 at the sole joint, 1 at the
+  /// cross tie, 3 at the blade standard, 2 at the back standard's foot, 6 at the drive anchors, 4 at the front feet, 4 at the
+  /// fulcrum caps, 8 at the frames' feet and 8 at the rest).</summary>
+  public static readonly int ShearBolts = BoltBundles.Of(37);
 
-  /// <summary>Iron rods the shear's feed table takes, one for each member it draws: two rails, six bars and four legs.</summary>
-  public const int ShearFeedTableRods = 12;
+  /// <summary>Turned rods the shear's frame takes: the fulcrum pin and the bar of the rest.</summary>
+  public const int ShearTurnedRods = 2;
+
+  /// <summary>Iron rods the shear's frame takes: the two arms of the rest.</summary>
+  public const int ShearRestRods = 2;
 
   /// <summary>The lathe's frame, laid from its kept diagram at the workbench: the six half sole plates, the five planed
   /// bed sections, the worked headstock kit and the bolts that join them; the stages above it are paid on the block.</summary>
@@ -341,15 +349,14 @@ public class FormingRecipeDefinitions : IExRecipeDefProvider {
       (" (Crucible Steel)", $"{domain}:metalplate-cruciblesteel"),
     ];
 
-  /// <summary>A blade set: two iron plates over two steel plates, the edge; one recipe per steel source.</summary>
+  /// <summary>A blade set: the fixed and the moving blade cut from one steel plate; one recipe per steel source.</summary>
   private static ExRecipeDef ShearBlades(string domain) {
     ExRecipeDef def = ExRecipeDef.Create(domain, "grid", "shearblade");
     foreach ((string source, string plate) in SteelPlates(domain))
       def.Grid(r =>
         r.Name("Shear Blades" + source)
-          .Pattern("PP,SS,_H")
-          .Size(2, 3)
-          .Ingredient("P", i => i.Item("game:metalplate-iron").Quantity(1))
+          .Pattern("SH")
+          .Size(2, 1)
           .Ingredient("S", i => i.Item(plate).Quantity(1))
           .Ingredient("H", Hammer)
           .OutputItem($"{domain}:shearblade-steel", 1)

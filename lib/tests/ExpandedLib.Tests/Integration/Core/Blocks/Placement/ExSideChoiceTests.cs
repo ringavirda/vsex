@@ -3,6 +3,7 @@ using System.Linq;
 using ExpandedLib.Blocks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -212,6 +213,46 @@ public class ExSideChoiceTests {
     Assert.Equal("exlib:two-press-n", Placed(rig, "north", Ground(0.5, 0.8)));
 
     Assert.Contains("ExSideChoice", Assert.Single(rig.LoggedErrors));
+  }
+
+  // Fails when a declaration without a key is not read against the first part of the code.
+  [Fact]
+  public void Without_a_key_the_hands_are_two_block_types() {
+    var world = new TestWorld();
+    var choices = new List<BlockBehaviorExSideChoice>();
+    foreach (string code in new[] { "press", "pressmirror" }) {
+      Block block = TestBlocks.Configure(
+        new Block(),
+        $"exlib:{code}-red-n",
+        choices.Count + 1,
+        ("brick", "red"),
+        ("side", "n")
+      );
+      var hands = new BlockBehaviorExSideChoice(block);
+      hands.Initialize(
+        new JsonObject(
+          JToken.Parse("""{"drawn":"press","mirror":"pressmirror"}""")
+        )
+      );
+      world.Register(block);
+      choices.Add(hands);
+    }
+
+    Assert.Equal([false, true], choices.Select(c => c.IsMirrored));
+    Assert.All(
+      choices,
+      c =>
+        Assert.Equal(
+          "exlib:press-red-n",
+          c.DrawnHand(world.World).Code.ToString()
+        )
+    );
+    Assert.Equal(
+      "exlib:pressmirror-red-n",
+      choices[0]
+        .Hand(world.World, choices[0].block, "pressmirror")!
+        .Code.ToString()
+    );
   }
 
   // Fails when a vertical or unknown face is taken as it is.

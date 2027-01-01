@@ -115,19 +115,16 @@ internal sealed class MegablockShapePreview(
     IStandardShaderProgram shader = _drawing.Begin(aim.Cell);
 
     DrawPorts(shader, aim.Ports, camera);
-    _drawing.DrawProjected(
-      shader,
-      aim.Mesh is { } mesh
-        ? _drawing.Ghost(mesh)
-        : _drawing.Ghost(
-          aim.Placed,
-          player.InventoryManager.ActiveHotbarSlot.Itemstack
-        ),
-      aim.Refused,
-      x,
-      y,
-      z
-    );
+    MultiTextureMeshRef ghost = aim.Mesh is { } mesh
+      ? _drawing.Ghost(mesh)
+      : _drawing.Ghost(
+        aim.Placed,
+        player.InventoryManager.ActiveHotbarSlot.Itemstack
+      );
+    if (aim.Fitted)
+      _drawing.DrawFitted(shader, ghost, aim.Refused, x, y, z);
+    else
+      _drawing.DrawProjected(shader, ghost, aim.Refused, x, y, z);
     DrawPorts(shader, aim.Ports, camera);
 
     shader.Stop();

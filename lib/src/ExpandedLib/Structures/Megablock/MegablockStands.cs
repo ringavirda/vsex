@@ -189,8 +189,8 @@ internal static class MegablockStands {
       ) is { IsHorizontal: true } front
     ) {
       if (
-        stand.GetBehavior<BlockBehaviorExSideChoice>() is { } hands
-        && stand.Variant?[hands.VariantKey] == hands.Mirror
+        stand.GetBehavior<BlockBehaviorExSideChoice>()
+          is { IsMirrored: true } hands
         && front.Axis == hands.Face.Axis
       )
         front = front.Opposite;

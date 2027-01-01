@@ -17,13 +17,13 @@ using Vintagestory.GameContent.Mechanics;
 namespace ExpandedLib.Testing;
 
 /// <summary>Every element a block's animator or <see cref="BEBehaviorMotion"/> parts draw from the angle of its
-/// "mpshaft" run is drawn at the run's angle of the same frame: walked to it on a client twin through a run of
-/// changing speed and frame time, each port's lip lies opposite the lip of the shaft stood against that port, and
-/// each such element stands as it does on a fresh twin stood at that angle with the run at rest. A block drawn
-/// from a vanilla mechanical network draws the shaft at each end of a device's cell as an axle there.</summary>
+/// "mpshaft" run stands at the run's angle of the same frame, as on a fresh twin at rest at that angle, through a run
+/// of changing speed and frame time. Each port's lip lies opposite the lip of the shaft stood against it, and one of
+/// the two draws the joint's key. A block drawn from a vanilla mechanical network draws the shaft at each end of a
+/// device's cell as an axle there.</summary>
 /// <remarks>An element is driven when it moves while the run turns and stood still while the run was at rest; an
 /// element that moves at rest, on a clip of its own time, is not judged. A lip is the leaves under an element
-/// whose name ends in LipN or LipS, near the joint plane and the axis; a port whose machine draws no lip there
+/// whose name holds LipN or LipS with no lower-case letter after it, near the joint plane and the axis; a port whose machine draws no lip there
 /// is judged against the fresh twin alone. A block with neither an animator nor motion parts, whose turning parts
 /// draw nothing, is a finding. A drawn angle summed from the turns a twin has seen, read before the
 /// run's angle advances in the frame, offset by a constant or turned the wrong way leaves the port's lip off the
@@ -67,8 +67,7 @@ public static class DriveLaw {
   /// <param name="assemblies">Where the definitions' classes live, exlib's included.</param>
   /// <param name="prepare">Registers on the world the network types, mod systems and items the blocks need,
   /// before any is defined; the "mpshaft" network among them.</param>
-  /// <param name="states">The states each block's entity is walked in beside built; null or an empty sequence
-  /// for none.</param>
+  /// <param name="states">The states each block's entity is walked in beside built; null for none.</param>
   /// <param name="shafts">The shaft block stood against a port on each axis; null stands none.</param>
   /// <returns>As the overload over a world, with <see cref="BlockLaws.Law.Elapsed"/> set.</returns>
   /// <exception cref="InvalidOperationException">No game install resolves.</exception>
@@ -95,23 +94,24 @@ public static class DriveLaw {
   /// <see cref="BEBehaviorTurningParts"/>, or is animated or drawn by <see cref="BEBehaviorMotion"/> and heads a
   /// structure with a <see cref="BEBehaviorMPBase"/>, each on a solid stand-in of its own built to its last stage,
   /// as built and in each of <paramref name="states"/>, with a shaft of <paramref name="shafts"/> stood at each
-  /// port, and judges it as <see cref="DriveLaw"/> says on client twins.</summary>
-  /// <remarks>A port is the empty cell beside a centre crossing of an "mpshaft" node that leads out of the structure;
-  /// with no shaft each node of its cells is a run of its own. A walk that draws no element from its run
-  /// is no case. A placement, state or walk that throws or logs a warning or an error is a finding.</remarks>
+  /// port, and judges it as <see cref="DriveLaw"/> says.</summary>
+  /// <remarks>A port is the empty cell beside a centre crossing of an "mpshaft" node that leads out. A walk that draws
+  /// no element from its run is no case. One that throws or logs a warning or an error is a finding.</remarks>
   /// <param name="world">A world holding every variant of the blocks judged, with the "mpshaft" network
   /// registered (<see cref="BlockLaws.Run"/> stands one), able to read the blocks' shapes.</param>
   /// <param name="domain">The domain whose blocks are walked.</param>
   /// <param name="states">The states walked beside built, asked once per variant; null for none.</param>
   /// <param name="shafts">The "mpshaft" shaft block drawn by <see cref="BEBehaviorTurningParts"/> stood at a port on
   /// each axis; null stands none and judges no lip. A code that names no block is a finding.</param>
+  /// <param name="walks">True for each variant of the domain to walk; null walks every one.</param>
   /// <returns>The law's blocktypes with a case, walks that found a driven element and findings by code.</returns>
   /// <exception cref="InvalidOperationException">No game install resolves.</exception>
   public static BlockLaws.Law Run(
     TestWorld world,
     string domain,
     System.Func<Block, IEnumerable<FacingLaw.State>>? states = null,
-    System.Func<EnumAxis, AssetLocation>? shafts = null
+    System.Func<EnumAxis, AssetLocation>? shafts = null,
+    System.Func<Block, bool>? walks = null
   ) {
     MpRunAngles.For(world.ClientApi);
     Block solid = BlockLaws.Solid(world);
@@ -125,7 +125,11 @@ public static class DriveLaw {
     ) {
       bool driven = false;
       foreach (Block block in type) {
-        if (block is BlockStructureFiller || InteractionLaw.Unplaceable(block))
+        if (
+          block is BlockStructureFiller
+          || InteractionLaw.Unplaceable(block)
+          || walks?.Invoke(block) == false
+        )
           continue;
         string code = block.Code.ToString();
         bool turns = false;
@@ -235,10 +239,12 @@ public static class DriveLaw {
   /// <param name="Findings">One line per driven element drawn off the run's angle, keyed by the code.</param>
   /// <param name="Lips">The ports, as "code face", whose lip the machine and its shaft both drew at every leg of
   /// the walk and were compared.</param>
+  /// <param name="Keys">The ports, as "code face", whose joint is keyed and had its keys counted.</param>
   internal sealed record Walked(
     IReadOnlyList<string> Elements,
     IReadOnlyList<string> Findings,
-    IReadOnlyList<string>? Lips = null
+    IReadOnlyList<string>? Lips = null,
+    IReadOnlyList<string>? Keys = null
   );
 
   /// <summary>Walks a twin of <paramref name="server"/> along <see cref="Legs"/> from <see cref="StartRad"/>,
@@ -279,6 +285,7 @@ public static class DriveLaw {
     float[] still;
     HashSet<int> idle;
     var findings = new List<string>();
+    string[] keys = [];
     var lips = new HashSet<DrivePorts.Port>();
     var lineAt = new List<double?>();
     var machineAt = ports.Select(_ => new List<double?>()).ToArray();
@@ -288,13 +295,28 @@ public static class DriveLaw {
     try {
       shafts = [.. ports.Select(p => ClientTwin.Stand(world, p.Shaft)[0])];
       Frames(world, walked, Dt, RestFrames);
-      if (DriveDrawing.Of(world, walked.Twin) is not { } first)
+      keys =
+      [
+        .. ports.Where(DrivePorts.Keyed).Select(p => $"{code} {p.Face.Code}"),
+      ];
+      DriveDrawing? drawn = DriveDrawing.Of(world, walked.Twin);
+      findings.AddRange(
+        ports
+          .Select(
+            (p, i) =>
+              DrivePorts.JudgeKey(world, drawn, walked.Twin, shafts[i].Twin, p)
+          )
+          .OfType<string>()
+          .Select(key => $"{code} {key}")
+      );
+      if (drawn is not { } first)
         return new Walked(
           [],
           walked.Twin.GetBehavior<BEBehaviorTurningParts>()?.Instances.Any()
           == true
-            ? []
-            : [$"{code} {DriveDrawing.Neither}"]
+            ? findings
+            : [.. findings, $"{code} {DriveDrawing.Neither}"],
+          Keys: keys
         );
       float[] rest = [.. first.Matrices];
       Frames(world, walked, Dt, StillFrames);
@@ -386,7 +408,12 @@ public static class DriveLaw {
           );
       }
     }
-    return new Walked([.. driven.Select(j => joints[j])], findings, compared);
+    return new Walked(
+      [.. driven.Select(j => joints[j])],
+      findings,
+      compared,
+      keys
+    );
   }
 
   /// <summary>The largest turn between two of <paramref name="angles"/>, in rad, each folded to (-pi, pi].</summary>

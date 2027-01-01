@@ -52,7 +52,8 @@ public sealed record LayoutReach(Vec3i Offset, LayoutAssetCell Cell);
 /// <summary>One cell of a layout. A null box list is the key absent from the file: collision then stands
 /// for the full cube and selection for one box over the collision, as in <see cref="CellBoxes"/>.</summary>
 /// <param name="Pinned">The whole cell was set by hand.</param>
-/// <param name="Emptied">The cell deliberately has no collision and no selection.</param>
+/// <param name="Emptied">The machine holds the cell from its first stage with no collision and no selection; the boxes
+/// listed beside it all start at a refit's stage.</param>
 public sealed record LayoutAssetCell(
   bool Pinned = false,
   bool Emptied = false,
@@ -62,7 +63,13 @@ public sealed record LayoutAssetCell(
   IReadOnlyList<LayoutCellControl>? Controls = null,
   IReadOnlyList<LayoutDoor>? Doors = null,
   IReadOnlyList<LayoutReach>? Reach = null
-);
+) {
+  /// <summary>Face letters from <c>neswud</c>, in the north frame, naming the faces of the cell another block may be
+  /// placed against with a plain right click; empty for none.</summary>
+  /// <value>Null is the key absent from the file: a filler cell then follows its <c>fillerOffsets</c> row, and the
+  /// principal's own cell takes blocks as any block does. Always null on a reach.</value>
+  public string? AttachFaces { get; init; }
+}
 
 /// <summary>A control the layout places.</summary>
 /// <param name="Id">The control id, unique in the layout.</param>
@@ -192,7 +199,7 @@ public sealed record LayoutAsset(
     var row = new JObject();
     if (cell.Collision != null || cell.Emptied)
       row["collisionBoxes"] = Boxes(cell.Collision ?? []);
-    if (cell.Selection != null || cell.Emptied)
+    if (cell.Selection != null || (cell.Emptied && cell.Collision == null))
       row["selectionBoxes"] = Boxes(cell.Selection ?? []);
     if (cell.Particle != null)
       row["particleCollisionBoxes"] = Boxes(cell.Particle);
@@ -247,10 +254,21 @@ public sealed record LayoutAsset(
     return corners;
   }
 
+  // A refit's stages follow the base's as domain:refit/stage, refit by refit in the order declared.
   private int IndexOf(string stage) {
-    for (int i = 0; i < StageOrder.Count; i++)
+    int refit = -1;
+    int first = 0;
+    string? of = null;
+    for (int i = 0; i < StageOrder.Count; i++) {
+      string? its = BlockLayouts.RefitOf(StageOrder[i]);
+      if (its != of) {
+        refit++;
+        first = i;
+        of = its;
+      }
       if (StageOrder[i] == stage)
-        return i;
+        return its == null ? i : StagePoint.Of(refit, i - first + 1);
+    }
     throw new InvalidOperationException(
       $"layout '{File}': stage '{stage}' is not in the stage order."
     );

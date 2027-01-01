@@ -12,19 +12,19 @@ import { Article } from "../src/components/Article.js";
 // its 60 s recording (steady window 40-60 s, the steam run at 32 l/s from 3 s).
 const workspace = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../../packages/content/test/fixtures/plant-workspace/legacy"
+  "../../../packages/content/test/fixtures/plant-workspace"
 );
 const data: PlantData = {
   pipeline: 3,
   pictures: {},
-  page: readDrawio(readFileSync(path.join(workspace, "docs/steelmaking.drawio"), "utf8")).pages[0]!,
+  page: readDrawio(readFileSync(path.join(workspace, "wiki/drawings/ppex-setups.drawio"), "utf8")).pages[0]!,
   links: {
     boiler: { route: "/current/ppex/boilercornish/", title: "Cornish Boiler" },
     engine: { route: "/current/ppex/enginewatt/", title: "Watt Engine" }
   },
   recording: JSON.parse(
     readFileSync(
-      path.join(workspace, "tests/Integration.Tests/Setups/Recordings/1.22/starter.json"),
+      path.join(workspace, "mods/ppex/tests/EndToEnd/Recordings/1.22/starter.json"),
       "utf8"
     )
   ) as PlantRecording
@@ -155,7 +155,7 @@ describe("the live Plant", () => {
     const boilerState = () =>
       container.querySelector('a[href="/current/ppex/boilercornish/"] .plant-state');
 
-    expect(boilerState()).toHaveTextContent("boiling, 3.1 atm");
+    expect(boilerState()).toHaveTextContent("boiling, 2.1 atm");
     fireEvent.change(slider(), { target: { value: "1" } });
     expect(boilerState()).toHaveTextContent("heating, 0 atm");
   });

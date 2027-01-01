@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ExpandedLib.Scenarios;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -8,7 +9,8 @@ using Vintagestory.API.MathTools;
 
 namespace ExpandedLib.DevTools;
 
-/// <summary><c>fill</c>: every cell of the inclusive box set to the block by the world. A cell
+/// <summary><c>fill</c>: every cell of the inclusive box set to the block by the world. With <c>update</c> true the
+/// neighbours of each cell set are told once the whole box stands, a liquid's too; without it none are. A cell
 /// at or above y 0 or in the file's stated ground that is not air fails the step before anything
 /// is set, unless it already holds that block.</summary>
 internal sealed class FillStep : ScenarioStep {
@@ -39,9 +41,15 @@ internal sealed class FillStep : ScenarioStep {
             );
           cells.Add(cell);
         }
-    foreach (BlockPos cell in cells)
-      if (ctx.Setup.BlockAt(cell).Id != block.Id)
-        ctx.SetBlock(block, cell);
+    List<BlockPos> laid =
+    [
+      .. cells.Where(cell => ctx.Setup.BlockAt(cell).Id != block.Id),
+    ];
+    foreach (BlockPos cell in laid)
+      ctx.SetBlock(block, cell);
+    if ((bool?)o["update"] == true)
+      foreach (BlockPos cell in laid)
+        ctx.TellNeighbours(cell);
     if (step.Id != null)
       ctx.Setup.Place(step.Id, new SetupPlacement(cells[0].Copy(), cells));
     report.Value = $"{cells.Count} cell(s) of {block.Code}";

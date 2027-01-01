@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using ExpandedLib.Blocks;
+using ExpandedLib.Industry.Heat;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Structures;
@@ -529,4 +530,36 @@ public class CupolaHearthTapTests {
 
   private static string HearthPanel(CupolaRig rig) =>
     FurnaceInfo.Read(rig.Furnace, null, false);
+
+  // Fails when the uid is lost between the click and the fire of the slag that falls on a wooden floor (mutants:
+  // FurnaceTapVerbs opens for nobody; FurnaceTapHole.DropToFloor passes nobody).
+  [Fact]
+  public void Slag_let_out_with_the_rabble_burns_in_the_clickers_name() {
+    Rig rig = Stood();
+    rig.World.RegisterItem("game:ingot-slag", 1500f);
+    TestPlayer opener = rig.World.Player("opener");
+    opener.Hold(Rabble(rig));
+    BlockPos spout = rig.Furnace.IronHole.SpoutPos()!;
+    SpillRig.LayPlanks(rig.World, spout);
+
+    Assert.True(
+      ((IFillerInteractionTarget)rig.Furnace.Block).OnFillerInteractStart(
+        rig.World.World,
+        opener.Player,
+        new BlockSelection { Position = rig.Furnace.Pos.Copy() },
+        rig.IronCell
+      )
+    );
+    ItemStack slag = MoltenMetal.CreateStack(
+      rig.World.World,
+      "game:ingot-slag",
+      1450f
+    )!;
+    slag.StackSize = 20;
+
+    rig.Furnace.Pool.AddLiquid(PoolMaterial.Slag, 300, 1600f);
+
+    Assert.Equal(20, rig.Furnace.IronHole.TryPourMetal(slag, 1450f));
+    Assert.Equal("opener", SpillRig.FireStarter(rig.World, spout));
+  }
 }

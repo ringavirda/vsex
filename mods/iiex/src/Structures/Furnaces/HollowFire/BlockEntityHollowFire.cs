@@ -17,6 +17,8 @@ using ExpandedLib.Registries;
 using ExpandedLib.Rendering;
 using ExpandedLib.Structures;
 using IronIndustryExpanded.Structures.Furnaces.Firebox;
+using IronIndustryExpanded.Structures.Furnaces.Flue;
+using IronIndustryExpanded.Structures.Furnaces.SmokeStack;
 using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using IronIndustryExpanded.Structures.Machines.RollingMill;
 using IronIndustryExpanded.Structures.Machines.Stock;
@@ -25,6 +27,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
+using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 using static IronIndustryExpanded.Structures.Furnaces.HollowFire.HollowFireLayout;
 
@@ -37,7 +40,8 @@ public class BlockEntityHollowFire
   : ExBlockEntity,
     IControlStates,
     IBellowsAirReceiver,
-    IGlowsWithHeat {
+    IGlowsWithHeat,
+    IRefitHost {
   /// <summary>The synced key of the west leaf's bit, which the <c>westopen</c> and <c>westclosed</c> clips follow.</summary>
   public const string WestKey = "doorWest";
 
@@ -47,14 +51,19 @@ public class BlockEntityHollowFire
   /// <summary>The synced key of the blast valve's bit, which the <c>cockopen</c> and <c>cockclosed</c> clips follow.</summary>
   public const string CockKey = "cockOpen";
 
-  /// <summary>The control ids of the west leaf, the east leaf, their levers, the valve and the coke bed, as the plan
-  /// names them.</summary>
+  /// <summary>The control ids of the west leaf, the east leaf, their levers, the valve, the coke bed and the bricks in the
+  /// cleaning opening, as the plan names them.</summary>
   public const string WestDoorControl = "doorW",
     EastDoorControl = "doorE",
     WestLeverControl = "leverW",
     EastLeverControl = "leverE",
     CockControl = "cock",
-    FuelControl = "fuel";
+    FuelControl = "fuel",
+    StoppingControl = "stopping",
+    CleanLeafControl = "cleanleaf";
+
+  // The refit's name.
+  private const string Flue = "iiex:flue";
 
   /// <summary>Whether the west leaf stands lifted off the mouth.</summary>
   [Persist(WestKey)]
@@ -142,9 +151,41 @@ public class BlockEntityHollowFire
   /// <summary>The blast the fire burns at: the larger of the bellows' and the main's.</summary>
   public float Blast => Math.Max(Stroke, MainBlast);
 
+  /// <summary>Whether the finished flue stands on the fire.</summary>
+  public bool HasFlue =>
+    Construction?.RefitStateOf(Flue) == ExRefitState.Complete;
+
+  private bool _stoppingOut;
+
+  /// <summary>Whether the door of the cleaning opening stands open; never before the last stage.</summary>
+  public bool StoppingOut => _stoppingOut && IsConstructed;
+
+  // The open door passes air only where a flue draws at it.
+  private bool AirInFront => StoppingOut && HasFlue;
+
+  private float? _stackShare;
+  private FlueRun? _run;
+
+  /// <summary>Whether the flue reaches a finished stack and has no open end, as the server last found it.</summary>
+  public bool OnStack => _stackShare is not null && HasFlue;
+
+  /// <summary>The share of its full draught the stack gives the fire, 0 to 1; 0 while <see cref="OnStack"/> is false, and while the
+  /// fire is unlit.</summary>
+  public float StackShare => OnStack ? _stackShare!.Value : 0f;
+
+  /// <summary>The air through the fire in vanilla's extra-oxygen unit, of the blast and the stack
+  /// (<see cref="AirOf"/>).</summary>
+  public float X => AirOf(Blast, StackShare, AirInFront);
+
+  /// <summary>Whether the fire's smoke comes out at its doors and out of its flue: lit, and not <see cref="OnStack"/>.</summary>
+  internal bool SmokesHere => Lit && !OnStack;
+
+  /// <summary>Whether half the blast blows sparks out of the clear cleaning opening.</summary>
+  internal bool SparksInFront => Lit && AirInFront && Blast > 0f;
+
   /// <summary>The air through the fire, 0 (still) to 1 (<see cref="HollowFireLayout.MaxBlast"/>), the share the
   /// fire's sparks and smoke are drawn at.</summary>
-  internal float Air => Math.Clamp(Blast / HollowFireLayout.MaxBlast, 0f, 1f);
+  internal float Air => Math.Clamp(X / HollowFireLayout.MaxBlast, 0f, 1f);
 
   private readonly List<ItemStack>[] _layers = NewLayers();
 
@@ -178,8 +219,11 @@ public class BlockEntityHollowFire
   /// <summary>The pieces lying in <paramref name="place"/>, the bottom layer first; empty when none lies.</summary>
   public IReadOnlyList<ItemStack> LayersIn(Place place) => _layers[(int)place];
 
-  /// <summary>The fire's temperature at its blast on its fuel, in C.</summary>
-  public float FireC => FireTempC(Blast, FuelBurnTempC);
+  /// <summary>The fire's temperature at its air on its fuel, in C; a damped fire's while both leaves are shut
+  /// with no air.</summary>
+  public float FireC => FireTempC(X, LeavesShut, FuelBurnTempC);
+
+  private bool LeavesShut => !WestLifted && !EastLifted;
 
   #region Construction
 
@@ -190,12 +234,47 @@ public class BlockEntityHollowFire
   /// moves neither leaf nor valve. A fire whose block declares no construction counts as built.</summary>
   public bool IsConstructed => StructureStanding.Of(this).IsBuilt;
 
+  /// <summary>Whether the fire is built and no refit of it is begun. Until then it takes no stock, fuel, light or
+  /// blast; its leaves and valve still turn and what lies in it comes out.</summary>
+  public bool IsWorking =>
+    IsConstructed && Construction?.IsReadyToProduce != false;
+
+  // Why the fire does not work; None while IsWorking.
+  private Refusal NotWorking() =>
+    !IsConstructed ? Refusal.Unbuilt
+    : !IsWorking ? Refusal.Refitting
+    : Refusal.None;
+
+  /// <summary>Holds the work on a refit while the fire is lit or a piece lies in it; unlit fuel may lie.</summary>
+  /// <inheritdoc/>
+  public string? RefitHeldBy(ExRefit refit, ExConstructionStage stage) =>
+    Lit ? Lang.Get(IiexLang.IngameerrorIiexHollowfireRefitlit)
+    : HasStock ? Lang.Get(IiexLang.IngameerrorIiexHollowfireRefitstock)
+    : null;
+
+  /// <summary>Whether <paramref name="held"/> is the tool the next stage of a marked or begun refit is paid with; false
+  /// for an empty hand and with no refit open.</summary>
+  public bool IsRefitTool(ItemStack? held) =>
+    held != null
+    && IsConstructed
+    && Construction is { OpenRefit: { } refit } construction
+    && refit.Stages.ElementAtOrDefault(
+      construction.RefitStagesBuilt(refit.Name)
+    )
+      is { Tool: { } tool }
+    && WildcardUtil.Match(tool, held.Collectible.Code.ToString());
+
   /// <summary>The index of the last construction stage built, 0 before any stage is paid.</summary>
   public int Stage => StructureStanding.Of(this).StageIndex;
 
   /// <summary>The next stage's build materials as hover help, or <c>null</c> when the fire is finished.</summary>
   public WorldInteraction[]? ConstructionHelp =>
     Construction?.GetConstructionInteractionHelp();
+
+  /// <summary>The hover help of the click with a refit's diagram in <paramref name="player"/>'s hand; null for
+  /// none.</summary>
+  public WorldInteraction? DiagramHelp(IPlayer player) =>
+    Construction?.GetDiagramInteractionHelp(player);
 
   #endregion
 
@@ -207,7 +286,7 @@ public class BlockEntityHollowFire
 
   private BEBehaviorMotion? Motion => GetBehavior<BEBehaviorMotion>();
 
-  // Hands `swing` the clip that holds each leaf and the valve where its bit says, then the one of the other end.
+  // Hands `swing` the clip that holds each leaf, the valve and the cleaning door where its bit says, then the one of the other end.
   private void Swings(Action<string, string, float> swing) {
     swing(
       WestLifted ? "westopen" : BlockHollowFire.WestShutClip,
@@ -224,6 +303,11 @@ public class BlockEntityHollowFire
       CockOpen ? BlockHollowFire.CockShutClip : "cockopen",
       CockSeconds
     );
+    swing(
+      StoppingOut ? "cleanopen" : BlockHollowFire.CleanShutClip,
+      StoppingOut ? BlockHollowFire.CleanShutClip : "cleanopen",
+      LeafSeconds
+    );
   }
 
   #endregion
@@ -231,7 +315,14 @@ public class BlockEntityHollowFire
   public override void Initialize(ICoreAPI api) {
     base.Initialize(api);
     if (!this.IsOverAir() && Motion is { } motion) {
-      motion.Drive(new MotionSetup());
+      motion.Drive(
+        new MotionSetup {
+          Textures = () =>
+            Api is ICoreClientAPI client && Construction is { } construction
+              ? PartBrick.Worn(construction, client.Tesselator)
+              : null,
+        }
+      );
       motion.WarmStages();
       Swings((clip, _, _) => motion.Play(clip, 0f));
     }
@@ -270,7 +361,65 @@ public class BlockEntityHollowFire
       hours = tick;
     }
     DrawMain(dt);
+    AskStack();
     Advance(hours);
+  }
+
+  /// <summary>Reads the draught the stack at the end of the flue gives, server only. The last answer stands while the
+  /// stack or a part of the run is not loaded.</summary>
+  internal void AskStack() {
+    if (!HasFlue) {
+      bool had = _stackShare is not null;
+      _stackShare = null;
+      _run = null;
+      if (had)
+        MarkDirty();
+      return;
+    }
+    if (Run(out FlueOpening? opening) is not { } run)
+      return;
+    IBlockAccessor blocks = Api.World.BlockAccessor;
+    FlueOpening? chimney = run
+      .Inlets.FirstOrDefault(w =>
+        w.Cell.Equals(opening!.Cell) && w.Face == opening.Face
+      )
+      ?.Chimney;
+    if (
+      chimney is null
+        ? run.Unread.Count > 0
+        : !FlueOpenings.IsLoaded(blocks, chimney.Cell)
+    )
+      return;
+    // A part of the run not read yet may hold the open end that kept the fire off the stack.
+    if (_stackShare is null && run.Unread.Count > 0)
+      return;
+    float? share =
+      chimney is null
+      || BlockEntitySmokeStackIntake.Of(blocks, chimney)
+        is not { Draws: true } stack
+        ? null
+        : stack.Draught?.ShareAt(opening!.Cell, opening.Face) ?? 0f;
+    if (share == _stackShare)
+      return;
+    _stackShare = share;
+    MarkDirty();
+  }
+
+  // The run behind the hood as it stands now, on either side; null without a finished flue.
+  private FlueRun? Run(out FlueOpening? opening) {
+    IBlockAccessor blocks = Api.World.BlockAccessor;
+    Vec3i back = ExOrientation.RotateOffset(0, 0, -1, Angle);
+    opening = (Block as BlockHollowFire)?.FlueOpeningAt(
+      blocks,
+      Pos,
+      Cell(0, 2, 0),
+      BlockFacing.FromVector(back.X, 0, back.Z)
+    );
+    if (opening is null)
+      return null;
+    if (_run?.Stands(blocks) != true)
+      _run = FlueRun.From(blocks, opening, _run);
+    return _run;
   }
 
   private BlockPos[]? _columns;
@@ -310,7 +459,7 @@ public class BlockEntityHollowFire
   /// <summary>Settles the fire's air on the main at the port for a tick, server only. An air pipe joined to the
   /// back of the principal is a main: with the valve open the fire is one more resistance on it, <see cref="MainK"/>,
   /// drawn as a furnace's tuyere line is, and <see cref="MainBlast"/> is read off the flow it takes. With the valve
-  /// shut, or no air in the pipe, the fire draws nothing and <see cref="MainBlast"/> is 0.</summary>
+  /// shut, a refit begun, or no air in the pipe, the fire draws nothing and <see cref="MainBlast"/> is 0.</summary>
   /// <param name="dt">The tick's span, seconds.</param>
   public void DrawMain(float dt) {
     if (PortPipe() is not { } pipe) {
@@ -328,7 +477,7 @@ public class BlockEntityHollowFire
     }
     _air ??= new AirPort(this);
     BlockPos[] port = [pipe.Pos];
-    bool open = CockOpen && pipe.Medium == "Air";
+    bool open = IsWorking && CockOpen && pipe.Medium == "Air";
     // A resistance of 0 withdraws the fire from the main.
     _air.Read(
       pipe.NetworkSystem,
@@ -387,6 +536,15 @@ public class BlockEntityHollowFire
     if (!IsConstructed)
       return;
     CockOpen = !CockOpen;
+    Changed();
+  }
+
+  /// <summary>Opens the door of the cleaning opening if it is shut and shuts it if it is open; server only. Nothing
+  /// before the last stage. The open door changes the air of a fire with a finished flue alone.</summary>
+  public void ToggleStopping() {
+    if (!IsConstructed)
+      return;
+    _stoppingOut = !_stoppingOut;
     Changed();
   }
 
@@ -476,8 +634,8 @@ public class BlockEntityHollowFire
   /// <param name="lying">The pieces' stack on the place, else null.</param>
   public Refusal TryLay(ItemSlot from, float x, float z, out ItemStack? lying) {
     lying = null;
-    if (!IsConstructed)
-      return Refusal.Unbuilt;
+    if (NotWorking() is var idle and not Refusal.None)
+      return idle;
     if (from.Itemstack is not { } held)
       return Refusal.NotStock;
     ItemStack entering = Entered(held);
@@ -586,8 +744,8 @@ public class BlockEntityHollowFire
   /// holds a fuel the fire takes (<see cref="BlockEntityFireboxFurnace.TakesAsFuel"/>); an empty heap takes any such
   /// kind and a laid one only its own.</summary>
   public Refusal TryAddFuel(ItemSlot from) {
-    if (!IsConstructed)
-      return Refusal.Unbuilt;
+    if (NotWorking() is var idle and not Refusal.None)
+      return idle;
     if (!WestLifted && !EastLifted)
       return Refusal.DoorShut;
     string? code = from.Itemstack?.Collectible?.Code?.ToString();
@@ -605,21 +763,54 @@ public class BlockEntityHollowFire
     return Refusal.None;
   }
 
-  /// <summary>Whether a flame held at a leaf's opening can catch: built, unlit, with a leaf lifted.</summary>
-  public bool CanIgnite => IsConstructed && !Lit && (WestLifted || EastLifted);
+  /// <summary>Whether a flame held at a leaf's opening can catch: working, unlit, with a leaf lifted.</summary>
+  public bool CanIgnite => IsWorking && !Lit && (WestLifted || EastLifted);
 
-  /// <summary>Whether the heap takes another unit of fuel: built, under <see cref="CokeCapacity"/>, with a leaf lifted.</summary>
+  /// <summary>Whether the heap takes another unit of fuel: working, under <see cref="CokeCapacity"/>, with a leaf lifted.</summary>
   public bool TakesCoke =>
-    IsConstructed
+    IsWorking
     && (WestLifted || EastLifted)
     && Coke + 1f <= CokeCapacity + 1e-4f;
 
+  /// <summary>What keeps a shovel from raking the heap: <see cref="Refusal.Unbuilt"/> before the last stage,
+  /// <see cref="Refusal.DoorShut"/> with both leaves and the cleaning door shut,
+  /// <see cref="Refusal.NoCoke"/> with an empty heap, else <see cref="Refusal.None"/>. A lit fire and one with a refit begun are raked.</summary>
+  public Refusal RakeHeldBy() =>
+    !IsConstructed ? Refusal.Unbuilt
+    : LeavesShut && !StoppingOut ? Refusal.DoorShut
+    : Coke <= 0f ? Refusal.NoCoke
+    : Refusal.None;
+
+  /// <summary>Rakes one fuel out of the heap; server only. What is left under one unit has burned: it goes with the
+  /// last piece, and the fire is out.</summary>
+  /// <param name="raked">The fuel that came out; null on a refusal, when only a burned rest lay in the heap and when
+  /// the fuel's item is not in the game.</param>
+  /// <returns><see cref="RakeHeldBy"/> before the rake.</returns>
+  public Refusal TryRake(out ItemStack? raked) {
+    raked = null;
+    if (RakeHeldBy() is var held and not Refusal.None)
+      return held;
+    if (Coke >= 1f - 1e-4f && FuelItem() is { } item)
+      raked = new ItemStack(item);
+    Coke -= 1f;
+    if (Coke < 1f - 1e-4f) {
+      Coke = 0f;
+      _fire.GoOut();
+    }
+    Changed();
+    return Refusal.None;
+  }
+
+  /// <summary>Where raked fuel drops: the middle of the cell before the mouth.</summary>
+  internal Vec3d RakedAt => Cell(0, 1, 2).ToVec3d().Add(0.5, 0.5, 0.5);
+
   /// <summary>Lights the coke; server only.</summary>
   /// <returns><see cref="Refusal.None"/> when it lights; <see cref="Refusal.Unbuilt"/> before the last stage,
+  /// <see cref="Refusal.Refitting"/> while a refit is begun,
   /// <see cref="Refusal.DoorShut"/> with both leaves shut, <see cref="Refusal.NoCoke"/> with an empty heap.</returns>
   public Refusal TryLight() {
-    if (!IsConstructed)
-      return Refusal.Unbuilt;
+    if (NotWorking() is var idle and not Refusal.None)
+      return idle;
     if (!WestLifted && !EastLifted)
       return Refusal.DoorShut;
     if (Coke <= 0f)
@@ -630,7 +821,7 @@ public class BlockEntityHollowFire
   }
 
   /// <summary>Burns <paramref name="hours"/> game hours: while lit the fuel burns at <see cref="CokeBurnPerHour"/>
-  /// of the blast and its burn time, and the stock soaks toward the fire's temperature on that fuel, for the span
+  /// of the air through it and the fuel's burn time, and the stock soaks toward the fire's temperature on that fuel, for the span
   /// the fuel lasts; the fire goes out at no fuel. The bellows' stroke dies away over the span.</summary>
   public void Advance(double hours) {
     bool active = Lit || Stroke > 0f;
@@ -638,11 +829,11 @@ public class BlockEntityHollowFire
     float burnTempC = FuelBurnTempC;
     float burnS = FuelBurnS;
     while (left > 0.0 && Lit) {
-      float x = Blast;
+      float x = X;
       double step = Stroke > 0f ? Math.Min(left, StrokeStepHours) : left;
-      float rate = CokeBurnPerHour(x, burnS);
+      float rate = CokeBurnPerHour(x, LeavesShut, burnS);
       double span = Math.Min(step, Coke / rate);
-      Soak(FireTempC(x, burnTempC), (float)span);
+      Soak(FireTempC(x, LeavesShut, burnTempC), (float)span);
       Coke = Math.Max(0f, Coke - (float)(rate * span));
       if (Coke <= 1e-4f) {
         Coke = 0f;
@@ -708,7 +899,7 @@ public class BlockEntityHollowFire
     );
 
   /// <summary>Takes one bellows stroke, <see cref="StrokeBlast"/>, held at <see cref="MaxBlast"/>: only from a vanilla
-  /// bellows standing at the drawn seat and blowing toward the fire. The valve does not gate it.</summary>
+  /// bellows standing at the drawn seat and blowing toward the fire, and none while the fire is not working. The valve does not gate it.</summary>
   /// <param name="pos">The cell the bellows blows into.</param>
   /// <param name="direction">The way the bellows blows.</param>
   public void BlowAirInto(
@@ -726,7 +917,8 @@ public class BlockEntityHollowFire
       (Block as BlockHollowFire)?.StructureAngle ?? 0
     );
     if (
-      !pos.Equals(Cell(sx - 1, sy, sz))
+      !IsWorking
+      || !pos.Equals(Cell(sx - 1, sy, sz))
       || direction != BlockFacing.FromVector(inward.X, 0, inward.Z)
       || world.BlockAccessor.GetBlock(seat).Code?.Path.StartsWith("bellows")
         != true
@@ -756,6 +948,22 @@ public class BlockEntityHollowFire
 
   protected override void DeclareState(ExBlockState state) {
     _fire.Declare(state, "lit");
+    state.Tree(
+      "stoppingOut",
+      tree => {
+        if (_stoppingOut)
+          tree.SetBool("stoppingOut", true);
+      },
+      (tree, _) => _stoppingOut = tree.GetBool("stoppingOut")
+    );
+    state.Tree(
+      "stackShare",
+      tree => {
+        if (_stackShare is { } share)
+          tree.SetFloat("stackShare", share);
+      },
+      (tree, _) => _stackShare = tree.TryGetFloat("stackShare")
+    );
     state.Tree(
       "stock",
       tree => {
@@ -882,6 +1090,15 @@ public class BlockEntityHollowFire
           )
         );
         return;
+      case StoppingControl or CleanLeafControl:
+        dsc.AppendLine(
+          Lang.Get(
+            StoppingOut
+              ? IiexLang.HollowfireStoppingOut
+              : IiexLang.HollowfireStoppingIn
+          )
+        );
+        return;
     }
 
     if (Lit)
@@ -889,7 +1106,7 @@ public class BlockEntityHollowFire
         Lang.Get(
           IiexLang.HollowfireLit,
           FireC,
-          (int)MathF.Round(Air * 100f),
+          (int)MathF.Round(Math.Clamp(Blast / MaxBlast, 0f, 1f) * 100f),
           Coke,
           CokeCapacity,
           FuelName
@@ -902,19 +1119,44 @@ public class BlockEntityHollowFire
           Coke,
           CokeCapacity,
           FuelName,
-          FireTempC(0f, FuelBurnTempC),
-          FireTempC(MaxBlast, FuelBurnTempC)
+          FireTempC(0f, false, FuelBurnTempC),
+          FireTempC(MaxBlast, false, FuelBurnTempC)
         )
       );
+    if (Lit && Damped(X, LeavesShut))
+      dsc.AppendLine(Lang.Get(IiexLang.HollowfireDamped));
     if (MainWaitsOnCock)
       dsc.AppendLine(Lang.Get(IiexLang.HollowfireCockMain));
-    dsc.AppendLine(
-      Lang.Get(
-        MainBlast > 0f && MainBlast >= Stroke ? IiexLang.HollowfireSourceMain
-        : Stroke > 0f ? IiexLang.HollowfireSourceBellows
-        : IiexLang.HollowfireSourceNone
-      )
-    );
+    if (
+      Construction?.RefitStateOf(Flue)
+      is not (ExRefitState.Marked or ExRefitState.Begun)
+    )
+      dsc.AppendLine(
+        Lang.Get(
+          MainBlast > 0f && MainBlast >= Stroke ? IiexLang.HollowfireSourceMain
+          : Stroke > 0f ? IiexLang.HollowfireSourceBellows
+          : IiexLang.HollowfireSourceNone
+        )
+      );
+    if (HasFlue && !OnStack)
+      dsc.AppendLine(
+        Run(out _)?.OpenEnds.FirstOrDefault() is { Block: > 0 } end
+          ? Lang.Get(
+            IiexLang.HollowfireStackOpen,
+            end.Block,
+            Lang.Get("iiex:flue-openend-" + end.Face.Code)
+          )
+          : Lang.Get(IiexLang.HollowfireStackNone)
+      );
+    else if (HasFlue && !StoppingOut)
+      dsc.AppendLine(Lang.Get(IiexLang.HollowfireStackStopped));
+    else if (HasFlue && Lit)
+      dsc.AppendLine(
+        Lang.Get(
+          IiexLang.HollowfireStackShare,
+          (int)MathF.Round(StackShare * 100f)
+        )
+      );
     for (int i = 0; i < Places; i++) {
       if (_layers[i] is not { Count: > 0 } layers)
         continue;
@@ -973,7 +1215,9 @@ public class BlockEntityHollowFire
   #region Render
 
   float? IGlowsWithHeat.HeatOf(string path) =>
-    Lit && path.StartsWith("Coke/Lit", StringComparison.Ordinal) ? FireC : null;
+    Lit && path.StartsWith("Coke/Lit", StringComparison.Ordinal)
+      ? HeatGlow.Burning(FireC)
+      : null;
 
   // The heap's face key for a fuel that is not coke; no block or shape texture holds it.
   private const string FuelCodeKey = "hearthfuel";
@@ -1195,14 +1439,17 @@ public class BlockEntityHollowFire
     return mesh;
   }
 
-  // A lifted leaf's burst starts over the fire's centre and travels out by that leaf's opening; a shut leaf leaks smoke and tongues along its top. The small sparks rise over the fuel surface once, and only while a leaf is lifted.
+  // A lifted leaf's burst starts over the fire's centre and travels out by that leaf's opening; a shut leaf leaks smoke and tongues along its top. On a stack the flame goes up the mouth in the roof alone. The small sparks rise over the fuel surface once, and only while a leaf is lifted.
   private void EmitPuffs() {
+    if (SmokesHere)
+      SmokeOffFlue();
     foreach (
       HollowFireMesh.Puff puff in HollowFireMesh.Puffs(
         Lit,
         WestLifted,
         EastLifted,
-        Blast
+        X,
+        !SmokesHere
       )
     ) {
       Vec3d at = HollowFireMesh.WorldAt(Pos, puff.At, Angle);
@@ -1217,14 +1464,20 @@ public class BlockEntityHollowFire
           Angle
         );
         double length = Math.Max(to.Length(), 1e-6);
+        bool up = puff.Via == HollowFireMesh.FlueMouth;
+        (float slow, float fast) = up
+          ? HollowFireMesh.MouthSpeeds
+          : (0.6f, 1.4f);
         Spawn(
-          at.AddCopy(-0.25, -0.1, -0.25),
-          at.AddCopy(0.25, 0.1, 0.25),
-          Vel(to, 0.6 / length, 0.0),
-          Vel(to, 1.4 / length, 0.0),
+          at.AddCopy(-0.25, -HollowFireMesh.BurstRise, -0.25),
+          at.AddCopy(0.25, HollowFireMesh.BurstRise, 0.25),
+          Vel(to, slow / length, 0.0),
+          Vel(to, fast / length, 0.0),
           puff.Smoke,
           puff.Tongues,
-          blow
+          blow,
+          up ? HollowFireMesh.MouthLife : 0.7f,
+          up ? 0f : -0.02f
         );
         continue;
       }
@@ -1239,18 +1492,61 @@ public class BlockEntityHollowFire
         blow
       );
     }
-    if (Lit && (WestLifted || EastLifted)) {
-      Vec3d low = HollowFireMesh.WorldAt(Pos, HollowFireMesh.SparkLow, Angle);
-      Vec3d high = HollowFireMesh.WorldAt(Pos, HollowFireMesh.SparkHigh, Angle);
-      Vec3d out0 = HollowFireMesh.TurnDir(0, 0, 1, Angle);
-      ExParticles.FireSparks(
-        Api.World,
-        new Vec3d(Math.Min(low.X, high.X), low.Y, Math.Min(low.Z, high.Z)),
-        new Vec3d(Math.Max(low.X, high.X), high.Y, Math.Max(low.Z, high.Z)),
-        Air,
-        new Vec3f((float)out0.X, 0f, (float)out0.Z)
-      );
-    }
+    if (Lit && (WestLifted || EastLifted))
+      Sparks(HollowFireMesh.SparkLow, HollowFireMesh.SparkHigh);
+    if (SparksInFront)
+      Sparks(HollowFireMesh.OpeningLow, HollowFireMesh.OpeningHigh);
+  }
+
+  // The share of its smoke a damped fire makes.
+  private const float DampedSmokeShare = 0.5f;
+
+  /// <summary>Quads at most a call the fire sends up its flue by the blast on it, before <see cref="PlumeQuads.Cap"/>, for all
+  /// ends of the flue together.</summary>
+  internal float SmokeOfBlast =>
+    PlumeQuads.ByBlast(Blast / HollowFireLayout.MaxBlast);
+
+  // Smoke out of the open ends of the flue that let it out, the hood's own mouth while no flue stands on it; with none, up
+  // the column of every chimney on it that does not draw.
+  private void SmokeOffFlue() {
+    if (Run(out _) is not { } run)
+      return;
+    IBlockAccessor blocks = Api.World.BlockAccessor;
+    IReadOnlyList<FlueEnd> ends = run.SmokingEnds;
+    List<BlockEntitySmokeStackIntake> columns =
+      ends.Count > 0
+        ? []
+        :
+        [
+          .. run
+            .Chimneys.Where(c => !c.Lit)
+            .Select(c => BlockEntitySmokeStackIntake.Of(blocks, c))
+            .OfType<BlockEntitySmokeStackIntake>()
+            .Distinct(),
+        ];
+    int ways = ends.Count + columns.Count;
+    if (ways == 0)
+      return;
+    float quantity =
+      SmokeOfBlast * (Damped(X, LeavesShut) ? DampedSmokeShare : 1f) / ways;
+    foreach (FlueEnd end in ends)
+      PlumeQuads.EndSmoke(Api.World, end.Cell, end.Face, quantity);
+    foreach (BlockEntitySmokeStackIntake column in columns)
+      column.SmokeUp(quantity);
+  }
+
+  // Sparks at the fire's air in the box between two points in the principal's voxels.
+  private void Sparks(Vec3f from, Vec3f to) {
+    Vec3d low = HollowFireMesh.WorldAt(Pos, from, Angle);
+    Vec3d high = HollowFireMesh.WorldAt(Pos, to, Angle);
+    Vec3d out0 = HollowFireMesh.TurnDir(0, 0, 1, Angle);
+    ExParticles.FireSparks(
+      Api.World,
+      new Vec3d(Math.Min(low.X, high.X), low.Y, Math.Min(low.Z, high.Z)),
+      new Vec3d(Math.Max(low.X, high.X), high.Y, Math.Max(low.Z, high.Z)),
+      Air,
+      new Vec3f((float)out0.X, 0f, (float)out0.Z)
+    );
   }
 
   private static Vec3f Vel(Vec3d dir, double speed, double up) =>
@@ -1267,7 +1563,9 @@ public class BlockEntityHollowFire
     Vec3f vmax,
     int smoke,
     int tongues,
-    Vec3f blow
+    Vec3f blow,
+    float life = 0.7f,
+    float gravity = -0.02f
   ) {
     var min = new Vec3d(
       Math.Min(a.X, b.X),
@@ -1309,8 +1607,8 @@ public class BlockEntityHollowFire
         hi,
         tongueMinQuantity,
         tongueMaxQuantity,
-        0.7f,
-        -0.02f,
+        life,
+        gravity,
         tongueMinSize,
         tongueMaxSize,
         new EvolvingNatFloat(EnumTransformFunction.LINEAR, -200f),
@@ -1370,7 +1668,8 @@ public class BlockEntityHollowFire
 
   #endregion
 
-  /// <summary>A lifted leaf is an open door; every other control is shown.</summary>
+  /// <summary>A lifted leaf and the open cleaning door are open; every other control is shown, and the cleaning
+  /// door's two are hidden before the last stage.</summary>
   /// <returns>Null for an id the hollow fire does not own.</returns>
   public ControlState? StateOf(string controlId) =>
     controlId switch {
@@ -1378,6 +1677,10 @@ public class BlockEntityHollowFire
       EastDoorControl => EastLifted ? ControlState.Open : ControlState.Shown,
       WestLeverControl or EastLeverControl or CockControl or FuelControl =>
         ControlState.Shown,
+      StoppingControl or CleanLeafControl => !IsConstructed
+        ? ControlState.Hidden
+      : StoppingOut ? ControlState.Open
+      : ControlState.Shown,
       _ => null,
     };
 }

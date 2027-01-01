@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork.Courses;
 using IronIndustryExpanded.Structures.Furnaces.Puddling;
 using IronIndustryExpanded.Structures.Furnaces.Puddling.Casing;
 using Vintagestory.API.Common;
@@ -283,8 +284,14 @@ internal static class StackFootFit {
       failureArgs = plan.Args ?? [];
       return false;
     }
+    // The casing takes the place of a band or a hoop, which drops once no brick of its course wears it.
+    List<PaidIron.Course> worn = PaidIron.Read(
+      world,
+      plan.Course.Select(c => c.Pos)
+    );
     foreach (Cell cell in plan.Course)
       Exchange(world, furnace, cell, plan.Fit);
+    PaidIron.Settle(world, worn, blockSel.Position, !free);
     if (!free) {
       slot.TakeOut(plan.Course.Sum(c => Cost(c, plan.Fit)));
       CasingFit.TakeCarried(

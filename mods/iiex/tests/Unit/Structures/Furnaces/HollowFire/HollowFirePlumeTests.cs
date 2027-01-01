@@ -1,5 +1,6 @@
 using System.Linq;
 using ExpandedLib.Helpers;
+using IronIndustryExpanded.Structures.Furnaces;
 using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using Vintagestory.API.MathTools;
 using Xunit;
@@ -76,6 +77,23 @@ public class HollowFirePlumeTests {
 
     Assert.Equal(2, puffs.Count);
     Assert.All(puffs, p => Assert.True(p.Door));
+  }
+
+  // Fails when a tongue rises past the mouth in the life the client gives it (mutants: MouthSpeeds without
+  // GapVent.LifeFactor; a door's 0.6 to 1.4 for both).
+  [Fact]
+  public void A_tongue_bound_for_the_mouth_is_spent_at_it() {
+    double life = HollowFireMesh.MouthLife * 5.0;
+    (float slow, float fast) = HollowFireMesh.MouthSpeeds;
+    double centre = HollowFireMesh.FireCentre.Y / 16.0;
+    double mouth = HollowFireMesh.FlueMouth.Y / 16.0;
+
+    Assert.Equal(
+      mouth,
+      centre + HollowFireMesh.BurstRise + (fast * life),
+      1e-4
+    );
+    Assert.InRange(slow, fast * 0.4f, fast * 0.6f);
   }
 
   // Fails when the anchors are not turned: at 90 degrees the leak stays where the unturned block has it.

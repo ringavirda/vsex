@@ -69,7 +69,7 @@ The family has three machines that take the gas out of coal, and they differ in 
 
 | Machine | Mod | What becomes of the gas and tar |
 |---|---|---|
-| [Coke oven](../iiex/structures/cokeovencore.md) | iiex | burned inside the oven for its own heat; the oven gives coke and nothing else |
+| [Coke oven](../iiex/design/explained/machines/coke-oven.md) | iiex | burned inside the oven for its own heat; the oven gives coke and nothing else |
 | Gas producer | siex | a lean fuel gas for the open hearth, with no tar to collect |
 | Gasworks | this mod | all of it caught |
 

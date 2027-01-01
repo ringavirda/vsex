@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import JSON5 from "json5";
-import { readReleases, splitCatalogue } from "./release.js";
+import { readReleases, releasedCatalogue } from "./release.js";
 import { isEmptySpace, matchesSelector } from "./selectors.js";
 import type { ResolvedSource } from "./sources.js";
 
@@ -207,10 +207,9 @@ export interface Catalogue {
   recipes: Recipe[];
   lang: Record<string, string>;
   gameLang: Record<string, string>;
-  // The withheld code wildcards, without the domain, on the current side of a release; absent otherwise.
+  // The withheld code wildcards, without the domain; absent on a mod that withholds nothing.
   later?: readonly string[];
-  // The families the other side of a release shows, on a source that shows
-  // one side; absent otherwise.
+  // The families withheld whole or in part, as the mod ships them; absent on a mod that withholds nothing.
   held?: Family[];
 }
 
@@ -918,6 +917,7 @@ function isMirroredHand(raw: Record<string, unknown>): boolean {
   const choice = behaviors.find((behavior) => behavior["name"] === "ExSideChoice")?.["properties"];
   if (choice === null || typeof choice !== "object") return false;
   const { key, mirror } = choice as Record<string, unknown>;
+  if (key === undefined) return raw["code"] === mirror;
   const states = variantGroupsOf(raw).find((group) => group.code === key)?.states;
   return states?.length === 1 && states[0] === mirror;
 }
@@ -1156,8 +1156,7 @@ export async function readCatalogue(
   ];
   const recipes = await readRecipes(source.dataDir, warnings);
   const whole: Catalogue = { key: source.key, domain, families, recipes, lang, gameLang };
-  if (source.release === null) return whole;
-  return splitCatalogue(whole, await readReleases(source.release.file), source.release.side);
+  return source.releasesPath === null ? whole : releasedCatalogue(whole, await readReleases(source.releasesPath));
 }
 
 // Whether a family claims filler cells around itself and declares no

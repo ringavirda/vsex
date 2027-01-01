@@ -1,6 +1,6 @@
 {
   "setup": "coupling-overrun",
-  "description": "The play-power plant's breast wheel on its rapid stream, the disengaging coupling, the flywheel and the cast main, with a forming shear on the main at each end as the speed probe of its side: the wheel side (driver) and the far side past the flywheel (driven). The sluice is shut at 12 s and the driver shear, fitted with a blade, is given a cold plate bar by a click. Its cut, 20 kJ over a 1.24 rad arc (16.2 kN*m), takes more than the driver side holds at that speed, so the shear stalls in the cut and holds the driver side still while the flywheel, whose journals stand against it alone, runs on: the driven side runs ahead and the coupling overruns, carrying nothing. The wrench frees the plate and the sluice is opened, and the coupling meets and locks again; then the lever throws the coupling out and the flywheel side coasts down while the wheel keeps its speed. The lever engages it again with the sluice shut and the wheel is broken away; once the line stands the coupling is broken and another placed in its cell, which takes its driving side and sense from the source, and a source stood on the driver side past the line's stall torque drives the flywheel through it, slipping at 0.8 of the 17.0 kN*m cap. Stand-ins and grants: the plant is the standing blocks of the play-power stage, the rapid stream is placed by fill, the two shears and the spare main shaft are placed free under pack scope stacks, which the creative source's power step needs; the shears are built complete so their shafts join the run, the driven one a probe that carries no blade and takes no stock; the cold plate bar is granted and the blade crafted from four plates and the hammer, the sluice and the lever are worked by interact as a player does, the slip source is the creative mpenergy source the power step stands beside the driver shear, and MpShaftFailure is off so the main carrying more than its rating does not part. The shear runs on its shipped strength; the bare wheel gives 5.0 kN*m at stall, so the opened sluice alone would not free it.",
+  "description": "The play-power plant's breast wheel on its rapid stream, the disengaging coupling, the flywheel and the cast main, with a forming shear on the main at each end as the speed probe of its side: the wheel side (driver) and the far side past the flywheel (driven). The sluice is shut at 12 s and the driver shear, fitted with a blade, is given a cold plate bar by a click, its section set to 1 x 1 (the cut of a cold square bar off a pile, whose piece attributes a setup's stack cannot carry). Its cut, 21 kJ over a 7.64 rad arc (2.7 kN*m), takes more than the driver side holds at that speed, so the shear stalls in the cut and holds the driver side still while the flywheel, whose journals stand against it alone, runs on: the driven side runs ahead and the coupling overruns, carrying nothing. The wrench frees the plate and the sluice is opened, and the coupling meets and locks again; then the lever throws the coupling out and the flywheel side coasts down while the wheel keeps its speed. The lever engages it again with the sluice shut and the wheel is broken away; once the line stands the coupling is broken and another placed in its cell, which takes its driving side and sense from the source, and a source stood on the driver side past the line's stall torque drives the flywheel through it, slipping at 0.8 of the 17.0 kN*m cap. Stand-ins and grants: the plant is the standing blocks of the play-power stage, the rapid stream is placed by fill, the two shears and the spare main shaft are placed free under pack scope stacks, which the creative source's power step needs; the shears are built complete so their shafts join the run, the driven one a probe that carries no blade and takes no stock; the cold plate bar is granted and the blade crafted from a steel plate and the hammer, the sluice and the lever are worked by interact as a player does, the slip source is the creative mpenergy source the power step stands beside the driver shear, and MpShaftFailure is off so the main carrying more than its rating does not part. The shear runs on its shipped strength; the bare wheel gives 5.0 kN*m at stall, so the opened sluice alone would carry the cut through, and the wrench takes the plate out first.",
   "load": [
     "game:wrench-iron",
     "game:water-still-7"
@@ -390,6 +390,27 @@
               "stack": "iiex:platebar"
             },
             "returns": true
+          }
+        },
+        {
+          "set": {
+            "at": {
+              "of": "driver"
+            },
+            "member": {
+              "_gauge": 1,
+              "_width": 1
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "driver"
+            },
+            "member": "CutEnergyJ",
+            "min": 20900,
+            "max": 21100
           }
         },
         {
@@ -860,8 +881,7 @@
       "game:wrench-iron": 1,
       "game:hammer-iron": 1,
       "game:chisel-iron": 1,
-      "game:metalplate-iron": 2,
-      "game:metalplate-steel": 2
+      "game:metalplate-steel": 1
     },
     "grants": [
       {

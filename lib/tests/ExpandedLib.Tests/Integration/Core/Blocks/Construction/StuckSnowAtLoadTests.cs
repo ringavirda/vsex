@@ -55,19 +55,16 @@ public class StuckSnowAtLoadTests {
         )
         .Do(c => _tick = c.Arg<Action<float>>());
       new StuckSnowAtLoad().StartServerSide(api);
+      ColumnLoad.RunGame(api);
     }
 
     public void LoadColumn() {
-      var chunk = Substitute.For<IWorldChunk>();
+      var chunk = Substitute.For<IServerChunk>();
       chunk.BlockEntities.Returns(
         new Dictionary<BlockPos, BlockEntity> { [Pos] = Holder }
       );
       int size = GlobalConstants.ChunkSize;
-      World.Api.Event.ChunkColumnLoaded +=
-        Raise.Event<ChunkColumnLoadedDelegate>(
-          new Vec2i(Pos.X / size, Pos.Z / size),
-          new[] { chunk }
-        );
+      ColumnLoad.Raise(World.Api, Pos.X / size, Pos.Z / size, [chunk]);
     }
 
     public void Tick() => _tick!(0.2f);

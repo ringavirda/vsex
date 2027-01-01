@@ -179,18 +179,18 @@ public class ShaftOutTests {
 
     Assert.Equal(OutCause.CokeGone, stood.Furnace.LastOut);
     Assert.True(stood.Furnace.ShaftCarbonUnits < bed);
-    Assert.Contains("Out: the coke burned away", Info(stood, stood.Furnace));
+    Assert.Contains("Out: the fuel burned away", Info(stood, stood.Furnace));
   }
 
   // Fails when the hearth or the door offers a light a flame is refused (mutants: AppendOutInfo printing readyKey
   // always; the door printing the light line on !BlownIn alone) or the blocked raceway is named as lacking coke.
   [Theory]
-  [InlineData(true, "empty", "No coke at the tuyeres")]
+  [InlineData(true, "empty", "No fuel at the tuyeres")]
   [InlineData(true, "coke", null)]
   [InlineData(true, "metal", "Metal at the tuyeres: dig it out from the top")]
   [InlineData(true, "flooded", "reached the tuyeres")]
   [InlineData(true, "banked", null)]
-  [InlineData(false, "empty", "No coke at the tuyeres")]
+  [InlineData(false, "empty", "No fuel at the tuyeres")]
   [InlineData(false, "coke", null)]
   [InlineData(false, "metal", "Burden at the tuyeres: dig it out from the top")]
   [InlineData(false, "flooded", "reached the tuyeres")]
@@ -244,7 +244,7 @@ public class ShaftOutTests {
     Assert.DoesNotContain(Ready, hearth);
     Assert.DoesNotContain(DoorReady, door);
     Assert.Contains("start the blower first", hearth);
-    Assert.DoesNotContain("No coke at the tuyeres", hearth);
+    Assert.DoesNotContain("No fuel at the tuyeres", hearth);
 
     ReflectionHelpers.SetField(stood.Furnace, "_blastPassing", true);
     Assert.Contains(Ready, Info(stood, stood.Furnace));

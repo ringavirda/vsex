@@ -222,6 +222,8 @@ public sealed class WindowRig : IDisposable {
     var world = Substitute.For<IClientWorldAccessor>();
     world.Rand.Returns(new Random(1));
     api.World.Returns(world);
+    ((ICoreAPI)api).World.Returns(world);
+    api.ObjectCache.Returns(new Dictionary<string, object>());
     return api;
   }
 

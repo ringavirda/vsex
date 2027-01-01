@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using ExpandedLib.Assembling;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
@@ -522,6 +523,19 @@ public partial class BlockPipe
   /// neighbour is always accepted.</summary>
   public override bool AcceptsNeighbour(Block neighbour) =>
     neighbour is not BlockPipe other || other.JointFamily == JointFamily;
+
+  #endregion
+
+  #region Run readout
+
+  /// <summary>Writes the readout of the run into the look-at text, in place of the lines
+  /// <see cref="BlockEntityPipe.GetBlockInfo"/> writes. Called on the client after the lines of the entity's
+  /// behaviours.</summary>
+  /// <param name="pipe">The entity looked at; its values are those of the last network broadcast.</param>
+  /// <param name="dsc">The text to append to.</param>
+  /// <returns>True when the block wrote the readout; false, the default, leaves it to the entity.</returns>
+  public virtual bool WriteRunInfo(BlockEntityPipe pipe, StringBuilder dsc) =>
+    false;
 
   #endregion
 

@@ -58,6 +58,12 @@ public readonly record struct MpRunReading(
   public float LoadNm { get; init; }
 
   /// <summary>
+  /// Torque in N*m, zero or more, at the node's own speed that the drives of the run's group push it with at rest, before any load: above zero a standing run is held by its load, at zero nothing drives it.
+  /// A machine whose load lies over several nodes reads this to tell the two apart, since <see cref="AvailableTorqueNm"/> at one of its nodes is already less the parts at the others. 0 on <see cref="None"/>.
+  /// </summary>
+  public float DriveNm { get; init; }
+
+  /// <summary>
   /// Speed in rad/s the node is settling to, signed as <see cref="SpeedRadS"/>: where the drives, along their curves,
   /// meet the present resistance with pulsing loads at their cycle mean. 0 when the drive cannot hold the run turning
   /// and on <see cref="None"/>; NaN when the drive always exceeds it or the run is not yet solved.
@@ -66,6 +72,27 @@ public readonly record struct MpRunReading(
 
   /// <summary>The reading of a node on no run: speed 0 and no torque available.</summary>
   public static MpRunReading None => default;
+}
+
+/// <summary>How the drives of an "mpshaft" run share its load, read at one node; every torque in N*m at that node's own
+/// speed.</summary>
+/// <param name="Others">Drives of the run that can give torque, the node's own not counted.</param>
+/// <param name="Against">Drives of the run that push it against the node's own drive.</param>
+/// <param name="ShareNm">The node's own part of <paramref name="LoadNm"/>, split by what each drive gives at the present
+/// speed; the torque its drive gives once the run holds a steady speed, all of the load for a lone drive, 0 when the
+/// node's own drive can give none.</param>
+/// <param name="LoadNm">All the drives that push the node's way work against: <see cref="MpRunReading.LoadNm"/> and
+/// the torque of the drives against them.</param>
+/// <param name="MostNm">The most the drives that push the node's way give together, from rest.</param>
+public readonly record struct MpDriveShare(
+  int Others,
+  int Against,
+  float ShareNm,
+  float LoadNm,
+  float MostNm
+) {
+  /// <summary>The share of a node on no run: no drives and no load.</summary>
+  public static MpDriveShare None => default;
 }
 
 /// <summary>
@@ -81,6 +108,18 @@ public static class MpRun {
   public static MpRunReading Read(BlockNetworkModSystem? system, NodeKey key) =>
     (system?.GetNetworkAt(key) as MpShaftNetwork)?.Read(key)
     ?? MpRunReading.None;
+
+  /// <summary>Reads how the run's drives share its load at the node <paramref name="key"/>, as of the last network tick.
+  /// Server side; the client holds no runs.</summary>
+  /// <param name="system">The network system; null reads as no run.</param>
+  /// <param name="key">The machine's node on the run.</param>
+  /// <returns><see cref="MpDriveShare.None"/> when <paramref name="system"/> is null or the node is on no "mpshaft" run; it never throws.</returns>
+  public static MpDriveShare ReadDrives(
+    BlockNetworkModSystem? system,
+    NodeKey key
+  ) =>
+    (system?.GetNetworkAt(key) as MpShaftNetwork)?.Drives(key)
+    ?? MpDriveShare.None;
 
   /// <summary>Writes the run at the node <paramref name="key"/>, at the node's own speed, into <paramref name="host"/> as <paramref name="ownInertia"/>
   /// of it, for a flywheel's block entity to save with its own state; replaces an earlier entry. Server side.</summary>

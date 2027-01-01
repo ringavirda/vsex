@@ -282,6 +282,81 @@ public class LadleSupportTests {
     Assert.Equal([BlockFacing.NORTH], Ladle(world).SupportSides);
   }
 
+  // A corner cell clicked on its north face, where a block stands across that face.
+  private static (TestPlayer Player, BlockSelection Sent) SentIntoBlock(
+    TestWorld world
+  ) {
+    BlockPos across = LadlePos.AddCopy(-1, 0, -2);
+    world.Place(across, SandBedPit.Solid(world, "test:across", 501));
+    TestPlayer player = world.Player();
+    player.Hold(
+      new ItemStack(
+        world.World.GetBlock(new AssetLocation("iiex:molten-ladlesupport-n"))
+      )
+    );
+    return (
+      player,
+      new BlockSelection {
+        Position = across,
+        Face = BlockFacing.NORTH,
+        DidOffset = true,
+        HitPosition = new Vec3d(0.5, 0.5, 0),
+      }
+    );
+  }
+
+  // Fails when the server refuses a support for the block across the clicked face (mutant:
+  // ignoreServerReplaceableTest dropped from the support).
+  [Fact]
+  public void The_server_attaches_a_support_with_a_block_across_the_clicked_face() {
+    TestWorld world = Stand();
+    var (player, sent) = SentIntoBlock(world);
+    Block across = world.GetBlock(sent.Position);
+
+    Assert.Null(ServerPlacing.Refusal(world, player, sent));
+
+    Assert.IsType<BlockLadleSupport>(world.GetBlock(Column(BlockFacing.NORTH)));
+    Assert.Equal(across, world.GetBlock(sent.Position));
+  }
+
+  // Fails when a taken or claimed column is built in, or a cell is not given back (mutants: RefusalFor answers
+  // null, GiveBack dropped from TryAttachSupport, or the principal alone given back).
+  [Theory]
+  [InlineData(0, false)]
+  [InlineData(1, false)]
+  [InlineData(2, false)]
+  [InlineData(0, true)]
+  [InlineData(1, true)]
+  [InlineData(2, true)]
+  public void The_server_gives_back_the_column_of_a_refused_support(
+    int level,
+    bool claimed
+  ) {
+    TestWorld world = Stand();
+    var (player, sent) = SentIntoBlock(world);
+    BlockPos cell = Column(BlockFacing.NORTH, level);
+    if (claimed)
+      world
+        .World.Claims.TryAccess(
+          Arg.Any<IPlayer>(),
+          Arg.Is<BlockPos>(p => p.Equals(cell)),
+          Arg.Any<EnumBlockAccessFlags>()
+        )
+        .Returns(false);
+    else
+      world.Place(cell, world.GetBlock(sent.Position));
+    world.Accessor.ClearReceivedCalls();
+
+    Assert.Equal(
+      claimed ? BlockLadleSupport.Claimed : BlockLadleSupport.ColumnTaken,
+      ServerPlacing.Refusal(world, player, sent)
+    );
+
+    Assert.Empty(Ladle(world).SupportSides);
+    for (int i = 0; i < 3; i++)
+      world.Accessor.Received().MarkBlockDirty(Column(BlockFacing.NORTH, i));
+  }
+
   // Fails when a corner cell clicked on its top face ignores the hit point: the side nearer the hit is taken.
   [Fact]
   public void A_corner_cell_clicked_on_top_names_the_side_nearer_the_hit() {
@@ -739,6 +814,48 @@ public class LadleSupportTests {
       world.Drops.Where(d =>
         d.Collectible.Code.Path.StartsWith("molten-ladlesupport")
       )
+    );
+  }
+
+  // Fails when a refused break takes the liquid out of the launder (mutant: BlockLadleSupport removes its entity
+  // ahead of the base call), or a break nothing refuses does not land it at the column's foot.
+  [Fact]
+  public void A_refused_break_leaves_the_liquid_in_the_launder() {
+    TestWorld world = Stand();
+    SpillRig.Register(world);
+    Attach(world, BlockFacing.WEST);
+    BlockPos at = Column(BlockFacing.WEST),
+      foot = Column(BlockFacing.WEST, 2);
+    BEBehaviorMoltenCell cell = Support(world, BlockFacing.WEST).Launder!;
+    cell.PushMetalRaw(50, Iron, 1600f, world.World);
+    Assert.False(cell.Solidified);
+    Block support = world.GetBlock(at),
+      filler = world.GetBlock(foot);
+    BlockBehavior[] own = support.BlockBehaviors;
+    CollectibleBehavior[] ownCollectible = support.CollectibleBehaviors;
+    var refusal = new BreakRefusal(support);
+    support.BlockBehaviors = [.. own, refusal];
+    support.CollectibleBehaviors = [.. ownCollectible, refusal];
+
+    world.Accessor.BreakBlock(at, world.Player().Player);
+
+    Assert.Equal(1, refusal.Asked);
+    Assert.Equal(50, cell.CellAmount);
+    Assert.Empty(world.Drops);
+    Assert.Same(support, world.GetBlock(at));
+    Assert.Same(filler, world.GetBlock(foot));
+    Assert.Equal([BlockFacing.WEST], Ladle(world).SupportSides);
+
+    support.BlockBehaviors = own;
+    support.CollectibleBehaviors = ownCollectible;
+    world.Accessor.BreakBlock(at, world.Player().Player);
+
+    Assert.Equal(
+      50,
+      world
+        .GetBlockEntity(foot)
+        ?.GetBehavior<BEBehaviorMoltenCell>()
+        ?.CellAmount
     );
   }
 
@@ -1384,9 +1501,9 @@ public class LadleSupportTests {
     [("game:metalplate-iron", 2)],
     [("game:metalplate-iron", 2)],
     [("game:metalplate-iron", 1), ("game:rod-iron", 4), ("iiex:bolt", 1)],
-    [("game:refractorybrick-fired-tier1", 4)],
-    [("game:refractorybrick-fired-tier1", 3)],
-    [("game:refractorybrick-fired-tier1", 3)],
+    [("game:refractorybrick-fired-tier1", 4), ("game:mortar", 1)],
+    [("game:refractorybrick-fired-tier1", 3), ("game:mortar", 1)],
+    [("game:refractorybrick-fired-tier1", 3), ("game:mortar", 1)],
     [("game:clay-fire", 4), ("game:rod-iron", 2), ("iiex:bolt", 1)],
     [
       ("game:rod-iron", 1),
@@ -1502,7 +1619,7 @@ public class LadleSupportTests {
       (bill, stage) => bill.Select((_, i) => new object[] { stage, i })
     );
 
-  // Fails when a ladle stage takes less than its bill (the bottom's 3 plates, a course's 2 plates, the lug course's plate, 4 rods and bolt, the lining's 4, 3 and 3 bricks, the nozzle's 4 clay, 2 rods and bolt, the lever's 2 rods, plate and bolt) or advances with any one ingredient one item short.
+  // Fails when a ladle stage takes less than its bill (the bottom's 3 plates, a course's 2 plates, the lug course's plate, 4 rods and bolt, the lining's 4, 3 and 3 bricks and a mortar a course, the nozzle's 4 clay, 2 rods and bolt, the lever's 2 rods, plate and bolt) or advances with any one ingredient one item short.
   [Theory]
   [MemberData(nameof(LadleIngredients))]
   public void A_ladle_stage_is_paid_by_its_whole_bill_and_not_one_item_short(
@@ -1700,6 +1817,7 @@ public class LadleSupportTests {
         ["game:rod-iron"] = 4,
         ["iiex:bolt"] = 1,
         ["game:refractorybrick-fired-tier1"] = 4,
+        ["game:mortar"] = 1,
       },
       Scattered(Ladle(world))
     );

@@ -923,4 +923,13 @@ public class BillTextTests : IDisposable {
   public void An_empty_bill_has_no_lines() {
     Assert.Empty(BillText.Lines(_world.World, []));
   }
+
+  // Fails when an item that only the save remembers still answers a pattern (mutant: IsMissing not read).
+  [Fact]
+  public void An_item_that_only_the_save_remembers_answers_no_pattern() {
+    using var world = new TestWorld();
+    world.RegisterItem("test:gone-a").IsMissing = true;
+
+    Assert.Equal("test:gone-*", BillText.Called(world.World, "test:gone-*"));
+  }
 }

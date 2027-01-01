@@ -77,8 +77,8 @@ public class ChunkSweeperVersionTests {
     VersionedSweeper sys = MakeSweeper(world, version: null);
     IWorldChunk[] chunks = [FakeChunk()];
 
-    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks);
-    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks);
+    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks, 0);
+    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks, 0);
 
     Assert.Equal(2, sys.ScanCalls);
   }
@@ -89,8 +89,8 @@ public class ChunkSweeperVersionTests {
     VersionedSweeper sys = MakeSweeper(world, "v1");
     IWorldChunk[] chunks = [FakeChunk()];
 
-    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks);
-    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks);
+    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks, 0);
+    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks, 0);
 
     Assert.Equal(1, sys.ScanCalls);
   }
@@ -100,10 +100,10 @@ public class ChunkSweeperVersionTests {
     var world = new TestWorld();
     VersionedSweeper sys = MakeSweeper(world, "v1");
     IWorldChunk[] chunks = [FakeChunk()];
-    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks);
+    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks, 0);
 
     sys.VersionValue = "v2";
-    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks);
+    ReflectionHelpers.Invoke(sys, "SweepColumn", 0, 0, chunks, 0);
 
     Assert.Equal(2, sys.ScanCalls);
   }

@@ -166,25 +166,18 @@ export function parseRoadmap(text: string, source: string, errors: string[]): Ro
   return errors.length === before ? { releases: parsedReleases, stages: parsed } : null;
 }
 
-// Errors, one per fault naming the file, for the items whose page the build
-// cannot place: a page in neither list, or an alpha item whose page only the
-// Coming next side has. `current` and `coming` are the slugs of the two sides.
+// One error for each item whose page is none of `pages`, the slugs of the key.
 export function checkRoadmapPages(
   roadmap: Roadmap,
   source: string,
-  current: ReadonlySet<string>,
-  coming: ReadonlySet<string>,
+  pages: ReadonlySet<string>,
   errors: string[]
 ): void {
   for (const [i, stage] of roadmap.stages.entries()) {
     for (const item of stage.items) {
-      if (item.page === null) continue;
+      if (item.page === null || pages.has(item.page)) continue;
       const where = `roadmap ${source}: stage ${i + 1} "${stage.title}", item "${item.name}"`;
-      if (!current.has(item.page) && !coming.has(item.page)) {
-        errors.push(`${where} names page "${item.page}", which no page answers`);
-      } else if (item.release === "alpha" && !current.has(item.page)) {
-        errors.push(`${where} is alpha but its page "${item.page}" is on the Coming next side`);
-      }
+      errors.push(`${where} names page "${item.page}", which no page answers`);
     }
   }
 }

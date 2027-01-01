@@ -49,6 +49,7 @@ public sealed partial class SetupScene {
       "lang",
       "fails",
       "recipe",
+      "refit",
       "info",
       "matches",
       "method",
@@ -83,7 +84,12 @@ public sealed partial class SetupScene {
 
     // The stack last laid on each block by its principal's cell, or the piece it was since seen to hold.
     private readonly Dictionary<(int X, int Y, int Z), string> _worked = [];
-    private readonly Dictionary<(int X, int Y, int Z), int> _built = [];
+
+    // The last stage built of each block's base, under "", and of each refit.
+    private readonly Dictionary<
+      (int X, int Y, int Z),
+      Dictionary<string, int>
+    > _built = [];
     private ITranslationService? _lang;
     private bool _starts;
 
@@ -463,32 +469,90 @@ public sealed partial class SetupScene {
         } catch (SetupFileException e) {
           throw scene.Fail(where, e.Message);
         }
+        Pay(where, stages, at, "", Describe(at), target, materials);
+      });
+
+    private void RefitStages(
+      string where,
+      Block block,
+      ExRightClickConstructable part,
+      BlockPos at,
+      JToken? body,
+      string name
+    ) =>
+      Note(() => {
+        ExRefit refit;
+        int target;
+        Dictionary<string, string> materials;
+        try {
+          refit = SetupConstruction.Refit(
+            name,
+            part.properties["refits"].AsObject<ExRefit[]>(null) ?? [],
+            $"{block.Code} at {Describe(at)}"
+          );
+          target = SetupConstruction.Target(body?["to"], refit);
+          materials = SetupConstruction.Materials(body?["materials"]);
+        } catch (SetupFileException e) {
+          throw scene.Fail(where, e.Message);
+        }
+        string what = $"refit {name} of {Describe(at)}";
         (int X, int Y, int Z) cell = (at.X, at.Y, at.Z);
-        // A stack clicked onto it may have paid any of the stages left.
-        if (_worked.ContainsKey(cell))
-          return;
-        int from = _built.GetValueOrDefault(cell) + 1;
-        _built[cell] = Math.Max(target, from - 1);
-        int paid = target;
-        for (int i = target; i >= from; i--)
-          if (!StageTools(where, stages[i], i, at))
-            paid = i - 1;
-        scene.DrawStages(
+        if (
+          !_worked.ContainsKey(cell)
+          && _built.GetValueOrDefault(cell)?.ContainsKey(name) != true
+        )
+          Note(() => {
+            try {
+              SetupTools.Held(
+                scene.World.World,
+                refit.Diagram,
+                scene._pack,
+                out _
+              );
+            } catch (InvalidOperationException e) {
+              throw scene.Fail(where, $"{what}: {e.Message}");
+            }
+          });
+        Pay(
           where,
-          stages,
-          from,
-          Describe(at),
+          [new ExConstructionStage(), .. refit.Stages],
           at,
-          paid,
+          name,
+          what,
+          target,
           materials
         );
       });
+
+    private void Pay(
+      string where,
+      ExConstructionStage[] stages,
+      BlockPos at,
+      string refit,
+      string what,
+      int target,
+      Dictionary<string, string> materials
+    ) {
+      (int X, int Y, int Z) cell = (at.X, at.Y, at.Z);
+      // A stack clicked onto it may have paid any of the stages left.
+      if (_worked.ContainsKey(cell))
+        return;
+      if (!_built.TryGetValue(cell, out Dictionary<string, int>? built))
+        _built[cell] = built = [];
+      int from = built.GetValueOrDefault(refit) + 1;
+      built[refit] = Math.Max(target, from - 1);
+      int paid = target;
+      for (int i = target; i >= from; i--)
+        if (!StageTools(where, stages[i], i, what))
+          paid = i - 1;
+      scene.DrawStages(where, stages, from, what, at, paid, materials);
+    }
 
     private bool StageTools(
       string where,
       ExConstructionStage stage,
       int index,
-      BlockPos at
+      string what
     ) =>
       Note(() => {
         IWorldAccessor world = scene.World.World;
@@ -499,10 +563,7 @@ public sealed partial class SetupScene {
               : SetupTools.Held(world, stage.Tool, scene._pack, out _);
           SetupTools.OffHand(world, stage, tool, scene._pack, out _);
         } catch (InvalidOperationException e) {
-          throw scene.Fail(
-            where,
-            $"stage {index} of {Describe(at)}: {e.Message}"
-          );
+          throw scene.Fail(where, $"stage {index} of {what}: {e.Message}");
         }
       });
 

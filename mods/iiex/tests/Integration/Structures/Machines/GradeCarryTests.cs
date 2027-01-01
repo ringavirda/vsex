@@ -299,6 +299,7 @@ public class GradeCarryTests : IDisposable {
   [Theory]
   [InlineData("iiex:merchantbar", "iiex:merchantbarhalf")]
   [InlineData("iiex:squarebar", "iiex:squarebarhalf")]
+  [InlineData("iiex:smallsquare", "iiex:smallsquarehalf")]
   public void A_whole_bar_cut_gives_two_halves_at_its_grade(
     string bar,
     string half

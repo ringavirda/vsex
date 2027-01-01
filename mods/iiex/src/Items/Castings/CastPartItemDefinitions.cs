@@ -194,11 +194,17 @@ public class CastPartItemDefinitions : IExItemDefProvider {
   /// <summary>Units of cast iron in the L11 line gear blank, 700.8 vx3 of its drawing at 2.5 u a vx3.</summary>
   public const int CastLineGearBlank11Units = 1752;
 
-  /// <summary>Units of cast iron in the shear's west, nest, main and gear soles as poured together, the sum of the four at 2.5 u a vx3.</summary>
-  public const int ShearSolePlatesUnits = 3400;
+  /// <summary>Units of cast iron in the shear's jaw and drive soles as poured together, 888.3 vx3 at 2.5 u a vx3.</summary>
+  public const int ShearSolePlatesUnits = 2220;
 
-  /// <summary>Units of cast iron in the shear's blade standard and its two housings as poured together, the sum of the three at 2.5 u a vx3.</summary>
-  public const int ShearBladeStandardUnits = 3665;
+  /// <summary>Units of cast iron in the shear's blade and back standards, its two front pedestals and its two rest posts as poured together, 573.3 vx3 at 2.5 u a vx3.</summary>
+  public const int ShearBladeStandardUnits = 1435;
+
+  /// <summary>Units of cast iron in the shear's middle and back frames and the two ties between them as poured together, 445.2 vx3 at 2.5 u a vx3.</summary>
+  public const int ShearSideFramesUnits = 1115;
+
+  /// <summary>Units of cast iron in the shear's lever, its eccentric and the sleeve, plate, weight and fork of its clutch as poured together, 1004.5 vx3 at 2.5 u a vx3.</summary>
+  public const int ShearLeverUnits = 2510;
 
   /// <summary>Units of cast iron in one section of the lathe's bed as poured, 1060.00 vx3 at 2.5 u a vx3; the bed takes five.</summary>
   public const int BedSectionUnits = 2650;
@@ -308,8 +314,8 @@ public class CastPartItemDefinitions : IExItemDefProvider {
   /// <summary>Units of cast iron in the hollow fire's fire plates, two, recess lintel and cleaning lintel as poured together, the sum of the four at 2.5 u a vx3.</summary>
   public const int HollowFireHearthPlatesUnits = 410;
 
-  /// <summary>Units of cast iron in the hollow fire's lintel, fore plate and two brackets as poured together, the sum of the four at 2.5 u a vx3.</summary>
-  public const int HollowFireFrameUnits = 515;
+  /// <summary>Units of cast iron in the hollow fire's lintel, fore plate, two brackets and the cleaning door's frame, leaf and shield as poured together, the sum of the seven at 2.5 u a vx3.</summary>
+  public const int HollowFireFrameUnits = 630;
 
   /// <summary>Units of cast iron in the hollow fire's front plate and door guides as poured together, the sum of both at 2.5 u a vx3.</summary>
   public const int HollowFireFrontUnits = 1860;
@@ -381,7 +387,7 @@ public class CastPartItemDefinitions : IExItemDefProvider {
   private const string CastIron = "iiex:block/metal/castiron";
 
   public static IEnumerable<ExItemDef> Definitions(string domain) =>
-    [
+    LooseKits.Hidden([
       CanalPlate(domain),
       ForgedCanalPlate(domain),
       CastPipe(domain, "straight", CastPipeStraightUnits, ItemViewKind.Lump),
@@ -594,9 +600,16 @@ public class CastPartItemDefinitions : IExItemDefProvider {
           domain,
           "bladestandard",
           ShearBladeStandardUnits,
-          ItemViewKind.Bar
+          ItemViewKind.Plate
         )
         .HiddenInHand(),
+      ShearCasting(
+        domain,
+        "sideframes",
+        ShearSideFramesUnits,
+        ItemViewKind.Plate
+      ),
+      ShearCasting(domain, "lever", ShearLeverUnits, ItemViewKind.Plate),
       LatheCasting(domain, "castbedsection", BedSectionUnits, ItemViewKind.Bulk)
         .HiddenInHand(),
       LatheCasting(
@@ -915,7 +928,7 @@ public class CastPartItemDefinitions : IExItemDefProvider {
       CastPulley(domain, "castlinegearblank-21", CastLineGearBlank21Units)
         .HiddenInHand(),
       CastPulley(domain, "castlinegearblank-11", CastLineGearBlank11Units),
-    ];
+    ]);
 
   private static ExItemDef CanalPlate(string domain) =>
     ExItemDef
@@ -1155,7 +1168,7 @@ public class CastPartItemDefinitions : IExItemDefProvider {
       .Views(ItemViewKind.Lump)
       .CreativeCommon("*");
 
-  /// <summary>One of the shear's two castings, as it leaves the pour.</summary>
+  /// <summary>One of the shear's four castings, as it leaves the pour.</summary>
   private static ExItemDef ShearCasting(
     string domain,
     string part,

@@ -230,6 +230,40 @@ public class ExBlockDefMachineTests {
     );
   }
 
+  // Fails when a footprint's allowAttach is written beside a layout, or dropped without one.
+  [Theory]
+  [InlineData("none", true)]
+  [InlineData("before", false)]
+  [InlineData("after", false)]
+  [InlineData("byType", false)]
+  public void A_layout_leaves_no_allowAttach_of_the_footprint(
+    string layout,
+    bool kept
+  ) {
+    ExBlockDef def = ExBlockDef.Create("d", "c");
+    if (layout == "before")
+      def.Layout("d:g/n");
+    def.FillerOffsets([new FillerCellSpec(1, 0, 0, AllowAttach: true)]);
+    def.FillerOffsetsByType(
+      "*-n",
+      [new FillerCellSpec(1, 0, 0, AllowAttach: true)]
+    );
+    if (layout == "after")
+      def.Layout("d:g/n");
+    if (layout == "byType")
+      def.LayoutByType("*", "d:g/n");
+
+    JObject json = def.ToJson();
+
+    Assert.All(
+      [
+        json["attributes"]!["fillerOffsets"]![0]!,
+        json["attributesByType"]!["*-n"]!["fillerOffsets"]![0]!,
+      ],
+      row => Assert.Equal(kept, row["allowAttach"] != null)
+    );
+  }
+
   private static List<FillerOffset> RoundTripped(
     params FillerCellSpec[] cells
   ) =>

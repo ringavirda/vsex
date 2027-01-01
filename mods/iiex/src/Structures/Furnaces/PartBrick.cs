@@ -61,6 +61,17 @@ internal static class PartBrick {
     return def;
   }
 
+  /// <summary>Binds texture code <paramref name="code"/> of the part's drawing to the refractory brick a stage paid under
+  /// <paramref name="key"/>, among the textures <see cref="Textures"/> adds.</summary>
+  /// <param name="stages">The part's construction.</param>
+  /// <param name="code">A texture code of the shape, drawn as the shape names it until the stage is paid.</param>
+  /// <param name="key">The key the stage's <see cref="BrickStages.RequireRefractory"/> stores the tier under.</param>
+  public static ConstructionStages PaidRefractory(
+    this ConstructionStages stages,
+    string code,
+    string key
+  ) => stages.PaidTexture(code, $"{Key}-refractorybrick-fired-{{{key}}}");
+
   /// <summary>The textures a part's moving shape wears for the brick paid. Call on the client's main
   /// thread.</summary>
   /// <param name="construction">The part's construction.</param>

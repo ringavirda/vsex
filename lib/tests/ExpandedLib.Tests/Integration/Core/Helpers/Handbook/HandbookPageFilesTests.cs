@@ -66,7 +66,7 @@ public class HandbookPageFilesTests {
 
     HandbookPageFiles.Fill(_capi, [page], "ru");
 
-    Assert.Equal("Привет <br>мир", page.Text.TrimEnd());
+    Assert.Equal("Привет<br>мир", page.Text.TrimEnd());
     Assert.Equal(255, page.Text.Length);
   }
 
@@ -81,6 +81,16 @@ public class HandbookPageFilesTests {
 
     Assert.Equal("{{a}}", page.Text.TrimEnd());
   }
+
+  // Fails when the file's line break after a br starts the paragraph with a blank (mutant: Break not applied).
+  [Theory]
+  [InlineData("one.<br>\nTwo", "one.<br>Two")]
+  [InlineData(
+    "one.\n<br><br>\n<strong>Two</strong><br />\nthree",
+    "one.<br><br><strong>Two</strong><br />three"
+  )]
+  public void A_paragraph_starts_without_a_blank(string file, string shown) =>
+    Assert.Equal(shown, HandbookPageFiles.Text(file));
 
   [Fact]
   public void A_long_page_is_kept_whole() {

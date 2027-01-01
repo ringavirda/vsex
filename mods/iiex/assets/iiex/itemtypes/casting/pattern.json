@@ -328,6 +328,12 @@
     "*-castshearbladestandard": {
       "base": "iiex:item/pattern-castshearbladestandard"
     },
+    "*-castshearsideframes": {
+      "base": "iiex:item/pattern-castshearsideframes"
+    },
+    "*-castshearlever": {
+      "base": "iiex:item/pattern-castshearlever"
+    },
     "*-castbedsection": {
       "base": "iiex:item/pattern-castbedsection"
     },
@@ -623,6 +629,8 @@
         "castvalvebodymain",
         "castshearsoleplates",
         "castshearbladestandard",
+        "castshearsideframes",
+        "castshearlever",
         "castbedsection",
         "castlathesaddle",
         "castlatheheadstock",
@@ -757,7 +765,8 @@
     },
     "*-castlongflaskcopewest": {
       "itemViews": {
-        "kind": "bar"
+        "kind": "bar",
+        "held": "hidden"
       }
     },
     "*-castlongflaskdragside": {
@@ -776,6 +785,11 @@
       }
     },
     "*-castbellyhelvehelve": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
+    "*-castbellyhelvestandard": {
       "itemViews": {
         "held": "hidden"
       }
@@ -808,7 +822,8 @@
           90,
           0,
           -15
-        ]
+        ],
+        "held": "hidden"
       }
     },
     "*-castbellyhelveanvil": {
@@ -908,10 +923,26 @@
     },
     "*-castvalvebodymain": {
       "itemViews": {
-        "kind": "lump"
+        "kind": "lump",
+        "held": "hidden"
+      }
+    },
+    "*-castshearsoleplates": {
+      "itemViews": {
+        "held": "hidden"
       }
     },
     "*-castshearbladestandard": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
+    "*-castshearsideframes": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
+    "*-castshearlever": {
       "itemViews": {
         "held": "hidden"
       }
@@ -926,12 +957,22 @@
         "held": "hidden"
       }
     },
+    "*-castlathepoppet": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
     "*-castshaperframe": {
       "itemViews": {
         "held": "hidden"
       }
     },
     "*-castshaperram": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
+    "*-castshapertoolhead": {
       "itemViews": {
         "held": "hidden"
       }
@@ -986,6 +1027,21 @@
         "held": "hidden"
       }
     },
+    "*-castnailmachineramlever": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
+    "*-castnailmachineheadingram": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
+    "*-castboltcutterbed": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
     "*-castboltcutterhead": {
       "itemViews": {
         "held": "hidden"
@@ -1016,6 +1072,11 @@
         "kind": "bar"
       }
     },
+    "*-casthollowfireframe": {
+      "itemViews": {
+        "held": "hidden"
+      }
+    },
     "*-casthollowfireroofplate": {
       "itemViews": {
         "held": "hidden"
@@ -1023,12 +1084,24 @@
     },
     "*-casthollowfirefront": {
       "itemViews": {
-        "kind": "lump"
+        "kind": "lump",
+        "held": "hidden"
+      }
+    },
+    "*-casthollowfirereducer": {
+      "itemViews": {
+        "held": "hidden"
       }
     },
     "*-casthollowfirenozzle": {
       "itemViews": {
-        "kind": "lump"
+        "kind": "lump",
+        "held": "hidden"
+      }
+    },
+    "*-casthollowfirecock": {
+      "itemViews": {
+        "held": "hidden"
       }
     }
   },
@@ -3110,6 +3183,8 @@
       "*-castladlesupportstandard": "longer than 24 voxels, stays in inventories",
       "*-castshearsoleplates": "longer than 24 voxels, stays in inventories",
       "*-castshearbladestandard": "longer than 24 voxels, stays in inventories",
+      "*-castshearsideframes": "longer than 24 voxels, stays in inventories",
+      "*-castshearlever": "longer than 24 voxels, stays in inventories",
       "*-castbedsection": "longer than 24 voxels, stays in inventories",
       "*-castlathesaddle": "longer than 24 voxels, stays in inventories",
       "*-castlatheheadstock": "longer than 24 voxels, stays in inventories",

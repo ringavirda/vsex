@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExpandedLib.Blocks;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -204,11 +205,41 @@ public static class GameReferencesCheck {
 
     foreach ((string at, JToken json) in types) {
       Dictionary<string, string[]> holes = VariantStates(json);
-      foreach ((string name, string[] states) in ConstructionWildCards(json))
-        holes[name] = states;
-
-      foreach (Reference r in Stacks(json, at, holes, false))
+      JToken? construction = ConstructionOf(json);
+      if (construction?["refits"] is not JArray) {
+        foreach (
+          Reference r in Stacks(
+            json,
+            at,
+            With(holes, construction?["stages"]),
+            false
+          )
+        )
+          yield return r;
+        continue;
+      }
+      // A refit's placeholders read what its own stages store, never the base build's.
+      JToken bare = json.DeepClone();
+      ((JObject)ConstructionOf(bare)!).Remove("refits");
+      foreach (
+        Reference r in Stacks(
+          bare,
+          at,
+          With(holes, construction["stages"]),
+          false
+        )
+      )
         yield return r;
+      foreach ((string name, JArray stages) in RefitLists.Of(construction))
+        foreach (
+          Reference r in Stacks(
+            stages,
+            $"{at} refit {name}",
+            With(holes, stages),
+            false
+          )
+        )
+          yield return r;
     }
   }
 
@@ -314,22 +345,28 @@ public static class GameReferencesCheck {
     return holes;
   }
 
-  /// <summary>The wildcards a definition's construction stages store for later stages to fill via
-  /// <c>storeAs</c> or <c>storeWildCard</c>.</summary>
-  private static Dictionary<string, string[]> ConstructionWildCards(
-    JToken definition
-  ) {
-    var holes = new Dictionary<string, string[]>(StringComparer.Ordinal);
-    if (
-      definition["entityBehaviors"] is not JArray behaviors
-      || behaviors.FirstOrDefault(b =>
-        (string?)b["name"] == "ExRightClickConstructable"
-      )
-        is not { } rcc
-      || rcc["properties"]?["stages"] is not JArray stages
-    )
-      return holes;
+  private static JToken? ConstructionOf(JToken definition) =>
+    (definition["entityBehaviors"] as JArray)
+      ?.FirstOrDefault(b => (string?)b["name"] == "ExRightClickConstructable")
+      ?["properties"];
 
+  /// <summary><paramref name="variants"/> with the wildcards one stage table stores for its later stages via
+  /// <c>storeAs</c> or <c>storeWildCard</c>; a stored one wins.</summary>
+  private static Dictionary<string, string[]> With(
+    Dictionary<string, string[]> variants,
+    JToken? table
+  ) {
+    var all = new Dictionary<string, string[]>(
+      variants,
+      StringComparer.Ordinal
+    );
+    foreach ((string name, string[] states) in Stored(table as JArray ?? []))
+      all[name] = states;
+    return all;
+  }
+
+  private static Dictionary<string, string[]> Stored(JArray stages) {
+    var holes = new Dictionary<string, string[]>(StringComparer.Ordinal);
     foreach (JToken stage in stages)
       if (stage["requireStacks"] is JArray required)
         foreach (JToken ingredient in required)

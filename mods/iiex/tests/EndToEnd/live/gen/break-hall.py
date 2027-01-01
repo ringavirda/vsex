@@ -45,7 +45,8 @@ def single(blocktype):
 # The code the hall pays for a wildcard ingredient, by machine id: the machines `single` holds for, and the ledger.
 TUYERE = {"@(iiex:riveted-tuyere|iiex:cast-tuyere)": "iiex:cast-tuyere"}
 PLANK = {"game:plank-*": "game:plank-aged"}
-PAID = {"coldhearth": TUYERE, "cupola": TUYERE, "puddling": PLANK, "office": PLANK,
+KEY = {"@(iiex:shaftkey|iiex:smallsquarehalf)": "iiex:shaftkey"}
+PAID = {"coldhearth": TUYERE, "cupola": TUYERE, "puddling": PLANK, "office": PLANK, "lathe": KEY,
         "ledger": {"@(game:book-normal-.*)": "game:book-normal-brickred"}}
 
 
@@ -266,17 +267,17 @@ def courses(mid):
         return out + [{"select": {"slot": 0}}, use(tool, returns=True, seconds=30)]
 
     plate, bolt, rod = "game:metalplate-iron", "iiex:bolt", "game:rod-iron"
-    brick, clay, mortar = "game:refractorybrick-fired-tier1", "game:clay-fire", "game:mortar"
+    brick, clay, mortar = "game:burnedbrick-cream", "game:clay-fire", "game:mortar"
     hammer, trowel, wrench = "game:hammer-iron", "iiex:trowel-iron", "game:wrench-iron"
     out = []
-    for fire in (24, 23):
-        out += paid([("game:burnedbrick-cream", 68 - fire), (brick, fire), (mortar, 9)], trowel)
+    for bricks, mortars in ((48, 6), (57, 8)):
+        out += paid([(brick, bricks), (mortar, mortars)], trowel)
     out += [use("iiex:cast-tuyere", returns=True), use("iiex:cast-tuyere", returns=True)]
     for mats, tool in (
         ([(plate, 1)], wrench), ([(plate, 1)], wrench),
-        ([(brick, 4), (mortar, 1)], trowel), ([(brick, 3), (clay, 12), (bolt, 1)], trowel), ([(plate, 1)], wrench),
-        ([(brick, 4), (mortar, 1)], trowel), ([(plate, 1), (rod, 1), (clay, 1)], hammer),
-        ([(brick, 3), (clay, 12), (bolt, 1)], trowel), ([(plate, 1)], wrench),
+        ([(brick, 2), (mortar, 1)], trowel), ([(brick, 2), (clay, 12), (bolt, 1)], trowel), ([(plate, 1)], wrench),
+        ([(brick, 2), (mortar, 1)], trowel), ([(plate, 1), (rod, 1), (clay, 1)], hammer),
+        ([(brick, 2), (clay, 12), (bolt, 1)], trowel), ([(plate, 1)], wrench),
     ):
         out += paid(mats, tool)
     return out + [{"expect": {"at": at, "member": "IsConstructed", "equals": True}}]
@@ -286,11 +287,12 @@ def plated(mid):
     """The ladle built stage by stage at its south standard: `complete` does not hold a stage's tool long enough."""
     plate, nail, rod, bolt = "game:metalplate-iron", "game:metalnailsandstrips-iron", "game:rod-iron", "iiex:bolt"
     brick = "game:refractorybrick-fired-tier1"
+    mortar = "game:mortar"
     hammer, trowel, wrench = "game:hammer-iron", "iiex:trowel-iron", "game:wrench-iron"
     paid = [
         ([(plate, 3), (nail, 3)], hammer), ([(plate, 2), (nail, 2)], hammer), ([(plate, 2), (nail, 2)], hammer),
         ([(plate, 1), (nail, 1), (rod, 4), (bolt, 2)], hammer),
-        ([(brick, 4)], trowel), ([(brick, 3)], trowel), ([(brick, 3)], trowel),
+        ([(brick, 4), (mortar, 1)], trowel), ([(brick, 3), (mortar, 1)], trowel), ([(brick, 3), (mortar, 1)], trowel),
         ([("game:clay-fire", 4), (rod, 2), (bolt, 1)], wrench),
         ([(rod, 1), ("iiex:lever", 1), (plate, 1), (bolt, 1)], wrench),
     ]

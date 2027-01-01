@@ -25,6 +25,7 @@ using IronIndustryExpanded.Structures.Furnaces.BlastFurnace;
 using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using IronIndustryExpanded.Structures.Furnaces.Charging;
 using IronIndustryExpanded.Structures.Machines.RollingMill;
+using IronIndustryExpanded.Structures.Machines.Shear;
 using Newtonsoft.Json;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -281,7 +282,12 @@ public class BlockLawGuards(ITestOutputHelper output) {
     try {
       BlockLaws.Law result = run();
       return result with {
-        Findings = [.. result.Findings.Where(f => !IsOldTopAlone(f))],
+        Findings =
+        [
+          .. result.Findings.Where(f =>
+            !IsOldTopAlone(f) && !IsWheelItselfAlone(f)
+          ),
+        ],
       };
     } finally {
       if (registered)
@@ -314,6 +320,15 @@ public class BlockLawGuards(ITestOutputHelper output) {
       int.Parse(top.Groups[got].Value) - int.Parse(top.Groups[counted].Value);
     return top.Success && Over(1, 2) == 1 && Over(3, 4) == 4;
   }
+
+  // A breast wheel with no course laid gives its block back, and its class answers GetDrops itself, so the law counts none.
+  private static readonly Regex WheelItself = new(
+    @"^(iiex:mpenergy-breastwheel(?:mirror)?-(?:normal|large)-[a-z]+-[nesw]) at stage 0 broken from "
+      + @"(?:the principal|filler cell \d+) dropped \1 x1 \(expected: 0\.\.0\)$"
+  );
+
+  internal static bool IsWheelItselfAlone(string finding) =>
+    WheelItself.IsMatch(finding);
 
   private static BlockLaws.Law RunNamed(string law, IExDef[] defs) =>
     law == "facing"
@@ -353,7 +368,8 @@ public class BlockLawGuards(ITestOutputHelper output) {
   }
 
   /// <summary>The states the box purpose law tries a mute control box in: a ladle holding liquid metal, whose
-  /// vessel answers no click while empty.</summary>
+  /// vessel answers no click while empty, and a shear with a piece resting in its nest, which an empty hand takes
+  /// out.</summary>
   private static IEnumerable<FacingLaw.State> BoxStates(Block block) {
     if (block is BlockLadle)
       yield return new FacingLaw.State(
@@ -366,6 +382,16 @@ public class BlockLawGuards(ITestOutputHelper output) {
           if (((BlockEntityLadle)entity).Receive(iron, 1000, 1600f) == 0)
             throw new InvalidOperationException("the ladle took no metal");
         }
+      );
+    if (block is BlockShear)
+      yield return new FacingLaw.State(
+        "with a piece in the nest",
+        (world, entity) =>
+          ((BlockEntityShear)entity)
+            .Inventory[BlockEntityShear.PieceSlot]
+            .Itemstack = new ItemStack(
+            world.World.GetItem(new AssetLocation("iiex:smallsquare"))
+          )
       );
   }
 
@@ -738,11 +764,11 @@ public class BlockLawGuards(ITestOutputHelper output) {
       .Concat(
         new[] { "iron", "meteoriciron", "steel" }.ToDictionary(
           face =>
-            $"iiex:castanvil-{face} clicked on its cell with iiex:stock-bloompile2 and sneak held, which its help names for "
+            $"iiex:castanvil-{face} clicked on its cell with iiex:puddled-ironball and sneak held, which its help names for "
             + "\"blockhelp-anvil-placeworkable\", and the click was refused",
           _ =>
             "a faced anvil lists work as vanilla's anvil does, by tier, and a cold "
-            + "stack is refused there as here"
+            + "ball is refused there as here"
         )
       )
       .Concat(
@@ -875,16 +901,21 @@ public class BlockLawGuards(ITestOutputHelper output) {
       )
       .Concat(
         Owned(
+          PinnedOverBody
+            + "; the hollow fire's stopping fills a hole in the front its cell's body box covers, and stands proud of it, "
+            + "so a click from the front meets the stopping",
+          Sides(
+            "iiex:furnace-hollowfire",
+            "has a control box over another control or the body in cells: (0, 0, 1), (-1, 1, 1), (1, 1, 1)"
+          )
+        )
+      )
+      .Concat(
+        Owned(
           PinnedOverBody,
           Sides(
-              "iiex:furnace-hollowfire",
-              "has a control box over another control or the body in cells: (-1, 1, 1), (1, 1, 1)"
-            )
-            .Concat(
-              Sides(
-                "iiex:mpenergy-breastwheel-normal-black",
-                "has a control box over another control or the body in cells: (3, 3, 0), (3, 4, 0)"
-              )
+              "iiex:mpenergy-breastwheel-normal-black",
+              "has a control box over another control or the body in cells: (3, 3, 0), (3, 4, 0)"
             )
             .Concat(
               Sides(
@@ -1514,14 +1545,6 @@ public class BlockLawGuards(ITestOutputHelper output) {
       )
       .Concat(
         Owned(
-          "the controls are boxed and their actions are designed, not built",
-          [
-            "iiex:boilercornish-n help line \"iiex:blockhelp-boiler-valvefit\" reads \"Fit the safety valve\" and breaks HI2",
-          ]
-        )
-      )
-      .Concat(
-        Owned(
           "the tally board is read by looking at it; a click there does what one on the brick does, nothing",
           [
             "iiex:furnace-coldblasttop-n answers an empty-hand click on its control tally in its cell at (0, 1, 0) and offers no help line on its up, north, east, south, west face(s)",
@@ -1682,15 +1705,10 @@ public class BlockLawGuards(ITestOutputHelper output) {
       .ToDictionary();
 
   private const string BandedBrickDrawn =
-    "furnaces/blast-furnace furnace-block-bandedbrick and -bandedbrickcorner: the band is drawn 0.5 "
-    + "voxel proud of the brick, its eye 1.4 and the corner bar and eye 1.75";
+    "furnaces/blast-furnace furnace-block-bandedbrick: the band is drawn 0.5 voxel proud of the brick, its eye 1.4";
 
   private const string BandedPassthroughDrawn =
     "the banded passthrough's strap stands 0.11 of a block proud of its cell, as a banded brick's does";
-
-  private const string CornerBrickDrawn =
-    "furnaces/blast-furnace furnace-block-bandedbrickcornerleft and -cornerright: the corner bar "
-    + "and eye are drawn 1.75 voxels proud of the brick";
 
   private const string TakeoffSocketsDrawn =
     "the take-off's cast coupling boxes and their wedges stand 0.14 of a block past the two faces the vanilla axles "
@@ -1765,20 +1783,10 @@ public class BlockLawGuards(ITestOutputHelper output) {
       (
         BandedBrickDrawn,
         [
-          "iiex:bandedbrick-end-fire-n formed draws 72 of 192 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1.11 0..1 -0.11..1",
-          "iiex:bandedbrick-end-fire-s formed draws 72 of 192 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1.11 0..1 -0..1.11",
-          "iiex:bandedbrick-corner-tier1-w formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0.11..1",
           "iiex:bandedbrick-face-tier1-n formed draws 24 of 120 vertices outside its footprint, up to 0.09 blocks beyond, bounds 0..1 0..1 -0.09..1",
-          "iiex:bandedbrick-corner-tier1-n formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0.11..1",
           "iiex:bandedbrick-face-tier1-w formed draws 24 of 120 vertices outside its footprint, up to 0.09 blocks beyond, bounds -0.09..1 0..1 -0..1",
           "iiex:bandedbrick-face-tier1-e formed draws 24 of 120 vertices outside its footprint, up to 0.09 blocks beyond, bounds 0..1.09 0..1 -0..1",
-          "iiex:bandedbrick-corner-tier1-s formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0..1.11",
           "iiex:bandedbrick-face-tier1-s formed draws 24 of 120 vertices outside its footprint, up to 0.09 blocks beyond, bounds -0..1 0..1 -0..1.09",
-          "iiex:bandedbrick-corner-tier1-e formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0..1.11",
-          "iiex:bandedbrick-corner-fire-w formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0.11..1",
-          "iiex:bandedbrick-corner-fire-n formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0.11..1",
-          "iiex:bandedbrick-corner-fire-s formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0..1.11",
-          "iiex:bandedbrick-corner-fire-e formed draws 36 of 120 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0..1.11",
           "iiex:bandedbrick-face-fire-w formed draws 24 of 120 vertices outside its footprint, up to 0.09 blocks beyond, bounds -0.09..1 0..1 -0..1",
           "iiex:bandedbrick-face-fire-n formed draws 24 of 120 vertices outside its footprint, up to 0.09 blocks beyond, bounds 0..1 0..1 -0.09..1",
           "iiex:bandedbrick-face-fire-e formed draws 24 of 120 vertices outside its footprint, up to 0.09 blocks beyond, bounds 0..1.09 0..1 -0..1",
@@ -1808,20 +1816,6 @@ public class BlockLawGuards(ITestOutputHelper output) {
           "iiex:pipe-riveted-passthroughbanded-fire-ud-e placed draws 24 of 1408 vertices outside its footprint, up to 0.09 blocks beyond, bounds -0..1.09 -0..1 -0..1",
           "iiex:pipe-riveted-passthroughbanded-fire-ud-s placed draws 24 of 1408 vertices outside its footprint, up to 0.09 blocks beyond, bounds -0..1 -0..1 -0..1.09",
           "iiex:pipe-riveted-passthroughbanded-fire-ud-w placed draws 24 of 1408 vertices outside its footprint, up to 0.09 blocks beyond, bounds -0.09..1 -0..1 -0..1",
-        ]
-      ),
-      (
-        CornerBrickDrawn,
-        [
-          "iiex:bandedbrick-cornerleft-tier1-n formed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0.11..1",
-          "iiex:bandedbrick-cornerleft-tier1-n placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0.11..1",
-          "iiex:bandedbrick-cornerleft-tier1-e placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0..1.11",
-          "iiex:bandedbrick-cornerleft-tier1-s placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0..1.11",
-          "iiex:bandedbrick-cornerleft-tier1-w placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0.11..1",
-          "iiex:bandedbrick-cornerright-tier1-n placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0.11..1",
-          "iiex:bandedbrick-cornerright-tier1-e placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds 0..1.11 0..1 -0..1.11",
-          "iiex:bandedbrick-cornerright-tier1-s placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0..1.11",
-          "iiex:bandedbrick-cornerright-tier1-w placed draws 36 of 96 vertices outside its footprint, up to 0.11 blocks beyond, bounds -0.11..1 0..1 -0.11..1",
         ]
       ),
       (
@@ -1902,13 +1896,13 @@ public class BlockLawGuards(ITestOutputHelper output) {
           "iiex:furnace-cupolahearth-n stage 7 draws 72 of 5544 vertices outside its footprint, up to 0.38 blocks beyond, bounds -1.38..2 0..3 -1..2",
           "iiex:furnace-cupolahearth-n stage 8 draws 72 of 8040 vertices outside its footprint, up to 0.38 blocks beyond, bounds -1.38..2 0..3 -1..2",
           "iiex:furnace-cupolahearth-n stage 9 draws 72 of 8088 vertices outside its footprint, up to 0.38 blocks beyond, bounds -1.38..2 0..3 -1..2",
-          "iiex:furnace-cupolahearth-n formed draws 600 of 10224 vertices outside its footprint, up to 0.38 blocks beyond, bounds -1.38..2.11 0..3 -1.11..2.11",
+          "iiex:furnace-cupolahearth-n formed draws 168 of 10224 vertices outside its footprint, up to 0.38 blocks beyond, bounds -1.38..2.06 0..3 -1.08..2.08",
         ]
       ),
       (
         ShaftTopDrawn,
         [
-          "iiex:furnace-coldblasttop-n formed draws 3360 of 10008 vertices outside its footprint, up to 0.25 blocks beyond, bounds -0.25..3.11 0..5 -1.11..2.11",
+          "iiex:furnace-coldblasttop-n formed draws 3072 of 10008 vertices outside its footprint, up to 0.25 blocks beyond, bounds -0.25..3.09 0..5 -1.09..2.09",
           "iiex:furnace-coldblasttop-n placed draws 144 of 456 vertices outside its footprint, up to 0.22 blocks beyond, bounds -0.22..0.19 0..1.38 0..1.11",
           "iiex:furnace-coldblasttop-n stage 1 draws 144 of 864 vertices outside its footprint, up to 0.22 blocks beyond, bounds -0.22..3 0..1.38 -1..2",
           "iiex:furnace-coldblasttop-n stage 2 draws 1476 of 3552 vertices outside its footprint, up to 0.23 blocks beyond, bounds -0.23..3 0..2 -1..2",
@@ -1917,7 +1911,7 @@ public class BlockLawGuards(ITestOutputHelper output) {
           "iiex:furnace-coldblasttop-e placed draws 144 of 456 vertices outside its footprint, up to 0.22 blocks beyond, bounds -0.11..1 0..1.38 -0.22..0.19",
           "iiex:furnace-coldblasttop-s placed draws 144 of 456 vertices outside its footprint, up to 0.22 blocks beyond, bounds 0.81..1.22 0..1.38 -0.11..1",
           "iiex:furnace-coldblasttop-w placed draws 144 of 456 vertices outside its footprint, up to 0.22 blocks beyond, bounds 0..1.11 0..1.38 0.81..1.22",
-          "iiex:furnace-cupolatop-n formed draws 3360 of 10960 vertices outside its footprint, up to 0.25 blocks beyond, bounds -2.11..1.25 0..5 -1.11..2.11",
+          "iiex:furnace-cupolatop-n formed draws 3072 of 10960 vertices outside its footprint, up to 0.25 blocks beyond, bounds -2.06..1.25 0..5 -1.06..2.06",
           "iiex:furnace-cupolatop-n placed draws 144 of 456 vertices outside its footprint, up to 0.22 blocks beyond, bounds 0.81..1.22 0..1.38 -0.11..1",
           "iiex:furnace-cupolatop-n stage 1 draws 144 of 1120 vertices outside its footprint, up to 0.22 blocks beyond, bounds -2..1.22 0..1.38 -1..2",
           "iiex:furnace-cupolatop-n stage 2 draws 288 of 2296 vertices outside its footprint, up to 0.22 blocks beyond, bounds -2..1.22 0..2 -1..2",
@@ -1944,7 +1938,7 @@ public class BlockLawGuards(ITestOutputHelper output) {
           "iiex:furnace-coldblasthearth-n stage 11 draws 180 of 11660 vertices outside its footprint, up to 0.38 blocks beyond, bounds -3.03..4.03 0..3 -2..3",
           "iiex:furnace-coldblasthearth-n stage 12 draws 180 of 12176 vertices outside its footprint, up to 0.38 blocks beyond, bounds -3.03..4.03 0..3 -2..3",
           "iiex:furnace-coldblasthearth-n stage 13 draws 252 of 12416 vertices outside its footprint, up to 0.38 blocks beyond, bounds -3.03..4.03 0..3 -2..3",
-          "iiex:furnace-coldblasthearth-n formed draws 900 of 15360 vertices outside its footprint, up to 0.38 blocks beyond, bounds -3.11..4.11 0..3 -2..3",
+          "iiex:furnace-coldblasthearth-n formed draws 684 of 15360 vertices outside its footprint, up to 0.38 blocks beyond, bounds -3.09..4.09 0..3 -2..3",
         ]
       ),
       (
@@ -1978,8 +1972,11 @@ public class BlockLawGuards(ITestOutputHelper output) {
       (
         HollowFireFrontDrawn,
         [
-          "iiex:furnace-hollowfire-n stage 7 draws 1068 of 12728 vertices outside its footprint, up to 0.15 blocks beyond, bounds -1..2 0..3.06 0..2.15",
-          "iiex:furnace-hollowfire-n stage 8 draws 6120 of 20972 vertices outside its footprint, up to 0.23 blocks beyond, bounds -1.06..2.06 0..3.23 0..2.15",
+          "iiex:furnace-hollowfire-n stage 7 draws 1068 of 13300 vertices outside its footprint, up to 0.15 blocks beyond, bounds -1..2 0..3.06 0..2.15",
+          "iiex:furnace-hollowfire-n stage 8 draws 6120 of 21544 vertices outside its footprint, up to 0.23 blocks beyond, bounds -1.06..2.06 0..3.23 0..2.15",
+          "iiex:furnace-hollowfire-n refit iiex:flue stage 1 draws 6120 of 21736 vertices outside its footprint, up to 0.23 blocks beyond, bounds -1.06..2.06 0..3.23 0..2.15",
+          "iiex:furnace-hollowfire-n refit iiex:flue stage 2 draws 6120 of 23176 vertices outside its footprint, up to 0.23 blocks beyond, bounds -1.06..2.06 0..3.23 0..2.15",
+          "iiex:furnace-hollowfire-n refit iiex:flue stage 3 draws 6120 of 24088 vertices outside its footprint, up to 0.23 blocks beyond, bounds -1.06..2.06 0..3.23 0..2.15",
         ]
       ),
       (

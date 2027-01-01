@@ -8,6 +8,7 @@ using ExpandedLib.Helpers;
 using ExpandedLib.Industry.MechanicalPower;
 using ExpandedLib.Networks;
 using ExpandedLib.Registries;
+using IronIndustryExpanded.Items.Fasteners;
 using IronIndustryExpanded.Networks.Energy.Belts;
 using IronIndustryExpanded.Networks.Energy.Shafts.Gears;
 using Vintagestory.API.Client;
@@ -151,7 +152,7 @@ public partial class BlockCastIronShaft
   internal static ExBlockDef Assembled(ExBlockDef def) =>
     def.HandAssembly(
       "game:hammer-*",
-      "iiex:shaftkey",
+      ConstructionStage.AnyOfCode(FastenerItemDefinitions.KeyCodes("iiex")),
       1,
       perFit: 1,
       takeOff: "game:crowbar-*"
@@ -616,7 +617,7 @@ public partial class BlockCastIronShaft
 
   /// <summary>Adds the keys a gear fit spent to the cell's joint record, or takes keys out of it: the gears' keys
   /// return with the piece on a piece take-off and are lost with the block. Does nothing when the cell has no record;
-  /// taking more than the record holds empties it.</summary>
+  /// taking more than the record holds empties it. A record it begins holds shaft keys.</summary>
   /// <param name="world">The server world.</param>
   /// <param name="pos">The cell holding the gears.</param>
   /// <param name="delta">Keys to add when positive, to take out when negative.</param>
@@ -639,8 +640,10 @@ public partial class BlockCastIronShaft
         record.Joint = null;
     } else if (
         delta > 0
-        && HandAssemblySpec.Of(world.BlockAccessor.GetBlock(pos)) is { } spec
-        && world.GetItem(new AssetLocation(spec.Fastener)) is { } key
+        && world.GetItem(
+          new AssetLocation(FastenerItemDefinitions.KeyCodes("iiex")[0])
+        )
+          is { } key
       )
       record.Joint = new ItemStack(key, delta);
     record.Blockentity.MarkDirty(true);

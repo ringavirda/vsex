@@ -197,7 +197,8 @@ internal sealed class PlaceStep : ScenarioStep {
           local,
           o["complete"],
           o["materials"],
-          report
+          report,
+          (string?)o["refit"]
         )
       )
         yield return wait;

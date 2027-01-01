@@ -37,7 +37,7 @@ python3 -m unittest discover -s tools/workspace/tests                   # lane s
 ## CI and releases
 
 The workflows in `.github/workflows` run on pull requests, and on pushes to `dev`, that touch
-their paths: `lib.yml` (the framework and its samples), `mods.yml` (`iiex` and `bbm`), `tools.yml` (the
+their paths: `lib.yml` (the framework and its samples), `mods.yml` (`iiex`, `bbm`, `ppex` and `smex`), `tools.yml` (the
 command line and the .NET tools) and `wiki.yml` (the site). Game and .NET versions come from
 `versions.json`.
 
@@ -48,13 +48,15 @@ A pushed tag releases one product:
 | `lib/v<version>` | the `exlib` zip, the developer bundle and the four packages |
 | `iiex/v<version>` | the `iiex` zip |
 | `bbm/v<version>` | the `bbm` zip |
+| `ppex/v<version>` | the `ppex` zip |
+| `smex/v<version>` | the `smex` zip |
 | `tools/v<version>` | the `ExpandedLib.Verify` package |
 
 NuGet.org pushes happen only while the repository variable `NUGET_USER` is set.
 
 Before a mod build is handed out it is packed with `exmod pack`, which records it: the codes go into the
 files `exmod.json` `shippedCodes` names, and a snapshot of codes and saved keys goes into
-`mods/iiex/history/`. Commit both. `bbm` is recorded apart, in the files its own entry of `mods` names. The pack is refused while the version before is in no history, and
+`mods/iiex/history/`. Commit both. `bbm`, `ppex` and `smex` are each recorded apart, in the files their own entries of `mods` name. The pack is refused while the version before is in no history, and
 `exmod release` fails a mod whose history lacks a released or packed version (`exmod help pack`,
 `exmod help release`).
 

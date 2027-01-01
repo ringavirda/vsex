@@ -82,18 +82,20 @@ public class CastPipeRecipeDefinitions : IExRecipeDefProvider {
       // --- passthrough: a cast pipe segment wrapped in brick ---
       .Grid(r =>
           r.Name("Pipe Passthrough (Straight)")
-            .Pattern("BHB,BPB,B_B")
+            .Pattern("BHB,BPB,BMB")
             .Size(3, 3)
             .Ingredient("B", Brick(2))
+            .Ingredient("M", Mortar(2))
             .Ingredient("P", CastStraight(1))
             .Ingredient("H", Hammer)
             .OutputBlock("iiex:pipe-cast-passthrough-{brick}-ns")
         )
         .Grid(r =>
           r.Name("Pipe Passthrough (Bend)")
-            .Pattern("BPB,PHB,B_B")
+            .Pattern("BPB,PHB,BMB")
             .Size(3, 3)
             .Ingredient("B", Brick(2))
+            .Ingredient("M", Mortar(2))
             .Ingredient("P", CastStraight(1))
             .Ingredient("H", Hammer)
             .OutputBlock("iiex:pipe-cast-passthroughbend-{brick}-nw")

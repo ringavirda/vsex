@@ -42,8 +42,8 @@ public partial class BlockCrucibleFurnaceCore
         .MultiblockLayout(s =>
           s.Origin(-1, -3)
             .Core('C')
-            .Legend('#', VanillaCodes.Refractory)
-            .Legend('b', VanillaCodes.AnyBricks)
+            .Legend('#', IiexCodes.RefractoryBrick)
+            .Legend('b', IiexCodes.AnyBrick)
             .Legend('K', VanillaCodes.Sealing(BlockFacing.SOUTH))
             .Legend('C', IiexBlocks.FurnaceCruciblecore.Any)
             .Legend('H', IiexBlocks.FurnaceCruciblehearth.Any)

@@ -132,11 +132,11 @@ public partial class LedgerWindowTests(SharedIiex shared) {
 
   // Fails when the list drops a layout of the diagram, lists a layout twice, or selects no row.
   [Fact]
-  public void The_plain_bearing_diagram_lists_its_two_layouts_of_one_product_each() {
+  public void The_plain_bearing_diagram_lists_its_three_layouts_of_one_product_each() {
     using Opened open = Open(input: Bearing);
 
     Assert.Equal(
-      ["Bearing block pattern", "Plain bearing"],
+      ["Bearing block pattern", "Brass bush blank pattern", "Plain bearing"],
       open.Dialog.Makes.Select(row => StationListPane.RowText(row[0]))
     );
     Assert.All(open.Dialog.Makes, row => Assert.Single(row));
@@ -204,7 +204,7 @@ public partial class LedgerWindowTests(SharedIiex shared) {
     Assert.True(open.List.Count > 1);
 
     open.Put(Stack(Bearing));
-    Assert.Equal(2, open.List.Count);
+    Assert.Equal(3, open.List.Count);
     Assert.Equal(
       Stack(Bearing).GetName(),
       open.Composer.GetDynamicText("inputname").Text
@@ -928,13 +928,17 @@ public partial class LedgerWindowTests(SharedIiex shared) {
 
   private void AddBearings(Desk desk, int count) {
     desk.Open.Put(Stack(Bearing));
+    int row = desk
+      .Open.Dialog.Makes.Select(m => StationListPane.RowText(m[0]))
+      .ToList()
+      .IndexOf("Plain bearing");
     desk.Open.List.OnMouseDownOnElement(
       desk.Open.Rig.Api,
       new MouseEvent(
         (int)desk.Open.List.Bounds.absX + 50,
         (int)(
           desk.Open.List.Bounds.absY
-          + ElementBounds.scaled(StationListPane.CellHeight * 1.5)
+          + ElementBounds.scaled(StationListPane.CellHeight * (row + 0.5))
         )
       )
     );

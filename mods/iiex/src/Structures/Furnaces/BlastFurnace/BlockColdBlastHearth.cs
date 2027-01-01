@@ -257,15 +257,7 @@ public partial class BlockColdBlastHearth
         }
       )
       .Layout("iiex:furnace/coldblasthearth")
-      .FillerOffsets(
-        ClearTapFronts(
-          Footprint.Derive(
-            ColdBlastFurnaceLayout.Draw,
-            "iiex:furnace-coldblasthearth",
-            ColdBlastFurnaceLayout.Parts
-          )
-        )
-      )
+      .FillerOffsets(Footprint)
       .MultiblockLayout(ColdBlastFurnaceLayout.Draw)
       .Attribute(
         "multiblockOutlineVariant",
@@ -300,8 +292,7 @@ public partial class BlockColdBlastHearth
 
   /// <summary>Three layers of the 7x5 footprint, y up from the bottom stone: the bottom stone and the principal,
   /// the crucible's long walls with the slag notch west and the iron tap east, and the tuyere course with the
-  /// pipe ports north and south; 86 fillers and the principal. Blocks attach to every filler with no cell of the
-  /// footprint above it, except the two floor cells beside the principal and the six under the charge shaft.</summary>
+  /// pipe ports north and south; 86 fillers and the principal.</summary>
   internal static readonly IReadOnlyList<FillerCellSpec> Footprint =
     StructureFootprint.Layout(f =>
       f.Host('Y', NorthPort)
@@ -330,32 +321,17 @@ public partial class BlockColdBlastHearth
         .Layer(
           2,
           """
-          + + + Y + + +
-          + + # # # + +
-          + + . . . + +
-          + + # # # + +
-          + + + T + + +
+          # # # Y # # #
+          # # # # # # #
+          # # . . . # #
+          # # # # # # #
+          # # # T # # #
           """
         )
     );
 
-  // The slag notch at (-2, 1, 0) and the iron tap at (2, 1, 0) refuse the outer face their stream leaves by.
-  private static IReadOnlyList<FillerCellSpec> ClearTapFronts(
-    IReadOnlyList<FillerCellSpec> cells
-  ) =>
-    [
-      .. cells.Select(c =>
-        c is { Y: 1, Z: 0, X: -2 or 2 }
-          ? c with
-          {
-            AttachFaces = c.AttachFaces?.Replace(c.X < 0 ? "w" : "e", ""),
-          }
-          : c
-      ),
-    ];
-
   /// <summary>The part's own stack carries the colour its bottom stone was laid in, so placing it again lays the same
-  /// course. One band comes with it for each banded course of its foot, and one refractory brick for each lined face of its
+  /// course. One refractory brick comes with it for each lined face of its
   /// lined courses.</summary>
   public override ItemStack[] GetDrops(
     IWorldAccessor world,
@@ -373,58 +349,83 @@ public partial class BlockColdBlastHearth
       foreach (ItemStack drop in drops)
         if (drop.Block is BlockColdBlastHearth)
           drop.Attributes.SetString(BrickKey, brick);
-    drops = [.. drops, .. BlockBandedBrick.LiningDrops(world, pos)];
-    int bands = BandedCourses(world.BlockAccessor, pos).Count;
-    return
-      bands > 0
-      && world.GetItem(
-        new AssetLocation(CourseIrons.ItemCode(CourseIron.Band)!)
-      )
-        is { } band
-      ? [.. drops, new ItemStack(band, bands)]
-      : drops;
+    return [.. drops, .. BlockBandedBrick.LiningDrops(world, pos)];
   }
 
-  /// <summary>Breaks the part; on the server every banded course of its foot goes bare, bricks and pass-throughs,
-  /// whoever breaks it.</summary>
+  /// <summary>Sets the part; ironed courses it makes one keep one iron and drop the others, see
+  /// <see cref="PaidIron"/>.</summary>
+  public override bool DoPlaceBlock(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockSelection blockSel,
+    ItemStack byItemStack
+  ) =>
+    PaidIron.Place(
+      world,
+      blockSel.Position,
+      byPlayer,
+      () => base.DoPlaceBlock(world, byPlayer, blockSel, byItemStack),
+      WallCells(blockSel.Position)
+    );
+
+  /// <summary>Breaks the part; every banded course of its foot goes bare and drops its band, and a course of the wall over it that falls apart keeps one iron.</summary>
   public override void OnBlockBroken(
     IWorldAccessor world,
     BlockPos pos,
-    IPlayer byPlayer,
+    IPlayer? byPlayer,
     float dropQuantityMultiplier = 1f
+  ) =>
+    PaidIron.Break(
+      world,
+      pos,
+      byPlayer,
+      () => base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier),
+      WallCells(pos),
+      BandedFoot(world.BlockAccessor, pos)
+    );
+
+  /// <summary>As <see cref="OnBlockBroken"/>, in a blast.</summary>
+  public override void OnBlockExploded(
+    IWorldAccessor world,
+    BlockPos pos,
+    BlockPos explosionCenter,
+    EnumBlastType blastType,
+    string ignitedByPlayerUid
   ) {
-    List<List<BlockPos>> banded =
-      world.Side == EnumAppSide.Server
-        ? BandedCourses(world.BlockAccessor, pos)
-        : [];
-    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
-    if (world.BlockAccessor.GetBlock(pos).Id == Id)
-      return;
-    foreach (BlockPos at in banded.SelectMany(c => c)) {
-      if (
-        BrickUnhoop.Worn(world.BlockAccessor, at) == CourseIron.Band
-        && BrickUnhoop.Bare(world, at)
-      )
-        world.BlockAccessor.TriggerNeighbourBlockUpdate(at);
-    }
+    PaidIron.Explode(
+      world,
+      pos,
+      WallCells(pos),
+      BandedFoot(world.BlockAccessor, pos)
+    );
+    base.OnBlockExploded(
+      world,
+      pos,
+      explosionCenter,
+      blastType,
+      ignitedByPlayerUid
+    );
   }
 
-  // The courses of the foot that wear a band, on the part or on a brick of the wall.
-  private List<List<BlockPos>> BandedCourses(
-    IBlockAccessor blocks,
-    BlockPos pos
-  ) =>
-    [
-      .. Enumerable
-        .Range(0, ColdBlastHearthLayout.BandGroups)
-        .Select(y =>
-          ColdBlastCourse.Cells(
-            pos,
-            ExOrientation.AngleFromSide(Variant["side"]),
-            y
-          )
+  private IEnumerable<BlockPos> WallCells(BlockPos pos) =>
+    Enumerable
+      .Range(0, ColdBlastCourse.Heights)
+      .SelectMany(y =>
+        ColdBlastCourse.Cells(
+          pos,
+          ExOrientation.AngleFromSide(Variant["side"]),
+          y
         )
-        .Where(c => c.Any(p => BrickUnhoop.Worn(blocks, p) == CourseIron.Band)),
+      );
+
+  // The banded cells of the foot, on the part or on a brick of the wall.
+  private List<BlockPos> BandedFoot(IBlockAccessor blocks, BlockPos pos) =>
+    [
+      .. WallCells(pos)
+        .Where(p =>
+          p.Y < pos.Y + ColdBlastHearthLayout.BandGroups
+          && BrickUnhoop.Worn(blocks, p) == CourseIron.Band
+        ),
     ];
 
   /// <summary>The picked stack carries the colour the placed part was laid in.</summary>
@@ -552,13 +553,10 @@ public partial class BlockColdBlastHearth
       return ClickAnswer.Pass;
     Item iron = (Item)held.Itemstack.Collectible;
     IWorldAccessor world = click.World;
-    if (
-      !world.Claims.TryAccess(
-        click.Player,
-        click.ClickedCell,
-        EnumBlockAccessFlags.BuildOrBreak
-      )
-    )
+    IEnumerable<BlockPos> changed = iron is ItemHoop struck
+      ? ItemHoop.Changed(world, click.ClickedCell, struck.Thin)
+      : ItemBand.Changed(world, click.ClickedCell, ((ItemBand)iron).IsSmall);
+    if (!BrickUnhoop.MayChange(world, click.Player, changed))
       return ClickAnswer.Taken;
     bool creative =
       click.Player.WorldData.CurrentGameMode == EnumGameMode.Creative;
@@ -599,10 +597,12 @@ public partial class BlockColdBlastHearth
     Furnace(click) is { IsConstructed: false } furnace
     && furnace.IsChargeItem(click.Held)
     && !furnace.TakesHeld(click.Held)
+    && !click.PaysStage
       ? ClickAnswer.Refused("iiex-hearth-unbuilt")
       : ClickAnswer.Pass;
 
-  // A tap's cell is the tap's; every other cell of a built hearth swallows an empty hand.
+  // A tap's cell is the tap's; every other cell of a built hearth swallows an empty hand but for the build-outline
+  // gesture.
   private static ClickAnswer TapHole(StructureClick click) {
     if (Furnace(click) is not { IsConstructed: true } furnace)
       return ClickAnswer.Pass;
@@ -613,7 +613,9 @@ public partial class BlockColdBlastHearth
         CellSel(click.PrincipalSelection, click.ClickedCell),
         hole
       );
-    return click.Held == null ? ClickAnswer.Taken : ClickAnswer.Pass;
+    return click is { Held: null } and not { Shift: true, Ctrl: true }
+      ? ClickAnswer.Taken
+      : ClickAnswer.Pass;
   }
 
   private static ClickAnswer HeldBlock(StructureClick click) =>

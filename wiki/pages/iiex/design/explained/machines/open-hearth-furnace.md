@@ -1,151 +1,107 @@
 ---
 public: true
 mods: [iiex]
-stage: "Bulk steel"
-order: 620
+stage: "Steel"
+order: 1130
 ---
 
 # Open-hearth furnace
 
-An open-hearth furnace melts steel in a shallow bath under a flame of gas and air, each heated beforehand in a stack of hot
-brick. It is planned for the game and nothing of it is built or drawn yet, so this page has no render of the game's furnace. Not in the
-alpha.
-It is about the real one, how the regenerators worked and why a slow furnace came to overtake the
-[Bessemer converter](bessemer-converter.md). The steel line as a whole is in
-[steel in bulk](../practices/steel-line-siex.md), and the same brick in a blast-furnace stove is in
-[the Cowper stove](cowper-stove.md).
+A [puddling furnace](reverberatory-furnace.md) never gets hot enough to keep clean iron liquid, so its iron stiffens and has to be gathered by hand. The open-hearth furnace is the same low room of brick, with the flame passing over the metal, but it is so hot that the steel stays melted and can be poured. It isn't in the game yet. It belongs to the steel mod that is planned to follow this one, and we haven't drawn it. This page is about the real furnace, how it got that hot, and what we mean to keep of it.
 
-![Open-hearth furnaces still at work at Kryvyi Rih in 2012: the row of doors along the charging side, one lifted on its chains with the fire showing behind it, and a man at the foot of one door measuring the temperature of the heat.](images/explained-open-hearth-furnace-kryvyi-rih.jpg)
+![Open-hearth furnaces at Kryvyi Rih in 2012: a row of doors along the front, chains above them. Left of centre a glowing stream runs out below one door, one man crouching beside it and another standing to the right; a train of cars stands at the right.](images/explained-open-hearth-furnace-kryvyi-rih.jpg)
 
-![An open-hearth furnace in section, from a Czech encyclopedia of 1908, its arrows showing one direction of the flow. Two chambers of chequered brick at each end; the gas and air rise on the left through the ports at 1, sweep across the bath in the shallow dish, and leave at 2 down through the far chambers. At the next reversal every arrow turns round.](images/explained-open-hearth-furnace-otto.jpg)
+## A flame that was too cold
 
-## How the regenerators worked
+Steel has to be heated to nearly 1600 C before it is thin enough to cast well (Dichmann p. 2). An ordinary flame doesn't reach that. The air that feeds it comes in cold, and warming it uses up much of the heat. Gas burned with cold air stays "much under the height which is required for steel production" (Dichmann p. 3).
 
-Melting steel asks for more heat than a flame of ordinary fuel and cold air gives. Campbell calls regeneration necessary
-"because it is impracticable to obtain the necessary temperature in any other way" (Campbell p. 122), and Dichmann says the
-temperature of a gas flame with cold air is "much under the height which is required for steel production" (Dichmann p. 3).
-The answer is to catch the heat that would leave up the chimney and hand it back to the gas and air coming in.
+At the same time a great deal of heat went up the chimney unused. The Siemens brothers caught it in brick, and gave it back to the air and the gas on their way in. Their open hearth dates from 1861, six years after Bessemer's process (H-W p. 12). Campbell saw no way round it "because it is impracticable to obtain the necessary temperature in any other way" (Campbell p. 122).
 
-![Campbell's section, labelled here with the words of his own legend (Campbell p. 124, Fig. VIII-A). The chequer is drawn in only two of the four chambers, F and E2, a drafting shortcut. Gas rises through the hot brick of F, air through E; "no heat is produced until they meet in the port at O" (Campbell p. 122). The flame crosses the bath at K and goes down through E2 and F2, heating them. This furnace is Campbell's "bad type": the hearth sits on the arches of the chambers, always at a bright yellow heat and moving with every change (Campbell p. 125).](images/explained-open-hearth-furnace-section.jpg)
+## Heat kept in brick
 
-A chamber is a tall brick box filled with brick laid in open rows, so that gas can pass while touching a great deal of
-surface (Campbell p. 122). There are four: a gas chamber and an air chamber at each end (H-W p. 14; Dichmann p. 6). Waste gas
-going down through one pair gives them its heat; gas and air coming up through the other pair take it back. When the
-incoming brick has cooled, valves swap the two ends (Campbell p. 123), every 15 to 20 minutes, right up to the tap
-(H-W pp. 14-15).
+The brick stands in chambers, and it is laid with gaps, like a chequerboard, so that gas can pass through and touch as much of it as possible. This is called chequer brick. There are four chambers, one for gas and one for air at each end of the furnace (H-W p. 14).
 
-Each reversal starts from brick a little hotter than the last, so the flame is a little hotter too: "the action is
-cumulative" (Campbell p. 123). Nothing in the furnace stops this climbing except the people running it. The chambers were
-held about 1000 C (Campbell p. 123), with gas and air reaching about 1200 C and the flame about 1800 C (Dichmann pp. 113-119).
-The limit is "merely what the brickwork of the furnace will stand" (H-W pp. 14-15); pushed further, "the checkers melt
-and even the arches of the chambers threaten to sink" (Dichmann p. 117). The roof, of silica brick, was run until it had
-burned from 9 in. down to 3 in. (H-W pp. 16-18).
+![Campbell's section with his letters put into words. On the left, gas (blue) rises through chamber F and air (green) through chamber E; the two meet at O. The flame (red) crosses the bath K to the right and goes down through E2 and F2. Chequer brick is drawn in F and E2 only.](images/explained-open-hearth-furnace-section.jpg)
 
-![The idea at an earlier date, on an iron furnace rather than a steel one: Siemens's gas puddling furnace in Percy's book of 1864, Figs. 171 and 172 (Percy p. 683). Four chambers of open brickwork sit under the bed, gas regenerators nearest the front and air regenerators behind them. Reversal was by hand levers (Percy p. 684), and the saving was in the kind of fuel as well as the amount, since almost any carbonaceous matter would make a usable gas (Percy p. 684).](images/explained-open-hearth-furnace-percy.jpg)
+Gas and air come up through the hot brick at one end, each through its own chamber. They must not meet earlier than in the opening above the bath, the port, because that is where they catch fire. The flame sweeps over the metal and goes down at the other end, where it heats the brick of the other two chambers.
 
-A gas and an air chamber never share brick. The air chamber is the larger, at least 1 1/3 times the gas chamber, about 90
-cu ft of chamber for each ton of steel, 13 to 18 ft high on a 60 t furnace (H-W pp. 35-36). Campbell asks for at least 50 cu ft
-of chequer a ton, and twice that for the best results (Campbell p. 126). Chambers beneath the furnace worked
-quicker, but a breakout ran metal into the chequers and cracks leaked gas, so by 1909 they stood out at each end, below
-yard level (H-W p. 34). Vertical chambers were preferred to horizontal ones, because the hot gases rise by themselves and any
-cold patch evens itself out (Campbell p. 125).
+After a while the first pair has given away its heat, and the second pair is hot. Then a valve is thrown over, and everything runs the other way. This was done every 15 to 20 minutes until the steel was tapped (H-W pp. 14-15).
 
-![A furnace of 1909 with its chambers out of the way (H-W p. 10). Top, in plan: half the hearth with the charging side and tapping side marked, the gas and air ports, and the two chambers for one end led off through flues, each led out at its far end "to stack". Below, the gas chamber in section at yard level, separate from the furnace.](images/explained-open-hearth-furnace-harbison-plan.jpg)
+What comes in is now hotter than the last time, so the flame is hotter too, and it leaves the brick behind it hotter still. "Thus the action is cumulative" (Campbell p. 123). With both gas and air at about 1200 C, the flame came to about 1800 C (Dichmann pp. 113-119).
 
-Reversal was done at the valves. The ordinary butterfly valve had a casing with "three openings, one to the stack and one
-each to the two chambers" (H-W pp. 39-40). Campbell thought it poor: the flap is exposed to the incoming gas on one side
-and the products of combustion on the other, warps, and leaks gas straight into the chimney (Campbell p. 145). Gas and air were cut for the
-moment of the swap (Dichmann pp. 136-137).
+## The brick sets the limit
 
-![Campbell's better arrangement at Steelton (Campbell p. 145, Fig. VIII-H), in vertical section. C is the stack, D the main gas tube, E and E the branch tubes with their valves, F and F the gas chambers, H and H the gas-chamber flues to the reversing valve, and P and P the air chambers. L is the stack reversing valve for gas, M its reversing track and buggy, and N and N the water-cooled valve seats.](images/explained-open-hearth-furnace-valves.jpg)
+A furnace that gets hotter at every turn has to be held back by somebody. The limit is "merely what the brickwork of the furnace will stand" (H-W p. 15). If the melter went past it, "the checkers melt and even the arches of the chambers threaten to sink" (Dichmann p. 117).
 
-## The gas producer
+So he watched the roof through coloured glass. When the brick no longer stood out darker than the flame, it was burning (Dichmann pp. 129-130). Even with care it wore away. It was built about 23 cm thick, and it was used until some 8 cm were left (H-W pp. 16-18).
 
-The fuel for all this was gas, made next door from coal. A gas flame can be regulated at every moment, which a coal fire cannot
-(Dichmann p. 3), and it was not a rich gas: ordinary producer gas is "over 60 per cent" non-combustible
-(Campbell p. 123), and it carried about 130 BTU against 1000 to 1100 for natural gas (H-W p. 43). Hot regenerators made that good enough.
+In the furnace on Campbell's drawing the bath rests partly on the arches of the chambers. They glow bright yellow all the time and move with the heat, and he found a poorer foundation "difficult to conceive" (Campbell p. 125). If the bath broke through, the steel ran down into the chequer brick. By 1909 the chambers therefore stood outside, beyond the ends of the furnace (H-W p. 34).
 
-![A producer, Campbell's "water seal" type (Campbell p. 161, Fig. IX-A): a brick cylinder standing in a water trough, here 7 ft across and 10 ft 6 in. high. Air and a jet of steam come in beneath the grate, by the bent pipe at lower left. The air burns to carbonic acid in the hot layer, which is then reduced to carbonic oxide rising through the coal; the ash sinks into the water and can be drawn out without stopping the producer.](images/explained-open-hearth-furnace-producer.jpg)
+We want to build ours in this later form, with a gas chamber and an air chamber beyond each end, and the air chamber a third larger, which was the least they were given (H-W pp. 35-36).
 
-A producer is a shaft of burning fuel kept deliberately short of air (Campbell p. 161). Its bed was about 6 ft deep, in a
-casing 8 to 12 ft across and 10 to 15 ft high (H-W pp. 44-46). The steam "does not actually add to the calorific
-efficiency" but keeps the fire low enough that the coal does not clinker (H-W pp. 44-46). Bituminous gas coal was the usual
-fuel (H-W pp. 47-48); Dichmann's producers burned coal and lignite (Dichmann p. 21).
+## Turning the flame round
 
-![A whole plant in one drawing (Dichmann p. 5, Fig. 1A). Above, the furnace in section with its chambers and the chimney. Below, in plan, the row of producers, the gas main, the two reversing valves, the flue to the chimney, and the chambers and hearth. Dichmann lists these as the essential parts (Dichmann p. 6).](images/explained-open-hearth-furnace-plant.jpg)
+The valve that did this had a hard life. Its box had "three openings, one to the stack and one each to the two chambers, gas and air" (H-W p. 40), and a flap inside sent the gas one way or the other. One side of the flap was cooled by the fresh gas, and on the other side was waste gas that could be red hot. It warped, and then good gas leaked straight into the chimney (Campbell p. 145).
 
-## Why it overtook the converter
+![Reversing gear in vertical section: the stack C behind, the gas main D across the top, a branch with a valve E on each side, worked by levers, and below, the chambers F and P and the flues H to the reversing valve in the middle.](images/explained-open-hearth-furnace-valves.jpg)
 
-A converter makes heat from the metal itself. Its blow took 12 to 20 minutes in 1863 (Percy p. 823) and 7 to 12 by Campbell's time
-(Campbell pp. 102-108), and its charge had to be of narrow composition (Dichmann p. 3). An open hearth brought its own heat from
-outside, and that one fact gave it what the converter lacked. It could melt cold scrap and off-grade pig, which the converter
-could not (Dichmann p. 3). Its bath could be sampled over and over, so less metal was over-oxidised and more ingot came out of
-it (H-W pp. 13-14). Iron lost in the process was 1.1% against 2.6% (Dichmann p. 312). It was slow: on the same 20 t furnace,
-280 minutes on pig and scrap and 315 on scrap with coke (Dichmann pp. 253-254). But the slowness was what allowed a heat to be
-corrected.
+At Steelton in Pennsylvania the gas got separate valves instead, with seats cooled by water (Campbell p. 145).
 
-The Siemens brothers' furnace of 1861 came six years after Bessemer's process of 1855 (H-W p. 12), and they ran side by
-side for decades. Most steel makers, Campbell reports, believed Bessemer steel would do for buildings and highway bridges and wanted open-hearth steel for railway
-bridges, boilers and locomotive forgings (Campbell pp. 24-25); open-hearth steel was held the more reliable (Campbell pp. 14-15).
-In the United States the open hearth passed the Bessemer in tonnage in 1908 (H-W pp. 12-13).
+For the player this will be the main job at the furnace. A lever will turn the flame round, and if you leave it too long, the brick at the firing end runs out of heat and the melting slows down. Beside the lever there will be a throttle for the gas, one for the air, and a damper for the chimney.
 
-## Period basis, and what is the game's own
+## Gas made next door
 
-- Period: a gas chamber and an air chamber at each end, the air chamber at least 1 1/3 times the gas chamber, standing clear of
-  the furnace (H-W pp. 14, 34, 35-36). The game plans four chambers outboard of the hearth, the air chamber a third larger, and
-  gas and air never sharing brick.
-- Period: a wood fire in one set of chambers until dull red, and gas only after that; cold producer gas can explode (H-W p. 14,
-  Campbell p. 122, Dichmann p. 138). The game plans the same start, with fuel laid in one end's chambers.
-- Period: gas admitted through throttles, raised as the charge melts and held at the end (H-W pp. 39-40, Dichmann pp. 129-130),
-  and the stack set by a damper (H-W p. 41). The game plans a gas throttle, an air throttle and a stack damper beside the reversing lever.
-- Period: acid practice removes only carbon, silicon and manganese (H-W p. 50), and its slag runs "somewhat under 10 per cent."
-  of the charge (H-W pp. 62-63). The game plans acid practice, no flux, 10% slag.
-- Period: a charge without carbon "cannot boil" (Dichmann p. 206), and all-scrap heats worked with coke or anthracite on the
-  bottom (Dichmann pp. 253-254). The game plans a carbon floor on the charge, with coke laid under the scrap counted toward it.
-- Period: the producer took air and steam low in the fire, the steam to keep the bed down (H-W pp. 44-46, Campbell p. 161). The game plans a
-  producer fed by a steam jet from the boiler main, so that no boiler means no producer gas and no open hearth. That the jet itself
-  draws the air in is the game's reading; the books have the air blown and the steam admitted.
-- The game's own: the furnace is blown. In most real furnaces the air came up through the chambers by its own buoyancy, the gas under
-  producer pressure, with a fan on old furnaces whose chequers had choked (Dichmann pp. 7-16). In the game's heat sum natural draught cannot
-  reach steel's line, so both are driven.
-- The game's own: the regenerators are read through the same preheat term as a hot-blast stove, capped at the stove's limit, with no
-  separate model of the brick. See [hot blast](../practices/hot-blast.md).
-- The game's own: the interval between reversals grows with the chambers' built volume, a simple rule the books do not state.
-- The game's own: scrap has no fixed share. Past the carbon floor it costs only time, because the flame keeps the bath hot while cold scrap
-  melts. In the real furnace, charge makeup was a matter of chemistry and judgement (H-W pp. 51-55).
-- The game's own: nitrogen is a grade and not a number, and Bessemer steel is barred from the pressure parts by rule. Most steel makers of the period
-  wanted open-hearth steel for boilers (Campbell pp. 24-25), a preference and not a rule.
-- The game's own: producer gas is never stored and goes straight down its pipe, and the producer's tar is not modelled, so bituminous and
-  lignite beds make the same clean gas.
+The furnace burned gas, which was made beside it in a producer, a tall brick shaft with a thick bed of burning coal that never got enough air. The coal burns only halfway in it, and what comes out at the top can still burn.
 
-## The numbers
+![A gas producer in two sections. A brick shaft, 7 ft across and 10 ft 6 in high, stands in a trough of water; gas leaves at the top. On the left a bent pipe comes in under the grate; on the right a pointed hood stands in the middle of the foot.](images/explained-open-hearth-furnace-producer.jpg)
 
-Every game value is planned, none is built. Heat size and duration are set against the converter, not scaled from period tonnage (see
-[the scaling page](../../foundations/how-we-scale.md) and [scale and units](../../foundations/scale-and-units.md)).
+This one is about 2 m wide and 3 m high. The water closes off its foot, so the ashes could be taken out while it worked (Campbell p. 161).
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Heat size | 65 to 90 t for the usual 60 t furnace (H-W p. 16) | The game's own, four times the converter | Planned 24,000 u |
-| Length of a heat | 280 to 315 minutes (Dichmann pp. 253-254) | The game's own, set by rhythm against the converter | Planned about 54 minutes working, about 60 a cycle |
-| Reversal | Every 15 to 20 minutes (H-W pp. 14-15); at least twice an hour (Campbell p. 145) | The game's own | Planned 300 s at the smallest chambers, longer as they grow |
-| Chambers, air to gas | At least 1 1/3 to 1 (H-W pp. 35-36) | The rule at face value | Planned air chamber a third larger |
-| Preheat | Chambers about 1000 C (Campbell p. 123), gas and air about 1200 C (Dichmann pp. 113-119) | The hot-blast stove's cap, shared | Planned 1240 C |
-| Heat at the bath | Flame about 1800 C (Dichmann pp. 113-119) | The game's own heat sum | Planned 2072 C on hot gas and air; 1645 C on cold air |
-| Slag | "somewhat under 10 per cent." of the charge (H-W pp. 62-63) | The figure at face value | Planned 10% |
-| Scrap in the charge | 25% abroad, 50 to 75% in the United States (H-W pp. 51-55); 70% typical (Dichmann p. 187) | No fixed share | Planned carbon floor, no scrap limit |
-| Gas and air draw | None given | The game's own | Planned 24 L/s each at full throttle |
+It was poor gas. More than 60 percent of it doesn't burn at all (Campbell p. 123), and only the hot chambers made it good enough for steel. A little steam was blown in with the air. It "does not actually add to the calorific efficiency" (H-W p. 46), but it keeps the coal bed cooler, so that the ash doesn't bake into lumps.
 
-## Open, and what you can tell us
+Our producer will take its steam from your boiler. The gas won't be stored, so the producer has to work for as long as the furnace does.
 
-The books used here give chamber volumes and reversal intervals, but not a rule joining them, and the game's lengthening of the
-interval with the chambers is a guess at that relationship. If you know a source that ties the interval to the size of the chequer,
-or how often an early furnace of the 1860s was reversed, we would like to read it.
+## Lighting it
+
+Producer gas hardly burns in a cold furnace, and trying it could end in "serious explosions" (Campbell p. 122). So a wood fire was lit first and kept up until the brick in the chambers glowed dull red (H-W p. 14). Only then was the gas let in.
+
+Ours will be started the same way, with a fire laid in the chambers at one end.
+
+## Why did the slower furnace win?
+
+A [Bessemer converter](bessemer-converter.md) blew its iron to steel in 7 to 12 minutes (Campbell p. 102). A good charge in the open hearth took three to four hours only to melt. Then came the boil, when the carbon burns out and bubbles up through the bath, and that took about an hour more (Dichmann p. 248).
+
+But the converter has no fire of its own. It lives on what burns in the iron, so it can only take pig iron of the right kind and has little heat to spare for anything cold. The open hearth gets its heat from outside. It could use the other kinds of pig iron, and scrap of every sort (Dichmann p. 3). One usual charge was 30 percent pig iron and 70 percent scrap (Dichmann pp. 187-188).
+
+And there was time to look. The melter took a sample from the bath, saw how far the carbon had gone, and could still put it right (H-W pp. 13-14).
+
+Most steel makers thought Bessemer steel good enough for buildings and road bridges. For railway bridges, boilers and locomotive forgings they wanted open-hearth steel (Campbell p. 24). In 1908 the United States made more steel in open hearths than in converters for the first time (H-W pp. 12-13).
+
+We want both in the steel mod. The converter will be quick and need you beside it the whole time. The open hearth will be one long heat that you come back to, and its steel is the one that boilers of the highest pressure will ask for.
+
+## Scrap and the carbon it needs
+
+A charge can't be scrap alone, though. The boil stirs the bath, and a bath that lies still takes up heat only slowly from the flame above it (Dichmann pp. 4-5). For a boil there has to be enough carbon in it (Dichmann p. 206). It came from the pig iron, or from coke put in with the scrap (Dichmann pp. 253-254).
+
+This is how we mean to do it too. Failed castings, cut ends and worn parts will go in through the doors, with pig iron or some coke for the carbon. Beyond that there will be no limit on scrap. A cold load will only take longer to melt.
+
+## What we will do differently
+
+In most real furnaces the hot air rose through the chambers by itself, and a fan was added only on old ones whose brick had choked (Dichmann pp. 7-16). Ours will need a blower. When we worked it out with the way the game reckons heat, a furnace on chimney draught alone never got hot enough to melt its charge.
+
+Lime is left out. Many furnaces used it to clean phosphorus out of the iron. Ours will have the older bottom of sand, called acid, which takes out carbon, silicon and manganese and nothing else (H-W p. 50).
+
+## The real furnace in figures
+
+| | Real open-hearth furnaces |
+|---|---|
+| **Steel in one heat** | 60 to 90 t in the usual size (H-W p. 16) |
+| **Time for one heat** | 4 h 40 min to 5 h 15 min for 20 t (Dichmann p. 254) |
+| **Turning the flame round** | every 15 to 20 minutes (H-W pp. 14-15) |
+
+What happened to the steel after it was tapped is in [the steel line](../practices/steel-line-siex.md). The same hot brick also served the blast furnace, in [the Cowper stove](cowper-stove.md).
 
 ## Picture credits
 
 - [Prace na martinske peci](https://commons.wikimedia.org/wiki/File:Pr%C3%A1ce_na_martinsk%C3%A9_peci.jpg): Viktor Macha, 2012, CC BY-SA 4.0.
-- [Siemens-Martin furnace, longitudinal section](https://commons.wikimedia.org/wiki/File:Siemens-Martin_furnace_%E2%80%93_longitudinal_section,_Otto%27s_Encyclopedia.jpg): Otto's Encyclopedia (Ottuv slovnik naucny, 1908), public domain.
-- Figs. VIII-A, VIII-H and IX-A: Campbell, The Manufacture and Properties of Iron and Steel, pp. 124, 145 and 161, [Library page](/library/manufactureprop00camprich/). The labels and arrows on Fig. VIII-A were drawn for this site from Campbell pp. 122-123.
-- Figs. 171 and 172: Percy, Metallurgy: Iron and Steel, p. 683, [Library page](/library/metallurgyartex02percgoog/).
-- The plate Modern Open Hearth Furnace: H-W p. 10, [Library page](/library/astudyopenheart00compgoog/).
-- Fig. 1A: Dichmann, The Basic Open-Hearth Steel Process, p. 5, [Library page](/library/basicopenhearths00dichrich/).
+- Figs. VIII-A, VIII-H and IX-A: Campbell, The Manufacture and Properties of Iron and Steel, p. 124, p. 145 and p. 161, [Library page](/library/manufactureprop00camprich/). The labels and arrows on Fig. VIII-A were drawn for this site from Campbell pp. 122-123.

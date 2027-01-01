@@ -50,7 +50,7 @@ public class KilnBuildTests {
     Assert.Equal(output, (string)recipe["output"]!["code"]!);
     Assert.Equal(brick, (string)Ingredient(recipe, "B")["code"]!);
     Assert.Equal(2, (int)Ingredient(recipe, "B")["quantity"]!);
-    Assert.Equal("iiex:trowel-*", (string)Ingredient(recipe, "T")["code"]!);
+    Assert.Single((JObject)recipe["ingredients"]!);
   }
 
   // Fails when the eye is paid in plate: the frame and door castings and the three nails are then not its ingredients.

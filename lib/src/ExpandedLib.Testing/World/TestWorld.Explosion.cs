@@ -12,13 +12,19 @@ public sealed partial class TestWorld {
 
   /// <summary>The bulk accessor <see cref="World"/> hands out: its <c>SetBlock</c> is held back
   /// until <c>Commit</c>, as the engine's is, so a block reads as it was while an explosion walks
-  /// its drops.</summary>
+  /// its drops; <c>GetStagedBlockId(BlockPos)</c> answers what the cell will hold.</summary>
   private IBulkBlockAccessor BuildBulkAccessor() {
     var pending = new List<(int Id, BlockPos Pos)>();
     var a = Made<IBulkBlockAccessor>();
     StubBlockReads(a);
     a.When(x => x.SetBlock(Arg.Any<int>(), Arg.Any<BlockPos>()))
       .Do(ci => pending.Add((ci.ArgAt<int>(0), ci.ArgAt<BlockPos>(1).Copy())));
+    a.GetStagedBlockId(Arg.Any<BlockPos>())
+      .Returns(ci => {
+        BlockPos at = ci.ArgAt<BlockPos>(0);
+        int staged = pending.FindLastIndex(p => p.Pos.Equals(at));
+        return staged < 0 ? ReadBlock(at).Id : pending[staged].Id;
+      });
     a.When(x => x.Commit())
       .Do(_ => {
         foreach (var (id, pos) in pending)

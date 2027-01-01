@@ -56,7 +56,7 @@ internal static class MovingBoxes {
     LayoutAsset layout = BlockLayouts.Of(principal)!;
 
     foreach (LayoutMovingPart part in parts) {
-      if (layout.StageOf(part) > built)
+      if (!StagePoint.Reached(layout.StageOf(part), built))
         continue;
       if (
         part.Control is { } id

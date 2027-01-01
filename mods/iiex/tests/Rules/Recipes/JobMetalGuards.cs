@@ -77,8 +77,6 @@ public class JobMetalGuards(IiexWorld shared) : IClassFixture<IiexWorld> {
 
   // Job to why it may break the law.
   private static readonly Dictionary<string, string> Known = new() {
-    ["iiex:shear/smallsquare-shaftkey"] =
-      "a 12 u square shears into two keys of 12 u each; no furnace takes either",
     ["iiex:workbench-vice/rolling-mill-nut-plate"] = BitReason,
     ["iiex:workbench-vice/rolling-mill-screw-box"] = BitReason,
     ["iiex:castanvil-horn/band"] = ForgedReason,

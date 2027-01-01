@@ -1,138 +1,95 @@
 ---
 public: true
 mods: [iiex]
-stage: "The workshop"
-order: 40
+stage: "Fuel, brick and chimneys"
+order: 330
 ---
 
 # Brick, lime and mortar
 
-Every furnace, boiler setting and kiln of the period was a wall built around a fire. What the wall was made of, and what
-held it together, decided how long the fire could be kept in. How the game's furnaces take their heat is in the
-[furnaces and heat guide](/preview/iiex/mechanics/furnaces-and-heat/). This page is about the brick itself, the mortar
-between the bricks, and how much of that the game keeps.
+Every furnace in this mod is a brick wall around a fire, and so was every real one. You carry two kinds of brick for it, and the dearer kind goes only on the inside. This page is about why a furnace needs two kinds, what holds the bricks together, and how much of that the game keeps. How a part is put up brick by brick is told in [Building in Stages](/current/iiex/guide/building/).
 
-![Lime kilns at Twyford Waterworks, built in 1930: brick cones and stacks with iron bands round them. Brick stands heat and compression and has no strength in tension. A kiln that heats and cools pulls itself apart unless it is hooped, as the Sten kiln Percy describes was, its fire-brick interior and common-brick shell "braced with strong iron hoops" (Percy p. 371).](images/explained-brick-and-mortar-limekilns.jpg)
+![A charcoal blast furnace cut open (Overman p. 153, Fig. 52), with labels added from his account of building one. The thin light wall round the hollow is the lining, and nearly everything else is rough stone.](images/explained-brick-and-mortar-furnace.jpg)
 
-![A charcoal blast furnace in section, from Overman (Overman p. 153, Fig. 52), labelled from his account of building one (Overman p. 156). Three kinds of masonry in one furnace, each with a different mortar: the lining in fire brick and fire clay, the stack in rough stone with a weak mortar that is mostly coarse sand, and iron binders running through open channels that let the damp out of the wall.](images/explained-brick-and-mortar-furnace.jpg)
+## It isn't the heat that ruins a furnace
 
-## What a fire brick is
+Clay and sand hardly melt in any fire a furnace can make, so it would seem easy to make a brick that lasts. Overman, who built furnaces, opens his chapter on bricks by saying that heat is the wrong thing to blame: "It is not heat which destroys our furnace hearth or lining" (Overman p. 452). What destroys it is the stuff that is being melted. Ash, lime and the rust of iron all join with the clay of a brick, and what they make together melts much sooner than the clay did. So the brick is slowly dissolved by the slag that runs down it.
 
-Overman opens his chapter on the subject by saying the obvious explanation is wrong: "It is not heat which destroys our
-furnace hearth or lining" (Overman p. 452). The chemical affinity of what is melted for what it is melted in does the
-damage. Silica and alumina are each infusible, and either melts readily once potash, soda or the oxides of iron and
-manganese get at it (Overman p. 452). The most refractory materials are the silicates of alumina, and common fire-clay
-ranks first among them (Overman p. 453).
+That is why a furnace wants a special brick, and why the brick is made of fire clay, which is clay with as little as possible in it that would melt. The good kind was as hard as stone and was found with the coal. It was ground under heavy iron wheels, and to test it you needed only a smith. He kept a small piece in the hottest part of his forge for an hour or two, and if it stayed white and didn't turn glassy, it was good (Overman p. 455).
 
-A fire brick is made as an ordinary brick is, except that the clay is prepared with more care (Overman p. 454). Clay of a
-stony kind was ground under iron edge-wheels, driven by steam or a horse (Overman p. 455). The test of a clay needed only
-a smith: an hour or two in the strongest heat of a forge, and if the piece stayed white and did not glaze it was fire-proof
-(Overman p. 455).
+The base game has this brick already. Its refractory brick is made of fire clay too, with crushed quartz and bauxite in it, and we took it as the nearest thing to the fire brick of the books. It comes in three tiers, and tier 1 is enough for every furnace you can build in the mod today. We chose tier 1 because it is the easiest to get. A better tier fits as well, but you never have to look for one.
 
-![Fire bricks made to fit, from a boilerman's handbook (Hawkins p. 236, Fig. 106). The plain brick is 9 by 4 1/2 by 2 1/2 inches, and the others are shaped to turn a circle, an angle, a jamb or an arch (Hawkins p. 237). A furnace is a curved inner surface, and a shaped brick closes it with thin joints where a square brick would need wedges of mortar.](images/explained-brick-and-mortar-shapes.jpg)
+## Good brick only where the fire is
 
-A good fire brick was expected to stand the highest temperatures for a long time without fusing, to take sudden changes
-of temperature, and to resist melted copper or iron slag (Hawkins p. 237). The slag is the hard part, for the reason
-Overman gives. Where the chemistry mattered most, the lining was chosen for it: the Bessemer vessel and its ladle were
-lined with ganister (Bessemer p. 203).
+Fire brick cost more than common brick, so nobody built a whole furnace of it. A handbook for boiler rooms gives the rule in one line: fire brick in every part "exposed to the hot gases", and common brick for the walls, the foundations and the backing (Hawkins p. 236). Even in the fireplace of a boiler the good brick was only about 23 cm thick, and further along, where the gases had cooled a little, half of that (Hawkins pp. 236-237).
 
-## Why two kinds of brick, and two kinds of joint
+Overman's furnace in the first picture is built in the same way. The lining is a thin shell, and the great mass of stone around it only has to stand there. When fire brick was too dear or couldn't be had, he used a white, fine-grained sandstone for the shell (Overman p. 156).
 
-![A boiler setting's wall in section, drawn from Hawkins pp. 236-237. Fire brick goes only where the fire or the hot gases reach, 9 inches of it in the fireplace and 4 1/2 behind the bridge wall. Common brick does the rest. The two are laid differently: thin fire-clay joints on the hot side, ordinary mortar on the other, the common bricks soaked first (Hawkins p. 241). The proportions are the drawing's.](images/explained-brick-and-mortar-wall.png)
+::shape{file="furnace/cupolahearth.json" views="iso" selective="Stage1/SideN0,Stage1/SideN02,Stage1/SideW0,Stage1/SideW02,Stage1/SideS0,Stage1/SideS02,Stage1/Floor,Stage2/SideW12,Stage3/*,Stage4/*,Stage5/*,Stage6/TuyereBrickW,Stage6/TuyereWRiveted/*,Stage7/*,RoundY0/CornerNW0,RoundY0/CornerSW0,RoundY1/CornerNW1,RoundY1/CornerSW1,RoundY2/CornerNW2,RoundY2/CornerSW2,PlateRound/PlateW,LinedCourse1/SideN1,LinedCourse1/SideW1,LinedCourse1/NWCube1,LinedCourse1/SWCube1,LinedCourse2/SideN2,LinedCourse2/SideS2,LinedCourse2/NWCube2,LinedCourse2/SWCube2,LinedIronTap/*,LinedTuyeres/Tw*" title="The hearth of the cupola in the game, cut open. The dark brick is common brick, and the light brick around the hollow is the lining."}
 
-Fire brick went only where it had to. Hawkins wants it wherever hot gases touch the
-setting and common brick for the walls, foundations and backing (Hawkins p. 236). A lining is tied into the common
-brick unless it is thick enough to stand alone (Hawkins p. 236).
+Our furnaces follow this rule, and you meet it as the lining. You build the walls of a [cupola](../machines/cupola.md) or of the hearth of a [blast furnace](../machines/blast-furnace.md) in common brick of any color. Then you take a trowel and cover the inside with refractory brick. One click does a whole layer. The furnace doesn't run until the inside is covered.
 
-Lime mortar cannot go in the hot face. It is held together by carbonate of lime, which is exactly what a kiln takes apart,
-and lime is one of the bases that attack the clay of a brick (Overman p. 452). So a fire brick is laid in fire clay, "quite
-unlike the ordinary mortar which is most suitable for common brick" (Hawkins p. 237), and the joints are "as thin as
-possible" (Hawkins p. 237).
+It saves you a lot of the good brick. The tower of the blast furnace can be built with 56 blocks of refractory brick round the hollow, which take 224 bricks. If you build those in common brick and line them, 96 refractory bricks are enough.
 
-Clay alone does not do either. Pure fire clay cracks in drying and leaves spaces, so it was mixed with fine sand, not
-because the sand resists the heat but because the mix shrinks less. Better still was fire clay with finely pounded blast
-furnace cinder (Overman pp. 457-458). For a furnace lining Overman asks for fire clay with some sand or a little of the
-riddlings from the ore yard (Overman p. 156). The mortar may be more fusible than the brick, since it is "a kind of
-solder between one stone and another" (Overman p. 457).
+## Bricks that are cut to fit
 
-Sometimes lime was kept out for a different reason. In a wood-charring oven the acetic acid of the wood dissolves the lime
-and leaves only sand in the joints, so Overman would use loam with coal tar or sea salt (Overman p. 111).
+A furnace is round inside, and a brick is square. If you lay square bricks in a circle, the joints open like a fan, and the gap has to be filled with mortar. It was better to change the brick, so fire bricks were made for a circle, a corner, the side of a door or an arch (Hawkins p. 237), and Overman's came from the mould with the right slant for the furnace (Overman p. 156).
 
-## How lime becomes mortar and turns back to stone
+![Fire bricks of different shapes (Hawkins p. 236, Fig. 106). The numbers are inches. The second from the left is the plain brick, about 23 cm long, and the others close a curve or a corner.](images/explained-brick-and-mortar-shapes.jpg)
 
-![The round trip, from Gillmore pp. 67 and 70. Limestone is burnt to quicklime, which takes water violently and falls to a powder about three and a half times its bulk. As a paste with sand it goes in the wall, and there it slowly takes carbonic acid back out of the air and becomes carbonate of lime again. Mortar is limestone taken apart so that it can be put back together in the shape of the joint.](images/explained-brick-and-mortar-lime-cycle.png)
+We have no such bricks. The cupola in the picture above is square inside, so there is nothing to turn, and where a part has an arch or a door, its stages take the same plain brick as the rest.
 
-![A perpetual kiln of the kind used in Maryland and Virginia (Gillmore p. 128, Fig. 11), 24 ft 6 in high. Layers of stone no thicker than six inches went in with coal, and burnt stone was drawn out at the bottom two or three times in twenty-four hours while raw stone and coal were added at the top. Some of the stone came out overburnt and some underburnt, a defect for which Gillmore knew no easy remedy short of a different kiln (Gillmore p. 128).](images/explained-brick-and-mortar-kiln.jpg)
+## Two walls, two mortars
 
-Fat lime on its own shrinks too much to be used as mortar, so it takes a large dose of sand (Gillmore p. 70). It will not
-harden under water or in a damp place shut off from the air (Gillmore p. 70); for that work Gillmore turns to hydraulic
-limes and cements. He keeps the word mortar for sand and a paste of the cementing substance alone (Gillmore p. 175).
+The common brick and the fire brick weren't only different bricks. They were also laid in different mortar.
 
-Slaking was a skilled step that workmen were apt to spoil. Too much water makes the lime semi-fluid and hurts its binding
-power, and adding more once it has started chills it and leaves it lumpy (Gillmore p. 180). The vessel was covered up with
-boards or canvas, or with the sand that would go into the mortar afterwards (Gillmore p. 180).
+Common brick is laid in lime mortar, which goes hard because the lime in it turns back to stone. A limekiln does the opposite and takes that stone apart with heat. So lime mortar on the hot side of a furnace would be burned back to what it was before, and lime is also one of the things that eat into the brick beside it (Overman p. 452).
 
-Water matters in the wall as well. A dry brick absorbs a pound of water, taking from the mortar what the mortar needs to
-set, so bricks were well soaked before they were laid; and steam softens mortar faster than water does (Hawkins p. 241).
-A boiler setting was left to stand before any fire reached it, for the same reason (Hawkins p. 28): the
-[Cornish boiler page](../machines/cornish-boiler.md) gives the schedule.
+Fire brick was therefore laid in fire clay, which Hawkins calls "quite unlike the ordinary mortar" (Hawkins p. 237). He wanted these joints "as thin as possible". Clay alone had a fault of its own, though: it cracks as it dries and leaves holes. Fine sand helped, because the mixture shrinks less, and the best mortar of all was fire clay with pounded slag from the furnace (Overman pp. 457-458). It was no harm if this melted a little sooner than the brick. The mortar was meant to be "a kind of solder between one stone and another" (Overman p. 457).
 
-![A horse-driven mortar mill (Gillmore p. 193, Fig. 33). The horse walks a circle of 20 ft radius and draws a wheel round a trench 7 ft 6 in from the centre. The ring between the central drum and the trench is a reservoir for the slaked lime of sixteen casks, and movable partitions divide it in sixteen so that the labourer need not measure the paste (Gillmore p. 193). At Key West a mill's mortar was much better than hand mixing, which left coarse sand "woolly" under the trowel (Gillmore p. 198).](images/explained-brick-and-mortar-mill.jpg)
+The rough stone outside had a third kind, which was weak on purpose. Overman wanted little mortar there and mostly coarse sand in it, and he left open channels through the stone, so that the steam from the wet wall could get out (Overman p. 156).
 
-## Period basis, and what is the game's own
+The game has only one mortar. The base game's mortar lays every brick there is, and we use it for the lining too. You still meet fire clay, but as a lining for the [canals](../machines/molten-canals.md) that carry melted iron.
 
-- Period: common brick for the walls and fire brick only where the fire or the hot gases reach (Hawkins p. 236). The game
-  follows it. A furnace has refractory brick where a wall faces the fire and common brick behind, and the planned coke oven is
-  built the same way.
-- Period: a lining's chemistry decided its life, and ganister lined the Bessemer vessel (Overman p. 452, Bessemer p. 203).
-  The game plans to care about the lining's kind where the brick is a reagent, in the converter, the open hearth and the ladle. In a
-  blast furnace, cupola, coke oven, crucible furnace or puddling furnace the brick is an enclosure, and the first
-  refractory tier or any better one serves.
-- Period: lime burnt in a kiln, slaked with water and mixed with sand (Gillmore pp. 67, 70, 180). The base game keeps this
-  chain whole: lime is cooked to quicklime, the quicklime slaked in a barrel, and the slaked lime stirred with sand for
-  mortar. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- Period: cinder pounded into a refractory mortar (Overman p. 458). The game plans powdered slag in place of the sand at
-  the edge-runner mill. Mortar mills are period (Gillmore p. 193); the mill's mortar recipe is planned, and the mortar made
-  today comes from the barrel.
-- Planned for Alpha 2: a brick kiln of the mod's own, for players who build in quantity. Raw bricks are still made in the crafting
-  grid.
-- Period: bricks laid by a mason with a trowel. The game has an iron trowel for the masonry steps of a build. No book at
-  hand covers the tool, and its form is the common one.
-- The game's own: one mortar is one mortar. Fire clay and lime mortar are not separate joints in a wall, so a fire brick
-  block takes the same mortar as a common one. Fire clay is a separate ingredient, in the canals and flasks that carry
-  metal.
-- The game's own: nothing cures. A wall is finished when it is laid, mortar does not need air or time, and no soaking,
-  shrinkage or frost touches it. A real wall stood for weeks first (Hawkins p. 28).
+## Stone, taken apart and put back
 
-## The numbers
+Lime mortar is an odd material when you follow it from the start. You heat limestone until a gas leaves it, and what remains is quicklime. Quicklime is greedy for water. If you pour water on it, it hisses, gets hot, bursts and falls to a fine powder that takes up about three and a half times the room (Gillmore p. 67). This is called slaking. Mixed with sand and laid in a wall, the slaked lime then takes the same gas back out of the air, bit by bit, and is limestone again (Gillmore p. 68).
 
-The brick counts are the base game's, kept as they stand (see [the scaling page](../../foundations/how-we-scale.md)), with
-block sizes from [scale and units](../../foundations/scale-and-units.md). "Planned" is in design and not yet built.
+![Three limekilns at the Twyford waterworks in England. The iron bands round the brick keep the kilns from cracking open as they heat and cool.](images/explained-brick-and-mortar-limekilns.jpg)
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| A fired brick item | 9 x 4 1/2 x 2 1/2 in, about 1.7 litres (Hawkins p. 237) | The game's own: a recipe item stands for the many bricks of a block's volume | Half a cubic metre of wall, about 300 period bricks; machine masonry planned at the same rate |
-| A refractory brick item | Same brick (Hawkins p. 237) | The game's own, twice the bricks per block of fired brick | A quarter of a cubic metre of wall; machine masonry planned at the same rate |
-| Mortar per wall | No figure per brick in the books at hand | The game's own, the base game's recipe | 1 mortar with 8 bricks: 4 fired brick blocks, or 2 refractory |
-| Sand in mortar | 12 cu ft compacted sand, with 1 cask of cement and half a cask of lime, for 16 cu ft of brick mortar (Gillmore p. 205) | Not scaled; the base game's recipe | 1 L slaked lime and 1 sand make 4 mortar |
-| Slaking | Volume grows about 3.5 times (Gillmore p. 67) | The game's own | 4 quicklime and 1 L water make 4 L slaked lime |
-| Burning lime | No temperature in the books at hand | The base game's value, kept | 2 lime cook to 1 quicklime at 825 C |
-| Lining thickness | 9 in in the fireplace, 4 1/2 in behind the bridge wall (Hawkins pp. 236-237) | Not scaled; the drawings use whole voxels | Drawn per machine |
-| Trowel | None given | The game's own | 200 uses |
+The sand isn't there to make the lime go further. A paste of lime shrinks so much when it hardens that it is useless as mortar without a large share of sand (Gillmore p. 70). Slaking was easy to spoil as well. Workmen poured in too much water, which made the lime weak, or too little and then some more, which chilled it and left it full of lumps (Gillmore p. 180).
 
-## Open, and what you can tell us
+The base game has this whole chain, and we left it as it is. You cook lime to quicklime, slake it in a barrel and mix it with sand in a barrel, and you can't spoil any of it.
 
-The books at hand do not say how much mortar went to a thousand bricks. The closest figure is Gillmore's batch for a
-fort's brickwork (Gillmore p. 205), which does not count the bricks it laid. They also disagree a little on the hot-side
-joint: Hawkins says fire clay (Hawkins p. 237) and Overman that pure fire clay is not a good mortar (Overman p. 457). If you
-know a period source that counts mortar against brick, or what fire-clay mix a British furnace-builder actually used, we
-would like to read it.
+## A wall that needs no waiting
+
+The part that would surprise a real mason is how fast you're done. A mason soaked his common bricks before he laid them, because a dry brick drinks the water out of the mortar, and the mortar needs that water to set (Hawkins p. 241). Then came the waiting. A new boiler was to stand for two weeks before anybody lit a fire under it, if there was time for that. The first fire was kept very small for a whole day, and three days passed before it was allowed to make steam (Hawkins p. 28). A wall heated while its mortar was still green, or heated too suddenly, was easily damaged.
+
+In the game a wall is ready the moment you've laid it. You don't soak anything, nothing has to dry, and a new furnace can be lit at full fire at once. The lining doesn't get eaten away either, although this is what Overman's chapter begins with. The [page on the blast furnace](../machines/blast-furnace.md) tells why we left that out.
+
+What we did keep is the iron round the outside. Brick is strong when it is pressed and weak when it is pulled, and a hot wall pulls itself apart. You can see the bands on the limekilns above, and every layer of our blast furnace and cupola needs one before the furnace will run.
+
+## One brick for three hundred
+
+The number of bricks is nothing like the real one. We read a block as a cubic meter, and it would take about 600 real bricks to fill it. The base game asks for two common bricks a block, or four refractory ones, and we took over the same measure for the walls you lay yourself. So each common brick in your hand stands for about three hundred real ones.
+
+| | Real | In the game |
+|---|---|---|
+| **Size of a brick** | about 23 x 11 x 6 cm (Hawkins p. 237) | an item, half a block of wall or a quarter |
+| **Common brick in a cubic meter** | about 600 | 2 |
+| **Refractory brick in a cubic meter** | about 600 | 4 |
+| **Mortar on the hot side** | fire clay with sand or slag | the same mortar as everywhere |
+| **Mortar elsewhere** | lime and sand | lime and sand |
+| **Before the first fire** | two weeks (Hawkins p. 28) | nothing |
+| **Life of the lining** | until the slag has eaten it | no limit |
+
+## What comes after it
+
+A brick kiln is planned for the next alpha. It will fire more bricks at a time than the base game's kilns do.
 
 ## Picture credits
 
 - [Three lime kilns, Twyford Waterworks](https://commons.wikimedia.org/wiki/File:Three_lime_kilns,_Twyford_Waterworks,_from_the_north_(geograph_4996913).jpg): Christine Johnstone, CC BY-SA 2.0.
 - Section of a charcoal furnace, Fig. 52: Overman, The Manufacture of Iron, p. 153, [Library page](/library/manufactureofiro00overrich/), labelled for this site from p. 156.
 - Fire brick shapes, Fig. 106: Hawkins, Maxims and Instructions for the Boiler Room, p. 236, [Library page](/library/maximsinstructio00hawk/).
-- A boiler setting's wall: drawn for this page from Hawkins pp. 236-237 and 241.
-- The lime cycle: drawn for this page from Gillmore pp. 67 and 70.
-- Perpetual kiln, Fig. 11, and horse mortar mill, Fig. 33: Gillmore pp. 128 and 193, [Library page](/library/practicaltreatis00gillrich/).
+- The game's cupola hearth: the shape the mod ships.

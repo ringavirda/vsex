@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Testing;
@@ -277,6 +278,149 @@ public class SoundAssetGuards {
     }
     return dead;
   }
+
+  // A literal under the sounds folder, or a path given to a name that holds "Sound".
+  private static readonly Regex LooseSound = new(
+    """(?:\bnew\s+SoundAttributes\(\s*|\w*Sound\w*\s*=\s*)(?:new(?:\s+AssetLocation)?\s*\(\s*)?"(?<named>[^"{}\s]+/[^"{}\s]+)"|"(?<path>(?:[a-z]+:)?sounds/[^"{}\s]+)["]""",
+    RegexOptions.Compiled
+  );
+
+  private static readonly Regex CommentLine = new(
+    @"^\s*//.*$",
+    RegexOptions.Compiled | RegexOptions.Multiline
+  );
+
+  // Fails when a sound string in the sources or the assets of the library, iiex or bbm names no file.
+  [Fact]
+  public void Every_loose_sound_string_resolves_to_a_file() {
+    string lib = Path.Combine(RepoPaths.Root, "lib", "src");
+    string[] roots = [lib, RepoPaths.Mod("iiex"), RepoPaths.Mod("bbm")];
+    string[] Files(string root, string pattern) =>
+      [
+        .. Directory
+          .GetFiles(root, pattern, SearchOption.AllDirectories)
+          .Where(f =>
+            !Path.GetRelativePath(root, f)
+              .Split(Path.DirectorySeparatorChar)
+              .Any(d => d is "bin" or "obj" or "tests" or "lang" or "shapes")
+          ),
+      ];
+    string[] sources = [.. roots.SelectMany(r => Files(r, "*.cs"))];
+    string[] assets =
+    [
+      .. roots
+        .SelectMany(r => Files(r, "*.json"))
+        .Where(f => f.Replace('\\', '/').Contains("/assets/")),
+    ];
+    Premise.NotEmpty(sources, "sources");
+    Premise.NotEmpty(assets, "asset files");
+    var found = new List<string>();
+    int read = 0;
+    void Check(
+      string file,
+      IEnumerable<string> codes,
+      string domain,
+      bool whole
+    ) {
+      foreach (string code in codes) {
+        read++;
+        if (!Resolves(code, domain, whole))
+          found.Add($"{Path.GetRelativePath(RepoPaths.Root, file)}: {code}");
+      }
+    }
+    foreach (string file in sources)
+      Check(file, SourceSounds(File.ReadAllText(file)), "game", true);
+    foreach (string file in assets) {
+      string text = File.ReadAllText(file);
+      if (text.Contains("sound", StringComparison.OrdinalIgnoreCase))
+        Check(
+          file,
+          AssetSounds(JToken.Parse(text)),
+          file.Replace('\\', '/').Split("/assets/")[^1].Split('/')[0],
+          false
+        );
+    }
+
+    Assert.True(read > 0, "no sound string read");
+    Assert.True(found.Count == 0, string.Join("\n", found));
+  }
+
+  // The game puts sounds/ before the path of an asset's code and not of a source's; whole asks for it in the code.
+  private static bool Resolves(string code, string domain, bool whole) {
+    var location = AssetLocation.Create(code.TrimEnd('*'), domain);
+    if (whole && !location.Path.StartsWith("sounds/"))
+      return false;
+    string path = location.WithPathPrefixOnce("sounds/").Path;
+    string[] roots = location.Domain is "iiex" or "bbm"
+      ? [RepoPaths.Assets(location.Domain)]
+      : GameSounds();
+    return roots.Any(r => Exists(Path.Combine(r, path)));
+  }
+
+  // Fails when SourceSounds skips a literal under sounds/ or one a Sound is set to without that folder, or reads a comment
+  // or another string; or when AssetSounds skips a string under a key that holds "sound" at any depth or in any case.
+  [Fact]
+  [PlantedDefect(typeof(SoundAssetGuards), nameof(SourceSounds))]
+  [PlantedDefect(typeof(SoundAssetGuards), nameof(AssetSounds))]
+  public void A_loose_sound_string_is_read() {
+    IReadOnlyList<string> source = SourceSounds(
+      """
+      public const string Sound = "game:block/gravel";
+      // Sound = "game:block/comment";
+      Hit = new SoundAttributes(new AssetLocation("game:block/sand"), true),
+      Loop = new(
+        "game:sounds/effect/gone"
+      );
+      path.WithPathPrefixOnce("sounds/"); Texture = "game:block/metal";
+      """
+    );
+
+    Assert.Equal(
+      ["game:block/gravel", "game:block/sand", "game:sounds/effect/gone"],
+      source
+    );
+    Assert.All(source, code => Assert.False(Resolves(code, "game", true)));
+    Assert.True(Resolves("game:sounds/block/gravel", "game", true));
+    Assert.True(Resolves("game:block/gravel", "game", false));
+    Assert.False(Resolves("game:sound/block/sand", "game", false));
+    Assert.Equal(
+      ["game:sound/block/sand", "game:sounds/block/a", "block/b"],
+      AssetSounds(
+        JToken.Parse(
+          """{ "placeSound": "game:sound/block/sand", "texture": "game:block/x", "steps": [{ "openSoundByType": { "*": { "path": "game:sounds/block/a" } } }], "sounds": { "byTool": { "Axe": { "hit": "block/b" } } } }"""
+        )
+      )
+    );
+  }
+
+  /// <summary>The sound strings of one C# source: each literal under <c>sounds/</c>, and each path a name holding
+  /// <c>Sound</c> is set to. Comment lines are not read.</summary>
+  public static IReadOnlyList<string> SourceSounds(string source) =>
+    [
+      .. LooseSound
+        .Matches(CommentLine.Replace(source, ""))
+        .Select(m =>
+          m.Groups["path"].Success
+            ? m.Groups["path"].Value
+            : m.Groups["named"].Value
+        ),
+    ];
+
+  /// <summary>The strings of an asset under any key that holds <c>sound</c>, at any depth.</summary>
+  public static IReadOnlyList<string> AssetSounds(JToken asset) =>
+    [
+      .. asset
+        .SelectTokens("$..*")
+        .Where(t =>
+          t.Type == JTokenType.String
+          && t.AncestorsAndSelf()
+            .OfType<JProperty>()
+            .Any(p =>
+              p.Name.Contains("sound", StringComparison.OrdinalIgnoreCase)
+            )
+        )
+        .Select(t => (string)t!),
+    ];
 
   private static bool Exists(string stem) {
     string dir = Path.GetDirectoryName(stem)!;

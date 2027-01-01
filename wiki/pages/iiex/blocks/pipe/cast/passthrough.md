@@ -1,8 +1,7 @@
-A length of cast pipe set in masonry, for running a cast main straight through a
-wall without opening the run to build across it. It passes exactly as an ordinary cast straight
-segment does and never bursts; the masonry around it is only there to fill the wall.
+Cast pipe carries the air from your blower to your furnaces. For air it works no better than riveted pipe, because it's meant for steam, which comes in a later version. You can join the two kinds in one run. To lay a piece, you need a wrench and two bundles of bolts and nuts.
 
-A chimney stood on its open top face draws the run's gas up to the sky and gives a boiler's fire
-its draught.
+To take a pipe through a furnace wall without leaving a hole, use a passthrough, which is a pipe set in a block of brick. It works like any other pipe. The straight one leads the pipe right through to the other side, and if you need to turn inside the wall, there's the [[Cast Pipe Passthrough (Bend)]].
+
+If you stand a vanilla chimney on its open top, the chimney pulls 16 L of gas a second out of the run and up into the sky.
 
 See [[Pipe networks and pressure]].

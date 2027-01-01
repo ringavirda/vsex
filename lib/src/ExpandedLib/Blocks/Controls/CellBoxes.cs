@@ -12,7 +12,8 @@ using Vintagestory.API.MathTools;
 namespace ExpandedLib.Blocks;
 
 /// <summary>The build stages at which a box stands: from <see cref="From"/> up to, not including,
-/// <see cref="Until"/>. A stage is a construction's <c>CurrentCompletedStage</c>, 0 once placed.</summary>
+/// <see cref="Until"/>. A stage is a construction's <c>CurrentCompletedStage</c>, 0 once placed, or a stage of a
+/// refit as a layout reads it.</summary>
 /// <param name="From">The first stage the box stands at, 0 or more.</param>
 /// <param name="Until">The first stage the box is gone at; <see cref="int.MaxValue"/> is never.</param>
 [EditorBrowsable(EditorBrowsableState.Never)]
@@ -21,7 +22,10 @@ public readonly record struct StageSpan(int From, int Until) {
   public static readonly StageSpan Always = new(0, int.MaxValue);
 
   /// <summary>Whether the box stands at <paramref name="stage"/>.</summary>
-  public bool Holds(int stage) => stage >= From && stage < Until;
+  /// <param name="stage">What <see cref="ControlBoxes.BuiltStage"/> gives.</param>
+  public bool Holds(int stage) =>
+    StagePoint.Reached(From, stage)
+    && (Until == int.MaxValue || !StagePoint.Reached(Until, stage));
 }
 
 /// <summary>A control placed in one cell: its id and its selection box. The box in the
@@ -113,7 +117,8 @@ public sealed record CellBoxes(
     || (Reaches?.Any(r => r.Boxes.IsStaged) ?? false);
 
   /// <summary>The highest stage at which a box starts or stops standing, 0 when none is staged; the cell is
-  /// the same at this stage and every stage above it.</summary>
+  /// the same at this stage and every stage above it. <see cref="int.MaxValue"/> when one starts or stops at a
+  /// stage of a refit.</summary>
   public int LastChange {
     get {
       int top = 0;
@@ -124,8 +129,19 @@ public sealed record CellBoxes(
         );
       foreach (CellReach reach in Reaches ?? [])
         top = Math.Max(top, reach.Boxes.LastChange);
-      return top;
+      return StagePoint.IsRefit(top) ? int.MaxValue : top;
     }
+  }
+
+  /// <summary>The stage each box of the cell and of its reaches stands from.</summary>
+  internal IEnumerable<int> Starts() {
+    IEnumerable<int> Of(int boxes, StageSpan[]? spans) =>
+      spans?.Select(s => s.From) ?? Enumerable.Repeat(0, boxes);
+    return Of(Collision?.Length ?? 0, CollisionStages)
+      .Concat(Of(Selection?.Length ?? 0, SelectionStages))
+      .Concat(Of(ParticleCollision?.Length ?? 0, ParticleStages))
+      .Concat((Controls ?? []).Select(c => c.Span.From))
+      .Concat((Reaches ?? []).SelectMany(r => r.Boxes.Starts()));
   }
 
   private IEnumerable<StageSpan> AllSpans() =>

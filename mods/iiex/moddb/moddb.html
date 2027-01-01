@@ -12,7 +12,7 @@
   future versions. Costs and numbers may still change.
 </p>
 <ul>
-  <li><strong>In this version:</strong> ore preparation, the cold blast furnace, molten canals, sand casting, the cupola, the puddling furnace, water power, the rolling mill, fastener machines and machine tools.</li>
+  <li><strong>In this version:</strong> ore preparation, the cold blast furnace, molten canals, sand casting, the cupola, the smoke stack for your forges, the puddling furnace, water power, the rolling mill, fastener machines and machine tools.</li>
   <li><strong>Planned for Alpha 2:</strong> steam boilers, engines and pumps, the steam hammer, larger machine tools, ore crushing and handling, coal seams, the coke oven, the calcining kiln, a brick kiln, crucible steel and storage racks.</li>
   <li><strong>Beta:</strong> fixes and balance.</li>
 </ul>
@@ -22,10 +22,59 @@
   load in every later version, but make a backup before updating.
 </p>
 
+<h2>Recent changes</h2>
+<p>Click a version to see what it brought.</p>
+<div class="spoiler">
+<div class="spoiler-toggle">0.8.0: the smoke stack, brick flues and the lever shear</div>
+<div class="spoiler-text">
+<p>
+  <strong>Before you update:</strong> this version needs <a href="https://mods.vintagestory.at/exlib">Expanded Library</a>
+  0.10.0, and if you have the <a href="https://mods.vintagestory.at/bbm">Bagge Blower</a>, update it to 1.1.0 too. Your
+  world from 0.7.0 opens as it is, but once it's saved it can't go back to 0.7.0, so make a copy first.
+</p>
+<h3>Smoke stack and brick flues</h3>
+<p>
+  A hollow fire forge used to need a blower for as long as it burned. Now you can build a brick chimney and lead flues to it
+  from your forges, and it draws the air through them by itself. A forge on a smoke stack heats up to 950 C on coke, and its
+  smoke goes up the chimney instead of filling the workshop. Several forges can share one stack.
+  <a href="https://exwiki.felled-stars.org/current/iiex/guide/smokestack/">Smoke Stack and Flues</a>
+</p>
+<p><img src="https://raw.githubusercontent.com/ringavirda/vsex/dev/mods/iiex/moddb/iiex-7-smoke-stack.jpg" alt="Hollow fire forges on a smoke stack" width="100%"></p>
+<h3>Lever shear</h3>
+<p>
+  The shear is rebuilt after a real lever shear of the time, and it no longer cuts the moment you put a piece in. You lay the
+  piece at the blades and pull the hand lever, and the machine makes one cut. It also takes about a quarter of the work it
+  took before, so a water wheel can cut cold bar without a flywheel. A shear you've already built keeps working.
+</p>
+<p><img src="https://raw.githubusercontent.com/ringavirda/vsex/dev/mods/iiex/moddb/iiex-8-lever-shear.jpg" alt="The lever shear with its hand lever" width="100%"></p>
+<h3>Also new</h3>
+<ul>
+  <li>The hollow fire has a small cast iron door for cleaning, and you can rake the fuel out with a shovel to put the fire out and get the fuel back.</li>
+  <li>The puddling furnace can be mirrored, so its firebox can stand on either side.</li>
+  <li>You draw fewer diagrams. All fourteen patterns of the long flask are on one diagram, a pattern that several machines need is on the diagram of each, and the drawing table finds a diagram by what you make from it. The diagrams you already have turn into the new ones.</li>
+  <li>Canal pieces, the bedding floor and the bed of the breast wheel are made with the Craft button at the vice bench.</li>
+  <li>Brickwork of three or more bricks takes mortar.</li>
+  <li>The lathe goes on cutting for as long as you hold right click and look at it, and a machine that stops tells you why.</li>
+  <li>On servers, padlocks, reinforcement and land claims now also protect canals, ladles, the cast anvil and charging boxes, and no machine can be built into a neighbour's land.</li>
+</ul>
+<p>The full list is in the <a href="https://github.com/ringavirda/vsex/blob/main/mods/iiex/CHANGELOG.md">changelog</a>.</p>
+</div>
+</div>
+<div class="spoiler">
+<div class="spoiler-toggle">0.7.0: the first alpha</div>
+<div class="spoiler-text">
+<p>
+  The first public version, with the whole way from ore to finished iron: ore preparation, the cold blast furnace, molten
+  canals, sand casting, the cupola, the puddling furnace, the belly helve, the breast wheel and its shafts, the rolling mill,
+  and the machine tools that finish the castings.
+</p>
+</div>
+</div>
+
 <h2>Before you install</h2>
 <ul>
   <li><strong>Game version:</strong> Vintage Story 1.22.</li>
-  <li><strong>Requires:</strong> <a href="https://mods.vintagestory.at/exlib">Expanded Library</a> (exlib) 0.9.0 or later.</li>
+  <li><strong>Requires:</strong> <a href="https://mods.vintagestory.at/exlib">Expanded Library</a> (exlib) 0.10.0 or later.</li>
   <li><strong>Multiplayer:</strong> works in singleplayer and on dedicated servers.</li>
   <li><strong>Languages:</strong> English, Russian, Ukrainian.</li>
   <li><strong>Existing worlds:</strong> safe to add. If you remove the mod, break its machines first, or they stay behind as unknown blocks.</li>
@@ -60,14 +109,20 @@
   thickens, and the balls are hammered into blooms. The belly helve is a heavy cast iron hammer for larger work.
   <a href="https://exwiki.felled-stars.org/current/iiex/guide/puddlingfurnace/">The Puddling Furnace</a>
 </p>
-<p><img src="https://raw.githubusercontent.com/ringavirda/vsex/dev/mods/iiex/moddb/iiex-4-puddling-and-helve.jpg" alt="The puddling furnace and the belly helve" width="100%"></p>
+<p><img src="https://raw.githubusercontent.com/ringavirda/vsex/dev/mods/iiex/moddb/iiex-9-puddling-and-helve.jpg" alt="The puddling furnace and the belly helve" width="100%"></p>
 <h3>Water power and the machine shop</h3>
 <p>
   An iron breast wheel turns a line of iron shafts that runs through the works. It drives the belly helve, a rolling mill
-  for bar, rod and plate, a shear, a lathe, drilling and shaping machines, and machines for rivets, bolts and nails.
+  for bar, rod and plate, and a shear that cuts them to length.
   <a href="https://exwiki.felled-stars.org/current/iiex/guide/powerline/">The Power Line</a>
 </p>
 <p><img src="https://raw.githubusercontent.com/ringavirda/vsex/dev/mods/iiex/moddb/iiex-5-rolling-mill.jpg" alt="The rolling mill on its shaft line" width="100%"></p>
+<p>
+  The same line can run a machine hall. A lathe, a drilling machine and a shaper finish the castings that have to fit each
+  other, and three smaller machines make rivets, bolts and nails.
+  <a href="https://exwiki.felled-stars.org/current/iiex/guide/machinetools/">The Drilling and Shaping Machines</a>
+</p>
+<p><img src="https://raw.githubusercontent.com/ringavirda/vsex/dev/mods/iiex/moddb/iiex-6-machine-hall.jpg" alt="The machine hall with its lathe, drill, shaper and fastener machines" width="100%"></p>
 
 <h2>Getting started</h2>
 <p>

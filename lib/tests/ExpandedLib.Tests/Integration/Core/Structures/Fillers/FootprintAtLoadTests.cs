@@ -556,20 +556,15 @@ public class FootprintAtLoadTests {
     rig.Cell(far, at);
     rig.Cell(near, at);
     rig.Sys.StartServerSide(api);
+    ColumnLoad.RunGame(api);
     rig.World.UnloadChunkAt(far);
 
-    api.Event.ChunkColumnLoaded += Raise.Event<ChunkColumnLoadedDelegate>(
-      new Vec2i(0, 3),
-      new[] { ChunkOf(at, host.BlockId) }
-    );
+    ColumnLoad.Raise(api, 0, 3, [ChunkOf(at, host.BlockId)]);
     tick!(0.2f);
 
     rig.World.LoadChunkAt(far);
     Assert.False(rig.FillerAt(far)!.AllowAttach);
-    api.Event.ChunkColumnLoaded += Raise.Event<ChunkColumnLoadedDelegate>(
-      new Vec2i(1, 3),
-      new[] { ChunkOf(far, 0) }
-    );
+    ColumnLoad.Raise(api, 1, 3, [ChunkOf(far, 0)]);
     tick!(0.2f);
 
     Assert.True(rig.FillerAt(far)!.AllowAttach);
@@ -595,20 +590,15 @@ public class FootprintAtLoadTests {
     rig.Stand(new Host(), at.AddCopy(9, 0, 0), $"[{Row(1, 0, 0)}]");
     rig.Cell(cell, at);
     rig.Sys.StartServerSide(api);
+    ColumnLoad.RunGame(api);
     rig.World.UnloadChunkAt(at);
 
-    api.Event.ChunkColumnLoaded += Raise.Event<ChunkColumnLoadedDelegate>(
-      new Vec2i(1, 3),
-      new[] { ChunkOf(cell, rig.World.Filler.BlockId) }
-    );
+    ColumnLoad.Raise(api, 1, 3, [ChunkOf(cell, rig.World.Filler.BlockId)]);
     tick!(0.2f);
 
     Assert.NotNull(rig.FillerAt(cell));
     rig.World.LoadChunkAt(at);
-    api.Event.ChunkColumnLoaded += Raise.Event<ChunkColumnLoadedDelegate>(
-      new Vec2i(0, 3),
-      new[] { ChunkOf(at, 0) }
-    );
+    ColumnLoad.Raise(api, 0, 3, [ChunkOf(at, 0)]);
     tick!(0.2f);
 
     Assert.Equal(0, rig.World.Accessor.GetBlock(cell).Id);
@@ -628,7 +618,8 @@ public class FootprintAtLoadTests {
       "SweepColumn",
       3,
       3,
-      new[] { ChunkOf(stray, rig.World.Filler.BlockId) }
+      new[] { ChunkOf(stray, rig.World.Filler.BlockId) },
+      0
     );
     rig.Sys.Run();
 
@@ -636,11 +627,11 @@ public class FootprintAtLoadTests {
   }
 
   // A chunk holding one block, at pos, when the column swept is the one holding pos at y = 0.
-  private static IWorldChunk ChunkOf(BlockPos pos, int id) {
+  private static IServerChunk ChunkOf(BlockPos pos, int id) {
     int size = GlobalConstants.ChunkSize;
     int index = (pos.Y % size * size + pos.Z % size) * size + pos.X % size;
     var data = Substitute.For<IChunkBlocks>();
-    var chunk = Substitute.For<IWorldChunk>();
+    var chunk = Substitute.For<IServerChunk>();
     chunk.Data.Returns(data);
     data.Length.Returns(size * size * size);
     data.ContainsBlock(Arg.Any<int>()).Returns(c => c.Arg<int>() == id);

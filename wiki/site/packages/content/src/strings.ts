@@ -6,7 +6,6 @@ import raw from "./strings.json" with { type: "json" };
 export interface SectionStrings {
   title: string;
   blurb: string;
-  note?: string;
 }
 
 export interface Strings {
@@ -16,11 +15,11 @@ export interface Strings {
     preview: SectionStrings;
     library: SectionStrings;
   };
-  // The preview section's two groups: the planned mods, and the later parts of the released one.
+  // The preview section: the planned mods, and the link to what the released one still brings.
   planned: {
     title: string;
     intro: string;
-    later: string;
+    roadmap: string;
   };
   kinds: {
     planned: string;
@@ -127,10 +126,6 @@ export interface Strings {
     none: string;
     more: string;
   };
-  later: {
-    line: string;
-    link: string;
-  };
   // The release line under a mod's title.
   release: {
     testing: string;
@@ -140,6 +135,10 @@ export interface Strings {
     and: string;
     game: string;
   };
+  // The warning on the front page and on the home of every current mod.
+  notice: { title: string; text: string };
+  // The page that tells what a mod does to a world with older mods, by section and key.
+  oldWorlds: Record<string, { link: string; to: string }>;
   front: {
     mascotAlt: string;
     startTitle: string;

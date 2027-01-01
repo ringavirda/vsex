@@ -11,9 +11,12 @@ kinds:
           blocks: ["iiex:furnace-cupolahearth-*", "iiex:furnace-cupolatop-*", "iiex:cupolahat-cone", "iiex:cupolahat"]
         - slug: puddlingfurnace
           title: "Puddling furnace"
-          blocks: ["iiex:furnace-puddlinghearth-*", "iiex:furnace-puddlingfirebox-*", "iiex:furnace-puddlingroof-*", "iiex:furnace-puddlingtop-*", "iiex:furnace-puddlingpull-*", "iiex:furnace-stackfoot*", "iiex:cast-puddlinghearth-sides", "iiex:cast-puddlingchimneytop", "iiex:flue-straight-*"]
+          blocks: ["iiex:furnace-puddlinghearth-*", "iiex:furnace-puddlingfirebox-*", "iiex:furnace-puddlingroof-*", "iiex:furnace-puddlingtop-*", "iiex:furnace-puddlingpull-*", "iiex:furnace-stackfoot*", "iiex:cast-puddlinghearth-sides", "iiex:cast-puddlingchimneytop"]
         - slug: hollowfire
           blocks: ["iiex:furnace-hollowfire-*", "iiex:cast-hollowfire-cock", "iiex:cast-hollowfire-doorpost", "iiex:cast-hollowfire-frame", "iiex:cast-hollowfire-front", "iiex:cast-hollowfire-hearthplates", "iiex:cast-hollowfire-nozzle", "iiex:cast-hollowfire-reducer", "iiex:cast-hollowfire-roofplate", "iiex:cast-hollowfire-tueiron", "iiex:cast-hollowfire-upright"]
+        - slug: smokestack
+          title: "Smoke stack"
+          blocks: ["iiex:smokestack-intake-*", "iiex:flue-straight-*", "iiex:flue-junction-*"]
     - group: "Air and power"
       pages:
         - slug: twintubblower
@@ -31,7 +34,7 @@ kinds:
         - slug: rollingmill
           blocks: ["iiex:forming-rollingmill-*", "iiex:cast-rollingmill-bed", "iiex:cast-rollingmill-apron", "iiex:rollingmill-screwkey"]
         - slug: shear
-          blocks: ["iiex:forming-shear-*", "iiex:cast-shear-soleplates", "iiex:cast-shear-bladestandard"]
+          blocks: ["iiex:forming-shear-*", "iiex:cast-shear-soleplates", "iiex:cast-shear-bladestandard", "iiex:cast-shear-sideframes", "iiex:cast-shear-lever"]
     - group: "Fasteners"
       pages:
         - slug: nailcutter
@@ -646,6 +649,8 @@ kinds:
             merchantbarhalf: ["iiex:merchantbarhalf"]
             squarebarhalf: ["iiex:squarebarhalf"]
             stock-rodpile: ["iiex:stock-rodpile"]
+        - slug: smallsquarehalf
+          blocks: ["iiex:smallsquarehalf"]
         - slug: smallsquare
           blocks: ["iiex:stock-smallsquare"]
           states:

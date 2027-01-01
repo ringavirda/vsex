@@ -68,7 +68,7 @@ public class HollowFireBuildTests {
   }
 
   // Fails when a stage pays another count than the drawing's: 33 bricks with the bench's 13, four uprights, four roof
-  // plates, four chains, 4 tie rods in stage 4, or other bolts than the 12 heads drawn on the port and the blast valve.
+  // plates, four chains, 4 tie rods and the cleaning door's rod in stage 4, or other bolts than the 12 heads drawn on the port and the blast valve.
   [Fact]
   public void Stages_pay_the_drawings_bill() {
     int bricks = Total("game:refractorybrick-fired-*");
@@ -77,7 +77,7 @@ public class HollowFireBuildTests {
     Assert.Equal(4, Total("iiex:cast-hollowfire-upright"));
     Assert.Equal(4, Total("iiex:cast-hollowfire-roofplate"));
     Assert.Equal(4, Total("iiex:chain-iron"));
-    Assert.Equal(4, Paid(Stages()[4]).Single(p => p.Key.Contains("rod")).Value);
+    Assert.Equal(5, Paid(Stages()[4]).Single(p => p.Key.Contains("rod")).Value);
     Assert.Equal(9, Stages().Count);
 
     int heads = Drawn()
@@ -125,7 +125,7 @@ public class HollowFireBuildTests {
     Assert.Equal(14, paid["game:rod-iron"]);
   }
 
-  private static string ShapeFile() =>
+  internal static string ShapeFile() =>
     Path.Combine(
       RepoPaths.Assets("iiex"),
       "shapes",

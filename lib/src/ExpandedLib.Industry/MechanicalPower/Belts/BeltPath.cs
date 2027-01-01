@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ExpandedLib.Helpers;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -224,9 +225,7 @@ public static class BeltPath {
     Block block = accessor.GetBlock(pos);
     if (block.Id == 0)
       return false;
-    Cuboidf[]? boxes = block.GetCollisionBoxes(accessor, pos);
-    if (boxes == null)
-      return false;
+    Cuboidf[] boxes = ForeignAsk.CollisionBoxes(block, accessor, pos);
     (int iu, int iv) = PlaneAxes(a.Axis);
     int ia = 3 - iu - iv;
     double lo = AxisCoord(a.Cell, a.Axis) + 0.5 - WidthBlocks / 2;

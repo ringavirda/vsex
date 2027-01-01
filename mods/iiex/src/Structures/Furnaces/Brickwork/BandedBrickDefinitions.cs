@@ -35,12 +35,9 @@ public class BandedBrickDefinitions : IExBlockDefProvider {
           $"{domain}:furnace/{ShapeOf(kind)}",
           rotateY: ExOrientation.AngleFromSide(side)
         );
-    foreach (string kind in new[] { BandedBrick.Thin, BandedBrick.ThinCorner })
+    foreach (string kind in BandedBrick.SidedKinds.Where(BandedBrick.IsThin))
       foreach (string side in BandedBrick.Sides) {
-        object[] boxes = TurnedBoxes(
-          side,
-          kind == BandedBrick.ThinCorner ? ThinCornerBoxes : ThinBoxes
-        );
+        object[] boxes = TurnedBoxes(side, BoxesOf(kind));
         def = def.RootKeyByType(
             "collisionboxesByType",
             $"*-{kind}-*-{side}",
@@ -101,14 +98,23 @@ public class BandedBrickDefinitions : IExBlockDefProvider {
       .LightAbsorption(99)
       .Texture("iron5", "game:block/metal/sheet-plain/iron5");
     // The turn is by type alone: the game appends an array set both by type and in attributes. First match wins.
-    if (sided)
-      def = def.Views(ItemViewKind.Multicell)
-        .RootKeyByType(
+    if (sided) {
+      def = def.Views(ItemViewKind.Multicell);
+      foreach (
+        string corner in new[]
+        {
+          BandedBrick.ThinCorner,
+          BandedBrick.StepCorner,
+          BandedBrick.HeadCorner,
+        }
+      )
+        def = def.RootKeyByType(
           "attributesByType",
-          $"*-{BandedBrick.ThinCorner}-*",
+          $"*-{corner}-*",
           SlotTurn(-40)
-        )
-        .RootKeyByType("attributesByType", "*", SlotTurn(-20));
+        );
+      def = def.RootKeyByType("attributesByType", "*", SlotTurn(-20));
+    }
     foreach (string brick in BandedBrick.Bricks) {
       string wildcard = sided ? $"*-{brick}-*" : $"*-{brick}";
       (string baseTexture, string[] overlays) = FaceTexture(brick);
@@ -139,6 +145,8 @@ public class BandedBrickDefinitions : IExBlockDefProvider {
     kind switch {
       BandedBrick.Face => "bandedbrick",
       BandedBrick.ThinCorner => "bandedbrickcornerthin",
+      BandedBrick.StepCorner => "bandedbrickcornerstep",
+      BandedBrick.HeadCorner => "bandedbrickcornerhead",
       _ => $"bandedbrick{kind}",
     };
 
@@ -159,6 +167,65 @@ public class BandedBrickDefinitions : IExBlockDefProvider {
     float Y2,
     float Z2
   )[] ThinCornerBoxes = [(0f, 0f, 0.625f, 0.375f, 1f, 1f)];
+
+  // One box a brick of 4 voxels, by how far each is in from the north face; a corner is as far in from the east.
+  internal static (
+    float X1,
+    float Y1,
+    float Z1,
+    float X2,
+    float Y2,
+    float Z2
+  )[] Layers(bool corner, params (int Top, float In)[] layers) =>
+    [
+      .. layers.Select(
+        (l, i) =>
+          (
+            0f,
+            (i == 0 ? 0 : layers[i - 1].Top) / 16f,
+            l.In / 16f,
+            corner ? 1f - l.In / 16f : 1f,
+            l.Top / 16f,
+            1f
+          )
+      ),
+    ];
+
+  internal static readonly (int Top, float In)[] Steps =
+  [
+    (4, 2),
+    (8, 4),
+    (12, 6),
+    (16, 8),
+  ];
+
+  private static readonly (int Top, float In)[] Corbels =
+  [
+    (8, 10),
+    (12, 9),
+    (16, 8),
+  ];
+
+  private static (
+    float X1,
+    float Y1,
+    float Z1,
+    float X2,
+    float Y2,
+    float Z2
+  )[] BoxesOf(string kind) =>
+    kind switch {
+      BandedBrick.Step or BandedBrick.StepCorner => Layers(
+        kind == BandedBrick.StepCorner,
+        Steps
+      ),
+      BandedBrick.Head or BandedBrick.HeadCorner => Layers(
+        kind == BandedBrick.HeadCorner,
+        Corbels
+      ),
+      BandedBrick.ThinCorner => ThinCornerBoxes,
+      _ => ThinBoxes,
+    };
 
   /// <summary>Boxes drawn facing north, turned to <paramref name="side"/>.</summary>
   internal static object[] TurnedBoxes(

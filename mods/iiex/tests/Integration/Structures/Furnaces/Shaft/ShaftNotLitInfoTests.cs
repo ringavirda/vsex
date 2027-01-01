@@ -51,7 +51,7 @@ public class ShaftNotLitInfoTests {
     string info = Info(rig.Core, rig.World);
 
     Assert.False(rig.Core.CanBlowIn);
-    Assert.Contains("No coke at the tuyeres", info);
+    Assert.Contains("No fuel at the tuyeres", info);
     Assert.DoesNotContain("Charged, not lit", info);
     Assert.DoesNotContain("full charge", info);
   }

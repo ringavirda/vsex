@@ -53,7 +53,7 @@ public class BoxSheetsTests {
   }
 
   // Fails when a sample below a boxed control's stage holds that control's box, or one at or above it holds none
-  // (a door open in the sample has none, nor a door within it).
+  // (a door open in the sample has none, nor a door within it, nor a door that has no box while shut).
   [Theory]
   [MemberData(nameof(CodesWithControls))]
   public void Samples_hide_a_control_until_its_stage(string code) {
@@ -70,6 +70,7 @@ public class BoxSheetsTests {
       .ToList();
     Assert.NotEmpty(controls);
     IReadOnlyDictionary<string, string> within = BoxSheets.WithinOf(row);
+    IReadOnlySet<string> openOnly = BoxSheets.OpenOnlyOf(row);
     var found = new List<string>();
     foreach (JToken sample in JObject.Parse(BoxSheets.Text(row))["samples"]!) {
       int stage = (int)sample["stage"]!;
@@ -83,7 +84,8 @@ public class BoxSheetsTests {
           continue;
         bool nested =
           within.TryGetValue(id, out string? outer) && open.Contains(outer);
-        if (ids.Contains(id) != (stage >= from && !nested))
+        bool held = stage >= from && !nested && !openOnly.Contains(id);
+        if (ids.Contains(id) != held)
           found.Add(
             $"{code} stage {stage} open [{string.Join(",", open)}]: {id} (stage {from}) {(ids.Contains(id) ? "shown" : "hidden")}"
           );

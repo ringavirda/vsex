@@ -65,13 +65,24 @@ public class PistonPilotTests : LoadedTest {
   [Theory]
   [InlineData(
     "corebox-cast-blower-barrel",
-    "iiex:patternboard,,iiex:patternboard,,iiex:patternboard,,,,"
+    "iiex:patternboard,,iiex:patternboard,,,,,iiex:patternboard,",
+    "bbm:diagram-machinery"
   )]
   [InlineData(
     "greensandcore-cast-blower-barrel",
-    "bbm:corebox-cast-blower-barrel,iiex:greensand"
+    "bbm:corebox-cast-blower-barrel,iiex:greensand",
+    null
   )]
-  public void The_barrel_core_is_made_in_the_grid(string output, string cells) {
+  public void The_barrel_core_box_is_made_at_the_bench_and_its_core_in_the_grid(
+    string output,
+    string cells,
+    string? diagram
+  ) {
+    // The patch that keeps a diagram's recipe to its bench.
+    using var patches = new HarmonyFixture(
+      "exlib",
+      typeof(CraftSequenceGate).Assembly
+    );
     TestWorld world = World;
     GridRecipe recipe = Assert.Single(
       world.World.GridRecipes,
@@ -88,9 +99,12 @@ public class PistonPilotTests : LoadedTest {
         ),
     ];
 
-    Assert.True(
-      recipe.Matches(world.Player().Player, world.World, grid, recipe.Width)
-    );
+    bool Matches() =>
+      recipe.Matches(world.Player().Player, world.World, grid, recipe.Width);
+    Assert.Equal(diagram == null, Matches());
+    if (diagram != null)
+      using (CraftSequenceGate.At(BlockEntityWorkbench.Machine, diagram))
+        Assert.True(Matches());
   }
 
   // The castings a floor flask gives, as many as its job puts out.
@@ -169,7 +183,16 @@ public class PistonPilotTests : LoadedTest {
     string part
   ) {
     string pattern = $"bbm:pattern-cast-blower-{part}";
-    string diagram = $"bbm:diagram-{part}";
+    string diagram = part
+      is "throw"
+        or "crankwheel"
+        or "rod"
+        or "crosshead"
+        or "piston"
+        or "barrel"
+        or "cover"
+      ? "bbm:diagram-machinery"
+      : "bbm:diagram-blower";
     GridRecipe recipe = Assert.Single(
       world.World.GridRecipes,
       r => r.Output.Code.ToString() == pattern

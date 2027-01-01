@@ -23,6 +23,9 @@ internal static class ColdBlastCourse {
       .ThenBy(o => o.X * o.X + o.Z * o.Z),
   ];
 
+  /// <summary>How many courses the layout draws, from the principal's height up.</summary>
+  internal static readonly int Heights = Offsets.Max(o => o.Y) + 1;
+
   /// <summary>The cells of one course of a furnace, whatever stands in them.</summary>
   /// <param name="hearth">The hearth part's principal cell.</param>
   /// <param name="angle">The hearth's turn in degrees: 0, 90, 180 or 270.</param>

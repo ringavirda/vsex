@@ -353,7 +353,9 @@ public sealed class ProcessText {
                 (first, next) =>
                   words.Say(ExlibLang.ProcesstextEither, [first, next])
               )
-            : a
+          : a.StartsWith("lang:", StringComparison.Ordinal)
+            ? words.Say(a["lang:".Length..], [])
+          : a
         ),
       ]
     );
@@ -652,7 +654,9 @@ public sealed class ProcessText {
     if (name.Length == 0 || ProperNouns.Contains(name))
       return name;
     string first = name.Split(' ')[0];
-    return ProperNouns.Contains(first)
+    return
+      ProperNouns.Contains(first)
+      || (first.Length > 1 && char.IsDigit(first[1]))
       ? name
       : char.ToLowerInvariant(name[0]) + name[1..];
   }

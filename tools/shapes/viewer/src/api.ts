@@ -61,8 +61,21 @@ export interface MachineInfo {
   /** When the draft file was first written (ISO), null when none. */
   draftSince: string | null;
   controls: ControlInfo[];
+  /** The refits the construction declares, each built on the finished machine stage by stage. */
+  upgrades: Upgrade[];
   /** Each place the player fits a part into the built machine. */
   refits: RefitSlot[];
+}
+
+export interface Upgrade {
+  /** `domain:refit`. */
+  name: string;
+  /** A slot holds one refit. */
+  slot: string;
+  /** The refit that is complete before this one, null for none. */
+  need: string | null;
+  /** In build order; `index` is the stage's place in `stageNames`. */
+  stages: { name: string; index: number }[];
 }
 
 export interface RefitSlot {
@@ -92,6 +105,10 @@ export interface DocCell {
   pinned: boolean;
   boxes: DocBox[];
   doors: { control: string; openCollides: boolean }[];
+  /** Letters of the faces a block may be laid against, north frame; null without any. */
+  attachFaces: string | null;
+  /** Letters of the faces no other cell of the block stands against. */
+  outerFaces: string;
   /** The boxes the golden ships for the cell; null while the cell is not edited. */
   generated: DocBox[] | null;
 }
@@ -165,6 +182,8 @@ export interface SaveAnswer {
 export interface OpRequest {
   op: string;
   args: Record<string, unknown>;
+  /** The refit stage edited: added boxes stand from it, and other boxes are refused. */
+  refit?: string;
 }
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
@@ -181,13 +200,19 @@ export const api = {
   machine: (code: string) => call<MachineInfo>(`/api/machine/${m(code)}`),
   boxes: (code: string) => call<Doc>(`/api/boxes/${m(code)}`),
   /** `fitted` is `slot:choice` pairs joined by commas; a choice is a part, `none` or `all`. */
-  mesh: (code: string, stage: number, states: string, fitted: string) =>
+  mesh: (
+    code: string,
+    stage: number,
+    states: string,
+    fitted: string,
+    built: string,
+  ) =>
     call<Mesh>(
-      `/api/mesh/${m(code)}?stage=${stage}&states=${encodeURIComponent(states)}&fitted=${encodeURIComponent(fitted)}`,
+      `/api/mesh/${m(code)}?stage=${stage}&states=${encodeURIComponent(states)}&fitted=${encodeURIComponent(fitted)}&built=${encodeURIComponent(built)}`,
     ),
-  compose: (code: string, stage: number, states: string) =>
+  compose: (code: string, stage: number, states: string, built: string) =>
     call<Composed>(
-      `/api/compose/${m(code)}?stage=${stage}&states=${encodeURIComponent(states)}`,
+      `/api/compose/${m(code)}?stage=${stage}&states=${encodeURIComponent(states)}&built=${encodeURIComponent(built)}`,
     ),
   pick: (code: string, stage: number, states: string, ray: number[]) =>
     call<Picked>(

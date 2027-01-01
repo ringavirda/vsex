@@ -189,7 +189,7 @@
     "width": 3,
     "height": 3,
     "attributes": {
-      "diagram": "iiex:diagram-pipe-cast",
+      "diagram": "iiex:diagram-furnace-hollowfireair",
       "consumeDiagram": false
     },
     "showInCreatedBy": false,
@@ -212,7 +212,7 @@
     "width": 3,
     "height": 3,
     "attributes": {
-      "diagram": "iiex:diagram-pipe-cast",
+      "diagram": "iiex:diagram-furnace-hollowfireair",
       "consumeDiagram": false
     },
     "showInCreatedBy": false,
@@ -235,7 +235,7 @@
     "width": 3,
     "height": 3,
     "attributes": {
-      "diagram": "iiex:diagram-pipe-cast",
+      "diagram": "iiex:diagram-furnace-hollowfireair",
       "consumeDiagram": false
     },
     "showInCreatedBy": false,
@@ -258,7 +258,7 @@
     "width": 3,
     "height": 3,
     "attributes": {
-      "diagram": "iiex:diagram-pipe-cast",
+      "diagram": "iiex:diagram-furnace-hollowfireair",
       "consumeDiagram": false
     },
     "showInCreatedBy": false,
@@ -276,12 +276,35 @@
     }
   },
   {
-    "name": "Core box (casttuyere)",
+    "name": "Core box (casttuyere, from furnace-blast)",
     "ingredientPattern": "P_P,___,P__",
     "width": 3,
     "height": 3,
     "attributes": {
-      "diagram": "iiex:diagram-pipe-cast",
+      "diagram": "iiex:diagram-furnace-blast",
+      "consumeDiagram": false
+    },
+    "showInCreatedBy": false,
+    "output": {
+      "type": "item",
+      "code": "iiex:corebox-casttuyere",
+      "quantity": 1
+    },
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "iiex:patternboard",
+        "quantity": 1
+      }
+    }
+  },
+  {
+    "name": "Core box (casttuyere, from furnace-cupola)",
+    "ingredientPattern": "P_P,___,P__",
+    "width": 3,
+    "height": 3,
+    "attributes": {
+      "diagram": "iiex:diagram-furnace-cupola",
       "consumeDiagram": false
     },
     "showInCreatedBy": false,

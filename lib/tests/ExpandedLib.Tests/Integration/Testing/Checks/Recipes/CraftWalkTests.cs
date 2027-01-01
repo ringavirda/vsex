@@ -989,6 +989,92 @@ public sealed class CraftWalkTests(ITestOutputHelper output) : IDisposable {
       }
       """;
 
+  private static string Refitted(string clay) =>
+    $$"""
+      {
+        "code": "tower",
+        "creativeinventory": { "general": [ "*" ] },
+        "entityBehaviors": [
+          {
+            "name": "ExRightClickConstructable",
+            "properties": {
+              "stages": [
+                {},
+                { "tool": "walk:trowel", "requireStacks": [ { "type": "item", "code": "{{Stick}}", "quantity": 1 } ] }
+              ],
+              "refits": [
+                {
+                  "name": "walk:hood", "slot": "smoke", "diagram": "walk:diagram", "comesOff": true,
+                  "stages": [
+                    { "tool": "walk:trowel", "requireStacks": [ { "type": "item", "code": "{{clay}}", "quantity": 1, "spent": true } ] },
+                    { "tool": "walk:trowel", "requireStacks": [ { "type": "item", "code": "walk:sheet", "quantity": 2 } ] }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+      """;
+
+  // Fails when a refit's kept tools are needs (mutant: the refit case removed), when its diagram is none, or when the
+  // spent stack or the one given back is left out.
+  [Fact]
+  public void A_refit_needs_its_diagram_and_stacks_and_no_tool_as_a_construction() {
+    _files.Write("assets/walk/blocktypes/tower.json", Refitted("walk:clay"));
+    foreach (string code in new[] { "diagram", "clay", "sheet", "trowel" })
+      _files.Write($"assets/walk/itemtypes/{code}.json", Plain(code));
+    using TestWorld world = Planted([], [], Stick);
+
+    List<WalkEdge> edges = CraftWalkEdges.Read(
+      world,
+      "walk",
+      [
+        .. world.World.Items.Where(i => i?.Code != null),
+        .. world.World.Blocks.Where(b => b is { Id: not 0 }),
+      ]
+    );
+
+    WalkEdge refit = Assert.Single(edges, e => e.Kind == "refit");
+    Assert.Equal("walk:refit-hood", refit.Output);
+    Assert.Equal(
+      ["walk:diagram", "walk:clay", "walk:sheet"],
+      refit.Needs.SelectMany(n => n.Codes)
+    );
+    Assert.Equal(
+      ["core:walk:tower", Stick],
+      Assert
+        .Single(edges, e => e.Kind == "construction")
+        .Needs.SelectMany(n => n.Codes)
+    );
+  }
+
+  // Fails when a refit counts as a source of what it gives back when it is taken off, or when the stack its work uses up
+  // is no need of it.
+  [Fact]
+  public void A_refit_makes_nothing_it_takes_and_waits_on_what_it_spends() {
+    _files.Write("assets/walk/blocktypes/tower.json", Refitted("game:clay"));
+    _files.Write("assets/walk/itemtypes/trowel.json", Plain("trowel"));
+    using TestWorld world = Planted(
+      ["diagram", "sheet"],
+      [Recipe(Stick, "diagram"), Recipe(Stick, "tower", "block")],
+      Stick,
+      "game:clay"
+    );
+
+    string[] findings = [.. Walk(world).Findings];
+
+    Assert.Equal(2, findings.Length);
+    Assert.Contains(
+      findings,
+      f => f.StartsWith("game:clay | asked for by refit on walk:diagram")
+    );
+    Assert.Contains(
+      findings,
+      f => f.StartsWith("walk:sheet | ") && f.Contains("no recipe makes it")
+    );
+  }
+
   // Fails when Waits reads an any-of need as a literal code, which nothing reaches.
   [Fact]
   public void A_structure_with_an_any_of_stack_is_reached_when_one_alternative_is() {

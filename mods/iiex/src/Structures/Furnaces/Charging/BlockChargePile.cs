@@ -6,6 +6,7 @@ using ExpandedLib.Industry.Heat;
 using ExpandedLib.Registries;
 using ExpandedLib.Rendering;
 using ExpandedLib.Structures;
+using IronIndustryExpanded.Shared;
 using IronIndustryExpanded.Structures.BeddingFloor;
 using IronIndustryExpanded.Structures.Furnaces.Kilns;
 using Vintagestory.API.Client;
@@ -326,8 +327,9 @@ public partial class BlockChargePile
     if (world.Side != EnumAppSide.Server)
       return;
 
-    ItemSlot? slot = byPlayer?.InventoryManager?.ActiveHotbarSlot;
-    if (slot?.Itemstack?.Collectible is not { Tool: EnumTool.Shovel })
+    if (!ShovelDig.IsShovel(byPlayer?.InventoryManager?.ActiveHotbarSlot))
+      return;
+    if (BlockBreak.Refused(this, world, pos, byPlayer, dropQuantityMultiplier))
       return;
     if (pile.TryDig(out Vec3d at) is not { } dug)
       return;

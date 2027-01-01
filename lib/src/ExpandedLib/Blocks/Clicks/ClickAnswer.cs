@@ -1,4 +1,6 @@
+using System.Linq;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace ExpandedLib.Blocks;
@@ -25,7 +27,8 @@ public readonly struct ClickAnswer {
   /// <summary>The click is swallowed and the player is told why.</summary>
   /// <param name="code">The error code, resolved by the game as <c>ingameerror-{code}</c>; sent as
   /// given.</param>
-  /// <param name="args">The arguments of the line's placeholders.</param>
+  /// <param name="args">The arguments of the line's placeholders; an <see cref="ExRefit"/> is sent as its name
+  /// in the player's language, a <see cref="Block"/> array as their names.</param>
   public static ClickAnswer Refused(string code, params object[] args) =>
     new(true, code, args);
 
@@ -45,6 +48,17 @@ public readonly struct ClickAnswer {
       && world.Side == EnumAppSide.Server
       && player is IServerPlayer server
     )
-      server.SendIngameError(code, null, Args);
+      server.SendIngameError(
+        code,
+        null,
+        [
+          .. Args.Select(a =>
+            a is ExRefit refit ? Lang.GetL(server.LanguageCode, refit.NameKey)
+            : a is Block[] machines
+              ? RefitCatalogue.Names(machines, server.LanguageCode)
+            : a
+          ),
+        ]
+      );
   }
 }

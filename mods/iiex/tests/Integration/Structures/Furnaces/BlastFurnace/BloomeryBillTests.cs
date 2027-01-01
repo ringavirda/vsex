@@ -394,7 +394,7 @@ public sealed class BloomeryBillTests : IDisposable {
     Ordered order = Order(Vice, []);
 
     Assert.Equal(
-      "Nuggets and crushed ore of any iron mineral will do, one kind to a firing: 20 make a bloom, 5 u each.\nNeeded for: 200x Iron bloom",
+      "You can use nuggets or crushed ore of any iron mineral, but only one kind in each firing. 20 make a bloom, at 5 u each.\nNeeded for: 200x Iron bloom",
       order.In(BillDepartment.Bloomery).Single(l => l.Line.Notes != null).Tip
     );
   }

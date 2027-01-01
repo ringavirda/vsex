@@ -1,7 +1,5 @@
-A four-way crossing in cast piping. Two runs that cross here still act as separate
-networks unless a valve or a shared machine ties them together; crossing is not the same as
-joining.
+Cast pipe carries the air from your blower to your furnaces. For air it works no better than riveted pipe, because it's meant for steam, which comes in a later version. You can join the two kinds in one run. To lay a piece, you need a wrench and two bundles of bolts and nuts.
 
-::shape{file="pipe/cast/xjunction.json" views="iso" title="The cast X-junction"}
+The X-junction joins four pipes in one place. They all become one run with one pressure, so don't use it to take two separate runs past each other.
 
 See [[Pipe networks and pressure]].

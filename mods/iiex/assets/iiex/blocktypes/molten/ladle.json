@@ -30,87 +30,8 @@
       "front": "east",
       "worked": true
     },
-    "layout": "iiex:molten/ladle",
-    "fillerOffsets": [
-      {
-        "x": 0,
-        "y": -1,
-        "z": -1,
-        "allowAttach": true
-      },
-      {
-        "x": 0,
-        "y": -1,
-        "z": 1,
-        "allowAttach": true
-      },
-      {
-        "x": -1,
-        "y": 0,
-        "z": -1,
-        "allowAttach": true
-      },
-      {
-        "x": 0,
-        "y": 0,
-        "z": -1,
-        "allowAttach": true
-      },
-      {
-        "x": -1,
-        "y": 0,
-        "z": 0,
-        "allowAttach": true
-      },
-      {
-        "x": -1,
-        "y": 0,
-        "z": 1,
-        "allowAttach": true
-      },
-      {
-        "x": 0,
-        "y": 0,
-        "z": 1,
-        "allowAttach": true
-      },
-      {
-        "x": -1,
-        "y": 1,
-        "z": -1,
-        "allowAttach": true
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "z": -1,
-        "allowAttach": true
-      },
-      {
-        "x": -1,
-        "y": 1,
-        "z": 0,
-        "allowAttach": true
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "z": 0,
-        "allowAttach": true
-      },
-      {
-        "x": -1,
-        "y": 1,
-        "z": 1,
-        "allowAttach": true
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "z": 1,
-        "allowAttach": true
-      }
-    ]
+    "ignoreServerReplaceableTest": true,
+    "layout": "iiex:molten/ladle"
   },
   "class": "iiex.BlockLadle",
   "entityClass": "iiex.BlockEntityLadle",
@@ -200,6 +121,12 @@
                 ],
                 "storeWildCard": "type",
                 "storeAs": "brick5"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
               }
             ],
             "tool": "iiex:trowel-*"
@@ -219,6 +146,12 @@
                 ],
                 "storeWildCard": "type",
                 "storeAs": "brick6"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
               }
             ],
             "tool": "iiex:trowel-*"
@@ -238,6 +171,12 @@
                 ],
                 "storeWildCard": "type",
                 "storeAs": "brick7"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
               }
             ],
             "tool": "iiex:trowel-*"

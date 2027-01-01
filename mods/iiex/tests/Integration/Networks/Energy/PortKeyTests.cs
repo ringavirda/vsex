@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using ExpandedLib;
 using ExpandedLib.Assembling;
 using ExpandedLib.Blocks;
@@ -14,6 +16,7 @@ using IronIndustryExpanded.Networks.Energy.Wheels.Flywheels;
 using IronIndustryExpanded.Structures.Machines.BellyHelve;
 using IronIndustryExpanded.Structures.Machines.FastenerBenches;
 using IronIndustryExpanded.Structures.Machines.Shear;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Xunit;
@@ -532,6 +535,38 @@ public class PortKeyTests(IiexWorld shared) : IClassFixture<IiexWorld> {
     Assert.Equal(site.Opens - 1, Completed(site));
     Assert.Null(Record(site.ShaftPos).FastenerAt(site.End));
     Assert.False(Record(site.ShaftPos).FreeAt(site.End));
+  }
+
+  // Fails when a joint either item keys is written as its pattern, or shown with no item (mutants: IsPattern dropped from the keys of ExRightClickConstruction.AppendNextStage, and from those of its GetInteractionHelp).
+  [Fact]
+  public void The_block_info_and_the_help_name_both_items_that_key_the_shaft() {
+    MachineSite site = StandMachine("shear");
+    TestPlayer player = Player(site.Principal, EnumGameMode.Survival, 0);
+    using IDisposable lang = RealLang.Use("en");
+    var info = new StringBuilder();
+    EnumHandling handling = EnumHandling.PassThrough;
+
+    site.Rcc.GetBlockInfo(player.Player, info);
+    WorldInteraction[] help = site.Rcc.GetPlacedBlockInteractionHelp(
+      _world.World,
+      new BlockSelection { Position = site.Principal.Copy() },
+      player.Player,
+      ref handling
+    )!;
+
+    Assert.Contains(
+      "  1x Shaft key or small square half to key the shaft at the port",
+      info.ToString()
+    );
+    WorldInteraction key = Assert.Single(
+      help,
+      w => w.ActionLangCode == "exlib:rcc-key"
+    );
+    Assert.Equal(
+      ["iiex:shaftkey 1", "iiex:smallsquarehalf 1"],
+      key.Itemstacks.Select(s => $"{s.Collectible.Code} {s.StackSize}")
+        .Order(StringComparer.Ordinal)
+    );
   }
 
   // Fails when the hand key click records nothing (mutant: the record dropped from HandAssemblyServer.Key).

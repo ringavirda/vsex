@@ -1,0 +1,1 @@
+You need a trowel to lay the pieces of a [molten canal](/current/iiex/parts/molten-canal/), for the brick stages of your machines, and to line your furnaces with refractory brick. You smith the blade from an iron ingot at the anvil and put it on a stick in the hand grid.

@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using ExpandedLib.Blocks;
 using ExpandedLib.Testing;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
@@ -18,6 +19,11 @@ public class PresentationTests : LoadedTest {
         .World.Collectibles.Where(c => c.Code?.Domain == "bbm")
         .Where(c =>
           c is Item || c.Code.Path.EndsWith("-n", StringComparison.Ordinal)
+        )
+        // No player holds a mirrored hand: it drops and picks as the drawn one.
+        .Where(c =>
+          (c as Block)?.GetBehavior<BlockBehaviorExSideChoice>()
+            is not { IsMirrored: true }
         ),
     ];
 

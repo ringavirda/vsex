@@ -19,10 +19,12 @@ public sealed record OpResult(BoxDoc Doc, int[]? Changed);
 public static class BoxOps {
   private static readonly string[] Faces = ["x1", "y1", "z1", "x2", "y2", "z2"];
   private static readonly string[] Leaves = ["shut", "open", "opening"];
+  internal const string DoorStands =
+    "a door's leaf stands at every stage; it cannot be a refit's or gone from one";
 
   /// <summary>Runs one named op.</summary>
   /// <param name="doc">The document.</param>
-  /// <param name="op">addBox, deleteBox, duplicateBox, moveBox, setFace, setBox, setDoes, setKind, bindControl, setRole, setDoorFlag, unpin, fillBody, clearBoxes or batch. A box's particle switch follows it through addBox (when <c>particles</c> is given), deleteBox, duplicateBox, moveBox, setFace, setBox and setDoes.</param>
+  /// <param name="op">addBox, deleteBox, duplicateBox, moveBox, setFace, setBox, setDoes, setKind, bindControl, setRole, setUntil, setDoorFlag, unpin, fillBody, clearBoxes or batch. A box's particle switch follows it through addBox (when <c>particles</c> is given), deleteBox, duplicateBox, moveBox, setFace, setBox and setDoes.</param>
   /// <param name="args">The op's arguments by name.</param>
   /// <exception cref="BoxOpException">The document is read-only, the op is unknown or its arguments are refused.</exception>
   public static OpResult Apply(BoxDoc doc, string op, JObject args) {
@@ -74,6 +76,13 @@ public static class BoxOps {
       ),
       "setKind" => SetKind(doc, UidArg(args), KindArg(args["kind"])),
       "bindControl" => BindControl(doc, UidArg(args), (string?)args["id"]),
+      "setUntil" => SetUntil(
+        doc,
+        UidArg(args),
+        args["until"] is { Type: not JTokenType.Null } until
+          ? (int)NumberArg(until)
+          : null
+      ),
       "setDoorFlag" => SetDoorFlag(
         doc,
         UidArg(args),
@@ -92,6 +101,11 @@ public static class BoxOps {
         (string?)args["leaf"]
       ),
       "batch" => Batch(doc, args["ops"] as JArray),
+      "toggleAttach" => ToggleAttach(
+        doc,
+        CellArg(args),
+        (string?)args["face"] ?? ""
+      ),
       "unpin" => Unpin(doc, CellArg(args)),
       "fillBody" => FillBody(doc, args["cell"] == null ? null : CellArg(args)),
       "clearBoxes" => ClearBoxes(
@@ -275,8 +289,8 @@ public static class BoxOps {
   /// <summary>Sets the kind, the control id and the door leaf of a box together, checked as <see cref="AddBox"/>
   /// checks them. A control id a kind does not carry is dropped, a leaf of a non-door box is dropped, and the cell's
   /// door flags follow the leaves it still has.</summary>
-  /// <exception cref="BoxOpException">The uid names no box, a Control or Door box has no control id, or a Door box
-  /// has no leaf.</exception>
+  /// <exception cref="BoxOpException">The uid names no box, a Control or Door box has no control id, a Door box
+  /// has no leaf, or one is asked of a box that does not stand at every stage.</exception>
   public static OpResult SetRole(
     BoxDoc doc,
     string uid,
@@ -296,7 +310,9 @@ public static class BoxOps {
       leaf = null;
     if (kind is not (BoxKind.Door or BoxKind.Control or BoxKind.Body))
       control = null;
-    (int at, _) = Find(doc, uid);
+    (int at, DocBox box) = Find(doc, uid);
+    if (kind == BoxKind.Door && (box.Stage > 0 || box.Until != null))
+      throw new BoxOpException(DoorStands);
     return Edit(
       doc,
       at,
@@ -513,6 +529,38 @@ public static class BoxOps {
     return Replace(doc, at, uid, b => b with { Control = id });
   }
 
+  /// <summary>Sets the first stage a box is gone at, for the box and its particle switch.</summary>
+  /// <param name="until">An index of <see cref="BoxDoc.Stages"/>; null for a box that stays.</param>
+  /// <exception cref="BoxOpException">The uid names no box, the box is a door leaf, or the stage is not one after
+  /// the stage the box stands from.</exception>
+  public static OpResult SetUntil(BoxDoc doc, string uid, int? until) {
+    (int at, DocBox box) = Find(doc, uid);
+    if (box.Kind == BoxKind.Door)
+      throw new BoxOpException(DoorStands);
+    if (until <= box.Stage || until >= (doc.Stages?.Count ?? 0))
+      throw new BoxOpException($"the box cannot be gone from stage {until}");
+    Cell cell = doc.Cells[at];
+    HashSet<string> with =
+    [
+      uid,
+      .. cell
+        .Boxes.Where(b =>
+          BoxDoes.IsRecord(cell, b) && b.Box.SequenceEqual(box.Box)
+        )
+        .Select(b => b.Uid),
+    ];
+    return Edit(
+      doc,
+      at,
+      c =>
+        c with {
+          Boxes = c.Boxes.ConvertAll(b =>
+            with.Contains(b.Uid) ? b with { Until = until } : b
+          ),
+        }
+    );
+  }
+
   /// <summary>Sets whether a door's open leaves still collide.</summary>
   /// <exception cref="BoxOpException">The uid names no door leaf.</exception>
   public static OpResult SetDoorFlag(BoxDoc doc, string uid, bool openCollides) {
@@ -539,7 +587,64 @@ public static class BoxOps {
       );
     return new OpResult(
       doc with {
-        Cells = doc.Cells.SetItem(at, doc.Measured[at]),
+        Cells = doc.Cells.SetItem(
+          at,
+          doc.Measured[at] with {
+            AttachFaces = doc.Cells[at].AttachFaces,
+          }
+        ),
+      },
+      cell
+    );
+  }
+
+  private static readonly (char Letter, int X, int Y, int Z)[] Sides =
+  [
+    ('n', 0, 0, -1),
+    ('e', 1, 0, 0),
+    ('s', 0, 0, 1),
+    ('w', -1, 0, 0),
+    ('u', 0, 1, 0),
+    ('d', 0, -1, 0),
+  ];
+
+  /// <summary>The faces of a cell that no other cell of the block stands against, letters in the order
+  /// <c>neswud</c>.</summary>
+  public static string OuterFaces(BoxDoc doc, Cell c) =>
+    string.Concat(
+      Sides
+        .Where(s => doc.IndexOf(c.X + s.X, c.Y + s.Y, c.Z + s.Z) < 0)
+        .Select(s => s.Letter)
+    );
+
+  /// <summary>Turns one outer face of a cell on or off in its <c>attachFaces</c>. The letters are written in the
+  /// order <c>neswud</c>, outer faces only; with none left the cell has no key. No box changes and the cell is not
+  /// pinned.</summary>
+  /// <param name="face">One letter of <c>neswud</c>, north frame.</param>
+  /// <exception cref="BoxOpException">The block has no such cell, the letter is none of <c>neswud</c>, or another
+  /// cell of the block stands against the face.</exception>
+  public static OpResult ToggleAttach(BoxDoc doc, int[] cell, string face) {
+    int at = CellAt(doc, cell);
+    Cell c = doc.Cells[at];
+    if (face.Length != 1 || !Sides.Any(s => s.Letter == face[0]))
+      throw new BoxOpException($"a face is one of neswud, not '{face}'");
+    string outer = OuterFaces(doc, c);
+    if (!outer.Contains(face[0]))
+      throw new BoxOpException(
+        $"face {face} of cell {cell[0]},{cell[1]},{cell[2]} stands against another cell of the block"
+      );
+    string had = c.AttachFaces ?? "";
+    string now = string.Concat(
+      outer.Where(l => had.Contains(l) != (l == face[0]))
+    );
+    return new OpResult(
+      doc with {
+        Cells = doc.Cells.SetItem(
+          at,
+          c with {
+            AttachFaces = now.Length == 0 ? null : now,
+          }
+        ),
       },
       cell
     );

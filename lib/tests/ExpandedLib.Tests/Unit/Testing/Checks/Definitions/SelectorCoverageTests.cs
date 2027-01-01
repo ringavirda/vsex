@@ -90,6 +90,28 @@ public class SelectorCoverageTests {
     }
   }
 
+  // Fails when a plain shape beside the map is not read as the shape of the variants no pattern matches.
+  [Fact]
+  public void A_plain_shape_draws_the_variants_no_pattern_matches() {
+    var files = new PlantedFiles();
+    string path = files.Write(
+      "goldens/exlib/blocktypes/lamp.json",
+      """
+      {
+        "code": "lamp",
+        "variantgroups": [{ "code": "color", "states": ["red", "blue"] }],
+        "shape": { "base": "exlib:block/empty" },
+        "shapebytype": { "*-red": { "base": "exlib:block/empty" } }
+      }
+      """
+    );
+    using (files) {
+      var (shapeByType, _) = SelectorCoverage.Check(path);
+
+      Assert.Empty(shapeByType);
+    }
+  }
+
   // Fails when a blocktype shipped under assets/<domain> is resolved against no domain.
   [Fact]
   public void A_shipped_asset_blocktype_resolves_its_selectors_against_its_own_domain() {

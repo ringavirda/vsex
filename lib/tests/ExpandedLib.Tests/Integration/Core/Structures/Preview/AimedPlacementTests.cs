@@ -211,4 +211,35 @@ public class AimedPlacementTests {
     renderer!.Dispose();
     Assert.True(Assert.Single(_uploaded).Disposed);
   }
+
+  // Fails when a fitted answer is drawn with the wash of a plain ghost.
+  [Fact]
+  public void A_fitted_answer_is_washed_paler() {
+    IStandardShaderProgram shader = Capi.Render.PreparedStandardShader(0, 0, 0);
+    float Washed() =>
+      shader
+        .ReceivedCalls()
+        .Where(c => c.GetMethodInfo().Name == "set_OverlayOpacity")
+        .Max(c => (float)c.GetArguments()[0]!);
+    Capi.Render.PreparedStandardShader(
+        Arg.Any<int>(),
+        Arg.Any<int>(),
+        Arg.Any<int>()
+      )
+      .ReturnsForAnyArgs(shader);
+    var page = new MultiTextureMeshRef([Substitute.For<MeshRef>()], [1]);
+    Capi.Render.UploadMultiTextureMesh(Arg.Any<MeshData>()).Returns(page);
+    Capi.Render.CameraMatrixOriginf.Returns(Mat4f.Create());
+    Capi.Render.ShaderUniforms.Returns(new DefaultShaderUniforms());
+    Preview(_held);
+
+    _answer = new AimedPlacement(_left, Aimed, null, new MeshData(4, 6));
+    _world.StepClientFrames(0.06f, 2);
+    float plain = Washed();
+    _answer = new AimedPlacement(_left, Aimed, null, new MeshData(4, 6)) {
+      Fitted = true,
+    };
+    _world.StepClientFrames(0.06f, 2);
+    Assert.True(Washed() > plain, $"{Washed()} against {plain}");
+  }
 }

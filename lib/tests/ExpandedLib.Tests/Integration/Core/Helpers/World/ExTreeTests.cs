@@ -39,8 +39,32 @@ public class ExTreeTests {
 
   #region Saved stacks
 
-  // Fails when a stack whose item no longer exists is handed back with a null collectible (mutant: the
-  // ResolveBlockOrItem result ignored in ResolvedOrDropped).
+  // Fails when a stack resolving to a placeholder counts as gone, or one with no item left is handed back
+  // (mutant: the ResolveBlockOrItem result ignored in ResolvedOrDropped).
+  [Fact]
+  public void A_saved_stack_of_a_removed_mod_s_item_is_kept() {
+    var world = new TestWorld();
+    Item item = world.RegisterItem("t:lump");
+    item.IsMissing = true;
+    var tree = new TreeAttribute();
+    tree.SetItemstack("load", new ItemStack(item, 6));
+
+    ItemStack? kept = tree.GetResolvedStack("load", world.World);
+
+    Assert.Same(item, kept!.Collectible);
+    Assert.Equal(6, kept.StackSize);
+  }
+
+  // Fails when a code naming a placeholder counts as gone.
+  [Fact]
+  public void A_saved_code_of_a_removed_mod_s_item_is_kept() {
+    var world = new TestWorld();
+    world.RegisterItem("t:lump").IsMissing = true;
+
+    Assert.Equal("t:lump", "t:lump".ResolvedCodeOrDropped(world.World, "fuel"));
+    Assert.True(ExTree.CodeFilter(world.World, "band")("t:lump"));
+  }
+
   [Fact]
   public void A_saved_stack_whose_item_is_gone_reads_as_null_and_is_logged() {
     using var world = new TestWorld();

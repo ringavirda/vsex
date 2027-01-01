@@ -381,9 +381,12 @@ internal sealed class SetupLayout {
         "id",
         "code",
         "complete",
+        "refit",
         "materials",
         "tree"
       );
+      if (e["refit"] != null)
+        SetupSteps.ValidateRefit(e, where, true);
       return new LayoutEntry(
         glyph,
         LayoutEntryKind.Block,

@@ -2,12 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Definitions;
+using ExpandedLib.Industry.Casting;
+using ExpandedLib.Industry.Heat;
 using ExpandedLib.Industry.Helpers;
 using ExpandedLib.Industry.Molten;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
 using IronIndustryExpanded.Networks.Molten;
 using IronIndustryExpanded.Networks.Molten.Canals;
+using IronIndustryExpanded.Networks.Molten.Ladles;
 using IronIndustryExpanded.Networks.Molten.Puddles;
 using IronIndustryExpanded.Patches;
 using IronIndustryExpanded.Structures.Casting.Beds;
@@ -926,6 +929,18 @@ public class MoltenSpillTests {
     Assert.Null(CellAt(world, 0, 0));
   }
 
+  private static void MoldTick(TestWorld world, TestPlayer player) {
+    player.Entity.Alive.Returns(true);
+    world.Api.World.AllOnlinePlayers.Returns([player.ServerPlayer!]);
+    typeof(IronIndustryExpandedModSystem)
+      .GetMethod(
+        "OnMoldServerTick",
+        System.Reflection.BindingFlags.NonPublic
+          | System.Reflection.BindingFlags.Static
+      )!
+      .Invoke(null, [world.Api]);
+  }
+
   private static TestPlayer PlayerAt(TestWorld world, double x, double z) {
     TestPlayer player = world.Player("walker");
     player.Entity.Pos.SetPos(Spot.X + x, Spot.Y, Spot.Z + z);
@@ -954,16 +969,8 @@ public class MoltenSpillTests {
     player.ServerPlayer!.InventoryManager.InventoriesOrdered.Returns(
       new List<InventoryBase> { player.Hotbar }
     );
-    player.Entity.Alive.Returns(true);
-    world.Api.World.AllOnlinePlayers.Returns([player.ServerPlayer!]);
 
-    typeof(IronIndustryExpandedModSystem)
-      .GetMethod(
-        "OnMoldServerTick",
-        System.Reflection.BindingFlags.NonPublic
-          | System.Reflection.BindingFlags.Static
-      )!
-      .Invoke(null, [world.Api]);
+    MoldTick(world, player);
 
     Assert.Equal(20, CellAt(world, 0, 0)!.CellAmount);
   }
@@ -973,22 +980,8 @@ public class MoltenSpillTests {
   public void A_mould_set_on_a_rack_puddles_under_the_players_feet() {
     TestWorld world = WorldWithFloor((0, 0));
     TestPlayer player = PlayerAt(world, 0.5, 0.5);
-    var rackPos = new BlockPos(Spot.X + 3, Spot.Y, Spot.Z, 0);
-    var rack = new BlockEntityMoldRack();
-    rack.Inventory.LateInitialize("moldrack-0", world.Api);
-    rack.Inventory[0].Itemstack = LiquidMold(world, 20, 3134);
-    world.Place(
-      rackPos,
-      TestBlocks.Configure(new Block(), "game:moldrack-n", 3135),
-      rack
-    );
-    world.Attach(rack);
 
-    MoldRackSpillPatch.Postfix(
-      world.World,
-      player.Player,
-      new BlockSelection { Position = rackPos }
-    );
+    SetMouldOnRack(world, player);
 
     Assert.Equal(20, CellAt(world, 0, 0)!.CellAmount);
   }
@@ -1036,6 +1029,40 @@ public class MoltenSpillTests {
   }
 
   [Fact]
+  // Fails when a refused break lands the liquid a second time or sizzles (mutant: the BlockBreak.Stands line of
+  // BlockMoltenPuddle out, or its sizzle ahead of the base call).
+  public void A_refused_break_leaves_a_liquid_puddle_as_it_was() {
+    TestWorld world = WorldWithFloor((0, 0), (1, 0));
+    MoltenSpill.Land(world.World, Spot, Iron, 1450f, 50);
+    Assert.False(CellAt(world, 0, 0)!.Solidified);
+    Block puddle = world.GetBlock(Spot);
+    var refusal = new BreakRefusal(puddle);
+    puddle.BlockBehaviors = [refusal];
+    puddle.CollectibleBehaviors = [.. puddle.BlockBehaviors];
+    TestPlayer player = world.Player("breaker");
+    player.GameMode = EnumGameMode.Survival;
+    int Sounds() =>
+      world
+        .World.ReceivedCalls()
+        .Count(c => c.GetMethodInfo().Name == "PlaySoundAt");
+    int before = Sounds();
+
+    puddle.OnBlockBroken(world.World, Spot, player.Player);
+
+    Assert.Equal(1, refusal.Asked);
+    Assert.Equal(before, Sounds());
+    Assert.Empty(world.Drops);
+    Assert.Equal(50, Pooled(world, (0, 0), (1, 0)));
+
+    puddle.BlockBehaviors = [];
+    puddle.CollectibleBehaviors = [.. puddle.BlockBehaviors];
+    puddle.OnBlockBroken(world.World, Spot, player.Player);
+
+    Assert.True(Sounds() > before);
+    Assert.Equal(50, Pooled(world, (0, 0), (1, 0)));
+  }
+
+  [Fact]
   // Fails when a solidified cell spills when broken.
   public void A_casting_cell_broken_with_solid_metal_leaves_no_puddle() {
     TestWorld world = WorldWithFloor((0, 0));
@@ -1063,11 +1090,73 @@ public class MoltenSpillTests {
     return cell;
   }
 
-  private static void BreakAtSpot(TestWorld world, Block block) {
+  private static BlockMoltenCanal PlaceFilledCanal(TestWorld world) {
+    world.RegisterNetwork("molten", sys => new MoltenNetwork(sys));
+    var block = TestBlocks.Configure(
+      CanalShapes.Shaped(new BlockMoltenCanal()),
+      "iiex:moltencanal-straight-ns",
+      141,
+      ("type", "straight"),
+      ("orientation", "ns")
+    );
+    block.SetNetworkTypeForTest("straight");
+    block.ApplyOrientationForTest("ns");
+    var be = new BlockEntityMoltenCanal { Pos = Spot, Block = block };
+    world.Place(Spot, block, be);
+    world.Attach(be);
+    world.AddNode(Spot, "molten");
+    be.PushMetal(
+      30,
+      new ItemStack(world.World.GetItem(new AssetLocation(Iron)), 1),
+      world.World
+    );
+    return block;
+  }
+
+  private static BlockSandCastingBed Bed() {
+    var block = TestBlocks.Configure(
+      new BlockSandCastingBed(),
+      "iiex:casting-sandbed-cream-n",
+      143,
+      ("brick", "cream"),
+      ("side", "north")
+    );
+    block.Attributes = new JsonObject(
+      (JObject)
+        DefinitionLayouts.Resolved(
+          BlockSandCastingBed.Definitions("iiex").Single()
+        )["attributes"]!
+    );
+    return block;
+  }
+
+  private static void SetMouldOnRack(TestWorld world, TestPlayer player) {
+    var rackPos = new BlockPos(Spot.X + 3, Spot.Y, Spot.Z, 0);
+    var rack = new BlockEntityMoldRack();
+    rack.Inventory.LateInitialize("moldrack-0", world.Api);
+    rack.Inventory[0].Itemstack = LiquidMold(world, 20, 3134);
+    world.Place(
+      rackPos,
+      TestBlocks.Configure(new Block(), "game:moldrack-n", 3135),
+      rack
+    );
+    world.Attach(rack);
+
+    MoldRackSpillPatch.Postfix(
+      world.World,
+      player.Player,
+      new BlockSelection { Position = rackPos }
+    );
+  }
+
+  private static void BreakAtSpot(TestWorld world, Block block) =>
+    BreakAt(world, block, Spot);
+
+  private static void BreakAt(TestWorld world, Block block, BlockPos at) {
     TestPlayer player = world.Player("breaker");
     player.GameMode = EnumGameMode.Survival;
     ReflectionHelpers.SetField(block, "api", world.Api);
-    block.OnBlockBroken(world.World, Spot, player.Player);
+    block.OnBlockBroken(world.World, at, player.Player);
   }
 
   private static void AssertSizzle(TestWorld world, bool played) {
@@ -1094,30 +1183,218 @@ public class MoltenSpillTests {
   // Fails when BlockMoltenCanal.OnBlockBroken does not land the liquid it held, or stops sizzling over it.
   public void A_canal_broken_with_liquid_puddles_on_the_floor() {
     TestWorld world = WorldWithFloor((0, 0));
-    world.RegisterNetwork("molten", sys => new MoltenNetwork(sys));
-    var block = TestBlocks.Configure(
-      CanalShapes.Shaped(new BlockMoltenCanal()),
-      "iiex:moltencanal-straight-ns",
-      141,
-      ("type", "straight"),
-      ("orientation", "ns")
-    );
-    block.SetNetworkTypeForTest("straight");
-    block.ApplyOrientationForTest("ns");
-    var be = new BlockEntityMoltenCanal { Pos = Spot, Block = block };
-    world.Place(Spot, block, be);
-    world.Attach(be);
-    world.AddNode(Spot, "molten");
-    be.PushMetal(
-      30,
-      new ItemStack(world.World.GetItem(new AssetLocation(Iron)), 1),
-      world.World
-    );
+    BlockMoltenCanal block = PlaceFilledCanal(world);
 
     BreakAtSpot(world, block);
 
     Assert.Equal(30, CellAt(world, 0, 0)!.CellAmount);
     AssertSizzle(world, true);
+  }
+
+  // A holder of liquid iron over a wooden floor: its cell, and the cell its metal lands in.
+  private static (TestWorld World, BlockPos At, BlockPos Lands) HolderOverWood(
+    string holder
+  ) {
+    TestWorld world;
+    switch (holder) {
+      case "bed": {
+        BlockSandCastingBed bed = Bed();
+        world = MegastructureWorld(bed, out _);
+        SpillRig.LayPlanks(world, Spot);
+        world.Place(Spot.DownCopy(), SpillRig.Planks(970));
+        var be = new BlockEntitySandCastingBed();
+        world.Place(Spot, bed, be);
+        world.Attach(be);
+        AddCell(be).PushMetalRaw(50, Iron, 1450f, world.World);
+        return (world, Spot, Spot);
+      }
+      case "long flask": {
+        BlockSandCastingLongFlask flask = LongFlask();
+        BlockPos pit = Spot.DownCopy();
+        world = MegastructureWorld(flask, out _, 2);
+        SpillRig.LayPlanks(world, pit);
+        world.Place(pit.DownCopy(), SpillRig.Planks(970));
+        var be = new BlockEntitySandCastingLongFlask();
+        world.Place(Spot, flask, be);
+        world.Attach(be);
+        AddCell(be).PushMetalRaw(50, Iron, 1450f, world.World);
+        return (world, Spot, pit);
+      }
+      case "sand station": {
+        world = NewWorld();
+        RegisterFiller(world);
+        SpillRig.LayPlanks(world, Spot);
+        var station = TestBlocks.Configure(
+          new BlockSandStation(),
+          "test:station-n",
+          144,
+          ("side", "n")
+        );
+        station.Attributes = new JsonObject(
+          JToken.Parse("""{ "sandStation": { "station": "test:boxflask" } }""")
+        );
+        var be = new BlockEntitySandStation();
+        world.Place(Spot, station, be);
+        world.Attach(be);
+        AddCell(be).PushMetalRaw(50, Iron, 1450f, world.World);
+        return (world, Spot, Spot);
+      }
+      case "slope runner": {
+        world = SlopeRunnerTests.Stand();
+        BlockPos at = SlopeRunnerTests
+          .PlaceRunner(world, out _, out _)
+          .Pos.Copy();
+        SpillRig.LayPlanks(world, at);
+        world
+          .GetBlockEntity(at)!
+          .GetBehavior<BEBehaviorMoltenCell>()!
+          .PushMetalRaw(50, Iron, 1450f, world.World);
+        return (world, at, at);
+      }
+      case "ladle support": {
+        world = LadleSupportTests.Stand();
+        LadleSupportTests.Attach(world, BlockFacing.WEST);
+        BlockPos foot = LadleSupportTests.Column(BlockFacing.WEST, 2);
+        SpillRig.LayPlanks(world, foot);
+        world.Place(foot.DownCopy(), SpillRig.Planks(970));
+        LadleSupportTests
+          .Support(world, BlockFacing.WEST)
+          .Launder!.PushMetalRaw(50, Iron, 1600f, world.World);
+        return (world, LadleSupportTests.Column(BlockFacing.WEST), foot);
+      }
+      case "shank ladle": {
+        world = ShankLadleTests.SlagWorld();
+        BlockEntityShankLadle ladle = ShankLadleTests.Placed(world).Be;
+        SpillRig.LayPlanks(world, ladle.Pos);
+        ShankLadleTests.Offer(world, ladle, Iron, 50, 1550f);
+        ShankLadleTests.Offer(world, ladle, ShankLadleTests.Slag, 50, 1550f);
+        Assert.Equal(50, ladle.SlagUnits);
+        return (world, ladle.Pos, ladle.Pos);
+      }
+      case "tap": {
+        world = MoltenCanalTapTests.SlagWorld();
+        BlockEntityMoltenCanalTap tap = MoltenCanalTapTests.PlacedTap(world).Be;
+        SpillRig.LayPlanks(world, tap.Pos);
+        tap.AddMold(MoltenCanalTapTests.ToolMold(world, "anvil"));
+        MoltenCanalTapTests.Run(world, tap, Iron, 20, 1550f);
+        MoltenCanalTapTests.Run(
+          world,
+          tap,
+          MoltenCanalTapTests.Slag,
+          10,
+          1550f
+        );
+        Assert.True(tap.IsRuined);
+        return (world, tap.Pos, tap.Pos);
+      }
+      case "hearth": {
+        (world, var furnace) = HearthWindowTests.Rig(false);
+        // Under a puddle's fill for each cell, so the one broken leaves the floor beside it bare.
+        furnace.Pool.AddLiquid(
+          PoolMaterial.Iron,
+          furnace.PoolCells.Count * (BlockMoltenPuddle.CellCapacity - 10),
+          1600f
+        );
+        furnace.SyncPool();
+        // A window with a free cell beside it, where the fire can stand.
+        BlockPos window = furnace.PoolCells.First(cell =>
+          BlockFacing.HORIZONTALS.Any(face =>
+            world.GetBlock(cell.AddCopy(face)).Id == 0
+          )
+        );
+        SpillRig.LayPlanks(world, window);
+        world.Place(window.DownCopy(), SpillRig.Planks(970));
+        return (world, window, window);
+      }
+    }
+    world = NewWorld();
+    SpillRig.LayPlanks(world, Spot);
+    if (holder == "flask")
+      PlaceCastingCell(
+          world,
+          TestBlocks.Configure(
+            new BlockSandCastingSmallFlask(),
+            "iiex:casting-smallflask-n",
+            140,
+            ("side", "n")
+          )
+        )
+        .PushMetalRaw(50, Iron, 1450f, world.World);
+    else if (holder == "canal")
+      PlaceFilledCanal(world);
+    else {
+      world.Accessor.SetBlock(SpillRig.PuddleId, Spot);
+      Puddle(world).Cell!.PushMetalRaw(50, Iron, 1450f, world.World);
+    }
+    return (world, Spot, Spot);
+  }
+
+  // Fails when a broken holder's fire is not laid to who broke it (mutant: OnBlockBroken of the named block lands for
+  // nobody).
+  [Theory]
+  [InlineData("flask")]
+  [InlineData("canal")]
+  [InlineData("bed")]
+  [InlineData("puddle")]
+  [InlineData("long flask")]
+  [InlineData("sand station")]
+  [InlineData("slope runner")]
+  [InlineData("ladle support")]
+  [InlineData("shank ladle")]
+  [InlineData("tap")]
+  [InlineData("hearth")]
+  public void A_holder_broken_over_wood_burns_in_the_breakers_name(
+    string holder
+  ) {
+    var (world, at, lands) = HolderOverWood(holder);
+
+    BreakAt(world, world.GetBlock(at), at);
+
+    Assert.Equal(["breaker"], SpillRig.FireStarters(world, lands).Distinct());
+  }
+
+  // Fails when a mould spilled out of the hand's slot burns for nobody (mutants: OnAfterActiveSlotChanged or
+  // SpillMoltenMolds of IronIndustryExpandedModSystem passes no uid).
+  [Theory]
+  [InlineData("slot change")]
+  [InlineData("own inventory")]
+  [InlineData("opened inventory")]
+  public void A_mould_let_go_over_wood_burns_in_the_players_name(string by) {
+    TestWorld world = NewWorld();
+    SpillRig.LayPlanks(world, Spot);
+    TestPlayer player = PlayerAt(world, 0.5, 0.5);
+    player.Player.PlayerUID.Returns("carrier");
+    ItemStack mold = LiquidMold(world, 20, 3136);
+
+    if (by == "slot change") {
+      IronIndustryExpandedModSystem.RegisterSlotSpill(world.Api);
+      player.Hold(mold);
+      player.Select(1);
+    } else {
+      bool opened = by == "opened inventory";
+      InventoryGeneric chest = TestInventory.Of(world, 1, "chest-1");
+      (opened ? chest[0] : player.Hotbar[1]).Itemstack = mold;
+      IPlayerInventoryManager bags = player.ServerPlayer!.InventoryManager;
+      bags.OpenInventory(chest);
+      List<InventoryBase> own = opened ? [] : [player.Hotbar];
+      bags.InventoriesOrdered.Returns(own);
+      MoldTick(world, player);
+    }
+
+    Assert.Equal("carrier", SpillRig.FireStarter(world, Spot));
+  }
+
+  // Fails when MoldRackSpillPatch lands a mould's metal for nobody.
+  [Fact]
+  public void A_mould_set_on_a_rack_over_wood_burns_in_the_players_name() {
+    TestWorld world = NewWorld();
+    SpillRig.LayPlanks(world, Spot);
+    TestPlayer player = PlayerAt(world, 0.5, 0.5);
+    player.Player.PlayerUID.Returns("racker");
+
+    SetMouldOnRack(world, player);
+
+    Assert.Equal("racker", SpillRig.FireStarter(world, Spot));
   }
 
   [Fact]
@@ -1265,19 +1542,7 @@ public class MoltenSpillTests {
   [Fact]
   // Fails when BlockSandCastingBed.OnBlockBroken does not land the liquid of its own cell or of its filler's.
   public void A_bed_broken_with_liquid_puddles_both_cells_on_the_floor() {
-    var block = TestBlocks.Configure(
-      new BlockSandCastingBed(),
-      "iiex:casting-sandbed-cream-n",
-      143,
-      ("brick", "cream"),
-      ("side", "north")
-    );
-    block.Attributes = new JsonObject(
-      (JObject)
-        DefinitionLayouts.Resolved(
-          BlockSandCastingBed.Definitions("iiex").Single()
-        )["attributes"]!
-    );
+    BlockSandCastingBed block = Bed();
     TestWorld world = MegastructureWorld(block, out var filler);
     var be = new BlockEntitySandCastingBed();
     world.Place(Spot, block, be);

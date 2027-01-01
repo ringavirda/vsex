@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using ExpandedLib.Bills;
 using ExpandedLib.Blocks;
+using ExpandedLib.Helpers;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 
@@ -13,7 +13,8 @@ namespace ExpandedLib.Catalogues;
 /// summed over the stages, to the block, printed as <c>building the &lt;structure&gt;</c> on the material's side.</summary>
 /// <remarks>A requirement any one of several named materials pays gives an edge to each; a wildcard or a stored
 /// placeholder gives none. A material only an optional stage takes is told as one the block works without, and what
-/// an optional stage takes of another is not counted. A block turned several ways gives the edges of one side, the
+/// an optional stage takes of another is not counted. What each refit takes is an edge of its own that names the refit,
+/// counted apart from the block's. A block turned several ways gives the edges of one side, the
 /// first in a creative tab. The edges come block by block, in the order of the codes of the blocks' north sides.
 /// A block no grid recipe crafts has one more edge from its registered frame
 /// (<see cref="ExpandedLib.Bills.BillSources.RegisterFrame"/>). An item of another domain than the block's has no
@@ -61,12 +62,26 @@ public sealed class ConstructionTextSource : IProcessTextSource {
     ExConstructionStage[]? stages = block
       .BlockEntityBehaviors?.FirstOrDefault(b => b.Name == BehaviorName)
       ?.properties?["stages"].AsObject<ExConstructionStage[]>(null);
-    if (stages == null)
-      yield break;
+    if (stages != null)
+      foreach ((string code, int count, bool optional) in Bill(stages))
+        yield return Built(block, code, count, optional);
+    foreach (ExRefit refit in RefitLists.Shipped(block))
+      foreach ((string code, int count, _) in Bill(refit.Stages))
+        yield return Built(block, code, count, false) with {
+          Details =
+          [
+            new(ExlibLang.ProcesstextBuildingRefit, $"lang:{refit.NameKey}"),
+        ],
+        };
+  }
+
+  private static List<(string Code, int Count, bool Optional)> Bill(
+    ExConstructionStage[] stages
+  ) {
     var bill = new List<(string Code, int Count, bool Optional)>();
     foreach (ExConstructionStage stage in stages.OrderBy(s => s.Optional))
       foreach (ExConstructionIngredient need in stage.RequireStacks ?? []) {
-        foreach (string code in Named(need.Code?.ToString())) {
+        foreach (string code in ExWildcards.WholeCodes(need.Code?.ToString())) {
           int at = bill.FindIndex(b => b.Code == code);
           if (at < 0)
             bill.Add((code, need.Quantity, stage.Optional));
@@ -74,8 +89,7 @@ public sealed class ConstructionTextSource : IProcessTextSource {
             bill[at] = bill[at] with { Count = bill[at].Count + need.Quantity };
         }
       }
-    foreach ((string code, int count, bool optional) in bill)
-      yield return Built(block, code, count, optional);
+    return bill;
   }
 
   private static ProcessEdge Built(
@@ -100,14 +114,4 @@ public sealed class ConstructionTextSource : IProcessTextSource {
         : null,
       FullName: true
     );
-
-  // The exact codes a requirement names: its own, or each alternative of an any-of one; none when any part of it is
-  // a pattern.
-  private static IEnumerable<string> Named(string? code) {
-    if (code == null || code.Contains('*') || code.Contains('{'))
-      return [];
-    return code.StartsWith("@(") && code.EndsWith(')')
-      ? code[2..^1].Split('|').Select(Regex.Unescape)
-      : [code];
-  }
 }

@@ -31,16 +31,16 @@ public sealed record Finding(string Code, string Uid, string Message);
 public static class Compose {
   /// <summary>The state of each control for a stage: Hidden above its stage, else the override or Shown.</summary>
   /// <param name="doc">The document.</param>
-  /// <param name="stage">The construction stage shown.</param>
+  /// <param name="stage">The stages built.</param>
   /// <param name="overrides">Control or door id to the state it is held at; wins over the stage.</param>
   public static Func<string, ControlState> States(
     BoxDoc doc,
-    int stage,
+    Built stage,
     IReadOnlyDictionary<string, ControlState> overrides
   ) =>
     id =>
       overrides.TryGetValue(id, out ControlState s) ? s
-      : doc.Controls.Any(c => c.Id == id && c.Stage > stage)
+      : doc.Controls.Any(c => c.Id == id && !stage.Reached(c.Stage))
         ? ControlState.Hidden
       : ControlState.Shown;
 
@@ -49,16 +49,16 @@ public static class Compose {
   /// unless <paramref name="keepEmpty"/>.</summary>
   /// <param name="within">Door id to the door it is set in: its leaves drop while that door is not Shown. Null is
   /// none.</param>
-  /// <param name="stage">The construction stage shown; a box of a layout file that stands from a later stage or is gone
-  /// by this one is left out. The default shows every box.</param>
+  /// <param name="stage">The stages built; a box of a layout file that stands from a later stage or is gone
+  /// by this one is left out. The default shows every box of the document.</param>
   public static ComposedCell Of(
     Cell cell,
     Func<string, ControlState> state,
     bool keepEmpty,
     IReadOnlyDictionary<string, string>? within = null,
-    int stage = int.MaxValue
+    Built? stage = null
   ) {
-    cell = AtStage(cell, stage);
+    cell = AtStage(cell, stage ?? int.MaxValue);
     var collision = new List<Placed>();
     var selection = new List<Placed>();
     bool hidden = false;
@@ -132,12 +132,15 @@ public static class Compose {
   }
 
   /// <summary>The cell with the boxes a layout file stands at another stage than <paramref name="stage"/> taken out.</summary>
-  public static Cell AtStage(Cell cell, int stage) =>
-    cell.Boxes.Any(b => b.Stage > stage || b.Until <= stage)
-      ? cell with {
-        Boxes = cell.Boxes.RemoveAll(b => b.Stage > stage || b.Until <= stage),
-      }
-      : cell;
+  public static Cell AtStage(Cell cell, Built stage) =>
+    cell.Boxes.All(b => Stands(b, stage))
+      ? cell
+      : cell with {
+        Boxes = cell.Boxes.RemoveAll(b => !Stands(b, stage)),
+      };
+
+  private static bool Stands(DocBox b, Built stage) =>
+    stage.Reached(b.Stage) && !(b.Until is { } until && stage.Reached(until));
 
   /// <summary>Door id to the door it is set in, for <see cref="Of"/>.</summary>
   public static IReadOnlyDictionary<string, string> Within(BoxDoc doc) =>

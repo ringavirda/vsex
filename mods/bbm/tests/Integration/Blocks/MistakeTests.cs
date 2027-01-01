@@ -202,8 +202,7 @@ public class MistakeTests : LoadedTest {
         .Get(
           "exlib:construction-info-stack",
           Arg.Is<object[]>(args =>
-            (int)args[0] == quantity
-            && (string)args[1] == BuildingTests.Stack(World, code, 1).GetName()
+            (int)args[0] == quantity && (string)args[1] == NameOf(code)
           )
         );
 
@@ -221,6 +220,12 @@ public class MistakeTests : LoadedTest {
     );
   }
 
+  // A key's line names the shaft key and the small square half, either of which pays it.
+  private string NameOf(string code) =>
+    code == "iiex:shaftkey"
+      ? "iiex:rcc-ingredient-shaftkey"
+      : BuildingTests.Stack(World, code, 1).GetName();
+
   // The line the player reads: how many of which item is wanting.
   private void Named(int quantity, string code) {
     object[] args = Assert.Single(
@@ -231,10 +236,7 @@ public class MistakeTests : LoadedTest {
         .Where(a => a[0] as string == "ingameerror-missingstack")
         .Select(a => (object[])a[1]!)
     );
-    Assert.Equal(
-      (quantity, BuildingTests.Stack(World, code, 1).GetName()),
-      ((int)args[0], (string)args[1])
-    );
+    Assert.Equal((quantity, NameOf(code)), ((int)args[0], (string)args[1]));
   }
 
   private IEnumerable<BlockPos> FillersAbout(BlockPos pos) {

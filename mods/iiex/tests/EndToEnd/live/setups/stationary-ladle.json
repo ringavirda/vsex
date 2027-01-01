@@ -3312,6 +3312,29 @@
     },
     {
       "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
         "slot": 0
       }
     },
@@ -3366,6 +3389,29 @@
     },
     {
       "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
         "slot": 0
       }
     },
@@ -3413,6 +3459,29 @@
         "with": {
           "stack": "game:refractorybrick-fired-tier1",
           "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle",
+          "cell": [
+            0,
+            0,
+            1
+          ]
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
         },
         "keep": true,
         "returns": true
@@ -4851,7 +4920,7 @@
       "game:anvil-iron": 1,
       "game:refractorybrick-fired-tier1": 10,
       "game:burnedbrick-fire": 142,
-      "game:mortar": 35,
+      "game:mortar": 38,
       "game:sand-granite": 100,
       "game:clay-blue": 30,
       "game:clay-fire": 254,

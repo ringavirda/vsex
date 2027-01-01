@@ -311,6 +311,47 @@ public class ChargingBoxTests {
     );
   }
 
+  // Fails when burden takes in what is not burden (mutant: GetMergableQuantity asks only for the grade): a bare
+  // stack and a box both read as an empty stamp, and the box is counted in as one more burden.
+  [Theory]
+  [InlineData(true)]
+  [InlineData(false)]
+  public void A_loaded_box_given_to_a_burden_stack_stays_a_box(bool bare) {
+    var (world, box) = Stocked();
+    UseBurdenItem(world);
+    ItemChargingBox.Fill(
+      world.World,
+      box,
+      new DummySlot(Stamped(world, 12, 0.05f)),
+      out _
+    );
+    var held = new DummySlot(
+      bare ? Stack(world, "iiex:burden", 20) : Stamped(world, 20, 0.05f)
+    );
+    var given = new DummySlot(box);
+
+    int moved = given.TryPutInto(world.World, held);
+
+    Assert.Equal(0, moved);
+    Assert.Equal(20, held.StackSize);
+    Assert.True(ItemChargingBox.IsBox(given.Itemstack));
+    Assert.Equal(12, In(world, given.Itemstack!));
+  }
+
+  // Fails when bare burden no longer stacks (mutant: GetMergableQuantity asks for a stamp).
+  [Fact]
+  public void Bare_burden_stacks_on_bare_burden() {
+    var (world, _) = Stocked();
+    UseBurdenItem(world);
+    var held = new DummySlot(Stack(world, "iiex:burden", 20));
+    var given = new DummySlot(Stack(world, "iiex:burden", 5));
+
+    given.TryPutInto(world.World, held, 5);
+
+    Assert.Equal(25, held.StackSize);
+    Assert.True(given.Empty);
+  }
+
   private static (BlockEntityGroundStorage pile, BlockPos pos) Ground(
     TestWorld world,
     int size,

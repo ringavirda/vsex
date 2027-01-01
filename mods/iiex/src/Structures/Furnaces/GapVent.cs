@@ -131,6 +131,12 @@ public readonly record struct GapVent(
       128
     );
 
+  // 3 s^2 over the life adds up to 1.
+  private static readonly EvolvingNatFloat Up = new(
+    EnumTransformFunction.QUADRATIC,
+    1.7320508f
+  );
+
   private void Spawn(
     IWorldAccessor world,
     int color,
@@ -163,6 +169,8 @@ public readonly record struct GapVent(
         life,
         size.Min,
         size.Max,
+        along,
+        Up,
         along
       ) {
         WithTerrainCollision = false,
@@ -180,45 +188,5 @@ public readonly record struct GapVent(
       );
     Vec3f Drift(float along, float across, float high) =>
       new((n.X * along) + (n.Z * across), high, (n.Z * along) + (n.X * across));
-  }
-
-  // Every quad's outward speed follows `along` over its life while its rise gathers; the interface is listed again so that the
-  // evolution here answers it.
-  private sealed class CurvedQuads(
-    float minQuantity,
-    float maxQuantity,
-    int color,
-    Vec3d minPos,
-    Vec3d maxPos,
-    Vec3f minVelocity,
-    Vec3f maxVelocity,
-    float life,
-    float minSize,
-    float maxSize,
-    EvolvingNatFloat along
-  )
-    : SimpleParticleProperties(
-      minQuantity,
-      maxQuantity,
-      color,
-      minPos,
-      maxPos,
-      minVelocity,
-      maxVelocity,
-      life,
-      0f,
-      minSize,
-      maxSize,
-      EnumParticleModel.Quad
-    ),
-      IParticlePropertiesProvider {
-    // 3 s^2 over the life adds up to 1.
-    private static readonly EvolvingNatFloat Up = new(
-      EnumTransformFunction.QUADRATIC,
-      1.7320508f
-    );
-
-    EvolvingNatFloat[] IParticlePropertiesProvider.VelocityEvolve =>
-      [along, Up, along];
   }
 }

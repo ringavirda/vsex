@@ -3,8 +3,10 @@ title: Thread Die
 covers: ["iiex:threaddie-*"]
 ---
 
-A Thread Die is the tooling of the [[Bolt Cutter]]: its chasers cut the bolt's thread and a tap below them cuts the nut's. It is forged at the anvil from one ingot of steel, vanilla's or crucible steel, and it is the first die that wears. Each bundle threaded takes a point of durability, of which a die has 250, and at 0 the die drops out of the machine as a Spent Thread Die, which no machine takes. A chisel and the Spent Thread Die in the crafting grid give 8 bits of its metal. The nail, rivet and bolt dies are a different tool; see [[Die]].
+The bolt cutter needs a thread die to turn bolt blanks into bolts and nuts. The die cuts the thread on the bolt, and a tap below it cuts the one in the nut. You forge it on the anvil from one steel ingot, and then right click the [[Bolt Cutter]] with it.
+
+This is the one die that wears out. It lasts for 250 bundles, and then it drops out of the machine as a spent thread die. No machine takes that one any more, but with a chisel in the hand grid you get 8 bits of its metal back. The dies for rivets and bolt blanks are a different tool, see [[Die]].
 
 ## What goes wrong
 
-**The bolt cutter has no work.** A bolt cutter takes a Thread Die only; a nail, rivet or bolt die fitted to it says so. The Thread Die in a Nail Machine or a Heading Machine does the same.
+**The bolt cutter doesn't take your die.** It only works with a thread die. A nail cutter, a rivet die or a bolt die belongs in another machine, and the message tells you which one. In the same way, you can't fit a thread die in the nail machine or the heading machine.

@@ -1,1 +1,1 @@
-Crucible Steel Scythe carries 3300 uses, the same reach as the cast iron scythe over a far longer life. It has no recipe.
+There's no recipe for the crucible steel scythe yet, so you can only take it from the creative inventory. It lasts for 3300 uses.

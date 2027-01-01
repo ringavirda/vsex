@@ -1,0 +1,127 @@
+[
+  {
+    "block": "iiex:castiron-wallboxmain-red-ns",
+    "beside": {
+      "0 0 -1": "iiex:mpenergy-shaft-main-ns",
+      "0 0 1": "iiex:mpenergy-shaft-main-ns"
+    },
+    "entities": {
+      "0 0 -1": {
+        "posx:int": 4176,
+        "posy:int": 5,
+        "posz:int": 4099,
+        "blockCode:string": "iiex:mpenergy-shaft-main-ns",
+        "asmFixed:bool": true,
+        "turnRun": {
+          "s0": {
+            "off:intarray": [0, 0, 0],
+            "sl:int": 0,
+            "r:float": 1.0
+          }
+        },
+        "pulleySize:int": 0,
+        "pulleyBore:string": "",
+        "pulleyBeltSlipping:bool": false,
+        "pulleyBeltSlipMs:float": 0.0,
+        "pulleyBeltLoadNm:float": 0.0,
+        "pulleyBeltDragNm:float": 0.0,
+        "mpBeltWear:float": 0.0,
+        "mpBeltBroken:bool": false,
+        "mpMeshCount:int": 0,
+        "lineGearDragNm:float": 0.0,
+        "networkType:string": "mpshaft",
+        "orientation:string": "ns",
+        "possibleOrientations:stringarray": ["ns"],
+        "strain:float": 0.0,
+        "sheared:bool": false,
+        "jammed:bool": false,
+        "ends:int": 1,
+        "support:int": -1,
+        "mpReading": {
+          "t:float": 0.0,
+          "r:float": 17000.0,
+          "s:float": 0.0,
+          "w:float": 0.0,
+          "z:int": 2
+        }
+      },
+      "0 0 1": {
+        "posx:int": 4176,
+        "posy:int": 5,
+        "posz:int": 4101,
+        "blockCode:string": "iiex:mpenergy-shaft-main-ns",
+        "asmFixed:bool": true,
+        "asmFastnorth:itemstack": {
+          "item": "iiex:shaftkey",
+          "size": 1,
+          "attributes": {}
+        },
+        "turnRun": {
+          "s0": {
+            "off:intarray": [0, 0, -2],
+            "sl:int": 0,
+            "r:float": 1.0
+          }
+        },
+        "pulleySize:int": 0,
+        "pulleyBore:string": "",
+        "pulleyBeltSlipping:bool": false,
+        "pulleyBeltSlipMs:float": 0.0,
+        "pulleyBeltLoadNm:float": 0.0,
+        "pulleyBeltDragNm:float": 0.0,
+        "mpBeltWear:float": 0.0,
+        "mpBeltBroken:bool": false,
+        "mpMeshCount:int": 0,
+        "lineGearDragNm:float": 0.0,
+        "networkType:string": "mpshaft",
+        "orientation:string": "ns",
+        "possibleOrientations:stringarray": ["ns"],
+        "strain:float": 0.0,
+        "sheared:bool": false,
+        "jammed:bool": false,
+        "ends:int": 0,
+        "support:int": -1,
+        "mpReading": {
+          "t:float": 0.0,
+          "r:float": 17000.0,
+          "s:float": 0.0,
+          "w:float": 0.0,
+          "z:int": 2
+        }
+      }
+    },
+    "tree": {
+      "posx:int": 4176,
+      "posy:int": 5,
+      "posz:int": 4100,
+      "blockCode:string": "iiex:castiron-wallboxmain-red-ns",
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, -1],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "asmFixed:bool": true,
+      "asmFastnorth:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 1,
+        "attributes": {}
+      },
+      "networkType:string": "mpshaft",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": ["ns"],
+      "strain:float": 0.0,
+      "sheared:bool": false,
+      "jammed:bool": false,
+      "ends:int": 1,
+      "mpReading": {
+        "t:float": 0.0,
+        "r:float": 17000.0,
+        "s:float": 0.0,
+        "w:float": 0.0,
+        "z:int": 2
+      }
+    }
+  }
+]

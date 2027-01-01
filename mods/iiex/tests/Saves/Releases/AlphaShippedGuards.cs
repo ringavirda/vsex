@@ -98,7 +98,11 @@ public class AlphaShippedGuards {
       ];
       AddShippedRecipes(world);
       ProcessText text = ProcessText.Shared;
-      text.Build(world.World);
+      HashSet<string> taken = [];
+      Alpha(() => {
+        text.Build(world.World);
+        taken = AlphaUses.Taken(world);
+      });
       Assert.NotEmpty(text.Edges);
       var words = new ProcessWords(
         (key, _) => key,
@@ -162,7 +166,6 @@ public class AlphaShippedGuards {
         .. ExDefinitions.Items.Select(d => (d.Domain, d.Code, d.ToJson())),
         .. FileDefs(),
       ];
-      HashSet<string> taken = AlphaUses.Taken(world);
       return new Shipped(
         registered,
         items,
@@ -910,6 +913,10 @@ public class AlphaShippedGuards {
 
   private static void UnderAlpha(Action act) {
     _ = World.Value;
+    Alpha(act);
+  }
+
+  private static void Alpha(Action act) {
     string? prior = ExReleases.Override;
     ExReleases.Override = "alpha";
     try {

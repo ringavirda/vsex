@@ -1046,6 +1046,68 @@ public class SourceLawsTests(ITestOutputHelper output) {
 
   #endregion
 
+  #region UnaskedBreaks
+
+  private static string Breaks(string type, string body) =>
+    $"class {type} {{\n  public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, "
+    + $"IPlayer byPlayer, float many = 1f) {body}\n}}\n";
+
+  // Fails when a call past BlockBreak.Stands or BlockBreak.Refused is named, or a behaviour's or an entity's
+  // override is judged.
+  [Fact]
+  public void A_block_that_asks_before_it_gives_up_is_accepted() =>
+    Assert.Empty(
+      Scan(
+        SourceLaws.UnaskedBreaks,
+        Breaks(
+          "Reads",
+          "{\n    var held = Held(world, pos);\n    base.OnBlockBroken(world, pos, byPlayer, many);\n"
+            + "    if (BlockBreak.Stands(this, world, pos))\n      return;\n    world.SpawnItemEntity(held, at);\n  }"
+        ),
+        Breaks(
+          "Replaces",
+          "{\n    if (Creative(byPlayer)) {\n      base.OnBlockBroken(world, pos, byPlayer, many);\n      return;\n    }\n"
+            + "    if (BlockBreak.Refused(this, world, pos, byPlayer, many))\n      return;\n"
+            + "    world.BlockAccessor.SetBlock(0, pos);\n  }"
+        ),
+        Breaks(
+          "Plain",
+          "=>\n    base.OnBlockBroken(world, pos, byPlayer, many);"
+        ),
+        "class Behaves {\n  public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer by, "
+          + "float many, ref EnumHandling handling) {\n    world.SpawnItemEntity(a, b);\n  }\n}",
+        "class Entity {\n  public override void OnBlockBroken(IPlayer? by = null) {\n    Inventory.Clear();\n  }\n}"
+      )
+    );
+
+  // Fails when a call ahead of the base call, one behind it with nothing asked, or an override that never asks
+  // is left unnamed.
+  [Fact]
+  [PlantedDefect(typeof(SourceLaws), nameof(SourceLaws.UnaskedBreaks))]
+  public void A_block_that_gives_up_unasked_is_named() =>
+    Assert.Equal(
+      [
+        "Planted0.cs:3: Early; calls SpawnItemEntity before the break is asked about",
+        "Planted1.cs:4: Late; calls MoltenSpill.Land after the base call without BlockBreak.Stands",
+        "Planted2.cs:2: Never; never calls base.OnBlockBroken and never asks BlockBreak.Refused",
+      ],
+      Scan(
+        SourceLaws.UnaskedBreaks,
+        Breaks(
+          "Early",
+          "{\n    world.SpawnItemEntity(held, at);\n    base.OnBlockBroken(world, pos, byPlayer, many);\n"
+            + "    if (BlockBreak.Stands(this, world, pos))\n      return;\n  }"
+        ),
+        Breaks(
+          "Late",
+          "{\n    base.OnBlockBroken(world, pos, byPlayer, many);\n    MoltenSpill.Land(world, spills);\n  }"
+        ),
+        Breaks("Never", "{\n    world.BlockAccessor.SetBlock(0, pos);\n  }")
+      )
+    );
+
+  #endregion
+
   // Fails when Key returns a key for a line with no subject or no reason instead of throwing.
   [Theory]
   [InlineData("ExOrientation.cs:181 FromCode(side); returns null")]

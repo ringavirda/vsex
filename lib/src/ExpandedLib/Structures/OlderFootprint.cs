@@ -2,26 +2,36 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using ExpandedLib.Registries;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
 namespace ExpandedLib.Structures;
 
-/// <summary>Gives a machine of an <see cref="OlderFillerHost"/> back the filler cells exlib 0.9.0 cleared, which
-/// reckoned its footprint at the turn of its side instead of its own.</summary>
+/// <summary>Gives a machine back the filler cells exlib 0.9.0 cleared, which reckoned the footprint of an
+/// <see cref="OlderFillerHost"/> at the turn of its side instead of its own.</summary>
 internal static class OlderFootprint {
+  /// <summary>Whether 0.9.0 may have cleared cells of <paramref name="block"/>: an <see cref="OlderFillerHost"/>,
+  /// or a block of a mod with saves from before 0.9.0, marked <see cref="ExPublishedSaveKeysAttribute"/>.</summary>
+  internal static bool MayHaveLostCells(Block block) =>
+    OlderFillerHost.Is(block)
+    || block.GetType().Assembly.IsDefined(typeof(ExPublishedSaveKeysAttribute));
+
   /// <summary>Lays the free footprint cells of the machine at <paramref name="principal"/> again, as its own block
   /// lays them at placing, and brings the fillers left standing to the same. A cell that holds anything else is
   /// left, and so is a whole machine that has every cell, that 0.9.0 took none from, or that has no filler where
   /// 0.9.0 left some. One line is logged for a machine that is mended or refused.</summary>
   /// <param name="api">The server.</param>
-  /// <param name="block">The machine's block, an <see cref="OlderFillerHost"/>.</param>
+  /// <param name="block">The machine's block, one of <see cref="MayHaveLostCells"/>.</param>
   /// <param name="principal">The machine's cell.</param>
   /// <returns>False when a footprint cell is not loaded yet and nothing was done.</returns>
   internal static bool Heal(ICoreServerAPI api, Block block, BlockPos principal) {
     int side = IFillerHost.AngleOf(block);
-    if (OlderFillerHost.TurnOf(block) is not { } turn || turn == side)
+    int turn = OlderFillerHost.Is(block)
+      ? OlderFillerHost.TurnOf(block) ?? side
+      : ((IFillerHost)block).StructureAngle;
+    if (turn == side)
       return true;
     IWorldAccessor world = api.World;
     IBlockAccessor ba = world.BlockAccessor;

@@ -164,74 +164,8 @@
       }
     }
   ],
-  "textures": {
-    "common": {
-      "base": "game:block/clay/brick/four/running/cream1",
-      "overlays": [
-        "game:block/clay/brick/four/running/red1"
-      ]
-    },
-    "common-burnedbrick-black": {
-      "base": "game:block/clay/brick/four/running/cream1",
-      "overlays": [
-        "game:block/clay/brick/four/running/black1"
-      ]
-    },
-    "common-burnedbrick-brown": {
-      "base": "game:block/clay/brick/four/running/cream1",
-      "overlays": [
-        "game:block/clay/brick/four/running/brown1"
-      ]
-    },
-    "common-burnedbrick-cream": {
-      "base": "game:block/clay/brick/four/running/cream1"
-    },
-    "common-burnedbrick-gray": {
-      "base": "game:block/clay/brick/four/running/cream1",
-      "overlays": [
-        "game:block/clay/brick/four/running/gray1"
-      ]
-    },
-    "common-burnedbrick-orange": {
-      "base": "game:block/clay/brick/four/running/cream1",
-      "overlays": [
-        "game:block/clay/brick/four/running/orange1"
-      ]
-    },
-    "common-burnedbrick-red": {
-      "base": "game:block/clay/brick/four/running/cream1",
-      "overlays": [
-        "game:block/clay/brick/four/running/red1"
-      ]
-    },
-    "common-burnedbrick-tan": {
-      "base": "game:block/clay/brick/four/running/cream1",
-      "overlays": [
-        "game:block/clay/brick/four/running/tan1"
-      ]
-    },
-    "common-burnedbrick-clinker": {
-      "base": "game:block/clay/brick/four/running/clinker1"
-    },
-    "common-burnedbrick-fire": {
-      "base": "game:block/clay/brick/four/running/fire1"
-    },
-    "common-refractorybrick-fired-tier1": {
-      "base": "iiex:block/furnace/refractorybuff1"
-    },
-    "common-refractorybrick-fired-tier2": {
-      "base": "game:block/clay/refractory/tier2/front1"
-    },
-    "common-refractorybrick-fired-tier3": {
-      "base": "game:block/clay/refractory/tier3/front1"
-    },
-    "mainmaterial": {
-      "base": "game:block/clay/brick/four/running/fire1"
-    }
-  },
-  "blockmaterial": "Brick",
-  "maxstacksize": 1,
   "attributes": {
+    "ignoreServerReplaceableTest": true,
     "itemViews": {
       "held": "hidden"
     },
@@ -247,256 +181,215 @@
       {
         "x": 0,
         "y": 0,
-        "z": -1,
-        "attachFaces": "nwd"
+        "z": -1
       },
       {
         "x": 1,
         "y": 0,
-        "z": -1,
-        "attachFaces": "nd"
+        "z": -1
       },
       {
         "x": 2,
         "y": 0,
-        "z": -1,
-        "attachFaces": "ned"
+        "z": -1
       },
       {
         "x": 2,
         "y": 0,
-        "z": 0,
-        "attachFaces": "ed"
+        "z": 0
       },
       {
         "x": 0,
         "y": 0,
-        "z": 1,
-        "attachFaces": "swd"
+        "z": 1
       },
       {
         "x": 1,
         "y": 0,
-        "z": 1,
-        "attachFaces": "sd"
+        "z": 1
       },
       {
         "x": 2,
         "y": 0,
-        "z": 1,
-        "attachFaces": "esd"
+        "z": 1
       },
       {
         "x": 0,
         "y": 1,
-        "z": -1,
-        "attachFaces": "nw"
+        "z": -1
       },
       {
         "x": 1,
         "y": 1,
-        "z": -1,
-        "attachFaces": "n"
+        "z": -1
       },
       {
         "x": 2,
         "y": 1,
-        "z": -1,
-        "attachFaces": "ne"
+        "z": -1
       },
       {
         "x": 0,
         "y": 1,
-        "z": 0,
-        "attachFaces": "w"
+        "z": 0
       },
       {
         "x": 2,
         "y": 1,
-        "z": 0,
-        "attachFaces": "e"
+        "z": 0
       },
       {
         "x": 0,
         "y": 1,
-        "z": 1,
-        "attachFaces": "sw"
+        "z": 1
       },
       {
         "x": 1,
         "y": 1,
-        "z": 1,
-        "attachFaces": "s"
+        "z": 1
       },
       {
         "x": 2,
         "y": 1,
-        "z": 1,
-        "attachFaces": "es"
+        "z": 1
       },
       {
         "x": 0,
         "y": 2,
-        "z": -1,
-        "attachFaces": "nw"
+        "z": -1
       },
       {
         "x": 1,
         "y": 2,
-        "z": -1,
-        "attachFaces": "n"
+        "z": -1
       },
       {
         "x": 2,
         "y": 2,
-        "z": -1,
-        "attachFaces": "ne"
+        "z": -1
       },
       {
         "x": 0,
         "y": 2,
-        "z": 0,
-        "attachFaces": "w"
+        "z": 0
       },
       {
         "x": 2,
         "y": 2,
-        "z": 0,
-        "attachFaces": "e"
+        "z": 0
       },
       {
         "x": 0,
         "y": 2,
-        "z": 1,
-        "attachFaces": "sw"
+        "z": 1
       },
       {
         "x": 1,
         "y": 2,
-        "z": 1,
-        "attachFaces": "s"
+        "z": 1
       },
       {
         "x": 2,
         "y": 2,
-        "z": 1,
-        "attachFaces": "es"
+        "z": 1
       },
       {
         "x": 0,
         "y": 3,
-        "z": -1,
-        "attachFaces": "nw"
+        "z": -1
       },
       {
         "x": 1,
         "y": 3,
-        "z": -1,
-        "attachFaces": "n"
+        "z": -1
       },
       {
         "x": 2,
         "y": 3,
-        "z": -1,
-        "attachFaces": "ne"
+        "z": -1
       },
       {
         "x": 0,
         "y": 3,
-        "z": 0,
-        "attachFaces": "w"
+        "z": 0
       },
       {
         "x": 1,
         "y": 3,
-        "z": 0,
-        "attachFaces": ""
+        "z": 0
       },
       {
         "x": 2,
         "y": 3,
-        "z": 0,
-        "attachFaces": "e"
+        "z": 0
       },
       {
         "x": 0,
         "y": 3,
-        "z": 1,
-        "attachFaces": "sw"
+        "z": 1
       },
       {
         "x": 1,
         "y": 3,
-        "z": 1,
-        "attachFaces": "s"
+        "z": 1
       },
       {
         "x": 2,
         "y": 3,
-        "z": 1,
-        "attachFaces": "es"
+        "z": 1
       },
       {
         "x": 0,
         "y": 4,
-        "z": -1,
-        "attachFaces": "nwu"
+        "z": -1
       },
       {
         "x": 1,
         "y": 4,
-        "z": -1,
-        "attachFaces": "nu"
+        "z": -1
       },
       {
         "x": 2,
         "y": 4,
-        "z": -1,
-        "attachFaces": "neu"
+        "z": -1
       },
       {
         "x": 0,
         "y": 4,
-        "z": 0,
-        "attachFaces": "wu"
+        "z": 0
       },
       {
         "x": 1,
         "y": 4,
-        "z": 0,
-        "attachFaces": "u"
+        "z": 0
       },
       {
         "x": 2,
         "y": 4,
-        "z": 0,
-        "attachFaces": "eu"
+        "z": 0
       },
       {
         "x": 0,
         "y": 4,
-        "z": 1,
-        "attachFaces": "swu"
+        "z": 1
       },
       {
         "x": 1,
         "y": 4,
-        "z": 1,
-        "attachFaces": "su"
+        "z": 1
       },
       {
         "x": 2,
         "y": 4,
-        "z": 1,
-        "attachFaces": "esu"
+        "z": 1
       }
     ],
     "multiblockStructure": {
       "blockNumbers": {
         "iiex:furnace-coldblasthearth-n": 1,
-        "*:@(refractorybricks-good-tier.*|bandedbrick-(face|corner|cornerleft|cornerright|end)-tier[123]-(n|e|s|w)|bandedbrick-plain-tier[123]|hoopedbrick-(face|corner|plain)-tier[123]-(n|e|s|w)|bandedbrick-(lined|linedcorner|linedface)-[a-z0-9]+-(n|e|s|w))": 2,
+        "*:@(refractorybricks-good-tier.*|bandedbrick-(face|corner|cornerleft|cornerright|end|thin|thincorner|step|stepcorner|head|headcorner)-tier[123]-(n|e|s|w)|bandedbrick-plain-tier[123]|hoopedbrick-(face|corner|thin|thincorner|plain|thinplain|step|stepcorner|taper1|taper1corner|taper2|taper2corner)-tier[123]-(n|e|s|w)|bandedbrick-(lined|linedcorner|linedface)-[a-z0-9]+-(n|e|s|w)|hoopedbrick-linedface-[a-z0-9]+-(n|e|s|w))": 2,
         "*:@(bandedbrick-(face|corner|cornerleft|cornerright|end)-[a-z0-9]+-(n|e|s|w)|bandedbrick-plain-[a-z0-9]+)": 3,
-        "*:@(claybricks-(good-fire|clinkerrough)|refractorybricks-good-.*|brickcourse-.*|bandedbrick-(face|corner|cornerleft|cornerright|end)-[a-z0-9]+-(n|e|s|w)|bandedbrick-plain-[a-z0-9]+|hoopedbrick-(face|corner|plain)-tier[123]-(n|e|s|w))": 4,
+        "*:@(claybricks-(good-fire|clinkerrough)|refractorybricks-good-.*|brickcourse-.*|bandedbrick-(face|corner|cornerleft|cornerright|end|thin|thincorner|step|stepcorner|head|headcorner)-[a-z0-9]+-(n|e|s|w)|bandedbrick-plain-[a-z0-9]+|hoopedbrick-(face|corner|thin|thincorner|plain|thinplain|step|stepcorner|taper1|taper1corner|taper2|taper2corner)-[a-z0-9]+-(n|e|s|w))": 4,
         "*:@(pipe-(cast|riveted)-(passthrough|passthroughbanded)-(fire|black|brown|cream|gray|orange|red|tan)-(ns|we|ud|ns-n|ns-s|we-e|we-w|ud-n|ud-e|ud-s|ud-w))": 5,
         "iiex:furnace-coldblasttop-n": 6,
         "exlib:structurefiller": 7,
@@ -3279,6 +3172,73 @@
       "bare": "red"
     }
   },
+  "textures": {
+    "common": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/red1"
+      ]
+    },
+    "common-burnedbrick-black": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/black1"
+      ]
+    },
+    "common-burnedbrick-brown": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/brown1"
+      ]
+    },
+    "common-burnedbrick-cream": {
+      "base": "game:block/clay/brick/four/running/cream1"
+    },
+    "common-burnedbrick-gray": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/gray1"
+      ]
+    },
+    "common-burnedbrick-orange": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/orange1"
+      ]
+    },
+    "common-burnedbrick-red": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/red1"
+      ]
+    },
+    "common-burnedbrick-tan": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/tan1"
+      ]
+    },
+    "common-burnedbrick-clinker": {
+      "base": "game:block/clay/brick/four/running/clinker1"
+    },
+    "common-burnedbrick-fire": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    },
+    "common-refractorybrick-fired-tier1": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    },
+    "common-refractorybrick-fired-tier2": {
+      "base": "game:block/clay/refractory/tier2/front1"
+    },
+    "common-refractorybrick-fired-tier3": {
+      "base": "game:block/clay/refractory/tier3/front1"
+    },
+    "mainmaterial": {
+      "base": "game:block/clay/brick/four/running/fire1"
+    }
+  },
+  "blockmaterial": "Brick",
+  "maxstacksize": 1,
   "behaviors": [
     {
       "name": "MultiblockStructure"

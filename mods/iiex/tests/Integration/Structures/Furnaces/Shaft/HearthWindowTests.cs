@@ -30,7 +30,7 @@ public class HearthWindowTests(ITestOutputHelper output) {
 
   #region Rig
 
-  private static (TestWorld World, BlockEntityShaftFurnace Furnace) Rig(
+  internal static (TestWorld World, BlockEntityShaftFurnace Furnace) Rig(
     bool cupola,
     bool complete = false
   ) {
@@ -676,6 +676,45 @@ public class HearthWindowTests(ITestOutputHelper output) {
     Assert.Equal(before - HearthPool.BreakOutUnits, furnace.Pool.TotalUnits);
     (ItemStack drop, _) = Assert.Single(world.Spawns);
     Assert.Equal(64, drop.StackSize);
+    Assert.IsType<BlockEntityHearthMetal>(world.GetBlockEntity(pos));
+  }
+
+  // Fails when a refused break spills the liquid, cuts the set metal or digs the coke, or asks twice.
+  [Theory]
+  [InlineData("liquid")]
+  [InlineData("set")]
+  [InlineData("coke")]
+  public void A_refused_break_leaves_the_window_and_what_is_behind_it(
+    string held
+  ) {
+    var (world, furnace) = Rig(true);
+    world.RegisterItem("game:coke");
+    Item shovel = world.RegisterItem("game:shovel-iron");
+    shovel.Tool = EnumTool.Shovel;
+    Fill(furnace, 6, 2, held == "set");
+    ChargeColumn column = Assert.Single(furnace.ShaftColumns.Values);
+    column.Push("game:coke", 40, 20f, default);
+    furnace.SyncPool();
+    BlockPos pos = furnace.PoolCells[0];
+    int metal = furnace.Pool.TotalUnits,
+      charge = column.TotalUnits;
+    var player = world.Player("stranger");
+    player.GameMode = EnumGameMode.Survival;
+    if (held == "coke")
+      player.Player.InventoryManager.ActiveHotbarSlot.Returns(
+        new DummySlot(new ItemStack(shovel))
+      );
+    Block block = world.GetBlock(pos);
+    var refusal = new BreakRefusal(block);
+    block.BlockBehaviors = [refusal];
+    block.CollectibleBehaviors = [.. block.BlockBehaviors];
+
+    block.OnBlockBroken(world.World, pos, player.Player);
+
+    Assert.Equal(1, refusal.Asked);
+    Assert.Equal(metal, furnace.Pool.TotalUnits);
+    Assert.Equal(charge, column.TotalUnits);
+    Assert.Empty(world.Spawns);
     Assert.IsType<BlockEntityHearthMetal>(world.GetBlockEntity(pos));
   }
 

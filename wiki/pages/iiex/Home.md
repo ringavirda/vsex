@@ -1,19 +1,30 @@
 # Iron Industry Expanded (`iiex`)
 
-Iron and coal are the lifeblood of the industrial revolution. You already know how to work with bloomeries and
-hammers, now it's time to expand that. Increase your iron output with blast furnaces, cast complex shapes in sand,
-puddle blooms and roll them into bars of higher quality. All that you need to start your own industrial revolution:
-stop surviving and start conquering this new harsh world.
+This mod takes you from the bloomery to a 19th-century ironworks. You build a blast furnace that makes liquid iron in
+bulk, and you cast complicated parts in sand. The furnace gives you pig iron, which you can't forge. So you puddle it,
+which means you stir it in a furnace until it can be forged, and then you roll it into better bars.
+
+## If your world has Pipes and Power Expanded or Steelmaking Expanded
+
+This is a new mod, not an update of those two. If you add it to a world that has them, it closes both old mods there:
+
+- Machines you've already built keep working, but you can't build anything new from those mods.
+- **Their items are removed from inventories and chests.**
+
+This mod has no steam or Bessemer steel yet, so it's better to wait with an old world, or to start a new one.
+[What closes and what stays](/current/ppex/mechanics/compatibility/) lists the details.
 
 ## Where to find the ore
 
-A blast furnace needs far more iron ore than the base game's deposits give at once. The mod adds two large bodies of it, and
-[[Ore seams]] tells how to find and mine them.
+A blast furnace uses far more iron ore than the vanilla deposits can give you at once. The mod adds two kinds of large iron
+deposit for this, and [[Ore seams]] shows you how to find and mine them.
 
 ## For server owners
 
-The values a server can change, other mods' ores and the recipe costs are in [[Settings for server owners]].
+[[Settings for server owners]] lists the values you can change on a server, the ores of other mods and the recipe costs.
 
 ## Known incompatibilities
 
-With SheydersMod, machines look flatter and differently coloured than the vanilla blocks around them: the mod's textures have no specular maps, and machine bodies that animate are lit as animated meshes, not as terrain.
+If you use SheydersMod, the machines look flatter than the vanilla blocks around them, and their colors are
+different. This is because the mod's textures have no specular maps, and the game lights animated machines
+differently from normal blocks.

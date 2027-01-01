@@ -110,7 +110,7 @@
               {
                 "type": "item",
                 "code": "game:rod-iron",
-                "quantity": 4,
+                "quantity": 5,
                 "name": "iiex:rcc-ingredient-rod"
               },
               {
@@ -143,6 +143,12 @@
                 ],
                 "storeWildCard": "type",
                 "storeAs": "brick5"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
               }
             ],
             "tool": "iiex:trowel-*"
@@ -162,6 +168,12 @@
                 ],
                 "storeWildCard": "type",
                 "storeAs": "brick6"
+              },
+              {
+                "type": "item",
+                "code": "game:mortar",
+                "quantity": 1,
+                "name": "iiex:rcc-ingredient-mortar"
               }
             ],
             "tool": "iiex:trowel-*"
@@ -225,6 +237,79 @@
               }
             ],
             "tool": "game:wrench-*"
+          }
+        ],
+        "paidTextures": {
+          "fire1": "common-refractorybrick-fired-{brick3}",
+          "firewall": "common-refractorybrick-fired-{brick5}",
+          "firetop": "common-refractorybrick-fired-{brick6}",
+          "firehood": "common-refractorybrick-fired-{brickflue}"
+        },
+        "refits": [
+          {
+            "stages": [
+              {
+                "name": "mouth",
+                "requireStacks": [
+                  {
+                    "type": "item",
+                    "code": "game:clay-fire",
+                    "quantity": 1,
+                    "name": "iiex:rcc-ingredient-fireclay",
+                    "spent": true
+                  }
+                ],
+                "tool": "game:chisel-*"
+              },
+              {
+                "name": "hood",
+                "requireStacks": [
+                  {
+                    "type": "item",
+                    "code": "game:refractorybrick-fired-*",
+                    "quantity": 8,
+                    "name": "iiex:rcc-ingredient-refractorybrick",
+                    "allowedVariants": [
+                      "tier1",
+                      "tier2",
+                      "tier3"
+                    ],
+                    "storeWildCard": "type",
+                    "storeAs": "brickflue"
+                  },
+                  {
+                    "type": "item",
+                    "code": "game:clay-fire",
+                    "quantity": 2,
+                    "name": "iiex:rcc-ingredient-fireclay",
+                    "spent": true
+                  }
+                ],
+                "tool": "iiex:trowel-*"
+              },
+              {
+                "name": "irons",
+                "requireStacks": [
+                  {
+                    "type": "item",
+                    "code": "game:rod-iron",
+                    "quantity": 4,
+                    "name": "iiex:rcc-ingredient-rod"
+                  },
+                  {
+                    "type": "item",
+                    "code": "iiex:bolt",
+                    "quantity": 1,
+                    "name": "iiex:rcc-ingredient-bolt"
+                  }
+                ],
+                "tool": "game:wrench-*"
+              }
+            ],
+            "comesOff": true,
+            "name": "iiex:flue",
+            "slot": "smoke",
+            "diagram": "iiex:diagram-furnace-hollowfire-flue"
           }
         ]
       }
@@ -348,8 +433,65 @@
     "all": false
   },
   "textures": {
-    "mainmaterial": {
+    "common": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    },
+    "common-burnedbrick-black": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/black1"
+      ]
+    },
+    "common-burnedbrick-brown": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/brown1"
+      ]
+    },
+    "common-burnedbrick-cream": {
+      "base": "game:block/clay/brick/four/running/cream1"
+    },
+    "common-burnedbrick-gray": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/gray1"
+      ]
+    },
+    "common-burnedbrick-orange": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/orange1"
+      ]
+    },
+    "common-burnedbrick-red": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/red1"
+      ]
+    },
+    "common-burnedbrick-tan": {
+      "base": "game:block/clay/brick/four/running/cream1",
+      "overlays": [
+        "game:block/clay/brick/four/running/tan1"
+      ]
+    },
+    "common-burnedbrick-clinker": {
+      "base": "game:block/clay/brick/four/running/clinker1"
+    },
+    "common-burnedbrick-fire": {
       "base": "game:block/clay/brick/four/running/fire1"
+    },
+    "common-refractorybrick-fired-tier1": {
+      "base": "iiex:block/furnace/refractorybuff1"
+    },
+    "common-refractorybrick-fired-tier2": {
+      "base": "game:block/clay/refractory/tier2/front1"
+    },
+    "common-refractorybrick-fired-tier3": {
+      "base": "game:block/clay/refractory/tier3/front1"
+    },
+    "mainmaterial": {
+      "base": "iiex:block/furnace/refractorybuff1"
     }
   },
   "particlesTextureCode": "mainmaterial"

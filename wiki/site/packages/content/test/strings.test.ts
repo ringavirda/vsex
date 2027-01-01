@@ -4,7 +4,7 @@ import { STRINGS } from "../src/strings.js";
 describe("STRINGS", () => {
   it("carries a title and blurb for every section", () => {
     expect(STRINGS.sections.modders.title).toBe("For modders");
-    expect(STRINGS.sections.preview.note).toContain("in development");
+    expect(STRINGS.sections.preview.blurb).toContain("mods planned");
   });
 
   it("carries the group titles the sidebar and the generated cards share", () => {

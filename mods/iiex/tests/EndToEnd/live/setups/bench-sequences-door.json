@@ -103,12 +103,24 @@
       }
     },
     {
+      "window": {
+        "at": {
+          "of": "bench"
+        },
+        "put": {
+          "slot": 11,
+          "stack": "game:mortar",
+          "count": 1
+        }
+      }
+    },
+    {
       "expect": {
         "at": {
           "of": "bench"
         },
         "member": "GridCount",
-        "equals": 19
+        "equals": 20
       }
     },
     {
@@ -145,7 +157,7 @@
           "of": "bench"
         },
         "member": "GridCount",
-        "equals": 19
+        "equals": 20
       }
     },
     {
@@ -177,7 +189,7 @@
           "of": "bench"
         },
         "member": "GridCount",
-        "equals": 19
+        "equals": 20
       }
     },
     {
@@ -206,7 +218,7 @@
           "of": "bench"
         },
         "member": "GridCount",
-        "equals": 19
+        "equals": 20
       }
     },
     {
@@ -292,6 +304,7 @@
       "game:rod-iron": 2,
       "game:refractorybrick-fired-tier3": 4,
       "game:metalnailsandstrips-iron": 8,
+      "game:mortar": 1,
       "game:plank-*": 5
     },
     "grants": [

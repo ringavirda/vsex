@@ -335,6 +335,130 @@ public class StackFootCornerTests : IClassFixture<StackFootCornerTests.Loaded> {
     }
   }
 
+  // Fails when a band on the foot of a standing furnace straps a side the hearth or a brick covers, or the crowbar
+  // does not bring the foot back (mutant: BlockBandedBrick.IsOpen reads every side as open).
+  [Fact]
+  public void A_band_on_the_foot_shows_on_its_open_sides_and_comes_off() {
+    Stood s = Stand();
+    BlockPos At(int x, int z) => s.Furnace.Pos.AddCopy(x, 2, z);
+    var slot = new DummySlot(new ItemStack(Item("iiex:band"), 2));
+
+    Assert.True(
+      ItemBand.TryBand(
+        _world.World,
+        slot,
+        new BlockSelection { Position = At(3, -2) },
+        false,
+        true,
+        out string failure
+      ),
+      failure
+    );
+
+    Assert.Equal(1, slot.StackSize);
+    Assert.Equal(
+      [
+        "iiex:bandedbrick-face-red-n",
+        "iiex:bandedbrick-face-red-n",
+        "iiex:bandedbrick-corner-red-n",
+        "iiex:bandedbrick-face-red-e",
+        "iiex:bandedbrick-corner-red-e",
+        "iiex:bandedbrick-face-red-s",
+        "iiex:bandedbrick-face-red-s",
+      ],
+      new[]
+      {
+        (2, -2),
+        (3, -2),
+        (4, -2),
+        (4, -1),
+        (4, 0),
+        (3, 0),
+        (2, 0),
+      }.Select(c => CodeAt(At(c.Item1, c.Item2)))
+    );
+    Assert.True(s.Rig.Missing == 0, s.Rig.MissingReport);
+
+    Assert.True(
+      BrickUnhoop.TryUnhoop(_world.World, s.Player.Player, At(3, -2))
+    );
+    Assert.True(s.Rig.Missing == 0, s.Rig.MissingReport);
+  }
+
+  // Fails when StackFoot.Read finds no brick under a band, or the casing takes the band's place and drops none.
+  [Fact]
+  public void The_irons_go_over_a_banded_foot_and_its_band_drops() {
+    Stood s = Stand();
+    Line(s);
+    var slot = new DummySlot(new ItemStack(Item("iiex:band"), 1));
+    Assert.True(
+      ItemBand.TryBand(
+        _world.World,
+        slot,
+        new BlockSelection { Position = s.Furnace.Pos.AddCopy(3, 2, -2) },
+        false,
+        true,
+        out string failure
+      ),
+      failure
+    );
+    _world.World.ClearReceivedCalls();
+
+    Iron(s);
+
+    Assert.True(s.Rig.Missing == 0, s.Rig.MissingReport);
+    _world
+      .World.Received(1)
+      .SpawnItemEntity(
+        Arg.Is<ItemStack>(i =>
+          i.Collectible.Code.Path == "band" && i.StackSize == 1
+        ),
+        Arg.Any<BlockPos>(),
+        Arg.Any<Vec3d>()
+      );
+  }
+
+  // Fails when the irons refuse a lined and strapped wall brick, lose its lining, or drop none of its iron (mutants:
+  // StackFoot.Straps answers false for a lined brick; Read calls the strapped brick unlined).
+  [Theory]
+  [InlineData("iiex:bandedbrick-linedface-red-n", "band")]
+  [InlineData("iiex:hoopedbrick-linedface-red-n", "hoop")]
+  public void The_irons_keep_the_lining_of_a_strapped_wall(
+    string strapped,
+    string iron
+  ) {
+    StackFoot.Row wall = StackFoot.Rows.Single(r =>
+      r.Cell.Equals(new Vec3i(3, 2, -2))
+    );
+    Stood s = Stand(laid: r => r == wall ? strapped : null);
+    Assert.Equal(strapped, CodeAt(s.Foot(wall)));
+    _world.World.ClearReceivedCalls();
+
+    Assert.True(
+      Fit(s, "iiex:castplate-casing", wall.Cell, out string failure, out _),
+      failure
+    );
+
+    Assert.Equal(
+      StackFoot.CodeFor(
+        wall.Kind + StackFoot.LinedSuffix,
+        "n",
+        FurnaceCasing.PlatesFit,
+        "red"
+      ),
+      CodeAt(s.Foot(wall))
+    );
+    _world
+      .World.Received(1)
+      .SpawnItemEntity(
+        Arg.Is<ItemStack>(i =>
+          i.Collectible.Code.Path == iron && i.StackSize == 1
+        ),
+        Arg.Any<BlockPos>(),
+        Arg.Any<Vec3d>()
+      );
+  }
+
   // Fails when a refractory corner is banded by the trowel or the irons refuse it.
   [Fact]
   public void A_refractory_corner_is_left_and_takes_the_irons() {

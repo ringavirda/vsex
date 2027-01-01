@@ -37,7 +37,8 @@ public abstract class BlockShaftTop
       .Create(domain, BlockFurnaceCoreBase.FurnaceCode, shape)
       .Class<T>()
       .EntityClass<BlockEntityTunnelDoor>()
-      .EntityBehavior("Motion");
+      .EntityBehavior("Motion")
+      .Attribute("ignoreServerReplaceableTest", true);
 
   /// <summary>The face the charging door opens to in the drawing, before the part's turn.</summary>
   protected abstract BlockFacing DrawnDoorFace { get; }

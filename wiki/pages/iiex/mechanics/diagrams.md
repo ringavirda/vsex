@@ -4,43 +4,34 @@ covers: ["iiex:crafting-designtable-*", "iiex:crafting-workbench-*", "iiex:diagr
 order: 6
 ---
 
-A diagram is a drawing that tells a recipe what to make. The material decides what a thing is made of, and the diagram decides
-which thing it is. Nearly everything of this mod starts with one.
+You need a diagram for nearly everything in this mod. It's a drawing that tells the vice bench what you want to make. The materials you use then decide what the thing is made of.
 
-How to set up the table and the bench is in [diagrams](/current/iiex/guide/diagrams/).
+For how to set up the table and the bench, see [diagrams](/current/iiex/guide/diagrams/).
 
-## Drawing one
+## Drawing a diagram
 
-You draw diagrams at the [[Drawing Table]]. Each takes 1 charcoal or coal and 1 parchment, which is vanilla paper. Any coal will do.
-Nothing is locked: you can draw every diagram from the first day.
+You draw diagrams at the [[Drawing Table]]. Each one costs 1 charcoal or coal and 1 parchment, and any kind of coal works. You can draw all of them from the first day.
 
-The diagrams stand under trades on the left, and the search box finds one by name. The right side shows what the
-chosen diagram makes and whether it is kept or spent:
+The categories are on the left, and you can also search for a diagram by its name or by the name of something you make from it. On the right you see what you can make from the diagram and where. When you open the table again, it shows the last diagram you drew.
 
-- **Kept.** The craft does not use it up. One diagram serves for every craft, so draw it once.
-- **Spent.** Each craft takes one diagram. Draw a new one for the next.
+You keep the diagram when you use it. One of each is enough, however often you make the thing.
 
-The table opens again on the last diagram you drew.
+## Using a diagram
 
-## Working from one
-
-At the [[Vice Bench]] the diagram goes in its slot and the materials on their shadows. A recipe is worked in steps: hold
-right-click on the bench with the tool the step asks for, until the step is done. If one diagram makes several things, choose
-the one you want first.
+At the [[Vice Bench]], put the diagram in its slot and lay the materials on their shadows. If you can make several things from one diagram, choose the one you want first. Then work the recipe step by step. For each step, take the tool that the bench names and hold right click on the bench until the step is done.
 
 ## Patterns
 
-A cast part needs a pattern, and a pattern is cut from a diagram: put the diagram of the part in the slot, lay pattern boards
-and work them with a knife. The pattern then goes to the sand and not to the bench. It wears a little with each cast. What a
-pattern asks of the metal is in [[Molten metal and casting]].
+If you want to cast a part, you need a pattern, which is a wooden copy of the part. You cut it from a diagram. Put the diagram of the part in the slot, lay pattern boards and work them with a knife. You then press the pattern into the sand of a flask. A pattern lasts for 240 presses. Each pattern only takes certain metals. See [[Molten metal and casting]].
+
+Some patterns are on the diagram of another part. The sole plate, for example, is on the wooden axle drive diagram.
 
 ## What goes wrong
 
-**Nothing to draw with.** The table needs parchment and charcoal or coal in its two slots.
+**You can't draw.** You need parchment and charcoal or coal in the two slots.
 
 **The output slot is full.** Take the last drawing out first.
 
-**The bench does not take the materials.** Look at the shadows: another member of the family may be chosen, or the
-material is not one it takes.
+**The bench doesn't take your materials.** Look at the shadows. You may have chosen another part from the same diagram, or the material doesn't work for this one.
 
-**The diagram is gone.** It was a spent one. The table shows that before you draw it.
+**The diagram you need isn't in the list.** Search for it by name. The search looks through all the categories.

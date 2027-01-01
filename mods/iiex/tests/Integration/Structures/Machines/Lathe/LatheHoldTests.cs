@@ -123,6 +123,72 @@ public class LatheHoldTests : IClassFixture<IiexWorld> {
     Assert.False(_lathe.Step(s, player, BlockLathe.TailstockControl));
   }
 
+  private bool ClientStep(
+    LatheStationTests.Stand s,
+    TestPlayer player,
+    BlockSelection aim
+  ) {
+    player.Player.CurrentBlockSelection.Returns(aim);
+    return ((IFillerInteractionTarget)s.Block).OnFillerInteractStep(
+      0.5f,
+      Client(),
+      player.Player,
+      aim,
+      s.Pos
+    );
+  }
+
+  // Fails when the hold ends once the carriage has left the still aim behind, on either hand (mutant: the
+  // OnStructure arm of ControlHold.Keeps dropped).
+  [Theory]
+  [InlineData("lathe")]
+  [InlineData("lathemirror")]
+  public void A_hold_on_the_turret_outlasts_the_carriage_leaving_the_aim(
+    string hand
+  ) {
+    _lathe.Hand = hand;
+    LatheStationTests.Stand s = _lathe.Stood(
+      true,
+      LatheStationTests.Job(clip: "feed-l1")
+    );
+    _lathe.Mount(s);
+    TestPlayer player = _lathe.Player();
+    Assert.True(_lathe.Start(s, player, BlockLathe.TurretControl));
+    player.Player.Entity.Controls.HandUse = EnumHandInteract.BlockInteract;
+    BlockSelection still = LatheStationTests.Aim(s, BlockLathe.TurretControl);
+    still.SelectionBoxId = null;
+
+    Assert.True(ClientStep(s, player, still));
+
+    BlockSelection away = still.Clone();
+    away.Position = s.Pos.AddCopy(0, 40, 0);
+    Assert.False(ClientStep(s, player, away));
+  }
+
+  // Fails when the lathe tells a run its loads hold still as one with no drive, or the reverse (mutant: Evaluate's
+  // Overloaded arm dropped).
+  [Theory]
+  [InlineData(500f, "exlib:machine-tool-info-overload")]
+  [InlineData(0f, "exlib:machine-tool-info-nodrive")]
+  public void A_standing_run_is_told_by_whether_it_is_driven(
+    float driveNm,
+    string line
+  ) {
+    LatheStationTests.Stand s = _lathe.Stood();
+    _lathe.Mount(s);
+    MpRunSeed.Turn(
+      _lathe.World,
+      s.Lathe.Drive,
+      0f,
+      driveNm: driveNm,
+      standingNm: 800f
+    );
+
+    Assert.True(_lathe.Start(s, _lathe.Player(), BlockLathe.TurretControl));
+
+    Assert.Contains(line, s.Lathe.InfoLine());
+  }
+
   private static float Gap(Cuboidf a, Cuboidf b) =>
     new[]
     {

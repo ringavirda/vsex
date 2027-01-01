@@ -2,7 +2,7 @@ namespace IronIndustryExpanded.Structures.Furnaces.HollowFire;
 
 /// <summary>The hollow fire's nine construction stages (the platform, the air fittings, the fire floor, the lower
 /// masonry, the framework, the walls and roof, the top course, the front plate with the posts and guides, the
-/// doors): what each pays, every count read off the drawing machine-hollowfire-proposed.json.</summary>
+/// doors) and the three of its flue: what each pays, every count read off the drawing.</summary>
 public static class HollowFireBuild {
   /// <summary>Fired bricks the workbench recipe takes for the plinth and platform, stage 0.</summary>
   public const int PlatformBricks = 13;
@@ -20,6 +20,12 @@ public static class HollowFireBuild {
 
   /// <summary>Rods the tie stage pays, for the back tie, the four top rods and the four end ties.</summary>
   public const int TieRods = 4;
+
+  /// <summary>Rods of the cleaning door's two straps, pin and latch.</summary>
+  public const int CleanDoorRods = 1;
+
+  /// <summary>Bolts of the cleaning door's frame.</summary>
+  public const int CleanDoorBolts = 4;
 
   /// <summary>Bolts at the front plate (4 heads) and the feet of the two posts (4 each).</summary>
   public const int FrontBolts = 4 + 2 * 4;
@@ -45,4 +51,17 @@ public static class HollowFireBuild {
   /// <summary>Roof plates and uprights.</summary>
   public const int RoofPlates = 4,
     Uprights = 4;
+
+  /// <summary>Fired bricks of the flue's hood.</summary>
+  public const int FlueBricks = 8;
+
+  /// <summary>Fire clay of the flue's mouth and of its hood.</summary>
+  public const int FlueMouthClay = 1,
+    FlueHoodClay = 2;
+
+  /// <summary>Rods of the flue's foot bars and straps.</summary>
+  public const int FlueRods = 4;
+
+  /// <summary>Bolts of the flue: one at each foot bar's upright (2) and one at each end of the two straps (4).</summary>
+  public const int FlueBolts = 2 + 4;
 }

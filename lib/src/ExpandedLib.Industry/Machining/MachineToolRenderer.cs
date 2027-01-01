@@ -43,7 +43,7 @@ internal static class MachineToolRenderer {
   ) =>
     piece.Collectible.GetCollectibleInterface<IContainedMeshSource>()
       is { } source
-      ? source.GetMeshCacheKey(new DummySlot(piece))
+      ? ForeignAsk.MeshKey(source, new DummySlot(piece))
     : hide is { Count: > 0 }
       ? $"{piece.Collectible.Code}|without:{string.Join(',', hide)}"
     : piece.Collectible.Code.ToString();
@@ -68,8 +68,8 @@ internal static class MachineToolRenderer {
     var held = new DummySlot(piece);
     return ExMeshCache.GetOrCreate(
       capi,
-      "machinepiece|" + source.GetMeshCacheKey(held),
-      () => source.GenMesh(held, capi.BlockTextureAtlas, null!)
+      "machinepiece|" + ForeignAsk.MeshKey(source, held),
+      () => ForeignAsk.Mesh(source, held, capi.BlockTextureAtlas)
     );
   }
 

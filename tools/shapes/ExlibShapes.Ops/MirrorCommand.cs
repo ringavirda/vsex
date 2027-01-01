@@ -10,8 +10,8 @@ namespace ExpandedLib.Shapes.Ops;
 /// <summary><c>mirror shape|layout SRC DST [--plane z|x]</c>: writes SRC reflected across the plane z = 8 (the
 /// default) or x = 8 of the principal cell to DST. Element names, stages and control ids are kept. A shape keeps
 /// the texel at every reflected corner, at rest and through its clips; a shape with <c>attachmentpoints</c> is
-/// refused. A layout's doors and clip moving parts have their boxes reflected; a layout with a moving part of
-/// another source is refused.</summary>
+/// refused. A layout's doors and clip moving parts have their boxes reflected and a cell's
+/// <c>attachFaces</c> letters swap sides; a layout with a moving part of another source is refused.</summary>
 internal static class MirrorCommand {
   internal static readonly string[] Values = ["--plane"];
 
@@ -223,10 +223,26 @@ internal static class MirrorCommand {
         result[key] = at;
       } else if (key == "box" && child is JArray box)
         result[key] = Box(box, axis);
+      else if (key == "attachFaces")
+        result[key] = Letters((string)child!, axis);
       else
         result[key] = Layout(child!, axis);
     }
     return result;
+  }
+
+  // Face letters in the order neswud, which exlib's own mirror writes.
+  private static string Letters(string faces, int axis) {
+    string pair = axis == 0 ? "ew" : "ns";
+    return string.Concat(
+      "neswud".Where(c =>
+        faces.Contains(
+          c == pair[0] ? pair[1]
+          : c == pair[1] ? pair[0]
+          : c
+        )
+      )
+    );
   }
 
   // A value or spin part states angles and travel of its own, and an attachment part follows the shape's points.

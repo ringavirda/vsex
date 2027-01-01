@@ -1168,22 +1168,100 @@ function Merge-ExmodPartitionResults($Results) {
   return $out
 }
 
-# The fully qualified names of the tests of the built test assembly $Dll that $Filter selects (every test when it is
-# empty), one per test method, so a theory's rows are one name, in the order vstest lists them; empty when the filter
-# matches nothing. Asks `$Dotnet vstest --ListFullyQualifiedTests`, writing its list into the folder $Dir. $null when the
-# listing exits non-zero or writes no file.
-function Get-ExmodListedTests([string]$Dotnet, [string]$Dll, [string]$Filter, [string]$Dir) {
-  New-Item -ItemType Directory -Force -Path $Dir | Out-Null
-  $list = Join-Path $Dir 'listed.txt'
-  Remove-Item -LiteralPath $list -Force -ErrorAction SilentlyContinue
-  $listArgs = @('vstest', $Dll, '--ListFullyQualifiedTests', "--ListTestsTargetPath:$list")
+# The display names of the tests of the built test assembly $Dll that $Filter selects (every test when it is empty), one
+# per theory row, in the order vstest lists them; empty when the filter matches nothing. Asks `$Dotnet vstest
+# --ListTests`, as `--ListFullyQualifiedTests` leaves out every test only a DisplayName term selects. $null when the
+# listing exits non-zero or prints no list.
+function Get-ExmodListedTests([string]$Dotnet, [string]$Dll, [string]$Filter) {
+  $listArgs = @('vstest', $Dll, '--ListTests')
   if ($Filter) { $listArgs += "--TestCaseFilter:$Filter" }
-  $out = & $Dotnet @listArgs 2>&1
-  if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $list -PathType Leaf)) {
+  $out = @(& $Dotnet @listArgs 2>&1 | ForEach-Object { "$_" })
+  $head = [Array]::IndexOf($out, 'The following Tests are available:')
+  $none = @($out | Where-Object { $_.StartsWith('No test matches the given testcase filter') })
+  if ($LASTEXITCODE -ne 0 -or ($head -lt 0 -and -not $none)) {
     Write-Host "shards: listing the tests of $Dll failed (exit $LASTEXITCODE): $(@($out | Select-Object -Last 3) -join ' ')"
     return $null
   }
-  return , [string[]]@([System.IO.File]::ReadAllLines($list) | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+  if ($head -lt 0) { return , [string[]]@() }
+  return , [string[]]@($out | Select-Object -Skip ($head + 1) | Where-Object { $_.StartsWith('    ') } | ForEach-Object { $_.Trim() })
+}
+
+# The fully qualified names of the test methods of the display names $Rows (Get-ExmodListedTests), each once, in order: a
+# display name up to its type or argument list. $null when one does not begin with its method's name, as one a test's
+# DisplayName sets.
+function Get-ExmodRowMethods([string[]]$Rows) {
+  $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+  $names = [System.Collections.Generic.List[string]]::new()
+  foreach ($row in $Rows) {
+    if ($row -notmatch '^([\w.+`]+\.\w+)(?:<[^(]*>)?(?:\(.*\))?$') {
+      Write-Host "shards: the display name '$row' does not begin with its method's name"
+      return $null
+    }
+    if ($seen.Add($Matches[1])) { $names.Add($Matches[1]) }
+  }
+  return , $names.ToArray()
+}
+
+# The names of $Listed (Get-ExmodListedTests) missing from $Ran, the display names of the tests that ran; a name listed
+# n times is missing for each time under n that it ran. A theory listed without its rows counts as run when one row of it ran. Characters a console may print otherwise
+# (outside ASCII, `?` and white space) are not compared.
+function Get-ExmodTestsNotRun([string[]]$Listed, [string[]]$Ran) {
+  $left = [System.Collections.Generic.Dictionary[string, int]]::new([StringComparer]::Ordinal)
+  $theories = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+  foreach ($name in $Ran) {
+    $key = $name -creplace '[^!-~]|\?', ''
+    $left[$key] = 1 + $(if ($left.ContainsKey($key)) { $left[$key] } else { 0 })
+    if ($key.Contains('(')) { [void]$theories.Add($key.Split('(')[0]) }
+  }
+  foreach ($name in $Listed) {
+    $key = $name -creplace '[^!-~]|\?', ''
+    if ($left.ContainsKey($key) -and $left[$key] -gt 0) { $left[$key]-- }
+    elseif (-not $theories.Contains($key)) { $name }
+  }
+}
+
+# The display names of the tests the units $Units ran, from their per-test files in the run directory $Dir.
+function Get-ExmodRanTests([string]$Dir, $Units) {
+  foreach ($u in $Units) {
+    $file = Join-Path $Dir "$($u.Version)-$($u.Project)$(if ($u.Part) { "-$($u.Part)" }).tsv"
+    if (Test-Path -LiteralPath $file -PathType Leaf) { foreach ($t in (Read-ExmodTestTimesFile $file)) { $t.Display } }
+  }
+}
+
+# Turns red each green result of $Results whose assembly ran fewer tests over its hosts than $Listed holds for it (display
+# names by `<version>/<assembly>`, $null when they could not be listed), and names the missing ones as its failures, at
+# most 50. $Units are the hosts of the run and $Dir its directory of per-test files.
+function Set-ExmodTestsNotRun($Results, [hashtable]$Listed, [string]$Dir, $Units) {
+  foreach ($r in @($Results | Where-Object { $_.Ok -and $Listed.ContainsKey($_.Name) })) {
+    if ($null -eq $Listed[$r.Name]) {
+      $r.Ok = $false
+      $r.Failures = @([pscustomobject]@{ Name = $r.Name; Message = 'its tests could not be listed, so nothing shows that every one ran' })
+      continue
+    }
+    $ran = @(Get-ExmodRanTests $Dir @($Units | Where-Object { "$($_.Version)/$($_.Project)" -eq $r.Name }))
+    $lost = @(Get-ExmodTestsNotRun $Listed[$r.Name] $ran)
+    if (-not $lost) { continue }
+    $r.Ok = $false
+    $r.Failures = @($lost | Select-Object -First 50 | ForEach-Object { [pscustomobject]@{ Name = $_; Message = 'selected, and run by no test host' } })
+    Write-Host "$($r.Name): $($lost.Count) of $(@($Listed[$r.Name]).Count) selected test(s) did not run" -ForegroundColor Red
+  }
+}
+
+# The values of the `DisplayName~` and `DisplayName=` terms of $Filter that match none of the display names $Ran, their
+# `\` escapes removed.
+function Get-ExmodDeadNames([string]$Filter, [string[]]$Ran) {
+  foreach ($m in [regex]::Matches($Filter, '(?<![\w.])DisplayName\s*(?<op>[~=])\s*(?<value>(?:\\.|[^\\|&()])+)', 'IgnoreCase')) {
+    $value = ($m.Groups['value'].Value -replace '\\(.)', '$1').Trim()
+    $whole = $m.Groups['op'].Value -eq '='
+    $hit = $false
+    foreach ($name in $Ran) {
+      if ($(if ($whole) { $name -eq $value } else { $name.Contains($value, [StringComparison]::OrdinalIgnoreCase) })) {
+        $hit = $true
+        break
+      }
+    }
+    if (-not $hit) { $value }
+  }
 }
 
 # The recorded seconds of each of the test methods $Names (fully qualified, a theory's rows summed under its method) of the
@@ -1222,7 +1300,7 @@ function Get-ExmodRecordedTestSeconds([string]$Project, [string[]]$Names) {
 # The longest filter text a shard host is handed; a split whose shard filter is longer runs as one host.
 $ExmodShardFilterMax = 100000
 
-# $Names (test methods, Get-ExmodListedTests) split into at most $Count shards of about equal recorded seconds ($Seconds,
+# $Names (test methods, Get-ExmodRowMethods) split into at most $Count shards of about equal recorded seconds ($Seconds,
 # Get-ExmodRecordedTestSeconds). A class is one unit unless its seconds are above the total over $Count, when each of its
 # tests is a unit; a test with no recorded seconds weighs the mean of the recorded ones, and with none recorded every test
 # weighs 1, so the split is by count. Units go heaviest first (ties by name) to the lightest shard (ties to the first).
@@ -1275,14 +1353,23 @@ function Split-ExmodTestShards([string[]]$Names, [hashtable]$Seconds, [int]$Coun
 }
 
 # Get-ExmodListedTests of the built test assembly of the unit $Item under the filter $RunFilter.
-function Get-ExmodItemTests([string]$Dotnet, $Item, [string]$RunFilter) {
+function Get-ExmodItemRows([string]$Dotnet, $Item, [string]$RunFilter) {
   $projDir = if (Test-Path -LiteralPath $Item.Proj -PathType Container) { $Item.Proj } else { Split-Path -Parent $Item.Proj }
-  $dll = [System.IO.Path]::Combine($projDir, "bin/Debug/$($Item.Tfm)/$($Item.Project).dll")
-  return , (Get-ExmodListedTests $Dotnet $dll $RunFilter "$($Item.Blame)-list")
+  return , (Get-ExmodListedTests $Dotnet ([System.IO.Path]::Combine($projDir, "bin/Debug/$($Item.Tfm)/$($Item.Project).dll")) $RunFilter)
+}
+
+# The tests of the unit $Item that $RunFilter selects, as { Rows; Names }: Get-ExmodItemRows and their methods,
+# Get-ExmodRowMethods. $null when either is.
+function Get-ExmodItemTests([string]$Dotnet, $Item, [string]$RunFilter) {
+  $rows = Get-ExmodItemRows $Dotnet $Item $RunFilter
+  if ($null -eq $rows) { return $null }
+  $names = Get-ExmodRowMethods $rows
+  if ($null -eq $names) { return $null }
+  return [pscustomobject]@{ Rows = $rows; Names = $names }
 }
 
 # The test hosts of a wide -Filter run of the assembly $Project by its partitions $Partitions (Get-ExmodPartitions), or
-# $null when the run is not wide: the seconds of the classes of $Names (test methods, Get-ExmodListedTests) add up to less
+# $null when the run is not wide: the seconds of the classes of $Names (test methods, Get-ExmodRowMethods) add up to less
 # than 900, a class weighing the recorded seconds of its listed methods and one with none recorded the median of the
 # others; with nothing recorded, $Names are of 40 classes or fewer. A method belongs to the first declared part with a
 # FullyQualifiedName term that matches it, else to the last part. Returns one { Name; HeapGb; Filter; MayBeEmpty } per
@@ -1400,14 +1487,14 @@ function Test-ExmodShortRun([string]$Label, [string]$RunFilter) {
   return $false
 }
 
-# How many hosts a -Filter run of the built unit $Item asks for when it is not heavy, as { Count; Names }, Names the
-# listed methods or $null when none were listed. $Asked is -Shards, or 0 to choose: enough hosts to bring each near
+# How many hosts a -Filter run of the built unit $Item asks for when it is not heavy, as { Count; Tests }, Tests what
+# Get-ExmodItemTests listed or $null when nothing was. $Asked is -Shards, or 0 to choose: enough hosts to bring each near
 # $ExmodShardFloorSeconds recorded seconds and under $ExmodShardFloorTests methods, 2 to $ExmodShardAutoMax. A run
 # under both floors is one host whatever $Asked says, and so is a chosen count for a filter $Named (the caller's) with
 # unescaped parentheses or `&`. A method with no record weighs the mean of the recorded ones, and 0 s with none.
 function Get-ExmodShardCount([string]$Dotnet, $Item, [string]$RunFilter, [string]$Named, [int]$Asked) {
   $label = "$($Item.Version)/$($Item.Project)"
-  $one = [pscustomobject]@{ Count = 1; Names = $null }
+  $one = [pscustomobject]@{ Count = 1; Tests = $null }
   if (-not $Asked -and ($Named -replace '\\.', '') -match '[()&]') {
     Write-Host "shards: $label runs as one host: the filter has parentheses or &"
     return $one
@@ -1416,21 +1503,22 @@ function Get-ExmodShardCount([string]$Dotnet, $Item, [string]$RunFilter, [string
     Write-Host "shards: $label runs as one host: its last run of this filter was short"
     return $one
   }
-  $names = Get-ExmodItemTests $Dotnet $Item $RunFilter
-  if ($null -eq $names) { return $one }
+  $tests = Get-ExmodItemTests $Dotnet $Item $RunFilter
+  if ($null -eq $tests) { return $one }
+  $names = $tests.Names
   $seconds = Get-ExmodRecordedTestSeconds $Item.Project $names
   $total = 0.0
   if ($seconds.Count) { $total = ($seconds.Values | Measure-Object -Sum).Sum * $names.Count / $seconds.Count }
   if ($names.Count -lt $ExmodShardFloorTests -and $total -lt $ExmodShardFloorSeconds) {
     Write-Host ('shards: {0} runs as one host: {1} test method(s), {2:0} s recorded' -f $label, $names.Count, $total)
-    return [pscustomobject]@{ Count = 1; Names = $names }
+    return [pscustomobject]@{ Count = 1; Tests = $tests }
   }
   $count = $Asked
   if (-not $Asked) {
     $wanted = [Math]::Max([Math]::Ceiling($total / $ExmodShardFloorSeconds), [Math]::Ceiling($names.Count / $ExmodShardFloorTests))
     $count = [int][Math]::Min($ExmodShardAutoMax, [Math]::Max(2, $wanted))
   }
-  return [pscustomobject]@{ Count = $count; Names = $names }
+  return [pscustomobject]@{ Count = $count; Tests = $tests }
 }
 
 # The shards a -Filter run of the built unit $Item splits into, as Split-ExmodTestShards returns them with Host added
@@ -1439,9 +1527,9 @@ function Get-ExmodShardCount([string]$Dotnet, $Item, [string]$RunFilter, [string
 # $ShareGb the memory budget (Get-ExmodMemoryBudget, when there is one) holds plus those the test hosts hold
 # (Get-ExmodHostSlots). One host when $Count is below 2, the listing fails, the filter selects fewer than two test
 # methods or a shard's filter would pass $ExmodShardFilterMax characters; each case but the first prints a `shards:`
-# line. A plan placing a shard on a test host prints a `shards:` line naming each such shard and its host. $Names are the
-# methods $RunFilter selects when the caller has listed them.
-function Get-ExmodShardPlan([string]$Dotnet, $Item, [string]$RunFilter, [int]$Count, $ShareGb, $Names = $null) {
+# line. A plan placing a shard on a test host prints a `shards:` line naming each such shard and its host. $Tests is what
+# Get-ExmodItemTests lists under $RunFilter.
+function Get-ExmodShardPlan([string]$Dotnet, $Item, [string]$RunFilter, [int]$Count, $ShareGb, $Tests) {
   if ($Count -lt 2) { return $null }
   $budget = Get-ExmodMemoryBudget
   $hosts = Get-ExmodTestHosts
@@ -1459,8 +1547,7 @@ function Get-ExmodShardPlan([string]$Dotnet, $Item, [string]$RunFilter, [int]$Co
     $Count = $cut
     if ($Count -lt 2) { return $null }
   }
-  if ($null -eq $names) { $names = Get-ExmodItemTests $Dotnet $Item $RunFilter }
-  if ($null -eq $names) { return $null }
+  $names = $Tests.Names
   if ($names.Count -lt 2) {
     Write-Host "shards: $label runs as one host: the filter selects $($names.Count) test method(s)"
     return $null
@@ -1469,7 +1556,7 @@ function Get-ExmodShardPlan([string]$Dotnet, $Item, [string]$RunFilter, [int]$Co
   if ($hosts) {
     $local = Get-ExmodItemTests $Dotnet $Item $(if ($RunFilter) { "($RunFilter)&$ExmodLocalTestFilter" } else { $ExmodLocalTestFilter })
     if ($null -eq $local) { return $null }
-    $classes = @($local | ForEach-Object { $_ -replace '\.[^.]*$', '' } | Select-Object -Unique)
+    $classes = @($local.Names | ForEach-Object { $_ -replace '\.[^.]*$', '' } | Select-Object -Unique)
     $pinned = @($names | Where-Object { ($_ -replace '\.[^.]*$', '') -in $classes })
     if ($pinned.Count -eq $names.Count) {
       Write-Host "shards: $label runs as one host: every test selected needs the checkout"
@@ -2421,6 +2508,7 @@ function Invoke-Test([string[]]$Argv) {
   $census = Get-ExmodCensusPath $parked.Ids
   # The terms added to a -Filter below only narrow it, so an assembly holding none of the caller's names stays empty.
   $namedFilter = $filter
+  $heavyFilter = ''
   # A short -Filter term reaches a heavy class through its method names.
   if ($filter -and -not $affected -and (Test-ExmodLaneLimits)) {
     $heavyFilter = (@(Get-ExmodHeavyClasses | ForEach-Object { "FullyQualifiedName!~.$_." }) -join '&')
@@ -2585,6 +2673,7 @@ function Invoke-Test([string[]]$Argv) {
 
   # Without -Filter an assembly with manifest partitions runs as one process per partition; with it, whole, split into
   # shards of its tests, or, when the filter selects much of it, by its partitions.
+  $listed = @{}
   $units = foreach ($item in $built) {
     $partitions = if ($filter) { $null } else { Get-ExmodPartitions $item.Project }
     if (-not $partitions) {
@@ -2601,17 +2690,19 @@ function Invoke-Test([string[]]$Argv) {
       $shards = $null
       if ($filter -and $item.BuildOk) {
         $count = $shardCount
-        $names = $null
+        $tests = $null
         if ($env:EXMOD_HEAVY -ne '1' -and (-not $shardsArg -or $shardCount -gt 1)) {
           $choice = Get-ExmodShardCount $dotnet $item $listFilter $namedFilter $(if ($shardsArg) { [int]$shardsArg } else { 0 })
           $count = $choice.Count
-          $names = $choice.Names
+          $tests = $choice.Tests
         }
-        $declared = if ($count -gt 1) { Get-ExmodPartitions $item.Project }
+        if ($count -gt 1 -and $null -eq $tests) { $tests = Get-ExmodItemTests $dotnet $item $listFilter }
         $wide = $null
-        if ($declared) {
-          if ($null -eq $names) { $names = Get-ExmodItemTests $dotnet $item $listFilter }
-          if ($null -ne $names) { $wide = Get-ExmodWidePlan $declared "$($item.Version)/$($item.Project)" $item.Project $names $filter $parkedFilter }
+        if ($count -gt 1 -and $null -ne $tests) {
+          $declared = Get-ExmodPartitions $item.Project
+          if ($declared) { $wide = Get-ExmodWidePlan $declared "$($item.Version)/$($item.Project)" $item.Project $tests.Names $filter $parkedFilter }
+          if (-not $wide) { $shards = Get-ExmodShardPlan $dotnet $item $listFilter $count $share.ShareGb $tests }
+          if ($wide -or $shards) { $listed["$($item.Version)/$($item.Project)"] = $tests.Rows }
         }
         if ($wide) {
           foreach ($part in $wide) {
@@ -2626,8 +2717,6 @@ function Invoke-Test([string[]]$Argv) {
           }
           continue
         }
-        # A failed listing is not asked for twice.
-        if (-not $declared -or $null -ne $names) { $shards = Get-ExmodShardPlan $dotnet $item $listFilter $count $share.ShareGb $names }
       }
       if (-not $shards) {
         $item | Select-Object * |
@@ -2973,6 +3062,14 @@ function Invoke-Test([string[]]$Argv) {
 
   })
   $results = @(Merge-ExmodPartitionResults $results)
+  $timesDir = Join-Path (Get-ExmodTestTimesRoot) (Get-ExmodRunId)
+  if (-not $filter -and -not $partsArg) {
+    foreach ($item in @($built | Where-Object { Get-ExmodPartitions $_.Project })) {
+      $name = "$($item.Version)/$($item.Project)"
+      if (@($results | Where-Object { $_.Ok -and $_.Name -eq $name })) { $listed[$name] = Get-ExmodItemRows $dotnet $item $parkedFilter }
+    }
+  }
+  Set-ExmodTestsNotRun $results $listed $timesDir $units
 
   Write-Host ""
   Write-Host "===== Results ====="
@@ -2989,7 +3086,6 @@ function Invoke-Test([string[]]$Argv) {
     }
   }
 
-  $timesDir = Join-Path (Get-ExmodTestTimesRoot) (Get-ExmodRunId)
   $prefixes = @($units | ForEach-Object { "$($_.Version)-$($_.Project)" } | Select-Object -Unique)
   $slowest = @(Get-ExmodSlowestClasses $timesDir $prefixes)
   if ($slowest) {
@@ -3015,6 +3111,15 @@ function Invoke-Test([string[]]$Argv) {
     if ($filter -and -not $affected -and -not @($results | Where-Object { $_.Total -gt 0 })) {
       Write-Host "no test matched the filter in any assembly: $namedFilter" -ForegroundColor Red
       exit 1
+    }
+    if (-not $affected -and $namedFilter -match 'DisplayName') {
+      $dead = @(Get-ExmodDeadNames $namedFilter @(Get-ExmodRanTests $timesDir $units))
+      foreach ($d in $dead) {
+        $why = if (($d -replace '^row: ' -replace '\)$') -in $parked.Ids) { ': the setup is parked' }
+        Write-Host "no test that ran has '$d' in its name$why" -ForegroundColor Red
+      }
+      if ($dead -and $heavyFilter) { Write-Host 'The heavyTests classes were left out of this run.' }
+      if ($dead) { exit 1 }
     }
   }
   else {
@@ -3187,7 +3292,7 @@ to 4, and stays one host for a filter with parentheses or `&`. The methods are n
 one-host run of the same filter was under both figures. A `shards:` line says why one host runs.
 
 A split -Filter or -Affected run (by default under EXMOD_HEAVY=1) lists the test methods its filter
-selects in each assembly (`dotnet vstest --ListFullyQualifiedTests`, the parked rows left out; a theory's rows are one
+selects in each assembly (`dotnet vstest --ListTests`, the parked rows left out; a theory's rows are one
 method) and splits them into shards, each its own test host with its own Harmony patches, all asking for their
 memory share at once. The count is cut to the shares of the run's share the memory budget holds. A class is one unit
 unless its recorded seconds pass the total over the count, when each of its methods is; a method weighs its seconds in
@@ -3199,7 +3304,8 @@ per-test file named `shard<k>`, and its run-log record carries `shard` with `par
 per-test seconds merge into the assembly's one result (`<n> tests in <k> shards`) and the slowest classes; a shard
 that fails, ends with no summary or matches none of its tests fails the run. One host runs, with a `shards:` line
 saying why, when the filter selects fewer than two methods, the listing fails or a shard's filter would pass 100000
-characters.
+characters. A test the filter selects that ran in no host fails the run and is named, in an unfiltered run by partitions
+too, and so does a DisplayName term of -Filter that no test that ran matches.
 
 Shards may run on other machines. The lines of $EXMOD_TEST_HOSTS (`;` between lines, `none` for no host), else of
 ~/.config/exmod/hosts, are `<name> <ssh target> <memory GiB> <threads> [wsl=<distro>] [dotnet=<path>] [timeout=<minutes>]`

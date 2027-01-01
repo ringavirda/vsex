@@ -19,7 +19,7 @@ public class FormingClientAnswerTests {
   /// against it; null for a handler that reads none.</summary>
   private static (object Machine, ItemStack Held)? Tooled(string handler) {
     switch (handler) {
-      case "FitBlades" or "TakeBlades":
+      case "FitBlades" or "TakeBlades" or "TakePiece" or "Lay" or "Pull":
         (TestWorld world, BlockEntityShear shear, _) =
           ShearStationTests.Shear();
         Assert.True(
@@ -43,10 +43,11 @@ public class FormingClientAnswerTests {
 
   // Fails, with the machine passed as null or with its tooling fitted, when a handler's side check is dropped.
   [Theory]
-  [InlineData(typeof(BlockShear), "FreeStuckPiece")]
+  [InlineData(typeof(BlockShear), "TakePiece")]
   [InlineData(typeof(BlockShear), "FitBlades")]
   [InlineData(typeof(BlockShear), "TakeBlades")]
-  [InlineData(typeof(BlockShear), "Crop")]
+  [InlineData(typeof(BlockShear), "Lay")]
+  [InlineData(typeof(BlockShear), "Pull")]
   [InlineData(typeof(BlockFastenerBench), "FreeStuckBlank")]
   [InlineData(typeof(BlockFastenerBench), "FitDie")]
   [InlineData(typeof(BlockFastenerBench), "TakeDie")]

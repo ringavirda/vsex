@@ -232,4 +232,37 @@ public class FillerHeldStageTests {
       )
     );
   }
+
+  // Fails when the filler asks the base build alone, or a refit's stage that names a tool takes the block.
+  [Theory]
+  [InlineData(false)]
+  [InlineData(true)]
+  public void A_block_the_open_refit_is_paid_in_goes_to_the_construction(
+    bool tool
+  ) {
+    using var scene = new Scene(
+      s =>
+        Literal(s)
+          .Refit(
+            "test:bed",
+            "bed",
+            "test:diagram",
+            r =>
+              r.Stage(t => {
+                t.Require("game:gravel-andesite", 2, type: "block");
+                if (tool)
+                  t.Tool("game:hammer-*");
+              })
+          ),
+      paid: 2
+    );
+    scene.Click(scene.Gravel);
+    Assert.Equal(0, scene.Principal.Starts);
+    scene.Construction.MarkRefit("test:bed");
+
+    scene.Click(scene.Sand);
+    Assert.Equal(0, scene.Principal.Starts);
+    scene.Click(scene.Gravel);
+    Assert.Equal(tool ? 0 : 1, scene.Principal.Starts);
+  }
 }

@@ -206,13 +206,7 @@ public partial class BlockCupolaHearth
       .CreativeCommon("*-n")
       .HandbookPage("iiex-cupola")
       .Layout("iiex:furnace/cupolahearth")
-      .FillerOffsets(
-        Footprint.Derive(
-          CupolaFurnaceLayout.Draw,
-          "iiex:furnace-cupolahearth",
-          CupolaFurnaceLayout.Parts
-        )
-      )
+      .FillerOffsets(Footprint)
       .MultiblockLayout(CupolaFurnaceLayout.Draw)
       .Attribute(
         "multiblockOutlineVariant",
@@ -261,9 +255,9 @@ public partial class BlockCupolaHearth
         .Layer(
           2,
           """
-          + Y +
-          + . +
-          + T +
+          # Y #
+          # . #
+          # T #
           """
         )
     );
@@ -273,6 +267,67 @@ public partial class BlockCupolaHearth
   // The laid courses, in cells over the principal; the hearth and the top part answer for their own.
   private const int FirstLaid = 3;
   private const int LastLaid = 4;
+
+  private static IEnumerable<BlockPos> LaidCells(BlockPos principal) =>
+    Enumerable
+      .Range(principal.Y + FirstLaid, LastLaid - FirstLaid + 1)
+      .SelectMany(
+        new CourseRing(
+          principal,
+          principal.Y + FirstLaid,
+          principal.Y + LastLaid,
+          false
+        ).Cells
+      );
+
+  /// <summary>Sets the hearth; ironed courses it makes one keep one iron and drop the others, see
+  /// <see cref="PaidIron"/>.</summary>
+  public override bool DoPlaceBlock(
+    IWorldAccessor world,
+    IPlayer byPlayer,
+    BlockSelection blockSel,
+    ItemStack byItemStack
+  ) =>
+    PaidIron.Place(
+      world,
+      blockSel.Position,
+      byPlayer,
+      () => base.DoPlaceBlock(world, byPlayer, blockSel, byItemStack),
+      LaidCells(blockSel.Position)
+    );
+
+  /// <summary>Breaks the hearth; a course over it that falls apart keeps one iron, see <see cref="PaidIron"/>.</summary>
+  public override void OnBlockBroken(
+    IWorldAccessor world,
+    BlockPos pos,
+    IPlayer? byPlayer,
+    float dropQuantityMultiplier = 1f
+  ) =>
+    PaidIron.Break(
+      world,
+      pos,
+      byPlayer,
+      () => base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier),
+      LaidCells(pos)
+    );
+
+  /// <summary>As <see cref="OnBlockBroken"/>, in a blast.</summary>
+  public override void OnBlockExploded(
+    IWorldAccessor world,
+    BlockPos pos,
+    BlockPos explosionCenter,
+    EnumBlastType blastType,
+    string ignitedByPlayerUid
+  ) {
+    PaidIron.Explode(world, pos, LaidCells(pos));
+    base.OnBlockExploded(
+      world,
+      pos,
+      explosionCenter,
+      blastType,
+      ignitedByPlayerUid
+    );
+  }
 
   /// <inheritdoc/>
   public CourseRing? RingAt(
@@ -358,10 +413,12 @@ public partial class BlockCupolaHearth
     Furnace(click) is { IsConstructed: false } furnace
     && furnace.IsChargeItem(click.Held)
     && !furnace.TakesHeld(click.Held)
+    && !click.PaysStage
       ? ClickAnswer.Refused("iiex-hearth-unbuilt")
       : ClickAnswer.Pass;
 
-  // A tap's cell is the tap's; every other cell of a built hearth swallows an empty hand.
+  // A tap's cell is the tap's; every other cell of a built hearth swallows an empty hand but for the build-outline
+  // gesture.
   private static ClickAnswer TapHole(StructureClick click) {
     if (Furnace(click) is not { IsConstructed: true } furnace)
       return ClickAnswer.Pass;
@@ -375,7 +432,9 @@ public partial class BlockCupolaHearth
         },
         hole
       );
-    return click.Held == null ? ClickAnswer.Taken : ClickAnswer.Pass;
+    return click is { Held: null } and not { Shift: true, Ctrl: true }
+      ? ClickAnswer.Taken
+      : ClickAnswer.Pass;
   }
 
   private static ClickAnswer HeldBlock(StructureClick click) =>

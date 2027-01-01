@@ -1,135 +1,100 @@
 ---
 public: true
 mods: [iiex]
-stage: "The steam hammer"
-order: 470
+stage: "Wrought iron"
+order: 750
 covers: ["iiex:forming-steamhammer-*"]
 ---
 
 # Steam hammer
 
-A steam hammer is a heavy iron block hung on the piston rod of an upside-down steam cylinder, with a man at a valve deciding
-how far it rises and how hard it comes down. Its parts in the game are in the [catalogue](/preview/iiex/blocks/forming/steamhammer/).
-This page is about the real one, what a heavier hammer adds, and how the game's follows it. The game's hammer is planned: what
-stands in the game today is the placed machine, with no work behind it yet.
+For a long time the heaviest hammers of a forge were great beams lifted by cams, and the thicker the iron on the anvil, the weaker they struck. The steam hammer did away with the beam and hung the hammer straight on the piston of a steam cylinder. It isn't in the mod yet; it is planned for Alpha 2. This page is about how it came to be, what made it so easy to command, and how much of it we mean to keep.
 
-![A Nasmyth steam hammer of about 1850 at the Science Museum, London. Two cast standards carry the cylinder on top; the piston rod comes down through the lower cover to the block, which runs in guides between the standards; the block's replaceable face is dovetailed in over the anvil. Everything above the anvil exists to lift that one block and let it fall true.](images/explained-steam-hammer-photo.jpg)
+::shape{file="hammers/steam-hammer/machine-pipe-megablock-steamhammer-proposed.json" views="iso" selective="Baulks/*,Cap/*,Anvil/*,AnvilFace/*,AnvilKey/*,SoleFront/*,SoleBack/*,SoleBolts/*,Cinders/*,HoldDown/*,StandardW/*,FootW/*,StandardE/*,FootE/*,GuideBox/*,GuideBoxBolts/*,Barrel/*,CoverB/*,CoverT/*,TieStuds/*,Gland/*,OilCups/*,Chest/*,ChestNeckFlange/*,ExhaustPipe/*,DepletedOut/*,Ram/*,LeverStand/*,Lever/*,HandRod/*,BrkQLow/*,BrkQHigh/*,BrkWLow/*,BrkWHigh/*,BrkELow/*,BrkEHigh/*,BrkHw/*,HwStay/*,ScrewW/*,ScrewE/*,Trip/*,Rock/*,Handwheel/*,BrkCrank/*,CrankPad/*,Crank/*,Valve/*,BrkRod/*" title="Our drawing of the coming hammer, with the ground round it left out. The cylinder is on top, the two standards carry it, and under the floor plate the anvil goes down to its bed of timber."}
 
-![Nasmyth's own picture of a hammer at work, published in his autobiography of 1883. A gang on the porter bar swings a mass out of the furnace, others tend the crane chains, with a great shaft on the anvil and heavy forgings on the floor. Work of this size is what the machine was invented for.](images/explained-steam-hammer-painting.jpg)
+## A shaft nobody could forge
 
-::shape{file="hammers/steam-hammer/machine-pipe-megablock-steamhammer-proposed.json" views="iso" title="The game's hammer in its planned drawing: 15 cwt double-acting, after the Atlas Works hammer that Percy drew, with two standards, the cylinder above, the block in its guides and the anvil standing clear in its own pit."}
+In November 1839 James Nasmyth, who made machine tools near Manchester, got a letter about a new steamship, the Great Britain. Her paddle shaft was to be 76 cm thick, and no forge would take the order. "There is not a forge hammer in England or Scotland powerful enough", the letter said, and it asked whether one might dare to use cast iron (Nasmyth p. 239).
 
-## The problem it was built for
+Nasmyth saw that it wasn't only a matter of weight. A forge hammer of that time, like the [belly helve](belly-helve.md), was a beam on a pivot, and it could rise only so far. A thick piece on the anvil filled most of that height, so the work that needed the hardest blow "received next to no blow at all" (Nasmyth pp. 239-240). The forgemen called such a hammer gagged.
 
-Until then the heavy hammers of a forge were helves and tilts: a beam on a pivot, raised by cams and dropped (see [the belly helve](belly-helve.md)).
-In November 1839 the engineer of the Great Britain wrote to James Nasmyth that there was not a forge hammer in England or Scotland
-powerful enough to forge the 30 in paddle shaft of the ship's engines, and asked whether he dared use cast iron (Nasmyth p. 239).
+So he gave up the beam. In his sketch a steam cylinder stands upside down on two legs, high above the anvil, and the hammer hangs on the end of its piston rod. Steam under the piston lifts it straight up, clear of whatever lies below, and when the steam is let out it drops. The hammer block that goes up and down is called the tup.
 
-![The helve and the steam hammer over the same thick piece. A helve's head rises a fixed height on an arc, so a thick forging takes up the fall the head needs and the blow comes to nothing: the hammer was "gagged" (Nasmyth pp. 239-240). A block lifted straight up by steam clears whatever is on the anvil. A helve's fall is "invariable"; the steam hammer's is set by hand (Bauerman p. 292).](images/explained-steam-hammer-gag.png)
+![Nasmyth's first drawing, a page of sketches (Nasmyth p. 241). Lower left is the hammer, with a man at the lever and a round shaft on the anvil. Upper right is a second view, with the anvil block in the ground, and lower right the old helve.](images/explained-steam-hammer-first-drawing.jpg)
 
-Nasmyth put the failure down to "want of compass, of range and fall", and to the clear space for the fall being almost entirely
-taken up by the work: when the forging most needed a heavy blow it got next to none (Nasmyth pp. 239-240). A lever can only be made
-to rise so far. The answer was to give up the lever.
+The ship was given a screw instead of paddles, and the shaft was never forged (Nasmyth p. 243). The first hammer was made in France, without Nasmyth knowing of it. A visitor from the works at Le Creusot had been shown the sketch and taken notes, and when Nasmyth came there himself, he admired a large crank and asked how it had been forged. "It was forged by your steam hammer!" was the answer (Nasmyth p. 246). He took out his patent in 1842, and then made one for his own works, with a block of 1.5 tonnes that fell 1.2 metres (Nasmyth pp. 247-248).
 
-![The first drawing, dated 24 November 1839, as Nasmyth reproduced it (Nasmyth p. 241). Left, the machine from the side with a man at the valve lever and a round shaft on the anvil; right, the same from the front, with "5 ton anvil block" written in the base. Everything is already here: an inverted cylinder, a block on the end of the rod, standards astride the anvil. In the corner, below a tilt hammer, the sketch of "the old Helve Hammer".](images/explained-steam-hammer-first-drawing.jpg)
+Watt had proposed a hammer driven by steam as early as 1777 (Thurston History p. 111), but Nasmyth was the first to give it a practical form (Percy p. 695).
 
-He wrote that the drawing already held all the essential elements of the invention (Nasmyth p. 242). The ship went over to the screw and
-the shaft was never forged, and no firm would then buy a hammer in a depressed trade (Nasmyth p. 243). The first one built was at Le
-Creusot, copied from his sketch while he was away; on a visit in 1842 he was shown a crank forged under it, the eye punched and drifted
-smooth, and told it was his own hammer that had made it (Nasmyth p. 246). He took out a patent that year and built one of 30 cwt with
-a clear fall of four feet (Nasmyth pp. 247-248).
+## Two legs and a cylinder
 
-![Steam had been at a hammer before Nasmyth. James Watt's of 1784 (Thurston History p. 123, Fig. 34): the cylinder works a beam, and the beam by a rod works a hammer-helve. Watt had proposed one for Wilkinson's forge as early as 1777 (Thurston History p. 111). Steam replaced the water wheel here, and the hammer stayed a lever. Nasmyth's change was to put the block on the rod.](images/explained-steam-hammer-watt.jpg)
+The frame has the shape of an upturned Y. Two standards of cast iron stand astride the anvil and carry the cylinder, and between them are the guides that keep the tup from swinging as it falls (Bauerman p. 291).
 
-## What the valve gave the man at it
+![Percy's drawing of Nasmyth's hammer at the Atlas Works in Sheffield (Percy p. 696, Fig. 176). The cylinder is on top, the two standards are on a plate at floor level, and the hand lever is on the right. Below the ground the anvil stands on upright timbers in a pit.](images/explained-steam-hammer-percy-176.jpg)
 
-The machine is, as Bauerman puts it, an inverted vertical high-pressure engine standing on two cast-iron standards, the piston rod
-joined directly to the block (Bauerman p. 291). In the first form steam only lifted, and the blow was the fall alone. In 1843 Nasmyth
-let steam in above the piston as well, "to aid gravitation" (Nasmyth p. 249), and this double-acting or "top steam" form became almost
-universal (Percy p. 697).
+This is the hammer we chose to follow, one of the small ones, with a block of 760 kg. A puddling forge would have had one of 1.5 to 3 tonnes to beat its balls of iron, and hammers for armour plate and ships' cranks went from 5 to 50 tonnes (Bauerman p. 292). The size we took is one for smithing.
 
-![An 8-ton double-acting hammer by Thwaites and Carbutt of Bradford (Bauerman p. 293, Fig. 29), labelled from his text. The man on platform f holds two handles: lever c works the slide valve and handle d admits steam. Tappet a on the rising block strikes bent lever b, which moves the valve and opens the exhaust, so the top of the stroke is set by the machine and each blow by the man. Bauerman's text gives the exhaust as e; on the plate the arrow is lettered g.](images/explained-steam-hammer-bauerman-labelled.jpg)
+::shape{file="hammers/steam-hammer/machine-pipe-megablock-steamhammer-proposed.json" views="north" selective="Baulks/*,Cap/*,Anvil/*,AnvilFace/*,AnvilKey/*,SoleFront/*,SoleBack/*,SoleBolts/*,Cinders/*,HoldDown/*,StandardW/*,FootW/*,StandardE/*,FootE/*,GuideBox/*,GuideBoxBolts/*,Barrel/*,CoverB/*,CoverT/*,TieStuds/*,Gland/*,OilCups/*,Chest/*,ChestNeckFlange/*,ExhaustPipe/*,DepletedOut/*,Ram/*,LeverStand/*,Lever/*,HandRod/*,BrkQLow/*,BrkQHigh/*,BrkWLow/*,BrkWHigh/*,BrkELow/*,BrkEHigh/*,BrkHw/*,HwStay/*,ScrewW/*,ScrewE/*,Trip/*,Rock/*,Handwheel/*,BrkCrank/*,CrankPad/*,Crank/*,Valve/*,BrkRod/*" title="Ours from the front, the same way round as Percy's. The piston rod comes down between the standards to the tup over the anvil, and the handwheel and the valve rods are on the right."}
 
-Because the valve can check the exhaust or hold steam under the piston, the block can be stopped anywhere in its stroke (Bauerman p. 292).
-Nasmyth's boast was that it could crack an egg in a wine glass and that the next blow "would shake the parish" (Nasmyth p. 249), and
-that its attendant could "think in blows" (Nasmyth pp. 242, 249). The early self-acting gear was dropped again, in favour of the hand
-(Nasmyth p. 249).
+Ours will have the same two legs, each a single solid casting, joined at the top by the box that guides the tup. The lever and the handwheel are both on the front, because you will stand at the anvil and need them within reach.
 
-It mattered at the forge. A ball that would crumble under a helve could be coaxed into a sound bloom with gentle blows (Percy p. 695).
-Short light strokes closed it first, and the fall lengthened as it hardened (Bauerman p. 292). Whole masses could be welded and punched,
-so that an anchor was made in one piece where the "bit by bit" system had left flaws (Nasmyth p. 250). And with that control the die work of
-the Birmingham gun trade, stamping hot iron into a shaped die, grew to the largest class of forge work (Nasmyth pp. 250-251).
+## Steam above the piston
 
-The hammer did not win everywhere. A helve costing a fifth or sixth as much did as well on ordinary bar iron, where every bloom wants
-the same blow (Truran p. 231), and the small steam hammers of 1850 were too slow for drawing bar, at 80 to 100 strokes a minute
-where 150 and up was wanted (Overman p. 337).
+In the first hammers the steam only lifted, and the blow was no more than the weight coming down. In 1843 Nasmyth let steam in above the piston too, "to aid gravitation" (Nasmyth p. 249). The steam pushes the tup down faster than it would fall, so a hammer of the same weight hits harder (Bauerman pp. 291-292). By Percy's time this kind, which was called double-acting, had been taken up almost everywhere (Percy p. 697). Only the very largest, above 12 to 15 tonnes, seldom had it (Bauerman p. 292).
 
-## What holds it up, and what more weight adds
+::shape{file="hammers/steam-hammer/machine-pipe-megablock-steamhammer-proposed.json" views="iso" selective="Barrel/BarrelA0/*,Barrel/BarrelA1/*,Barrel/BarrelA2/*,Barrel/BarrelA3/*,Barrel/BarrelA4/*,Barrel/BarrelA5/*,Barrel/BarrelA6/*,Barrel/BarrelB0/*,Barrel/BarrelB1/*,Barrel/BarrelB2/*,Barrel/BarrelB3/*,Barrel/BarrelB4/*,Barrel/BarrelB5/*,Barrel/BarrelB6/*,Barrel/CylFlangeB1_r1/*,Barrel/CylFlangeB2_r1/*,Barrel/CylFlangeB3_r1/*,Barrel/CylFlangeB4_r1/*,Barrel/CylFlangeB5_r1/*,Barrel/CylFlangeB6_r1/*,Barrel/CylFlangeB7_r1/*,Barrel/CylFlangeB8_r1/*,Barrel/CylFlangeB9_r1/*,Barrel/CylFlangeT1_r1/*,Barrel/CylFlangeT2_r1/*,Barrel/CylFlangeT3_r1/*,Barrel/CylFlangeT4_r1/*,Barrel/CylFlangeT5_r1/*,Barrel/CylFlangeT6_r1/*,Barrel/CylFlangeT7_r1/*,Barrel/CylFlangeT8_r1/*,Barrel/CylFlangeT9_r1/*,Barrel/CylFacingShade/*,Barrel/CylFacingFace0_s0/*,Barrel/CylFacingFace0_s1/*,Barrel/CylFacingFace1/*,Barrel/CylFacingFace2/*,Barrel/CylFacingFace3/*,Barrel/CylFacingFace4/*,Barrel/CylFacingFace5/*,Barrel/CylFacingCore0_s0/*,Barrel/CylFacingCore0_s1/*,Barrel/CylFacingCore1/*,Barrel/CylFacingCore2/*,Barrel/CylFacingBack0_s0/*,Barrel/CylFacingBack0_s1/*,Barrel/CylFacingBack1_s0/*,Barrel/CylFacingBack1_s1/*,Barrel/CylWall0_s0/*,Barrel/CylWall0_s1/*,Barrel/CylWall1/*,Barrel/CylWall2_s0/*,Barrel/CylWall2_s1/*,Barrel/CylWall3/*,Barrel/CylEndCore00/*,Barrel/CylEndCore01/*,Barrel/CylEndBack00/*,Barrel/CylEndBack01/*,Barrel/CylEndCore10/*,Barrel/CylEndCore11/*,Barrel/CylEndBack10/*,Barrel/CylEndBack11/*,CoverT/CoverTPlate1_r1/*,CoverT/CoverTPlate2_r1/*,CoverT/CoverTPlate3_r1/*,CoverT/CoverTPlate4_r1/*,CoverT/CoverTPlate5_r1/*,CoverT/CoverTPlate6_r1/*,CoverT/CoverTPlate7_r1/*,CoverT/CoverTPlate8_r1/*,CoverT/CoverTPlate9_r1/*,CoverT/CoverTPlateMiddle17_r1/*,CoverT/CoverTBoss1_r1/*,CoverT/CoverTBoss2_r1/*,CoverT/CoverTBoss3_r1/*,CoverT/CoverTBoss4_r1/*,CoverT/CoverTBoss5_r1/*,CoverT/CoverTBossMiddle9_r1/*,CoverB/CoverBPlate1_r1/*,CoverB/CoverBPlate2_r1/*,CoverB/CoverBPlate3_r1/*,CoverB/CoverBPlate4_r1/*,CoverB/CoverBPlate5_r1/*,CoverB/CoverBPlate6_r1/*,CoverB/CoverBPlate7_r1/*,CoverB/CoverBPlate8_r1/*,CoverB/CoverBPlate9_r1/*,CoverB/CoverBPlateEye17_r1/*,CoverB/CoverBPlateEye18_r1/*,CoverB/CoverBPlateEye19_r1/*,CoverB/CoverBPlateEye20_r1/*,CoverB/CoverBPlateEye21_r1/*,CoverB/CoverBPlateEyeEye25_r1/*,CoverB/CoverBPlateEyeEye26_r1/*,CoverB/CoverBPlateEyeEye27_r1/*,CoverB/CoverBPlateEyeEye28_r1/*,CoverB/CoverBPlateEyeEye29_r1/*,CoverB/CoverBBoss1_r1/*,CoverB/CoverBBoss2_r1/*,CoverB/CoverBBoss3_r1/*,CoverB/CoverBBoss4_r1/*,CoverB/CoverBBoss5_r1/*,Chest/ChestWall0/*,Chest/ChestWall1/*,Chest/ChestWall2/*,Chest/ChestNut0/*,Chest/ChestNut1/*,Chest/ChestNut2/*,Chest/ChestGlandBox0/*,Chest/ChestGlandBox1/*,Chest/ChestGlandBox2/*,Chest/ChestGlandBox3/*,Chest/ChestGlandBox4/*,Chest/ChestGlandBox5/*,Chest/ChestGlandBox6/*,Chest/ChestGlandBox7/*,Chest/ChestGlandBush0/*,Chest/ChestGlandBush1/*,Chest/ChestGlandBush2/*,Chest/ChestGlandBush3/*,Chest/ChestGlandBush4/*,Chest/ChestGlandBush5/*,Chest/ChestGlandBush6/*,Chest/ChestGlandBush7/*,Chest/ChestBottom/*,Chest/ChestTop0/*,Chest/ChestTop1/*,Chest/ChestFace0_s0/*,Chest/ChestFace0_s1/*,Chest/ChestFace1/*,Chest/ChestFace2/*,Chest/ChestCover/*,Gland/GlandBush0/*,Gland/GlandBush1/*,Gland/GlandBush2/*,Gland/GlandBush3/*,Gland/GlandBush4/*,Gland/GlandFollower1_r1/*,Gland/GlandFollower2_r1/*,Gland/GlandFollower3_r1/*,Gland/GlandFollower4_r1/*,Gland/GlandFollower5_r1/*,Gland/GlandNutW/*,Gland/GlandNutE/*,GuideBox/GBCheekW_s0/*,GuideBox/GBCheekW_s1/*,GuideBox/GBCheekE_s0/*,GuideBox/GBCheekE_s1/*,GuideBox/GBLipFW_s0/*,GuideBox/GBLipFW_s1/*,GuideBox/GBLipFE_s0/*,GuideBox/GBLipFE_s1/*,GuideBox/GBFlangeW/*,GuideBox/GBFlangeE/*,GuideBox/GBFlangeF/*,Ram/*,Anvil/*,AnvilFace/*,AnvilKey/*,Cap/*,Baulks/*,Valve/*,StandardW/*,StandardE/*,SoleFront/*,SoleBack/*,FootW/*,FootE/*,ChestNeckFlange/*" title="Ours with the near half of the cylinder taken off. The piston is at the bottom, its rod goes down to the tup, and the valve chest is on the left."}
 
-A hammer strikes its anvil as hard as it strikes the work, so the anvil stands apart from the frame.
+The valve chest is a flat box on the side of the cylinder. A valve slides inside it, and it lets steam in at one end of the cylinder while the used steam goes out at the other. The hammer we chose was double-acting, and ours will be too.
 
-![The hammer the game draws: Nasmyth's 15 cwt double-acting at the Atlas Works, Sheffield (Percy p. 696, Fig. 176). The standards bolt to a sole-plate on the surface; the anvil passes through it with 1/16 in clear and stands on sixteen upright baulks of timber, in a pit rammed hard down to the subsoil. 5 1/4 tons of anvil to a block of three-quarters of a ton (Percy p. 698). The anvil stands clear of the ground that carries the frame (Bauerman p. 294).](images/explained-steam-hammer-percy-176.jpg)
+## Cracking an egg
 
-Sizes followed the work. Below 12 or 15 cwt, for heavy smithing, one standard could overhang the base and leave three sides of the anvil
-free (Bauerman p. 294). Blooms in a puddling forge took 30 to 60 cwt, and one of 50 cwt served twelve furnaces (Bauerman p. 292).
-Armour piles, marine cranks and steelworks took 5 to 50 tons, usually single-acting above 12 or 15 tons (Bauerman p. 292). Weight brought
-fall and foundations with it: Krupp's 50-ton hammer lifted ten feet and stood over a 185-ton anvil on a bed of cast iron blocks (Bauerman p. 295).
+What people came from far away to see was how gently it could strike. Nasmyth's hammer could crack the end of an egg standing in a wine glass, and the next blow "would shake the parish" (Nasmyth p. 249). The man at the lever moved the valve himself, and by keeping some of the steam from getting out he could stop the tup anywhere on its way (Bauerman p. 292). Nasmyth wrote that he could "think in blows" (Nasmyth p. 249).
 
-![The heavy end could dispense with the anvil altogether. Ramsbottom's duplex hammer (Bauerman p. 295, Fig. 30): two blocks a and a' on a short level railway, drawn together by the piston b below through rods c, strike an upright ingot on carrier f from both sides at once. In the newest form each block weighed 30 tons (Bauerman p. 296).](images/explained-steam-hammer-ramsbottom.jpg)
+In a puddling forge this was more than a show. A ball of poor iron went to pieces under the helve, which has only one blow, but under a steam hammer it could be pressed together with light strokes first and struck harder as it became firm (Percy p. 695, Bauerman p. 292).
 
-The game's two hammers sit at two points on this ladder. The planned iron-age hammer is the 15 cwt smithing size. The steel-age hammer of 3.78 t, also
-planned, is a forging hammer for cogging ingots, which were hammered smooth and swaged down for the first groove of the mill (Bauerman p. 378).
-Heavier work is what the extra tonnage buys.
+![An 8-ton hammer by Thwaites and Carbutt of Bradford (Bauerman p. 293, Fig. 29), labelled from Bauerman's text. The man's platform and his two handles are on the left. In the middle is the tappet on the block, with the bent lever it strikes on its way up, and at the top is the cylinder.](images/explained-steam-hammer-bauerman-labelled.jpg)
 
-## Period basis, and what is the game's own
+On this one the machine did a part of the work itself. A small stud on the tup, the tappet, struck a lever on the way up, and that lever turned the valve and ended the lift (Bauerman p. 293). Gear that kept the hammer going all by itself was tried too, and given up again (Nasmyth p. 249).
 
-- Period: an inverted cylinder on two standards, block on the rod, steam on both sides of the piston, the anvil separate on upright timber
-  (Percy p. 698, Bauerman pp. 291-294). The game plans exactly this machine, at true size.
-- Period: the man at the valve set each blow (Bauerman p. 292). In the game the force is set a notch at a time, and pushes a blow through one to three
-  layers of the work. The game's own reduction of a continuous lift to three settings.
-- Period: the striking faces were removable and changed for the job (Bauerman p. 296). The game's set, plain face, flatter and
-  hot set choose how wide the blow is, 1 x 1, 3 x 3 and 5 x 5 voxels or a cut line.
-- Period: stamping hot iron in dies on the anvil (Nasmyth pp. 250-251). The game plans dies that stamp iron tool heads in batches, the flash coming back as bits.
-- The game's own: the base game has no power hammer but its helve, which works only certain items and picks the voxels itself. See
-  [vanilla against reality](../../foundations/vanilla-against-reality.md). The steam hammer works any smithing recipe at the voxel the player picks,
-  with the player holding the work in tongs.
-- The game's own: work must be hot, and cold work rings and does not move, as at the hand anvil.
-- The game's own: a ball's soundness is not modelled, so the coaxing of a crumbling ball has no counterpart. The hammer does the [belly helve](belly-helve.md)'s ball, bloom
-  and pig jobs on its plain face, faster; the helve is the earlier route, and the [shingling page](../practices/shingling-and-piling.md) says how.
-- The game's own: steam comes from a [Cornish boiler](cornish-boiler.md) filled by gravity or a pump. With no engine beside it, the hammer works the
-  boiler's water down, about 150 minutes of full-force blows, and the steam is let down to refill it.
+We mean to keep both halves of this. A handwheel will set how high the tup rises before it is sent down again, in three steps, and that decides how deep a blow goes into the iron. The lever will give the blow, and holding it will repeat the blows. The lightest will come fastest, because the tup has the shortest way to go.
 
-## The numbers
+## Why is the anvil so heavy?
 
-Machine sizes follow the period hammer rounded to whole voxels (see [scale and units](../../foundations/scale-and-units.md) and
-[the scaling page](../../foundations/how-we-scale.md)). All are planned; no steam hammer process runs today.
+A hammer strikes its anvil as hard as it strikes the iron, and an anvil that shares its bed with the frame shakes the frame to pieces. At the Atlas Works the anvil weighed about seven times as much as the hammer block. It went down through a hole in the floor plate without touching it, with a gap of less than 2 mm all round, and stood on sixteen upright timbers in a pit of its own (Percy p. 698).
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Falling mass | 15 cwt (Percy p. 698) | The block at the period figure, with rod, piston and cotter | Planned 875 kg |
-| Stroke | 40 in, 1.016 m (Percy p. 698) | Whole voxels at true size | Planned 1.0 m |
-| Bore | Not given for this hammer; 28 in on the 8-ton (Bauerman p. 292) | The game's own: scaled by the square root of the mass to 8.6 in, in the hammer's own cylinder | Planned 8.6 in |
-| Anvil | About 5 1/4 tons, on 16 baulks of about 84 cu ft (Percy p. 698) | Cast iron at true size | Planned 5.3 t |
-| Working pressure | None given here | The boiler and cast main the game has | Planned 3.80 atm gauge; below 2.58 atm the block will not lift |
-| Blow, full stroke | None given | Weight x fall, plus steam on the top face at full pressure | Planned 23.1 kJ: 8.6 fall, 14.5 top steam. The game's belly helve, 3.21 kJ |
-| Steam a blow | None given | Both ends swept at working pressure | Planned 0.063, 0.120, 0.183 kg at force 1, 2, 3 |
-| Blows a minute | 80 to 100 for small hammers (Overman p. 337) | By the stroke: light blows are the fast ones | Planned 100, 80 and 60 at force 1, 2, 3 |
-| On one Cornish boiler | None given | Boiler's steam against the hammer's use | Planned: one boiler at its usual firing holds every force at its rate |
+Ours is drawn in the same way. Much of the anvil will be out of sight below your floor, on its bed of oak, with the ground rammed tight around it.
 
-## Open, and what you can tell us
+## What it will be for
 
-The books disagree about the date. Nasmyth dates his sketch to 1839 and his patent to 1842 (Nasmyth pp. 241, 247-248), Percy names the patent of 9 June 1842
-(Percy p. 695), while Fairbairn gives 1833 (Fairbairn Iron p. 133) and Swank 1838 (Swank p. 63). How fast a small hammer really ran is also unsettled: Overman's
-80 to 100 strokes a minute (Overman p. 337) is a generation before Fairbairn's light hammers at 250 (Fairbairn Iron p. 136). The bore of the
-Atlas Works hammer is not in Percy, so if you know a maker's table for hammers of this size, we would like to read it.
+The hammer won't make anything that can't be made without it. A helve chooses for itself where to strike, and at the hand anvil you move the hammer about over iron that lies still. Under the steam hammer it will be the other way round, as it was in a real forge: the hammer always comes down in the same place, and you hold the iron in tongs and move it under the blows. Every blow will flatten as much as the whole face of the tup covers, so large pieces should go much faster than by hand. For finer work there will be a narrow bar to press with and a hot set, which is a chisel for cutting hot iron.
+
+It will also do what the belly helve does with balls and blooms, and you will need only the lever for that. We want it to keep up with several puddling furnaces, as the real ones did: one of 2.5 tonnes was enough for twelve (Bauerman p. 292).
+
+Dies are planned together with the hammer. They are two blocks with a hollow between them in the shape of the finished piece. The gun trade of Birmingham stamped small parts in this way, and the steam hammer made it possible for large ones (Nasmyth pp. 250-251). In ours they will stamp the heads of tools.
+
+It will need neither a stream nor a shaft, only steam from a [Cornish boiler](cornish-boiler.md), so you can put it where you want to work. The steam goes out into the open air after each blow, as it did from the hammer by Thwaites and Carbutt (Bauerman p. 293), and the boiler will have to be filled again when its water runs low.
+
+## The real hammer and ours in figures
+
+The real figures are for the hammer at the Atlas Works, and those of ours come from its drawing.
+
+| | Real hammer | Ours, planned |
+|---|---|---|
+| **Weight that falls** | 760 kg, the block alone (Percy p. 698) | 870 kg, with the rod and the piston |
+| **Longest fall** | 1.02 m (Percy p. 698) | 1.0 m |
+| **Weight of the anvil** | 5.3 t (Percy p. 698) | 5.3 t |
+| **Floor plate** | 3.0 x 2.2 m (Percy p. 698) | 3.0 x 2.2 m |
+| **Blows a minute** | 80 to 100 for small hammers (Overman p. 337) | 60 at the hardest, 100 at the lightest |
+
+## What it didn't replace
+
+The steam hammer took over much of the helve's work, but not all of it. A helve cost a fifth or a sixth as much, and for ordinary bar iron, where every bloom wants the same blow, it did as well (Truran p. 231). The page on [shingling and piling](../practices/shingling-and-piling.md) tells what both of them did to the iron.
+
+A much heavier hammer, for forging steel ingots, is meant for the steel mod.
 
 ## Picture credits
 
-- [Nasmyth Steam Hammer, c. 1850, Science Museum](https://commons.wikimedia.org/wiki/File:Nasmyth_Steam_Hammer,_c._1850_-_Science_Museum,_London_-_DSC05702.jpg): Daderot, CC0.
-- [Steam hammer in full work, from a painting by James Nasmyth](https://commons.wikimedia.org/wiki/File:STEAM_HAMMER_IN_FULL_WORK._FROM_A_PAINTING_BY_JAMES_NASMYTH.png): James Nasmyth, ed. Samuel Smiles, 1883, public domain.
 - First drawing of the steam hammer: Nasmyth, James Nasmyth, Engineer: An Autobiography, p. 241, [Library page](/library/jamesnasmythengi00nasmiala/).
-- Fig. 34, the Watt hammer: Thurston, A History of the Growth of the Steam-Engine, p. 123, [Library page](/library/historyofgrowtho00thuriala/).
-- Figs. 29 and 30: Bauerman, A Treatise on the Metallurgy of Iron, pp. 293 and 295, [Library page](/library/treatiseonmetall00bauerich/). Fig. 29 labelled for this site from his text.
 - Fig. 176: Percy, Metallurgy: Iron and Steel, p. 696, [Library page](/library/metallurgyartex02percgoog/).
-- The helve and the hammer compared: drawn for this site from Nasmyth pp. 239-240 and Bauerman pp. 291-292.
-- The game's hammer: the mod's planned drawing.
+- Fig. 29: Bauerman, A Treatise on the Metallurgy of Iron, p. 293, [Library page](/library/treatiseonmetall00bauerich/). Labelled for this site from his text.
+- The coming hammer: the mod's own drawing.

@@ -110,6 +110,7 @@ public partial class BlockLadleSupport
         )
         .SideVariant()
         .Attribute("placed", new { turned = false })
+        .Attribute("ignoreServerReplaceableTest", true)
         .ShapeSpunPerOrientation("iiex:molten/ladlesupport", 90)
         .ShapeSelectiveElements("Trestle/*")
         .CreativeCommon("*-n")
@@ -272,12 +273,15 @@ public partial class BlockLadleSupport
   ) {
     var spills = MoltenSpill.LiquidAt(world, [pos]);
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
     int lowest = pos.Y - 2;
     MoltenSpill.Land(
       world,
       spills.Select(s =>
         (new BlockPos(s.Pos.X, lowest, s.Pos.Z, s.Pos.dimension), s.Charge)
-      )
+      ),
+      byPlayer?.PlayerUID ?? ""
     );
   }
 

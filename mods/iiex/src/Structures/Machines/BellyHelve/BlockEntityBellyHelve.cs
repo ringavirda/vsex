@@ -429,12 +429,12 @@ public class BlockEntityBellyHelve
   // Sends the clients the speed their drawing is locked to when it has moved, at once when it has stopped or the
   // stall has changed (a drive short of the cam mean and the standing torque), and now and then while it holds.
   private void SyncRun(float speed, float settle) {
-    float available = Run.AvailableTorqueNm;
+    MpRunReading run = Run;
     bool stalled =
       IsWorking
       && speed == 0f
-      && available > 0f
-      && available < CamLoad.MeanTorque() + StandingNm;
+      && run.DriveNm > 0f
+      && run.AvailableTorqueNm < CamLoad.MeanTorque() + StandingNm;
     bool moved = MathF.Abs(speed - _speed) > SpeedSyncRadS;
     bool stopped = speed == 0f && _speed != 0f;
     bool settleMoved =
@@ -856,7 +856,7 @@ public class BlockEntityBellyHelve
         Lang.Get(
           "iiex:bellyhelve-info-working",
           MathF.Round(_speed / MathF.Tau * 60f * Cams),
-          (CamLoad.MeanTorque() / 1000f).ToString("0.00")
+          MathF.Round(CamLoad.MeanTorque())
         )
       );
     if (!_stalled && RunSettling.Shows(_speed, _settle))

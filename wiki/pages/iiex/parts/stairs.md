@@ -1,0 +1,1 @@
+These are brick stairs with cast iron plates on the steps. You make them in the hand grid from any brick or slag brick stairs, two [chequer plates](/current/iiex/parts/castplate-chequer/) and a bolt. Put a stair back in the grid to get the plates out again.

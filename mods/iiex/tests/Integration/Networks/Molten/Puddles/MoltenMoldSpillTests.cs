@@ -3,6 +3,7 @@ using ExpandedLib.Testing;
 using IronIndustryExpanded.Networks.Molten;
 using IronIndustryExpanded.Structures.Casting.CastMold;
 using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 using Xunit;
 
@@ -162,4 +163,28 @@ public class MoltenMoldSpillTests {
   }
 
   #endregion
+
+  // Fails when a mould's spill does not lay its fire to the player who held it (mutant: SpillIfMolten lands for nobody).
+  [Theory]
+  [InlineData("holder")]
+  [InlineData("")]
+  public void A_spill_out_of_hand_over_wood_burns_in_the_holders_name(
+    string holder
+  ) {
+    var world = NewWorld();
+    var feet = new BlockPos(4, 4, 4);
+    SpillRig.LayPlanks(world, feet);
+
+    Assert.True(
+      MoltenMoldSpill.SpillIfMolten(
+        new DummySlot(CastMold(world, 1550f, 20, 3120)),
+        world.World,
+        null,
+        feet,
+        holder
+      )
+    );
+
+    Assert.Equal(holder, SpillRig.FireStarter(world, feet));
+  }
 }

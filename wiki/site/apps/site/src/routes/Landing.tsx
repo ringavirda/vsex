@@ -4,6 +4,7 @@ import type { PageIndex, Section } from "@exwiki/content";
 import { SECTION_META, SECTION_ORDER } from "../sectionMeta.js";
 import { index, keys, plannedMods, sections } from "../content.js";
 import { PlannedMods } from "../components/PlannedMods.js";
+import { Notice } from "../components/Notice.js";
 import { Successor } from "../components/Successor.js";
 import { OPEN_SEARCH } from "../components/Header.js";
 import { pageHref, tabHref } from "../pageHref.js";
@@ -73,28 +74,29 @@ function Band({ section, to }: { section: Section; to: string }) {
     .filter((key) => !hidden.includes(key))
     .flatMap((key) => index(section, key) ?? []);
   const planned = plannedMods(section);
-  if (tiles.length === 0) return null;
+  if (tiles.length === 0 && planned.length === 0) return null;
   return (
     <section className="band">
       <h2>
         <Link to={to}>{SECTION_META[section].title}</Link>
       </h2>
-      {planned.length > 0 && <h3>{STRINGS.planned.later}</h3>}
-      <div className="mods">
-        {section === "modders" ? (
-          <Link className="mod" to={to}>
-            {tiles[0]?.logo !== null && tiles[0]?.logo !== undefined && (
-              <img src={tiles[0].logo} alt="" width={52} height={52} />
-            )}
-            <span>
-              <b>{tiles[0]?.title}</b>
-              <p>{STRINGS.front.modders}</p>
-            </span>
-          </Link>
-        ) : (
-          tiles.map((tile) => <Tile key={tile.key} section={section} pageIndex={tile} />)
-        )}
-      </div>
+      {tiles.length > 0 && (
+        <div className="mods">
+          {section === "modders" ? (
+            <Link className="mod" to={to}>
+              {tiles[0]?.logo !== null && tiles[0]?.logo !== undefined && (
+                <img src={tiles[0].logo} alt="" width={52} height={52} />
+              )}
+              <span>
+                <b>{tiles[0]?.title}</b>
+                <p>{STRINGS.front.modders}</p>
+              </span>
+            </Link>
+          ) : (
+            tiles.map((tile) => <Tile key={tile.key} section={section} pageIndex={tile} />)
+          )}
+        </div>
+      )}
       {planned.length > 0 && <PlannedMods pages={planned} heading="h3" />}
     </section>
   );
@@ -131,6 +133,7 @@ export function Landing() {
           height={600}
         />
       </section>
+      <Notice />
       <div className="doors">
         <section className="door first">
           <Picture name="start" />

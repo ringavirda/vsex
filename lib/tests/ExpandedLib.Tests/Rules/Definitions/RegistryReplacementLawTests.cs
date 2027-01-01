@@ -93,6 +93,7 @@ public class RegistryReplacementLawTests : RegistryLogFixture {
     ["ExMeasure.System"] = Setting,
     ["ExSounds.MachineVolume"] = Setting,
     ["BEBehaviorNetworkMember.DeclareConnectors"] = Instance,
+    ["ExRightClickConstructable.MarkRefit"] = Instance,
     ["NoSnowCells.Mark"] = Instance,
     ["ExBlockDef.Replaceable"] = "sets a field of one definition",
     ["ExDefinitions.Logger"] = "the log sink, wired at startup",

@@ -10,6 +10,7 @@
 // Each figure's drawing is then exported for ModDB and the forum, light and
 // dark, to dist/plants/<export>-<scheme>.png and .svg.
 import { spawn, type ChildProcess } from "node:child_process";
+import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import os from "node:os";
@@ -27,7 +28,7 @@ import {
   routeInputs,
   type PrerenderedPage
 } from "../packages/content/dist/prerenderCache.js";
-import { writeMovedStubs } from "../packages/content/dist/redirects.js";
+import { FORMER_FILE, writeMovedStubs } from "../packages/content/dist/redirects.js";
 import { STRINGS } from "../packages/content/dist/strings.js";
 
 interface PageIndex {
@@ -99,6 +100,16 @@ async function readIndexes(): Promise<PageIndex[]> {
 interface SectionIndex {
   section: string;
   pages: { slug: string }[];
+}
+
+// The routes the moved keys answered at before, each with the route that answers now.
+async function readFormer(indexes: PageIndex[]): Promise<Record<string, string>> {
+  const former: Record<string, string> = {};
+  for (const { section, key } of indexes) {
+    const file = path.join(contentDir, section, key, FORMER_FILE);
+    if (existsSync(file)) Object.assign(former, JSON.parse(await readFile(file, "utf8")));
+  }
+  return former;
 }
 
 async function readSectionIndexes(): Promise<SectionIndex[]> {
@@ -454,7 +465,7 @@ async function run(): Promise<void> {
   }
 
   // Written after the routes so nothing overwrites a stub.
-  for (const route of await writeMovedStubs(distDir, indexes)) console.log(`prerendered ${route} (stub)`);
+  for (const route of await writeMovedStubs(distDir, indexes, await readFormer(indexes))) console.log(`prerendered ${route} (stub)`);
 }
 
 await run();

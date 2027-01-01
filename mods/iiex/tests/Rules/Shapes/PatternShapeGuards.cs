@@ -15,6 +15,10 @@ public class PatternShapeGuards {
   private static readonly Dictionary<string, string> Drawn = new() {
     ["castshankladle"] = "item/cast-shankladle",
     ["castbreastwheellargestays"] = "item/cast-breastwheellarge-stays",
+    ["castshearsoleplates"] = "item/cast-shear-soleplates",
+    ["castshearbladestandard"] = "item/cast-shear-bladestandard",
+    ["castshearsideframes"] = "item/cast-shear-sideframes",
+    ["castshearlever"] = "item/cast-shear-lever",
   };
 
   private static IEnumerable<JObject> Leaves(JToken? elements) =>

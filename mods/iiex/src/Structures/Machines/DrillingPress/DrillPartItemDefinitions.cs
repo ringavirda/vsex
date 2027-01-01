@@ -36,7 +36,7 @@ public class DrillPartItemDefinitions : IExItemDefProvider {
   public const string BracketsCode = "drillpress-brackets";
 
   public static IEnumerable<ExItemDef> Definitions(string domain) =>
-    [
+    LooseKits.Hidden([
       Worked(
           domain,
           ColumnCode,
@@ -86,7 +86,7 @@ public class DrillPartItemDefinitions : IExItemDefProvider {
         CastPartItemDefinitions.DrillBracketsUnits,
         ItemViewKind.Lump
       ),
-    ];
+    ]);
 
   private static ExItemDef Worked(
     string domain,

@@ -18,8 +18,9 @@ TONGS = {"stack": "game:tongs"}
 DECK = {"of": "mill", "cell": [0, 0, -1]}
 TAKE = {"of": "mill", "cell": [0, 0, 1]}
 SCREW = {"at": {"of": "mill", "cell": [-2, 1, 0]}, "control": "screwwest", "returns": True}
-NEST = {"of": "shear", "cell": [-1, 0, 0]}
-OUT_CELL = {"of": "shear", "cell": [0, 1, 0]}
+NEST = {"of": "shear", "cell": [-2, 0, 0]}
+SHEAR_LEVER = {"of": "shear", "cell": [-1, 1, 0]}
+OUT_CELL = {"of": "shear", "cell": [-2, 0, 0]}
 SPEED = {"at": MILL, "network": "mpshaft", "member": "Speed"}
 
 
@@ -40,10 +41,11 @@ def mill_feed(**with_):
 
 def shear_stroke():
     """One stroke of the shear on the pile in the active slot, once the flywheel has its speed back: the pile laid in the
-    nest and its heat set to the hollow fire's before the blades reach it."""
+    nest, the lever pulled and its heat set to the hollow fire's before the blades reach it."""
     return [
         {"wait": {"until": dict(SPEED, max=-3.0), "max": 60}},
-        {"interact": {"at": NEST, "offHand": TONGS, "face": "u", "returns": True}},
+        {"interact": {"at": NEST, "control": "nest", "offHand": TONGS, "returns": True}},
+        {"interact": {"at": SHEAR_LEVER, "control": "clutch"}},
         {"set": {"at": SHEAR, "member": {"_tempC": 1100}}},
         {"wait": {"until": {"at": SHEAR, "member": "IsStroking", "equals": False}, "max": 60}},
     ]

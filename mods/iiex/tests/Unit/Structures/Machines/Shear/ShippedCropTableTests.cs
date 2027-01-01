@@ -8,7 +8,6 @@ using ExpandedLib.Industry;
 using ExpandedLib.Industry.Benches;
 using ExpandedLib.Industry.Forming;
 using ExpandedLib.Testing;
-using IronIndustryExpanded.Items.Fasteners;
 using IronIndustryExpanded.Structures.Furnaces.HollowFire;
 using IronIndustryExpanded.Structures.Machines.Shear;
 using IronIndustryExpanded.Structures.Machines.Stock;
@@ -82,7 +81,6 @@ public class ShippedCropTableTests {
     var ours = RolledItemDefinitions
       .Definitions(Domain)
       .Select(d => $"{d.Domain}:{d.Code}")
-      .Append($"{Domain}:{FastenerItemDefinitions.ShaftKeyCode}")
       .Concat(
         StockItemDefinitions
           .Definitions(Domain)

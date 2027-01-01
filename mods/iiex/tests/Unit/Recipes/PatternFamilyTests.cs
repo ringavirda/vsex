@@ -14,11 +14,13 @@ public class PatternFamilyTests {
   private static readonly System.Reflection.Assembly Iiex =
     typeof(PatternRecipeDefinitions).Assembly;
 
-  private static JToken[] Patterns() =>
+  private static JToken[] Patterns() => Recipes("pattern");
+
+  private static JToken[] Recipes(string file) =>
     [
       .. DefinitionGoldens
         .Collect("iiex", Iiex)
-        .Single(d => d.Location.Path == "recipes/grid/pattern.json")
+        .Single(d => d.Location.Path == $"recipes/grid/{file}.json")
         .ToJson(),
     ];
 
@@ -60,12 +62,14 @@ public class PatternFamilyTests {
         "castbillets",
         "castblooms",
         "castslab",
+        "castshaft",
         "castgearblankpinion",
         "castgearblankspur",
         "castgearblankbevel",
         "castrollerblanks",
         "castchequerplates",
         "castwallbox",
+        "castwallboxmain",
         "castbuckstay",
         "castgratebars",
         "castendplates",
@@ -82,20 +86,6 @@ public class PatternFamilyTests {
         "castgrating",
         "caststanchions",
         "castnewels",
-        "castlongflaskcopesideeast",
-        "castlongflaskcopewest",
-        "castlongflaskcopesidemiddle",
-        "castlongflaskcopeendnorth",
-        "castlongflaskcopeendsouth",
-        "castlongflaskcopebar",
-        "castlongflaskcopehinge",
-        "castlongflaskcopeanchor",
-        "castlongflaskdragside",
-        "castlongflaskdragcornerl",
-        "castlongflaskdragcornerr",
-        "castlongflaskdragendnorth",
-        "castlongflaskdragendsouth",
-        "castlongflaskdragbar",
         "castbeam",
         "castpulley1",
         "castpulley2half",
@@ -131,7 +121,6 @@ public class PatternFamilyTests {
         "gearblank",
         "structural",
         "column",
-        "longflaskcope",
       }
     )
       Assert.Contains($"item-{family}", types);
@@ -169,7 +158,6 @@ public class PatternFamilyTests {
 
   // Fails when a lone casting is given a family or a layout: its diagram or its single plank cell then differs.
   [Theory]
-  [InlineData("castshaft")]
   [InlineData("castingotmold")]
   public void A_lone_casting_keeps_its_own_diagram(string type) {
     JToken recipe = Assert.Single(RecipesOf(type));
@@ -292,13 +280,13 @@ public class PatternFamilyTests {
     }
   }
 
-  // Fails when two patterns carved from one diagram lay their planks in the same shape, a translation of each other:
-  // the 5 x 5 bench then crafts the first for both.
+  // Fails when two patterns or core boxes carved from one diagram lay their boards in the same shape, a translation of
+  // each other: the 5 x 5 bench then crafts the first for both.
   [Fact]
   public void No_two_patterns_of_a_diagram_lay_planks_in_one_shape() {
     foreach (
       var diagram in Patterns()
-        .Where(r => (int)r["width"]! == 3)
+        .Concat(Recipes("corebox"))
         .GroupBy(r => (string)r["attributes"]!["diagram"]!)
     ) {
       string[] shapes =
@@ -308,8 +296,40 @@ public class PatternFamilyTests {
 
       Assert.True(
         shapes.Length == shapes.Distinct().Count(),
-        $"{diagram.Key} carves two patterns from planks in one shape"
+        $"{diagram.Key} carves two of its {shapes.Length} products from boards in one shape"
       );
+    }
+  }
+
+  // Fails when a flask pattern leaves the Flask diagram, takes a third board, or fits the 3 x 3 squares every other
+  // pattern is laid in.
+  [Fact]
+  public void The_flask_diagram_holds_all_fourteen_flask_patterns_wider_than_three_squares() {
+    JToken[] flask =
+    [
+      .. Patterns()
+        .Where(r =>
+          ((string)r["output"]!["code"]!).StartsWith(
+            "iiex:pattern-castlongflask"
+          )
+        ),
+    ];
+
+    Assert.Equal(14, flask.Length);
+    foreach (JToken recipe in flask) {
+      string pattern = (string)recipe["ingredientPattern"]!;
+      int width = (int)recipe["width"]!;
+      int height = (int)recipe["height"]!;
+
+      Assert.Equal(
+        "iiex:diagram-molten-smallflask",
+        (string)recipe["attributes"]!["diagram"]!
+      );
+      Assert.Equal(2, pattern.Count(c => c == 'P'));
+      Assert.Equal(1, (int)recipe["ingredients"]!["P"]!["quantity"]!);
+      Assert.InRange(System.Math.Max(width, height), 4, 5);
+      Assert.Equal(height, pattern.Split(',').Length);
+      Assert.All(pattern.Split(','), row => Assert.Equal(width, row.Length));
     }
   }
 
@@ -329,15 +349,27 @@ public class PatternFamilyTests {
     );
   }
 
-  // Fails when the hand wheel's pattern is carved from any diagram but the breast wheel's, which serves the normal and
-  // the large wheel alike, or from a second one that would give it two pattern recipes.
-  [Fact]
-  public void Hand_wheel_pattern_is_carved_from_the_breast_wheel_diagram() {
-    string[] diagrams = DiagramItemDefinitions.ComponentDiagrams[
-      "casthandwheel"
-    ];
-
-    Assert.Equal(["mpenergy-breastwheel"], diagrams);
+  // Fails when a casting several machines spend is carved under one of their diagrams alone.
+  [Theory]
+  [InlineData("casthandwheel", "mpenergy-breastwheel,pipe-fittings")]
+  [InlineData(
+    "castcouplingbox",
+    "mpenergy-disengagingcoupling,mpenergy-takeoff"
+  )]
+  [InlineData(
+    "castsoleplatefull",
+    "mpenergy-takeoff,furnace-puddlinghearth,drillingpress"
+  )]
+  [InlineData("castslide", "lathe,shaper")]
+  [InlineData("casttuyere", "furnace-blast,furnace-cupola")]
+  public void A_shared_casting_is_carved_under_every_machine_that_spends_it(
+    string type,
+    string diagrams
+  ) {
+    Assert.Equal(
+      diagrams.Split(',').Select(d => "iiex:diagram-" + d),
+      RecipesOf(type).Select(r => (string)r["attributes"]!["diagram"]!)
+    );
   }
 
   // Fails when a family member has no layout, so a pattern type added to a family would craft in no shape.

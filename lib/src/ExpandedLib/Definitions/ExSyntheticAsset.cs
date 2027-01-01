@@ -25,7 +25,7 @@ internal static class ExSyntheticAsset {
 /// <remarks>Injection goes through <c>AssetManager.Add</c>, not origin enumeration. It keeps each
 /// asset's bytes, so an asset the server unloads once the world is up
 /// (<c>UnloadUnpatchedAssets</c>) loads again when a later reader asks for it.</remarks>
-internal sealed class ExDefinitionOrigin : IAssetOrigin {
+internal class ExDefinitionOrigin : IAssetOrigin {
   private readonly Dictionary<AssetLocation, byte[]> _data = [];
 
   public string OriginPath => "exlib:code-first-definitions";
@@ -45,8 +45,10 @@ internal sealed class ExDefinitionOrigin : IAssetOrigin {
     return true;
   }
 
-  /// <summary>Always false: no injected asset has a file path.</summary>
-  public bool TryResolveAsset(string filePath, out IAsset? asset) {
+  /// <summary>Always false: no injected asset has a file path. A member of
+  /// <see cref="IAssetOrigin"/> from game 1.23 on: there the type loads only while this is
+  /// virtual.</summary>
+  public virtual bool TryResolveAsset(string filePath, out IAsset? asset) {
     asset = null;
     return false;
   }

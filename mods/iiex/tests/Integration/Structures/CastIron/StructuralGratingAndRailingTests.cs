@@ -1522,12 +1522,12 @@ public class StructuralGratingAndRailingTests {
       BlockPos stair = RailedStair("tread", "north", "left");
       TestPlayer player = Wrenching();
       World
-        .World.Claims.TryAccess(
+        .World.Claims.TestAccess(
           player.Player,
           Arg.Is<BlockPos>(p => p.Equals(stair)),
           EnumBlockAccessFlags.BuildOrBreak
         )
-        .Returns(false);
+        .Returns(EnumWorldAccessResponse.LandClaimed);
 
       Click(player, stair, BoxOf(stair, StairRails.PartKind.Rail, 0));
 

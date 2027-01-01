@@ -87,6 +87,17 @@ public sealed class ExConfigDocument {
     _doc[modId] = next;
   }
 
+  /// <summary>Removes each of <paramref name="keys"/> from <paramref name="modId"/>'s section in
+  /// memory, matching names without regard to case. <see cref="SetSection"/> keeps a key the config
+  /// class no longer has, so a mod that dropped one removes it here before it loads its config. A
+  /// missing section or key changes nothing.</summary>
+  public void RemoveKeys(string modId, IEnumerable<string> keys) {
+    if (_doc[modId] is not JObject section)
+      return;
+    foreach (string key in keys)
+      section.Property(key, StringComparison.OrdinalIgnoreCase)?.Remove();
+  }
+
   /// <summary>Moves each of <paramref name="keys"/> found in the <paramref name="from"/> section to
   /// the <paramref name="to"/> section; a value already under <paramref name="to"/> wins.</summary>
   internal void MoveKeys(string from, string to, IEnumerable<string> keys) {

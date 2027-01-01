@@ -160,9 +160,9 @@ public class TopDoorInfoTests {
       lines,
       l =>
         l.StartsWith("Shutter: open; Door holds: 110/28200 units of")
-        && l.EndsWith("; Charge: coke bed, then metal boxes")
+        && l.EndsWith("; Charge: fuel bed, then metal boxes")
     );
-    Assert.Contains("Dropped since the coke box: 9 metal boxes", lines);
+    Assert.Contains("Dropped since the fuel box: 9 metal boxes", lines);
   }
 
   // Fails when a shut door's refusal still sends the player to the lever, which works nothing (mutant: the line

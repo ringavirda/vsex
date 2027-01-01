@@ -1,6 +1,8 @@
 using System.Linq;
 using ExpandedLib.Helpers;
 using ExpandedLib.Registries;
+using ExpandedLib.Structures;
+using IronIndustryExpanded.Structures.Furnaces.Brickwork;
 using IronIndustryExpanded.Structures.Furnaces.Lining;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -11,7 +13,8 @@ namespace IronIndustryExpanded.Items.Tools;
 
 /// <summary>
 /// The trowel: a right click on a brick of a furnace's lining course lines the course's bare bricks, see
-/// <see cref="LiningCourse"/>. Every other click is the plain item's.
+/// <see cref="LiningCourse"/>, and one on a flue junction closes a side of it, see
+/// <see cref="BlockBrickFlue.CloseSide"/>. Every other click is the plain item's.
 /// </summary>
 [ItemRegister]
 public class ItemTrowel : Item {
@@ -20,8 +23,14 @@ public class ItemTrowel : Item {
 
   public override void OnLoaded(ICoreAPI api) {
     base.OnLoaded(api);
-    if (api is ICoreClientAPI capi)
-      _preview = new ExCoursePreview(capi, "iiex:lining-preview");
+    if (api is not ICoreClientAPI capi)
+      return;
+    _preview = new ExCoursePreview(capi, "iiex:lining-preview");
+    AimedPlacement.Preview(
+      this,
+      capi,
+      (player, aimed) => BlockBrickFlue.PanelGhost(capi, player, aimed)
+    );
   }
 
   public override void OnHeldIdle(ItemSlot slot, EntityAgent byEntity) {
@@ -52,6 +61,22 @@ public class ItemTrowel : Item {
     ref EnumHandHandling handling
   ) {
     IWorldAccessor world = byEntity.World;
+    if (
+      blockSel != null
+      && byEntity is EntityPlayer { Player: { } mason }
+      && world.BlockAccessor.GetBlock(blockSel.Position)
+        is BlockBrickFlue { IsJunction: true } junction
+    ) {
+      handling = EnumHandHandling.PreventDefault;
+      if (firstEvent)
+        junction.CloseSide(
+          world,
+          mason,
+          blockSel.Position,
+          BlockBrickFlue.SideTurnedBy(mason, blockSel)
+        );
+      return;
+    }
     if (
       blockSel == null
       || (byEntity as EntityPlayer)?.Player is not { } player

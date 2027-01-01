@@ -14,8 +14,8 @@ namespace IronIndustryExpanded.Tests;
 
 /// <summary>The released histories <c>history/*.json</c> against the tree: a code or save key any of them put
 /// into worlds is still held, is moved by a registered migration, or is withheld. Run with
-/// <c>EXLIB_WRITE_RELEASE=&lt;name&gt;</c> to first write <c>history/&lt;name&gt;.json</c> from the
-/// tree.</summary>
+/// <c>EXLIB_WRITE_RELEASE=&lt;name&gt;</c> to first write <c>history/&lt;name&gt;.json</c> and
+/// <c>history/stages/&lt;name&gt;.json</c> from the tree.</summary>
 [Collection(ItemViewsCollection.Name)]
 public class ReleaseCheckTests {
   private static readonly Assembly[] Mods =
@@ -28,12 +28,13 @@ public class ReleaseCheckTests {
   private static string Releases =>
     Path.Combine(RepoPaths.Mod("iiex"), "history");
 
-  // Every history's names together.
-  private static ReleasedCodes.Snapshot History() {
+  // Every history's names together, or those of the releases alone, without the previews ("-dev." in the file's name).
+  private static ReleasedCodes.Snapshot History(bool previews = true) {
     ReleasedCodes.Snapshot[] all =
     [
       .. Directory
         .GetFiles(Releases, "*.json")
+        .Where(f => previews || !Path.GetFileName(f).Contains("-dev."))
         .Order(StringComparer.Ordinal)
         .Select(ReleasedCodes.Read),
     ];
@@ -93,8 +94,10 @@ public class ReleaseCheckTests {
         Mods,
         Goldens
       );
-      if (!string.IsNullOrEmpty(write))
+      if (!string.IsNullOrEmpty(write)) {
         ReleasedCodes.Write(derived, Path.Combine(Releases, write + ".json"));
+        StageListGuards.Write(world, derived.Blocks, write);
+      }
       ReleasedCodes.Snapshot released = History();
       // Every block with a class of ours, read off the world apart from the derivation.
       Dictionary<string, (string, string, string)> declared = world
@@ -135,21 +138,25 @@ public class ReleaseCheckTests {
     }
   }
 
-  // Fails when a released block, item, class key, behaviour key or tree key leaves the tree unmigrated:
-  // renaming the ledger's code, or a block entity writing one key fewer.
+  // Fails when a released name leaves the tree unmigrated (mutants: the ledger's code renamed; a block entity writing
+  // one key fewer) or a preview's does unlisted by PreviewBlocksTests (mutant: every name held to the releases' rule).
   [Fact]
   public void The_tree_holds_everything_the_alpha_released() {
     Read tree = Tree.Value;
 
-    IReadOnlyList<string> missing = ReleasedCodes.Missing(
-      History(),
-      tree.Current!,
-      tree.Covered!,
-      Withheld,
-      AlphaTrees.Keys()
-    );
+    IReadOnlyList<string> Missing(ReleasedCodes.Snapshot of) =>
+      ReleasedCodes.Missing(
+        of,
+        tree.Current!,
+        tree.Covered!,
+        Withheld,
+        AlphaTrees.Keys()
+      );
 
-    Assert.Empty(missing);
+    Assert.Empty(Missing(History(previews: false)));
+    Assert.Empty(
+      Missing(History()).Where(n => !PreviewBlocksTests.IsAcceptedLoss(n))
+    );
   }
 
   // Fails when the derivation passes over a block entity: its class key, a code declaring it or its

@@ -33,7 +33,7 @@ public class LatheBenchItemDefinitions : IExItemDefProvider {
   public const string FaceplateCode = "lathe-faceplate";
 
   public static IEnumerable<ExItemDef> Definitions(string domain) =>
-    [
+    LooseKits.Hidden([
       Worked(
           domain,
           BedSectionCode,
@@ -77,7 +77,7 @@ public class LatheBenchItemDefinitions : IExItemDefProvider {
         CastPartItemDefinitions.LatheFaceplateUnits,
         ItemViewKind.Plate
       ),
-    ];
+    ]);
 
   private static ExItemDef Worked(
     string domain,

@@ -478,7 +478,7 @@ public class ThermalTraceTests {
     BlockEntityShankLadle ladle = PuddlingTapTests.StandLadle(
       new PuddlingTapTests.Rig(furnace, world)
     );
-    ReflectionHelpers.Invoke(furnace, "SetPlugged", false);
+    furnace.SetPlugged(false);
     trace.Line("run", furnace.RunTap(60f));
     trace.Line("ladleUnits", ladle.CurrentUnitAmount);
     Step("tapped");

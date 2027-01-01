@@ -25,13 +25,14 @@ namespace IronIndustryExpanded.Tests;
 public class HandLaidGhostGuards(IiexWorld shared) : IClassFixture<IiexWorld> {
   private readonly TestWorld _world = shared.World;
 
-  // Code wildcards of the blocks another act makes: the runner put down against a level run, and the shaft a pulley or
-  // a line gear is fitted on.
+  // Code wildcards of the blocks another act makes: the runner put down against a level run, the shaft a pulley or
+  // a line gear is fitted on, and the flue junction with a side closed by the trowel.
   private static readonly string[] OtherClick =
   [
     "molten-canal-slope-*",
     "mpenergy-shaft-pulley*",
     "mpenergy-shaft-linegear*",
+    "@flue-junction-[a-z0-9]+-(?!neswud$)[neswud]+",
   ];
 
   private IEnumerable<Block> Pieces() =>

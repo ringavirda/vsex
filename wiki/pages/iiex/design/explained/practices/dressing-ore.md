@@ -1,108 +1,69 @@
 ---
 public: true
 mods: [iiex]
-stage: "Ore crusher"
-order: 550
+stage: "Ore"
+order: 230
 ---
 
 # Dressing ore
 
-Metal ore as it left the mine was mostly rock. Cardiganshire and Cornish lead veins held on average no more than 5% lead, and
-the smelter wanted ore of 70 to 75%, so it took 16 1/2 tons of vein stuff to make one ton of ore (Hunt p. 784). Dressing was the
-work that stood between the two: breaking the stuff down, then using water to part the heavy grains from the light. The game's
-dressing floor is not in the alpha, so this page follows the real work in the order the workers did it, then says what the game
-will keep of it. There is no guide; the machines come with the copper chain, after the [ore crusher](../machines/ore-crusher.md).
+Ore from the mine is not ready for a furnace. It comes up in pieces of every size, with other rock still sticking to it, and a furnace wants it clean and all much the same. The work between the two was called dressing. In the game this is the step where your ironstone becomes [crushed ore](/current/iiex/materials/ironore/), before you mix it on the bedding floor. This page is about what was done to iron ore in the yard of an ironworks, and how much of that you do yourself.
 
-![A round buddle as it survives at Golden Dagger Mine: the raised stone centre head in the middle of a pit now grassed over, and what looks like the line of the outer wall in the stones behind. Water ran the crushed stuff from this centre outward.](images/explained-dressing-ore-site.jpg)
-![The washing floor at the Killhope lead mining museum, with tubs on a tramway and timber frames and troughs on the floor. Hunt wanted a site with "a suitable fall of ground" so that stuff passed from one machine to the next by gravity, and "a natural and constant supply of water" (Hunt p. 782).](images/explained-dressing-ore-killhope.jpg)
+Ironstone was dressed mostly with a hammer, a fire and time. Ores of copper, lead and zinc were also washed, to part the heavy grains from the light ones, and that belongs to a later mod.
 
-## Breaking and picking
+## Leaving it to the rain
 
-Vein stuff was tipped into stalls and the larger stones broken with a sledge, called ragging, then with spalling hammers to pass a ring of 3 or 4 inches. It was
-sieved and picked by children into three qualities: prill, nearly pure ore; dredge, ore still locked in rock; and halvans, waste (Hunt p. 785).
-Only dredge needed the machines. Blake's jaw breaker of 1858 replaced much of the hammering, running at 200 to 250 revolutions a minute (Hunt pp. 716-718).
+The first tool cost nothing. The lumps of ironstone from the coal measures came up with shale stuck to them, and it was hard to get off. If the heaps were left in the open for some time, the shale fell apart by itself and could be taken away (Bauerman p. 101). The rain also washed out some of the sulphur (Bauerman p. 102), which would spoil the iron.
 
-![The Cornish crushing-mill (Fig. 196, Hunt p. 723), seen from the side; the scan has lost much of its fine line. The rolls lie between the two masonry piers with the hopper above them, and the weighted lever at the right held them together. What the rolls left too coarse went round again on a raff-wheel, so crushing was continuous: "the 'roughs' larger than the riddle spaces being again and again returned to the rolls" (Hunt p. 721).](images/explained-dressing-ore-rolls.jpg)
+It needed patience, and a large yard. Some hard ores in the Harz mountains in Germany lay outside for several years before they were smelted, which only a works with a small output could afford (Bauerman p. 102). It could also go too far, because an ore left out too long broke down to powder (Bauerman p. 102).
 
-Rolls came first to copper, at Crowndale near Tavistock in 1806, when John Taylor used two lengths of cast-iron pipe (Hunt p. 693). A Cornish pair 21 inches across and 19 long, on lead ore,
-crushed 2 1/2 tons an hour to under 6 mm with five horse-power and three hands (Hunt pp. 722-723). Tin went a different way: it was stamped under
-falling iron heads to a much finer slime, and "in tin-dressing the jigger is not used" (Hunt pp. 724-733, 783).
+We left the waiting out. Ironstone in the game comes from the seam clean, and nothing happens to it on the ground, however long it lies there.
 
-From the crusher the stuff was sorted by size before it met any water machine. "From the crusher the sand is usually divided into slimes for buddles and sand for jiggers" (Hunt pp. 782-783).
-A separating cone made the cut: under 1.5 mm to the buddles, 1.5 to 6 or 7.5 mm to the jigs (Hunt pp. 756-757). Between 30 and 48% of the stuff through one pair of rolls went to the classifier (Hunt p. 724).
+## The right size
 
-## Jigging
+A furnace works by hot gas that rises through the charge, and the size of the pieces decides how well it can do that. In large lumps the heat needs a long time to reach the middle. Small pieces take it up quickly, but they pack close together and stand in the way of the blast (Bauerman p. 103).
 
-Grains of equal size sort by weight when they fall through water, but the fall in a shallow tub is too short to do it, so the bed is lifted and dropped many times. In Borlase's words of 1758, sieving in water, "the waste will all rise to the top and settle in the middle like small sand, and what remains underneath will be clean ore" (Hunt p. 689).
-Boys did it at first, stooping over a tank with a sieve, and "many hands were required" (Hunt p. 694). The brake-sieve hung the sieve from a lever, still jerked by hand (Hunt pp. 758-759).
+So there was no single right size. It depended on the furnace. A tall one could take large pieces, because they were a long time on the way down, and the furnaces of Cleveland took blocks of 10 to 15 cm. In Lancashire, where the ore was hematite, it was broken to 4 or 5 cm, the size of road stone (Bauerman p. 103). For Overman's charcoal furnaces, which were lower, the usual piece was 5 to 8 cm (Overman p. 40), and he warned that ore which was too coarse did harm (Overman p. 172).
 
-![The continuous jigger (Fig. 212, Hunt p. 759, turned to read level), labelled. The crushed stuff enters at the hopper on the right and works along one long sieve to the waste-box on the left. Pistons beside the sieve pulse the water, the heavy ore passes down through a bed of ore on the sieve into the compartments, and it is let out through plug-holes to the boxes below. The waste leaves at the end. One such machine 20 feet long with a sieve 42 inches wide could dispatch about 5 tons an hour of 3 to 5 mm stuff (Hunt p. 760).](images/explained-dressing-ore-continuous.jpg)
+What mattered everywhere was that the pieces were alike, and the limestone was broken in the same way as the ore (Bauerman p. 103).
 
-The first continuous jigger was Troughton's, patented on 23 June 1843, and the plunger form followed about 1850 (Hunt pp. 695-696). The change that mattered was that "in the mechanical jigger these products are continuously obtained by the flowing action of water" (Hunt p. 757): nothing had to be skimmed by hand. Coarse jiggers ran at 60 to 75 strokes a minute, finer ones 90 to 150, on 9 to 15 gallons a minute (Hunt p. 757). As the grains got smaller the speed went up and the stroke got shorter.
+In ours there is one size. The furnace takes crushed ore and crushed limestone and nothing larger, so you can't charge it badly in this respect. One lump of ironstone gives six pieces of crushed ore, and a lump of massive hematite gives twelve.
 
-![Collom's tappet jigger (Fig. 215, Hunt p. 762), the machine the game's planned jig follows. Two pistons were struck in turn by a rocker on a crank making about 120 revolutions a minute, for a piston stroke of half an inch to an inch; springs raised each piston again (Hunt pp. 761-762). One hutch stood under each sieve, kept full of clear water with a head of two feet or more.](images/explained-dressing-ore-collom.jpg)
+## From the hammer to the jaws
 
-Where one ore went with its rock a 6-foot jigger was usually enough; with two or three ores "a greater length will be found advisable" (Hunt p. 758). That is the reason for the game's two sieves.
+For a long time ore was broken by hand. By the time Bauerman wrote, he thought there were very few iron districts left where this could still be done, unless somebody had to pick out bad pieces at the same time (Bauerman p. 103).
 
-## Buddling
+The first machines were made for other work. A tilt hammer, a heavy hammer lifted by a turning wheel, could be put to breaking ore. One at Finspong in Sweden struck 60 blows a minute and got through some 800 kg in an hour (Bauerman p. 104). Stamps, which are heavy iron feet that drop on the ore, could break the hardest kinds, but they made too much dust of it (Bauerman p. 104). Pairs of rolls made little dust and pieces of an even size, as long as the ore wasn't too hard for them (Bauerman p. 104).
 
-Slimes are too fine to jig; the settling is done on a floor. The stuff was run in a thin film over a sloping surface, so the heavy grains stopped first and the light ones went further.
+![The vanilla pulverizer. The turning axle lifts the two pounders and lets them drop, as in the stamps of the period.](images/orehandling-01.webp)
 
-![The hand buddle (Fig. 217, Hunt p. 764), side and plan: a wooden box about 8 feet long sunk in the ground, the slime let in at the head through a perforated board. The boy with the broom sweeps across the box to keep the surface even. Holes in the tail-board were plugged one after another as the deposit rose, and two boys finished four and a half boxes in ten hours (Hunt pp. 764-765).](images/explained-dressing-ore-hand-buddle.jpg)
+You have the stamps already. The pulverizer of the base game works in just that way, and we let it break the iron ores and the limestone, so there is no machine of ours that you need for it. It has to have iron caps on its pounders for our ores, since bronze ones don't break them. The dust is the one thing we didn't keep: every piece that comes out can go to the furnace.
 
-The round buddle first appears in Cardiganshire about 1848 (Hunt p. 696). It swept in a circle and needed no boy with a broom.
+The machine that took over the work came from America in 1858 (Hunt p. 694). Blake's breaker had two iron jaws that stood in a V, and one of them moved a little towards the other and back. A stone was cracked, slipped lower and was cracked again (Hunt p. 719), until it was small enough to fall out at the bottom. One at Kirkless Hall near Wigan broke 10 to 12 tonnes an hour (Bauerman p. 105).
 
-![The convex or centre-head round buddle in section (Fig. 219, Hunt p. 766), labelled; the scan has lost much of its finer line. The buddle was about 22 feet across and 1 to 1 1/2 feet deep at the rim, with a raised centre 10 feet across. The stuff came down to a revolving pan at the centre, spouts spread it over the sloping floor, and sweeps kept it from cutting channels. As the deposit rose, plugs closed the rows of holes in the outflow. Filled to the top in about ten hours, it was dug out in three rings, each about a third of the breadth. In tin dressing the head held about 70% of all the tin and the middle some 20%, the tail only traces (Hunt pp. 766-767).](images/explained-dressing-ore-round-buddle.jpg)
+![Blake's breaker shown at a quarry, about 1875. The cart on the left tips the stone out, a man feeds it to the jaws, and it falls through a chute into the other cart below.](images/explained-ore-crusher-demonstration.jpg)
 
-A buddle of 21 feet took "the stuff reduced by 12 or 16 stamp heads" (Hunt p. 788). Heads went over again on concave buddles, the last cleaning done by tossing in a tub (Hunt pp. 767-768, 778, 789). On lead and copper floors the buddle had only the slimes: the jigs did the main concentrating there (Hunt p. 785).
+The picture also shows how such a yard was laid out. The stone comes in at the top and leaves at the bottom, and nobody has to lift it twice.
 
-## What water cannot do
+## The crusher to come
 
-![The specific gravities that decide what a dressing floor can part, from Hunt's tables. Galena is far from the rock and comes out readily. Blende, spathic iron and the two pyrites sit almost on top of each other. A jig on a lode that holds copper pyrites and blende together gives one mixed concentrate, however long it runs.](images/explained-dressing-ore-gravity.png)
+A crusher of this kind isn't in the mod yet; it is planned for the next alpha. It will do the same work as the pulverizer, on the same ores, but in a line that runs by itself: you fill it from above, by hand or down a chute, and carry on with something else. The jaws will be driven by your shafting. Hard stone will slow the whole line down, and a flywheel will help to carry it over that.
 
-"Blende, carbonate of iron, and copper pyrites, when associated together, being nearly alike in density, are scarcely separable by hydraulic means" (Hunt p. 784; see also p. 700). Hunt gives other means for those: a roast at a dull red heat to make the iron carbonate magnetic, then magnetic wheels (Hunt p. 777), and later "dynamo-magneto apparatus" (Hunt p. 784).
+You won't have to build one. The pulverizer will go on doing the job, only more slowly, so the crusher is for a works that has shaft power to spare and a furnace that is always hungry. How the jaws work is on the page about [the ore crusher](../machines/ore-crusher.md).
 
-## What the game keeps of it
+## Broken first, then roasted
 
-Not in the alpha: all of it comes with the copper chain after the [ore crusher](../machines/ore-crusher.md). Crushed ore of a deep zone goes by chute to a jig driven from the shafting, with water let on at its intake. Fines go by chute to a round buddle, and the concentrates go on to the copper reverberatory or the retort. What each ore gives follows the table above: galena comes out apart from blende, and copper pyrites comes out with its iron pyrites, as water leaves them. See [iron ore](../materials/iron-ore.md) for the seam ores, which are roasted and not washed.
+Ironstone had one more step before the furnace. It was roasted, which means heated without melting, to drive out the water and the gas that are bound up in the stone. Why that was worth the fuel is told in [ironstone and roasting](../materials/iron-ore.md).
 
-The player plugs the tail board row by row as the deposit rises, and shovels out head, middle and tail by hand. The hand tiers stay, with the pan and the sieve, and the machines add throughput only. The planned edge runner mill grinds what the quern grinds, on the shafting; it is not part of this line, and Hunt's lists of floor machinery (Hunt pp. 783-784) do not include one.
+The breaking came first, because a large piece doesn't let the heat and the air through to its middle as soon as a small one does (Overman p. 40). Afterwards the ore had to be handled with some care. If it had been roasted too hard and had run together, it was "as bad as though they were not roasted at all" (Overman p. 172). If stone coal had been the fuel, the dust had to be cleaned off (Overman p. 172). And ore with lime in it fell to pieces when it lay in the open after the kiln, so it was kept covered until it was used (Bauerman p. 102).
 
-## Period basis, and what is the game's own
+You can't roast ore in the game yet, and no furnace asks you to. The [calcining kiln](../machines/calcining-kiln.md) is planned for the next alpha too, and in ours the order will be the same: the ore goes in crushed. What comes out will give you more iron for the same ore.
 
-- Period: stuff crushed and sized, then sand to the jigs and slimes to the buddles, on a floor laid out so it all runs downhill (Hunt pp. 782-783). The game plans the same order, by chute.
-- Period: a concentrate from each hutch, the waste over the tail (Hunt pp. 757, 761). The planned jig has two sieves and hutches, as Collom's, and drops its tailings as gravel.
-- Period: head, middle and tail dug out of a filled buddle (Hunt p. 767), with plugs in the tail board as it rose (Hunt pp. 766-767). The planned buddle keeps the plugs and the shovel.
-- Period: minerals close in density are not parted by water (Hunt pp. 700, 784). The game plans the same: one concentrate for each group of minerals water can part.
-- The game's own: vanilla's pan and crucible are the whole of its ore work, with no dressing. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: a machine's rate is set by how much water it gets at its intake, and a still pond gives the jig a small trickle per block. No book gives such a rule.
-- The game's own: iron seam ore goes through unchanged.
+## Between the yard and the furnace
 
-## The numbers
-
-Period figures are Hunt's; the game's follow [the scaling page](../../foundations/how-we-scale.md) and [scale and units](../../foundations/scale-and-units.md). Everything in the Game column is planned. A game hour runs a period hour's work.
-
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Jig rate | 5 tons an hour of 3 to 5 mm stuff on 6.5 m2 of sieve, 0.77 t/h a square metre (Hunt p. 760) | By sieve area, 0.77 m2 | Planned 0.59 t/h, 12 crushed pieces a game hour |
-| Share going to fines | 30 to 48% to the classifier (Hunt p. 724) | A third taken | Planned one piece in three |
-| Jig strokes and stroke | Crank about 120 rpm, stroke 1/2 to 1 in (Hunt pp. 761-762) | At face value, top of the range | Planned 120 a minute, 25 mm |
-| Jig water | 9 to 15 gal/min (Hunt p. 757) | 12 gal/min | Planned 0.91 L/s |
-| Metal to the hutches | Half a unit of lead lost a ton of 5% stuff (Hunt p. 784), a tenth | The loss at the same share | Planned 90% to its hutch, 10% over the tail |
-| Buddle bands | Head about 70%, middle some 20% (Hunt p. 767) | At face value | Planned 70%, 20%, 10% in the tail; 87.5% in all once middles are fed again |
-| Buddle rate | Stuff of 12 or 16 stamp heads (Hunt p. 788), 15 to 20 cwt a head a day (Hunt p. 729) | 12 tons a day taken | Planned 0.5 t/h, 10 fines pieces a game hour |
-| Buddle spindle | About 5 or 6 rpm (Hunt p. 767) | At face value | Planned 5.5 rpm |
-| Buddle fill | About ten hours (Hunt p. 767) | The game's own rate, not Hunt's | Planned 250 pieces, about 25 game hours at full feed |
-| Buddle water | 10 gal/min a stamp head (Hunt p. 731), so 9 to 12 L/s on 12 to 16 heads | A film 5 mm deep over the rim, the game's own estimate checked against that | Planned 10 L/s |
-
-## Open, and what you can tell us
-
-Everything here rests on one book. Hunt names Ure's long article on dressing and Rittinger's textbook (Hunt p. 692) and neither was read for this page. Hunt names the strip, the trunk and the tye of a tin floor but gives no length, fall or rate for any of them. If you know a source that gives those, or a working account of how a floor was attended, we would like to read it.
+Dressing ends where mixing begins. The ore, now clean and broken, was laid out in beds with the limestone, so that every barrow held some of each. In ours that is the work of the [bedding floor](/current/iiex/stations/beddingfloor/), and the furnace itself is on the page about [the cold-blast furnace](../machines/blast-furnace.md). How to get from a seam to a full charging box is in the guide's chapter on [ore handling](/current/iiex/guide/orehandling/).
 
 ## Picture credits
 
-- [Round Buddle, Golden Dagger Mine](https://commons.wikimedia.org/wiki/File:Round_Buddle,_Golden_Dagger_Mine_-_geograph.org.uk_-_6277239.jpg): Chris Andrews, CC BY-SA 2.0, cropped.
-- [Washing Floor at the Killhope Lead Mining Museum](https://commons.wikimedia.org/wiki/File:Washing_Floor_at_the_Killhope_Lead_Mining_Museum_-_geograph.org.uk_-_7178293.jpg): Chris Heaton, CC BY-SA 2.0, cropped.
-- Fig. 196, Hunt p. 723; Fig. 215, Hunt p. 762; Fig. 217, Hunt p. 764: British Mining, [Library page](/library/in.ernet.dli.2015.222627/).
-- Fig. 212, Hunt p. 759, turned and labelled for this site; Fig. 219, Hunt p. 766, labelled for this site: British Mining, [Library page](/library/in.ernet.dli.2015.222627/).
-- The specific gravities: drawn for this site from Hunt pp. 700, 786 and 889.
+- [Demonstration of Blake Stone Crusher, about 1875](https://commons.wikimedia.org/wiki/File:Demonstration_of_Blake_Stone_Crusher_-_DPLA_-_f6d96e2368ccd1ddaf2b5d3caf45b806.jpg): Department of Commerce, Bureau of Public Roads, copied from the November 1938 issue of Civil Engineering, page 786, public domain, cropped.
+- The pulverizer: a picture from the game.

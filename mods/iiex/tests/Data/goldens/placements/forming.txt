@@ -308,38 +308,54 @@ iiex:forming-shapermirror-n | player | lands iiex:forming-shaper-n at (0,0,0) wi
 iiex:forming-shapermirror-n | animal | lands iiex:forming-shaper-n at (0,0,0) with 7 fillers | (0,1,-2) (0,1,1) (0,2,-1) (0,2,0) | from the west *; from above e; from below e
 iiex:forming-shear-n | clear | lands iiex:forming-shear-n at (0,0,0) with 6 fillers | - | from the north *; from above s; from below s
 iiex:forming-shear-n | wall | refused notenoughspace | (-2,0,0) (-1,0,0) (1,0,0) (-2,1,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
-iiex:forming-shear-n | player | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-2,1,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
-iiex:forming-shear-n | animal | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-2,1,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
+iiex:forming-shear-n | player | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
+iiex:forming-shear-n | animal | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
 iiex:forming-shear-n | wall | refused notreplaceable | (0,0,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:forming-shear-n | player | lands iiex:forming-shear-n at (0,0,0) with 6 fillers | (-2,1,0) | from the north *; from above s; from below s
+iiex:forming-shear-n | animal | lands iiex:forming-shear-n at (0,0,0) with 6 fillers | (-2,1,0) | from the north *; from above s; from below s
 iiex:forming-shear-n | clear | lands iiex:forming-shear-e at (0,0,0) with 6 fillers | - | from the east *; from above w; from below w
 iiex:forming-shear-n | wall | refused notenoughspace | (0,0,-2) (0,0,-1) (0,0,1) (0,1,-2) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
-iiex:forming-shear-n | player | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-2) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
-iiex:forming-shear-n | animal | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-2) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
+iiex:forming-shear-n | player | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
+iiex:forming-shear-n | animal | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
+iiex:forming-shear-n | player | lands iiex:forming-shear-e at (0,0,0) with 6 fillers | (0,1,-2) | from the east *; from above w; from below w
+iiex:forming-shear-n | animal | lands iiex:forming-shear-e at (0,0,0) with 6 fillers | (0,1,-2) | from the east *; from above w; from below w
 iiex:forming-shear-n | clear | lands iiex:forming-shear-s at (0,0,0) with 6 fillers | - | from the south *; from above nud; from below nud
 iiex:forming-shear-n | wall | refused notenoughspace | (-1,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) (2,1,0) | from the south *; from above nud; from below nud
-iiex:forming-shear-n | player | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) (2,1,0) | from the south *; from above nud; from below nud
-iiex:forming-shear-n | animal | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) (2,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shear-n | player | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shear-n | animal | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shear-n | player | lands iiex:forming-shear-s at (0,0,0) with 6 fillers | (2,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shear-n | animal | lands iiex:forming-shear-s at (0,0,0) with 6 fillers | (2,1,0) | from the south *; from above nud; from below nud
 iiex:forming-shear-n | clear | lands iiex:forming-shear-w at (0,0,0) with 6 fillers | - | from the west *; from above e; from below e
 iiex:forming-shear-n | wall | refused notenoughspace | (0,0,-1) (0,0,1) (0,0,2) (0,1,0) (0,1,1) (0,1,2) | from the west *; from above e; from below e
-iiex:forming-shear-n | player | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) (0,1,2) | from the west *; from above e; from below e
-iiex:forming-shear-n | animal | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) (0,1,2) | from the west *; from above e; from below e
+iiex:forming-shear-n | player | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) | from the west *; from above e; from below e
+iiex:forming-shear-n | animal | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) | from the west *; from above e; from below e
+iiex:forming-shear-n | player | lands iiex:forming-shear-w at (0,0,0) with 6 fillers | (0,1,2) | from the west *; from above e; from below e
+iiex:forming-shear-n | animal | lands iiex:forming-shear-w at (0,0,0) with 6 fillers | (0,1,2) | from the west *; from above e; from below e
 iiex:forming-shearmirror-n | clear | lands iiex:forming-shear-n at (0,0,0) with 6 fillers | - | from the north *; from above s; from below s
 iiex:forming-shearmirror-n | wall | refused notenoughspace | (-2,0,0) (-1,0,0) (1,0,0) (-2,1,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
-iiex:forming-shearmirror-n | player | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-2,1,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
-iiex:forming-shearmirror-n | animal | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-2,1,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
+iiex:forming-shearmirror-n | player | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
+iiex:forming-shearmirror-n | animal | refused entityintersecting | (-2,0,0) (-1,0,0) (0,0,0) (1,0,0) (-1,1,0) (0,1,0) | from the north *; from above s; from below s
 iiex:forming-shearmirror-n | wall | refused notreplaceable | (0,0,0) | from the north *; from the east *; from the south *; from the west *; from above *; from below *
+iiex:forming-shearmirror-n | player | lands iiex:forming-shear-n at (0,0,0) with 6 fillers | (-2,1,0) | from the north *; from above s; from below s
+iiex:forming-shearmirror-n | animal | lands iiex:forming-shear-n at (0,0,0) with 6 fillers | (-2,1,0) | from the north *; from above s; from below s
 iiex:forming-shearmirror-n | clear | lands iiex:forming-shear-e at (0,0,0) with 6 fillers | - | from the east *; from above w; from below w
 iiex:forming-shearmirror-n | wall | refused notenoughspace | (0,0,-2) (0,0,-1) (0,0,1) (0,1,-2) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
-iiex:forming-shearmirror-n | player | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-2) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
-iiex:forming-shearmirror-n | animal | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-2) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
+iiex:forming-shearmirror-n | player | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
+iiex:forming-shearmirror-n | animal | refused entityintersecting | (0,0,-2) (0,0,-1) (0,0,0) (0,0,1) (0,1,-1) (0,1,0) | from the east *; from above w; from below w
+iiex:forming-shearmirror-n | player | lands iiex:forming-shear-e at (0,0,0) with 6 fillers | (0,1,-2) | from the east *; from above w; from below w
+iiex:forming-shearmirror-n | animal | lands iiex:forming-shear-e at (0,0,0) with 6 fillers | (0,1,-2) | from the east *; from above w; from below w
 iiex:forming-shearmirror-n | clear | lands iiex:forming-shear-s at (0,0,0) with 6 fillers | - | from the south *; from above nud; from below nud
 iiex:forming-shearmirror-n | wall | refused notenoughspace | (-1,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) (2,1,0) | from the south *; from above nud; from below nud
-iiex:forming-shearmirror-n | player | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) (2,1,0) | from the south *; from above nud; from below nud
-iiex:forming-shearmirror-n | animal | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) (2,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shearmirror-n | player | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shearmirror-n | animal | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (2,0,0) (0,1,0) (1,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shearmirror-n | player | lands iiex:forming-shear-s at (0,0,0) with 6 fillers | (2,1,0) | from the south *; from above nud; from below nud
+iiex:forming-shearmirror-n | animal | lands iiex:forming-shear-s at (0,0,0) with 6 fillers | (2,1,0) | from the south *; from above nud; from below nud
 iiex:forming-shearmirror-n | clear | lands iiex:forming-shear-w at (0,0,0) with 6 fillers | - | from the west *; from above e; from below e
 iiex:forming-shearmirror-n | wall | refused notenoughspace | (0,0,-1) (0,0,1) (0,0,2) (0,1,0) (0,1,1) (0,1,2) | from the west *; from above e; from below e
-iiex:forming-shearmirror-n | player | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) (0,1,2) | from the west *; from above e; from below e
-iiex:forming-shearmirror-n | animal | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) (0,1,2) | from the west *; from above e; from below e
+iiex:forming-shearmirror-n | player | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) | from the west *; from above e; from below e
+iiex:forming-shearmirror-n | animal | refused entityintersecting | (0,0,-1) (0,0,0) (0,0,1) (0,0,2) (0,1,0) (0,1,1) | from the west *; from above e; from below e
+iiex:forming-shearmirror-n | player | lands iiex:forming-shear-w at (0,0,0) with 6 fillers | (0,1,2) | from the west *; from above e; from below e
+iiex:forming-shearmirror-n | animal | lands iiex:forming-shear-w at (0,0,0) with 6 fillers | (0,1,2) | from the west *; from above e; from below e
 iiex:forming-steamhammer-n | clear | lands iiex:forming-steamhammer-n at (0,0,0) with 7 fillers | - | from the north *; from above s; from below s
 iiex:forming-steamhammer-n | wall | refused notenoughspace | (-1,0,0) (1,0,0) (-1,1,0) (0,1,0) (1,1,0) (0,2,0) (0,3,0) | from the north *; from the south *; from above nsud; from below nsud
 iiex:forming-steamhammer-n | player | refused entityintersecting | (-1,0,0) (0,0,0) (1,0,0) (-1,1,0) (0,1,0) (1,1,0) (0,2,0) (0,3,0) | from the north *; from the south *; from above nsud; from below nsud

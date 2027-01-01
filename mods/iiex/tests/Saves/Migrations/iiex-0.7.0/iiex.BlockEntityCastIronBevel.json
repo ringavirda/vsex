@@ -1,0 +1,208 @@
+[
+  {
+    "block": "iiex:mpenergy-bevel-ns",
+    "tree": {
+      "posx:int": 4359,
+      "posy:int": 4,
+      "posz:int": 4103,
+      "blockCode:string": "iiex:mpenergy-bevel-ns",
+      "asmFixed:bool": true,
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, 0],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "networkType:string": "mpshaft",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": ["ns"],
+      "strain:float": 0.0,
+      "sheared:bool": false,
+      "jammed:bool": false,
+      "mpReading": {
+        "t:float": 0.0,
+        "r:float": 17000.0,
+        "s:float": 0.0,
+        "w:float": 0.0,
+        "z:int": 2
+      },
+      "throughEnd:int": -1,
+      "branchGears:int": 0
+    }
+  },
+  {
+    "block": "iiex:mpenergy-bevel-ns",
+    "beside": {
+      "0 0 -1": "iiex:mpenergy-shaft-main-ns",
+      "1 0 0": "iiex:mpenergy-shaft-main-we"
+    },
+    "tree": {
+      "posx:int": 4168,
+      "posy:int": 5,
+      "posz:int": 4100,
+      "blockCode:string": "iiex:mpenergy-bevel-ns",
+      "asmFixed:bool": true,
+      "asmFast:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 2,
+        "attributes": {}
+      },
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, -2],
+          "sl:int": 0,
+          "r:float": -1.0
+        }
+      },
+      "networkType:string": "mpshaft",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": ["ns"],
+      "strain:float": 0.0,
+      "sheared:bool": false,
+      "jammed:bool": true,
+      "mpReading": {
+        "t:float": 0.0,
+        "r:float": 17000.0,
+        "s:float": 0.0,
+        "w:float": -0.0,
+        "z:int": 2
+      },
+      "throughEnd:int": 0,
+      "branchGears:int": 2
+    }
+  },
+  {
+    "block": "iiex:mpenergy-bevel-ns",
+    "beside": {
+      "0 0 -1": "iiex:mpenergy-shaft-main-ns",
+      "-1 0 0": "iiex:mpenergy-shaft-main-we"
+    },
+    "tree": {
+      "posx:int": 4171,
+      "posy:int": 5,
+      "posz:int": 4100,
+      "blockCode:string": "iiex:mpenergy-bevel-ns",
+      "asmFixed:bool": true,
+      "asmFast:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 2,
+        "attributes": {}
+      },
+      "turnRun": {
+        "s0": {
+          "off:intarray": [-3, 0, -2],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "networkType:string": "mpshaft",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": ["ns"],
+      "strain:float": 0.0,
+      "sheared:bool": false,
+      "jammed:bool": true,
+      "mpReading": {
+        "t:float": 0.0,
+        "r:float": 17000.0,
+        "s:float": 0.0,
+        "w:float": 0.0,
+        "z:int": 2
+      },
+      "throughEnd:int": 0,
+      "branchGears:int": 8
+    }
+  },
+  {
+    "block": "iiex:mpenergy-bevel-ns",
+    "beside": {
+      "1 0 0": "iiex:mpenergy-shaft-main-we",
+      "0 0 1": "iiex:mpenergy-shaft-main-ns"
+    },
+    "tree": {
+      "posx:int": 4287,
+      "posy:int": 5,
+      "posz:int": 4097,
+      "blockCode:string": "iiex:mpenergy-bevel-ns",
+      "asmFixed:bool": true,
+      "asmFastsouth:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 1,
+        "attributes": {}
+      },
+      "asmFast:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 2,
+        "attributes": {}
+      },
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, 0],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "networkType:string": "mpshaft",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": ["ns"],
+      "strain:float": 0.0,
+      "sheared:bool": false,
+      "jammed:bool": false,
+      "mpReading": {
+        "t:float": 0.0,
+        "r:float": 17000.0,
+        "s:float": 0.0,
+        "w:float": 0.0,
+        "z:int": 2
+      },
+      "throughEnd:int": 0,
+      "branchGears:int": 2
+    }
+  },
+  {
+    "block": "iiex:mpenergy-bevel-ns",
+    "beside": {
+      "0 0 -1": "iiex:mpenergy-shaft-main-ns",
+      "1 0 0": "iiex:mpenergy-shaft-main-we"
+    },
+    "tree": {
+      "posx:int": 4304,
+      "posy:int": 9,
+      "posz:int": 4106,
+      "blockCode:string": "iiex:mpenergy-bevel-ns",
+      "asmFixed:bool": true,
+      "asmFastnorth:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 1,
+        "attributes": {}
+      },
+      "asmFast:itemstack": {
+        "item": "iiex:shaftkey",
+        "size": 2,
+        "attributes": {}
+      },
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, -3],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "networkType:string": "mpshaft",
+      "orientation:string": "ns",
+      "possibleOrientations:stringarray": ["ns"],
+      "strain:float": 0.0,
+      "sheared:bool": false,
+      "jammed:bool": false,
+      "mpReading": {
+        "t:float": 262.2616,
+        "r:float": 17000.0,
+        "s:float": 0.0,
+        "w:float": 3.497384,
+        "z:int": 2
+      },
+      "throughEnd:int": 0,
+      "branchGears:int": 2
+    }
+  }
+]

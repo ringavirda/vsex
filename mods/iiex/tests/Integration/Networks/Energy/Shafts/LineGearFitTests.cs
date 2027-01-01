@@ -751,6 +751,35 @@ public class LineGearFitTests(IiexWorld shared) : IClassFixture<IiexWorld> {
     Assert.Equal(0, Fillers(cell));
   }
 
+  // Fails when a refused break clears the ring (mutant: BlockCastIronLineGearShaft.OnBlockBroken calls ClearRing ahead of the base call).
+  [Fact]
+  public void A_refused_break_leaves_an_l21_its_ring_and_its_wheel() {
+    BlockPos cell = Anchored(new BlockPos(14, 10, 2));
+    TestPlayer player = Survivor(cell, 4);
+    Assert.Null(FitWheel(player, cell, 21));
+    Block fitted = _world.World.BlockAccessor.GetBlock(cell);
+    int ring = Fillers(cell),
+      drops = _world.Drops.Count;
+    Assert.True(ring > 0);
+    BlockBehavior[] own = fitted.BlockBehaviors;
+    CollectibleBehavior[] ownCollectible = fitted.CollectibleBehaviors;
+    var refusal = new BreakRefusal(fitted);
+    fitted.BlockBehaviors = [.. own, refusal];
+    fitted.CollectibleBehaviors = [.. ownCollectible, refusal];
+    try {
+      fitted.OnBlockBroken(_world.World, cell, player.Player);
+    } finally {
+      fitted.BlockBehaviors = own;
+      fitted.CollectibleBehaviors = ownCollectible;
+    }
+
+    Assert.Equal(1, refusal.Asked);
+    Assert.Equal(ring, Fillers(cell));
+    Assert.Equal(drops, _world.Drops.Count);
+    Assert.Same(fitted, _world.World.BlockAccessor.GetBlock(cell));
+    Assert.Equal(1, Record(cell).Joint?.StackSize);
+  }
+
   // Two L21 two cells apart on parallel shafts, the L11 between them: the corner cells of both rings are the two cells above and below the L11. Laid ten cells above the ground layer, clear of the shared.Cell grid.
   private (BlockPos A, BlockPos Mid, BlockPos B, TestPlayer Player) Pair(
     int slot

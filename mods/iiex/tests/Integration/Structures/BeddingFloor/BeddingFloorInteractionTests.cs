@@ -166,6 +166,7 @@ public class BeddingFloorInteractionTests {
     var rig = new BeddingFloorRig();
     var interact = new BlockBehaviorBlockEntityInteract(rig.Block);
     rig.Block.BlockBehaviors = [interact];
+    rig.Block.CollectibleBehaviors = [.. rig.Block.BlockBehaviors];
     rig.World.World.Claims.TryAccess(
         Arg.Any<IPlayer>(),
         Arg.Any<BlockPos>(),
@@ -801,7 +802,7 @@ public class BeddingFloorInteractionTests {
   // Fails when the progress scales by the wrong ratio: slower than gravel on a thick bed, or faster.
   [Fact]
   public void A_dig_takes_as_long_as_gravel_does() {
-    float left = BlockBeddingFloor.DigProgress(45f, 0.1f, 3f, 45f, 2.4f);
+    float left = ShovelDig.Progress(45f, 0.1f, 3f, 45f, 2.4f);
 
     Assert.Equal(45f - 0.1f * 3f * 45f / 2.4f, left, 3);
   }

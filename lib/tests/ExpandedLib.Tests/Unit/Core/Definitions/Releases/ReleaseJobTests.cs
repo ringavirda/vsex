@@ -4,6 +4,7 @@ using System.Linq;
 using ExpandedLib.Catalogues;
 using ExpandedLib.Definitions;
 using ExpandedLib.Industry.Machining;
+using ExpandedLib.Testing;
 using ExpandedLib.Tests.Machining;
 using Newtonsoft.Json.Linq;
 using NSubstitute;
@@ -189,7 +190,14 @@ public class ReleaseJobTests : IDisposable {
     client.Side.Returns(EnumAppSide.Client);
     client.IsSinglePlayer.Returns(false);
 
-    new ExpandedLibModSystem().AssetsLoaded(client);
+    using var world = new TestWorld();
+    var system = new ExpandedLibModSystem();
+    ReflectionHelpers.SetProperty(
+      system,
+      nameof(ModSystem.Mod),
+      world.Mods.Add("exlib", "1.0.0").GetMod("exlib")!
+    );
+    system.AssetsLoaded(client);
     JobRegistry registry = PressRegistry();
     registry.Contribute([Pressed($"{Domain}:held")]);
 

@@ -14,7 +14,8 @@ using Xunit;
 namespace IronIndustryExpanded.Tests;
 
 /// <summary>The wiki's server settings page against the three configs: a row for every value the config command
-/// shows, with its coded default and range, except those of machines this version withholds.</summary>
+/// shows, with its coded default and range, except those of machines this version withholds and those that
+/// change nothing in play.</summary>
 public class WikiServerSettingsGuards {
   /// <summary>The values only a withheld machine reads.</summary>
   private static readonly HashSet<string> Withheld =
@@ -107,8 +108,20 @@ public class WikiServerSettingsGuards {
     nameof(IiexConfig.HopperTopCapacity),
   ];
 
-  // Fails when a value has no row, a row names no value or a withheld one, or a default or range differs (mutant: one
-  // default edited).
+  /// <summary>The pipes' bursting pressures and throughputs; the page says they do nothing yet.</summary>
+  private static readonly HashSet<string> Inert =
+  [
+    nameof(IndustryConfig.PipeOverpressureSeconds),
+    nameof(IiexConfig.RivetedPipeBurstPressure),
+    nameof(IiexConfig.RivetedPipeThroughput),
+    nameof(IiexConfig.RivetedPipeAirThroughput),
+    nameof(IiexConfig.CastPipeBurstPressure),
+    nameof(IiexConfig.CastPipeThroughput),
+    nameof(IiexConfig.CastPipeAirThroughput),
+  ];
+
+  // Fails when a value has no row, a row names no value, a withheld one or an inert one, or a default or range
+  // differs (mutant: one default edited).
   [Fact]
   public void Every_setting_has_its_row_with_the_coded_default_and_range() {
     string page = Path.Combine(
@@ -122,7 +135,11 @@ public class WikiServerSettingsGuards {
       Coded("iiex", new IiexConfig())
         .Concat(Coded("exlib", new ExlibConfig()))
         .Concat(Coded("exlib.industry", new IndustryConfig()))
-        .Where(v => !Withheld.Contains(v.Split(' ', ':')[1]))
+        .Where(v =>
+          v.Split(' ', ':')[1] is var name
+          && !Withheld.Contains(name)
+          && !Inert.Contains(name)
+        )
         .Order(StringComparer.Ordinal),
       Premise
         .NotEmpty(Written(File.ReadLines(page)), "setting rows of the page")

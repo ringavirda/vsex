@@ -94,7 +94,7 @@ def flatten(shape: dict, path=("Stage0",)) -> dict:
 
 
 # Blocks whose selectiveElements are not Stage0/*: the group path the finished shape goes under.
-FLAT_PATH = {"hollowfire": ("Masonry", "Plinth")}
+FLAT_PATH = {n: ("Masonry", "Plinth") for n in ("hollowfire", "hollowfireplain")}
 
 
 # The common brick of the finished shapes of these subjects: red, which no lining is.
@@ -270,6 +270,28 @@ def coldblast_scene():
     return cells
 
 
+def smokestack_scene():
+    """The least smoke stack, four wide banded courses under four small-banded ones, with one hollow fire on its intake."""
+    cells = []
+    x, y, z = 9, 1, 3
+    brick = "game:claybricks-good-fire"
+    cells += [{"at": [x + dx, y, z + dz], "code": brick, "role": "block"} for dx in (-1, 0, 1) for dz in (-1, 0, 1)]
+    for level in (1, 2, 3):
+        ring(x, z, 1, y + level, brick, brick, cells, skip=[(-1, 0)] if level == 1 else ())
+    cells.append({"at": [x - 1, y + 1, z], "code": "iiex:smokestack-intake-fire-w", "role": "core"})
+    for course, kind in enumerate(["face"] * 4 + ["step"] + ["thin"] * 2 + ["head"]):
+        corner = "corner" if kind == "face" else f"{kind}corner"
+        ring(x, z, 1, y + 4 + course, f"iiex:bandedbrick-{kind}-fire-{{side}}", f"iiex:bandedbrick-{corner}-fire-{{side}}", cells)
+    # the forge's hood opens at its back, two cells above its foot, and the run drops one cell to the intake
+    fire = x - 6
+    cells.append({"at": [fire, y, z + 1], "code": "iiex:furnace-hollowfire-n", "role": "core", "shape": "iiex:furnace/pic-hollowfire"})
+    cells.append({"at": [fire, y + 2, z], "code": "iiex:flue-junction-fire-es", "role": "block"})
+    cells += [{"at": [i, y + 2, z], "code": "iiex:flue-straight-fire-we", "role": "block"} for i in range(fire + 1, x - 2)]
+    cells.append({"at": [x - 2, y + 2, z], "code": "iiex:flue-junction-fire-wd", "role": "block"})
+    cells.append({"at": [x - 2, y + 1, z], "code": "iiex:flue-junction-fire-eu", "role": "block"})
+    return cells
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Construction stages: the shape with the groups a stage has not built yet left blank.
 
@@ -336,6 +358,7 @@ SHAPES = {
                                                     "BareBackStone", "BareSlagTap", "BareTimpstone", "BareIronTap"]),
     "coldblasttop": ("furnace/coldblasttop", ["OldY12Brick", "OldY12Band"]),
     "hollowfire": ("furnace/hollowfire", ["Coke", "Bed", "Flame", "Leak", "Bellows"]),
+    "hollowfireplain": ("furnace/hollowfire", ["Coke", "Bed", "Flame", "Leak", "Bellows", "Masonry/Flue", "Frame/FlueIrons"]),
     "puddlinghearth": ("furnace/puddlinghearth", ["Fettle", "Pigs", "Chunks", "Balls", "Bath", "Boil", "Skin", "Nature", "Tools", "ClayPlug",
                                                   "BareBackHigh", "BareBackMid", "BareDoorHead", "BareFlueBridge", "BareJambs", "BareTapFront"]),
     "puddlingfirebox": ("furnace/puddlingfirebox", ["Coke", "BareBridge", "BareChamber", "BareChamberHigh", "BareFireLintel", "BareFireplace", "BareSill"]),
@@ -378,7 +401,7 @@ SET_VIEWS = {"cupolahearth": "ne", "cupolatop": "sw"}  # ne shows the hearth's t
 
 
 def hollowfire_scene():
-    return [{"at": [4, 1, 4], "code": "iiex:furnace-hollowfire-n", "role": "core", "shape": "iiex:furnace/pic-hollowfire"}]
+    return [{"at": [4, 1, 4], "code": "iiex:furnace-hollowfire-n", "role": "core", "shape": "iiex:furnace/pic-hollowfireplain"}]
 
 
 # The hearth block does not draw a shape given to a scene; its finished shape goes on a firebox block's cell.
@@ -386,20 +409,22 @@ CARRIER = {"hearth": "firebox"}
 
 
 def puddling_scene(tree_for_scene=None):
-    """The cells the puddling setup ends with: parts at their placed cells, the stack foot of red and tier 1
-    brick, the seven hooped thin courses of the chimney, the chimney top and the damper pull."""
+    """The cells the puddling setup ends with: parts at their placed cells, the stack foot of red brick with its
+    lining, the seven hooped thin courses of the chimney, the chimney top and the damper pull."""
     cells = []
     for part, at in (("hearth", (5, 1, 5)), ("firebox", (3, 1, 5)), ("roof", (4, 3, 4)), ("top", (8, 11, 4)), ("pull", (8, 2, 6))):
         cells.append({"at": list(at), "code": f"iiex:furnace-puddling{CARRIER.get(part, part)}-n", "role": "core", "shape": f"iiex:furnace/pic-puddling{part}"})
     src = tree_for_scene / "mods/iiex/src/Structures/Furnaces"
     row = re.compile(r'new\(new\((-?\d+), (-?\d+), (-?\d+)\), "(\w+)", "(\w)"')
-    foot = re.compile(row.pattern + r', ("tier1"|Common)')
-    for x, y, z, kind, side, brick in foot.findall((src / "Brickwork/StackFoot.cs").read_text()):
+    foot = re.compile(row.pattern + r"(, true)?(, Floor: true)?\)")
+    for x, y, z, kind, side, wall, floor in foot.findall((src / "Brickwork/StackFoot.cs").read_text()):
         # the last fit of a foot kind: the buckstay for a column, the plates for the rest
         fit = "stay" if kind.startswith("stackfootcolumn") else "plates"
-        code = f"iiex:furnace-{kind}-{side}-{fit}-{'red' if brick == 'Common' else 'tier1'}"
-        if kind == "stackfoot" and brick == "Common":
-            code = "game:brickcourse-four-running-red"  # a plain common cell stays the brick it is laid in
+        code = f"iiex:furnace-{kind}{'lined' if wall else ''}-{side}-{fit}-red"
+        if floor:
+            code = f"iiex:bandedbrick-linedtop-red-{side}"
+        elif kind == "stackfoot":  # a cell without iron stays the brick it is laid in, lined or not
+            code = f"iiex:bandedbrick-lined-red-{side}" if wall else "game:brickcourse-four-running-red"
         cells.append({"at": [5 + int(x), 1 + int(y), 5 + int(z)], "code": code, "role": "block"})
     for x, y, z, kind, side in row.findall((src / "Puddling/Casing/PuddlingCasingLayout.cs").read_text()):
         cells.append({"at": [5 + int(x), 1 + int(y), 5 + int(z)], "code": f"iiex:furnace-puddlingfirebox-{side}", "role": "core", "shape": f"iiex:furnace/pic-cs-{kind}"})
@@ -625,6 +650,7 @@ SCENES = {
     **{n: (filled_scene(n, "sand"), "sw") for n in FILLED},
     "cupola": (cupola_scene, "sw"),
     "bf": (coldblast_scene, "sw"),
+    "smokestack": (smokestack_scene, "sw"),
     "hollowfire": (hollowfire_scene, "sw"),
 }
 
@@ -668,13 +694,73 @@ ITEMS = {
 }
 
 
+LIP_HALF = re.compile(r"((End|Port|Coupling)([NESW]))Lip([NS])")
+
+
+def shows_lip_n(kind: str, letter: str, turn: float) -> bool:
+    """Whether the game gives this end LipN: the rule of the site's packages/content/src/fittedKeys.ts."""
+    quarter = "SENW".index(letter) + (2 if kind == "End" and letter in "NS" else 0)
+    return (quarter + round(turn / 90)) % 4 in (0, 1)
+
+
+def one_lip(shape: dict, turn: float = 0) -> tuple[dict, list[str]]:
+    """The shape with the one lip half the game draws on each shaft end, and the names of the halves it empties (a
+    layout may name them, so the group stays); an end that has a single half keeps it. `turn` is the shape's rotateY in degrees."""
+    out = []
+
+    def walk(elements):
+        names = {e["name"] for e in elements}
+        kept = []
+        for e in elements:
+            lip = LIP_HALF.fullmatch(e["name"])
+            if lip and {f"{lip[1]}LipN", f"{lip[1]}LipS"} <= names and (lip[4] == "N") != shows_lip_n(lip[2], lip[3], turn):
+                out.append(e["name"])
+                kept.append({"name": e["name"], "from": e["from"], "to": e["from"], "faces": {}})
+                continue
+            kept.append(dict(e, children=walk(e["children"])) if "children" in e else e)
+        return kept
+
+    return dict(shape, elements=walk(shape["elements"])), out
+
+
+def lipped(tree: Path, src: Path) -> tuple[Path, list[str]]:
+    """The blocktype to draw a machine from and the arguments it needs: a copy, under another code, whose shape has one
+    lip half on each shaft end, or the blocktype itself where its shape has none to leave out. The copy is read as the
+    first of its variants stands."""
+    data = json.loads(src.read_text())
+    by_type = data.get("shapebytype") or data.get("shapeByType")
+    entry = next(iter(by_type.values())) if by_type else data["shape"]
+    base = entry.get("base", "")
+    if not base.startswith("iiex:"):
+        return src, []
+    turn = entry.get("rotateY", next(iter(entry.get("rotateYByType", {}).values()), 0))
+    shape, left_out = one_lip(source_shape(tree, base.removeprefix("iiex:")), turn)
+    if not left_out:
+        return src, []
+    write_shape(f"lipped-{src.stem}", shape)
+    drawn = f"iiex:furnace/pic-lipped-{src.stem}"
+    for one in [*(by_type or {}).values(), data["shape"]]:
+        if one.get("base") == base:
+            one["base"] = drawn
+    data["code"] = "pic-" + data["code"]
+    out = WORK / "root/mods/pics/assets/iiex/blocktypes/furnace" / f"pic-lipped-{src.name}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data))
+    if layout := data.get("attributes", {}).get("layout"):
+        beside = f"mods/iiex/assets/iiex/layouts/{layout.split(':')[-1]}.json"
+        copy = WORK / "root/mods/pics" / beside.removeprefix("mods/iiex/")
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(tree / beside, copy)
+    return out, [f"--roots={WORK / 'root'}"]
+
+
 def run_machine(tree: Path, name: str, ppu: int = 16):
     golden, extra = MACHINES[name]
     d = WORK / "machines" / name
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
-    src = definition(tree, "blocktypes", golden)
-    cmd = [str(EXMOD), "block", str(src), f"--out={d}", "--views=iso", f"--ppu={ppu}", "--transparent", f"--roots={tree}", *extra]
+    src, root = lipped(tree, definition(tree, "blocktypes", golden))
+    cmd = [str(EXMOD), "block", str(src), f"--out={d}", "--views=iso", f"--ppu={ppu}", "--transparent", f"--roots={tree}", *extra, *root]
     subprocess.run(cmd, cwd=R, env=env(), check=True, stdout=subprocess.DEVNULL)
     pngs = sorted(d.glob("*-iso.png"))
     if len(pngs) != 1:
@@ -849,6 +935,9 @@ def run_stages(tree: Path, name: str, ppu: int = 16):
     shutil.rmtree(d, ignore_errors=True)
     if name.startswith(STAGED_BRICKED):
         src, extra = bricked(src), [*extra, f"--roots={WORK / 'root'}"]
+    elif name not in OTHERS:
+        src, root = lipped(tree, src)
+        extra = [*extra, *root]
     with ThreadPoolExecutor(4) as pool:
         pngs = {i: pool.submit(stage_png, tree, src, extra, parts, d / str(i), ppu) for i, parts in sets.items()}
         keyed = {i: key(f.result()) for i, f in pngs.items()}

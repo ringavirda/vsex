@@ -48,7 +48,7 @@ public sealed class ProcessTextTests {
     string line = text.UsedFor("t:blank", ProcessTextWords.Of(Names))!;
 
     Assert.Equal(
-      "Used for: worked at the lathe, into a plate, or worked at the lathe, into a bar, and 1 more",
+      "Used for: worked at the lathe, into 1x plate, or worked at the lathe, into 1x bar, and 1 more",
       line
     );
   }
@@ -74,7 +74,7 @@ public sealed class ProcessTextTests {
     string line = text.UsedFor("t:blank", ProcessTextWords.Of(Names))!;
 
     Assert.Equal(
-      "Used for: worked at the lathe or worked at the workbench, into a plate, or worked at the lathe, into a bar",
+      "Used for: worked at the lathe or worked at the workbench, into 1x plate, or worked at the lathe, into 1x bar",
       line
     );
   }
@@ -95,7 +95,7 @@ public sealed class ProcessTextTests {
     );
 
     Assert.Equal(
-      "Used for: worked at the workbench, into a plate",
+      "Used for: worked at the workbench, into 1x plate",
       text.UsedFor("t:blank", ProcessTextWords.Of(Names))
     );
   }
@@ -135,7 +135,7 @@ public sealed class ProcessTextTests {
     ProcessWords words = ProcessTextWords.Of(Names);
 
     Assert.Equal(
-      "Made from: a blank, worked at the lathe",
+      "Made from: 1x blank, worked at the lathe",
       text.MadeFrom("t:plate", words)
     );
     Assert.Null(text.MadeFrom("t:blank", words));

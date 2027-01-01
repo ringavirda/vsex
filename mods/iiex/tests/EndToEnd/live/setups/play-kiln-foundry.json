@@ -3790,6 +3790,24 @@
     },
     {
       "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
         "slot": 0
       }
     },
@@ -3834,6 +3852,24 @@
     },
     {
       "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
         "slot": 0
       }
     },
@@ -3871,6 +3907,24 @@
         "with": {
           "stack": "game:refractorybrick-fired-tier1",
           "count": 3
+        },
+        "keep": true,
+        "returns": true
+      }
+    },
+    {
+      "select": {
+        "slot": 2
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "ladle"
+        },
+        "with": {
+          "stack": "game:mortar",
+          "count": 1
         },
         "keep": true,
         "returns": true
@@ -29832,7 +29886,7 @@
       "game:metalnailsandstrips-iron": 14,
       "game:refractorybrick-fired-tier1": 10,
       "game:burnedbrick-fire": 128,
-      "game:mortar": 21
+      "game:mortar": 24
     },
     "grants": [
       {

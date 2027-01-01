@@ -704,6 +704,23 @@ public class SetupRecordingTests : IDisposable {
     );
   }
 
+  // Fails when a recording of another exlib version differs by it, or when another mod's version is passed over too.
+  [Fact]
+  public void Differences_pass_over_the_version_of_exlib_alone() {
+    static string Header(string exlib, string mod) =>
+      $$"""{"schema":1,"mods":{"exlib":"{{exlib}}","iiex":"{{mod}}"},"seconds":3}""";
+
+    Assert.Empty(
+      SetupRecording.Differences(
+        Header("0.9.0", "1.0"),
+        Header("0.10.0", "1.0")
+      )
+    );
+    Assert.Single(
+      SetupRecording.Differences(Header("0.9.0", "1.0"), Header("0.9.0", "1.1"))
+    );
+  }
+
   #endregion
 
   #region Pack section

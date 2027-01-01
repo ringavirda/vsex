@@ -31,6 +31,8 @@ public class HarnessUseGuards {
       "reads one named machine's shape and definition per facing",
     ["ExlibDependencyTests.cs"] =
       "reads one named props file and fails when its row is missing",
+    ["MirroredShapeGuards.cs"] =
+      "MirrorLaw throws on a shape or layout with nothing to compare",
     ["MoltenInvariantTests.cs"] =
       "drives generated canal runs; it reads no corpus",
     ["NetworkBootOrderTests.cs"] =

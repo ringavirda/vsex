@@ -120,9 +120,7 @@ public partial class BlockFlywheel
         .ShapeSelectiveElements("Supports/*", "SolePlates/*")
         .CreativeCommon("*-ns")
         .Layout("iiex:mpenergy/flywheel")
-        .FillerOffsets([
-          new FillerCellSpec(0, 1, 0, AllowAttach: true, Behaviors: [Hub]),
-        ])
+        .FillerOffsets([new FillerCellSpec(0, 1, 0, Behaviors: [Hub])])
         .LightAbsorption(0)
         // The disc overhangs its cell; the placed cell must not cull neighbour faces around it.
         .SolidNonOpaque(),

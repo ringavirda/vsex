@@ -190,7 +190,7 @@ export async function keyOutGround(file: string): Promise<void> {
  * scene view of every masonry cell, from the south-east like a card, its
  * ground cleared. Each is drawn once however many boxes show it.
  * @param renders The options card pictures are drawn with, so a structure shares their px per block.
- * @param root The tree root; its mods and lib, and the EXWIKI_LEGACY checkout when set, resolve the blocks.
+ * @param root The tree root; its mods and lib resolve the blocks.
  * @param warnings Receives one line per render the tool failed.
  */
 export function plantStructures(renders: RenderOptions, root: string, warnings: string[]): PlantStructures {
@@ -220,12 +220,10 @@ export function plantStructures(renders: RenderOptions, root: string, warnings: 
       };
       const scenePath = path.join(dir, `${name}.scene.json`);
       await writeFile(scenePath, JSON.stringify(scene));
-      const legacy = process.env["EXWIKI_LEGACY"];
       try {
         await runTool(renders.shapesCommand, [
           "scene", scenePath, "--out", dir, "--views", "se", "--ppu", String(renders.ppu),
-          "--roots", path.join(root, "mods"), "--roots", path.join(root, "lib"),
-          ...(legacy === undefined || legacy === "" ? [] : ["--roots", legacy])
+          "--roots", path.join(root, "mods"), "--roots", path.join(root, "lib")
         ]);
       } catch (error) {
         await rm(dir, { recursive: true, force: true });

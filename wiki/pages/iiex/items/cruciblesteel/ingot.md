@@ -1,1 +1,3 @@
-Crucible Steel Ingot is what a sealed pot pours into a mold: a heat that has never touched fuel ash, so it carries no slag streaks the way pig or cast iron does. Melting the ingot itself only ever recasts it into another ingot, one for one; twenty Crucible Steel Bits smelt back into one ingot the other way round, and breaking the mold under a cooling pour is what drops bits in the first place. No smithing recipe reads it.
+Crucible steel is steel that you melt in a closed pot. The ash of the fire never touches it, so there's no slag inside and it's the same all through. When you pour it from the pot into a mold, you get an ingot.
+
+You can forge the ingot on an anvil into the cutting parts that need steel, like a thread die, a file bit or the bits for the drilling machine. If you melt it, you get the same ingot back.

@@ -1,3 +1,5 @@
+using ExpandedLib.Bills;
+using ExpandedLib.Helpers;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 
@@ -19,15 +21,17 @@ public sealed record ProcessWords(
   /// <summary>The words of <paramref name="world"/>: the game's language and the collectibles it loaded.</summary>
   public static ProcessWords Of(IWorldAccessor world) {
     string Name(string code) {
+      if (RecipeInputs.IsPattern(code))
+        return BillText.Called(world, code);
       var location = new AssetLocation(code);
       CollectibleObject? found =
         (CollectibleObject?)world.GetItem(location) ?? world.GetBlock(location);
-      return found == null ? code : new ItemStack(found).GetName();
+      return found == null ? code : ForeignAsk.NameOf(found);
     }
     return new(
       (key, args) => Lang.Get(key, args),
       Name,
-      stack => stack.GetName(),
+      ForeignAsk.NameOf,
       (key, args) => Lang.GetIfExists(key, args),
       code => {
         var location = new AssetLocation(code);

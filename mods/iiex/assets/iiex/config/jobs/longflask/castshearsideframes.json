@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "iiex:longflask/castshearsideframes",
+  "machine": "iiex:longflask",
+  "inputs": [{ "type": "metal", "code": "castiron", "quantity": 1115 }],
+  "outputs": [
+    { "type": "item", "code": "iiex:cast-shear-sideframes", "quantity": 1 }
+  ],
+  "needs": {
+    "tool": "iiex:pattern-castshearsideframes",
+    "temperature": 1300
+  },
+  "show": {
+    "filling": "iiex:casting/longflask-filling-castshearsideframes"
+  },
+  "work": {
+    "metals": ["iiex:ingot-pigiron", "iiex:ingot-castiron"],
+    "fill": "chain",
+    "exposure": 3.781
+  }
+}

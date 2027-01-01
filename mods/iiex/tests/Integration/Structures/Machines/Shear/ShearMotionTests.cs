@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Numerics;
+using System.Reflection;
 using ExpandedLib.Definitions;
 using ExpandedLib.Helpers;
 using ExpandedLib.Industry.MechanicalPower;
@@ -15,6 +16,7 @@ using Newtonsoft.Json;
 using NSubstitute;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Xunit;
 
@@ -25,10 +27,10 @@ namespace IronIndustryExpanded.Tests;
 public class ShearMotionTests {
   private static readonly string[] Keyed =
   [
-    "Shaft",
-    "Shaft2",
-    "ConnectingRod",
     "CutterMass",
+    "Eccentric",
+    "Clutch",
+    "ClutchFork",
   ];
 
   // A completed shear and its client twin, the twin's body taken by the chunk.
@@ -75,8 +77,8 @@ public class ShearMotionTests {
   private static void Frame(BlockEntityShear shear) =>
     ((IRenderer)shear).OnRenderFrame(1f / 60f, EnumRenderStage.Before);
 
-  // Fails when the drawn clip stands at another frame than the run's angle gives, forward or backward, or is not
-  // the shape's cycle.
+  // Fails when the drawn clip stands at another frame than the caught eccentric's phase, on the way up, down or back, or
+  // is not the shape's cycle (mutant: ShearCrank.Frames 59).
   [Theory]
   [InlineData("n")]
   [InlineData("w")]
@@ -120,21 +122,28 @@ public class ShearMotionTests {
     };
 
     for (int i = 0; i < 200; i++) {
-      // Two crank turns forward, then back.
+      // From short of the tooth to past the lever's rest, then back.
       float angle =
-        i < 150 ? i * 0.13f - 9f : 149 * 0.13f - 9f - (i - 149) * 0.31f;
-      Turn(world, shear, angle);
-      Frame(shear);
+        i < 150 ? i * 0.2f - 2f : 149 * 0.2f - 2f - (i - 149) * 0.31f;
+      Turn(world, shear, sign * angle);
       // The run angle the client draws eases toward the one received.
       double node = shear
         .GetBehavior<BEBehaviorTurningParts>()!
         .NodeAngleRad(0);
+      float turned = (float)(sign * node);
+      ReflectionHelpers.SetField(shear, "_tooth", 0);
+      ReflectionHelpers.SetField(
+        shear,
+        "_remaining",
+        BlockEntityShear.StrokeAngleRad - turned
+      );
+      Frame(shear);
 
       animator.OnFrame(playing, 0f);
       RunningAnimation cycle = animator.GetAnimationState("cycle");
       cycle.BlendedWeight = 1f;
       cycle.CurrentFrame = ShearCrank.Frame(
-        ShearCrank.Phase(node, sign, BlockEntityShear.CrankRatio)
+        ShearCrank.Phase(turned / BlockEntityShear.CrankRatio, true)
       );
       animator.OnFrame(playing, 0f);
       animator.OnFrame(playing, 0f);
@@ -171,6 +180,185 @@ public class ShearMotionTests {
         }
       }
     }
+  }
+
+  // Fails when a client draws the lever at another angle than the clutch's state asks, at any point of the turn (mutants:
+  // the lever's offset left out; the clip without the lever's turn back).
+  [Theory]
+  [InlineData("shear")]
+  [InlineData("shearmirror")]
+  public void The_hand_lever_stands_pulled_while_the_clutch_is_in(string hand) {
+    (TestWorld world, BlockEntityShear server, ClientTwin first) = Twin(
+      hand: hand
+    );
+    using TestWorld _ = world;
+    ClientTwin second = ClientTwin.Stand(world, server)[0];
+    RccFake.Complete(second.Twin);
+    ClientTwin[] clients = [first, second];
+
+    // ClientTwin.Sync spends the server's one dirty mark on the first client asked.
+    void Send(ClientTwin client) {
+      var tree = new TreeAttribute();
+      server.ToTreeAttributes(tree);
+      client.Twin.FromTreeAttributes(tree, world.ClientApi.World);
+    }
+
+    void Leans(float degrees, string at) {
+      Swing(world, BlockEntityShear.LeverReturnSeconds);
+      foreach (ClientTwin client in clients) {
+        client.DrawMotion();
+        Vector3 up = Vector3.TransformNormal(
+          Vector3.UnitY,
+          client.Twin.GetBehavior<BEBehaviorMotion>()!.PoseOf("HandLever")
+        );
+        Assert.True(
+          Math.Abs(float.RadiansToDegrees(MathF.Atan2(up.Z, up.Y)) - degrees)
+            < 0.05f,
+          $"{at}: the lever's grip points {up}"
+        );
+      }
+    }
+
+    Leans(0f, "clutch out");
+    // From short of the tooth to the last frame of the turn, the wheel standing where the radians counted put it.
+    foreach (float turned in new[] { -1f, 0f, 0.05f, 0.5f, 3.2f, 6.2f, 6.27f }) {
+      ReflectionHelpers.SetField(server, "_tooth", 0);
+      ReflectionHelpers.SetField(
+        server,
+        "_remaining",
+        BlockEntityShear.StrokeAngleRad - turned * BlockEntityShear.CrankRatio
+      );
+      foreach (ClientTwin client in clients) {
+        Send(client);
+        var shear = (BlockEntityShear)client.Twin;
+        Assert.Equal(1f, shear.LeverPose);
+        int sign = (int)
+          typeof(BlockEntityShear)
+            .GetProperty(
+              "DrawSign",
+              BindingFlags.Instance | BindingFlags.NonPublic
+            )!
+            .GetValue(shear)!;
+        shear.DrawTrain(
+          world.ClientApi.World,
+          sign * turned * BlockEntityShear.CrankRatio,
+          sign
+        );
+        Assert.Equal(
+          ShearCrank.Frame(ShearCrank.Phase(turned, true)),
+          shear.DrawnMotion().Clips.Single().Frame,
+          tolerance: 0.01f
+        );
+      }
+      Leans(-17f, $"turned {turned}");
+    }
+
+    ReflectionHelpers.SetField(server, "_tooth", -1);
+    ReflectionHelpers.SetField(server, "_remaining", 0f);
+    foreach (ClientTwin client in clients)
+      Send(client);
+    Leans(0f, "clutch out again");
+  }
+
+  private static void Swing(TestWorld world, float seconds, int frames = 1) {
+    for (int i = 0; i < frames; i++)
+      MotionRenderer
+        .For(world.ClientApi)
+        .OnRenderFrame(seconds / frames, EnumRenderStage.Before);
+  }
+
+  private static float LeanOf(BlockEntityShear shear) =>
+    shear.DrawnMotion().Offsets[^1].Degrees.X;
+
+  // Sends the clutch in, short of its tooth, or out to a client.
+  private static void SendClutch(
+    TestWorld world,
+    BlockEntityShear server,
+    BlockEntityShear client,
+    bool pulled
+  ) {
+    ReflectionHelpers.SetField(server, "_tooth", pulled ? 0 : -1);
+    ReflectionHelpers.SetField(
+      server,
+      "_remaining",
+      pulled ? BlockEntityShear.StrokeAngleRad + 1f : 0f
+    );
+    var tree = new TreeAttribute();
+    server.ToTreeAttributes(tree);
+    client.FromTreeAttributes(tree, world.ClientApi.World);
+  }
+
+  // Fails when the drawn lever snaps, swings evenly or by the frame rate (mutants: SwingLever(0f) at a sync; LeverDrawn
+  // unsmoothed; the pull's seconds for the return).
+  [Theory]
+  [InlineData(1)]
+  [InlineData(7)]
+  public void The_hand_lever_swings_in_and_back(int frames) {
+    var (world, server, twin) = Twin();
+    using var scope = world;
+    var shear = (BlockEntityShear)twin.Twin;
+
+    void Swings(bool pulled, float seconds) {
+      SendClutch(world, server, shear, pulled);
+      foreach (
+        (float way, float drawn) in new[]
+        {
+          (0f, 0f),
+          (0.25f, 0.15625f),
+          (0.5f, 0.5f),
+          (0.75f, 0.84375f),
+          (1f, 1f),
+          (2f, 1f),
+        }
+      ) {
+        if (way > 0f)
+          Swing(world, seconds * (way > 1f ? 1f : 0.25f), frames);
+        SendClutch(world, server, shear, pulled);
+        Assert.Equal(
+          -17f * (pulled ? drawn : 1f - drawn),
+          LeanOf(shear),
+          0.01f
+        );
+      }
+    }
+
+    Swings(true, 0.25f);
+    Swings(false, 0.4f);
+  }
+
+  // Fails when a lever caught mid way jumps to an end before it goes back (mutant: SwingLever plays from the far end).
+  [Fact]
+  public void A_lever_caught_mid_way_goes_back_from_there() {
+    var (world, server, twin) = Twin();
+    using var scope = world;
+    var shear = (BlockEntityShear)twin.Twin;
+    SendClutch(world, server, shear, true);
+    Swing(world, 0.125f);
+
+    SendClutch(world, server, shear, false);
+
+    Assert.Equal(-8.5f, LeanOf(shear), 0.01f);
+    Swing(world, 0.2f);
+    Assert.Equal(0f, LeanOf(shear), 0.01f);
+  }
+
+  // Fails when a client that loads the shear in mid stroke swings its lever, or then sees it snap back (mutants:
+  // Initialize swings in 0.25 s; Initialize without its SwingLever).
+  [Fact]
+  public void A_shear_loaded_in_mid_stroke_shows_its_lever_pulled() {
+    var (world, server, _) = Twin();
+    using var scope = world;
+    ReflectionHelpers.SetField(server, "_tooth", 0);
+    ReflectionHelpers.SetField(server, "_remaining", 5f);
+
+    var shear = (BlockEntityShear)ClientTwin.Stand(world, server)[0].Twin;
+
+    Assert.Equal(-17f, LeanOf(shear), 0.01f);
+    Swing(world, 0.05f);
+    Assert.Equal(-17f, LeanOf(shear), 0.01f);
+    SendClutch(world, server, shear, false);
+    Swing(world, 0.2f);
+    Assert.Equal(-8.5f, LeanOf(shear), 0.01f);
   }
 
   // Fails when a frame of a still line moves the drawn clip on its own.
@@ -313,9 +501,10 @@ public class ShearMotionTests {
     using var scope = world;
     var shear = (BlockEntityShear)twin.Twin;
     BEBehaviorMotion motion = shear.GetBehavior<BEBehaviorMotion>()!;
-    shear.DrawCrank(world.World, 2.5 * BlockEntityShear.CrankRatio);
+    shear.DrawTrain(world.World, 2.5 * BlockEntityShear.CrankRatio, 1f);
     MotionClip clip = shear.DrawnMotion().Clips.Single();
-    Assert.True(clip.Frame > 1f, $"the clip stands at frame {clip.Frame}");
+    MotionOffset[] turns = [.. shear.DrawnMotion().Offsets];
+    Assert.All(turns[..^1], t => Assert.True(t.Degrees.Z > 1f, $"{t}"));
     MotionPart[] parts = [.. motion.Parts];
 
     shear.OnExchanged(shear.Block);
@@ -323,6 +512,7 @@ public class ShearMotionTests {
 
     Assert.Equal(parts, motion.Parts);
     Assert.Equal(clip, shear.DrawnMotion().Clips.Single());
+    Assert.Equal(turns, shear.DrawnMotion().Offsets);
   }
 
   // Fails when an exchange for another facing keeps the body of the old one.
@@ -378,6 +568,8 @@ public class ShearMotionTests {
     shear.Inventory[BlockEntityShear.PieceSlot].Itemstack = new ItemStack(
       world.RegisterItem("game:ingot-iron")
     );
+    // A cut under way: at rest the piece's own heat is drawn.
+    ReflectionHelpers.SetField(shear, "_remaining", 1f);
     ReflectionHelpers.SetField(shear, "_tempC", tempC);
     shear.MarkDirty(true);
     Assert.True(twin.Sync());
@@ -391,14 +583,14 @@ public class ShearMotionTests {
   // Fails when the piece is not laid across the fixed blade at the nest's seat with the block's turn, or its pose
   // allocates; and when the mirrored hand lays it at the drawn hand's nest (mutant: SeatOf answering Seat for both).
   [Theory]
-  [InlineData("n", "shear", -8f)]
-  [InlineData("w", "shear", -8f)]
-  [InlineData("s", "shear", -8f)]
-  [InlineData("e", "shear", -8f)]
-  [InlineData("n", "shearmirror", 24f)]
-  [InlineData("w", "shearmirror", 24f)]
-  [InlineData("s", "shearmirror", 24f)]
-  [InlineData("e", "shearmirror", 24f)]
+  [InlineData("n", "shear", -24f)]
+  [InlineData("w", "shear", -24f)]
+  [InlineData("s", "shear", -24f)]
+  [InlineData("e", "shear", -24f)]
+  [InlineData("n", "shearmirror", 40f)]
+  [InlineData("w", "shearmirror", 40f)]
+  [InlineData("s", "shearmirror", 40f)]
+  [InlineData("e", "shearmirror", 40f)]
   public void The_piece_lies_at_the_nest_s_seat(
     string orientation,
     string hand,

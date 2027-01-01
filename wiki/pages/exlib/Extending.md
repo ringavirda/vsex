@@ -133,6 +133,7 @@ public BlockEntityBaggeBlower() {
   _turning = new BEBehaviorTurningParts(this);
   _turning.UseParts([]);
   Behaviors.Add(_turning);
+  _main = new PipeReadout(this);
   _join = new MpDriveJoin(this, () => Cell(ShaftCell));
 }
 ```
@@ -274,7 +275,7 @@ server. exlib's multiblock check shows that a structure is complete:
 
 ```csharp
 ExNotice.Show(
-  clientApi,
+  capi,
   "complete",
   Owner?.GetCompleteMessage() ?? CompleteMessage(Blockentity.Block)
 );

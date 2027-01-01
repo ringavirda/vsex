@@ -33,6 +33,7 @@ public class WorkbenchWindowTests(
   }
 
   private const string Canal = "iiex:diagram-molten-canal";
+  private const string Flask = "iiex:diagram-molten-smallflask";
 
   /// <summary>Where the renders are written when set; the shared build output folder otherwise.</summary>
   private static string OutDir =>
@@ -40,6 +41,12 @@ public class WorkbenchWindowTests(
     ?? Path.Combine(AppContext.BaseDirectory, "window-renders");
 
   private IWorldAccessor World => shared.World.World;
+
+  private int RowOf(string diagram, string recipe) =>
+    WorkbenchPatterns
+      .Groups(World, diagram)
+      .ToList()
+      .FindIndex(g => g.Any(r => r.Name.ToString() == recipe));
 
   private GuiDialogWorkbench Open(
     WindowRig rig,
@@ -547,7 +554,12 @@ public class WorkbenchWindowTests(
   public void An_empty_handed_click_opens_the_page(string on) {
     using var rig = new WindowRig(1f, 1366, 768);
     Langs(rig, "en");
-    GuiDialogWorkbench dialog = Open(rig, true, 0);
+    GuiDialogWorkbench dialog = Open(
+      rig,
+      true,
+      0,
+      on == "tool" ? Flask : Canal
+    );
     WindowTestRig.Mouse mouse = WindowTestRig.Hand(rig, dialog);
     string wants;
     switch (on) {
@@ -598,7 +610,7 @@ public class WorkbenchWindowTests(
   public void Other_clicks_open_no_page(string how) {
     using var rig = new WindowRig(1f, 1366, 768);
     Langs(rig, "en");
-    GuiDialogWorkbench dialog = Open(rig, true, 0);
+    GuiDialogWorkbench dialog = Open(rig, true, 0, Flask);
     WindowTestRig.Mouse mouse = WindowTestRig.Hand(rig, dialog);
     ElementBounds step = dialog.SingleComposer.GetDynamicText("step0").Bounds;
     int x = (int)(step.absX - GuiElement.scaled(50));
@@ -903,11 +915,12 @@ public class WorkbenchWindowTests(
   public void The_coupling_lists_its_four_steps() {
     using var rig = new WindowRig(1f, 1366, 768);
     Langs(rig, "en");
+    const string diagram = "iiex:diagram-mpenergy-disengagingcoupling";
     GuiDialogWorkbench dialog = Open(
       rig,
       true,
-      0,
-      "iiex:diagram-mpenergy-disengagingcoupling"
+      RowOf(diagram, "iiex:disengaging coupling"),
+      diagram
     );
 
     Assert.All(
@@ -1008,10 +1021,10 @@ public class WorkbenchWindowTests(
 
   // Fails when the step rows' tool icons are dropped from the frame.
   [Fact]
-  public void The_straights_work_row_draws_its_tool() {
+  public void The_small_flasks_work_row_draws_its_tool() {
     using var rig = new WindowRig(1f, 1366, 768);
     Langs(rig, "en");
-    GuiDialogWorkbench dialog = Open(rig, true, 0);
+    GuiDialogWorkbench dialog = Open(rig, true, 0, Flask);
     using WindowFrame frame = rig.Render(dialog, margin: 20);
     Assert.Contains(
       frame.Draws,
@@ -1075,13 +1088,44 @@ public class WorkbenchWindowTests(
     Save(rig, dialog, picture);
   }
 
-  // Fails when a tool the craft only holds is listed as a need (mutation: the held tools not skipped).
-  [Fact]
-  public void A_tool_the_craft_only_holds_is_not_a_need() {
+  // Fails when a tool the craft only holds is listed as a need (mutations: a cell flagged as a tool not skipped;
+  // a kept cell that takes only tools not skipped).
+  [Theory]
+  [InlineData("iiex:trowelblade", true)]
+  [InlineData("game:hammer-copper", false)]
+  public void A_tool_the_craft_only_holds_is_not_a_need(
+    string held,
+    bool flagged
+  ) {
     using var rig = new WindowRig(1f, 1366, 768);
     Langs(rig, "en");
-    GuiDialogWorkbench dialog = Open(rig, true, 0, "iiex:diagram-furnace-kiln");
-    Assert.Equal("Needs: 2x Brick, any kind", Line(dialog));
+    const string diagram = "iiex:diagram-furnace-kiln";
+    const string core = "iiex:calcining kiln core (fire brick)";
+    List<GridRecipe> recipes = World.GridRecipes;
+    GridRecipe craft = recipes.Single(r => r.Name.ToString() == core).Clone();
+    AssetLocation code = new(held);
+    CraftingRecipeIngredient tool = new() {
+      Type = EnumItemClass.Item,
+      Code = code,
+      Quantity = 1,
+      IsTool = flagged,
+      Consume = false,
+      ResolvedItemStack = new ItemStack(World.GetItem(code)),
+    };
+    craft.Width = 2;
+    craft.ResolvedIngredients = [craft.ResolvedIngredients![0], tool];
+    recipes.Insert(0, craft);
+    try {
+      GuiDialogWorkbench dialog = Open(
+        rig,
+        true,
+        RowOf(diagram, core),
+        diagram
+      );
+      Assert.Equal("Needs: 2x Fireclay brick", Line(dialog));
+    } finally {
+      recipes.Remove(craft);
+    }
   }
 
   // Fails when text beyond two lines is not cut at a space with "...", or a cut line is wider than the box
@@ -1108,7 +1152,13 @@ public class WorkbenchWindowTests(
       GuiDialogWorkbench.TwoLines(font, whole[..80], 300)
     );
 
-    GuiDialogWorkbench dialog = Open(rig, true, 0, "iiex:diagram-boltcutter");
+    const string diagram = "iiex:diagram-boltcutter";
+    GuiDialogWorkbench dialog = Open(
+      rig,
+      true,
+      RowOf(diagram, "iiex:bolt cutter (from diagram)"),
+      diagram
+    );
     Assert.Equal(whole, Tip(dialog));
     Assert.Equal(whole, Line(dialog));
   }

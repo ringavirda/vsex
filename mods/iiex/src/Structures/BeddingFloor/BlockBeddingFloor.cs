@@ -220,7 +220,7 @@ public partial class BlockBeddingFloor
     float dropQuantityMultiplier = 1f
   ) {
     ItemSlot? slot = byPlayer?.InventoryManager?.ActiveHotbarSlot;
-    if (!IsShovel(slot)) {
+    if (!ShovelDig.IsShovel(slot)) {
       base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
       return;
     }
@@ -231,6 +231,8 @@ public partial class BlockBeddingFloor
       world.BlockAccessor.GetBlockEntity(pos) is not BlockEntityBeddingFloor be
     )
       return;
+    if (BlockBreak.Refused(this, world, pos, byPlayer, dropQuantityMultiplier))
+      return;
     BlockSelection? sel = byPlayer!.CurrentBlockSelection;
     Vec3d at =
       sel?.HitPosition != null
@@ -239,30 +241,7 @@ public partial class BlockBeddingFloor
     be.TryDig(at);
   }
 
-  private static bool IsShovel(ItemSlot? slot) =>
-    slot?.Itemstack?.Collectible?.Tool == EnumTool.Shovel;
-
-  /// <summary>
-  /// Breaking progress for a shovel on the bed: as long as vanilla gravel takes with that shovel, whichever
-  /// cell is struck.
-  /// </summary>
-  /// <param name="remaining">Seconds of resistance left on the struck cell.</param>
-  /// <param name="dt">Seconds since the last call.</param>
-  /// <param name="shovelOnGravel">The shovel's mining speed on gravel.</param>
-  /// <param name="struckResistance">The struck cell's block resistance, the scale <paramref name="remaining"/> started at.</param>
-  /// <param name="gravelResistance">Vanilla gravel's resistance.</param>
-  /// <returns>The resistance left after this step.</returns>
-  public static float DigProgress(
-    float remaining,
-    float dt,
-    float shovelOnGravel,
-    float struckResistance,
-    float gravelResistance
-  ) => remaining - dt * shovelOnGravel * struckResistance / gravelResistance;
-
-  /// <summary>Mining progress on the bed. The engine counts down from the struck cell's resistance, a
-  /// filler's, so every tool's progress is scaled to this block's resistance and any cell takes as long
-  /// as the principal's. A shovel's progress is gravel's, as <see cref="DigProgress"/>; on a floor with
+  /// <summary>Mining progress on the bed. A shovel's progress is gravel's, as <see cref="ShovelDig.Progress"/>; on a floor with
   /// no bed laid it makes none, so the remaining resistance comes back unchanged and the hit sounds as
   /// the floor's own material.</summary>
   public override float OnGettingBroken(
@@ -273,12 +252,9 @@ public partial class BlockBeddingFloor
     float dt,
     int counter
   ) {
-    Block struck = api.World.BlockAccessor.GetBlock(
-      player.CurrentBlockSelection?.Position ?? blockSel.Position
-    );
-    _gravel ??= api.World.GetBlock(new AssetLocation("game:gravel-granite"));
+    _gravel ??= ShovelDig.Gravel(api.World);
     if (
-      IsShovel(itemslot)
+      ShovelDig.IsShovel(itemslot)
       && IsBedEmpty(api.World.BlockAccessor, blockSel.Position)
     )
       return base.OnGettingBroken(
@@ -289,13 +265,13 @@ public partial class BlockBeddingFloor
         0f,
         counter
       );
-    if (!IsShovel(itemslot) || _gravel == null)
+    if (!ShovelDig.IsShovel(itemslot) || _gravel == null)
       return base.OnGettingBroken(
         player,
         blockSel,
         itemslot,
         remainingResistance,
-        dt * struck.Resistance / Resistance,
+        dt,
         counter
       );
 
@@ -307,17 +283,14 @@ public partial class BlockBeddingFloor
       0f,
       counter
     );
-    return DigProgress(
+    return ShovelDig.Step(
+      api.World,
+      player,
+      blockSel,
+      itemslot,
+      _gravel,
       resistance,
-      dt,
-      itemslot.Itemstack.Collectible.GetMiningSpeed(
-        itemslot.Itemstack,
-        blockSel,
-        _gravel,
-        player
-      ),
-      struck.Resistance,
-      _gravel.Resistance
+      dt
     );
   }
 
@@ -387,7 +360,10 @@ public partial class BlockBeddingFloor
     }
 
     EntityControls keys = c.Player.Entity.Controls;
-    if (be.CanDig && IsShovel(c.Player.InventoryManager.ActiveHotbarSlot))
+    if (
+      be.CanDig
+      && ShovelDig.IsShovel(c.Player.InventoryManager.ActiveHotbarSlot)
+    )
       return ClickAnswer.Refused("iiex-beddingfloor-shovel");
     if (be.CanDig && ItemChargingBox.IsBox(c.Held))
       return DigIntoBox(c, be);
@@ -434,13 +410,16 @@ public partial class BlockBeddingFloor
     || be.CanTakeBack
     || be.CanDig
       && (
-        IsShovel(c.Player.InventoryManager.ActiveHotbarSlot)
+        ShovelDig.IsShovel(c.Player.InventoryManager.ActiveHotbarSlot)
         || ItemChargingBox.IsBox(c.Held)
       );
 
   // What the client expects the server to do for this click: a dig into a box, a lay or a take.
   private static bool WouldAct(StructureClick c, BlockEntityBeddingFloor be) {
-    if (be.CanDig && IsShovel(c.Player.InventoryManager.ActiveHotbarSlot))
+    if (
+      be.CanDig
+      && ShovelDig.IsShovel(c.Player.InventoryManager.ActiveHotbarSlot)
+    )
       return false;
     if (be.CanDig && ItemChargingBox.IsBox(c.Held))
       return !(be.Bed.Kind == BedKind.Kiln && be.Bed.Mixes)

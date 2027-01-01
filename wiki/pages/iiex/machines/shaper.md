@@ -6,27 +6,27 @@ stages:
     - Ram and tool head
 ---
 
-The shaping machine cuts the teeth of gears, slots the eyes of pulleys and bosses for their keys, and planes flat faces. It needs no hand on it while it cuts. The same work can be done by hand at the vice bench.
+The shaping machine cuts gear teeth, cuts the key slots in the holes of pulleys and bosses, and planes flat faces. It works by itself, so you don't have to hold anything while it cuts. You can also do the same work by hand at the vice bench.
 
-The [Bagge Blowing Machine](/current/bbm/machines/blower/), a separate mod that needs this one, has parts cut on this machine too.
+The [Bagge Blowing Machine](/current/bbm/machines/blower/) is a separate mod that needs this one. You cut some of its parts on this machine too.
 
 :::before
-- A line shaft that turns.
-- The shaper diagram, and a vice bench with its leg vice fitted.
-- A long flask and a pit flask for the castings, a dry core for the ram, and a slide casting for the saddle.
-- A machine cutter, the same as the lathe's: one steel ingot on the anvil.
-- A way to bore the gears and pulleys first, at the drilling machine or by hand.
+- A line shaft that turns
+- The shaper diagram, and a vice bench with its leg vice fitted
+- A long flask and a pit flask for the castings, a dry core for the ram, and a slide casting for the saddle. The slide's pattern is on the shaper diagram
+- A machine cutter, the same kind as for the lathe: one steel ingot on the anvil
+- A way to drill gears and pulleys first, at the drilling machine or by hand
 
-The machine is one block wide, four long and three high. As you place it, the table comes toward you. The line shaft joins at ground level in the block behind the table, on the long side without the bolted cover.
+The machine is one block wide, four long and three high. When you place it, the table is on your side. The line shaft joins at ground level in the block behind the table, on the long side without the bolted cover.
 :::
 
 :::build
-Work the ways, the ram, the tool head and the slide casting in the leg vice; the other castings are used as cast. Make the crank set at the vice bench as well. Then make the frame there, place it and pay its three stages with the hammer.
+Finish the ways, the ram, the tool head and the slide casting in the leg vice. The other castings are ready as cast. Make the crank set at the vice bench as well. Then make the frame there, place it and build its three stages with the hammer.
 :::
 
 :::run
 1. **Fit the cutter.** Hold it and right click the tool head.
-2. **Mount the piece.** Hold it and right click the table. The cut starts at once if the shaft turns, and for a gear the machine counts the teeth.
+2. **Mount the piece.** Hold it and right click the table. If the shaft is turning, the cut starts at once. For a gear, the block info counts the teeth.
 
    > Shaping machine
    >
@@ -36,19 +36,24 @@ Work the ways, the ram, the tool head and the slide casting in the leg vice; the
    > Shaping machine
    >
    > :msg[exlib:machine-tool-info-done]{0="Spur gear"}
-4. **Take the piece.** Right click the table with an empty hand. A piece that you take out early, or that drops from a broken machine, keeps the work it has had.
+4. **Take the piece.** Right click the table with an empty hand. If you take a piece out early, or the machine is broken, the piece keeps the work you've done on it.
 
-A cast shaft comes here first: the shaping machine planes it, and then it is drilled. A bevel gear is bored and turned on the lathe before it comes here.
+Two pieces need more than one machine:
 
-Cuttings gather at the foot of the machine. Right click them to take them; they go back into the cupola as scrap. The cutter wears with each piece. To take it out, hold nothing, then sneak and right click the tool head.
+- **A cast shaft** comes here first. The shaping machine planes it, and then you drill it.
+- **A bevel gear** comes here last. You drill it, then turn it on the lathe, and then cut its teeth here.
+
+Cuttings pile up at the foot of the machine. Right click them to pick them up, and melt them in the cupola as scrap. The cutter wears a little with each piece. To take it out, sneak and right click the tool head with an empty hand.
 :::
 
 :::wrong
-- :msg[game:placefailure-entityintersecting] You or an animal stand where it would go. Step aside.
-- :msg[exlib:machine-tool-info-nodrive] The shaft stands still. Go back along the line to the wheel.
+- :msg[game:placefailure-entityintersecting] You or an animal is standing in the way. Step aside.
+- :msg[exlib:machine-tool-info-nodrive] The shaft isn't turning. Follow the line back to the wheel to find out why.
+- :msg[exlib:machine-tool-info-overload] The wheel does drive the shaft, but the machines on the line need more than it gives, so everything on it stands still. Stop one of the other machines, or add another wheel.
 - :msg[exlib:machine-tool-info-notool] Fit a machine cutter. The last one may have worn out.
-- :msg[game:ingameerror-iiex-toolpost-needscutter]{0="Steel drill bit"} The drill bit belongs in the drilling machine.
+- :msg[game:ingameerror-iiex-toolpost-needscutter]{0="Steel drill bit"} That drill bit is for the drilling machine.
 - :msg[exlib:machine-tool-info-chips] Take the cuttings from the foot of the machine.
-- :msg[game:ingameerror-iiex-shaper-occupied] Right click the table with an empty hand.
-- :msg[game:ingameerror-iiex-shaper-nojob]{0="Pinion blank"} The blank has not been bored yet, or the piece needs no shaping.
+- :msg[exlib:machine-tool-info-chips-other]{0="Brass cuttings"} The shaper keeps the cuttings of one metal at a time, so you need to take these from the foot of the machine before you cut another.
+- :msg[game:ingameerror-iiex-shaper-occupied] Take the old piece out first. Right click the table with an empty hand.
+- :msg[game:ingameerror-iiex-shaper-nojob]{0="Pinion blank"} You haven't drilled this blank yet, or the piece doesn't need any shaping.
 :::

@@ -86,6 +86,7 @@ public static class ExWorldState {
     StructureStanding.ResetForWorld();
     FreeCellReach.ResetForWorld();
     ControlBoxes.ResetForWorld();
+    ForeignAsk.ResetForWorld();
     CollectibleViews.ResetForWorld();
     BillText.ResetForWorld();
   }

@@ -57,10 +57,15 @@ public sealed class DiagramInfoPane : GuiElement {
   /// <summary>The height of the content in screen pixels.</summary>
   public float TotalHeight => _total;
 
+  internal string Label { get; private set; } = "";
+
+  internal IEnumerable<DiagramMakesGroup> Groups =>
+    _groups.Select(g => g.Group);
+
   /// <summary>Replaces the content and scrolls back to the top.</summary>
   /// <param name="description">The diagram's text, wrapped to the pane.</param>
   /// <param name="label">The line above the tiles, or the sentence that says nothing is made when
-  /// <paramref name="groups"/> is empty.</param>
+  /// <paramref name="groups"/> is empty; an empty text takes no room.</param>
   /// <param name="groups">What the diagram makes, one group per place.</param>
   public void SetContent(
     string description,
@@ -73,9 +78,10 @@ public sealed class DiagramInfoPane : GuiElement {
     int width = (int)Bounds.InnerWidth;
     _description = Make(description, _descFont, width);
     _label = Make(label, _labelFont, width);
+    Label = label;
     _groups = [.. groups.Select(g => (Make(g.Title, _labelFont, width), g))];
 
-    double height = _description.Height + scaled(Gap) + _label.Height;
+    double height = _description.Height + scaled(Gap) + LabelHeight;
     foreach ((LoadedTexture title, DiagramMakesGroup group) in _groups)
       height +=
         scaled(Gap) + scaled(LineHeight) + (Rows(group) * scaled(TileSize));
@@ -92,7 +98,7 @@ public sealed class DiagramInfoPane : GuiElement {
     Draw(_description, x, y);
     y += _description.Height + scaled(Gap);
     Draw(_label, x, y);
-    y += _label.Height;
+    y += LabelHeight;
 
     bool inside = Bounds.PointInside(api.Input.MouseX, api.Input.MouseY);
     double tile = scaled(TileSize);
@@ -117,10 +123,13 @@ public sealed class DiagramInfoPane : GuiElement {
           (int)(turn % group.Products[i].Count)
         ];
         _slot.Itemstack = shown;
-        api.Render.RenderItemstackToGui(
+        SlotStack.Draw(
+          api,
           _slot,
-          tx + (slot / 2),
-          ty + (slot / 2),
+          tx,
+          ty,
+          slot,
+          slot,
           100,
           (float)scaled(GuiElementPassiveItemSlot.unscaledItemSize),
           ColorUtil.WhiteArgb,
@@ -133,6 +142,8 @@ public sealed class DiagramInfoPane : GuiElement {
     }
     api.Render.PopScissor();
   }
+
+  private double LabelHeight => Label.Length > 0 ? _label!.Height : 0;
 
   private static int Rows(DiagramMakesGroup group) =>
     (group.Products.Count + Columns - 1) / Columns;

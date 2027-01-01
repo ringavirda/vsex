@@ -1,0 +1,180 @@
+[
+  {
+    "block": "iiex:forming-shear-n",
+    "tree": {
+      "posx:int": 5383,
+      "posy:int": 4,
+      "posz:int": 4103,
+      "blockCode:string": "iiex:forming-shear-n",
+      "ff_portsOff:intarray": [],
+      "ff_peersOff:intarray": [],
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, 0],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "wildcards": {},
+      "currentStage:int": 0,
+      "currentStageName:string": "frame",
+      "inventory": {
+        "qslots:int": 2,
+        "slots": {}
+      },
+      "benchRemaining:float": 0.0,
+      "benchRunSpeed:float": 0.0,
+      "shearSkip:bool": false,
+      "shearCut:bool": false,
+      "shearTempC:float": 0.0,
+      "shearGauge:float": 0.0,
+      "shearWidth:float": 0.0,
+      "shearStrokesOf:int": 1,
+      "shearStrokesDone:int": 0,
+      "shearWaiting:bool": false,
+      "shearBeltSlips:bool": false
+    }
+  },
+  {
+    "block": "iiex:forming-shear-n",
+    "tree": {
+      "posx:int": 5383,
+      "posy:int": 4,
+      "posz:int": 4103,
+      "blockCode:string": "iiex:forming-shear-n",
+      "ff_portsOff:intarray": [0, 0, 0],
+      "ff_peersOff:intarray": [],
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, 0],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "wildcards": {},
+      "currentStage:int": 1,
+      "currentStageName:string": "shafts",
+      "inventory": {
+        "qslots:int": 2,
+        "slots": {}
+      },
+      "benchRemaining:float": 0.0,
+      "benchRunSpeed:float": 0.0,
+      "shearSkip:bool": false,
+      "shearCut:bool": false,
+      "shearTempC:float": 0.0,
+      "shearGauge:float": 0.0,
+      "shearWidth:float": 0.0,
+      "shearStrokesOf:int": 1,
+      "shearStrokesDone:int": 0,
+      "shearWaiting:bool": false,
+      "shearBeltSlips:bool": false
+    }
+  },
+  {
+    "block": "iiex:forming-shear-n",
+    "beside": {
+      "0 0 1": "iiex:mpenergy-shaft-main-ns"
+    },
+    "tree": {
+      "posx:int": 4525,
+      "posy:int": 5,
+      "posz:int": 4095,
+      "blockCode:string": "iiex:forming-shear-n",
+      "ff_portsOff:intarray": [0, 0, 0],
+      "ff_peersOff:intarray": [0, 0, 4],
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, 0],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "wildcards": {},
+      "currentStage:int": 2,
+      "currentStageName:string": "cutter",
+      "inventory": {
+        "qslots:int": 2,
+        "slots": {
+          "0:itemstack": {
+            "item": "iiex:shearblade-steel",
+            "size": 1,
+            "attributes": {}
+          },
+          "1:itemstack": {
+            "item": "iiex:stock-pile4",
+            "size": 1,
+            "attributes": {
+              "temperature": {
+                "temperatureLastUpdate:double": 875.3320916328611,
+                "temperature:float": 847.9863
+              },
+              "stockForm:string": "pile4",
+              "stockThickness:float": 1.0,
+              "stockGap:float": 0.0,
+              "welded:bool": true,
+              "rollerFamily:string": "grooved",
+              "grade:int": 2
+            }
+          }
+        }
+      },
+      "benchRemaining:float": 6.21449,
+      "benchRunSpeed:float": 3.583836,
+      "shearSkip:bool": false,
+      "shearCut:bool": false,
+      "shearTempC:float": 1100.0,
+      "shearGauge:float": 1.0,
+      "shearWidth:float": 1.0,
+      "shearStrokesOf:int": 1,
+      "shearStrokesDone:int": 0,
+      "shearWaiting:bool": false,
+      "shearBeltSlips:bool": false
+    }
+  },
+  {
+    "block": "iiex:forming-shear-n",
+    "beside": {
+      "0 0 1": "iiex:mpenergy-shaft-main-ns"
+    },
+    "tree": {
+      "posx:int": 4525,
+      "posy:int": 5,
+      "posz:int": 4095,
+      "blockCode:string": "iiex:forming-shear-n",
+      "ff_portsOff:intarray": [0, 0, 0],
+      "ff_peersOff:intarray": [0, 0, 4],
+      "turnRun": {
+        "s0": {
+          "off:intarray": [0, 0, 0],
+          "sl:int": 0,
+          "r:float": 1.0
+        }
+      },
+      "wildcards": {},
+      "currentStage:int": 2,
+      "currentStageName:string": "cutter",
+      "inventory": {
+        "qslots:int": 2,
+        "slots": {
+          "0:itemstack": {
+            "item": "iiex:shearblade-steel",
+            "size": 1,
+            "attributes": {}
+          }
+        }
+      },
+      "benchRemaining:float": 0.0,
+      "benchRunSpeed:float": 2.7446425,
+      "shearSkip:bool": false,
+      "shearCut:bool": true,
+      "shearTempC:float": 1100.0,
+      "shearGauge:float": 1.0,
+      "shearWidth:float": 1.0,
+      "shearStrokesOf:int": 1,
+      "shearStrokesDone:int": 0,
+      "shearWaiting:bool": false,
+      "shearBeltSlips:bool": false
+    }
+  }
+]

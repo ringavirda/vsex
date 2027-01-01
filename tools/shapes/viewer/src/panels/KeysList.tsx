@@ -14,6 +14,7 @@ const KEYS: [string, string][] = [
   ["[ / ]", "layer down / up in the map"],
   ["F / Home", "frame the box or cell / frame the block"],
   ["M, C, B, G", "mesh mode, cut above layer, cell borders, move arrows"],
+  ["A", "edit boxes or faces; in Faces a click turns a face on or off"],
   ["Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z", "undo, redo"],
   ["Ctrl+S", "save"],
   ["?", "this list"],

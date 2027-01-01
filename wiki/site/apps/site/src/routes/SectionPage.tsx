@@ -47,21 +47,18 @@ export function LibraryPage({ prefix }: { prefix: string }) {
   return <SectionPage section="library" slug={`${prefix}${params.slug ?? params.id ?? ""}`} />;
 }
 
-// The sidebar of a planned mod's page: the planned mods, then the keys under their heading.
+// The sidebar of a planned mod's page: the planned mods under their heading.
 function plannedNav(section: Section): NavNode[] | undefined {
   const planned = plannedMods(section);
   if (planned.length === 0) return undefined;
-  const entry = (slug: string, title: string): NavNode => ({ slug, title, children: [] });
-  return [
-    { title: STRINGS.planned.title, children: planned.map((page) => entry(page.slug, page.title)) },
-    { title: STRINGS.planned.later, children: keys(section).map((key) => entry(key, index(section, key)?.title ?? key)) }
-  ];
+  const children = planned.map((page): NavNode => ({ slug: page.slug, title: page.title, children: [] }));
+  return [{ title: STRINGS.planned.title, children }];
 }
 
 // A page of the section itself rather than of one key (the current mods'
 // recent changes, their changelog, a Library book or note). The sidebar lists
 // the section's pages, then its keys; a section with its own nav shows that
-// instead and no keys, and a planned mod's page groups both.
+// instead and no keys, and a planned mod's page the planned mods.
 export function SectionPage({ section, slug }: { section: Section; slug: string }) {
   const pages = sectionPages(section);
   const nav = sectionNav(section) ?? plannedNav(section);

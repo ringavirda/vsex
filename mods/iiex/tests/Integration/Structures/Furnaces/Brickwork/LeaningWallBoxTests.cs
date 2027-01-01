@@ -137,6 +137,8 @@ public class LeaningWallBoxTests : IClassFixture<LinedBrickTests.Loaded> {
       }
     )
       Set("iiex:bandedbrick-plain-red", at.AddCopy(face));
+    // A course's last strapped brick keeps its strap, so a second one holds the band.
+    Set("iiex:bandedbrick-face-red-n", at.AddCopy(BlockFacing.WEST, 2));
     BlockPos before = at.NorthCopy();
 
     Set("game:refractorybricks-good-tier2", before);

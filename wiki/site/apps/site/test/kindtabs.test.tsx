@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import type { NavNode, PageIndex } from "@exwiki/content";
 import { routes } from "../src/App.js";
@@ -62,8 +62,7 @@ const guided: PageIndex = {
     ...iiex.pages,
     page("guide/ore", "Ore", "guide"),
     page("guide/blastfurnace", "Furnace", "guide"),
-    page("guide/faults", "Faults", "guide"),
-    page("Blast-furnace-plant", "Plant", "wiki")
+    page("guide/faults", "Faults", "guide")
   ]
 };
 
@@ -123,20 +122,19 @@ describe("Tabs of a key with a page table", () => {
     expect(links.filter((link) => link.hasAttribute("aria-current"))).toEqual([links[4]]);
   });
 
-  // Fails if a goal starts closed, the count restarts at a goal, or the plant page is not under its furnace's goal.
-  it("lists the guide's steps by goal, all open and numbered through, with the plant page", () => {
+  // Fails if a goal that doesn't hold the page starts open, or the count restarts at a goal.
+  it("lists the guide's steps by goal, the page's own goal open, numbered through", () => {
     open("/current/iiex/guide/ore/", guided);
 
     const sidebar = screen.getByRole("navigation", { name: "Wiki pages" });
-    expect(sidebar).toHaveClass("guide-sidebar");
-    for (const goal of ["Prepare", "Smelt"]) {
-      expect(within(sidebar).getByRole("button", { name: goal })).toHaveAttribute("aria-expanded", "true");
-    }
+    expect(within(sidebar).getByRole("button", { name: "Prepare" })).toHaveAttribute("aria-expanded", "true");
+    const smelt = within(sidebar).getByRole("button", { name: "Smelt" });
+    expect(smelt).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(smelt);
     expect([...sidebar.querySelectorAll("li a")].map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
       ["1. Ore", "/current/iiex/guide/ore/"],
       ["2. Furnace", "/current/iiex/guide/blastfurnace/"],
-      ["3. Faults", "/current/iiex/guide/faults/"],
-      ["Plant", "/current/iiex/Blast-furnace-plant/"]
+      ["3. Faults", "/current/iiex/guide/faults/"]
     ]);
     expect(keyTabs().querySelector('[aria-current="page"]')).toHaveTextContent("Guide");
   });

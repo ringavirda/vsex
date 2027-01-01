@@ -31,7 +31,16 @@ internal sealed class CompleteStep : ScenarioStep {
   ) {
     var o = (JObject)step.Body;
     BlockPos cell = ctx.Position(step, SetupPositionOf(step), "of");
-    foreach (bool wait in Complete(ctx, cell, o["to"], o["materials"], report))
+    foreach (
+      bool wait in Complete(
+        ctx,
+        cell,
+        o["to"],
+        o["materials"],
+        report,
+        (string?)o["refit"]
+      )
+    )
       yield return wait;
   }
 
@@ -44,6 +53,8 @@ internal sealed class CompleteStep : ScenarioStep {
   /// <param name="to">The stage to stop at, or "all" or null for the last. Below the last, a
   /// multiblock gets only its construction stages: no cell is raised and no completion waited for.</param>
   /// <param name="materials">The variant each stored wildcard key is supplied in, or null.</param>
+  /// <param name="refit">The refit to build once the block is whole, which <paramref name="to"/> then
+  /// counts the stages of; null for the block alone.</param>
   /// <exception cref="StepFailure">The block has neither part, a stage needs the scenario player
   /// that is not there, or a part does not complete.</exception>
   public static IEnumerable<bool> Complete(
@@ -51,10 +62,39 @@ internal sealed class CompleteStep : ScenarioStep {
     BlockPos cell,
     JToken? to,
     JToken? materials,
-    StepReport report
+    StepReport report,
+    string? refit = null
   ) {
     BlockEntity? entity = ctx.Setup.BlockEntityAt(cell);
     var construction = entity?.GetBehavior<ExRightClickConstructable>();
+    if (refit != null) {
+      ExRefit wanted;
+      try {
+        wanted = SetupConstruction.Refit(
+          refit,
+          construction?.Refits ?? [],
+          $"{entity?.Block?.Code} at {FailureDetail.Cell(cell)}"
+        );
+      } catch (SetupFileException e) {
+        throw new StepFailure(e.Message, Suspect.Scenario, e);
+      }
+      int target = ConstructionWalk.Target(to, wanted);
+      foreach (bool wait in Complete(ctx, cell, null, materials, report))
+        yield return wait;
+      foreach (
+        bool wait in ConstructionWalk.WalkRefit(
+          ctx,
+          cell,
+          construction!,
+          wanted,
+          target,
+          materials,
+          report
+        )
+      )
+        yield return wait;
+      yield break;
+    }
     var structure = entity as BlockEntityMultiblockStructure;
     if (structure == null && construction == null)
       throw new StepFailure(

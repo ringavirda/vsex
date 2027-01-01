@@ -197,6 +197,12 @@ public class BlockEntityLedger : BlockEntityCandleCounter {
       case LedgerOutcome.Denied:
         Refuse(player, LedgerRights.Refusal(verb));
         break;
+      case LedgerOutcome.ManyHeads:
+        Refuse(player, "iiex-ledger-manyproducts");
+        break;
+      case LedgerOutcome.ManyChoices:
+        Refuse(player, "iiex-ledger-manychoices");
+        break;
     }
   }
 

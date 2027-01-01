@@ -1,1 +1,3 @@
-Shingling bloom is the Puddled Ball on the anvil while the helve beats it into a Shingled Bloom: the ball lies as a lump on the pad and every blow moves it toward the bloom's 2 by 5 shape, so the metal recovered exactly matches the finished bloom. It stays hot-workable only - a ball that cools below half its melting point on the way to the anvil has to go back in the fire rather than being hammered cold.
+This is a puddled ball on the anvil while the helve hammer beats it into a shingled bloom. Each blow brings it closer to the shape of the bloom, and you lose no iron on the way.
+
+The ball has to stay at 750 C or more. If it cools below that, take it off, heat it and lay it on again.

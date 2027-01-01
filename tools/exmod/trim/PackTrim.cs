@@ -55,6 +55,10 @@ public static partial class PackTrim {
   )]
   private static partial Regex NameKey();
 
+  // These keys name a code or a material and go with it, whatever code completes them.
+  [GeneratedRegex("^(?:diagramdesc|rcc-ingredient|metal)-")]
+  private static partial Regex Follows();
+
   [GeneratedRegex(@"\{[^}]*\}")]
   private static partial Regex Placeholder();
 
@@ -64,6 +68,10 @@ public static partial class PackTrim {
 
   [GeneratedRegex(@"\$""([^""\n]*\{[^""\n]*)""")]
   private static partial Regex Interpolated();
+
+  // A key named through the constants generated from the language file.
+  [GeneratedRegex(@"\b(\w+Lang)\s*\.\s*(\w+)")]
+  private static partial Regex Constant();
 
   [GeneratedRegex(
     @"IEx(?:Block|Item)Def(?:Provider|Decorator)|IExDefinitionContributor"
@@ -289,6 +297,7 @@ public static partial class PackTrim {
 
     // A def provider's or decorator's literals build defs; only a load among them is a use.
     var literals = new Dictionary<string, string>(StringComparer.Ordinal);
+    Dictionary<string, string> constants = LangConstants(mod);
     foreach (string source in sources)
       foreach (
         string file in Directory.EnumerateFiles(
@@ -305,13 +314,21 @@ public static partial class PackTrim {
           continue;
         string code = File.ReadAllText(file);
         bool provider = Provider().IsMatch(code);
+        string from = Path.GetRelativePath(source, file).Replace('\\', '/');
         foreach (SourceLiteral l in SourceLiterals.In(file, code))
           foreach (string value in Values(l))
             if (!provider || Load().IsMatch(value))
-              literals.TryAdd(
-                value,
-                Path.GetRelativePath(source, file).Replace('\\', '/')
-              );
+              literals.TryAdd(value, from);
+        if (provider)
+          continue;
+        foreach (Match m in Constant().Matches(code))
+          if (
+            constants.TryGetValue(
+              m.Groups[1].Value + "." + m.Groups[2].Value,
+              out string? key
+            )
+          )
+            literals.TryAdd(key, from);
       }
 
     var index = new Index(named);
@@ -443,6 +460,10 @@ public static partial class PackTrim {
 
     var lines = new List<string>();
     var stringLiterals = literals.Keys.ToHashSet(StringComparer.Ordinal);
+    string[] heads =
+    [
+      .. stringLiterals.Where(l => l.EndsWith('-') && l.Contains(':')),
+    ];
     // What a key's tail can name: a code without its domain, or a variant state.
     shippedStates.UnionWith(shippedCodes.Select(Unqualified));
     withheldStates.UnionWith(withheldCodes.Select(Unqualified));
@@ -470,6 +491,7 @@ public static partial class PackTrim {
               shipped,
               withheld,
               stringLiterals,
+              heads,
               shippedCodes,
               withheldCodes,
               shippedStates,
@@ -620,9 +642,8 @@ public static partial class PackTrim {
     return resolved;
   }
 
-  // The file without what only its withheld codes use: group states, skip wildcards and ByType
-  // entries. Null when there is nothing to take out, or with `doubt` set when the file cannot be
-  // cut without changing what loads.
+  // The file without the group states, skip wildcards and ByType entries only its withheld codes use.
+  // Null when nothing goes, or with `doubt` set when a cut would change what loads.
   private static JObject? Cut(
     JObject root,
     string domain,
@@ -800,6 +821,19 @@ public static partial class PackTrim {
     return [Placeholder().Replace(whole.Groups[1].Value, "*")];
   }
 
+  // The keys of the mod's generated `{Domain}Lang` classes, by class and constant.
+  private static Dictionary<string, string> LangConstants(Assembly mod) =>
+    mod.GetTypes()
+      .Where(t => t.Name.EndsWith("Lang", StringComparison.Ordinal))
+      .SelectMany(t => t.GetFields())
+      .Where(f => f.IsLiteral && f.FieldType == typeof(string))
+      .GroupBy(f => f.DeclaringType!.Name + "." + f.Name)
+      .ToDictionary(
+        g => g.Key,
+        g => (string)g.First().GetRawConstantValue()!,
+        StringComparer.Ordinal
+      );
+
   // A table of names by key: a language file, or exlib's per-language metal names.
   private static bool Table(Asset f) =>
     f.Folder == "lang"
@@ -925,6 +959,7 @@ public static partial class PackTrim {
     HashSet<string> shipped,
     HashSet<string> withheld,
     HashSet<string> literals,
+    string[] heads,
     HashSet<string> shippedCodes,
     HashSet<string> withheldCodes,
     HashSet<string> shippedTails,
@@ -948,6 +983,17 @@ public static partial class PackTrim {
       || set.Contains(bare)
       || domains.Any(d => set.Contains(d + ":" + bare));
     if (Uses(shipped) || Uses(literals))
+      return false;
+    // Code completes the key from a head it states.
+    if (
+      !Follows().IsMatch(bare)
+      && heads.Any(h =>
+        key.StartsWith(h, StringComparison.Ordinal)
+        || domains.Any(d =>
+          (d + ":" + bare).StartsWith(h, StringComparison.Ordinal)
+        )
+      )
+    )
       return false;
     // A reader that builds the key from a code or a variant state.
     int hyphen = bare.IndexOf('-');

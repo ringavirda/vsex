@@ -57,14 +57,19 @@ public class BlockSandStation
   ) {
     BlockPos[] cells = [pos, .. FootprintCells(pos).Select(c => c.Pos)];
     var spills = MoltenSpill.LiquidAt(world, cells);
-    Station(world, pos)?.ShakeOutOnBreak();
+    ItemStack[] castings = Station(world, pos)?.BreakHarvest() ?? [];
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    foreach (ItemStack stack in castings)
+      world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.6, 0.5));
     int lowest = cells.Min(c => c.Y);
     MoltenSpill.Land(
       world,
       spills.Select(s =>
         (new BlockPos(s.Pos.X, lowest, s.Pos.Z, s.Pos.dimension), s.Charge)
-      )
+      ),
+      byPlayer?.PlayerUID ?? ""
     );
   }
 

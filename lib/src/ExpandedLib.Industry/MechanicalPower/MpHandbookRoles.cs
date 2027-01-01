@@ -51,7 +51,7 @@ internal static class MpHandbookRoles {
         drives ? ExlibLang.HandbookDrives : ExlibLang.HandbookDrivenby,
         [
           .. partners
-            .GroupBy(stack => stack.GetName())
+            .GroupBy(ForeignAsk.NameOf)
             .Select(named =>
               new HandbookPart[] { new StackPart([.. named], named.Key) }
             ),

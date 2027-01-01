@@ -1,0 +1,1 @@
+Most of the machines in this mod are bolted together, so you'll need bolts for nearly everything you build. You make them in two steps. First you make bolt blanks, which don't have a thread yet, and then you cut the thread, which turns them into bolts and nuts.

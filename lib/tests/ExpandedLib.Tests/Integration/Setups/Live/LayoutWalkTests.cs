@@ -1,9 +1,15 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using ExpandedLib.Blocks;
 using ExpandedLib.DevTools;
 using ExpandedLib.Networks;
 using ExpandedLib.Scenarios;
+using ExpandedLib.Structures;
 using ExpandedLib.Testing;
+using ExpandedLib.Tests.Setups;
 using NSubstitute;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -228,6 +234,105 @@ public class LayoutWalkTests {
       Walk(fixture, layout)
     );
     Assert.Contains("needs the scenario player", failure.Message);
+  }
+
+  // A fixture's blocks, its construction clicked by hand for a scenario player that only stands.
+  private static LiveFixture Building(
+    string folder,
+    Action<TestWorld> items,
+    Action<TestWorld> classes,
+    out List<string> clicks
+  ) {
+    var fixture = new LiveFixture();
+    classes(fixture.Test);
+    fixture.Test.LoadAssets([folder]);
+    items(fixture.Test);
+    clicks = fixture.HandClicks();
+    fixture.Context.Player = (ScenarioPlayer)
+      RuntimeHelpers.GetUninitializedObject(typeof(ScenarioPlayer));
+    return fixture;
+  }
+
+  private static ExRightClickConstructable Built(LiveFixture fixture) =>
+    fixture
+      .Test.GetBlockEntity(LiveFixture.Origin)!
+      .GetBehavior<ExRightClickConstructable>()!;
+
+  // Fails when an entry's complete is built past its stage, or its materials are not passed on.
+  [Fact]
+  public void A_drawn_block_is_built_to_its_stage_in_its_materials() {
+    LiveFixture fixture = Building(
+      Path.Combine(
+        RepoPaths.Root,
+        "lib",
+        "tests",
+        "ExpandedLib.Tests",
+        "Data",
+        "Setups",
+        "SetupBuild"
+      ),
+      world => {
+        foreach (string wood in new[] { "oak", "birch" }) {
+          Item plank = world.RegisterItem($"game:plank-{wood}");
+          plank.VariantStrict["wood"] = wood;
+          plank.Variant = new(plank.VariantStrict);
+        }
+      },
+      world =>
+        world
+          .RegisterClass(
+            "ExRightClickConstructable",
+            typeof(ExRightClickConstructable)
+          )
+          .RegisterClass(
+            "BlockEntityInteract",
+            typeof(BlockBehaviorBlockEntityInteract)
+          )
+          .RegisterClass("SetupFrame", typeof(Setups.SetupFrame)),
+      out List<string> clicks
+    );
+
+    Walk(
+      fixture,
+      Drawing(
+        """
+        { legend: { "F": { "code": "setupbuild:keyframe", "complete": 1,
+              "materials": { "wood": "birch" } } },
+          layers: { "0": ["F"] } }
+        """
+      )
+    );
+
+    Assert.Equal(["1 plank-birch"], clicks);
+    Assert.Equal(1, Built(fixture).Construction.CurrentCompletedStage);
+  }
+
+  // Fails when an entry's refit is not passed on, so its complete counts the base's stages.
+  [Fact]
+  public void A_drawn_machine_is_built_and_its_refit_to_its_stage() {
+    LiveFixture fixture = Building(
+      SetupRefitTests.Fixture,
+      SetupRefitTests.Items,
+      SetupRefitTests.Classes,
+      out List<string> clicks
+    );
+
+    Walk(
+      fixture,
+      Drawing(
+        """
+        { legend: { "H": { "id": "host", "code": "setuprefit:hearth", "complete": 1,
+              "refit": "setuprefit:hood" }, "h": { "cells": "host" } },
+          layers: { "0": ["Hh"] } }
+        """
+      )
+    );
+
+    Assert.Equal(
+      ["2 stick", "1 diagram-hood", "1 wrench-iron, 3 plate"],
+      clicks
+    );
+    Assert.Equal(1, Built(fixture).RefitStagesBuilt("setuprefit:hood"));
   }
 
   // Fails when a run is laid without the scenario player.

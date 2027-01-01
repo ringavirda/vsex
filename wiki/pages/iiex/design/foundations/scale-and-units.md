@@ -6,85 +6,59 @@ order: 1
 
 # Scale and units
 
-Most players never need to know how big a block is or how much iron an ingot holds. The mod does, because a machine drawn at a period size and a furnace rated from a period book only make sense on a stated scale. This page sets out that scale: what a block, a voxel and a unit are in the world's terms, how metal is measured from a drawn shape, and how game time relates to real time.
+You can play the whole mod without knowing how big a block is or how much iron there is in an ingot. We had to know both before the first machine was drawn, because a water wheel taken from an old book needs a size in blocks, and a casting needs a weight. This page is about the scale we settled on, and why most of it is the base game's own.
 
-## Reading the figures
+Where a figure here isn't in the game's files, it is plain arithmetic on the ones that are.
 
-Metal is counted in units (u), and 100 u is one vanilla ingot. A voxel is the smallest cube a shape is drawn in, and a volume is given in cubic voxels. "Worked out" marks arithmetic on the figures given here, where the source does not state the result. "Proposed" marks a design not yet in the game.
+## A block is a metre
 
-## Block, voxel and unit
+We read a block as a metre. The base game nearly says so itself: the player's eyes are 1.7 blocks above the ground, which is right for a grown person if a block is a metre. Items and machines are drawn on a grid of 16 steps to a block, and one such step, a voxel, is then 6.25 cm.
 
-| Measure | On the game's grid | In the world |
-|---|---|---|
-| **Block** | 16 voxels an edge, 4096 cubic voxels | 1 m an edge |
-| **Voxel** | 1/16 of a block edge | 6.25 cm an edge, worked out |
-| **Unit** | 0.4 of a cubic voxel, by the rule below | 98 cm^3, 0.70 kg of iron, worked out |
-| **Ingot** | 100 u | - |
-| **Player** | - | 1.85 m tall, eyes at 1.7 m, the game's own figures |
+That one decision fixes the size of every machine in the mod. They are drawn at the size the real ones had, to the nearest voxel, and that's why so many of them are built in place from parts instead of being carried home as one block. The breast wheel is five blocks across because a small iron wheel really was about five metres, and you have to look up at it.
 
-The mod reads a block as a metre, and a machine is drawn at the period size of its duty on that reading. A part's edges in the shape file are voxel edges, so multiplying an element's three sides gives its volume directly. A vanilla ingot is drawn 3 x 2 x 7 voxels, which is about 19 cm wide, 12.5 cm high and 44 cm long, worked out: a far bigger bar than it looks in the hand. A unit is 0.4 of a 244 cm^3 cubic voxel, so 98 cm^3, and at cast iron's ordinary density of about 7.2 g/cm^3 that is 0.70 kg, worked out. The [Vanilla against reality](vanilla-against-reality.md) page reckons its masses with that figure.
+## The metal in a part
 
-## The rule: 2.5 u per voxel
+The game counts metal in units and an ingot is 100 of them, but it never says how much metal a unit is. We measured it from the base game's own items, by counting the voxels they are drawn with:
 
-One cubic voxel of drawn metal is 2.5 u. The rule belongs to the design page Density rule, and it is where the mod's metal masses come from: a part's solid volume is measured, multiplied by 2.5, and rounded to a value that divides cleanly through the forms it is cut into. It takes no account of the metal, so cast iron and wrought iron of the same volume are the same number of units. It is applied by hand when a part is designed, and no mass is generated from a shape.
-
-The number is measured off the base game's own items.
-
-| Vanilla item | Drawn size in voxels | Cubic voxels | Mass | u per cubic voxel |
+| Vanilla item | Size in voxels | Volume in voxels | Metal in units | Units in a voxel |
 |---|---|---|---|---|
-| **Ingot** | 3 x 2 x 7 | 42 | 100 u | 2.381 |
-| **Rod** | 10 x 2 x 2 | 40 | 100 u | 2.500 |
-| **Plate** | 9 x 1 x 9 | 81 | 200 u | 2.469 |
+| **Ingot** | 3 x 2 x 7 | 42 | 100 | 2.38 |
+| **Rod** | 10 x 2 x 2 | 40 | 100 | 2.50 |
+| **Plate** | 9 x 1 x 9 | 81 | 200 | 2.47 |
 
-The three items average 2.450 u a cubic voxel, so vanilla holds very nearly one density without ever stating it. The masses are vanilla's too. The tool molds take 100, 200 or 900 u, on the ingot's scale. The rod's smithing plan is 40 voxels, inside one ingot's 42, so it costs one ingot; the plate's plan is 81, past 42, so it costs two.
+The three come out so close to each other that the base game has, in effect, one density for metal without ever naming it. We rounded it to **2.5 units a voxel** and use it for the parts we draw. A rod then has exactly the 100 units it has in vanilla, and a cast part costs you as much iron as you can see in it. When the castings of a wheel empty your ladle, it's because the wheel is that big. Cast iron and wrought iron are counted alike, so a part costs the same units whichever of the two it is made of.
 
-The mod rounds the mean up to 2.5 for two reasons beyond its staying inside the range of those three items. A rod drawn at vanilla's own size comes out at exactly 100 u, so a rolled rod and a smithed one are the same amount of iron. And 2.5 divides: a pig of 30 cubic voxels breaks into chunks of 10 and bits of 2, which are 75, 25 and 5 u, where 2.450 would leave fractions at every step.
+Some items get a rounder number instead. The pig, the rough bar that a blast furnace is tapped into, has 156 voxels in its drawing, which would be 390 units. It counts as 75, because a pig has to break up without leaving odd scraps, and 75 units are exactly three chunks of 25.
 
-### The smithing grid
+## What a unit weighs
 
-The anvil keeps vanilla's own measure. An ingot lays 42 voxels on the grid for its 100 u, so a voxel of smithing work is 100/42 = 2.38 u, a little under the rule's 2.5. Proposed: a bar is drawn at 20 cubic voxels, which is 50 u by the rule, and lays 21 voxels on the anvil, which is 50 u by the grid, so a bar is exactly half an ingot on either measure.
+A voxel is 6.25 cm on each side, so a unit of metal is about 98 cubic centimetres, or 0.7 kg of iron. An ingot is then about 70 kg. Nobody could carry a stack of those, but it follows from the size the base game draws its ingot at. It only matters when you compare the game with an old book, which is what the page [Vanilla against reality](vanilla-against-reality.md) does.
 
-### Brick
+## Game time and real time
 
-Brick follows the base game's block recipes, not the metal rule.
+A game day lasts 48 real minutes unless the server changes it, so a game hour is two real minutes. Furnace rates on these pages are given for a game hour.
 
-| Vanilla recipe | Blocks made | Cubic voxels a brick, worked out |
+| In the game | On your clock | What takes that long |
 |---|---|---|
-| **8 burned bricks and a mortar** | 4 fired clay brick blocks | 2048 |
-| **8 fired refractory bricks and a mortar** | 2 refractory brick blocks | 1024 |
+| **1 hour** | 2 minutes | the hour that furnace rates are given for |
+| **10 hours** | 20 minutes | one heat of a vanilla bloomery |
+| **12 hours** | 24 minutes | a vanilla coal pile turning into coke |
+| **18 hours** | 36 minutes | a vanilla charcoal pit |
+| **1 day** | 48 minutes | |
 
-A refractory block takes twice the brick of a fired one. Proposed: a machine's masonry costs brick at these rates for the volume of brick its drawing shows, so a wall costs what the same volume costs laid as vanilla blocks.
+This leaves a question about the blast. A blast furnace burns the air it is blown, and the pipe shows that air in litres a second, as a real blast main would have carried it. If the furnace burned it by your clock, an hour's work would take an hour of your evening. So the flow you read stays real, and the furnace does the work of a real hour in each game hour, thirty times faster than you see the air go by.
 
-## Time
+## The units you see
 
-The default day lasts 48 real minutes. The game's time speed of 60 alone would give 24, and its calendar speed multiplier of 0.5 doubles that. Every real time on this page is at the default day.
-
-| Game time | Real time, worked out | Where it appears |
+| What | How it is shown | What it means |
 |---|---|---|
-| **1 game minute** | 2 seconds | - |
-| **15 game minutes** | 30 seconds | The grace a disrupted furnace gets before going out, where it has one |
-| **1 game hour** | 2 minutes | The hour furnace rates are stated in |
-| **1.67 game hours** | 3.3 minutes | Proposed: one 2-unit course of a furnace's fuel bed burning away |
-| **10 game hours** | 20 minutes | A vanilla bloomery's heat |
-| **12 game hours** | 24 minutes | A vanilla coal pile's bake into coke, and the coke oven's |
-| **1 game day** | 48 minutes | 24 game hours |
+| **Metal** | units | 100 units are one ingot |
+| **Air in a pipe** | L/s | litres a second |
+| **Pressure in a pipe** | atm | measured from the air outside, so 0 is no pressure and 1 atm is one atmosphere more than outside |
+| **Heat** | C | degrees Celsius |
 
-The units of a fuel bed in this table count pieces of fuel and are not units of metal. One game hour is two real minutes, so a figure in game hours doubles to real minutes.
+Pressure is counted from the open air because that is what the gauge on a real boiler or blast main showed. It also makes the numbers easy to judge: a blast furnace on charcoal with one tub blast machine shows about 0.018 atm, and a riveted pipe bursts at 2.5 atm, so your blast pipe is nowhere near its limit.
 
-A long process, such as a bake, a smelt, a soak or cooling, counts calendar time as vanilla's ovens do, so sleeping or `/time add` moves it along. Real time is kept only where game time is unreasonable, and the page of each such case says so. A machine coupled to a network keeps real ticks and fast-forwards the game time its ticks did not cover. A machine tool is the exception: it credits game time tick by tick while its chunk is loaded and fast-forwards nothing.
+## Steam
 
-### The machine second
-
-A game hour is 120 machine seconds, the tick-by-tick clock a running machine counts in. A game hour runs a period hour's work, 3600 seconds of it, on the air one machine second carries. A furnace then burns 30 times a period second's fuel in each machine second, since 3600 / 120 = 30, while its air stays at the real figure. How that factor is used is on the Foundations page about scaling from the sources.
-
-## Other units
-
-| Quantity | Unit | Notes |
-|---|---|---|
-| **Fluid and gas volume** | litres (L) | Used everywhere for fluids |
-| **Flow** | L/s | Steam and water |
-| **Water to steam** | 1 : 16 | 1 L of water boils to 16 L of steam |
-| **Temperature** | C | - |
-| **Pressure** | atm | Absolute, with 1 atm the open air. Proposed: gauge, with 0 the open air, on the physical pipe model |
-
-These are the units the mod's design pages use. A pressure on a page is absolute unless that page says it belongs to the proposed pipe model.
+Steam isn't in the mod yet, and in this version pipes only carry air. When it comes, it will behave as real steam does: a litre of water boils into about 1,700 litres of steam at the pressure of the open air. A boiler will then need little water for a great deal of steam, and steam that is cooled back into water will leave almost nothing behind but empty space. That emptiness is what [Watt's engine](../explained/machines/watt-engine.md) worked by, so an engine in the game can only be true to it if the steam is.

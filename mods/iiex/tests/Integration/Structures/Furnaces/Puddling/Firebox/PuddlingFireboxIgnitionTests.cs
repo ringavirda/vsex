@@ -24,7 +24,8 @@ public class PuddlingFireboxIgnitionTests {
     EntityAgent Flame
   );
 
-  private static Stood Stand(bool cased = true) {
+  // Uncased, the stack foot is laid in plain brick unless footLaid is false.
+  private static Stood Stand(bool cased = true, bool footLaid = true) {
     var furnace = new BlockEntityPuddlingFurnace();
     StructureRig rig = FurnaceLayoutRig.Stand(
       furnace,
@@ -34,6 +35,8 @@ public class PuddlingFireboxIgnitionTests {
       "north"
     );
     LoadFireboxes(rig, furnace, 9, lit: false, cased: cased);
+    if (!cased && footLaid)
+      CasingRig.SeatFoot(rig.World, furnace, false);
     BlockPos part = rig
       .Cells.Single(c => c.Wanted.StartsWith("iiex:furnace-puddlingfirebox"))
       .Pos;
@@ -136,6 +139,19 @@ public class PuddlingFireboxIgnitionTests {
         Arg.Any<string>(),
         Arg.Any<object[]>()
       );
+  }
+
+  // Fails when the casing is named while a brick of the foot is missing (mutant: the FootLaid gate moved below the
+  // casing's).
+  [Fact]
+  public void A_furnace_lacking_foot_and_casing_names_the_foot_first() {
+    Stood s = Stand(cased: false, footLaid: false);
+
+    Assert.Equal(IgniteRefusals.FootBrick, s.Furnace.IgniteRefusal);
+
+    CasingRig.SeatFoot(s.Rig.World, s.Furnace, false);
+
+    Assert.Equal(IgniteRefusals.Casing, s.Furnace.IgniteRefusal);
   }
 
   // Fails when the refusal repeats at every step of the hold (mutant: FlameRefusal.Mark answers true).

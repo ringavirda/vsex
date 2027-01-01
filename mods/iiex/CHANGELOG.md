@@ -12,23 +12,100 @@ published as a separate mod: iiex does not carry its worlds, block entities or c
 machines already built keep working, nothing new can be built from the two, and their items are
 removed from inventories and chests. For an old world, wait or start a new one.
 
-## [Unreleased]
+## [0.8.0] - 2027-01-01
+
+Requires Expanded Library 0.10.0: update the two together, and the Bagge Blower to 1.1.0 if you have it. A world of 0.7.0
+opens in this version, but once it has saved the world, the world does not go back to 0.7.0, so make a copy before you
+update.
 
 ### Added
 
-- The puddling furnace stands on either hand: sprint + right click turns the hearth, firebox or roof to the other, and the parts placed after it follow.
+- **The smoke stack, a brick chimney that draws the air through your hollow fires, so they no longer need a blower.** You build it on a floor of nine bricks, with three levels of brick round its intake and above them 8 to 16 courses of eight bricks, each held by one band, small band, hoop or thin hoop. More courses pull harder, and you can add them while the fires burn. The banded and hooped courses step in as they go up, and a last course under small bands becomes the chimney head.
+- **The hollow fire takes a flue on its back.** Click a finished, cold and empty forge with the hollow fire flue diagram, then pay its three stages with a chisel, a trowel and a wrench. Joined to a smoke stack, the forge heats up to 950 C on coke without a blower, and its smoke goes up the chimney. The same tools take the flue off again and give back all but the fire clay.
+- **Brick flues lead the smoke from the forges to the stack.** The straight flue goes level or upright, and the flue junction is a brick frame open on all six sides, for corners and branches. You lay them like cast iron shafts, only with a trowel in your off hand: right click turns the flue, sneak and right click lays it, and the bottom of the screen says what it joins and which ends are open. To close a side of a junction, right click it with the trowel, and to open it again, right click it with a hammer. With Ctrl either of them works on the side opposite. It's free, and the last open side can't be closed.
+- **A flue has to be closed all along before the stack draws through it.** As long as one side leads nowhere, the forges on that flue get no draught, and their smoke comes out of the gap instead of the chimney. The block info of the forge, the flue and the stack tells you which block is open.
+- The smoke stack diagram makes the stack's intake and both flues at the vice bench. You can still make the flues in the crafting grid for the same price.
+- **The hollow fire has a cleaning opening with a small cast iron door.** You open and shut it with an empty hand. On a forge joined to a smoke stack the open door lets the draught in, and you shut it when you blow the fire with a blower. The door is poured with the frame casting, which now takes 630 units of iron instead of 515, and the frame stage takes 5 iron rods instead of 4.
+- **You can put out a hollow fire with a shovel and get its fuel back.** Hold left click on the fuel heap with a leaf lifted, or on the cleaning opening with its door open, and then the leaves can stay down. The fuel comes out one piece at a time, and the fire goes out with the last one.
+- The puddling furnace can be mirrored. Sprint and right click turns the hearth, the firebox or the roof you hold to the other hand, and the parts you place after it follow.
+- The handbook has a page on the smoke stack and its flues.
 
 ### Changed
 
+- **The shear is a lever shear now, and it cuts when you pull its hand lever.** It has a long cast lever with the jaw at one end, lifted by an eccentric behind two pairs of gears. Lay a piece on the rest beside the blades or on the block under the lower blade, then right click the hand lever behind the big one. A clutch takes hold for one cut and the hand lever goes back, so every cut needs its own pull. A right click takes a resting piece back. The blades are fitted and taken off at the head of the lever, over the lower blade.
+- A cut at the shear takes about a quarter of the work it took in 0.7.0, and the gears spread it over a longer turn, so a water wheel without a flywheel makes every cut, cold ones too. The four-bar pile at 1.25 is parted in one cut, without the second click. A server that never changed the shear's strength setting takes the new one.
+- The shear has a new bill: four castings, with the side frames and the lever new. Its frame takes 5 bundles of bolts, two iron rods and two turned rods; the shafts take seven plain bearings, a cast iron main shaft, two turned rods, two spur gears, two pinions and 2 bundles of bolts; the cutter takes the lever casting, a forged lever for the hand lever, an iron rod and a bundle of bolts. The shear blades are cut from one steel plate.
+- A shear built in 0.7.0 keeps working, with its blades and its stages. A piece that was under the blades is still there and is cut once the line turns, or comes out with the wrench.
+- **You need a trowel for the flues in a furnace's chimney too.** In 0.7.0 you set them with bare hands. A flue laid in 0.7.0 stays as it stands, and you finish a half-built chimney with the trowel.
+- With both leaves down and no air a hollow fire is damped: 600 C on coke, and its fuel lasts three times as long.
+- Brickwork of 3 or more bricks takes mortar now: the hollow fire, the ladle's lining and the cast pipe passthroughs. The hollow fire and the passthroughs have new grid patterns for it.
+- The lines under the crosshair are shorter and name the action alone, as in the base game: "Pull the lever" at the shear, "Fill the box" for the charging box.
+- You can no longer lay a block against a side of a machine's part that faces another part of the same machine, for example between the parts of the twin tub blower or the static ladle.
+- The workbench makes its masonry with the Craft button: the bed of the breast wheel, the brick bedding floor and the molten canal pieces. They no longer take a trowel or a hammer.
+- The drawing table's search also finds a diagram by what you make from it: type "sole plate" to see every diagram that has its pattern.
+- A pattern several machines need is on the diagram of each. The sole plate is also on the puddling furnace and drilling machine diagrams, the handwheel on the fittings, the coupling box on the wooden axle drive and the slide on the shaper. The boards for the sole plate and the slide lie in other squares than before.
+- Some diagrams moved in the drawing table's lists, so that each stands near the point where you first need it. The roller blank diagram is now under Forming.
+- The flask diagram now has all fourteen patterns of the long flask, for the drag and for the cope, so you draw one diagram instead of three. Their boards lie further apart on the bench than before.
+- The brass bush blank is on the bearing diagram, which is now the bearing and bush diagram. The main wall box is on the structural casting diagram, and the shaft blank is on the gear blank diagram, now the shaft and gear blank diagram, which stands under Power and shafting.
+- The diagrams these replace turn into the new ones in your world, wherever they lie.
+- The bedding floor diagram is under Furnaces, and the drawing table no longer lists a trade that has no diagrams.
+- Digging the bed out of a bedding floor with a shovel takes as long as digging gravel. In 0.7.0 it went about 13 times faster than that.
 - A pipe or a machine reads a pressure under 1 atm in kPa, as `5.2 kPa`. Imperial reads psi as before.
 - The handbook page on ore, lime and burden starts with where to find iron ore.
+- A finished furnace or smoke stack says so once when its last piece goes on, and again when you sneak, sprint and right click it with an empty hand.
 
 ### Fixed
 
+- **A stranger can no longer take the plate or key off your padlocked cast anvil.** They could also knock the key out. Working iron on the anvil stays open to anyone, and another player's reinforcement keeps the plate and key in as well.
+- **Candles can no longer be lit inside another player's claim from outside it.** This went for a drawing table, a ledger and an office table.
+- A shear that stopped after its cut tells you to wait for the stroke to end when you change its blades. It asked for a piece that was no longer in it.
+- The coal in a hollow fire glows for as long as the fire burns. With both leaves down it used to go black. The coal in a lit firebox glows from the start too, before the furnace is hot.
+- A twin tub blower on a weak drive, like a small windmill, blows evenly. It used to stall and race every few seconds, and the furnace or hollow fire on its main got its air in bursts.
+- A rolling mill that a heavy or cold piece stops says the rolls need more than the shaft gives, and tells you to lift the top roll. It used to say that the shaft wasn't turning and that the pass would go on by itself.
+- A cut on the lathe goes on for as long as you hold right click and look at the lathe. It used to stop when the turret moved out from under your crosshair, so you had to follow it.
+- The lathe, the drilling machine and the shaper say when cuttings of another metal are in the way, name them and tell you to clear them out. They used to say that the place for cuttings was full, though one curl lay there.
+- The lathe says at once why it won't cut. It used to show the cut at 0% until the tool had wound in.
+- The lathe, the drilling machine and the shaper say that the shaft is too weak for its load when the line is overloaded. They used to say that there was no drive.
+- A belly helve on a shaft that other machines already load to the full says the shaft is too weak, not that it isn't turning.
+- The handbook's Created by lists name every ingredient, boards and other parts of several kinds too, and say carved only where you work with a knife. They also say that a casting pattern is kept and how thick a rolled piece starts and ends.
+- The drawing table no longer lists diagrams that an older version had and this one doesn't, with a code for a name and a black picture.
+- The search field of the drawing table shows the whole letter: the tails of p and y were cut off.
+- A long part is cut off at the edge of its slot in the drawing table, the ledger and the workbench, where it lay over the slots beside it.
+- An overloaded breast wheel tells you to open the sluice further only when that is enough to carry the load.
+- The rolling mill, the shear and the belly helve write their torque in N*m, as the breast wheel and the shafts do.
+- A breast wheel that is still starting says it is gathering speed, and an overloaded one says whether opening its sluice will help.
+- The corner bricks the trowel closes in a furnace's lining no longer turn into banded bricks once the hearth is gone. Each corner gave a crowbar a wrought band nobody had paid for.
+- The core boxes of the tuyere and of the hollow fire's stand pipe, nozzle, tue iron and blast valve are cut on the same diagrams as their patterns, not on the cast pipe diagram.
+- The descriptions of ten diagrams name all the parts you can make from them, and the drilling machine's no longer names mitre wheels.
+- A stack of burden with no composition on it, such as one taken from the creative inventory, no longer swallows a charging box or any other item the player picks up. The item vanished and the stack grew by as many burden.
+- A hollow fire is drawn in the brick each of its stages was paid with, the leaves' lining too.
+- The hollow fire's hint for lighting it says to hold.
+- A cupola or a puddling furnace knows at once that a course was laid, broken, ironed or stripped.
+- The puddling furnace names the stack foot behind the hearth when only that lacks casing plates or buckstays, or when a brick of it is missing or of the wrong kind.
+- A band on the base of a smoke stack straps every brick beside the intake and the flues, and the banded base counts as finished.
+- A band straps every brick of a course that has a gap one brick wide, and a brick laid back into a banded course takes its strap again.
+- A banded or hooped course gives its iron back once when you break it brick by brick or blow it up. A course that falls into pieces keeps the iron on the largest one. When a brick, a pipe passthrough or a furnace part makes one course of two, the spare iron drops.
+- A brick with a band or a hoop on it counts wherever the same brick counts bare. A band on the foot of a finished puddling furnace used to make it read 7 blocks missing. When the casing goes over a banded foot, the band drops.
+- A click that pays a stage is taken anywhere on an unfinished hollow fire, puddling hearth, cupola or blast furnace hearth.
+- A furnace top, a static ladle or a ladle support stays where its ghost showed it, also when a block stands in the cell across the face you clicked. It used to appear and then turn out not to be there.
+- A finished machine can be reinforced with a plain right click on any part of it. With the plumb and square or a padlock in hand, some machines used to take the click for themselves.
+- The pressure of an air pipe that feeds a furnace no longer jumps to the blower's highest pressure and back every second.
+- A reinforced ladle, furnace part, casting bed, pipe, shaft or railing keeps everything it holds when somebody strikes it, and stays joined to its neighbours. What it holds drops only when it really breaks.
 - A padlock on the molten canal's start keeps a stranger from pouring a crucible or a shank ladle into it.
+- A second player at the workbench no longer skips or stops the step another player is working.
+- A hoop, a band and the crowbar leave a brick course alone when any brick of it is in another player's land claim.
+- One order in the order book holds up to 100 products, and the book tells you when it is full. The order book and the drawing table no longer save whatever a changed client sends them, so nobody can fill a world's save that way.
+- Eleven settings that broke a machine or the block info at 0 no longer take 0.
 - A furnace's build outline shows its empty brick cells in the brick it is laid in.
 - A large machine, a vice, a drawing board, a cope, a workbench piece, a parked ladle, a size 2 pulley, an L21 line gear or the cap and courses of a cupola's chimney can no longer reach into another player's land claim. Machines that already do keep working.
 - With a diagram in the workbench, boards laid for its work are no longer cut into cogs.
+- Two breast wheels on one line each show the part of the load they carry themselves. A second row shows the load of the whole line, and Overloaded only comes when all the wheels together are too weak.
+- Two breast wheels that push the line against each other say so.
+- A breast wheel with its sluice shut, or with no water, no longer reads Overloaded. It says that the sluice is shut or that no water runs.
+- Metal you spill beside another player's land claim no longer runs into it or sets a fire there.
+- In another player's claim, or where he has a padlock or a reinforcement, you can no longer take away what stands on a canal tap, a parked shank ladle, a railing, a stair part, a candle or a charging box.
+- If you break a breast wheel before you've laid its first course of brick, you get its block back. It used to give nothing.
+- The tub blast machine reads "Blocked: nothing takes the air from the pipe" when it turns but its pipe is full and nothing uses the air. It read as blowing.
 
 ## [0.7.0] - 2026-12-29
 
@@ -426,7 +503,7 @@ removed from inventories and chests. For an old world, wait or start a new one.
   or 10 L/s of water.
 - The machines take their period names: Crop Shear to Shearing Machine, Nail Cutter to Nail Machine, Twin-Tub Blower to Tub Blast Machine, Crank Shaper to Shaping Machine, Drilling Press to Drilling Machine.
 - Cast-iron floors, stairs, beams, brackets, columns, railings and binders sound as iron underfoot, and the grating and the grating stairs as open grating: two sets of four footsteps in `sounds/walk`, one picked at each step. Casing and wall boxes keep the stone step.
-- The shearing machine cuts two shaft keys from a small square.
+- The shearing machine cuts a small square into two small square halves. A half does wherever a shaft key is asked for: on shafts, gears and pulleys, and in the lathe, the main wall boxes and the Bagge blower. One stage takes its keys in one kind, keys or halves. Shaft keys are still smithed at the anvil, and halves lie on the ground in a loose heap, as bolts do.
 - **The casting patterns hold no `cavity` or `feeds` boxes.** The metal of each filling stands in its shape under the group `Metal`, where a patch changes it.
 - **Merged into one mod.** The iron half and the pipes and power of `ppex` are now a single mod, `iiex`. The iron line needs blast, and blast needs the pipes. `ppex:` blocks are not migrated: a world built with `ppex` keeps using `ppex`.
 - **One config section, `iiex`**, in

@@ -635,26 +635,36 @@ public abstract class BlockNetworkNode
       world.BlockAccessor.BreakBlock(pos, null);
   }
 
-  /// <summary>Removes this block's position from the network graph, then calls the base break logic. A fixed piece's own fasteners are lost with it, and the caps fitted to it drop; the fasteners its neighbours hold toward it are lost through <see cref="OnBlockRemoved(IWorldAccessor, BlockPos)"/>. Only a take-off with the wrench returns them. On the server a break of a fixed piece writes its debug line.</summary>
+  /// <summary>The base break logic, then, where it took the block, the removal of its position from the network graph; a refused break changes nothing. A fixed piece's own fasteners are lost with it, and the caps fitted to it drop; the fasteners its neighbours hold toward it are lost through <see cref="OnBlockRemoved(IWorldAccessor, BlockPos)"/>. Only a take-off with the wrench returns them. On the server a break of a fixed piece writes its debug line.</summary>
   public override void OnBlockBroken(
     IWorldAccessor world,
     BlockPos pos,
     IPlayer byPlayer,
     float dropQuantityMultiplier = 1
   ) {
-    if (BEBehaviorAssembled.At(world.BlockAccessor, pos) is { } record) {
-      if (world.Side == EnumAppSide.Server && record.Fixed)
-        HandAssemblyServer.LogBreak(world, byPlayer, this, pos, record);
-      if (byPlayer?.WorldData.CurrentGameMode != EnumGameMode.Creative)
-        foreach (ItemStack cap in record.Caps)
-          world.SpawnItemEntity(cap.Clone(), pos.ToVec3d().Add(0.5, 0.5, 0.5));
-    }
+    BEBehaviorAssembled? record = BEBehaviorAssembled.At(
+      world.BlockAccessor,
+      pos
+    );
+    ItemStack[] caps =
+      byPlayer?.WorldData.CurrentGameMode == EnumGameMode.Creative
+        ? []
+        : [.. record?.Caps ?? []];
+    Action? line =
+      world.Side == EnumAppSide.Server && record?.Fixed == true
+        ? HandAssemblyServer.BreakLine(world, byPlayer, this, pos, record)
+        : null;
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+
+    line?.Invoke();
+    foreach (ItemStack cap in caps)
+      world.SpawnItemEntity(cap.Clone(), pos.ToVec3d().Add(0.5, 0.5, 0.5));
 
     world
       .Api.ModLoader.GetModSystem<BlockNetworkModSystem>()
       .RemoveNode(world.BlockAccessor, pos);
-
-    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
   }
 
   /// <summary>Clears the fastener records, and the free marks, the neighbours hold toward this block's position, and loses their fasteners; runs for a break, a burst and a take-off alike. A creative take-off of a fixed piece keeps them: it moves the piece's own records onto its neighbours first and removes the block with this clearing off.</summary>

@@ -1,1 +1,3 @@
-A set of Shear Blades seats in the Shearing Machine's nest, a steel set rated tier 2, and sneaking with an empty hand on the nest takes a fitted set back out. Two iron plates over two steel plates and a hammer make one set at the grid, and every crop the shop makes - square bar, small square, heading rod, nail plate - passes through whichever set is seated.
+You need a set of shear blades before the shearing machine can cut anything. You make it in the hand grid from a steel plate and a hammer.
+
+Right click the head of the lever over the lower blade with the blades to fit them. One set does every cut, from bars down to heading rods, so you don't have to change it. If you want the blades back, sneak and right click the same place with an empty hand.

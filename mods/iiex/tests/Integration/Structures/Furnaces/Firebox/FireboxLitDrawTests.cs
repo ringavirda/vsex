@@ -173,6 +173,25 @@ public class FireboxLitDrawTests {
     Assert.NotEqual(KeyOf(unlit.Twin), KeyOf(lit.Twin));
   }
 
+  // Fails when a bed lit in a cold chamber is drawn at the chamber's heat, black (mutant: HeatOf of BlockEntityFirebox or
+  // of BlockEntityPuddlingFirebox gives InternalTemperature), or an unlit bed glows.
+  [Theory]
+  [InlineData("crucible")]
+  [InlineData("puddling")]
+  public void A_bed_lit_in_a_cold_chamber_shows_embers(string furnace) {
+    float? Drawn(bool lit) {
+      var (chamber, cell) =
+        furnace == "crucible" ? Crucible(lit) : Puddling(lit);
+      ReflectionHelpers.SetProperty(chamber.Twin, "_internalTemp", 20f);
+      return ((IGlowsWithHeat)cell.Twin).HeatOf("Coke/Course1");
+    }
+
+    Assert.Null(Drawn(false));
+    Assert.True(
+      Drawn(true) is { } heat && HeatGlow.Embers(HeatGlow.Band(heat))
+    );
+  }
+
   // Fails when the drawn fuel glows less than the game's ember block, 160 (mutant: HeatShape.Glow gives a face glow 0).
   [Theory]
   [InlineData(900f, 187)]

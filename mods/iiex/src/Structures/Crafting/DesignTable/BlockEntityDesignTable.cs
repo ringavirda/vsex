@@ -135,7 +135,11 @@ public class BlockEntityDesignTable : BlockEntityCandleCounter, ICraftStation {
       return false;
 
     string diagramCode = SerializerUtil.Deserialize<string>(data);
-    SelectedType = diagramCode;
+    if (
+      Api.World.GetItem(new AssetLocation(diagramCode)) is { } drawn
+      && IsDiagram(drawn)
+    )
+      SelectedType = diagramCode;
     if (!TryDraft(diagramCode) && player is IServerPlayer server)
       if (DraftRefusal(diagramCode) is { } code)
         server.SendIngameError(code);

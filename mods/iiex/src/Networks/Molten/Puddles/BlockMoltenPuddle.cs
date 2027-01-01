@@ -220,12 +220,13 @@ public partial class BlockMoltenPuddle
     float dropQuantityMultiplier = 1f
   ) {
     var spills = MoltenSpill.LiquidAt(world, [pos]);
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+
     if (spills.Count > 0)
       ExSounds.PlayAt(world, pos, ExSounds.Sizzle);
-
-    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
-
-    MoltenSpill.Land(world, spills);
+    MoltenSpill.Land(world, spills, byPlayer?.PlayerUID ?? "");
   }
 
   public override ItemStack[] GetDrops(

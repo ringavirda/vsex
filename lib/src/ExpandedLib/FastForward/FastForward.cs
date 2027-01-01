@@ -34,6 +34,10 @@ public static class FastForward {
     && world.Api.ModLoader.GetModSystem<BlockNetworkModSystem>() is { } networks
     && networks.FastForward.IsFrozen(pos);
 
+  /// <summary>The seconds a tick of <paramref name="dt"/> s covers on a listener of <paramref name="intervalMs"/>: twice the interval at most. The game hands a server's stall whole to the next tick.</summary>
+  internal static float TickSeconds(float dt, int intervalMs) =>
+    Math.Min(dt, 2 * intervalMs / 1000f);
+
   internal static Frame Replay(double cursorHours) {
     var frame = new Frame(_replaying, _cursorHours, _driver, _member);
     _replaying = true;

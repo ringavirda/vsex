@@ -809,6 +809,39 @@ public class BreastWheelTests {
     );
   }
 
+  // Fails when a wheel broken before its first course gives nothing (mutant: GetDrops always empty), when one with a
+  // course gives its block beside the bed's materials (mutant: GetDrops asks no stage), or when either drops its facing.
+  [Theory]
+  [InlineData("normal", 0, "iiex:mpenergy-breastwheel-normal-cream-n")]
+  [InlineData("large", 0, "iiex:mpenergy-breastwheel-large-cream-n")]
+  [InlineData("normal", 1, null)]
+  [InlineData("large", 1, null)]
+  public void A_wheel_gives_its_block_until_its_first_course(
+    string size,
+    int stage,
+    string? block
+  ) {
+    var w = new FacingWorld(BlockBreastWheel.Definitions("iiex").ToArray());
+    var wheel = w
+      .Defined.OfType<BlockBreastWheel>()
+      .Single(b =>
+        b.Variant["type"] == "breastwheelmirror"
+        && b.Variant["size"] == size
+        && b.Variant["brick"] == "cream"
+        && b.Variant["side"] == "s"
+      );
+    var be = new BlockEntityBreastWheel { Block = wheel, Pos = Origin.Copy() };
+    RccFake.Plant(be, stage, 3);
+    w.World.Place(Origin, wheel, be);
+
+    ItemStack[] drops = wheel.GetDrops(w.World.World, Origin, null);
+
+    Assert.Equal(
+      block == null ? [] : [(block, 1)],
+      drops.Select(s => (s.Collectible.Code.ToString(), s.StackSize))
+    );
+  }
+
   // Fails when a port picks a lip half with no main shaft blocktype to read its face from, instead of keeping both.
   [Fact]
   public void With_no_main_shaft_registered_a_port_keeps_both_halves() {
@@ -2339,6 +2372,7 @@ public class BreastWheelTests {
       wheel.ToTreeAttributes(tree);
       tree.SetFloat(BreastWheelClips.WheelRevsKey, 0.5f);
       tree.SetFloat("portLoad", 1234f);
+      tree.SetFloat("lineLoad", 1234f);
       wheel.FromTreeAttributes(tree, world.World);
       float revs = wheel.WheelRevs;
       float port = revs * MathF.Tau * 4f;
@@ -2395,6 +2429,7 @@ public class BreastWheelTests {
       var tree = new TreeAttribute();
       wheel.ToTreeAttributes(tree);
       tree.SetFloat("portLoad", loadOverMost * most);
+      tree.SetFloat("lineLoad", loadOverMost * most);
       wheel.FromTreeAttributes(tree, world.World);
 
       Info(player, wheel, WheelCell, "wheel");
@@ -2427,13 +2462,22 @@ public class BreastWheelTests {
     }
   }
 
-  // Fails when the fill line at two-thirds still reads the range line, or the overload line starts above the limit.
+  // Fails when buckets below two-thirds read anything but their fill, a wheel settling faster than it turns (at rest too)
+  // does not read gathering speed, or one within 2 rpm at the port, slowing or overloaded does.
   [Theory]
-  [InlineData(0f, true)]
-  [InlineData(0.5f, false)]
-  public void The_fill_line_at_the_limit_says_overloaded(
+  [InlineData(0f, 0.6f, 0.5f, "breastwheel-fill-gathering")]
+  [InlineData(0.05f, 0.6f, 0.5f, "breastwheel-fill-gathering")]
+  [InlineData(0f, 0f, 0.5f, "breastwheel-fill-spills")]
+  [InlineData(0f, float.NaN, 0.5f, "breastwheel-fill-spills")]
+  [InlineData(0.05f, 0.055f, 0.5f, "breastwheel-fill-spills")]
+  [InlineData(0.08f, 0.01f, 0.5f, "breastwheel-fill-spills")]
+  [InlineData(0f, 0.6f, 1.2f, "breastwheel-fill-spills")]
+  [InlineData(0.6f, 0.9f, 0.5f, "breastwheel-fill")]
+  public void The_fill_line_says_why_the_buckets_stand_at_two_thirds(
     float revs,
-    bool overloaded
+    float settle,
+    float loadOverMost,
+    string said
   ) {
     var (world, wheel, player) = Built();
     using (world) {
@@ -2443,16 +2487,22 @@ public class BreastWheelTests {
       var tree = new TreeAttribute();
       wheel.ToTreeAttributes(tree);
       tree.SetFloat(BreastWheelClips.WheelRevsKey, revs);
+      tree.SetFloat("settleRevs", settle);
+      tree.SetFloat("portLoad", loadOverMost * 4921f);
+      tree.SetFloat("lineLoad", loadOverMost * 4921f);
       wheel.FromTreeAttributes(tree, world.World);
-      Assert.Equal(
-        overloaded,
-        wheel.BucketsFull >= BlockEntityBreastWheel.BucketFillLimit
-      );
 
       string text = Info(player, wheel, WheelCell, "wheel");
 
-      Assert.Equal(overloaded, text.Contains("breastwheel-fill-overloaded"));
-      Assert.Equal(2, text.Split("breastwheel-fill").Length);
+      Assert.Equal(
+        "iiex:" + said,
+        Assert
+          .Single(
+            text.Split('\n', StringSplitOptions.RemoveEmptyEntries),
+            l => l.Contains("breastwheel-fill")
+          )
+          .Trim()
+      );
     }
   }
 

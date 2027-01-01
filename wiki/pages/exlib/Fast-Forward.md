@@ -51,7 +51,9 @@ public MyBlockEntity() {
 ```
 
 The behaviour registers the tick, holds it while the group replays, steps it in the replay, and saves
-`ff_cursor`, `ff_portsOff` and `ff_peersOff` with the block entity, the positions as offsets from its cell. A direct block entity lookup inside a
+`ff_cursor`, `ff_portsOff` and `ff_peersOff` with the block entity, the positions as offsets from its cell. The
+`dt` of a live tick is at most twice the interval, so a server that stalled hands no long step; the time a chunk
+was unloaded or a night was slept is replayed in full, up to the twelve hours. A direct block entity lookup inside a
 tick goes through `MachinePorts.BlockEntityAt<T>`, which records the position as a coupling.
 
 ## A group with a member away

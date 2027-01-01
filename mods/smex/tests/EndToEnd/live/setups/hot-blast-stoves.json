@@ -1,0 +1,1129 @@
+{
+  "setup": "hot-blast-stoves",
+  "description": "A melting blast furnace changes over its two cowper stoves by their four valves. Stove A stands hot and takes over the blast from stove B, which was blowing cold air through; B then heats on the furnace's exhaust with charcoal burning below its intake. Stand-ins: the walls are raised by the setup, creative rotors turn the two Twin-Tub Blowers, the hearth is brought to 1480 C and stove A to 1240 C by the setup.",
+  "mods": [
+    "ppex",
+    "smex"
+  ],
+  "load": [
+    "game:coalpile",
+    "game:charcoal",
+    "game:rock-granite"
+  ],
+  "game": "1.22",
+  "timeout": 3000,
+  "layout": {
+    "origin": [
+      6,
+      9
+    ],
+    "legend": {
+      "e": {
+        "run": "exhaust",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "s": {
+        "run": "spent",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "h": {
+        "run": "hot",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "a": {
+        "run": "air",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "x": {
+        "run": "exhaust-a",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "y": {
+        "run": "exhaust-b",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "p": {
+        "run": "air-a",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "q": {
+        "run": "air-b",
+        "code": "ppex:pipe-straight-we-iron"
+      },
+      "o": {
+        "open": true
+      }
+    },
+    "layers": {
+      "6": [
+        "eeeee",
+        "e   e",
+        "e   o",
+        "e",
+        "e   o",
+        "e   e",
+        "eeeee",
+        "    e"
+      ],
+      "5": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "    e"
+      ],
+      "4": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "    e h",
+        "      h",
+        "      h",
+        "      h",
+        "hhhhhhhhh",
+        "h       h",
+        "o       o",
+        "",
+        "o       o",
+        "p       q",
+        "p       q",
+        "o       o",
+        "aaaaaaaaa",
+        "    o   o"
+      ],
+      "3": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "    e h",
+        "eeeeeeeeeeeos",
+        "e       e   s",
+        "o       o   s",
+        "x       y   s",
+        "x       y   s",
+        "o       o   s",
+        "            s",
+        "o       o   s",
+        "s       s   s",
+        "sssssssssssss",
+        "            s",
+        "            o"
+      ],
+      "2": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "      h"
+      ],
+      "1": [
+        "    hhhhh",
+        "    h   h",
+        "    o   h",
+        "        h",
+        "    o   h",
+        "    h   h",
+        "    h   h",
+        "    hhhhh"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "place": {
+        "id": "furnace",
+        "code": "smex:blastfurnacedoor-tier1",
+        "at": [
+          10,
+          3,
+          10
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "tuyere-front",
+        "code": "smex:blastfurnace-tuyere-tier1-n",
+        "at": [
+          10,
+          1,
+          11
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "tuyere-back",
+        "code": "smex:blastfurnace-tuyere-tier1-s",
+        "at": [
+          10,
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "iron-tap",
+        "code": "smex:blastfurnacetap-tier1-west",
+        "at": [
+          12,
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "slag-tap",
+        "code": "smex:blastfurnacetap-tier1-east",
+        "at": [
+          8,
+          2,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flue-front",
+        "code": "ppex:pipe-outlet-fire-n",
+        "at": [
+          10,
+          6,
+          11
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "flue-back",
+        "code": "ppex:pipe-outlet-fire-s",
+        "at": [
+          10,
+          6,
+          13
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "bell",
+        "code": "smex:hopperbell",
+        "at": [
+          10,
+          7,
+          12
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "hopper",
+        "code": "smex:hopperreinforced",
+        "at": [
+          10,
+          8,
+          12
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "furnace"
+      }
+    },
+    {
+      "place": {
+        "id": "stove-a",
+        "code": "smex:cowperstove-intake-tier1-south",
+        "at": [
+          6,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "code": "ppex:pipe-outlet-fire-n",
+        "at": [
+          6,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "code": "ppex:pipe-outlet-fire-s",
+        "at": [
+          6,
+          3,
+          24
+        ]
+      }
+    },
+    {
+      "place": {
+        "code": "ppex:pipe-passthrough-fire-ns",
+        "at": [
+          6,
+          4,
+          24
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "stove-a"
+      }
+    },
+    {
+      "place": {
+        "id": "exhaust-valve-a",
+        "code": "ppex:pipe-valve-ns-iron",
+        "at": [
+          6,
+          3,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "air-valve-a",
+        "code": "ppex:pipe-valve-ns-iron",
+        "at": [
+          6,
+          4,
+          27
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "stove-b",
+        "code": "smex:cowperstove-intake-tier1-south",
+        "at": [
+          14,
+          3,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "code": "ppex:pipe-outlet-fire-n",
+        "at": [
+          14,
+          4,
+          22
+        ]
+      }
+    },
+    {
+      "place": {
+        "code": "ppex:pipe-outlet-fire-s",
+        "at": [
+          14,
+          3,
+          24
+        ]
+      }
+    },
+    {
+      "place": {
+        "code": "ppex:pipe-passthrough-fire-ns",
+        "at": [
+          14,
+          4,
+          24
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "stove-b"
+      }
+    },
+    {
+      "place": {
+        "id": "exhaust-valve-b",
+        "code": "ppex:pipe-valve-ns-iron",
+        "at": [
+          14,
+          3,
+          19
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "air-valve-b",
+        "code": "ppex:pipe-valve-ns-iron",
+        "at": [
+          14,
+          4,
+          27
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "relief",
+        "code": "ppex:pipe-pressurevalve-we-iron",
+        "at": [
+          17,
+          3,
+          17
+        ]
+      }
+    },
+    {
+      "place": {
+        "id": "stack",
+        "code": "smex:smokestack-intake-tier1-n",
+        "at": [
+          18,
+          3,
+          28
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "stack"
+      }
+    },
+    {
+      "place": {
+        "id": "blower",
+        "code": "smex:mpblower-north",
+        "at": [
+          10,
+          4,
+          31
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower"
+      }
+    },
+    {
+      "place": {
+        "id": "blower-2",
+        "code": "smex:mpblower-north",
+        "at": [
+          14,
+          4,
+          31
+        ]
+      }
+    },
+    {
+      "complete": {
+        "of": "blower-2"
+      }
+    },
+    {
+      "fill": {
+        "code": "game:rock-granite",
+        "from": [
+          14,
+          1,
+          22
+        ],
+        "to": [
+          14,
+          1,
+          22
+        ]
+      }
+    },
+    {
+      "use": {
+        "id": "coal",
+        "at": [
+          14,
+          2,
+          22
+        ],
+        "with": {
+          "stack": "game:charcoal",
+          "count": 16
+        },
+        "keys": [
+          "sneak"
+        ],
+        "seconds": 0.1
+      }
+    },
+    {
+      "use": {
+        "at": {
+          "of": "coal"
+        },
+        "with": {
+          "stack": "game:charcoal",
+          "count": 16
+        },
+        "keys": [
+          "sneak"
+        ],
+        "seconds": 0.1
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 4,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 5,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 2,
+          "stack": "game:coke",
+          "count": 40
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 6,
+          "stack": "game:coke",
+          "count": 40
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 3,
+          "stack": "game:lime",
+          "count": 20
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 7,
+          "stack": "game:lime",
+          "count": 20
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "close": true
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "_cachedBurdenCount",
+          "min": 320
+        },
+        "max": 300
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "open": true
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 0,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 1,
+          "stack": "game:nugget-hematite",
+          "count": 120
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 2,
+          "stack": "game:coke",
+          "count": 40
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "put": {
+          "slot": 3,
+          "stack": "game:lime",
+          "count": 20
+        }
+      }
+    },
+    {
+      "window": {
+        "at": {
+          "of": "hopper"
+        },
+        "close": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "exhaust-valve-a"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "exhaust-valve-a"
+        },
+        "member": "IsOpen()",
+        "equals": true
+      }
+    },
+    {
+      "interact": {
+        "at": {
+          "of": "air-valve-b"
+        }
+      }
+    },
+    {
+      "expect": {
+        "at": {
+          "of": "air-valve-b"
+        },
+        "member": "IsOpen()",
+        "equals": true
+      }
+    },
+    {
+      "place": {
+        "id": "rotor",
+        "code": "game:creativerotor-west",
+        "at": [
+          9,
+          5,
+          31
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "rotor"
+        },
+        "tree": {
+          "p": 10,
+          "s": 10
+        }
+      }
+    },
+    {
+      "place": {
+        "id": "rotor-2",
+        "code": "game:creativerotor-west",
+        "at": [
+          13,
+          5,
+          31
+        ]
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "rotor-2"
+        },
+        "tree": {
+          "p": 10,
+          "s": 10
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "_blastPressure",
+          "min": 1.6
+        },
+        "max": 120
+      }
+    },
+    {
+      "ignite": {
+        "at": [
+          10,
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "State",
+          "equals": "Firing"
+        },
+        "max": 240
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "furnace"
+        },
+        "tree": {
+          "internalTemp": 1480.0
+        }
+      }
+    },
+    {
+      "wait": {
+        "until": {
+          "at": {
+            "of": "furnace"
+          },
+          "member": "_internalTemp",
+          "min": 1539
+        },
+        "max": 60
+      }
+    },
+    {
+      "set": {
+        "at": {
+          "of": "stove-a"
+        },
+        "tree": {
+          "internalTemperature": 1240.0
+        }
+      }
+    }
+  ],
+  "seconds": 300,
+  "during": [
+    {
+      "at": 40,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "exhaust-valve-a"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "exhaust-valve-a"
+            },
+            "member": "IsOpen()",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 43,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "air-valve-a"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "air-valve-a"
+            },
+            "member": "IsOpen()",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 46,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "air-valve-b"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "air-valve-b"
+            },
+            "member": "IsOpen()",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "at": 49,
+      "steps": [
+        {
+          "interact": {
+            "at": {
+              "of": "exhaust-valve-b"
+            }
+          }
+        },
+        {
+          "expect": {
+            "at": {
+              "of": "exhaust-valve-b"
+            },
+            "member": "IsOpen()",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "at": 52,
+      "steps": [
+        {
+          "ignite": {
+            "at": {
+              "of": "coal"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "steady": [
+    200,
+    300
+  ],
+  "record": {
+    "runs": {
+      "exhaust": {},
+      "spent": {},
+      "hot": {},
+      "air": {}
+    },
+    "machines": {
+      "blower": {
+        "code": "smex:mpblower-north",
+        "series": {
+          "state": {
+            "words": [
+              {
+                "when": {
+                  "member": "_lastSpeed",
+                  "min": 0.01
+                },
+                "word": "blowing"
+              },
+              "still"
+            ]
+          },
+          "speed": {
+            "member": "_lastSpeed",
+            "unit": ""
+          },
+          "out": {
+            "member": "OutputPerSecond",
+            "unit": "l/s"
+          }
+        }
+      },
+      "furnace": {
+        "code": "smex:blastfurnacedoor-tier1",
+        "series": {
+          "state": {
+            "member": "State"
+          },
+          "choked": {
+            "when": {
+              "member": "IsChoked",
+              "equals": true
+            },
+            "then": {
+              "value": 1
+            },
+            "unit": ""
+          },
+          "temp": {
+            "member": "_internalTemp",
+            "unit": "C"
+          },
+          "iron": {
+            "member": "_moltenIron",
+            "unit": "u"
+          },
+          "slag": {
+            "member": "_moltenSlag",
+            "unit": "u"
+          },
+          "ceiling": {
+            "member": "_targetTemp",
+            "unit": "C"
+          },
+          "rate": {
+            "member": "_meltSpeed",
+            "unit": "x"
+          },
+          "air": {
+            "member": "_airDrawn",
+            "unit": "l/s"
+          },
+          "blast": {
+            "member": "_blastPressure",
+            "unit": "atm"
+          },
+          "burden": {
+            "member": "_cachedBurdenCount",
+            "unit": ""
+          }
+        }
+      },
+      "stove-a": {
+        "code": "smex:cowperstove-intake-tier1-south",
+        "series": {
+          "state": {
+            "member": "_state"
+          },
+          "core": {
+            "member": "_internalTemperature",
+            "unit": "C"
+          }
+        }
+      },
+      "stove-b": {
+        "code": "smex:cowperstove-intake-tier1-south",
+        "series": {
+          "state": {
+            "member": "_state"
+          },
+          "core": {
+            "member": "_internalTemperature",
+            "unit": "C"
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "lit",
+      "says": "the furnace melts through the change-over and after it",
+      "always": {
+        "series": "furnace.state",
+        "equals": "Melting"
+      }
+    },
+    {
+      "id": "flue",
+      "says": "the exhaust never backs up into the furnace",
+      "never": {
+        "series": "furnace.choked",
+        "equals": 1
+      }
+    },
+    {
+      "id": "cold-blast",
+      "says": "on cold blast the hearth stands at its cold ceiling of 1540 C and melts at 0.61x to 0.63x",
+      "always": {
+        "any": [
+          {
+            "series": "hot.temperature",
+            "min": 20.5
+          },
+          {
+            "all": [
+              {
+                "series": "furnace.ceiling",
+                "min": 1540,
+                "max": 1545
+              },
+              {
+                "series": "furnace.temp",
+                "min": 1540,
+                "max": 1545
+              },
+              {
+                "series": "furnace.rate",
+                "min": 0.6,
+                "max": 0.64
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "boost",
+      "says": "on blast of 740 to 920 C from stove A the hearth stands at 1659 to 1690 C and melts at 1.44x to 1.65x",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "stove-a.state",
+            "equals": "HeatingGas"
+          },
+          {
+            "series": "hot.temperature",
+            "min": 740,
+            "max": 920
+          },
+          {
+            "series": "furnace.temp",
+            "min": 1659,
+            "max": 1690
+          },
+          {
+            "series": "furnace.rate",
+            "min": 1.44,
+            "max": 1.65
+          }
+        ]
+      }
+    },
+    {
+      "id": "reheat",
+      "says": "stove B is past 620 C by 160 s after its exhaust valve opened, its charcoal burning",
+      "window": "steady",
+      "always": {
+        "all": [
+          {
+            "series": "stove-b.state",
+            "equals": "HeatingUp"
+          },
+          {
+            "series": "stove-b.core",
+            "min": 620
+          }
+        ]
+      }
+    }
+  ]
+}

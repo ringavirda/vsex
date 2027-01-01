@@ -1,120 +1,90 @@
 ---
 public: true
 mods: [iiex]
-stage: "Bulk steel"
-order: 610
-covers: ["siex:converterbessemer*", "siex:convertercontrol*", "siex:convertertransmission*", "siex:converter-intake*"]
+stage: "Steel"
+order: 1120
 ---
 
 # Bessemer converter
 
-A Bessemer converter is an iron egg lined with ganister, hung on two trunnions, with holes in its bottom. Melted pig iron goes in, cold air
-is blown up through it, and the carbon and silicon in the iron burn away and keep the metal hotter than it came in. No fuel is added.
-This page is about the real one and what the planned steel mod means to keep of it. The mod's own converter is being
-designed anew and has no finished drawing to show yet.
+A puddler made soft iron by hand, a few hundred kilos at a time, and all the while his furnace burned coal. Henry Bessemer blew cold air through melted pig iron, and in about twenty minutes the air had done the puddler's work with no fuel at all. The vessel for it is the Bessemer converter. It isn't in this mod; it is planned for the steel mod that comes after it, and there it will be drawn anew, so this page has no drawing of ours to show yet. It tells how the converter got its strange shape, and what we mean to keep of it.
 
-![A Swedish converter kept at Langshyttan: riveted shell, bent nose, a band of trunnion ring round its waist and a toothed wheel on the trunnion. Turning that wheel is what stands the vessel up or lays it on its side.](images/explained-bessemer-converter-langshyttan.jpg)
-![A large vessel on show at Pittsburgh. On the near standard the air main comes in at the hollow trunnion and a pipe runs down the shell to the wind box under the bottom. The tilting gear is at the far trunnion.](images/explained-bessemer-converter-pittsburgh.jpg)
+![A converter kept at Langshyttan in Sweden, set on two brick piers. The nose at the top leans to the left. The toothed wheel on the left sits on the axle and turned the whole vessel over.](images/explained-bessemer-converter-langshyttan.jpg)
 
-![Bessemer's own vessel in its four positions, his Fig. 43 (Plate XV), with the plate's letters put into words. The whole design is in B and D: lying on its side the vessel holds the metal in its belly, clear of the holes in the bottom, so the air can be off. C stands it up with the air already on, and the metal cannot get into the holes (Bessemer p. 148).](images/explained-bessemer-converter-plate.jpg)
+## A volcano in the workshop
 
-## How the real one worked, and why it was built so
+Pig iron is brittle because of the 3 to 4 % of carbon in it. Bessemer wanted to burn that carbon out with air alone. His first trial vessel was an upright cylinder about 1.2 m high with a flat top. Air came in through six pipes low in its wall, and about 360 kg of melted pig was run in through a hopper at the side (Bessemer p. 143). Such an air pipe, or the hole it ends in, is called a tuyere.
 
-Bessemer's first vessels did not move. His first trial vessel was a flat-topped cylinder about 4 ft high inside, with six horizontal
-tuyeres near the bottom, a blast of 10 to 15 lb and 7 cwt of pig run in through a hopper (Bessemer p. 143). He describes what it did: about ten quiet minutes
-of sparks, then "a voluminous white flame" and "a succession of mild explosions", and "in ten minutes more the eruption had ceased, the flame
-died down, and the process was complete" (Bessemer pp. 143-144).
+For ten minutes little happened. Then came "a voluminous white flame" and "a succession of mild explosions", and the vessel threw slag and iron high into the air. Nobody could get near enough to turn off the blast, and the roofs close by were in danger of catching fire. Ten minutes later it was over by itself: "the flame died down, and the process was complete" (Bessemer pp. 143-144).
 
-![The fixed vessel, Bessemer's Fig. 42 (Plate XIV). The metal is tapped through a spout into a pan and runs in a thin stream down into a water-cooled mould that sits on a hydraulic ram. The holes are in the side, low in the wall, so the air has to be on before the metal comes in and stay on until the last of it has run out (Bessemer pp. 148, 158).](images/explained-bessemer-converter-fixed.jpg)
+What he had seen was two fires, one after the other. Air burns the silicon in the iron first, and that makes much heat but hardly any flame. When the silicon is nearly gone, the carbon catches, and it leaves as a burning gas (Bessemer pp. 152-153). Once there is no carbon left the flame drops, and so the men at the vessel could tell from its mouth when to stop.
 
-The fixed vessel had one fault that could not be engineered out. It blew while the iron ran in and again while it was tapped, for an uncertain time, and it
-could not be stopped if the blowing engine failed or a tuyere gave way (Bessemer p. 148). Air had to be on before the metal arrived, or the metal
-entered the tuyeres (Bessemer p. 158). Mounting the vessel on axes solved all of it at once: laid on its side the tuyeres stand above the
-metal, so the blow starts all at once when the vessel is raised, stops for the discharge, and can be stopped at any time to change a tuyere (Bessemer p.
-148). Campbell still gives the same reason half a century later (Campbell p. 100).
+## No coal, and hotter at the end
 
-![An American vessel, Campbell's Fig. VI-A (Campbell p. 101), drawn upright and turned down: the 18-ton vessel of Sparrow's Point, 9 ft across inside and 11 ft 5 in over the shell. Tilted, the bath lies in the belly and the tuyeres in the bottom are clear of it. The trunnion on the left is hollow: the air goes through it and down the pipe to the box under the bottom.](images/explained-bessemer-converter-section.jpg)
+Everybody expected cold air to chill the iron. But the silicon and the carbon burn inside the metal itself, and all their heat stays there. An American book works it out for a common charge: the iron goes in at 1400 C and ends near 1680 C (Campbell pp. 108-109). It has to become so much hotter, because iron without carbon melts at a far higher heat than pig iron does.
 
-The egg shape is for the same reasons. It is arched in all directions so the lining holds upside down, with "some eight or nine feet in height for the metal to throw itself about in",
-and the mouth points to one side so the sparks go away from the casting pit (Bessemer p. 148). Large vessels left 8 to 10 ft above the bath for the eruption (Bessemer p. 145).
+This works only if it goes fast. Bessemer tried to calm the vessel with fewer and smaller tuyeres, and once nearly the whole charge set into a solid lump. He called speed "an absolutely necessary condition of success" (Bessemer p. 145). Another time two thirds of the iron froze in the vessel. He put in larger tuyeres and poured fresh melted iron on top, and the blow melted the old charge again along with the new (Bessemer p. 159).
 
-Cold air should chill melted iron. It does the opposite because silicon and
-carbon burn: Campbell's heat balance gives silicon the largest share of the surplus, carbon a little less, and iron the rest (Campbell pp. 108-109). The pig came in at about 1400 C and the blow ended near 1679 C, a rise of about 280 C (Campbell pp. 108-109). The speed is not optional. Fewer tuyeres or a
-weaker blast "only resulted in a reduction of the necessary temperature", and "rapidity of action, ending in a violent eruption, is an absolutely necessary
-condition of success" (Bessemer p. 145). A vessel with too little air can freeze: one trial failed to bring on the boil in an hour and three
-quarters and two thirds of the charge set solid. A fresh charge of fluid iron "had the effect of entirely remelting the former charge" (Bessemer p. 159).
+We mean to keep all of this. The converter of the steel mod will burn no fuel, and the iron will have to arrive hot enough and get enough air. If it doesn't, you will be left with a frozen vessel, and fresh iron will be the way to save it.
 
-## How a heat was run
+## Why does the vessel tip over?
 
-![Carbon against time in a blow at Illinois Steel in 1890, from Campbell's table, 22,500 lb of pig at 27 psi (Campbell p. 102), with the flame as the blower saw it. Dashed, the game today: a straight fall from 4% to 0.2% in 4 min 57 s. The real curve is flat while the silicon burns and steep once the carbon flame is full; the workman watched the flame for its drop (Bessemer p. 158).](images/explained-bessemer-converter-blow.png)
+The first converters stood still, and that was their great fault. With holes low in the wall, the air had to be on before the first iron came in, or the iron would have run into the holes. It had to stay on until the last of the iron had run out. All that time heat was lost, nobody could say how long the pouring would take, and if the blowing engine failed or a tuyere broke, the blow could not be stopped (Bessemer p. 148).
 
-The vessel was laid on its side and the charge run in. Bessemer wanted the vessel "so near to the discharge hole of the blast furnace as to allow the iron
-to flow along a gutter into it" (Bessemer p. 157). Sweden and Austria worked that way (Bessemer p. 276, Campbell p. 104), an ingot cast "within fifteen minutes of its leaving the blast furnace" (Bessemer pp. 224, 278).
-Holley's American plants melted the pig in cupolas in place of reverberatories (Bessemer p. 341); steadier furnace practice and the mixer, an enlarged receiving ladle, later made direct metal practicable (Campbell pp. 108-110). The
-game's direct route, from the [blast furnace](blast-furnace.md) down a [canal](molten-canals.md) to the vessel, is the Swedish one.
+![One of the fixed vessels (Bessemer p. 146, Fig. 42). The vessel is at the top left, cut open, with the metal in its foot. A spout on its right runs into a pan, and from there a thin stream falls into a mould sunk below the floor.](images/explained-bessemer-converter-fixed.jpg)
 
-Then the blast went on and the vessel stood up. Silicon burned first, "very undemonstrative, a few sparks and hot gases"; after ten or twelve minutes
-the carbon gave "a voluminous white flame", and the drop "took place almost suddenly" (Bessemer pp. 152-153). Bessemer gives
-blows from ten to thirty minutes (Bessemer pp. 153, 174, 224, 231), Campbell 7 to 12 (Campbell p. 102).
-The drop came "with unerring certainty" when the carbon was gone (Bessemer p. 207). Blowing on burned iron: 2 to 3% more iron went than when steel was made, and the metal was left
-"very much overcharged with oxygen" (Bessemer p. 268).
+Bessemer looked long for a cure, until "the happy idea occurred to me of mounting the converter on axes" (Bessemer p. 148). The tuyeres are in the bottom now, and the vessel hangs on two short axles, the trunnions. When it lies on its back, the iron rests in its belly and the holes are above it, so the air can be off. When the vessel is stood up with the air on, the whole charge begins to blow at the same moment. Laid down again, it can be emptied without hurry, or a broken tuyere changed.
 
-Temperature was the blower's other worry. A cold charge, from low silicon, a low starting temperature or a newly repaired vessel, was heated by blowing with the vessel partly
-tipped, at the cost of iron and lining (Campbell p. 106). A hot one was cooled with scrap or steam (Campbell p. 103). A hundred pounds of scrap in a 7-ton charge
-shows, and is worth 13 C (Campbell p. 111).
+![Bessemer's own vessel (Bessemer p. 148, Fig. 43), with the plate's letters put into words. Top left is the outside, and top right the vessel on its back while metal runs in. Bottom left it stands upright and blows, and bottom right it is turned down and pours into a ladle. In the middle is the bottom with its seven tuyere bricks.](images/explained-bessemer-converter-plate.jpg)
 
-What came out was not steel yet. A blow takes out the carbon and the manganese, and blown iron without manganese is red-short (Campbell pp. 8, 22): it
-"crumbled away under the hammer" at a welding heat (Bessemer p. 281). Mushet's patent of 22 September 1856 added molten spiegeleisen to the blown metal (Percy p. 814),
-usually 5 to 10%, and the blow was resumed for five minutes (Percy p. 823). Later practice threw solid ferromanganese into the ladle while it filled (Campbell p.
-112). Swedish pig, rich in manganese, needed none of it (Bessemer pp. 174, 276). The early licensees' failures were a different problem again: their pig
-carried phosphorus, which nothing he tried would remove (Bessemer pp. 170-172). The [ladle page](ladles.md) follows the metal onward.
+The rest of the shape follows from the tipping. The lining is heavy and has to hold when it hangs upside down, so the walls are arched in every direction. The vessel is long because the boiling iron needs "some eight or nine feet in height" to throw itself about in without leaving it. The mouth points to one side so that the sparks fly away from the men in the casting pit (Bessemer p. 148).
 
-![Bessemer's plant at Sheffield, Fig. 45 (Plate XVII): two vessels on the flat side of a round sunk pit, each under its own hood and stack, and a ladle on a central crane that swings over the ingot moulds. Works ran their vessels in pairs (Bessemer pp. 188, 276, 339-340).](images/explained-bessemer-converter-plant.jpg)
+The first converter that could tip went to work at Bessemer's own steelworks in Sheffield in 1858 (Bessemer p. 180). Ours will tip as well, since the filling, the blow and the pouring are all done by turning the vessel.
 
-Everything round the vessel existed to get a heat out quickly. A hydraulic crane carried the ladle over each mould in the pit, and one workman on an elevated
-stand governed the blast and the cranes (Bessemer p. 149). A pair of 10-ton vessels made eight heats an hour (Campbell p. 106). For the wider story of blowing against the open hearth, see
-[steel in bulk](../practices/steel-line-siex.md); for what went into the vessel, see [pig iron](../materials/pig-iron.md).
+## Men at a safe distance
 
-## Period basis, and what is the game's own
+Tipping brought a new danger. Five or ten tonnes of melted metal run from one end of the vessel to the other as it turns, and so the load that at first holds the gear back begins to drive it. If anything slipped, "the converter might swing itself round" and empty itself over the workpeople. Bessemer therefore didn't trust shafts and belts. His first tipping vessel was turned by hand, and the later ones by water pressure, so that a lad could do it from far off (Bessemer pp. 149-150).
 
-- Period: the tilting vessel, tuyeres above the metal while it runs in, the blow started and stopped by turning it (Bessemer p. 148, Campbell p. 100). The game keeps this: fill tilted, blow upright, pour by tilting.
-- Period: no fuel, the heat from the pig's own silicon and carbon (Campbell pp. 108-109). The game keeps it, and a charge chilled below the refining temperature stalls and can freeze.
-- Period: scrap as a coolant (Campbell pp. 103, 111). The game charges scrap by hand, and there is no fixed limit: too much of it stops the heat.
-- Period: a frozen charge remelted by fresh fluid iron (Bessemer p. 159), and a cold charge blown partly tipped (Campbell p. 106). Both are planned.
-- Period: blown iron needs manganese (Campbell pp. 8, 22, Percy pp. 814, 823). Planned: the blow yields blown iron with no uses of its own, finished at the ladle with spiegeleisen or ferromanganese. Today the blow yields finished steel directly.
-- Period: the vessel lined with ganister, the acid process (Bessemer p. 203). The game's is acid too, and there is no lime and no phosphorus problem.
-- The game's own: vanilla has no converter or steelmaking vessel of any kind. See [vanilla against reality](../../foundations/vanilla-against-reality.md).
-- The game's own: the mod's pig carries no manganese, so every blow needs the ladle; Swedish pig has no counterpart.
-- The game's own: the vessel turns from a shaft, where Bessemer rejected shafting and straps because the load reverses as the metal runs to the nose, and "the converter might swing itself round" (Bessemer pp. 149-150). His first Sheffield vessel was hand-geared (Bessemer p. 150).
-- The game's own: the carbon falls in a straight line, the blow length does not depend on the size of the charge, and silicon is not tracked. The grade of Bessemer steel that keeps it out of pressure work is a game rule.
+![A plant with two vessels (Bessemer p. 150, Fig. 45), each beside its own chimney. The left one is cut open and the right one is seen from outside. Below them, in the sunk pit, a ladle sits at the left end of a crane arm that turns on a ram.](images/explained-bessemer-converter-plant.jpg)
 
-## The numbers
+A crane carried the [ladle](ladles.md) from mould to mould round the pit, and one workman on a raised stand governed the blast, the vessel and the cranes (Bessemer p. 149).
 
-Units follow [scale and units](../../foundations/scale-and-units.md), and the rules for scaling are in [the scaling page](../../foundations/how-we-scale.md). "Planned" is the design; other values are what the game has now.
+## What comes out isn't steel yet
 
-| In the game | Period figure | How it was scaled | Game value |
-|---|---|---|---|
-| Charge | 5 tons small, 10 to 20 tons large (Campbell p. 100) | The game's own, set by what the casting pours need | 4800 u; planned 6000 u |
-| Carbon in the pig | About 3% (Bessemer pp. 152-153) | The game's own round figure | 4% |
-| Carbon when steel | 0.04% at the flame drop, recarburised after (Campbell p. 102) | The game's own, a target rather than an ending | 0.2%; soft iron below 0.05% |
-| Length of the blow | 7 to 12 min (Campbell p. 102), 15 to 20 min (Bessemer p. 174) | Shortened, the game's own | 4 min 57 s; soft iron about 12 s later |
-| Temperature rise | About 280 C, 1400 C to 1679 C (Campbell pp. 108-109) | The period figure taken as it stands | Today the bath is held at 1800 C at full blast; planned about 280 C over the arrival temperature |
-| Refining floor | None given | The game's own | 1500 C |
-| Blast pressure | 8 to 10 lb (Bessemer p. 157), 20 to 30 psi (Campbell p. 102) | The game's own minimum | 2.5 atm |
-| Steel out of the pig | Loss 10 to 11% on cupola iron, nearly 10% direct (Campbell p. 107), 12.5% (Bessemer p. 158), about 20% in small vessels (Campbell p. 411) | The game's own, within the period range | 90%; planned 85% |
-| Slag | 120 tons a 1000 tons of pig, 12% (Campbell p. 107) | The period figure | 6%; planned 12% |
-| Over-blowing | 2 to 3% more iron burned (Bessemer p. 268) | The period figure | Planned 2 to 3% of the charge to slag |
-| Scrap cooling | 13 C for 100 lb in 7 tons, about 18 C a 1% (Campbell p. 111) | The game's own coefficient, close to the period rate | 0.35 C a unit, about 17 C for 1% of a 4800 u charge |
-| Spiegeleisen | 5 to 10% (Percy p. 823), at 4 to 4.5% C (Bessemer p. 273) | The period figure | Planned about 10%, at 4.5% C |
+By the time the flame drops, more has burned than the carbon. The manganese is gone, and the iron has taken up oxygen, above all if the blow went on too long (Bessemer p. 268). Some of Bessemer's own steel "crumbled away under the hammer" at a welding heat (Bessemer p. 281). This fault is called red-short.
 
-## Open, and what you can tell us
+The cure was to put manganese in after the blow. For soft steel a rich alloy, ferromanganese, was used. For rails it was spiegeleisen, a pig iron with about 12 % of manganese, one part to ten parts of steel, which also gave back enough carbon to make the rail hard (Campbell p. 8).
 
-Two things about the blow are not settled. The first is whether the planned rise of about 280 C should follow the air blown or the carbon burned. The books give the start and the end (Campbell pp. 108-109), and Campbell's table shows the two chief fuels burning at different times (Campbell pp. 102-103), but the game has to choose one rule, and the choice decides whether a charge that arrives too cold can start at all. The second is whether the blow should take longer for a bigger charge. Campbell gives tuyere area per ton of charge, 2.0 to 2.5 sq in (Campbell p. 102), which suggests a larger vessel simply got more air and blew in about the same time, and that is what the game does today. If you know a source that gives blow times against vessel size, we would like to read it.
+In the steel mod this step will not be optional. Our pig iron has no manganese in it, so the converter will give blown iron, which is good for nothing until it has been finished in the ladle.
+
+Another trouble had no such simple cure. When the first ironworks tried the process, it failed at one after another, because common British pig held too much phosphorus, and the blow left it in the metal (Bessemer pp. 170-172). Much later a lining and a slag of lime were found to take it out. We leave that second process aside. The lining of ours will be ganister, a ground stone rich in silica, and phosphorus isn't something you will have to think about.
+
+## Straight from the blast furnace
+
+Bessemer wanted the vessel so near to the blast furnace that the iron could "flow along a gutter into it" (Bessemer p. 157). In Sweden it was done that way from 1857 on (Campbell p. 104), and a Swedish ingot was once cast "within fifteen minutes of its leaving the blast furnace" (Bessemer p. 224). Most other countries let the pig go cold and melted it again in a cupola, because that was found to be better at first (Campbell p. 108).
+
+You already have both halves of this, a [blast furnace](blast-furnace.md) that is tapped and [canals](molten-canals.md) that carry the iron. We mean to let you go either way, from the furnace directly or from a [cupola](cupola.md), whose iron will come in cooler.
+
+## The real converter in figures
+
+The first column is Bessemer's first trial, and the second is the practice of American works about fifty years later.
+
+| | First trial vessel | Later converters |
+|---|---|---|
+| **Iron in one charge** | 360 kg (Bessemer p. 143) | 5 t in small ones, 10 to 20 t in large ones (Campbell p. 100) |
+| **Pressure of the air** | 0.7 to 1.0 atm (Bessemer p. 143) | 1.4 to 2.0 atm (Campbell p. 102) |
+| **Length of the blow** | about 20 minutes (Bessemer pp. 143-144) | 7 to 12 minutes (Campbell p. 102) |
+| **Iron lost in the blow** | not given | 10 to 11 % (Campbell p. 107) |
+
+One blow at Chicago in 1890 was measured minute by minute. The iron still had 2.9 % of carbon after two minutes and 1.7 % after six, and when the flame dropped, a little after nine, there was 0.04 % left (Campbell p. 102).
+
+## Two ways to make steel
+
+The converter made steel in quantity, and it was never the only way. The [open-hearth furnace](open-hearth-furnace.md) took hours where the converter took minutes, but it gave the men time to test the steel and correct it. In the steel mod the converter will be the one for much steel of one plain kind, and steel that has to hold pressure will come from the open hearth. The page on [the steel line](../practices/steel-line-siex.md) sets the two side by side.
+
+How large ours will be isn't settled. We want to draw it at its true size, like the other large machines, and to work out what it makes from what the puddling furnace makes today.
 
 ## Picture credits
 
 - [Bessemer converter, Langshyttan](https://commons.wikimedia.org/wiki/File:Bessemer_converter_L%C3%A5ngshyttan.jpg): Calle Eklund/V-wolf, CC BY-SA 3.0, cropped.
-- [Bessemer Converter, Pittsburgh](https://commons.wikimedia.org/wiki/File:Bessemer_Converter_(11503757155).jpg): David Brossard, CC BY-SA 2.0, cropped.
-- Fig. 43, Plate XV (Bessemer p. 148), labelled for this site; Fig. 42, Plate XIV (Bessemer p. 146); Fig. 45, Plate XVII (Bessemer p. 150): An Autobiography, plates facing those pages, [Library page](/library/sirhenrybessemer00bessuoft/).
-- Fig. VI-A: Manufacture and Properties of Iron and Steel (Campbell p. 101), [Library page](/library/manufactureprop00camprich/).
-- The carbon chart: drawn for this page from Table VI-A (Campbell p. 102), with the game's values.
+- Fig. 42, Plate XIV (Bessemer p. 146), Fig. 43, Plate XV (Bessemer p. 148), labelled for this site, and Fig. 45, Plate XVII (Bessemer p. 150): An Autobiography, [Library page](/library/sirhenrybessemer00bessuoft/).

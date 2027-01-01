@@ -121,12 +121,12 @@ public class LatheCastingTests {
     );
   }
 
-  // Fails when a lathe pattern is not carved from the lathe's diagram alone.
+  // Fails when a lathe pattern is not carved from the lathe's diagram.
   [Theory]
   [MemberData(nameof(PatternTypes))]
   public void Long_flask_patterns_are_carved_from_the_lathe_diagram(
     string type
-  ) => Assert.Equal(["lathe"], DiagramItemDefinitions.PatternDiagrams(type));
+  ) => Assert.Contains("lathe", DiagramItemDefinitions.PatternDiagrams(type));
 
   // Fails when a casting's itemtype carries other materialUnits than its pattern pours, so a remelt would not return
   // what the pour took.
@@ -271,11 +271,10 @@ public class LatheCastingTests {
     );
   }
 
-  // Fails when a blank the lathe shares with another machine is carved from any diagram but the lathe's.
+  // Fails when a blank only the lathe spends is carved from any diagram but the lathe's.
   [Theory]
   [InlineData("castlathebrackets")]
-  [InlineData("castslide")]
   [InlineData("castsoleplatehalf")]
-  public void Shared_blanks_map_to_the_lathe_only(string type) =>
+  public void Lathe_blanks_map_to_the_lathe_only(string type) =>
     Assert.Equal(["lathe"], DiagramItemDefinitions.PatternDiagrams(type));
 }

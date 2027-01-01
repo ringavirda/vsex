@@ -81,6 +81,12 @@ public static class HeatGlow {
 
   internal const float EmberC = 870f;
 
+  /// <summary>The temperature burning fuel is drawn at: its own, and never under 870 C, so that a fire shows embers
+  /// for as long as it burns.</summary>
+  /// <param name="tempC">The fire's temperature, in degrees C.</param>
+  /// <returns>Degrees C, 870 or over.</returns>
+  public static float Burning(float tempC) => Math.Max(tempC, EmberC);
+
   /// <summary>Temperature in C at which the first light step starts; nothing lights below it.</summary>
   public const float FirstStepC = 500f;
 

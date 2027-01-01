@@ -38,11 +38,11 @@ public class ShaperBoxFileTests {
       );
 
     Assert.Equal(
-      ["x", "y", "z", "behaviors", "allowAttach"],
+      ["x", "y", "z", "behaviors"],
       row.Properties().Select(p => p.Name)
     );
     Assert.True(JToken.DeepEquals(row["behaviors"], cell["behaviors"]));
-    Assert.True((bool)cell["allowAttach"]!);
+    Assert.NotEmpty((string)cell["attachFaces"]!);
     Assert.NotEmpty(cell["collisionBoxes"]!);
   }
 }

@@ -52,9 +52,18 @@
       <HintPath>$(GamePath)/Lib/0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <!-- ModFloor reads what the mod's binary refers to. -->
+    <Reference Include="Mono.Cecil">
+      <HintPath>$(GamePath)/Lib/Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
+    <Compile
+      Include="..\..\..\lib\tests\ExpandedLib.Tests\Rules\Released\ReleasedModsUse.cs;..\..\..\lib\tests\ExpandedLib.Tests\Rules\Released\ModFloor.cs"
+      Link="Support\Released\%(Filename)%(Extension)"
+    />
     <Compile
       Include="..\..\..\lib\tests\ExpandedLib.Tests\Support\Registries\ToolJobBridge.cs"
       Link="Machining\ToolJobBridge.cs"

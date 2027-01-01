@@ -65,6 +65,10 @@ public class BlockEntityLadle : ExBlockEntity, IChiselableMolten {
   [Persist(OpenKey)]
   public bool StopperOpen { get; private set; }
 
+  /// <summary>The uid of the player who lifted the stopper, to whom a fire the stream starts is laid; empty while it
+  /// is seated and when nobody is known.</summary>
+  public string OpenedByUid { get; private set; } = "";
+
   /// <summary>Units the bath holds at most (<c>IiexConfig.LadleCapacity</c>).</summary>
   public static int Capacity => IiexValues.LadleCapacity;
 
@@ -285,10 +289,12 @@ public class BlockEntityLadle : ExBlockEntity, IChiselableMolten {
 
   /// <summary>Sets the stopper lifted or seated and syncs it to clients.</summary>
   /// <param name="open">True to lift the stopper off the nozzle, false to seat it.</param>
-  public void SetStopper(bool open) {
+  /// <param name="byUid">The acting player's uid; empty for nobody.</param>
+  public void SetStopper(bool open, string byUid = "") {
     if (StopperOpen == open)
       return;
     StopperOpen = open;
+    OpenedByUid = open ? byUid : "";
     MarkDirty();
   }
 
@@ -349,7 +355,8 @@ public class BlockEntityLadle : ExBlockEntity, IChiselableMolten {
         metal.Collectible.Code.ToString(),
         Temperature,
         wanted,
-        ref _lastDrainSoundMs
+        ref _lastDrainSoundMs,
+        OpenedByUid
       );
     }
     if (accepted <= 0)
@@ -680,6 +687,7 @@ public class BlockEntityLadle : ExBlockEntity, IChiselableMolten {
       return false;
     }
     if (RefusalFor(byPlayer, side, support) is { } refusal) {
+      MegablockFootprint.GiveBack(Api.World, support, SupportPos(side));
       failureCode = refusal;
       return false;
     }
@@ -765,6 +773,11 @@ public class BlockEntityLadle : ExBlockEntity, IChiselableMolten {
   // The stack is read before the units: setting it zeroes them.
   protected override void DeclareState(ExBlockState state) {
     state
+      .String(
+        "openedBy",
+        () => OpenedByUid.Length > 0 ? OpenedByUid : null,
+        v => OpenedByUid = v ?? ""
+      )
       .Stack(
         "content",
         () => _hold.Carrier,
@@ -923,6 +936,16 @@ public class BlockEntityLadle : ExBlockEntity, IChiselableMolten {
   public override void ToTreeAttributes(ITreeAttribute tree) {
     base.ToTreeAttributes(tree);
     _glow.Save(tree, _lastGlow);
+  }
+
+  /// <summary>In Creative the supports go with the ladle, and drop nothing.</summary>
+  public override void OnBlockBroken(IPlayer? byPlayer = null) {
+    if (
+      Api.Side == EnumAppSide.Server
+      && byPlayer?.WorldData.CurrentGameMode == EnumGameMode.Creative
+    )
+      BreakSupports(byPlayer);
+    base.OnBlockBroken(byPlayer);
   }
 
   public override void OnBlockRemoved() {

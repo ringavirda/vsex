@@ -37,6 +37,7 @@ public class StockGroundTests {
     ["headingrod"] = "SingleCenter",
     ["merchantbarhalf"] = "Stacking",
     ["squarebarhalf"] = "Stacking",
+    ["smallsquarehalf"] = "Messy12",
     ["nailplate"] = "Stacking",
     [WroughtBallItemDefinitions.Code] = "Quadrants",
   };

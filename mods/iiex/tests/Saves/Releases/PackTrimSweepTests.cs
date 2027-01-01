@@ -546,8 +546,11 @@ public partial class PackTrimSweepTests(TrimmedStage stage)
     return false;
   }
 
-  // Fails when a key shipped code reads is marked for a later release, or one that only later code
-  // reads is not.
+  // Shipped code reads these only where IiexReleases.ShipsBoilers holds.
+  private static readonly string[] BoilerLines = ["flue-boilers"];
+
+  // Fails when a key shipped code reads is marked for a later release, one that only later code
+  // reads is not, or a key of BoilerLines ships or is read by no shipped code.
   [Fact]
   public void The_lang_keys_follow_the_code_that_reads_them() {
     string file = $"{Domain}/lang/en.json";
@@ -567,10 +570,12 @@ public partial class PackTrimSweepTests(TrimmedStage stage)
     bool Shipped(string key) =>
       data.Contains(Bare(key)) || ReadsKey(Code.Value.Shipped, key);
 
-    var missing = Keys(Full)
+    var withheld = Keys(Full)
       .Except(left)
       .Where(k => !name.IsMatch(Bare(k)) && Shipped(k))
       .ToList();
+    Assert.Empty(BoilerLines.Except(withheld));
+    var missing = withheld.Except(BoilerLines).ToList();
     var extra = left.Where(k =>
         !name.IsMatch(Bare(k)) && !Shipped(k) && ReadsKey(Code.Value.Later, k)
       )

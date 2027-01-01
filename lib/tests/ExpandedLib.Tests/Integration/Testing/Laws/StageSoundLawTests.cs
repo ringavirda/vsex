@@ -203,6 +203,64 @@ public class StageSoundLawTests {
     Assert.Equal(2, law.Cases);
   }
 
+  // Fails when the law leaves the refits out, names their stages as the base's, or hears the base's payment.
+  [Fact]
+  [PlantedDefect(typeof(StageSoundLaw), nameof(StageSoundLaw.Run))]
+  public void A_refit_stage_paid_without_a_sound_is_a_finding() {
+    BlockLaws.Law law = Run(
+      Staged(
+        "refitted",
+        c =>
+          c.Stage(s => s.Require("game:stick", 1))
+            .Stage(s => s.Require("test:part", 1))
+            .Refit(
+              "test:hood",
+              "smoke",
+              "test:diagram-hood",
+              r =>
+                r.Stage(s => s.Require("test:part", 1))
+                  .Stage(s => s.Tool("test:awl").Require("test:part", 1))
+            )
+      )
+    );
+
+    Assert.Equal(
+      ["test:refitted refit test:hood stage 2 is paid without a sound"],
+      law.Findings
+    );
+    Assert.Equal(1, law.Blocks);
+    Assert.Equal(3, law.Cases);
+  }
+
+  // Fails when a base of one stage hides the refits, or both refits of one slot are paid on one block.
+  [Fact]
+  [PlantedDefect(typeof(StageSoundLaw), nameof(StageSoundLaw.Run))]
+  public void Two_refits_of_one_slot_are_each_paid_on_a_block_with_no_stage_of_its_own_to_pay() {
+    BlockLaws.Law law = Run(
+      Staged(
+        "slotted",
+        c =>
+          c.Stage(s => s.Require("game:stick", 1))
+            .Refit(
+              "test:hood",
+              "smoke",
+              "test:diagram-hood",
+              r => r.Stage(s => s.Require("test:part", 1))
+            )
+            .Refit(
+              "test:pipe",
+              "smoke",
+              "test:diagram-pipe",
+              r => r.Stage(s => s.Require("test:part", 2))
+            )
+      )
+    );
+
+    Assert.Empty(law.Findings);
+    Assert.Equal(1, law.Blocks);
+    Assert.Equal(2, law.Cases);
+  }
+
   // Fails when the law hears the sounds of every click it made for a stage and not only the paying one's.
   [Fact]
   [PlantedDefect(typeof(StageSoundLaw), nameof(StageSoundLaw.Run))]

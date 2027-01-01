@@ -494,6 +494,36 @@ public class CastAnvilHornRouteTests(WorkbenchSequenceTests.BenchWorld shared)
     Assert.DoesNotContain("iiex:castanvil-info-hornbent", said);
   }
 
+  // Fails when the info or the blow indexes the route's steps by the saved step as it stands.
+  [Theory]
+  [InlineData(9, "iiex:craftstep-hornbowl-3", 3)]
+  [InlineData(0, "iiex:craftstep-hornbowl-1", 1)]
+  [InlineData(-4, "iiex:craftstep-hornbowl-1", 1)]
+  public void A_step_the_route_does_not_have_is_read_as_its_nearest(
+    int saved,
+    string help,
+    int step
+  ) {
+    BlockEntityCastAnvil anvil = Anvil(out TestPlayer player);
+    ItemStack plate = Hot("game:metalplate-iron", 1, 800f);
+    new HornWork(Bowl, saved, 0).WriteTo(plate);
+    anvil.HornSlot.Itemstack = plate;
+
+    Assert.Contains(
+      $"iiex:castanvil-info-hornwork|{help}|0",
+      Said(anvil, player)
+    );
+    Arm(player);
+    Assert.Equal(
+      BlockEntityCastAnvil.HornBlowResult.Counted,
+      anvil.Blow(player.Player)
+    );
+    Assert.Equal(
+      new HornWork(Bowl, step, 1),
+      HornWork.Of(anvil.HornSlot.Itemstack)
+    );
+  }
+
   // Fails when the blanks are a fixed list: a rod or plate is lost, or a stack no job takes is taken, or a blank of
   // another mod's horn job is not.
   [Fact]

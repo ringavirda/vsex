@@ -1,56 +1,104 @@
-The <strong>cold blast furnace</strong> melts burden into liquid pig iron. It takes burden and fuel only; scrap is for
-the cupola. Before it you need full boxes from <a href="handbook://iiex-orehandling">Ore, Lime and Burden</a>, the
-blower of <a href="handbook://iiex-airsupply">Air Supply</a>, and a canal to catch the iron, from <a
-href="handbook://iiex-moltencanals">Molten Metal: Canals, Taps and Ladles</a>. The order of work is the hearth, the
-walls, the bands, the top, the air, the charge and the light.
+A bloomery gives you iron as a solid lump, the bloom. You can hammer it out, but you can't cast anything from it,
+because the iron never turns liquid in there. The <strong>cold blast furnace</strong> gets much hotter, and in it your
+burden becomes liquid iron that you can pour into molds.<br>
+What you get is called <strong>pig iron</strong>, after the pigs, the plain bars it's usually cast into. It's brittle,
+so you can't forge it. You can cast simple parts straight from it, but for shafts and gears you'll need cast iron, which
+you get by melting pig iron again in a cupola. To turn it into iron you can forge, you'll need a puddling furnace.
+You'll come to both of those later, and until then it's best to cast your iron into pigs and store them.<br>
+Once it's lit, the furnace needs loads, air and somewhere for the iron to run, so have all three ready beforehand: full
+charging boxes from <a href="handbook://iiex-orehandling">Ore, Lime and Burden</a>, the blower from <a
+href="handbook://iiex-airsupply">Air Supply</a> and a canal from <a href="handbook://iiex-moltencanals">Molten Metal:
+Canals, Taps and Ladles</a>. The furnace itself goes up from the bottom: first the hearth, then the walls with iron
+bands round them, and last the top, where you charge it. <br><br>
+<strong>Building the hearth</strong><br>
+The hearth is the bottom of the furnace, where the iron collects. To make the <a
+href="handbook://block-iiex:furnace-coldblasthearth-n">blast furnace hearth</a>, you need the vice bench and the blast
+furnace diagram. Place it on level ground with clear space all round, because the walls will be wider than the hearth.
+Then build it up in stages with the trowel, the wrench and the hammer, using common brick of one color. <a
+href="handbook://iiex-building">Building in Stages</a> shows how.<br>
+Two of the stages need no tool, only a <strong>tuyere</strong> each. A tuyere is the nozzle that carries air into the
+hearth, and it's best to have both ready before you start. You can make a <a
+href="handbook://item-iiex:riveted-tuyere">riveted tuyere</a> at the vice bench from iron plates and rivets, with the
+same diagram. Once you can cast, a <a href="handbook://item-iiex:cast-tuyere">tuyere casting</a> will do instead.
 <br><br>
-Draw the blast furnace diagram, make the <a href="handbook://block-iiex:furnace-coldblasthearth-n">blast furnace
-hearth</a> at the vice bench, and place it on level ground with a clear space round it. It goes up as <a
-href="handbook://iiex-building">Building in Stages</a> tells, in one colour of common brick, with
-the trowel, the wrench and the hammer. Two stages take no tool and one <strong>tuyere</strong> each, the nozzle that
-carries air into the hearth. Make both first: a <a href="handbook://item-iiex:riveted-tuyere">riveted tuyere</a> comes
-from iron plates and rivets at the vice bench, on the same diagram. A <a
-href="handbook://item-iiex:cast-tuyere">tuyere casting</a> does as well, once you can cast.
+<strong>Laying the walls</strong><br>
+You don't have to remember where each brick goes, because the hearth can show you. Hold <hk>ctrl</hk> and <hk>shift</hk>
+and press <hk>rightmouse</hk> on it, and every missing block shows in the color of the block that belongs there. Two
+words will help you with the rest: a layer of brick is called a course, and the hollow down the middle, which the burden
+sinks through, is the bore.<br>
+You first need to lay three courses along each long side of the hearth. The air has to get through them to the tuyeres,
+so in the middle of the third course on each side, in line with the tuyere, you need to put a <a
+href="handbook://block-iiex:pipe-riveted-passthrough-fire-ns">riveted pipe passthrough</a>. On top of these you can lay
+the rest: three courses seven blocks square, and then four courses five blocks square.<br>
+Common brick is fine for the outside, but the bore gets much hotter and needs refractory brick of tier 1 or better round
+it. Between the two you can use any brick.<br>
+<strong>Lining the bore</strong><br>
+If you're short of refractory blocks, you can lay the bore in common brick as well and then line it, which means
+covering it with a layer of refractory brick. For that you need a trowel in your hand and refractory brick and mortar in
+your inventory. When a course is finished, press <hk>rightmouse</hk> on one of its bricks, and you'll line the whole
+course with that one click.<br>
+The hearth has two courses of its own round the bore, and they're bare when you've built them, so you always have to
+line those two. The lower one also covers the floor under the bore. Check that you haven't missed any, because the
+furnace won't work while a course round the bore is bare.
 <br><br>
-Lay the walls to the outline. Hold <hk>ctrl</hk> and <hk>shift</hk> and <hk>rightmouse</hk> the hearth, and every
-missing block shows in the colour of the block wanted. Three courses run along each long side of the hearth, with a
-<a href="handbook://block-iiex:pipe-riveted-passthrough-fire-ns">riveted pipe passthrough</a> in the middle of the third, in line with the tuyere. Above them the stack closes: three courses
-seven blocks square, then four courses five blocks square. Refractory brick of tier 1 or better lines the bore, as whole blocks or on common brick: hold
-the trowel, carry refractory brick and mortar, and <hk>rightmouse</hk> a brick of a laid course to line the whole of
-it. The hearth's two courses of brick round the bore are bare as built: line them the same way, the lower one taking
-the floor under the bore with it. The furnace does not form while a course round the bore is bare. The
-outside is common brick, and the space between them takes any brick.
+<strong>Banding the walls</strong><br>
+Brick swells and cracks in the heat, so every course needs an iron band round the outside to hold it together. Without
+the bands the furnace won't work. You can smith a <a href="handbook://item-iiex:band">band</a> from an iron ingot, and
+one is enough for a whole course. To put it on, hold it in your main hand with a hammer in your off hand, and press
+<hk>rightmouse</hk> on a brick of a finished course. Don't forget the hearth's own three courses, which need bands too.
+If you want a band back, you can take it off with a crowbar.
 <br><br>
-The outside has to be banded, or the furnace does not form. Smith a <a href="handbook://item-iiex:band">band</a> from
-an iron ingot, hold it in your main hand with a hammer in the off hand, and <hk>rightmouse</hk> a brick of a finished
-course: one band straps the whole course. The
-hearth's own three courses are banded too. A crowbar takes a band off.
+<strong>Setting the top</strong><br>
+When the walls are done, they still need a top with a door for charging and a chimney three blocks high. You can make the
+<a href="handbook://block-iiex:furnace-coldblasttop-n">blast furnace top</a> at the vice bench with the same diagram.
+Set it on the walls with its door facing the side you want to charge from, and build up its stages in one kind of common
+brick.<br>
+After you've built the top, you need to band it the same way as the walls. You'll need five bands for its five courses:
+an ordinary one for each of the two lower courses, while the three above are narrower, and a <a
+href="handbook://item-iiex:band-thin">small band</a> is enough for each of them. After that, all that's left is to join
+the air pipe to both passthroughs.
 <br><br>
-Make the <a href="handbook://block-iiex:furnace-coldblasttop-n">blast furnace top</a> at the vice bench from the same
-diagram and set it on the stack, with its door to the side you want to charge from. Build up its stages in one kind of common brick; its chimney stands two blocks high. Then band its
-five courses as you did the walls, a band on each of the two lower and a <a href="handbook://item-iiex:band-thin">small
-band</a> on each of the three above. Then join the air pipe to both passthroughs.
+<strong>Charging the furnace</strong><br>
+The burden and the fuel go in through the door in the top, which is closed by a shutter. You can't put anything else in
+this furnace, so save your bits of iron and steel for the cupola. Press <hk>rightmouse</hk> on the shutter with an empty
+hand to lift it, then press <hk>rightmouse</hk> on the door with a full charging box to tip the box in. Leave the
+shutter up until the load has dropped, because nothing falls into the furnace while it's down. When the door is empty,
+let the shutter down again.<br>
+The order of the boxes matters, since the burden only melts over burning fuel. That's why you first need to charge a bed
+of fuel, and only then go on in rounds: one fuel box and five burden boxes with coke, or one and three with charcoal.
+You don't have to keep count, because the door's block info names the box to put in next. If you see <i>The box is not
+full: fill it before tipping it in</i>, fill the box to the top first.
 <br><br>
-Charge through the door in the top. <hk>rightmouse</hk> its shutter with an empty hand to lift it, <hk>rightmouse</hk>
-it with a full charging box to tip the box in, and let the shutter down when the door is empty: nothing falls into the shaft while it is down. The block info of the door names the box
-due. A bed of fuel comes first, then rounds of one fuel box and five burden boxes on coke, or three on charcoal. Keep to that call. <i>The box is
-not full - the door takes a box only at its full measure.</i> means what it says: top the box up.
+<strong>Lighting the furnace</strong><br>
+Without air the furnace won't light, and you'll only see <i>No blast reaches the tuyeres: start the blower first</i>. So
+get the blower going before anything else. You light the furnace through its iron tap, the hole at the bottom that the
+iron will later run out of. The iron will pour off the spout, a short trough on the outside of the tap, so make sure the
+canal is already under it.<br>
+For now the tap is plugged with clay, and to break the plug out you need a <a
+href="handbook://item-iiex:tool-rabble">rabbling bar</a>. You can make one in the hand grid from iron rods, an iron
+plate and a hammer. Press <hk>rightmouse</hk> on the tap with it, and the tap opens. Then take a lit torch and hold
+<hk>rightmouse</hk> on the open tap, with or without <hk>shift</hk>, for about three seconds, until the furnace catches.
+It has to be a torch, because a firestarter won't light it. If you see <i>No fuel at the tuyeres</i>, there isn't enough
+fuel at the bottom, and you need to charge more.<br>
+Once the furnace is lit, close the tap with four fire clay, otherwise the iron will run out instead of collecting in the
+hearth. Then you have some time to wait: at full blast, you'll get the first iron about nine minutes after lighting on
+charcoal and eleven on coke.
 <br><br>
-Put a canal under the iron tap before you light the furnace, because you light it at an open tap. The taps are stopped
-with clay. Make a <a href="handbook://item-iiex:tool-rabble">rabbling bar</a> in the hand grid from iron rods, an iron
-plate and a hammer, and <hk>rightmouse</hk> the tap with it to break the plug out. Start the blower before the torch: with no air at the tuyeres the furnace takes no flame (<i>No blast reaches the tuyeres, start the blower first</i>). Then hold <hk>rightmouse</hk> on the
-open tap with a lit torch, with or without <hk>shift</hk>, for about three seconds, until the furnace catches; a firestarter does not light it. <i>No coke at the tuyeres.</i> means the bottom of the shaft is not
-filled with fuel: charge more. Stop the tap again with four fire clay, so that the iron can gather. With full
-blast the first iron comes about nine minutes after lighting on charcoal and eleven on coke.
+<strong>Tapping the iron and the slag</strong><br>
+While the furnace runs, its block info shows how it's doing, from <i>Firing</i> to <i>Melting</i>, and how much iron is
+in the hearth. When there's enough for what you want to cast, open the iron tap with the bar.<br>
+If the furnace doesn't get hot enough to melt, the air is the first thing to check. <i>Starved for air</i> means the
+blower gives too little, so turn it faster and look for a leak in the pipe. <i>Banked</i> means no air arrives at all.
+The furnace cools down then, and in the end the fire goes out.<br>
+Along with the iron you also get slag, the melted waste from the ore. It floats on the iron and has a tap of its own.
+When you see <i>Slag has reached its tap: open the slag tap</i>, that's the one to open. You can catch the slag under
+its spout with a canal or a dried shank ladle, and if there's neither, it runs onto the floor. Don't leave the iron in
+the hearth too long, or it will rise to the slag tap as well and push the plug out. That tap then keeps running until
+you close it with fire clay.
 <br><br>
-The block info shows the state, from <i>Firing</i> to <i>Melting</i>, and how much iron stands in the hearth. <i>Starved
-for air</i> means the blower gives too little: turn it faster, and look for a leak. <i>Banked</i> means no air
-arrives at all: the furnace cools, and in the end the fire goes out. Open the iron tap with the bar when
-there is iron to run. Slag floats on the iron and has its own tap. At <i>Slag stands over the notch: open the slag
-tap</i>, open that one; the slag runs from the spout into a canal, into a dried shank ladle set under it, or to the floor. If you leave the
-iron too long, it rises to the slag tap and forces the plug out, and that tap runs until you stop it with fire clay.
-<br><br>
-A furnace that went out says why. After <i>Out: the coke burned away</i>, charge fuel and light it again at an open tap.
-After <i>Out: the pool has reached the tuyeres</i>, drain the hearth first.
+<strong>If the furnace goes out</strong><br>
+The block info tells you why it went out, and what to do depends on that. <i>Out: the fuel burned away</i> means the
+fuel ran out, so charge some more and light the furnace again at an open tap. <i>Out: the pool has reached the
+tuyeres</i> means the hearth was too full, so you have to drain it first.
 <br><br>
 Next: <a href="handbook://iiex-moltencanals">Molten Metal: Canals, Taps and Ladles</a>.

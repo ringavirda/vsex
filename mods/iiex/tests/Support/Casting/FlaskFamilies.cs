@@ -86,7 +86,13 @@ internal static class FlaskFamilies {
         "castrollingmillpinionstand",
         "castrollingmillstandard",
       ],
-      ["Shear (W8)"] = ["castshearbladestandard", "castshearsoleplates"],
+      ["Shear (W8)"] =
+      [
+        "castshearbladestandard",
+        "castshearlever",
+        "castshearsideframes",
+        "castshearsoleplates",
+      ],
       ["Riveter (W8)"] =
       [
         "castrivetmachinebed",

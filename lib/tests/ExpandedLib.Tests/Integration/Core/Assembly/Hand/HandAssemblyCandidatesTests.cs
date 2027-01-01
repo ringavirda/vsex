@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ExpandedLib.Assembling;
 using ExpandedLib.Blocks;
+using ExpandedLib.Definitions;
 using ExpandedLib.Networks;
 using ExpandedLib.Structures;
 using ExpandedLib.Testing;
@@ -14,6 +15,7 @@ using Xunit;
 namespace ExpandedLib.Tests;
 
 /// <summary>The placements a held part offers at an aim: which are offered, in what order, and how many joints each makes.</summary>
+[Collection("WorldState")]
 public class HandAssemblyCandidatesTests {
   private static readonly BlockPos Cell = new(64, 16, 64, 0);
   private static readonly BlockPos Ground = new(64, 15, 64, 0);
@@ -275,6 +277,37 @@ public class HandAssemblyCandidatesTests {
     Assert.Equal("place", reason!.Value.Filter);
     Assert.StartsWith("exlib-handassembly-cellheld|", reason.Value.Code);
     Assert.Contains("neighbour-flanged-ns", reason.Value.Code);
+  }
+
+  // Fails when an owner that throws at its name ends the preview (mutant: PlaceRefusal asking the block itself).
+  [Fact]
+  public void A_filler_owner_whose_name_throws_is_named_by_its_code() {
+    var scene = Scene.Standing(["ns"]);
+    var owner = Cell.AddCopy(0, 3, 0);
+    ILogger? before = ExDefinitions.Logger;
+    var log = new RecordingLogger();
+    log.Expect(EnumLogType.Error, "othermod:owner");
+    // The filler's load indexes the owner's selection boxes, which throw too.
+    log.Expect(EnumLogType.Warning, "othermod:owner");
+    ExDefinitions.Logger = log;
+    try {
+      scene.World.Place(
+        owner,
+        TestBlocks.Configure(
+          new ForeignAskTests.HostileBlock(),
+          "othermod:owner",
+          94
+        )
+      );
+      scene.World.PlaceFiller(Cell, principal: owner);
+
+      Assert.Equal(
+        ("place", "exlib-handassembly-cellheld|othermod:owner"),
+        scene.Reason(Ground, BlockFacing.UP)
+      );
+    } finally {
+      ExDefinitions.Logger = before;
+    }
   }
 
   // Fails when the arm reason of the first variant is kept over that of the variant that joins the aimed block.

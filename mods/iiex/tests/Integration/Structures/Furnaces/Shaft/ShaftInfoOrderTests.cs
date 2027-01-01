@@ -21,8 +21,8 @@ public class ShaftInfoOrderTests {
     (1, "^(Unlit|Firing, |Melting, |Banked, |Out, cooling: )"),
     (
       2,
-      "^(Out: |Exhaust full|Charged: (hold|light)|No coke at|Metal at|Burden at|Going out|Iron forced|Starved|Blast: none"
-        + "|Coke bed too deep|Shaft holds|Hung|No metal|No burden|Waiting:|First burden|Slag stands|No canal)"
+      "^(Out: |Exhaust full|Charged: (hold|light)|No coke at|Metal at|Burden at|Going out|The iron pushed|Starved|Blast: none"
+        + "|Coke bed too deep|Shaft holds|Too cold to melt|No metal|No burden|Waiting:|First burden|Slag has reached|No canal)"
     ),
     (3, "^(Iron: |Slag: )"),
     (4, "^Taps?: "),
@@ -189,7 +189,7 @@ public class ShaftInfoOrderTests {
 
     Assert.False(stood.Furnace.CanBlowIn);
     Assert.EndsWith($": {says}", info.Split('\n')[0].Trim());
-    Assert.DoesNotContain("No coke at the tuyeres", info);
+    Assert.DoesNotContain("No fuel at the tuyeres", info);
   }
 
   // Fails when the problem goes back to a line of its own (mutant: AppendStateLine prints the state and AppendLine

@@ -82,7 +82,7 @@ public sealed partial class SetupScene {
       Record(entry.Id, pos, block);
     CheckStructure(layout, entry, block, pos, where);
     if ((string?)entry.Body["complete"] == "all")
-      Complete(pos, where);
+      Complete(pos, where, refit: (string?)entry.Body["refit"]);
   }
 
   private void CheckStructure(

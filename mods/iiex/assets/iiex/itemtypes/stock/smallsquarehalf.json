@@ -1,0 +1,59 @@
+{
+  "code": "smallsquarehalf",
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Messy12",
+        "placeRemoveSound": "game:sounds/block/ingot",
+        "upSolid": false,
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 1.0,
+          "y2": 0.125,
+          "z2": 1.0
+        }
+      }
+    }
+  ],
+  "shape": {
+    "base": "iiex:forming/pile",
+    "selectiveElements": [
+      "SmallSquareHalf/*"
+    ]
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/metal/sheet-plain/iron5"
+    }
+  },
+  "maxstacksize": 128,
+  "materialDensity": 7850,
+  "attributes": {
+    "materialUnits": 6.25,
+    "forgable": true,
+    "inForgeTransform": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.75
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "iiex": [
+      "*"
+    ]
+  }
+}

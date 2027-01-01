@@ -24,28 +24,31 @@ goals:
     pages: [lathe, hollowfire, formingshop, fastenerbenches, machinetools]
   - title: With iron to spare
     pages: [castironstructure, castpipes, faults]
+  - title: Forges without a blower
+    pages: [smokestack]
 strip:
-  ironworking: images/blast-furnace-plant-plain-nw.png
-  diagrams: stations/designtable
-  building: images/blastfurnace-04.webp
-  ledger: stations/ledger
-  orehandling: images/chargingbox.webp
-  airsupply: machines/twintubblower
-  blastfurnace: machines/coldblastfurnace
+  ironworking: images/ladle.webp
+  diagrams: images/designtable.webp
+  building: images/coldblasthearth-2.webp
+  ledger: images/ledger.webp
+  orehandling: images/beddingfloor.webp
+  airsupply: images/twintubblower.webp
+  blastfurnace: images/coldblastfurnace.webp
   moltencanals: images/molten-long-run-plain-nw.png
-  sandcasting: stations/floorflask
-  cupola: machines/cupola
+  sandcasting: images/casting-bed-plain-ne.png
+  cupola: images/cupola.webp
   fitting: images/workbench.webp
-  puddlingfurnace: machines/puddlingfurnace
+  puddlingfurnace: images/puddlingfurnace.webp
   powerline: images/breastwheel.webp
   belts: images/shaftpulley.webp
-  bellyhelve: machines/bellyhelve
-  lathe: machines/lathe
-  hollowfire: machines/hollowfire
+  bellyhelve: images/bellyhelve.webp
+  lathe: images/lathe.webp
+  hollowfire: images/hollowfire.webp
   formingshop: images/rollingmill.webp
-  fastenerbenches: machines/nailcutter
-  machinetools: machines/drillingpress
+  fastenerbenches: images/nailcutter.webp
+  machinetools: images/drillingpress.webp
   castironstructure: images/castcolumn.webp
-  castpipes: mechanics/pipe-networks
+  castpipes: images/castpipe.webp
   faults: images/frozencanal.webp
+  smokestack: machines/smokestack
 ---

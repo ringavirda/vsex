@@ -42,7 +42,7 @@ internal static class HandbookStructures {
           standsIn
             ? ExlibLang.HandbookPartofStandsin
             : ExlibLang.HandbookPartofLine,
-          stack.GetName(),
+          ForeignAsk.NameOf(stack),
           cells
         );
         lines.Add([new StackPart([stack], text)]);

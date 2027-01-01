@@ -20,6 +20,8 @@ CSPROJ = "<Project Sdk=\"Microsoft.NET.Sdk\"></Project>\n"
 DOTNET = """#!/usr/bin/env python3
 import json, os, sys
 a = sys.argv[1:]
+if a[:1] == ["vstest"]:
+    print("No test matches the given testcase filter")
 if a[:1] != ["test"]:
     sys.exit(0)
 open(os.environ["TEST_ARGV"], "a").write(json.dumps(a) + "\\n")

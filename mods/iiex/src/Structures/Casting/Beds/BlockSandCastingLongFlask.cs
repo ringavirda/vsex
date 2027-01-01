@@ -239,16 +239,22 @@ public partial class BlockSandCastingLongFlask
       world,
       [pos, .. FootprintCells(pos).Select(c => c.Pos)]
     );
-    (
-      world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySandCastingCell
-    )?.ShakeOutOnBreak();
+    ItemStack[] castings =
+      (
+        world.BlockAccessor.GetBlockEntity(pos) as BlockEntitySandCastingCell
+      )?.BreakHarvest() ?? [];
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    if (BlockBreak.Stands(this, world, pos))
+      return;
+    foreach (ItemStack stack in castings)
+      world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.6, 0.5));
     int lowest = FootprintCells(pos).Min(c => c.Pos.Y);
     MoltenSpill.Land(
       world,
       spills.Select(s =>
         (new BlockPos(s.Pos.X, lowest, s.Pos.Z, s.Pos.dimension), s.Charge)
-      )
+      ),
+      byPlayer?.PlayerUID ?? ""
     );
   }
 

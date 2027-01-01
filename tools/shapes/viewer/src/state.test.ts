@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import type { ControlInfo, DocBox } from "./api";
+import type { ControlInfo, DocBox, Upgrade } from "./api";
 import type { Composed, Doc } from "./api";
 import {
   chosenQuery,
   composedBoxes,
+  effectiveState,
   groundAxes,
   hatched,
+  goneFrom,
+  ownBox,
   hiddenBy,
   keyStep,
   nestedHidden,
@@ -15,6 +18,10 @@ import {
   resized,
   stateQuery,
   withForm,
+  barred,
+  builtStages,
+  reached,
+  withUpgrade,
 } from "./state";
 
 const control = (id: string, stage: number): ControlInfo => ({
@@ -342,5 +349,111 @@ describe("hiddenBy", () => {
     expect(hiddenBy(box(2, null), [], 1, {})).toBe("stands from stage 2");
     expect(hiddenBy(box(0, 3), [], 3, {})).toBe("gone from stage 3");
     expect(hiddenBy(box(2, 4), [], 3, {})).toBeNull();
+  });
+});
+
+const flue: Upgrade = {
+  name: "m:flue",
+  slot: "smoke",
+  need: null,
+  stages: [
+    { name: "m:flue/mouth", index: 2 },
+    { name: "m:flue/hood", index: 3 },
+  ],
+};
+const pipe: Upgrade = {
+  name: "m:pipe",
+  slot: "smoke",
+  need: null,
+  stages: [{ name: "m:pipe/on", index: 4 }],
+};
+const cap: Upgrade = {
+  name: "m:cap",
+  slot: "top",
+  need: "m:flue",
+  stages: [{ name: "m:cap/on", index: 5 }],
+};
+const upgrades = [flue, pipe, cap];
+
+describe("upgrades", () => {
+  it("builds each refit up to its stage and nothing of the others", () => {
+    const built = builtStages(upgrades, { "m:pipe": "m:pipe/on" }, 1);
+    expect([0, 1, 2, 3, 4, 5].filter((i) => reached(built, i))).toEqual([
+      0, 1, 4,
+    ]);
+    const hood = builtStages(upgrades, { "m:flue": "m:flue/hood" }, 1);
+    expect([0, 1, 2, 3, 4, 5].filter((i) => reached(hood, i))).toEqual([
+      0, 1, 2, 3,
+    ]);
+    expect(builtStages(upgrades, {}, 1)).toBe(1);
+  });
+
+  it("holds one refit a slot and drops one whose need goes", () => {
+    const both = withUpgrade(
+      upgrades,
+      { "m:flue": "m:flue/hood" },
+      cap,
+      "m:cap/on",
+    );
+    expect(Object.keys(both)).toEqual(["m:flue", "m:cap"]);
+    expect(withUpgrade(upgrades, both, pipe, "m:pipe/on")).toEqual({
+      "m:pipe": "m:pipe/on",
+    });
+    expect(withUpgrade(upgrades, both, flue, "m:flue/mouth")).toEqual({
+      "m:flue": "m:flue/mouth",
+    });
+    expect(withUpgrade(upgrades, both, cap, null)).toEqual({
+      "m:flue": "m:flue/hood",
+    });
+    expect(withUpgrade(upgrades, both, flue, null)).toEqual({});
+    expect(barred(upgrades, {}, cap)).toBe("needs m:flue complete");
+    expect(barred(upgrades, { "m:flue": "m:flue/mouth" }, cap)).toBe(
+      "needs m:flue complete",
+    );
+  });
+
+  // Fails when a stage of a refit is given by its number, or a control of one stands with the base alone.
+  it("names the refit stage a box or its control stands from", () => {
+    const names = ["a", "b", "m:flue/mouth", "m:flue/hood"];
+    const top = control("top", 3);
+    const box = { stage: 2, until: null, control: "top" } as DocBox;
+    const mouth = builtStages(upgrades, { "m:flue": "m:flue/mouth" }, 1);
+    const hood = builtStages(upgrades, { "m:flue": "m:flue/hood" }, 1);
+    expect(hiddenBy(box, [top], 1, {}, names)).toBe(
+      "stands from stage m:flue/mouth",
+    );
+    expect(hiddenBy(box, [top], mouth, {}, names)).toBe(
+      "top stands from stage m:flue/hood",
+    );
+    expect(hiddenBy(box, [top], hood, {}, names)).toBeNull();
+    expect(effectiveState(top, mouth, {})).toBe("Hidden");
+    expect(effectiveState(top, hood, {})).toBe("Shown");
+  });
+
+  it("names the refit stage a base box is gone from", () => {
+    const names = ["a", "b", "m:flue/mouth", "m:flue/hood"];
+    const box = { stage: 0, until: 2, control: null } as DocBox;
+    const on = builtStages(upgrades, { "m:flue": "m:flue/mouth" }, 1);
+    expect(hiddenBy(box, [], on, {}, names)).toBe(
+      "gone from stage m:flue/mouth",
+    );
+    expect(hiddenBy(box, [], 1, {}, names)).toBeNull();
+  });
+
+  // Fails when goneFrom lists every stage while a refit is edited, or a stage the box does not stand before.
+  it("sets a box gone from the stages of the edited refit that follow its own", () => {
+    const names = ["a", "b", "m:flue/mouth", "m:flue/hood", "m:pipe/on"];
+    const box = (stage: number, kind = "body") => ({ stage, kind }) as DocBox;
+    expect(goneFrom(box(0), names, flue)).toEqual([2, 3]);
+    expect(goneFrom(box(2), names, flue)).toEqual([3]);
+    expect(goneFrom(box(0), names, null)).toEqual([1, 2, 3, 4]);
+    expect(goneFrom(box(0, "door"), names, flue)).toEqual([]);
+  });
+
+  // Fails when ownBox takes a box of another refit or of the base for the edited refit's.
+  it("tells the boxes of the edited refit from the others", () => {
+    const own = [0, 2, 3, 4].map((stage) => ownBox({ stage } as DocBox, flue));
+    expect(own).toEqual([false, true, true, false]);
+    expect(ownBox({ stage: 0 } as DocBox, null)).toBe(true);
   });
 });

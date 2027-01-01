@@ -50,7 +50,7 @@ public static class DiagramTypes {
     "benches",
   ];
 
-  /// <summary>The five kinds, in the order the category list holds them.</summary>
+  /// <summary>The six kinds, in the order the category list holds them.</summary>
   public static readonly IReadOnlyList<string> KindCodes =
   [
     "multiblock",
@@ -58,6 +58,7 @@ public static class DiagramTypes {
     "item",
     "block",
     "set",
+    "refit",
   ];
 
   private const string DefaultKind = "item";

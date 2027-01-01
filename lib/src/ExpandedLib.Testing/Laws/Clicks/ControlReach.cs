@@ -135,14 +135,19 @@ internal static class ControlReach {
 
   /// <summary>Composes every cell of <paramref name="block"/> in north orientation, at its offset from the
   /// principal, in the states <c>placed</c> (controls with a stage above 0 hidden, the structure unbuilt),
-  /// <c>all open</c> and each door open alone (every control composed, staged ones included), and tests every id-carrying box that is not a moving control's.</summary>
+  /// <c>all open</c> and each door open alone (every control composed, staged ones included), and tests every id-carrying box that is not a moving control's. For each stage of a
+  /// refit from which a box stands the finished base build is composed with that refit built so far, the block's other
+  /// refits left off, shut, all open and each door open alone, and every box is asked for anew.</summary>
   /// <returns>One finding per unreachable box and state, and one per part no look meets in any state, naming the cell,
   /// the state, the control id and the boxes most looks at it meet first, at most <see cref="BlockersNamed"/>.</returns>
   /// <param name="absent">The parts a player sets by hand after the block is placed and the finishes of one place, each
   /// reached with the others hidden.</param>
+  /// <param name="neighbours">Blocks standing round the structure in every state: each cell's offset from the principal
+  /// and its boxes, in that cell's 0..1 space. Null for none.</param>
   internal static IEnumerable<string> Findings(
     Block block,
-    HashSet<string> absent
+    HashSet<string> absent,
+    IReadOnlyList<(Vec3i At, Cuboidf[] Boxes)>? neighbours = null
   ) {
     IReadOnlyList<BlockControl> table = BlockControls.Of(block);
     HashSet<string> hidden =
@@ -155,6 +160,16 @@ internal static class ControlReach {
     ];
     List<(string Label, Vec3i At, CellBoxes? Boxes, Cuboidf[]? Body)> cells =
       Cells(block);
+    cells.AddRange(
+      (neighbours ?? []).Select(n =>
+        (
+          $"neighbour ({n.At.X}, {n.At.Y}, {n.At.Z})",
+          n.At,
+          (CellBoxes?)null,
+          (Cuboidf[]?)n.Boxes
+        )
+      )
+    );
     string[] doors =
     [
       .. cells
@@ -163,16 +178,12 @@ internal static class ControlReach {
         .Distinct(),
     ];
 
-    var states = new List<(string Name, System.Func<string, ControlState> Of)>
+    var opens = new List<(string Name, System.Func<string, ControlState> Of)>
     {
-      (
-        "placed",
-        id => hidden.Contains(id) ? ControlState.Hidden : ControlState.Shown
-      ),
       ("all open", id => ControlState.Open),
     };
     foreach (string door in doors)
-      states.Add(
+      opens.Add(
         (
           $"{door} open",
           id => id == door ? ControlState.Open : ControlState.Shown
@@ -183,78 +194,130 @@ internal static class ControlReach {
     [
       .. table.Where(c => c.Kind == BlockControls.PartKind).Select(c => c.Id),
     ];
-    var opened = new Dictionary<(string, string), Scene>();
-    var met = new HashSet<string>();
-    var unmet = new Dictionary<string, (Placed Box, List<Placed> Blockers)>();
-
-    foreach ((string state, System.Func<string, ControlState> of) in states) {
-      Scene scene = SceneOf(cells, of);
-      List<Placed> asked = scene.Boxes.FindAll(b =>
-        b.Id != null && !moving.Contains(b.Id) && !met.Contains(b.Id)
-      );
-      var answers = new (bool Reached, List<Placed> Blockers)[asked.Count];
-      Parallel.For(
-        0,
-        asked.Count,
-        i =>
-          answers[i] = (Reached(scene, asked[i], out List<Placed> found), found)
-      );
-      for (int i = 0; i < asked.Count; i++) {
-        Placed target = asked[i];
-        // A part met by an earlier box of this state is not judged again.
-        if (met.Contains(target.Id!))
-          continue;
-        (bool reached, List<Placed> blockers) = answers[i];
-        if (parts.Contains(target.Id!)) {
-          if (reached)
-            met.Add(target.Id!);
-          else
-            unmet.TryAdd(target.Id!, (target, blockers));
-        } else if (!reached && !BehindADoor(state, of, target))
-          yield return Unreached(block, target, $"state {state}", blockers);
-      }
-    }
-    foreach ((string id, (Placed box, List<Placed> blockers)) in unmet)
-      if (!met.Contains(id) && !(absent.Contains(id) && ReachedAlone(id)))
-        yield return Unreached(block, box, "any state", blockers);
-
-    bool ReachedAlone(string id) {
-      Scene scene = SceneOf(
+    foreach (
+      string line in Judged(
         cells,
-        other =>
-          other != id && absent.Contains(other)
-            ? ControlState.Hidden
-            : ControlState.Shown
-      );
-      return scene.Boxes.Any(b => b.Id == id && Reached(scene, b, out _));
+        [
+          (
+            "placed",
+            id => hidden.Contains(id) ? ControlState.Hidden : ControlState.Shown
+          ),
+          .. opens,
+        ],
+        "any state"
+      )
+    )
+      yield return line;
+
+    foreach (
+      int point in cells
+        .SelectMany(c => c.Boxes?.Starts() ?? [])
+        .Where(StagePoint.IsRefit)
+        .Distinct()
+        .Order()
+    ) {
+      int refit = StagePoint.RefitOf(point),
+        stage = point & byte.MaxValue;
+      int key = StagePoint.With(byte.MaxValue, refit, stage);
+      string with = $"with refit {refit} at stage {stage}";
+      List<(string Label, Vec3i At, CellBoxes? Boxes, Cuboidf[]? Body)> built =
+      [
+        .. cells.Select(c => (c.Label, c.At, c.Boxes?.At(key), c.Body)),
+      ];
+      foreach (
+        string line in Judged(
+          built,
+          [
+            ($"shut {with}", id => ControlState.Shown),
+            .. opens.Select(o => ($"{o.Name} {with}", o.Of)),
+          ],
+          $"any state {with}"
+        )
+      )
+        yield return line;
     }
 
-    // Whether opening one more door that is shut in the state brings the box within reach.
-    bool BehindADoor(
-      string state,
-      System.Func<string, ControlState> of,
-      Placed target
+    IEnumerable<string> Judged(
+      List<(string Label, Vec3i At, CellBoxes? Boxes, Cuboidf[]? Body)> cells,
+      List<(string Name, System.Func<string, ControlState> Of)> states,
+      string any
     ) {
-      foreach (string door in doors) {
-        if (door == target.Id || of(door) != ControlState.Shown)
-          continue;
-        if (!opened.TryGetValue((state, door), out Scene? scene))
-          opened[(state, door)] = scene = SceneOf(
-            cells,
-            id => id == door ? ControlState.Open : of(id)
-          );
-        if (
-          scene.Boxes.Find(b =>
-            b.Id == target.Id
-            && b.Cell == target.Cell
-            && b.Box.Equals(target.Box)
-          )
-            is { } bared
-          && Reached(scene, bared, out _)
-        )
-          return true;
+      var opened = new Dictionary<(string, string), Scene>();
+      var met = new HashSet<string>();
+      var unmet = new Dictionary<string, (Placed Box, List<Placed> Blockers)>();
+
+      foreach ((string state, System.Func<string, ControlState> of) in states) {
+        Scene scene = SceneOf(cells, of);
+        List<Placed> asked = scene.Boxes.FindAll(b =>
+          b.Id != null && !moving.Contains(b.Id) && !met.Contains(b.Id)
+        );
+        var answers = new (bool Reached, List<Placed> Blockers)[asked.Count];
+        Parallel.For(
+          0,
+          asked.Count,
+          i =>
+            answers[i] = (
+              Reached(scene, asked[i], out List<Placed> found),
+              found
+            )
+        );
+        for (int i = 0; i < asked.Count; i++) {
+          Placed target = asked[i];
+          // A part met by an earlier box of this state is not judged again.
+          if (met.Contains(target.Id!))
+            continue;
+          (bool reached, List<Placed> blockers) = answers[i];
+          if (parts.Contains(target.Id!)) {
+            if (reached)
+              met.Add(target.Id!);
+            else
+              unmet.TryAdd(target.Id!, (target, blockers));
+          } else if (!reached && !BehindADoor(state, of, target))
+            yield return Unreached(block, target, $"state {state}", blockers);
+        }
       }
-      return false;
+      foreach ((string id, (Placed box, List<Placed> blockers)) in unmet)
+        if (!met.Contains(id) && !(absent.Contains(id) && ReachedAlone(id)))
+          yield return Unreached(block, box, any, blockers);
+
+      bool ReachedAlone(string id) {
+        Scene scene = SceneOf(
+          cells,
+          other =>
+            other != id && absent.Contains(other)
+              ? ControlState.Hidden
+              : ControlState.Shown
+        );
+        return scene.Boxes.Any(b => b.Id == id && Reached(scene, b, out _));
+      }
+
+      // Whether opening one more door that is shut in the state brings the box within reach.
+      bool BehindADoor(
+        string state,
+        System.Func<string, ControlState> of,
+        Placed target
+      ) {
+        foreach (string door in doors) {
+          if (door == target.Id || of(door) != ControlState.Shown)
+            continue;
+          if (!opened.TryGetValue((state, door), out Scene? scene))
+            opened[(state, door)] = scene = SceneOf(
+              cells,
+              id => id == door ? ControlState.Open : of(id)
+            );
+          if (
+            scene.Boxes.Find(b =>
+              b.Id == target.Id
+              && b.Cell == target.Cell
+              && b.Box.Equals(target.Box)
+            )
+              is { } bared
+            && Reached(scene, bared, out _)
+          )
+            return true;
+        }
+        return false;
+      }
     }
   }
 

@@ -1,7 +1,7 @@
-The bent counterpart to the [[Cast Pipe Passthrough (Straight)]], for turning a
-cast run inside a wall rather than running it straight through.
+Cast pipe carries the air from your blower to your furnaces. For air it works no better than riveted pipe, because it's meant for steam, which comes in a later version. You can join the two kinds in one run. To lay a piece, you need a wrench and two bundles of bolts and nuts.
 
-A chimney stood on its open top face draws the run's gas up to the sky, the same as on the
-straight.
+To take a pipe through a furnace wall without leaving a hole, use a passthrough, which is a pipe set in a block of brick. It works like any other pipe. The [[Cast Pipe Passthrough (Straight)]] leads the pipe right through, and the bend turns it inside the wall.
+
+If you stand a vanilla chimney on its open top, the chimney pulls 16 L of gas a second out of the run and up into the sky.
 
 See [[Pipe networks and pressure]].

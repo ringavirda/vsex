@@ -29,6 +29,24 @@ public class HandAssemblyCountNameTests {
     Assert.NotEqual(one, plural);
   }
 
+  // Fails when a joint either item keys reads as its pattern or as one of the two (mutant: the WholeCodes branch out of HandAssemblyServer.ItemName).
+  [Fact]
+  public void An_any_of_reads_as_each_of_its_names() {
+    using var world = new TestWorld();
+    world.RegisterItem("iiex:shaftkey");
+    world.RegisterItem("iiex:smallsquarehalf");
+    using var lang = RealLang.Use("en");
+
+    Assert.Equal(
+      "Shaft key or small square half",
+      HandAssemblyServer.FastenerName(
+        world.World,
+        "@(iiex:shaftkey|iiex:smallsquarehalf)",
+        1
+      )
+    );
+  }
+
   // Fails when a bolt cost of one reads a single bolt in place of the bundle's own name.
   [Theory]
   [InlineData("en", "Bolts and nuts")]

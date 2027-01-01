@@ -194,9 +194,16 @@ public sealed class BoxServer : IDisposable {
   ) {
     if (mesh == null)
       return Error("this server has no mesh source", 404);
-    int stage = int.TryParse(q["stage"], out int n) ? n : s.Sheet.FinishedStage;
+    Built built = StageOf(s, q);
     return Json(
-      mesh.Mesh(s.Sheet, stage, Overrides(q), s.Doc.Controls, Fitted(q))
+      mesh.Mesh(
+        s.Sheet,
+        BaseOf(s, q),
+        Overrides(q),
+        s.Doc.Controls,
+        Fitted(q),
+        built
+      )
     );
   }
 
@@ -259,14 +266,17 @@ public sealed class BoxServer : IDisposable {
     string op =
       (string?)body["op"] ?? throw new BoxOpException("the body needs an op");
     int[]? changed = null;
+    string? refit = (string?)body["refit"];
     if (op == "coarseSeed") {
+      if (refit != null)
+        throw new BoxOpException("the seed fills the base build, not a refit");
       if (mesh == null)
         return Error("this server has no mesh source", 404);
       if (s.Doc.ReadOnly)
         throw new BoxOpException($"{s.Doc.Machine} is read-only");
       s.Seed(mesh.Drawn(s.Sheet, s.Sheet.FinishedStage, s.Doc.Controls));
     } else
-      changed = s.Apply(op, body["args"] as JObject ?? []);
+      changed = s.Apply(op, body["args"] as JObject ?? [], refit);
     return Json(
       new JObject {
         ["document"] = BoxJson.Document(s),
@@ -280,10 +290,22 @@ public sealed class BoxServer : IDisposable {
     return Json(new JObject { ["path"] = path, ["changed"] = changed });
   }
 
-  private static int StageOf(
+  private static int BaseOf(
     BoxSession s,
     System.Collections.Specialized.NameValueCollection q
   ) => int.TryParse(q["stage"], out int n) ? n : s.Sheet.FinishedStage;
+
+  // built= is the last built stage of each refit begun, by layout name, joined by commas.
+  private static Built StageOf(
+    BoxSession s,
+    System.Collections.Specialized.NameValueCollection q
+  ) =>
+    Built.Of(
+      s.Refits,
+      s.Sheet.FinishedStage,
+      BaseOf(s, q),
+      (q["built"] ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries)
+    );
 
   private static Func<string, ControlState> States(
     BoxSession s,
