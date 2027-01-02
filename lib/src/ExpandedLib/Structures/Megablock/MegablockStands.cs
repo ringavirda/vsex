@@ -323,9 +323,10 @@ internal static class MegablockStands {
     bool mirrored
   ) {
     var stands = new List<MegablockStand>();
+    // The game keeps a placeholder without variants for every code a world has held and no mod registers any more.
     foreach (string token in Tokens)
       if (
-        world.BlockAccessor.GetBlock(hand.WithVariant(key, token)) is { } turned
+        world.BlockAccessor.GetBlock(hand.WithVariant(key, token)) is { IsMissing: false } turned
       )
         stands.Add(new MegablockStand(turned, Facing(turned), mirrored));
     return [.. stands.OrderBy(s => Clockwise(s.Facing))];

@@ -37,8 +37,8 @@ Four edits, then a build.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="ExpandedLib" Version="0.10.0" ExcludeAssets="runtime" />
-  <PackageReference Include="ExpandedLib.Industry" Version="0.10.0" ExcludeAssets="runtime" />
+  <PackageReference Include="ExpandedLib" Version="0.10.1" ExcludeAssets="runtime" />
+  <PackageReference Include="ExpandedLib.Industry" Version="0.10.1" ExcludeAssets="runtime" />
 </ItemGroup>
 ```
 
@@ -72,7 +72,7 @@ resolves the game install for you, from the `VINTAGE_STORY` environment variable
   "version": "1.0.0",
   "dependencies": {
     "game": "1.22.0",
-    "exlib": "0.10.0"
+    "exlib": "0.10.1"
   }
 }
 ```
@@ -115,7 +115,7 @@ Reference the harness from a separate test project, never from the mod itself:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="ExpandedLib.Testing" Version="0.10.0" />
+  <PackageReference Include="ExpandedLib.Testing" Version="0.10.1" />
   <ProjectReference Include="../src/YourMod.csproj" />
 </ItemGroup>
 ```

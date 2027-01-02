@@ -101,6 +101,24 @@ public class MegablockStandsTests {
     Assert.Equal(stands, Stands(rig).Count);
   }
 
+  // Fails when the placeholder the game keeps for a code no mod registers any more is counted as a stand.
+  [Theory]
+  [InlineData("press")]
+  [InlineData("pressmirror")]
+  public void A_state_the_block_no_longer_has_is_no_stand(string type) {
+    ExOrientableRig rig = TwoHanded(front: "north", worked: true);
+    Block placeholder = TestBlocks.Configure(
+      new Block(),
+      $"exlib:two-{type}-ns",
+      95
+    );
+    placeholder.IsMissing = true;
+    rig.World.Register(placeholder);
+
+    Assert.Equal(8, Stands(rig).Count);
+    Assert.DoesNotContain(Stands(rig), s => s.Block == placeholder);
+  }
+
   // Fails when a two-way block is matched by facing, as a one-way block is.
   [Fact]
   public void A_two_way_block_lies_across_the_look() {

@@ -1,5 +1,5 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using ExpandedLib.Structures;
@@ -32,38 +32,51 @@ internal static class CrucibleFillerPourPatch {
       ),
     ];
 
-  // Each target asks the block accessor for the aimed block entity and casts it to the sink interface; the lookup is
-  // swapped, the cast left in place.
+  // Each target casts the block entity at the aimed cell to the sink interface. The lookup before the cast stays as it
+  // is, for other mods patch the call itself; a cast that gives null asks for the principal of a filler.
   [HarmonyTranspiler]
   private static IEnumerable<CodeInstruction> Transpiler(
-    IEnumerable<CodeInstruction> instructions
+    IEnumerable<CodeInstruction> instructions,
+    MethodBase __originalMethod
   ) {
-    // AccessTools reports the name ambiguous beside the generic overload.
-    MethodInfo lookup = typeof(IBlockAccessor)
-      .GetMethods()
-      .Single(m =>
-        m.Name == nameof(IBlockAccessor.GetBlockEntity)
-        && !m.IsGenericMethodDefinition
+    MethodInfo orPrincipal = AccessTools.Method(
+      typeof(CrucibleFillerPourPatch),
+      nameof(OrPrincipal)
+    );
+    int Argument(Type type) =>
+      1
+      + Array.FindIndex(
+        __originalMethod.GetParameters(),
+        p => p.ParameterType == type
       );
-    var code = new List<CodeInstruction>(instructions);
-    for (int i = 0; i + 1 < code.Count; i++) {
+    foreach (CodeInstruction instruction in instructions) {
+      yield return instruction;
       if (
-        !code[i].Calls(lookup)
-        || code[i + 1].opcode != OpCodes.Isinst
-        || !Equals(code[i + 1].operand, typeof(ILiquidMetalSink))
+        instruction.opcode != OpCodes.Isinst
+        || !Equals(instruction.operand, typeof(ILiquidMetalSink))
       )
         continue;
-      code[i].opcode = OpCodes.Call;
-      code[i].operand = AccessTools.Method(
-        typeof(CrucibleFillerPourPatch),
-        nameof(SinkFor)
+      yield return CodeInstruction.LoadArgument(Argument(typeof(EntityAgent)));
+      yield return CodeInstruction.LoadArgument(
+        Argument(typeof(BlockSelection))
       );
+      yield return new CodeInstruction(OpCodes.Call, orPrincipal);
     }
-    return code;
   }
 
-  private static ILiquidMetalSink? SinkFor(IBlockAccessor blocks, BlockPos pos) {
-    ILiquidMetalSink? sink = SinkAt(blocks, pos, out BlockPos at);
+  private static ILiquidMetalSink? OrPrincipal(
+    ILiquidMetalSink? aimed,
+    EntityAgent byEntity,
+    BlockSelection blockSel
+  ) {
+    if (aimed != null)
+      return aimed;
+    BlockPos pos = blockSel.Position;
+    ILiquidMetalSink? sink = SinkAt(
+      byEntity.World.BlockAccessor,
+      pos,
+      out BlockPos at
+    );
     return sink == null || at == pos
       ? sink
       : new FillerSink(

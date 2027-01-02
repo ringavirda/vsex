@@ -29,7 +29,7 @@ sample's dependencies read:
 ```json
 "dependencies": {
   "game": "1.22.0",
-  "exlib": "0.10.0"
+  "exlib": "0.10.1"
 }
 ```
 

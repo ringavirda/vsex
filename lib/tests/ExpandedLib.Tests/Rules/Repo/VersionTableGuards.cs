@@ -176,9 +176,10 @@ public class VersionTableGuards {
     );
   }
 
-  // Fails when a mod's modinfo names another version of a mod here than that mod's own.
+  // Fails when a mod's modinfo asks for a later version of a mod here than that mod's own; a published mod keeps the
+  // version it was released with.
   [Fact]
-  public void Every_mod_depends_on_the_versions_beside_it() {
+  public void No_mod_depends_on_a_version_above_the_one_beside_it() {
     using var table = JsonDocument.Parse(Read("versions.json"));
     JsonElement products = table.RootElement.GetProperty("products");
     var stale = new List<string>();
@@ -195,8 +196,10 @@ public class VersionTableGuards {
       ) {
         read++;
         if (
-          needs.Value.GetString()
-          != products.GetProperty(needs.Name).GetString()
+          ReleasedVersions.Compare(
+            needs.Value.GetString()!,
+            products.GetProperty(needs.Name).GetString()!
+          ) > 0
         )
           stale.Add($"{id}: {needs.Name} {needs.Value.GetString()}");
       }

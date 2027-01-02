@@ -5,6 +5,13 @@ All notable changes to this mod are documented here. The format is based on
 [Semantic Versioning](https://semver.org/). For changes before this file existed,
 see the git history.
 
+## [0.10.1] - 2027-01-02
+
+### Fixed
+
+- **Crash on holding a machine in an old world** (ExpandedLib): the game crashed when a player held a shear, rolling mill, nail machine or riveter in a world first played on an early preview of Iron Industry Expanded. The world remembers directions these machines no longer have, and exlib took them for blocks it could place. It leaves them out now, for every large machine.
+- **Crash beside Dense Ground Storage** (ExpandedLib.Industry): with both mods installed Dense Ground Storage stopped halfway through its start, and the game crashed when a player covered a mold in a pit with dry grass. The patch that lets a crucible pour on any block of a large mold now leaves the game's own lookup in place, so both mods work whichever starts first.
+
 ## [0.10.0] - 2027-01-01
 
 ### Added
